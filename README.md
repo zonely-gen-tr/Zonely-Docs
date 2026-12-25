@@ -1,5 +1,9 @@
 # Zonely Docs
 
+[![Zonely dashboard](showcase/covers/en.svg)](showcase/README.md)
+
+[Choose a language for the dashboard and MCP diagram](showcase/README.md)
+
 The guides and visual assets for [Zonely](https://github.com/zonely-gen-tr/Zonely), a self-hosted community website and store.
 
 [Read the documentation](https://docs.zonely.gen.tr/en/index) · [Türkçe](https://docs.zonely.gen.tr/) · [Installation](https://docs.zonely.gen.tr/en/getting-started/installation) · [Live demo](https://sandbox.zonely.gen.tr/demo/selector)
