@@ -5,11 +5,16 @@ icon: "/images/doc-icons/baslangic--kurulum.svg"
 
 Install Zonely on your own domain and server. Setup verifies your domain automatically. You don’t need to create or link a Zonely account.
 
+**[Download Zonely](https://github.com/zonely-gen-tr/Zonely/releases/latest)**
+
+On the latest release page, download `Zonely.zip` from **Assets**.
+
 ## Before you upload
 
 - Point the domain to your web server. Open the address in a browser and check that the HTTPS certificate covers that name.
 - Check that PHP 8.2 has these extensions enabled. **PDO MySQL, Sodium, cURL, OpenSSL, mbstring, fileinfo, GD, ZIP**.
-- For the encoded package, enable **ionCube Loader** for the PHP version your site uses. Check that the server applies the rewrite rules in `.htaccess`.
+- Your hosting account needs **ionCube Loader** installed and enabled for the PHP version your site uses. If it’s missing, ask your hosting provider to install and enable it.
+- Make sure your server applies the rewrite rules in `.htaccess`.
 - Create an empty MySQL database. Give the installer a user who can create tables, change them and write records only in that database.
 
 Use an empty directory. Back up the files and database together before replacing a working site.

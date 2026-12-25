@@ -5,11 +5,16 @@ icon: "/images/doc-icons/baslangic--kurulum.svg"
 
 Telepítse a Zonelyt saját szerverére a saját domainnevével. A telepítő automatikusan ellenőrzi a domaint. Nem kell Zonely-fiókot létrehoznia vagy összekapcsolnia.
 
+**[A Zonely letöltése](https://github.com/zonely-gen-tr/Zonely/releases/latest)**
+
+A legújabb kiadás oldalán az **Assets** részből töltse le a `Zonely.zip` fájlt.
+
 ## Feltöltés előtt @ action: inmenu
 
 - Irányítsa a domain-t a webszerverére. Nyissa meg a címet a böngészőben, és ellenőrizze, hogy a HTTPS tanúsítvány lefedi-e ezt a nevet.
 - Ellenőrizze a PHP 8.2 alábbi bővítményeit. **PDO MySQL, Sodium, cURL, OpenSSL, mbstring, fileinfo, GD, ZIP**.
-- A kódolt csomaghoz engedélyezze a webhely PHP-verziójához tartozó **ionCube Loader** bővítményt. Ellenőrizze, hogy a szerver alkalmazza-e a `.htaccess` átírási szabályait.
+- A tárhelyen telepíteni és engedélyezni kell a webhely PHP-verziójával kompatibilis **ionCube Loader** bővítményt. Ha hiányzik, kérje meg a tárhelyszolgáltatót, hogy telepítse és engedélyezze.
+- Ellenőrizze, hogy a szerver alkalmazza-e a `.htaccess` átírási szabályait.
 - Létrehozunk egy üres MySQL adatbázist. Adjunk a telepítőnek egy olyan felhasználót, aki táblázatokat tud létrehozni, azokat módosítani, és csak abban az adatbázisban írhat rekordokat.
 
 Egy üres könyvtár használata. A fájlok és az adatbázis közös mentése, mielőtt kicserélnénk a munkahelyet.
