@@ -1,0 +1,56 @@
+---
+title: "Bộ giữ da"
+description: "Chuẩn bị cửa hàng định dạng MySQL và da để xem người chơi."
+icon: "/images/doc-icons/baglantilar--skinsrestorer.svg"
+---
+
+Bộ tạo ra bộ tạo ra các ô xem. Kết nối giống nhau MySQL Thông tin và tiền tố bảng dùng thiết bị lưu trữ da phổ biến trên nhiều máy phục vụ.
+
+<Note>
+**Zonely Tính tương thích với cơ sở dữ liệu:** Biểu đồ cơ sở dữ liệu của DasRestor được điều chỉnh đặc biệt với Zonely; nhờ có các cột phụ thêm vào kế hoạch, hệ thống làm việc tối ưu hóa và hiệu quả hơn. UUID Các đối tượng trùng khớp được tạo tự động thông qua tài khoản người dùng đã đăng ký trên trang web này.
+</Note>
+
+## Cài đặt gói
+
+[Da từ các bài viết](https://github.com/SkinsRestorer/SkinsRestorer/releases) Lấy gói vừa với bệ phóng của anh đi. JAR trong cài đặt giấy/Spigot **plugs/** bật/ tắt trình đơn cục bộ trong thư mục. [Các bước cài đặt phục hồi lại mã nguồn](https://skinsrestorer.net/docs/installation) Áp dụng cả hai ủy nhiệm cho bố trí hậu phương.
+
+## Chọn cơ sở dữ liệu chung
+
+Zonely bảng điều khiển **Thiết lập co sở dữ liệu  GPS** Mở phần đó ra. Lấy địa chỉ, cổng, tên và thông tin về cơ sở dữ liệu của bạn. **Người xây dựng hợp nhất da  Chúa Giê - su** Mở ra đi. **15.12.6** Name **Cơ sở dữ liệu. Kiểu** được chọn bởi trường.
+
+<div className="zn-developer-code">
+
+```yaml title="Phần da là 15,12.6 phần liên quan"
+database:
+  type: MYSQL
+  host: 'db.example.com'
+  port: 3306
+  database: 'zonely'
+  username: 'zonely_game'
+  password: 'DATABASE_PASSWORD'
+  tablePrefix: 'zonely_'
+```
+
+</div>
+
+**Bảng** Khớp giá trị với kết nối chung. Dựa trên tên miền trong tập tin mà nó tạo ra nếu bạn sử dụng phiên bản khác. Khởi động lại và khởi động lại; cũng mang theo các đĩa da đã có trong chuyển tiếp sang các loại lưu trữ khác nhau.
+
+## Thêm vào cái nhìn tự chọn
+
+Bạn có thể tạo ra một làn da được đặt tên trực tiếp với chính địa chỉ thị giác của bạn PNG:
+
+<div className="zn-developer-code">
+
+```text title="Ví dụ cho một máy chủ hay bàn điều khiển ủy nhiệm có thẩm quyền"
+sr createcustom lobi "https://siteadresin.example/skins/lobi.png" classic
+```
+
+</div>
+
+Thay đổi địa chỉ trong mẫu bằng của riêng bạn PNG liên kết **/skin set lobi** Bạn có thể chọn ô xem đã đăng ký. Hãy thực hiện tiến trình cài đặt mạng qua ủy nhiệm quản lý cửa hàng da.
+
+## Nếu ngoại hình không thay đổi
+
+Kiểm tra gói gói và kết nối kho lưu trước. So sánh tên da, trực tiếp PNG địa chỉ và tiền tố bảng chung. Ghi chú rằng MySQL Đăng ký có thể khác với kho tập tin.
+
+[Thiết lập kho lưu trữ](https://skinsrestorer.net/docs/configuration/database)* [Da đặc biệt](https://skinsrestorer.net/docs/features/custom-skins)* [Kết nối và công cụ](/vi/integrations/overview)

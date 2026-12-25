@@ -1,0 +1,40 @@
+---
+title: "Hizmetleri kendi sunucunuza kurun"
+icon: "/images/doc-icons/ui-server.svg"
+description: "Windows ve Linux paketlerini indirin, kurulumu başlatın ve ilgili panel ekranından bağlantıyı sınayın."
+---
+
+Yalnızca kullanacağınız hizmeti indirin. Ana web sitesi bu paketlerden bağımsız çalışır. Discord botu ve Zonely MCP için yerel bir hizmet kurulumu gerekmez.
+
+## Paket seçin
+
+| İndirmeler | Windows | Linux | SHA256 |
+| --- | --- | --- | --- |
+| LiveKit | [Windows](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest/download/Zonely-LiveKit-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest/download/Zonely-LiveKit-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest) |
+| Minigame | [Windows](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest) |
+| AFK | [Windows](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest/download/Zonely-AFK-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest/download/Zonely-AFK-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest) |
+| SFTPGo | [Windows](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest) |
+| WAF | [Windows](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest) |
+
+## Windows veya Linux
+
+1. İşletim sisteminiz için hazırlanan ZIP dosyasını indirin. Sağlama toplamını aynı sürümdeki dosyayla karşılaştırın ve arşivi web kökünün dışında ayrı bir klasöre açın.
+
+   `SHA256SUMS.txt`
+2. Yapılandırma dosyasındaki site alanına yalnızca kendi alan adınızı yazın. Protokol, yol ve www ön eki eklemeyin. İlgili hizmetin DNS kaydını hazırlayın.
+
+   `setup.json → site → example.com`
+3. Windows 10 veya 11 üzerinde Docker Desktop için Linux kapsayıcılarını seçin. Windows Server kullanıyorsanız Linux sanal makinesinde Linux adımlarını izleyin.
+
+   `Setup-Windows.cmd`
+4. Linux üzerinde Docker Engine ve Compose v2 kullanın. Arşivi açtığınız klasörde şu komutu çalıştırın.
+
+   `bash setup-linux.sh`
+
+## Bağlantıyı doğrulayın
+
+Hizmet başladıktan sonra kendi ayar sayfasını açın. Önce bağlantıyı kontrol edin, ardından kaydedin. Bağlantı dosyalarını, ortam değişkenlerini ve anahtarları web köküne, GitHub’a veya destek mesajına eklemeyin.
+
+**İlgili rehberler**
+
+[Toplantı](/guides/meeting) · [Minigame Stüdyosu](/guides/minigame-studio) · [Minecraft AFK Bot](/guides/minecraft-afk-bot) · [Şablonlar](/guides/templates) · [Güvenlik duvarı ve trafik](/guides/firewall-waf)

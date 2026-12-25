@@ -1,0 +1,51 @@
+---
+title: "ZonelyCoreRust"
+description: "Connectez le script Rust avec l'adresse du site, la clé API et le jeton serveur."
+icon: "/images/doc-icons/baglantilar--rust.svg"
+---
+
+ZonelyCoreRust exécute les commandes de stockage sur le serveur Rust les tirant du site. Chaque serveur de jeu possède **Jeton de serveur** séparé par la valeur.
+
+## Installez le plugin
+
+Fichier [ZonelyCoreRust.cs](https://github.com/zonely-gen-tr/ZonelyCoreRust) uMod/Oxide sur votre serveur **Pipe/plugins/** Mettez-le dans le dossier. Le premier chargement de **oxy/config/ZonelyCoreRust.json** se compose.
+
+## Site de correspondance et commutateurs
+
+<div className="zn-developer-code">
+
+```json title="ZonelyCoreRust.json · champs pertinents"
+{
+  "Website URL (e.g. https://example.com)": "https://example.com",
+  "API Key (shared with website)": "YOUR_RUST_API_KEY",
+  "Server Token (unique per Rust server)": "UNIQUE_SERVER_TOKEN"
+}
+```
+
+</div>
+
+**Site web URL** Votre site est HTTPS Adresse racine. **Clé API**Le site est une valeur commune avec Rust API configuration. **Jeton de serveur**C'est le jeton du serveur Rust. Protégez les noms de domaines longs dans le fichier créé.
+
+## Préparer l'enregistrement du panneau
+
+Panneau de gestion **Magasiner → Serveurs** ouvrir la partie. Ajouter un nouveau serveur ou modifier l'enregistrement correspondant. **Zones de base** Select. **Jeton de serveur** Entrez le jeton du serveur sur le plugin. Donnez chacun un jeton séparé si vous utilisez plusieurs serveurs Rust.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-rust-fr.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1ydXN0LWZyLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcnVzdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJKZXRvbiBkZSBzZXJ2ZXVyIiwibG9jYWxlIjoiZnIiLCJsYXlvdXQiOnsid2lkdGgiOjc3MywiaGVpZ2h0IjozODMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjcyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNzU3MTgwMTU2NjU3OTYzNSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjkyNjAzNjIyNzE1NDA0NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjc1NzE4MDE1NjY1Nzk2MzUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXJ1c3QucG5nIiwiZnIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1ydXN0LWZyLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-rust-fr.png" alt="Server Token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Jeton de serveur">Entrez la contre-efficacité dans la configuration de votre serveur.</Card>
+</CardGroup>
+
+Connectez les produits à ce serveur. La clé API est différente de la clé de serveur; n'écrivez pas la clé API dans le champ de jeton du panneau.
+
+## Suivez la queue
+
+Plugin, application **/api/zcr/pull** site et les enregistrements enregistrés rapports **/api/zcr/ack**. Ce chemin API doit être accessible du côté du site. La connexion est réglée à partir du serveur Rust vers le site.
+
+Si la file d'attente n'est pas disponible, vérifiez l'adresse du site, l'accès HTTPS et la clé API; jeton correspondant si elle est traitée dans le mauvais serveur. Si la commande ne fonctionne pas et donne le résultat attendu, vérifiez le format de script de votre plugin Rust.
+
+[Zones de configuration réelles](https://github.com/zonely-gen-tr/ZonelyCoreRust/blob/main/ZonelyCoreRust.cs) · [Serveurs](/fr/guides/servers#zonelycorerust) · [Connexions et outils](/fr/integrations/overview)

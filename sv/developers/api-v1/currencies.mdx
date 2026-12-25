@@ -1,0 +1,37 @@
+---
+title: "Valutor"
+description: "GET /api/v1/currencies"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[Referens för API v1](/sv/developers/api-v1)
+
+`GET /api/v1/currencies` · `GET /api/v1/currencies/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/currencies?limit=20&offset=0"
+```
+
+Använd next_offset som offset i nästa listförfrågan. null anger sista sidan.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/currencies/1"
+```
+
+Priser och saldon är decimalsträngar. Sparade värden beräknar inte kassabelopp eller lagersaldo för varianter.
+
+## Svarsfält
+
+| Svarsfält | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `code` | `string` / `null` |
+| `symbol` | `string` / `null` |
+| `label` | `string` / `null` |
+| `prefix` | `string` / `null` |
+| `suffix` | `string` / `null` |
+| `rate` | `string` / `null` |
+| `is_default` | `boolean` / `null` |

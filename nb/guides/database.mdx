@@ -1,0 +1,195 @@
+---
+title: "Database"
+description: "Sjekk tabeller, rediger poster og bruk vedlikeholdsverktøy med JSON-sikkerhetskopi."
+icon: "/images/doc-icons/rehberler--veritabani.svg"
+---
+
+**Innstillinger → Database** åpne skjermen. Velg tabellen du vil arbeide først; deretter **Generelt, Struktur, Sett inn, Reserve, Transaksjoner** og **Opptak** Gå til fanene.
+
+## Åpne tabellen
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-01-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAxLW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTdMO4cnJlbHNlIG9nIHRldHRoZXQsIMOlcG5lIHRhYmVsbGVuIiwibG9jYWxlIjoibmIiLCJsYXlvdXQiOnsid2lkdGgiOjEyOTgsImhlaWdodCI6OTAwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0ODUzNjIwOTU1MzE1ODcsInkiOjAuMjc1NTU1NTU1NTU1NTU1NTUsIngyIjowLjk1MTQ2Mzc5MDQ0Njg0MTMsInkyIjowLjQ5NjY2NjY2NjY2NjY2NjY1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1OTE2Nzk1MDY5MzM3NDUsInkiOjAuMjc1NTU1NTU1NTU1NTU1NTUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0OTMwNjYyNTU3NzgxMjAyLCJ5IjowLjUxMzMzMzMzMzMzMzMzMzQsIngyIjowLjk1MDY5MzM3NDQyMjE4NzksInkyIjowLjgzNTU1NTU1NTU1NTU1NTYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU4Mzk3NTM0NjY4NzIxMSwieSI6MC41MTMzMzMzMzMzMzMzMzM0LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAxLnBuZyIsIm5iIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMS1uYi5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-01-nb.png" alt="Size and density, open the table" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Størrelse og tetthet">Compare tabeller med mest plass og de fleste rader.</Card>
+  <Card title="2. Åpne tabellen">Logg inn med en åpen knapp i en tabell.</Card>
+</CardGroup>
+
+Topp **De største maleriene** graf dekket område, **radtetthet** viser antall poster. Sjekk tabellnavn, motor, antall linjer og størrelse fra nederste listen. **Åpen** dobbelklikk på knappen eller linjen, skift til tabellen.
+
+Lukk **vist** området viser den valgte tabellen. **historiske tabeller** fra listen kan du gå tilbake til åpningene dine før, **Tilbake til tabellene** med alle listen. Uten tabellvalg er strukturen og innsatsverktøyene ikke tilgjengelige.
+
+## Vis linkinformasjon
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-02-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAyLW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUaWxrb2JsaW5nc2luZm9ybWFzam9uLCBzZXJ2ZXJrYXBhc2l0ZXQiLCJsb2NhbGUiOiJuYiIsImxheW91dCI6eyJ3aWR0aCI6MTE0OCwiaGVpZ2h0Ijo4MTUsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQwMDY5Njg2NDExMTQ5ODIsInkiOjAuMjAxMjI2OTkzODY1MDMwNjgsIngyIjowLjQ5NDc3MzUxOTE2Mzc2MzA1LCJ5MiI6MC41NzQyMzMxMjg4MzQzNTU4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjUwMzQ4NDMyMDU1NzQ5MTMsInkiOjAuMjAxMjI2OTkzODY1MDMwNjgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjUwNTIyNjQ4MDgzNjIzNjksInkiOjAuMjAxMjI2OTkzODY1MDMwNjgsIngyIjowLjk1OTkzMDMxMzU4ODg1MDIsInkyIjowLjU3NDIzMzEyODgzNDM1NTgsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY4NjQxMTE0OTgyNTc4NCwieSI6MC4yMDEyMjY5OTM4NjUwMzA2OCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMi5wbmciLCJuYiI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3Zlcml0YWJhbmktMDItbmIucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-02-nb.png" alt="Connection information, Server capacity" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Tilkoblingsinformasjon">Get Host, port, database og brukerinformasjon her.</Card>
+  <Card title="2. Serverkapasitet">Monitor tilkoblingsnummer og pakkegrense i samme vindu.</Card>
+</CardGroup>
+
+**Databasinformasjon** Trykk på knappen. **Vert, havn, database** og **Bruker** Få verdiene fra de tilsvarende kopiknappene. Passordet vises med maske; du kan endre synligheten med showknappen.
+
+Vinduet viser tilkoblingsgrensen, gjeldende bruk, maksimal pakkestørrelse, tidsavbrudd og tegnsett.
+
+**phpMyAdmin** kan åpne inngangsvinduet fra knappen, **Logg på phpMyAdmin** kan du komme i tilkoblingen.
+
+## Opprett integrasjonsutkast
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-03-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJWZWxnIHByb2dyYW10aWxsZWdnZXQsIGZvcmjDpW5kc2tvbmZpZ3VyZXJ0IiwibG9jYWxlIjoibmIiLCJsYXlvdXQiOnsid2lkdGgiOjExNDgsImhlaWdodCI6NTE0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MDA2OTY4NjQxMTE0OTgyLCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ4MiI6MC4yNTQzNTU0MDA2OTY4NjQxMywieTIiOjAuNTQwODU2MDMxMTI4NDA0NiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNjMwNjYyMDIwOTA1OTIzNCwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjc1MjYxMzI0MDQxODExODYsInkiOjAuMTM2MTg2NzcwNDI4MDE1NTUsIngyIjowLjk1OTkzMDMxMzU4ODg1MDIsInkyIjowLjgzNjU3NTg3NTQ4NjM4MTMsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY4NjQxMTE0OTgyNTc4NCwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy5wbmciLCJuYiI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3Zlcml0YWJhbmktMDMtbmIucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-03-nb.png" alt="Select the plugin, Pre-configured" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Velg plugin">Åpne AuthMe, LuckPerms, LimboAuth eller SkinsRestor tasla.</Card>
+  <Card title="2. Klar til å konfigurere">Copy teksten som består av lenkeinformasjon og overføre plugin til innstillingsfilen.</Card>
+</CardGroup>
+
+**Integrasjonsbygger** Trykk på knappen og venstre **AuthMe, LuckPerms, LimboAuth** eller **Skinnetrestor** Velg. Formulert tekst **Kopier** Få med. Overfør tilkoblingsverdiene til innstillingsfilen til pluginet ved å sammenligne feltene i tabellprefikset og tilleggsversjonen du bruker.
+
+Fullfør installasjonen med den relevante guiden: [AuthMe](/nb/integrations/authme), [LuckPerms](/nb/integrations/luckperms), [LimboAuth](/nb/integrations/limboauth), [Skinnetrestor](/nb/integrations/skinsrestorer). For NILogin, som ikke er tilgjengelig i byggmesteren [NILogin](/nb/integrations/nlogin) Følg kartleggingene på guiden.
+
+## Søk og rediger registrering
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-04-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTA0LW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wNC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTw7hrIGkgdGFiZWxsLCBjZWxsZSBvZyBsaW5qZXJlZGlnZXJpbmciLCJsb2NhbGUiOiJuYiIsImxheW91dCI6eyJ3aWR0aCI6MTI5OCwiaGVpZ2h0Ijo2MDYsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyNTAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMjQ0OTkyMjk1ODM5NzUzNDYsInkiOjAuMjE2MTcxNjE3MTYxNzE2MTgsIngyIjowLjk1MTQ2Mzc5MDQ0Njg0MTMsInkyIjowLjM3MTI4NzEyODcxMjg3MTIzLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1OTE2Nzk1MDY5MzM3NDUsInkiOjAuMjE2MTcxNjE3MTYxNzE2MTgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjI0NTc2MjcxMTg2NDQwNjgsInkiOjAuNDE3NDkxNzQ5MTc0OTE3NSwieDIiOjAuOTUwNjkzMzc0NDIyMTg3OSwieTIiOjAuNzU1Nzc1NTc3NTU3NzU1OCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTgzOTc1MzQ2Njg3MjExLCJ5IjowLjQxNzQ5MTc0OTE3NDkxNzUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3Zlcml0YWJhbmktMDQucG5nIiwibmIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTA0LW5iLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-04-nb.png" alt="Search in table, Cell and line editing" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Søk i tabellen">Velg tabell, kolonne og verdien som skal søkes og trykke på Ara.</Card>
+  <Card title="2. Cell og linje arrangement">Click Rediger for cellen for enkeltområdet; for hele registreringen.</Card>
+</CardGroup>
+
+**Tabell**, **kolonne** og **Data å søke** Fyll og fyll feltene **Søk** Trykk på knappen. For eksempel `userslist` tabell `subname` kolonne `Deniz` Søk etter: **Alle kolonner**gjør søk uten begrensning med ett domene. **Fjern**Fjerner søkestørrelse.
+
+Klikk på cellen for å endre enkeltverdien. For å åpne områdene i linjen sammen **Rediger** Bruk knappen. Linjearrangement og slettealternativer presenteres i tabeller med primær nøkkel for å definere registrering.
+
+### Lagre celleendring
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-05-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTA1LW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wNS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJOeSB2ZXJkaSB0YXMgdGlsIHNtYWtlbiBmw7hyc3QiLCJsb2NhbGUiOiJuYiIsImxheW91dCI6eyJ3aWR0aCI6ODk4LCJoZWlnaHQiOjIzNywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6ODUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA1MTIyNDk0NDMyMDcxMjY5NCwieSI6MC4zOTI0MDUwNjMyOTExMzkyLCJ4MiI6MC45NDg3NzUwNTU2NzkyODczLCJ5MiI6MC41NzgwNTkwNzE3Mjk5NTc5LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1OTkxMDkxMzE0MDMxMTksInkiOjAuMzkyNDA1MDYzMjkxMTM5MiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuODYzMDI4OTUzMjI5Mzk4NywieSI6MC41NzgwNTkwNzE3Mjk5NTc5LCJ4MiI6MC45NDg3NzUwNTU2NzkyODczLCJ5MiI6MC43MzgzOTY2MjQ0NzI1NzM4LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1OTkxMDkxMzE0MDMxMTksInkiOjAuNTc4MDU5MDcxNzI5OTU3OSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wNS5wbmciLCJuYiI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3Zlcml0YWJhbmktMDUtbmIucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-05-nb.png" alt="New value is taken to the taste first" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Ny verdi">Dette vinduet regulerer verdien av den valgte kolonnen.</Card>
+  <Card title="2. For det første tatt i smaken">Den legger til endring i listen over de som venter på å bekrefte cellen.</Card>
+</CardGroup>
+
+Kryss av for kolonnen og tabellen på overskriften, skriv ny verdi og **Bruk** Trykk på knappen. Hvis kolonnen støtter **NULL** Du kan velge; tom tekst med NULL er forskjellige verdier. Lukkede områder for å redigere som primærnøkkel eller dobbeltdata leses bare.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-06-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTA2LW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wNi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJWZW50ZW9yZG5pbmdlciIsImxvY2FsZSI6Im5iIiwibGF5b3V0Ijp7IndpZHRoIjoxMjk4LCJoZWlnaHQiOjY4NSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTI1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4yNDQ5OTIyOTU4Mzk3NTM0NiwieSI6MC43OTQxNjA1ODM5NDE2MDU4LCJ4MiI6MC45NTE0NjM3OTA0NDY4NDEzLCJ5MiI6MC44ODkwNTEwOTQ4OTA1MTA5LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1OTE2Nzk1MDY5MzM3NDUsInkiOjAuNzk0MTYwNTgzOTQxNjA1OCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wNi5wbmciLCJuYiI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3Zlcml0YWJhbmktMDYtbmIucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-06-nb.png" alt="Waiting arrangements" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Venteordninger">Authors å lagre endringer; Avbryt utkast til endringer.</Card>
+</CardGroup>
+
+**Bruk** Etter prosessen legges endringene til i feltet. For å skrive til databasen **Lagre endringer** Trykk på knappen. **Dum**fjerner avventende ordninger. Så du kan forberede flere celler og lagre dem sammen i det siste trinnet.
+
+## Les strukturfanen
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-07-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTA3LW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wNy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJLb2xvbm5lc3RydWt0dXIsIEJ5Z2cgU1FMIiwibG9jYWxlIjoibmIiLCJsYXlvdXQiOnsid2lkdGgiOjEyOTgsImhlaWdodCI6NjE5LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjI1NjU0ODUzNjIwOTU1MzE1LCJ5IjowLjI4NTk0NTA3MjY5Nzg5OTgsIngyIjowLjYzNzkwNDQ2ODQxMjk0MywieTIiOjAuODczOTkwMzA2OTQ2Njg4MiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC42NDU2MDg2Mjg2NTk0NzYxLCJ5IjowLjI4NTk0NTA3MjY5Nzg5OTgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjY3OTUwNjkzMzc0NDIyMTksInkiOjAuNTQxMTk1NDc2NTc1MTIxMSwieDIiOjAuOTM5OTA3NTUwMDc3MDQxNiwieTIiOjAuODAyOTA3OTE1OTkzNTM4LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0NzYxMTcxMDMyMzU3NDcsInkiOjAuNTQxMTk1NDc2NTc1MTIxMSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wNy5wbmciLCJuYiI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3Zlcml0YWJhbmktMDctbmIucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-07-nb.png" alt="Column structure, Building SQL" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Kolonnestruktur">Type, Les NULL, nøkkel, standardverdi og AUTO Informasjon.</Card>
+  <Card title="2. Skape SQL">Sjekk den aktuelle CREATE TABLE Definisjon av tabellen.</Card>
+</CardGroup>
+
+Kolonnenavnene, datatypene, NULL aksept, brytere og standardverdier i den valgte tabellen finnes her. **Hjem** primærbryter, **Hjem** unik bryter; **auto_increment** indikerer automatisk økt verdi.
+
+Indekser og **CREATE TABLE** Vis definisjonen. Dette tekstfeltet viser gjeldende struktur i tabellen; spørringskjøringsverktøyet er ikke.
+
+## Legg til ny linje
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-08-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTA4LW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wOC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJMYWdyZSBueSBsaW5qZSwgc2tqZW1hIGkgaGVuaG9sZCB0aWwga29sb25uZXIiLCJsb2NhbGUiOiJuYiIsImxheW91dCI6eyJ3aWR0aCI6MTI5OCwiaGVpZ2h0IjoxMDA4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjg5MTM3MTM0MDUyMzg4MjksInkiOjAuMTQ0ODQxMjY5ODQxMjY5ODUsIngyIjowLjkzOTkwNzU1MDA3NzA0MTYsInkyIjowLjE3NTU5NTIzODA5NTIzODA4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0NzYxMTcxMDMyMzU3NDcsInkiOjAuMTQ0ODQxMjY5ODQxMjY5ODUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjI1NjU0ODUzNjIwOTU1MzE1LCJ5IjowLjE5MTQ2ODI1Mzk2ODI1Mzk4LCJ4MiI6MC45Mzk5MDc1NTAwNzcwNDE2LCJ5MiI6MC45MDk3MjIyMjIyMjIyMjIyLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0NzYxMTcxMDMyMzU3NDcsInkiOjAuMTkxNDY4MjUzOTY4MjUzOTgsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3Zlcml0YWJhbmktMDgucG5nIiwibmIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTA4LW5iLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-08-nb.png" alt="Save new line, form according to columns" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Lagre ny linje">Etter å ha sjekket tabellen og verdiene, bruk Save.</Card>
+  <Card title="2. skjema i henhold til kolonner">La oss la AUTO plass tom; du kan velge NULL i de relevante søylene.</Card>
+</CardGroup>
+
+**Legg til** Gå til fanen. Fyll ut feltene i samsvar med informasjonen fra siden. Automatisk å bli produsert **Hjem** La ID-området være tomt. Kryss av for alternativet på den passende kolonnen du vil bruke NULL. Sjekk tabell og verdier **Lagre** Trykk på knappen.
+
+<div id="yedekleme-ve-geri-yukleme" />
+
+## Få sikkerhetskopi og gjenoppretting
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-09-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTA5LW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wOS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJWZWxnIHRhYmVsbGVyLCBnamVub3BwcmV0dCBzaWtrZXJoZXRza29waWVyaW5nIiwibG9jYWxlIjoibmIiLCJsYXlvdXQiOnsid2lkdGgiOjEyOTgsImhlaWdodCI6NjE4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjI1NjU0ODUzNjIwOTU1MzE1LCJ5IjowLjMwMDk3MDg3Mzc4NjQwNzc0LCJ4MiI6MC41Nzc4MTIwMTg0ODk5ODQ2LCJ5MiI6MC42NTA0ODU0MzY4OTMyMDM5LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjU4NTUxNjE3ODczNjUxNzcsInkiOjAuMzAwOTcwODczNzg2NDA3NzQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjYwNzg1ODI0MzQ1MTQ2MzgsInkiOjAuMjExOTc0MTEwMDMyMzYyNDcsIngyIjowLjk1MjIzNDIwNjQ3MTQ5NDYsInkyIjowLjk1NzkyODgwMjU4ODk5NjcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU5OTM4MzY2NzE4MDI3NywieSI6MC4yMTE5NzQxMTAwMzIzNjI0NywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wOS5wbmciLCJuYiI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3Zlcml0YWJhbmktMDktbmIucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-09-nb.png" alt="Select tables, restore backup the backup" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Velg tabeller">Eksporter struktur og data fra valgte tabeller som JSON.</Card>
+  <Card title="2. Gjenopprett sikkerhetskopi">Velg Zonely JSON fil eller lim inn JSON innhold.</Card>
+</CardGroup>
+
+**Spare**-fanen **Eksporter JSON** Sjekk tabeller i delen. **struktur**table definisjon; **Data**ads linjer til nivå. Hold Dataalternativet åpent hvis du vil få logger.
+
+**Rader per tabell** Kontroller grensen. Standard **10000** verdi tillater ikke at alle poster mottas i store tabeller. Bestem og identifisere omfanget **Last ned** Hent JSON Fil med.
+
+For å gjenopprette **Importer JSON** I delen velger du filen av Zonely sikkerhetskopi eller lim inn JSON-teksten.
+
+| Opsjon | Effekt |
+| --- | --- |
+| missing table | Create tables that are not available from the definitions in the backup. |
+| Clean first | Removes existing lines in the target before importing. |
+| Add line | The records in the backup add to the target table. |
+
+**Last opp** Sjekk målet og preferansene i den innsendte godkjenningen. Først fjerner de eksisterende dataene; få gjeldende sikkerhetskopi før gjenoppretting. Koble til de samme dataene fra rengjøring kan også føre til viktige konflikter.
+
+## Bruk tabelloperasjoner
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-10-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTEwLW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0xMC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJWZWRsaWtlaG9sZCBvZyBzbGV0dGluZyIsImxvY2FsZSI6Im5iIiwibGF5b3V0Ijp7IndpZHRoIjoxMjk4LCJoZWlnaHQiOjYzNCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTI1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4yNDQ5OTIyOTU4Mzk3NTM0NiwieSI6MC4yMDY2MjQ2MDU2NzgyMzM0MywieDIiOjAuOTUxNDYzNzkwNDQ2ODQxMywieTIiOjAuNzYwMjUyMzY1OTMwNTk5NCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTkxNjc5NTA2OTMzNzQ1LCJ5IjowLjIwNjYyNDYwNTY3ODIzMzQzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTEwLnBuZyIsIm5iIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0xMC1uYi5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-10-nb.png" alt="Maintenance and deletion" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+<Card title="1. Vedlikehold og sletting">CHECK, ANALYZE, OPTIMIZE og REPAIR er vedlikeholdsoperasjoner; å trunkere og slette er separate operasjoner.</Card>
+</CardGroup>
+
+**Transaksjoner** Fanen fungerer på den valgte tabellen til venstre. **CHECK** revisjon, **ANALYZE** statistikkanalyse, **OPTIMIZED** forbedring, **REPAIR** hvis den støttes, er det nødvendig å reparere i motorene. Les resultatet i samme avsnitt.
+
+**cum**removes linjer i tabellen. **Slett tabell**remove strukturen. Sjekk tabellnavn og sikkerhetskopi i godkjenning av disse prosessene.
+
+## Vis transaksjonsregistrering
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-11-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTExLW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0xMS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJGw7hsZyBwcm9zZXNzZW4gdGlsYmFrZSIsImxvY2FsZSI6Im5iIiwibGF5b3V0Ijp7IndpZHRoIjoxMjk4LCJoZWlnaHQiOjQwMSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTI1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4yNDU3NjI3MTE4NjQ0MDY4LCJ5IjowLjQ0MTM5NjUwODcyODE3OTU0LCJ4MiI6MC45NTA2OTMzNzQ0MjIxODc5LCJ5MiI6MC44NDAzOTkwMDI0OTM3NjU1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1ODM5NzUzNDY2ODcyMTEsInkiOjAuNDQxMzk2NTA4NzI4MTc5NTQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3Zlcml0YWJhbmktMTEucG5nIiwibmIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTExLW5iLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-11-nb.png" alt="Follow the process back" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Følg prosessen tilbake">Les handling, måltabell, SQLIP og datoområder sammen.</Card>
+</CardGroup>
+
+**Opptak** Les handlingen, mål, SQL, IP og datoinformasjon på fanen. **Oppdater** Få listen igjen med den. Match måltabellen og tiden mens du undersøker en viss endring. For andre forvaltningsoppføringer [Fortid](/nb/guides/activity-logs) Se guide.

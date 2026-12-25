@@ -1,0 +1,70 @@
+---
+title: "iyzico"
+description: "API anahtarlarını, test veya canlı ortamı ve ödeme bildirimlerini ayarlayın."
+icon: "/images/doc-icons/odemeler--iyzico.png"
+---
+
+<img src="/images/doc-icons/odemeler--iyzico.png" alt="iyzico logosu" width="56" height="56" style={{borderRadius: "12px"}} />
+
+API anahtarlarını, test veya canlı ortamı ve ödeme bildirimlerini ayarlayın.
+
+## Sağlayıcı bilgilerini alın
+
+iyzico satıcı panelinde **Ayarlar → Firma Ayarları** bölümündeki API bilgilerini açın. **API Key** ve **Secret Key** değerlerini aynı hesaptan alın.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-iyzico-1.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItaXl6aWNvLTEucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItaXl6aWNvLTEtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQVBJIEFuYWh0YXLEsSAoQVBJIEtleSksIEfDvHZlbmxpayBBbmFodGFyxLEgKFNlY3JldCBLZXkpIiwibG9jYWxlIjoidHIiLCJsYXlvdXQiOnsid2lkdGgiOjEzMjgsImhlaWdodCI6NDM1LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjgwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0NzQzOTc1OTAzNjE0NDYyLCJ5IjowLjMwODA0NTk3NzAxMTQ5NDMsIngyIjowLjk1MjU2MDI0MDk2Mzg1NTQsInkyIjowLjQ3MzU2MzIxODM5MDgwNDYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYwMDkwMzYxNDQ1NzgzMSwieSI6MC4zMDgwNDU5NzcwMTE0OTQzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDc0Mzk3NTkwMzYxNDQ2MiwieSI6MC41MTQ5NDI1Mjg3MzU2MzIyLCJ4MiI6MC45NTI1NjAyNDA5NjM4NTU0LCJ5MiI6MC42ODA0NTk3NzAxMTQ5NDI1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2MDA5MDM2MTQ0NTc4MzEsInkiOjAuNTE0OTQyNTI4NzM1NjMyMiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-iyzico-1.png" alt="API Anahtarı (API Key), Güvenlik Anahtarı (Secret Key)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. API Anahtarı (API Key)">Mağazanızın iyzico üzerindeki genel kimlik anahtarını kopyalayın.</Card>
+  <Card title="2. Güvenlik Anahtarı (Secret Key)">Ödeme ve bakiye işlemlerini şifreleyen gizli anahtarı kopyalayarak Zonely paneline aktarın.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-iyzico-2.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItaXl6aWNvLTIucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItaXl6aWNvLTItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoiw5ZkZW1lIEJpbGRpcmltbGVyaW5pIEHDpywgxLDFn3llcmkgQmlsZGlyaW1sZXJpIFVSTCwgS2F5ZGV0IiwibG9jYWxlIjoidHIiLCJsYXlvdXQiOnsid2lkdGgiOjEzMjgsImhlaWdodCI6MzU2LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjgwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0NzQzOTc1OTAzNjE0NDU4LCJ5IjowLjM3NzEwNjc0MTU3MzAzMzcsIngyIjowLjk1MjU2MDI0MDk2Mzg1NTQsInkyIjowLjQ0NDUyMjQ3MTkxMDExMjM1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2MDA5MDM2MTQ0NTc4MzEsInkiOjAuMzc3MTA2NzQxNTczMDMzNywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ3NDM5NzU5MDM2MTQ0NTgsInkiOjAuNTAwNzAyMjQ3MTkxMDExMiwieDIiOjAuOTUyNTYwMjQwOTYzODU1NCwieTIiOjAuNjgwNDc3NTI4MDg5ODg3NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjAwOTAzNjE0NDU3ODMxLCJ5IjowLjUwMDcwMjI0NzE5MTAxMTIsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0NzQzOTc1OTAzNjE0NDU4LCJ5IjowLjczNjY1NzMwMzM3MDc4NjUsIngyIjowLjExNzQ4MTY0NTMzMTMyNTMsInkyIjowLjgzNDk3MTkxMDExMjM1OTYsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMTI1MDExNzY1ODEzMjUzMDIsInkiOjAuNzM2NjU3MzAzMzcwNzg2NSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-iyzico-2.png" alt="Ödeme Bildirimlerini Aç, İşyeri Bildirimleri URL, Kaydet" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Ödeme Bildirimlerini Aç">Ödeme sonuçlarının sunucunuza iletilmesi için bildirimi aktif duruma getirin.</Card>
+  <Card title="2. İşyeri Bildirimleri URL">Zonely kaydınızdaki Callback URL adresinin tamamını girin.</Card>
+  <Card title="3. Kaydet">Değişiklikleri uygulamak için Kaydet butonuna tıklayın.</Card>
+</CardGroup>
+
+## Zonely kaydını hazırlayın
+
+Yönetim panelinde **Mağaza → Ödeme Yöntemleri** bölümünü açın. **Ödeme Yöntemi Ekle** ile yeni kayıt hazırlayın; **Başlık** alanına kullanıcıya gösterilecek adı yazın. Altyapı listesinden **Iyzico** seçin.
+
+| Zonely alanı | Girilecek bilgi |
+| --- | --- |
+| **API Anahtarı** | iyzico API Key. |
+| **Gizli Anahtar** | iyzico Secret Key / Güvenlik Anahtarı. |
+| **Temel URL** | Canlı hesap için api.iyzipay.com; sandbox hesabı için sandbox-api.iyzipay.com seçeneği. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-iyzico.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWl5emljby5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktaXl6aWNvLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkFQSSBBbmFodGFyxLEsIEdpemxpIEFuYWh0YXIsIFRlbWVsIFVSTCIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6MjA4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMTM5NDIzMDc2OTIzMDc2OTMsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjM0MTM0NjE1Mzg0NjE1Mzg1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMTM5NDIzMDc2OTIzMDc2OTMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjM5OTAzODQ2MTUzODQ2MTU2LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC42MDA5NjE1Mzg0NjE1Mzg0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMzk5MDM4NDYxNTM4NDYxNTYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjY1ODY1Mzg0NjE1Mzg0NjEsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjg2MDU3NjkyMzA3NjkyMzEsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC42NTg2NTM4NDYxNTM4NDYxLCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-iyzico.png" alt="API Anahtarı, Gizli Anahtar, Temel URL" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. API Anahtarı">Aynı sağlayıcı hesabındaki API Anahtarı bilgisini girin.</Card>
+  <Card title="2. Gizli Anahtar">Aynı sağlayıcı hesabındaki Gizli Anahtar bilgisini girin.</Card>
+  <Card title="3. Temel URL">Aynı sağlayıcı hesabındaki Temel URL bilgisini girin.</Card>
+</CardGroup>
+
+## Bildirim adresini bağlayın
+
+Kaydı sakladıktan sonra **Düzenle** ile yeniden açın. **Callback URL** satırındaki kopyalama düğmesiyle bu kayda ait tam adresi alın. Sağlayıcıdaki bildirim alanına, sorgu parametreleri dahil, bu adresi aktarın.
+
+iyzico panelinde ödeme bildirimlerini açın. **İşyeri Bildirimleri URL** alanına Zonely kaydının tam Callback URL değerini aktarın ve değişikliği kaydedin.
+
+## İşlemi takip edin
+
+Ödemeyi **Mağaza → Ödemeler** bölümünden açın. Sağlayıcının işlem numarasını, tutarı ve ödeme durumunu ilgili kayıtla karşılaştırın. Bakiye yüklenmesi ile ürün teslimi ayrı kayıtlardan izlenir.
+
+[iyzico kaynağı](https://docs.iyzico.com/) · [Ödeme kayıtları ve geçmiş](/guides/payment-gateways) · [Ödeme yöntemleri](/payments/overview)

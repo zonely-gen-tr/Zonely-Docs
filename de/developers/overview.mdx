@@ -1,0 +1,36 @@
+---
+title: "Zonen-API"
+description: "Verwenden Sie GET- und POST-Operationen, die mit Ihrem API-Schlüssel auf dem Panel verfügbar sind."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+Insgesamt auf dieser Referenz **507 API Betrieb** Verfügbar: **137 GET**, **370 POST**.
+
+
+## Post · Erstellen Sie ein Produkt
+
+```bash
+curl --request POST \
+  "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsAddController" \
+  --header "X-API-Key: $ZONELY_API_KEY" \
+  --form "name=Starterpaket" \
+  --form "categoryIDs=1" \
+  --form "details=Paketbeschreibung" \
+  --form "price=149" \
+  --form "image=@product.png"
+```
+
+`example.com` Geben Sie stattdessen Ihre Website-Adresse ein. `ZONELY_API_KEY`Die API Wechsel vom Management Panel. Produktbereiche [Produkte herstellen](/de/developers/operations/create-products) Ort.
+
+## GET · Liste der Produkte
+
+```bash
+curl "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsListController&start=0&length=10" \
+  --header "X-API-Key: $ZONELY_API_KEY"
+```
+
+## Senden Sie Anfrage
+
+Ihre API-Schlüssel auf dem Panel ist in den bestehenden Handelsadressen gültig. Request Header `X-API-Key` hinzufügen; an der Adresse `main` und `container` Holen Sie sich die Werte aus der Referenz. Senden Sie den Körper in JSON oder Formularformat, das es zeigt.
+
+[API Switch](/de/developers/api-switch) · [Alle Transaktionen](/de/developers/api-operations) · [Antragsproben](/de/developers/request-samples)

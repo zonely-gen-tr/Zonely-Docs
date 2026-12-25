@@ -1,0 +1,91 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Durumu kontrol et",
+    "version": "1.0",
+    "description": "Durumu kontrol et işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "MailsGame_MailGameVerifyController_POST",
+        "summary": "Durumu kontrol et",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "MailsGame"
+              ],
+              "default": "MailsGame"
+            },
+            "example": "MailsGame"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "MailGameVerifyController"
+              ],
+              "default": "MailGameVerifyController"
+            },
+            "example": "MailGameVerifyController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "description": "E-posta adresi."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=MailsGame&container=MailGameVerifyController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --header \"Content-Type: application/x-www-form-urlencoded\" \\\n  --data-urlencode 'email=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

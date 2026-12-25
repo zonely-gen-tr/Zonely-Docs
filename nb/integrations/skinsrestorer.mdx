@@ -1,0 +1,56 @@
+---
+title: "Skinnetrestor"
+description: "Forbered felles MySQL-butikk og tilpassede skinn for spillervisninger."
+icon: "/images/doc-icons/baglantilar--skinsrestorer.svg"
+---
+
+SkinsRestor administrerer spillervisninger. Koble til det samme MySQL informasjon og tabellprefiks for å bruke felles hudbutikk på flere servere.
+
+<Note>
+**Zonely Database Compliance:** SkinsRestors databasediagram er skreddersydd spesielt med Zonely; takket være ekstra kolonner lagt til i ordningen, fungerer systemet mye mer optimalisert og ytelse. UUID kamper opprettes automatisk via den registrerte brukerkontoen på nettstedet.
+</Note>
+
+## Installer plattformpakke
+
+[SkinsRestor fra innlegg](https://github.com/SkinsRestorer/SkinsRestorer/releases) Få pakken som passer din egen plattform. JAR i Papir/Spigot installasjon **plugs/** Legg i mappen. Proxy nettverk [installasjonstrinn](https://skinsrestorer.net/docs/installation) Bruk begge proxy på backend-utformingen.
+
+## Velg den felles databasen
+
+Zonely panel **Innstillinger → Database** åpner delen. Få adresse, port, navn og tilgangsinformasjon i din egen database. **Integrasjonsbyggere → SkinsRestore** åpner delen. **15.12.6** Lagringstype i konfigurasjonen **database.type** valgt av feltet.
+
+<div className="zn-developer-code">
+
+```yaml title="SkinnRestor 15.12.6 · relevant seksjon"
+database:
+  type: MYSQL
+  host: 'db.example.com'
+  port: 3306
+  database: 'zonely'
+  username: 'zonely_game'
+  password: 'DATABASE_PASSWORD'
+  tablePrefix: 'zonely_'
+```
+
+</div>
+
+**Tabellprefiks: sonely** Match verdien med den felles tilkoblingen. Basert på domenenavn i filen som den oppretter hvis du bruker en annen versjon. Start om og omstart; også bære eksisterende hudoppføringer på overgangen til ulike typer lagring.
+
+## Legg til egendefinert utseende
+
+Du kan opprette en hud som heter direkte med din egen visuelle adresse som tilbyr PNG:
+
+<div className="zn-developer-code">
+
+```text title="Eksempel på autorisert server- eller proxykonsoll"
+sr createcustom lobi "https://siteadresin.example/skins/lobi.png" classic
+```
+
+</div>
+
+Endre adressen i prøven med din egen PNG-lenke. Actor **/skin set lobi** med registrert visning kan du velge. Gjør prosessen på nettverksinstallasjonen via proxy som administrerer hudbutikken.
+
+## Hvis utseendet ikke endres
+
+Sjekk plattformpakke og lagringsforbindelse først. Sammenlign hudnavn, direkte PNG adresse og felles tabellprefiks. Merk at MySQL Registrering kan være annerledes med fillagring.
+
+[Oppbevaringsinnstillinger](https://skinsrestorer.net/docs/configuration/database) · [Spesialskinn](https://skinsrestorer.net/docs/features/custom-skins) · [Tilkoblinger og verktøy](/nb/integrations/overview)

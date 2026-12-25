@@ -1,0 +1,114 @@
+---
+title: "Konvertering"
+description: "Overfør dataene dine fra støttede kilder; forberede ressurstilkobling og overføringsretning."
+icon: "/images/doc-icons/rehberler--veri-tasima.svg"
+---
+
+## Før du overfører et eksisterende nettsted
+
+Sikkerhetskopier både kilden og destinasjonen. Test import på en tom database. Sammenlign konto, produkt- og ordretall. Sjekk produktet, kategorien og kontoen relasjoner på prøvelisten.
+
+Bruk prøvelistene for tester og skjermbilder. Behold databaseeksporten og midlertidige importfiler utenfor offentlige mapper.
+
+## Oppbevar overføring og import av medlemmer
+
+Velg en arbeidsflyt per kilde. Hvis du vil flytte kontoer alene, følg medlemmenes del i pakken. Det utelukker produkter, bestillinger, passord og tillatelser. Kredittoverføring er av som standard.
+
+Hvis du vil overføre lagrene, trekk ut arkivet i en privat mappe. Følg kommandoene for eksport og forberedelse til kilden din i pakkeveiledningen. Anmeld manglende bilder, hoppet over poster og produktkartlegginger.
+
+`zonely-migration.zip` · `README.txt` · `bundle/manifest.json`
+
+Sjekk målet først. Denne kommandoen rapporterer resultat uten å sette inn databaseradene og opprette et lokalt kontrollpunkt. Gjenta sjekken etter endring av kartlegginger.
+
+`php zonely.php check-site`
+
+Kontroller sikkerhetskopiene og legg destinasjonen i vedlikeholdsmodus. Bekreft kilden, målet og tallen før du kjører import én gang. Se gjennom innstillingene for levering av rapporter og produkter. Planlegg passordsettelser for importerte kontoer.
+
+`php zonely.php import-site`
+
+**Innstillinger → Konverter** fra skjermen **Data i støttede ressurser** Du kan overføre til Zonely. Databasetilkoblingen eller filoverføringen brukes i henhold til type kilde. Før du starter, ta kildedataene og eksisterende Zonely installasjonssikkerhetskopi.
+
+## Velg kilden og overføringsretning
+
+**Programvaretype** Velg den støttede kilden fra listen. Fyll ut verten, porten, brukeren, passordet og databasenavnet i overføringen fra databasen. Forbered filen som din valgte metode i filoverføring støtter.
+
+Kildelenken er informasjonen om den gamle installasjonen som skal mottas av dataene. Kontroller at riktig kilde er tilgjengelig for ditt valg og tilkobling.
+
+## Start overføring
+
+Etter å ha fullført informasjonen **Start transaksjon** Bruk knappen. Sjekk resultatvarslingen og overførte poster. Velging av filer eller fylle skjemaet starter ikke selveksplosiv.
+
+## Støttede ressurser og detaljerte trinn
+
+<Accordion title="Støttet webprogramvare">
+
+## Skriv inn LeaderOS-kilde
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-01-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMS1uYi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAxLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IldlbGRpbmcgcHJvZ3JhbXZhcmUsIFdlbGRpbmcgdGlsa29ibGluZyIsImxvY2FsZSI6Im5iIiwibGF5b3V0Ijp7IndpZHRoIjoxMTQ4LCJoZWlnaHQiOjc1NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTEwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wODM2MjM2OTMzNzk3OTA5NSwieSI6MC4yNjY1NzgyNDkzMzY4NywieDIiOjAuOTE2Mzc2MzA2NjIwMjA5MSwieTIiOjAuMzI0OTMzNjg3MDAyNjUyNSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MjUwODcxMDgwMTM5MzcyLCJ5IjowLjI2NjU3ODI0OTMzNjg3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNjM1ODg4NTAxNzQyMTYwMywieSI6MC4zODcyNjc5MDQ1MDkyODM4MywieDIiOjAuOTM2NDExMTQ5ODI1Nzg0LCJ5MiI6MC43OTQ0Mjk3MDgyMjI4MTE3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0NTEyMTk1MTIxOTUxMjEsInkiOjAuMzg3MjY3OTA0NTA5MjgzODMsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAxLnBuZyIsIm5iIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaS10YXNpbWEtMDEtbmIucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-01-nb.png" alt="Welding software, Welding connection" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Svejse programvare">Velg LeaderOS eller Minexon; tilkoblingen er gjort på databasen til gammel programvare.</Card>
+  <Card title="2. Svelting tilkobling">Enter Host, port, bruker, passord og databasenavn.Z</Card>
+</CardGroup>
+
+**Programvaretype** i feltet **LederOS** Velg. Fyll verten, porten, brukeren, passordet og databasenavnet med lenkeinformasjonen til den gamle programvaren. Dette er kildelenken til data som skal mottas. Kontroller at vert og port er tilgjengelige fra denne serveren.
+
+Etter å ha verifisert kilden **Start transaksjon** Bruk knappen. Les rotasjonsresultatet; det viser ikke at overføringen er fullført, som er fylt med skjemaet alene.
+
+## Skriv inn Minexon-kilde
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-02-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMi1uYi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAyLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Ik1pbmV4b24gb3ZlcmbDuHJpbmciLCJsb2NhbGUiOiJuYiIsImxheW91dCI6eyJ3aWR0aCI6MTE0OCwiaGVpZ2h0Ijo3NTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDgzNjIzNjkzMzc5NzkwOTUsInkiOjAuMjY2NTc4MjQ5MzM2ODcsIngyIjowLjkxNjM3NjMwNjYyMDIwOTEsInkyIjowLjMyNDkzMzY4NzAwMjY1MjUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTI1MDg3MTA4MDEzOTM3MiwieSI6MC4yNjY1NzgyNDkzMzY4NywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaS10YXNpbWEtMDIucG5nIiwibmIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMi1uYi5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-02-nb.png" alt="Minexon transfer" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Minexon overføring">Fill de samme tilkoblingsområdene for Minexon-databasen.Z</Card>
+</CardGroup>
+
+**Minexon** De samme tilkoblingsområdene brukes til å sveise når du velger. Skriv inn informasjonen i den gamle databasen; sjekk igjen riktig programvare og riktig database er valgt før prosessen.
+
+</Accordion>
+
+<Accordion title="Støttede kontofiler og overføringsveiledninger">
+
+## Importer AuthMe-fil
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-03-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMy1uYi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAzLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkF1dGhNZSBTUUxpdGUtZmlsLCBJbm5lbmTDuHJzIG92ZXJmw7hyaW5nIHN0YXJ0IiwibG9jYWxlIjoibmIiLCJsYXlvdXQiOnsid2lkdGgiOjExNDgsImhlaWdodCI6NTkwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA4MzYyMzY5MzM3OTc5MDk1LCJ5IjowLjU4MzA1MDg0NzQ1NzYyNzEsIngyIjowLjkxNjM3NjMwNjYyMDIwOTEsInkyIjowLjY1NzYyNzExODY0NDA2NzgsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTI1MDg3MTA4MDEzOTM3MiwieSI6MC41ODMwNTA4NDc0NTc2MjcxLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC44MDU3NDkxMjg5MTk4NjA2LCJ5IjowLjc4ODEzNTU5MzIyMDMzOSwieDIiOjAuOTM2NDExMTQ5ODI1Nzg0LCJ5MiI6MC44NTI1NDIzNzI4ODEzNTU4LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0NTEyMTk1MTIxOTUxMjEsInkiOjAuNzg4MTM1NTkzMjIwMzM5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMy5wbmciLCJuYiI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAzLW5iLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-03-nb.png" alt="AuthMe SQLite file, In-house transfer start" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. AuthMe SQLite-fil">Velg AuthMe .db-fil som er tilgjengelig; MySQL-domener er i nærheten i denne modusen.</Card>
+  <Card title="2. Innenhus overføring start">Transfer i med filvalg er separate trinn.</Card>
+</CardGroup>
+
+**AuthMe .db (Import)** Åpne alternativet. MySQL Områdene er stengt og filvalget vises. Velg AuthMe SQLite-fil som er tilgjengelig; støtte utvidingar **.db, .sqlite, .sqlite3** og **.db3** er i form. Ikke installer SQL Tekstsikkerhetskopi i dette feltet.
+
+**Velg fil** forbereder kun fil. Overfør **Start transaksjon** Start med knappen og sjekk resultatvarsel.
+
+## Eksporter AuthMe-fil
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-04-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wNC1uYi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTA0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Ik9wcHJldHQgQXV0aE1lIC5kYiwgRmlsZ2VuZXJhc2pvbiIsImxvY2FsZSI6Im5iIiwibGF5b3V0Ijp7IndpZHRoIjoxMDk4LCJoZWlnaHQiOjQyMywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTA1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wODc0MzE2OTM5ODkwNzEwNCwieSI6MC40NzUxNzczMDQ5NjQ1MzksIngyIjowLjkxMjU2ODMwNjAxMDkyOSwieTIiOjAuNTc5MTk2MjE3NDk0MDg5OCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MjE2NzU3NzQxMzQ3OTA1LCJ5IjowLjQ3NTE3NzMwNDk2NDUzOSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNzk2OTAzNDYwODM3ODg3MSwieSI6MC43MDQ0OTE3MjU3NjgzMjE1LCJ4MiI6MC45MzM1MTU0ODI2OTU4MTA1LCJ5MiI6MC43OTQzMjYyNDExMzQ3NTE4LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0MjYyMjk1MDgxOTY3MjIsInkiOjAuNzA0NDkxNzI1NzY4MzIxNSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaS10YXNpbWEtMDQucG5nIiwibmIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wNC1uYi5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-04-nb.png" alt="Create AuthMe .db, File generation" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Opprett AuthMe .db">Velg retningen på filgenerasjonen for AuthMe fra Zonely.</Card>
+  <Card title="2. Filgenerasjon">Last ned området åpnes når prosessen er vellykket.</Card>
+</CardGroup>
+
+**Opprett AuthMe .db (eksport)** Åpne og åpne alternativet **Start transaksjon** Trykk på knappen. Få filen fra det vellykkede resultat-i-ett nedlastingsområdet; sjekk den overførte registreringsinformasjonen.
+
+Plasser filen som genereres på den tilsvarende plasseringen i AuthMe-installasjonen. For tilkobling og domenekartlegging [AuthMe](/nb/integrations/authme)for sikkerhetskopi [Database](/nb/guides/database#yedekleme-ve-geri-yukleme) Bruk guiden.
+
+</Accordion>

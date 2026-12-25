@@ -1,0 +1,51 @@
+---
+title: "ZonelyCoreRust"
+description: "Csatlakoztassa a Rust script-et a webhely címéhez, API kulcshoz és kiszolgáló tokához."
+icon: "/images/doc-icons/baglantilar--rust.svg"
+---
+
+ZonelyCoreRust futtatja a bolt parancsait a Rust szerveren húzza őket az oldalról. Minden játék szerver tulajdonosa **Szerver Token** értékekkel elválasztva.
+
+## Telepítsd a plugint
+
+Másolja a [ZonelyCoreRust.cs](https://github.com/zonely-gen-tr/ZonelyCoreRust) fájlt az uMod/Oxide szerver **oxide/plugins/** mappájába. Az első betöltéskor létrejön az **oxide/config/ZonelyCoreRust.json** fájl.
+
+## Match oldal és kapcsolók
+
+<div className="zn-developer-code">
+
+```json title="ZonelyCoreRust.json · releváns mezők"
+{
+  "Website URL (e.g. https://example.com)": "https://example.com",
+  "API Key (shared with website)": "YOUR_RUST_API_KEY",
+  "Server Token (unique per Rust server)": "UNIQUE_SERVER_TOKEN"
+}
+```
+
+</div>
+
+**Honlap URL** Az Ön weboldala: HTTPS gyökerek. **API Kulcs**A telek közös értéke a Rozs API konfiguráció. **Szerver Token**Ez a Rust szerver token. A hosszú tartománynevek védelme a létrehozott fájlban.
+
+## Készítsd elő a panel rekordot
+
+Irányító testület **Tárolás → Szolgáltatások** Megnyitja a részt. Új kiszolgáló hozzáadása vagy a megfelelő rekord szerkesztése. **ZonelyCoreRust** Válassz! **Szerver Token** Adja meg a kiszolgáló jelszavát a pluginon. Adja meg minden egyes külön jelszót, ha több Rust szervert használ.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-rust-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1ydXN0LWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcnVzdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTemVydmVyIFRva2VuIiwibG9jYWxlIjoiaHUiLCJsYXlvdXQiOnsid2lkdGgiOjc3MywiaGVpZ2h0IjozODMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjcyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNzU3MTgwMTU2NjU3OTYzNSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjkyNjAzNjIyNzE1NDA0NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjc1NzE4MDE1NjY1Nzk2MzUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXJ1c3QucG5nIiwiaHUiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1ydXN0LWh1LnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-rust-hu.png" alt="Server Token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Szolgáltató Token">Ener a szerver konfigurációjában az ellentéte.</Card>
+</CardGroup>
+
+Csatlakoztassa a termékeket ehhez a szerverhez. API A kulcs különbözik a Server Token-től; ne írja le a API a panel jelmezőjének kulcsa.
+
+## Kövesd a farkat
+
+Bővítőmodul, telephely **/api/zcr/pull** a kérelem és a nyilvántartásba vett nyilvántartások **/api/zcr/ack** Jelentések. API Az útvonalnak elérhetőnek kell lennie a webhely oldalán. A kapcsolat a Rust szervertől a webhelyig van beállítva.
+
+Ha a sor nem áll rendelkezésre, ellenőrizze a hely címét, HTTPS hozzáférés és API kulcs; jelképes mérkőzés, ha a feldolgozás a rossz szerver. Ha a parancs nem működik, és adja meg a várt eredményt, ellenőrizze a script formátumát a Rust plugin.
+
+[Valódi konfigurációs területek](https://github.com/zonely-gen-tr/ZonelyCoreRust/blob/main/ZonelyCoreRust.cs) · [Szerver](/hu/guides/servers#zonelycorerust) · [Kapcsolatok és eszközök](/hu/integrations/overview)

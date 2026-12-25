@@ -1,0 +1,51 @@
+---
+title: "ZonelyCoreRust"
+description: "将 Rust 脚本与站点地址, API 密钥和服务器令牌连接起来."
+icon: "/images/doc-icons/baglantilar--rust.svg"
+---
+
+ZonelyCoreRust在 Rust 服务器上运行商店命令,从网站取出。每个游戏服务器拥有 **服务器托肯** 以数值分隔。
+
+## 安装插件
+
+[ZonelyCoreRust区域](https://github.com/zonely-gen-tr/ZonelyCoreRust) 服务器上的文件 uMod/ oxide **Pipe/plugins/** 放在文件夹里,先装入 **oxy/config/ZonelyCoreRust.json** 由以下部分组成:
+
+## 匹配站点和交换机
+
+<div className="zn-developer-code">
+
+```json title="区CoreRust.json ——相关领域"
+{
+  "Website URL (e.g. https://example.com)": "https://example.com",
+  "API Key (shared with website)": "YOUR_RUST_API_KEY",
+  "Server Token (unique per Rust server)": "UNIQUE_SERVER_TOKEN"
+}
+```
+
+</div>
+
+**网站 URL** 你的网站是 HTTPS 根地址,请输入 **API 键**网站与Rust是共同价值 API 配置。 **服务器托肯**这是 Rust 服务器的标志。 保护创建文件中的长域名 。
+
+## 编写小组记录
+
+管理小组 **存储 ~ 服务器** 打开该部分。添加新的服务器或编辑相应的记录。 **ZonelyCoreRust** 选择 **服务器托肯** 在插件上输入服务器令牌。 如果您使用多个 Rust 服务器, 请给每个单独的令牌 。
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-rust-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1ydXN0LXpoLUNOLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcnVzdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLmnI3liqHlmajmiZjogq8iLCJsb2NhbGUiOiJ6aC1DTiIsImxheW91dCI6eyJ3aWR0aCI6NzczLCJoZWlnaHQiOjM4MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC43NTcxODAxNTY2NTc5NjM1LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuOTI2MDM2MjI3MTU0MDQ3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNzU3MTgwMTU2NjU3OTYzNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcnVzdC5wbmciLCJ6aC1DTiI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXJ1c3QtemgtQ04ucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-rust-zh-CN.png" alt="Server Token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 服务器托肯">在服务器配置中输入计数器。</Card>
+</CardGroup>
+
+连接产品到此服务器 。 API 密钥不同于服务器托肯; 不写入 API 键入面板的符号字段。
+
+## 跟随尾巴
+
+插件, 站点 **/api/zcr/pull** 应用程序和已登记记录 **/api/zcr/ack** 报告。 API 路径必须可以在站点一侧访问。连接从 Rust 服务器到站点的正中设置。
+
+如果队列不可用,请检查站点地址, HTTPS 访问和 API 键; 如果在错误的服务器中处理, 则符号匹配。 如果命令不起作用, 并给出预期结果, 请检查您的 Rust 插件的脚本格式 。
+
+[实际配置区域](https://github.com/zonely-gen-tr/ZonelyCoreRust/blob/main/ZonelyCoreRust.cs) · [服务器](/zh-CN/guides/servers#zonelycorerust) · [连接和工具](/zh-CN/integrations/overview)

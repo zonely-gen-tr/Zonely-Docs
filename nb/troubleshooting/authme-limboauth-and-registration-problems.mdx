@@ -1,0 +1,88 @@
+---
+title: "AuthMe, LimboAuth og Registreringsproblemer"
+description: "Spillere som er registrert på nettstedet har ikke lov til å spille, SHA256 passord hash overholdelse og LimboAuth MySQL tilkoblingsfeil."
+icon: "/images/doc-icons/ui-key-round.svg"
+---
+
+Kontosynkronisering mellom Minecraft-serveren og Zonely-nettstedet; AuthMe eller LimboAuth-plugins er avhengig av overholdelse av databasetilkobling og krypteringsalgoritme.
+
+---
+
+## Mest ofte stilte problemer og løsninger
+
+<AccordionGroup>
+  <Accordion title="En spiller registrert på nettstedet mottar en feil passordfeil i spillet">
+    Støtteforespørsler er mest rapporterte registreringsfeil.
+
+    * **Hvorfor Root:** Zonely Web programvare sikre brukerpassord **SHA256** Oppsummerer med hash algoritmen og lagrer databasen. AuthMe plugin standard på din Minecraft server `BCRYPT`, `ARGON2` Hvis en annen algoritme er igjen å bruke, kan AuthMe ikke verifisere passordet med samme algoritme og passordet gir feil varsel.
+    * **Løsning:**
+      1. Fra filhåndteringen til gaming serveren `plugins/AuthMe/config.yml` åpne filen.
+      2. `settings.security.passwordHash` Finn linjen og verdien er nødvendigvis **`SHA256`** justere som:
+         ```yaml title="plugins/AuthMe/config.yml"
+         settings:
+           security:
+             passwordHash: 'SHA256'
+         ```
+      3. For å matche områdene som e-postforpliktelse når du registrerer spillere `userslist` Sørg for at du bruker tabellen.
+      4. Spillkonsoll `/authme reload` kjører kommandoen.
+  </Accordion>
+
+  <Accordion title="LimboAuth eller AuthMe kan ikke koble til den eksterne MySQL-databasen">
+    *"Kommunikasjoner lenkefeil"*, *"Connection nektet"* eller *"Hot 'x.x.x' har ikke lov til å koble til denne MySQL serveren"* feil.
+
+    * **1. MariaDB / MySQL Bind Address Configuration:**
+      Databasserveren din kun lokale tilkoblinger (`127.0.0.1`Hvis det er satt opp til å lytte, nekter spillet fra utsiden direkte forespørsler fra serveren din.
+      * Server `/etc/mysql/my.cnf` (eller `mariadb.conf.d/50-server.cnf`) fil:
+        ```ini title="MySQL- oppsett"
+        bind-address = 0.0.0.0
+        ```
+        Sett den som og start MySQL-tjenesten på nytt.
+
+    * **2. Brannmur (Port 3306) Tilstå:**
+      TCP på din web hosting eller VDS leverandørens brannmur `3306` Sørg for at porten er åpen for ekstern tilgang.
+
+    * **3. Fjernbruker Authorization (`GRANT`):**
+Datadatabasen din kan kun være autorisert for `localhost`. I MySQL-konsollen gir tilgang til din spillservers eksterne IP eller til alle IP-er (`%`):
+      ```sql title="MySQL autorisasjonskommando"
+      GRANT ALL PRIVILEGES ON zonely_db.* TO 'veritabani_kullanici'@'%' IDENTIFIED BY 'guclu_sifreniz';
+      FLUSH PRIVILEGES;
+      ```
+  </Accordion>
+
+  <Accordion title="AuthMe-plugin med ZonelyCore-overlappinger">
+    ZonelyCore-plugin inneholder et internt input/samherent verifikasjonssystem.
+
+    * **Hvorfor Root:** Når du allerede er aktiv AuthMe Lastet på nytt eller LimboAuth i serveren din, sender ZonelyCore også flere innloggingsmeldinger når autentiseringsmodulen går inn i spillet eller låste sesjonen.
+    * **Løsning:**
+      1. `plugins/ZonelyCore/config.yml` åpne filen.
+      2. `auth.enabled` parameter `false` Endre som:
+         ```yaml title="plugins/ZonelyCore/config.yml"
+         auth:
+           enabled: false
+         ```
+      3. På denne måten er autentiseringsprosessen fullstendig administrert av AuthMe, ZonelyCore bare kjører lagerlevering og GUI menykroker.
+  </Accordion>
+
+  <Accordion title="Hvordan skal LimboAuth være kryptering og tabellstruktur?">
+    Faste lobby / LimboAuth installasjoner `settings.conf` Bruk følgende parametre for å matche databaseinnstillingene i filen med Zonely:
+
+    ```hocon title="LimboAuth settings.conf"
+    database {
+      type = "MYSQL"
+      host = "veritabani_host_adresiniz"
+      port = 3306
+      database = "zonely_veritabani_adi"
+      username = "veritabani_kullanici"
+      password = "veritabani_sifresi"
+      table = "userslist"
+      columns {
+        username = "username"
+        password = "password"
+      }
+    }
+    crypto {
+      hash = "SHA256"
+    }
+    ```
+  </Accordion>
+</AccordionGroup>

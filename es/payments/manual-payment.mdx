@@ -1,0 +1,56 @@
+---
+title: "Pago manual"
+description: "Preparar la información meteorológica, publicar la descripción de pago y seguir las operaciones entrantes."
+icon: "/images/doc-icons/odemeler--manuel-odeme.svg"
+---
+
+<img src="/images/doc-icons/odemeler--manuel-odeme.svg" alt="Manual payment logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+El pago manual muestra la información de las rutas de recogida que sigue, como transferencia bancaria. Para este método, el proveedor API clave no se introduce.
+
+## Prepare the payment method
+
+Panel de administración **Tienda → Métodos de pago** abre la parte. **Agregar método de pago** prepara nuevo registro con; **Título** escribe el nombre para mostrar al usuario al campo. Desde la lista de infraestructuras **Manual** Select. Por ejemplo, cabecera **Transferencia bancaria** Usted puede.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-common-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNvbW1vbi1lcy5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktY29tbW9uLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlTDrXR1bG8sIEluZnJhZXN0cnVjdHVyYSBkZSBwYWdvcyIsImxvY2FsZSI6ImVzIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6MTU0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMTg4MzExNjg4MzExNjg4MzIsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjQ2MTAzODk2MTAzODk2MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjE4ODMxMTY4ODMxMTY4ODMyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC41Mzg5NjEwMzg5NjEwMzksIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjgxMTY4ODMxMTY4ODMxMTcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC41Mzg5NjEwMzg5NjEwMzksInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktY29tbW9uLnBuZyIsImVzIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jb21tb24tZXMucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-common-es.png" alt="Title, Payment infrastructure" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Título">Tipo el nombre que el usuario verá en las opciones de pago.</Card>
+  <Card title="2. Infraestructura de pagos">Seleccione el proveedor que desea conectar.</Card>
+</CardGroup>
+
+## Escribe información de la cuenta y descripción
+
+**Índice** añadir nombre bancario, titular de cuenta y información IBAN al campo. Especifique lo que el usuario escribirá a la descripción del aire y cómo llegar a usted después del pago.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-manual-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LW1hbnVhbC1lcy5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktbWFudWFsLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkluZm9ybWFjacOzbiBkZSBjYWJlY2VyYSwgZGVzY3JpcGNpw7NuIGRlIHBhZ29zIiwibG9jYWxlIjoiZXMiLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0Ijo3MDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4zMTk0NjUwODE3MjM2MjU1MywieSI6MC4yMDYyMTQ2ODkyNjU1MzY3LCJ4MiI6MC45MzkwNzg3NTE4NTczNTUxLCJ5MiI6MC4yNjU1MzY3MjMxNjM4NDE4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1MzkzNzU5Mjg2Nzc1NjQsInkiOjAuMjA2MjE0Njg5MjY1NTM2NywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMzQ0NzI1MTExNDQxMzA3NiwieSI6MC4zMDM2NzIzMTYzODQxODA4LCJ4MiI6MC45MTM4MTg3MjIxMzk2NzMxLCJ5MiI6MC42NzMwMjI1OTg4NzAwNTY0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkyODY3NzU2MzE1MDA3NDMsInkiOjAuMzAzNjcyMzE2Mzg0MTgwOCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1tYW51YWwucG5nIiwiZXMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LW1hbnVhbC1lcy5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-manual-es.png" alt="Information header, Payment description" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Director de información">Tipo el encabezado de la descripción de pago.</Card>
+  <Card title="2. Descripción del pago">Especifique el canal de información y seguimiento para escribir a la información de la cuenta, campo de descripción.</Card>
+</CardGroup>
+
+Una breve descripción puede incluir:
+
+- **Banco y receptor:** Banco y titular de cuenta para pagar.
+- **IBAN:** El usuario transferirá la cuenta.
+- **Descripción del aire:** Información necesaria para que coincida con el proceso con el usuario.
+- **Seguimiento de pagos:** La fecha, cantidad y número de transacción que se compartirán con la solicitud de soporte.
+
+Guardar información. El usuario ve la descripción que preparó al seleccionar este método durante la carga de crédito.
+
+## Pago completo entrando
+
+Coincide con la colección en los movimientos de cuenta con el usuario, cantidad y número de transacción. Luego complete el proceso de crédito del usuario correspondiente del panel de gestión. La visualización de la descripción manual no carga el equilibrio automático.
+
+Para los movimientos de crédito [Usuarios](/es/guides/users)Para las negociaciones [Solicitudes de apoyo](/es/guides/live-support)Utiliza la guía.
+
+[Registros de pagos e historia](/es/guides/payment-gateways) · [Métodos de pago](/es/payments/overview)

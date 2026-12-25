@@ -1,0 +1,65 @@
+---
+title: "Mini spelserver"
+description: "Anslut spelprocessen till ledningspanelen med JSON."
+icon: "/images/doc-icons/baglantilar--mini-oyun-sunucusu.svg"
+---
+
+## Rumsanslutning och server agent
+
+Anslut gateway först så att webbläsare spelare kan dela ett rum. Server agenten nedan är för att hantera en spelprocess på din egen maskin.
+
+**Relaterade guider**
+
+[Minigame Studio](/sv/guides/minigame-studio)
+
+Mini spelserver verktyg ansluter spelprocessen i din egen maskin till Zonely Minigame Gateway. Anslutningsstatus från panel, processutgång och systemmätningar kan övervakas.
+
+## Förbered anslutningsrekord
+
+**Management Mini spel** Skapa serveranslutning för motsvarande spel i avsnittet. Få anslutningen JSON som produceras av panelen. Denna data innehåller specifika ID till webbplatsen och servern.
+
+## Starta verktyget
+
+[Officiellt paket](https://github.com/zonely-gen-tr/zonely-minigame-server) Ladda ner och håll filer i samma mapp. **Node.js 20 eller högre** krävs. Kör startaren av ditt system:
+
+<Tabs>
+<Tab title="Windows">
+<div className="zn-developer-code">
+
+```bat title="Windows" icon="/images/doc-icons/ui-monitor.svg"
+Zonely-Minigame-Server.bat
+```
+
+</div>
+</Tab>
+<Tab title="Linux">
+<div className="zn-developer-code">
+
+```bash title="Linux" icon="/images/doc-icons/ui-terminal.svg" lines
+chmod +x zonely-minigame-server.sh
+./zonely-minigame-server.sh
+```
+
+</div>
+</Tab>
+</Tabs>
+
+Den första bildade **config.json** Type den fulla JSON du får från panelen till filen.
+
+## Välj spelprocess
+
+| Område | Funktion |
+| --- | --- |
+| process.command | Ansökan om att starta spelprocessen. |
+| Process.args | Starta parametrar. |
+| process.cwd | Arbeta mapp av processen. |
+| process.env | Ganska snart ges miljövärden. |
+| auto_start | Automatisk start när anslutningen är installerad. |
+
+Komplett processområden enligt din egen ansökan och starta om verktyget. **connection_key** och skydda andra anslutnings-ID i form av panel producerad.
+
+## Titta från panelen
+
+Öppna anslutningsstatusen och logga utdata. Kontrollera processkommandot, parametrar och arbetsmappen om fordonet är anslutet och spelet inte startas.
+
+[Mini spel management](/sv/guides/minigame-studio) · [Anslutningar och verktyg](/sv/integrations/overview)

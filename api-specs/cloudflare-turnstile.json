@@ -1,0 +1,119 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Doğrulama ayarlarını yönet",
+    "version": "1.0",
+    "description": "Doğrulama ayarlarını yönet işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Cloudflare_turnstile_POST",
+        "summary": "Doğrulama ayarlarını yönet",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Cloudflare"
+              ],
+              "default": "Cloudflare"
+            },
+            "example": "Cloudflare"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "turnstile"
+              ],
+              "default": "turnstile"
+            },
+            "example": "turnstile"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "string",
+                    "description": "Durum değeri."
+                  },
+                  "site_key": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "secret_key": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "manual_setup": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "turnstile_manual_setup": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "skip_panel_turnstile": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "verify_mode": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "turnstile_secret_key": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Cloudflare&container=turnstile\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --header \"Content-Type: application/x-www-form-urlencoded\" \\\n  --data-urlencode 'enabled=ALAN_DEGERI' \\\n  --data-urlencode 'site_key=ALAN_DEGERI' \\\n  --data-urlencode 'secret_key=ALAN_DEGERI' \\\n  --data-urlencode 'manual_setup=ALAN_DEGERI' \\\n  --data-urlencode 'turnstile_manual_setup=ALAN_DEGERI' \\\n  --data-urlencode 'skip_panel_turnstile=ALAN_DEGERI' \\\n  --data-urlencode 'verify_mode=ALAN_DEGERI' \\\n  --data-urlencode 'turnstile_secret_key=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

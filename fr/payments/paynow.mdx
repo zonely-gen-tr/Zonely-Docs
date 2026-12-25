@@ -1,0 +1,20 @@
+---
+title: "PayNow"
+description: "Recharger son solde avec PayNow"
+icon: "/images/payments/paynow.png"
+---
+
+<img src="/images/payments/paynow.png" alt="PayNow" width="56" height="56" />
+
+Le joueur saisit le montant et le système crée l’article au moment du paiement.
+
+## Recharger son solde avec PayNow
+
+1. Sélectionnez PayNow dans les moyens de paiement de la boutique.
+2. Saisissez l’identifiant de la boutique et la clé API. **Store ID** · [API Key](https://dashboard.paynow.gg/api-keys)
+3. Copiez l’URL de notification dans PayNow et sélectionnez cet événement. `ON_ORDER_COMPLETED`
+4. Saisissez le secret de signature dans **Webhook Secret** et enregistrez.
+
+Vérifiez le mode production et le taux de change. Le solde est crédité après vérification de la commande.
+
+[PayNow Dashboard](https://dashboard.paynow.gg/) · [PayNow Webhooks](https://docs.paynow.gg/webhooks/events/on-order-completed/)

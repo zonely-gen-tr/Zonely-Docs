@@ -1,0 +1,34 @@
+---
+title: "Støttesaker"
+description: "GET /api/v1/support-tickets"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[Referanse for API v1](/nb/developers/api-v1)
+
+`GET /api/v1/support-tickets` · `GET /api/v1/support-tickets/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/support-tickets?limit=20&offset=0"
+```
+
+For lister bruker du next_offset som offset i neste forespørsel. null betyr siste side.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/support-tickets/1"
+```
+
+## Svarfelt
+
+| Svarfelt | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `user_id` | `integer` / `null` |
+| `category_id` | `integer` / `null` |
+| `title` | `string` / `null` |
+| `status_id` | `integer` / `null` |
+| `created_at` | `string` / `null` |
+| `updated_at` | `string` / `null` |

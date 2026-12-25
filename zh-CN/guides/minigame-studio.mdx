@@ -1,0 +1,171 @@
+---
+title: "迷你游戏工作室"
+description: "准备游戏信息,HTML代码,计划和奖励;检查预览和控制台."
+icon: "/images/doc-icons/rehberler--mini-oyunlar.svg"
+---
+
+## 连接多人游戏
+
+打开迷你游戏服务器标签。 软件包将 Socket.IO网关与 Redis 一起安装, 用于房间数据。 分别编写游戏文件和规则 。
+
+**Minigame** · [Windows](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Windows.zip) · [Linux](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Linux.zip) · [SHA256](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest)
+
+[读取服务安装指南](/zh-CN/guides/service-installation)
+
+<a className="zn-doc-figure" href="/images/guide-202612/zh-CN/gateway.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi96aC1DTi9nYXRld2F5LnBuZyIsICJvcmlnaW5hbFNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi96aC1DTi9nYXRld2F5LXNvdXJjZS5wbmciLCAiYWx0IjogIua4uOaIj+e9keWFs+WcsOWdgOWSjOi/nuaOpea1i+ivlSIsICJodG1sSW1hZ2UiOiB0cnVlLCAibG9jYWxlIjogInpoLUNOIiwgImxheW91dCI6IHsid2lkdGgiOiAxMDM5LCAiaGVpZ2h0IjogNDQ5LCAiaW1hZ2VYIjogMCwgImltYWdlWSI6IDAsICJpbWFnZVdpZHRoIjogMTAzOSwgImJhY2tncm91bmQiOiAiIzBiMTExYiIsICJ0cmFuc3BhcmVudCI6IGZhbHNlfSwgInNoYXBlcyI6IFt7InR5cGUiOiAicmVjdCIsICJ4IjogMC4wNDk1Njg5NjU1MTcyNDEzOCwgInkiOiAwLjY2ODMyOTE3NzA1NzM1NjYsICJ4MiI6IDAuOTUwNDMxMDM0NDgyNzU4NywgInkyIjogMC43ODgwMjk5MjUxODcwMzI0LCAiY29sb3IiOiAiIzYwYTVmYSIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuMDI5MDk0ODI3NTg2MjA2ODk2LCAieSI6IDAuNzI4MTc5NTUxMTIyMTk0NiwgImNvbG9yIjogIiM2MGE1ZmEiLCAidGV4dCI6ICIxIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfSwgeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuNzg2NjM3OTMxMDM0NDgyOCwgInkiOiAwLjgyNzkzMDE3NDU2MzU5MSwgIngyIjogMC44ODM2MjA2ODk2NTUxNzI0LCAieTIiOiAwLjkzNTE2MjA5NDc2MzA5MjMsICJjb2xvciI6ICIjYjE5NmZmIiwgIndpZHRoIjogMi41LCAidW5pdCI6IDEsICJmaWxsIjogZmFsc2UsICJ0aGVtZSI6ICJjdXN0b20ifSwgeyJ0eXBlIjogIm51bWJlciIsICJ4IjogMC43NjYxNjM3OTMxMDM0NDgzLCAieSI6IDAuODgyNzkzMDE3NDU2MzU5MSwgImNvbG9yIjogIiNiMTk2ZmYiLCAidGV4dCI6ICIyIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfV19 */}
+<img src="/images/guide-202612/zh-CN/gateway.png" alt="游戏网关地址和连接测试" />
+{/* ze:END */}
+</a>
+
+1. 从连接文件中复制网关地址。 请检查服务域是否指向正确的服务器 。
+2. 测试连接并保存。 在注册期间, 网关需要通过 HTTPS 到达您的站点 。
+
+   `panel.json → game`
+
+## 游戏细节和房间测试
+
+在游戏标签中添加一个游戏。 请检查它的名称和条目文件。 使用开发者区域的事件名称。 用两个不同的账户打开同一个房间。 请检查移动、 评分、 离开和重新出现在两个屏幕上 。
+
+## 添加游戏代码
+
+**迷你游戏代码** 打开标签的代码视图。 复制所有以下示例并粘贴到此字段 ; HTML, CSS 财务报告和已审计财务报表 JavaScript 包含在同一代码中。
+
+```html title="猎光-迷你游戏代码"
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title></title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090e20}
+canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+</style>
+<canvas tabindex="0" aria-label="收起灯光,避开红球"></canvas>
+<script>
+const c=document.querySelector('canvas'),g=c.getContext('2d');
+let w,h,p,stars,foes,count,lives,mode,shield,last=0,target=null,elapsed=0;
+const keys=new Set(),goal=12;
+function size(){w=innerWidth;h=innerHeight;c.width=w*devicePixelRatio;c.height=h*devicePixelRatio;g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);reset()}
+function point(){return{x:24+Math.random()*Math.max(1,w-48),y:85+Math.random()*Math.max(1,h-115)}}
+function reset(){p={x:w/2,y:h/2};stars=Array.from({length:7},point);foes=Array.from({length:3},(_,i)=>({x:(i+1)*w/4,y:90,vx:65+i*15,vy:50+i*15}));count=0;lives=3;mode='play';shield=1.5;elapsed=0;target=null;keys.clear()}
+function aim(e){const r=c.getBoundingClientRect();target={x:e.clientX-r.left,y:e.clientY-r.top}}
+c.onpointermove=aim;
+c.onpointerdown=e=>{c.focus();if(mode!=='play')reset();aim(e)};
+c.onkeydown=e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(mode!=='play'&&(e.key===' '||e.key==='Enter'))reset();keys.add(e.key.toLowerCase())};
+c.onkeyup=e=>keys.delete(e.key.toLowerCase());
+onblur=()=>keys.clear();onresize=size;
+function ball(x,y,r,color){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=color;g.fill()}
+function frame(t){const dt=Math.min((t-last)/1000||0,.035);last=t;elapsed+=dt;
+if(mode==='play'){
+ shield=Math.max(0,shield-dt);
+ let dx=0,dy=0;if(keys.has('a')||keys.has('arrowleft'))dx--;if(keys.has('d')||keys.has('arrowright'))dx++;if(keys.has('w')||keys.has('arrowup'))dy--;if(keys.has('s')||keys.has('arrowdown'))dy++;
+ if(dx||dy){target=null;const n=Math.hypot(dx,dy);p.x+=dx/n*280*dt;p.y+=dy/n*280*dt}
+ else if(target){const x=target.x-p.x,y=target.y-p.y,n=Math.hypot(x,y),step=Math.min(n,320*dt);if(n){p.x+=x/n*step;p.y+=y/n*step}}
+ p.x=Math.max(16,Math.min(w-16,p.x));p.y=Math.max(72,Math.min(h-16,p.y));
+ for(let i=0;i<stars.length;i++)if(Math.hypot(p.x-stars[i].x,p.y-stars[i].y)<25){count++;stars[i]=point();if(count>=goal){mode='win';break}}
+ for(const f of foes){f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.x<16||f.x>w-16){f.vx*=-1;f.x=Math.max(16,Math.min(w-16,f.x))}if(f.y<75||f.y>h-16){f.vy*=-1;f.y=Math.max(75,Math.min(h-16,f.y))}if(mode==='play'&&!shield&&Math.hypot(p.x-f.x,p.y-f.y)<29){lives--;shield=1.5;if(!lives)mode='lose'}}
+}
+g.fillStyle='#090e20';g.fillRect(0,0,w,h);
+g.strokeStyle='#17213d';g.lineWidth=1;for(let x=0;x<w;x+=45){g.beginPath();g.moveTo(x,65);g.lineTo(x,h);g.stroke()}for(let y=65;y<h;y+=45){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
+g.fillStyle='#1d2944';g.fillRect(22,27,Math.max(1,w-130),8);g.fillStyle='#54e6c7';g.fillRect(22,27,Math.max(1,w-130)*Math.min(1,count/goal),8);
+for(let i=0;i<3;i++)ball(w-76+i*23,31,6,i<lives?'#fb7185':'#28324c');
+for(const s of stars){ball(s.x,s.y,11+Math.sin(elapsed*3+s.x)*2,'#173a49');ball(s.x,s.y,5,'#69f5d2')}
+for(const f of foes){ball(f.x,f.y,18,'#421d35');ball(f.x,f.y,11,'#fb7185')}
+if(!shield||Math.floor(elapsed*10)%2) {ball(p.x,p.y,21,'#352951');ball(p.x,p.y,13,'#b6a0ff');ball(p.x-4,p.y-4,4,'#f5f1ff')}
+if(mode!=='play'){g.fillStyle='#090e20d9';g.fillRect(0,0,w,h);g.strokeStyle=mode==='win'?'#69f5d2':'#fb7185';g.lineWidth=5;g.beginPath();g.arc(w/2,h/2,45,0,Math.PI*2);g.stroke();g.fillStyle='#ffffff';g.beginPath();g.moveTo(w/2-9,h/2-17);g.lineTo(w/2+18,h/2);g.lineTo(w/2-9,h/2+17);g.closePath();g.fill()}
+requestAnimationFrame(frame)}
+size();requestAnimationFrame(frame);
+</script>
+</html>
+```
+
+通过移动鼠标, 点击屏幕或 **WASD / with arrow keys** 管理紫色球体。 收集绿色灯光并避免红色球体。 当收集出两个灯光时, 圆形完成; 如果三个能结束, 圆形结束。 开始重起, 按下中间的玩动图标 。
+
+## 编辑游戏图表
+
+**游戏图** 在标签上添加和连接节点。编辑选定节点的页眉,从字段右侧到事件、值和注释。
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-03-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDMtemgtQ04ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDMtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi57yW6L6R5LqL5Lu25rWB56iLIiwibG9jYWxlIjoiemgtQ04iLCJsYXlvdXQiOnsid2lkdGgiOjExMjgsImhlaWdodCI6ODMyLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDgwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MDc4MDE0MTg0Mzk3MTYzNSwieSI6MC4yNjIwMTkyMzA3NjkyMzA4LCJ4MiI6MC42OTMyNjI0MTEzNDc1MTc4LCJ5MiI6MC44Njc3ODg0NjE1Mzg0NjE2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjcwMjEyNzY1OTU3NDQ2ODEsInkiOjAuMjYyMDE5MjMwNzY5MjMwOCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvbWluaS1veXVubGFyLTAzLnBuZyIsInpoLUNOIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvbWluaS1veXVubGFyLTAzLXpoLUNOLnBuZyJ9fQ== */}
+<img src="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-03-zh-CN.png" alt="Edit the event flow" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 编辑事件流程">连接开始和结束节点，检查各步骤的顺序。</Card>
+</CardGroup>
+
+将事件名称与游戏代码匹配。 方案调节流量; 动作、 绘图和相撞行为在游戏代码中进行 。 HTML.
+
+## 确定奖项
+
+**获奖** 从标签中编写信用、产品或服务器命令比较。 这是奖励密钥 。 **开发者** 将您的游戏与标签上显示的奖金的呼叫连接起来 。
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-04-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDQtemgtQ04ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDQtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi5aWW5Yqx5a+G6ZKlIiwibG9jYWxlIjoiemgtQ04iLCJsYXlvdXQiOnsid2lkdGgiOjExMjgsImhlaWdodCI6NzUyLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDgwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA3MzU4MTU2MDI4MzY4Nzk0LCJ5IjowLjM1MzcyMzQwNDI1NTMxOTIsIngyIjowLjkyNjQxODQzOTcxNjMxMjEsInkyIjowLjUyNjU5NTc0NDY4MDg1MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MzUyODM2ODc5NDMyNjI0LCJ5IjowLjM1MzcyMzQwNDI1NTMxOTIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvdG9vbHMtaW50ZWdyYXRpb25zLWd1aWRlLTIwMjYxMDI3L21pbmktb3l1bmxhci0wNC5wbmciLCJ6aC1DTiI6Ii9pbWFnZXMvcGFuZWwvdG9vbHMtaW50ZWdyYXRpb25zLWd1aWRlLTIwMjYxMDI3L21pbmktb3l1bmxhci0wNC16aC1DTi5wbmcifX0= */}
+<img src="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-04-zh-CN.png" alt="Reward key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 奖换">将奖励密钥与相应的密钥匹配 Zonely 调用游戏代码。</Card>
+</CardGroup>
+
+Light Hunt 样本显示基本游戏。 如果您想要给奖项, 请将巡回赛的胜出条件与 Zonely 连接; 准备结果校验和对游戏服务器的奖励条件。
+
+## 预览游戏
+
+**测试游戏** 标签 **开始游戏** 使用按钮。 请检查移动、 光收集、 生命和旅游结束。 您可以在旅游结束时打开新的游戏图标 。
+
+<a className="zn-doc-figure" href="/images/panel/minigame-code-20261028/light-hunt-zh-CN.png" target="_blank" rel="noreferrer">
+<img src="/images/panel/minigame-code-20261028/light-hunt-zh-CN.png" alt="Textless Light Hunting game: purple player, green lights, red obstacles and can icons" />
+</a>
+
+<CardGroup cols={1}>
+  <Card title="浅猎预览">收取灯光,避去红花花花花,并填写进度栏.</Card>
+</CardGroup>
+
+样本游戏是单个人格,在准备多人游戏时,将普通房间,动作和游戏状态与所选择的链接基础设施相匹配.
+
+## 监视控制台和活跃的用户
+
+**控制台** 跟踪来自标签的会话事件和错误消息。通过区分服务器连接错误和游戏代码错误来修复相应的空间 。
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-06-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDYtemgtQ04ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDYtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi5o6n5Yi25Y+wIiwibG9jYWxlIjoiemgtQ04iLCJsYXlvdXQiOnsid2lkdGgiOjExMjgsImhlaWdodCI6ODMyLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDgwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA1NTg1MTA2MzgyOTc4NzI5LCJ5IjowLjMwNDA4NjUzODQ2MTUzODQ0LCJ4MiI6MC43MTQ1MzkwMDcwOTIxOTg1LCJ5MiI6MC45Njk5NTE5MjMwNzY5MjMxLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjcyMzQwNDI1NTMxOTE0OSwieSI6MC4zMDQwODY1Mzg0NjE1Mzg0NCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvbWluaS1veXVubGFyLTA2LnBuZyIsInpoLUNOIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvbWluaS1veXVubGFyLTA2LXpoLUNOLnBuZyJ9fQ== */}
+<img src="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-06-zh-CN.png" alt="console" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 控制台">检查此站点的动态会话的事件和错误消息。 当会话打开时, 事件会在这里出现 。</Card>
+</CardGroup>
+
+**活动玩家** 选项卡列出在保存的游戏中登录的用户。要查看记录,必须打开游戏直播会话。
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-07-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDctemgtQ04ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDctc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi5rS76LeD55So5oi3IiwibG9jYWxlIjoiemgtQ04iLCJsYXlvdXQiOnsid2lkdGgiOjExMjgsImhlaWdodCI6OTY4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDgwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA3MzU4MTU2MDI4MzY4Nzk0LCJ5IjowLjQzMzg4NDI5NzUyMDY2MTE2LCJ4MiI6MC45MjY0MTg0Mzk3MTYzMTIxLCJ5MiI6MC43NjEzNjM2MzYzNjM2MzY0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkzNTI4MzY4Nzk0MzI2MjQsInkiOjAuNDMzODg0Mjk3NTIwNjYxMTYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvdG9vbHMtaW50ZWdyYXRpb25zLWd1aWRlLTIwMjYxMDI3L21pbmktb3l1bmxhci0wNy5wbmciLCJ6aC1DTiI6Ii9pbWFnZXMvcGFuZWwvdG9vbHMtaW50ZWdyYXRpb25zLWd1aWRlLTIwMjYxMDI3L21pbmktb3l1bmxhci0wNy16aC1DTi5wbmcifX0= */}
+<img src="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-07-zh-CN.png" alt="Active users" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 活跃用户">现场登录用户在已保存的游戏中列出.</Card>
+</CardGroup>
+
+## 审查并保存连接方法
+
+**开发者** 从标签上当前实例开始、动作、计分和结果事件。将游戏代码中所使用的方法与此处显示的链接格式相匹配。
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-08-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDgtemgtQ04ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDgtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU0RLIOWSjOmTvuaOpeaMh+WNlyIsImxvY2FsZSI6InpoLUNOIiwibGF5b3V0Ijp7IndpZHRoIjoxMTI4LCJoZWlnaHQiOjEyMjEsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwODAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDgwNjczNzU4ODY1MjQ4MjMsInkiOjAuNTA2MTQyNTA2MTQyNTA2MiwieDIiOjAuOTE5MzI2MjQxMTM0NzUxOCwieTIiOjAuODY2NTAyODY2NTAyODY2NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MjgxOTE0ODkzNjE3MDIxLCJ5IjowLjUwNjE0MjUwNjE0MjUwNjIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvdG9vbHMtaW50ZWdyYXRpb25zLWd1aWRlLTIwMjYxMDI3L21pbmktb3l1bmxhci0wOC5wbmciLCJ6aC1DTiI6Ii9pbWFnZXMvcGFuZWwvdG9vbHMtaW50ZWdyYXRpb25zLWd1aWRlLTIwMjYxMDI3L21pbmktb3l1bmxhci0wOC16aC1DTi5wbmcifX0= */}
+<img src="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-08-zh-CN.png" alt="SDK and link guide" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. SDK和链接指南">获得游戏合同,得分和结果事件 与即时通桥方法在这里。</Card>
+</CardGroup>
+
+主要名单 **迷你游戏服务器** 标签可以跟踪您自己的服务器的安装和运行状态。 上传您的信息、 代码、 图表和奖励, 并注册游戏。 请在用户端打开当前游戏, 查看一次巡游 。

@@ -1,0 +1,100 @@
+---
+title: "Připojení serveru, přihlašovací adresa a problémy s stav přehrávače"
+description: "Připojení adresy play / oyna na Minecraft server, záznam SRV pro soukromé porty, zobrazovat počet aktivních hráčů na webu a BungeeCord IP přesměrovat."
+icon: "/images/doc-icons/ui-server.svg"
+---
+
+S adresou, která si snadno zapamatovala hráči vašeho serveru Minecraft (`oyna.alanadiniz.com`) Otevření závisí na zobrazení počtu živých hráčů na vašich webových stránkách a na správném serveru příkazů obchodu; DNS záznamy a dodržování konfigurace serveru.
+
+---
+
+## 1. Jak připojit název podpole ke vstupu do hry Adresa (play / play)?
+
+Cloudflare na a zajistit, aby vaše hráče jsou připojeny k serveru s názvem domény místo numerické IP adresy **Registrace**, které musíte otevřít.
+
+### Step A Registration Setup
+
+1. [Zavírací světlice Přístrojová deska](https://dash.cloudflare.com/)Login do 'a vyberte si název domény.
+2. Z levého menu **DNS → Záznamy** Přejděte na kartu a **Přidat** Klikněte na tlačítko.
+3. Vyplňte pole takto:
+
+| Oblast | Value | Popis |
+| :--- | :--- | :--- |
+| **Type (Cur)** | `A` | IPv4 address redirect. |
+| **Name (Ad)** | `oyna` *(or `play`)* | `oyna.alanadiniz.com` forms the address. |
+| **IPv4 address** | `Sunucu_Sayisal_IP` | Your gaming server's VDS/Dedicated IP address (e.g.: `185.198.x.x`). |
+| **Proxy status** | **DNS Only (Gri Cloud)** | **Very Important:** Never Orange Cloud should be done! |
+| **TTL** | `Auto` | Automatic cache time. |
+
+4. **Uložit** Dokončit registraci stisknutím tlačítka.
+
+<Warning>
+  **Why Should Orange Cloud (Proxy) Be Close in Game Records?**
+  Cloudflare podporuje pouze webový protokol (HTTP / HTTPS); Minecraft herní provoz používá port TCP 25565. Pokud se vám podaří herní záznam Orange Cloud, hráči se připojí ke hře * "Can 't vyřešit jméno hostitele" *, * "Hlavní počítač, který se nenazývá" * nebo * "připojení bylo v průběhu času" * chyby. Proto `oyna` a `play` Registration **© Copyright © 2018 - Všechna práva vyhrazena.** musí.
+</Warning>
+
+---
+
+## 2. Portless Entry (SRV Registration Setup) on Dedicated Port Servers
+
+Váš server poskytovatel (Batihost, Keyubu, Rabisu, Nitrado atd.), jste standard `25565`, pokud jste dali speciální port místo (například `25577`, `25585`, `30120` atd.), hráči `oyna.alanadiniz.com:25577` zapamatovat jako pevný port bez psaní přímo `oyna.alanadiniz.com` pro vstup do hry by měl být definován zapisováním **SRV Registrace**.
+
+### How to Open SRV Registrace Cloudflare?
+
+1. Cloudflare DNS tab **Přidat** a typ **`SRV`** Select.
+2. Nastavit oblasti ve formě, která se otevře:
+
+| Parameter | Value | Popis |
+| :--- | :--- | :--- |
+| **Service (Service)** | `_minecraft` | Minecraft gaming protocol. |
+| **Protocol (Protocol)** | `TCP` | Transmission protocol. |
+| **Name (Ad)** | `oyna` *(or `play`)* | Sub-domain name to be connected without port. |
+| **Priority ( Priority)** | `0` | Primary priority. |
+| **Weight (Weight)** | `5` | Load distribution weight. |
+| **Port** | `25577` *(your own port)* | Private port number of your provider. |
+| **Target (Hedef)** | `oyna.alanadiniz.com` | Gray Cloud A record you open in advance. |
+| **TTL** | `Auto` | Automatic renewing. |
+
+3. Když ušetříte Cloudflare, bude se tento záznam automaticky `_minecraft._tcp.oyna` kombinovat ve formátu. Nyní se hráči mohou připojit do hry přímo, aniž by vstoupili do portu.
+
+---
+
+## 3. Počet živých hráčů a zobrazení MOTD na webových stránkách
+
+Aby bylo možné pracovat na webové stránce nebo hlavičce (hlavička) * "142 / 500 Player Online" * počítadlo, musíte poslat dotazy (dotaz) na herní server vašeho webového hostitele.
+
+<AccordionGroup>
+  <Accordion title="Server se vždy objeví Offline nebo zobrazí 0 hráčů na webu">
+    * **1. server.vlastnosti Nastavení:**
+      V hlavním adresáři vašeho herního serveru `server.properties` otevřete soubor textovým editorem a zkontrolujte následující řádky:
+      ```properties title="server.properties"
+      enable-query=true
+      query.port=25565
+      ```
+      `enable-query` Parametr `false` Pokud vaše webové stránky nepřečte stav serveru. Ujistěte se, že váš port je stejný jako váš herní port.
+    * **2. UDP Port Povolení (Bezpečnostní zeď):**
+      Minecraft Dotazy **UDP protokol** funguje přes. VDS server na firewallu nebo hosting panel `25565/UDP` potvrzují, že port je otevřen pro provoz od.
+    * **3. Registrace Zonely Server:**
+      Zonely Management Panel - > **Skladování → Servery** Zkontrolujte, zda jsou zadány informace o IP a Query Port na vašem serveru správně.
+  </Accordion>
+
+  <Accordion title="IP tlačítko Kopírovat server kopíruje špatnou adresu">
+    Text zobrazený v "Upravit IP", kde hráči kliknou na vaše webové stránky, je spravován z obecného nastavení Zonely.
+
+    * **Roztok:**
+      1. Zonely Management Panel - > **Nastavení → Obecná nastavení** Přejít do sekce.
+      2. **Server IP Address / Login Address** adresa, kde se hráči chtějí připojit k poli (např. `oyna.alanadiniz.com`) Typ.
+      3. Když uložíte stránku a obnovíte svůj prohlížeč, tlačítko kopírování tuto adresu přímo zkopíruje do schránky.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## 4. Kritické konfigurace v BungeeCord a Velocity Networks
+
+Pokud spravujete síť (síť) sestávající z více serverů:
+
+* **Real Player IP Routing (IP Forwarding):**
+  (Lobi, Survival atd.) v subserverech `spigot.yml` soubor `bungeecord: true` nebo pokud používáte Velocity `paper-global.yml` soubor `velocity-support` Pokud neotevřete konfiguraci, všichni hráči vstupující na server jsou IP adresa `127.0.0.1` Tato situace vede k uzavření IP systému AuthMe a vyřazení bezpečnostních kontrol v obchodě.
+* **Výběr správného Serveru dodávky:**
+  Vyberte správný server nainstalovaný na nosiči (WebSender / ZonelyCore) při přidávání produktů Zonely obchod. Hlavní lobby nebo autorizační server pro globální autorizace (VIP atd.) by měly být vybrány pro položky specifické pro hry (Casa switch, mince atd.), pokud je použit příslušný server sub- game.

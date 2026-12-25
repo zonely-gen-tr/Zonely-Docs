@@ -1,0 +1,49 @@
+---
+title: "Hytale WebServerとクエリ"
+description: "WebServer 経由で Hytale サーバー情報照会を行えます。"
+icon: "/images/doc-icons/baglantilar--hytale-webserver-query.svg"
+---
+
+WebServerは、Hytale で Web サービスを開きます。Query は、サーバー名、バージョン、およびプレイヤー情報を提供します。クエリ用の 2 つのプラグインもインストールする必要があります。
+
+## Add-ons をインストールします。
+
+[ニトラド WebServer](https://github.com/nitrado/hytale-plugin-webserver/releases) と [ニトラド・クエリ](https://github.com/nitrado/hytale-plugin-query/releases) は、**mods/** フォルダに配置します。 2 つのプラグインがスタートレコードにインストールされていることを確認してください。
+
+## 準備 web ポート
+
+デフォルトのWebポートは、ゲームポートの3つです。 たとえば、ゲームポート**5520**ウェブポート**5523** 。 注文設定**mods/Nitrado_WebServer/config.json**は、ファイルにあります。
+
+<div className="zn-developer-code">
+
+```json title="同一機械の逆プロキシに制限される例"
+{
+  "BindHost": "127.0.0.1",
+  "BindPort": 5523
+}
+```
+
+</div>
+
+この例では、同じマシンでリバースプロキシ用のローカルなリスニングアドレスを使用します。 独自のホスティングに応じて、外部アクセスレイアウトとTCPポートを用意します。 WebServerは、TLSを使用します。 クライアントの信頼は、認証または逆に[管理者ガイド](https://github.com/nitrado/hytale-plugin-webserver/blob/main/docs/admin/admin-guide.md)の設定を行います。
+
+## クエリリクエストの準備
+
+<div className="zn-developer-code">
+
+```http title="API 形式リクエスト"
+GET /Nitrado/Query HTTP/1.1
+Accept: application/x.hytale.nitrado.query+json;version=1
+```
+
+</div>
+
+ふりがな **/Nitrado/Query** 形状で。 つかいます JSON ヘッダーの受信 API クライアント。ブラウザは表示できます HTML 同じアドレスで閲覧できます。
+
+## 閲覧する情報を選択します
+
+**permissions.json** 内側の **グループ.ANONYMOUS** 基本的な外観のため **nitrado.query.web.read.basic** 許可を追加できます。プレイヤーはプラグインやその他の詳細の別の許可を持っています。 単独で提供する情報を開きます。
+
+応答の許可をチェックしてください。 401/403, 受信ヘッダー 406, TLS と TCP 接続障害でアクセスします。
+
+[クエリ API](https://github.com/nitrado/hytale-plugin-query#api-endpoints) · [コマンド接続](/ja/integrations/hytale) · [接続とツール](/ja/integrations/overview)

@@ -1,0 +1,36 @@
+---
+title: "API-ul zonal"
+description: "Utilizați GET și Post de operațiuni disponibile cu tasta API pe panoul."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+Total pe această referință **507 API operaţiune** Disponibil: **137 GET**, **370 POST**.
+
+
+## Post · Creați un produs
+
+```bash
+curl --request POST \
+  "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsAddController" \
+  --header "X-API-Key: $ZONELY_API_KEY" \
+  --form "name=Pachet de început" \
+  --form "categoryIDs=1" \
+  --form "details=Descrierea pachetului" \
+  --form "price=149" \
+  --form "image=@product.png"
+```
+
+`example.com` Tastaţi adresa site-ului dvs. în schimb. `ZONELY_API_KEY`Schimbarea API de la panoul de management. Zone de produse [Creează produse](/ro/developers/operations/create-products) loc.
+
+## GET · Produse List
+
+```bash
+curl "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsListController&start=0&length=10" \
+  --header "X-API-Key: $ZONELY_API_KEY"
+```
+
+## Trimite cererea
+
+Cheia API de pe panou este valabilă în adresele de tranzacționare existente. Cerere antet `X-API-Key` adăugați; la adresa `main` și `container` Obțineți valorile de referință. Trimiteți corpul în JSON sau în formatul format pe care îl arată.
+
+[Comută API](/ro/developers/api-switch) · [Toate tranzacțiile](/ro/developers/api-operations) · [Cererea de eșantioane](/ro/developers/request-samples)

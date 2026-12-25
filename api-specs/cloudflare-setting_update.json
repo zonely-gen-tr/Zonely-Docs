@@ -1,0 +1,99 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Cloudflare ayarını güncelle",
+    "version": "1.0",
+    "description": "Cloudflare ayarını güncelle işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Cloudflare_setting_update_POST",
+        "summary": "Cloudflare ayarını güncelle",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Cloudflare"
+              ],
+              "default": "Cloudflare"
+            },
+            "example": "Cloudflare"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "setting_update"
+              ],
+              "default": "setting_update"
+            },
+            "example": "setting_update"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "zone_id": {
+                    "type": "string",
+                    "description": "İlgili kaydın kimliği."
+                  },
+                  "setting": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "value": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Cloudflare&container=setting_update\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --header \"Content-Type: application/x-www-form-urlencoded\" \\\n  --data-urlencode 'zone_id=ALAN_DEGERI' \\\n  --data-urlencode 'setting=ALAN_DEGERI' \\\n  --data-urlencode 'value=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

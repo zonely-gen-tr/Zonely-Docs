@@ -1,0 +1,53 @@
+---
+title: "AvanzatoBan"
+description: "Selezionare il database di penalità AdvancedBan e selezionare il fornitore del pannello."
+icon: "/images/doc-icons/baglantilar--advancedban.svg"
+---
+
+Il sito e l'add-on devono accedere alla stessa banca dati di penalità per utilizzare le sanzioni di gioco registrate con AdvancedBan sul pannello.
+
+## Installa il plugin
+
+[sorgente di installazione AdvancedBan](https://github.com/DevLeoko/AdvancedBan) Ottieni il file che si adatta alla tua piattaforma server. Installa il plugin e crea la prima configurazione. Quando il server è chiuso **Plugins/AdvancedBan/config.yml** apri il file.
+
+## Configurare le impostazioni MySQL
+
+Zonely pannello **Impostazioni → Database** Apri la parte. Ottieni l'indirizzo, la porta, il nome e l'accesso delle informazioni del tuo database. Modifica la parte relativa della configurazione esistente:
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/AdvancedBan/config.yml"
+UseMySQL: true
+MySQL:
+  IP: DATABASE_HOST
+  DB-Name: DATABASE_NAME
+  Username: DATABASE_USER
+  Password: 'DATABASE_PASSWORD'
+  Port: 3306
+```
+
+</div>
+
+**UseMySQL: true** Apri lo storage SQL con. **MySQL** Match IP, porta, nome del database e informazioni di accesso sotto il basso. Salvare il file e riavviare il server di gioco.
+
+## Selezionare il provider nel pannello
+
+**Add-ons → Caricato → Configurazione Penale → Opzioni → Modifica** apre la strada. **AvanzatoBan** Attiva l'opzione. Questa schermata determina il fornitore da utilizzare nei record penali.
+
+<a className="zn-doc-figure" href="/images/panel/community-guides-20261025/p01-ceza-saglayicisi-it.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2ktaXQucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2ktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU2lzdGVtYSwgQWR2YW5jZWRCYW4sIExpdGVCYW5zIiwibG9jYWxlIjoiaXQiLCJsYXlvdXQiOnsid2lkdGgiOjU1NiwiaGVpZ2h0Ijo0NzUsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjUwOCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4xMTUxMDc5MTM2NjkwNjQ3NSwieSI6MC4zNDg0MjEwNTI2MzE1Nzg5NiwieDIiOjAuODg0ODkyMDg2MzMwOTM1MywieTIiOjAuNDcwNTI2MzE1Nzg5NDczNywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MDQ2NzYyNTg5OTI4MDU4LCJ5IjowLjM0ODQyMTA1MjYzMTU3ODk2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4xMTUxMDc5MTM2NjkwNjQ3NSwieSI6MC40NzA1MjYzMTU3ODk0NzM3LCJ4MiI6MC44ODQ4OTIwODYzMzA5MzUzLCJ5MiI6MC41OTI2MzE1Nzg5NDczNjg0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkwNDY3NjI1ODk5MjgwNTgsInkiOjAuNDcwNTI2MzE1Nzg5NDczNywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMTE1MTA3OTEzNjY5MDY0NzUsInkiOjAuNTkyNjMxNTc4OTQ3MzY4NCwieDIiOjAuODg0ODkyMDg2MzMwOTM1MywieTIiOjAuNzE0NzM2ODQyMTA1MjYzMSwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MDQ2NzYyNTg5OTI4MDU4LCJ5IjowLjU5MjYzMTU3ODk0NzM2ODQsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY29tbXVuaXR5LWd1aWRlcy0yMDI2MTAyNS9wMDEtY2V6YS1zYWdsYXlpY2lzaS5wbmciLCJpdCI6Ii9pbWFnZXMvcGFuZWwvY29tbXVuaXR5LWd1aWRlcy0yMDI2MTAyNS9wMDEtY2V6YS1zYWdsYXlpY2lzaS1pdC5wbmcifX0= */}
+<img src="/images/panel/community-guides-20261025/p01-ceza-saglayicisi-it.png" alt="System, AdvancedBan, LiteBans" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Sistema">Use Registrazione di penalità ZonelyCore.</Card>
+  <Card title="2. AdvancedBan">Seleziona il negozio di penalità AdvancedBan.</Card>
+  <Card title="3. LiteBans">Seleziona il negozio di penalità LiteBans.</Card>
+</CardGroup>
+
+## Rassegna penalita' record
+
+**Impostazioni dei membri → Penali** Se la registrazione non appare, verificare se il plugin scrive al database corretto e lo stesso fornitore viene selezionato sul pannello.
+
+[Configurazione della penalità](/it/guides/addons/penalty-configuration) · [Penali](/it/guides/blocked-users) · [Collegamenti e strumenti](/it/integrations/overview)

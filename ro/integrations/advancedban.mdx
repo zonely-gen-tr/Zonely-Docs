@@ -1,0 +1,53 @@
+---
+title: "AvansatBan"
+description: "Selectaţi baza de date AdvancedBan penalty şi selectaţi furnizorul de panel."
+icon: "/images/doc-icons/baglantilar--advancedban.svg"
+---
+
+Adăugați-pe și site-ul trebuie să acceseze aceeași bază de date penalizare pentru a utiliza sancțiunile de joc înregistrate cu AdvancedBan pe panoul.
+
+## Instalează modulul
+
+[Sursa de instalare AdvancedBan](https://github.com/DevLeoko/AdvancedBan) Obține fișierul care se potrivește platformei serverului. Instalați modulul și creați prima configurație. Când serverul este închis **Plugins/AdvancedBan/config.yml** deschide fișierul.
+
+## Configurează setările MySQL
+
+Panou Zonely **Configurări → Baza de date** deschide partea. Obțineți adresa, portul, numele și informațiile de acces ale bazei de date proprii. Editați partea relevantă a configurației existente:
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/AdvancedBan/config.yml"
+UseMySQL: true
+MySQL:
+  IP: DATABASE_HOST
+  DB-Name: DATABASE_NAME
+  Username: DATABASE_USER
+  Password: 'DATABASE_PASSWORD'
+  Port: 3306
+```
+
+</div>
+
+**UseMySQL: true** Deschideți SQL cu. **MySQL** Meci IP, port, numele bazei de date și informații de acces sub partea de jos. Salvați fișierul și reporniți serverul de joc.
+
+## Selectaţi furnizorul din panou
+
+**Add-ons → Încărcată → Configurarea penală → Opțiuni → Editare** deschide calea. **AvansatBan** Activați opțiunea. Acest ecran determină furnizorul să fie utilizat în cazier.
+
+<a className="zn-doc-figure" href="/images/panel/community-guides-20261025/p01-ceza-saglayicisi-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2ktcm8ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2ktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU2lzdGVtLCBBZHZhbmNlZEJhbiwgTGl0ZUJhbnMiLCJsb2NhbGUiOiJybyIsImxheW91dCI6eyJ3aWR0aCI6NTU2LCJoZWlnaHQiOjQ3NSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NTA4LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjExNTEwNzkxMzY2OTA2NDc1LCJ5IjowLjM0ODQyMTA1MjYzMTU3ODk2LCJ4MiI6MC44ODQ4OTIwODYzMzA5MzUzLCJ5MiI6MC40NzA1MjYzMTU3ODk0NzM3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkwNDY3NjI1ODk5MjgwNTgsInkiOjAuMzQ4NDIxMDUyNjMxNTc4OTYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjExNTEwNzkxMzY2OTA2NDc1LCJ5IjowLjQ3MDUyNjMxNTc4OTQ3MzcsIngyIjowLjg4NDg5MjA4NjMzMDkzNTMsInkyIjowLjU5MjYzMTU3ODk0NzM2ODQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTA0Njc2MjU4OTkyODA1OCwieSI6MC40NzA1MjYzMTU3ODk0NzM3LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4xMTUxMDc5MTM2NjkwNjQ3NSwieSI6MC41OTI2MzE1Nzg5NDczNjg0LCJ4MiI6MC44ODQ4OTIwODYzMzA5MzUzLCJ5MiI6MC43MTQ3MzY4NDIxMDUyNjMxLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkwNDY3NjI1ODk5MjgwNTgsInkiOjAuNTkyNjMxNTc4OTQ3MzY4NCwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb21tdW5pdHktZ3VpZGVzLTIwMjYxMDI1L3AwMS1jZXphLXNhZ2xheWljaXNpLnBuZyIsInJvIjoiL2ltYWdlcy9wYW5lbC9jb21tdW5pdHktZ3VpZGVzLTIwMjYxMDI1L3AwMS1jZXphLXNhZ2xheWljaXNpLXJvLnBuZyJ9fQ== */}
+<img src="/images/panel/community-guides-20261025/p01-ceza-saglayicisi-ro.png" alt="System, AdvancedBan, LiteBans" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Sistem">Use ZonelyCore records penality.</Card>
+  <Card title="2. AvansatBan">Selecteaza magazinul de penalizare AdvancedBan.</Card>
+  <Card title="3. LiteBans">Selecteaza magazinul de penalizare LiteBans.</Card>
+</CardGroup>
+
+## Review penalty records
+
+**Setări membre → Sancțiuni** Selectează tipul de pedeapsă din secțiune. Caută după numele utilizatorului și deschide detaliile de înregistrare. Dacă înregistrarea nu apare, verifică dacă modulul scrie în baza de date corectă și același furnizor este selectat pe panou.
+
+[Configurația de penalizare](/ro/guides/addons/penalty-configuration) · [Sancțiuni](/ro/guides/blocked-users) · [Conexiuni și unelte](/ro/integrations/overview)

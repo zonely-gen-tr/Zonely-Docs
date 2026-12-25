@@ -1,0 +1,104 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kayıt güncelle",
+    "version": "1.0",
+    "description": "Kayıt güncelle işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Games_GamesUpdateController_POST",
+        "summary": "Kayıt güncelle",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Games"
+              ],
+              "default": "Games"
+            },
+            "example": "Games"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "GamesUpdateController"
+              ],
+              "default": "GamesUpdateController"
+            },
+            "example": "GamesUpdateController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Kayıt kimliği."
+                  },
+                  "image": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Görsel."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Ad."
+                  },
+                  "content": {
+                    "type": "string",
+                    "description": "İçerik."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Games&container=GamesUpdateController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --form 'id=ALAN_DEGERI' \\\n  --form 'image=@DOSYA_YOLU' \\\n  --form 'name=ALAN_DEGERI' \\\n  --form 'content=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

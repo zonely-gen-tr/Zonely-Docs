@@ -1,0 +1,108 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kayıt güncelle",
+    "version": "1.0",
+    "description": "Kayıt güncelle işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Images_ImagesUpdateController_POST",
+        "summary": "Kayıt güncelle",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Images"
+              ],
+              "default": "Images"
+            },
+            "example": "Images"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ImagesUpdateController"
+              ],
+              "default": "ImagesUpdateController"
+            },
+            "example": "ImagesUpdateController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Kayıt kimliği."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Ad."
+                  },
+                  "slug": {
+                    "type": "string",
+                    "description": "Adres kısa adı."
+                  },
+                  "image_file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "İşlem alanı."
+                  },
+                  "remove_image": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Images&container=ImagesUpdateController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --form 'id=ALAN_DEGERI' \\\n  --form 'name=ALAN_DEGERI' \\\n  --form 'slug=ALAN_DEGERI' \\\n  --form 'image_file=@DOSYA_YOLU' \\\n  --form 'remove_image=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

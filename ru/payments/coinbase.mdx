@@ -1,0 +1,126 @@
+---
+title: "Coinbase"
+description: "Криптовалютные платежи с Coinbase Commerce: ключ API, URL-адрес веб-хука и общие секретные шаги установки."
+icon: "/images/doc-icons/odemeler--coinbase.png"
+---
+
+<img src="/images/doc-icons/odemeler--coinbase.png" alt="Coinbase logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Метод оплаты Coinbase, **Торговля на Coinbase** Используя свою инфраструктуру, он позволяет загружать автоматический баланс с помощью популярных криптовалют, таких как Bitcoin, Ethereum, Litecoin и другие. USDT на вашем сайте.
+
+Области регистрации платежей Coinbase **Секретный ключ** и **Web-cook Key** относятся к Commerce-соединению. Coinbase Business и CDP используют различные формы API и аутентификации.
+
+## Регистрационные зоны
+
+| Zonely Area | Информация для входа |
+| --- | --- |
+| **Secret Key** | API key generated from Coinbase Commerce panel (`Settings → Security`). |
+| **Webhook Key** | Shared secret key used to verify notification signatures (`Webhook Shared Secret`). |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-coinbase-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNvaW5iYXNlLXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jb2luYmFzZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQodC60YDRi9GC0YvQuSDQutC70Y7RhywgV2ViaG9vayBLZXkiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjE1NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjE4ODMxMTY4ODMxMTY4ODMyLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC40NjEwMzg5NjEwMzg5NjEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4xODgzMTE2ODgzMTE2ODgzMiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNTM4OTYxMDM4OTYxMDM5LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC44MTE2ODgzMTE2ODgzMTE3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNTM4OTYxMDM4OTYxMDM5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNvaW5iYXNlLnBuZyIsInJ1IjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jb2luYmFzZS1ydS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-coinbase-ru.png" alt="Hidden Key, Webhook Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Скрытый ключ">Введите ключ API, который вы создали на панели Coinbase Commerce.</Card>
+  <Card title="2.Ключ Webhook">Введите общий секретный ключ, который вы получаете для уведомлений Coinbase.</Card>
+</CardGroup>
+
+## 1. Создание ключа API (Gizli Key)
+
+Войдите в панель Coinbase Commerce и создайте свой ключ API:
+
+1. 1.От левого меню или верхнего **Настройки** до страницы.
+2. 2.Лучшие вкладки **Новости** Нажмите на вкладку.
+3. **API Ключи** расположен справа от карты **Новый ключ API** Нажмите на кнопку.
+4. 4.Копировать сгенерированный ключ API в безопасное место и скопировать его в свою панель управления Zonely **Секретный ключ** в поле.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-01-create-api-key-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAxLWNyZWF0ZS1hcGkta2V5LXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMS1jcmVhdGUtYXBpLWtleS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQndC+0LLRi9C5INC60LvRjtGHIEFQSSAo0YHQvtC30LTQsNGC0Ywg0L3QvtCy0YvQuSDQutC70Y7RhyBBUEkpIiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjIzNTIsImhlaWdodCI6NTQ1LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyMzA0LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjgxNDYyNTg1MDM0MDEzNiwieSI6MC42NTUwNDU4NzE1NTk2MzMsIngyIjowLjkyOTg0NjkzODc3NTUxMDIsInkyIjowLjc3NjE0Njc4ODk5MDgyNTcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTM0MDk4NjM5NDU1NzgyMywieSI6MC42NTUwNDU4NzE1NTk2MzMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDEtY3JlYXRlLWFwaS1rZXkucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAxLWNyZWF0ZS1hcGkta2V5LXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/coinbase-20261028/coinbase-01-create-api-key-ru.png" alt="New API Key (Create New API Key)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1.Новый ключ API">C Нажмите кнопку для создания нового ключа Commerce API.</Card>
+</CardGroup>
+
+## 2 Добавить Webhook Endpoint
+
+Конечная точка веб-хука должна быть определена для получения мгновенного доступа к вашему сайту:
+
+1. **Настройки** Под меню **Новости** Нажмите на вкладку.
+2. 2.Внизу страницы **Подписка на Webhook**, расположенной в разделе **Добавить конечную точку** Нажмите на кнопку.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-02-add-endpoint-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAyLWFkZC1lbmRwb2ludC1ydS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDItYWRkLWVuZHBvaW50LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6ItCU0L7QsdCw0LLQuNGC0Ywg0LrQvtC90LXRh9C90YPRjiDRgtC+0YfQutGDIChBZGQgRW5kcG9pbnQpIiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjIzNTIsImhlaWdodCI6MTE0MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjMwNCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC43OTI1MTcwMDY4MDI3MjExLCJ5IjowLjc4NTY1MTc5MzUyNTgwOTMsIngyIjowLjkzMjgyMzEyOTI1MTcwMDYsInkyIjowLjg0NDI2OTQ2NjMxNjcxMDQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTM3MDc0ODI5OTMxOTcyOCwieSI6MC43ODU2NTE3OTM1MjU4MDkzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAyLWFkZC1lbmRwb2ludC5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDItYWRkLWVuZHBvaW50LXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/coinbase-20261028/coinbase-02-add-endpoint-ru.png" alt="Add an endpoint (Add Endpoint)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Добавить конечную точку">Click открывает новое окно адреса уведомления.</Card>
+</CardGroup>
+
+## 3: Определение адреса уведомления Webhook
+
+Закройте модальное окно **Новая подписка на Webhook**:
+
+1. 1.Введите на свой сайт маршрут оплаты Coinbase в поле URL:
+   ```txt
+   https://siteniz.com/process/coinbase
+   ```
+2. **Спасти** Подтверждает адрес нажатием кнопки.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-03-webhook-url-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAzLXdlYmhvb2stdXJsLXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMy13ZWJob29rLXVybC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQkNC00YDQtdGBINGD0LLQtdC00L7QvNC70LXQvdC40LkgV2ViaG9vayAoaHR0cHM6Ly9zaXRlbml6LmNvbS9wcm9jZXNzL2NvaW5iYXNlKSwgU2F2ZSAo0KHQvtGF0YDQsNC90LjRgtGMKSIsImxvY2FsZSI6InJ1IiwibGF5b3V0Ijp7IndpZHRoIjoxMTQ4LCJoZWlnaHQiOjQzMCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTEwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNjAxMDQ1Mjk2MTY3MjQ3NCwieSI6MC40NTM0ODgzNzIwOTMwMjMyMywieDIiOjAuOTQyNTA4NzEwODAxMzkzOCwieTIiOjAuNjE4NjA0NjUxMTYyNzkwNywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTEyMTk1MTIxOTUxMjE5LCJ5IjowLjQ1MzQ4ODM3MjA5MzAyMzIzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNjAxMDQ1Mjk2MTY3MjQ3NCwieSI6MC42ODgzNzIwOTMwMjMyNTU5LCJ4MiI6MC45NDI1MDg3MTA4MDEzOTM4LCJ5MiI6MC44NTM0ODgzNzIwOTMwMjMzLCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1MTIxOTUxMjE5NTEyMTksInkiOjAuNjg4MzcyMDkzMDIzMjU1OSwidGV4dCI6IjIiLCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMy13ZWJob29rLXVybC5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDMtd2ViaG9vay11cmwtcnUucG5nIn19 */}
+<img src="/images/panel/coinbase-20261028/coinbase-03-webhook-url-ru.png" alt="Webhook Notification Address (https://siteniz.com/process/coinbase), Save (Save)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. адрес уведомления">`https://siteniz.com/process/coinbase` Тип маршрута.</Card>
+  <Card title="2.Спаси.">Click для завершения регистрации в Webhook.</Card>
+</CardGroup>
+
+## 4.Скрытый ключ Webhook (Shared Secret)
+
+1. 1.Конечная точка Webhook появляется в списке после успешного добавления.
+2. 2.Верхнее право карты подписки Webhook **Шоу-шоу Shared Secret** Нажмите на кнопку.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-04-show-shared-secret-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA0LXNob3ctc2hhcmVkLXNlY3JldC1ydS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDQtc2hvdy1zaGFyZWQtc2VjcmV0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6ItCf0L7QutCw0LfQsNGC0Ywg0YHQtdC60YDQtdGCIChTaG93IFRoZSBIaWRkZW4gS2V5IFRoYXQgQmUgUGFpZCkiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6MjIyOCwiaGVpZ2h0IjozNjAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjIxODAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuNjM0NjQ5OTEwMjMzMzkzMiwieSI6MC4xOTQ0NDQ0NDQ0NDQ0NDQ0NSwieDIiOjAuODEwNTkyNDU5NjA1MDI2OSwieTIiOjAuMzkxNjY2NjY2NjY2NjY2NjYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuODE1MDgwNzg5OTQ2MTQwMSwieSI6MC4xOTQ0NDQ0NDQ0NDQ0NDQ0NSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wNC1zaG93LXNoYXJlZC1zZWNyZXQucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA0LXNob3ctc2hhcmVkLXNlY3JldC1ydS5wbmcifX0= */}
+<img src="/images/panel/coinbase-20261028/coinbase-04-show-shared-secret-ru.png" alt="Show shared secret (Show The Hidden Key That Be Paid)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1.Показать разделяемый секрет">Click для просмотра скрытого ключа подписи веб-хок.</Card>
+</CardGroup>
+
+3. 3.Закрыть **Webhook поделился секретом** Нажмите кнопку «Копировать» рядом со скрытым ключом в окне.
+4. 4.Ценность, которую вы скопировали в панели управления Zonely **Web-cook Key** Вставьте ее в поле и сохраните способ оплаты.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-05-copy-shared-secret-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA1LWNvcHktc2hhcmVkLXNlY3JldC1ydS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDUtY29weS1zaGFyZWQtc2VjcmV0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6ItCh0LXQutGA0LXRgtC90YvQuSDQutC70Y7RhyAoU2hhcmVkIFNlY3JldCBLZXkpIiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjExNDIsImhlaWdodCI6NDQ4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDk0LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjg4NzA0MDI4MDIxMDE1NzYsInkiOjAuNDYyMDUzNTcxNDI4NTcxNDUsIngyIjowLjk0OTIxMTkwODkzMTY5ODgsInkyIjowLjYyMDUzNTcxNDI4NTcxNDMsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU3OTY4NDc2MzU3MjY4LCJ5IjowLjQ2MjA1MzU3MTQyODU3MTQ1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA1LWNvcHktc2hhcmVkLXNlY3JldC5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDUtY29weS1zaGFyZWQtc2VjcmV0LXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/coinbase-20261028/coinbase-05-copy-shared-secret-ru.png" alt="Copy (Shared Secret Key)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1.Копия">Click для копирования общего секретного ключа в буфер обмена.</Card>
+</CardGroup>
+
+## Торговля и бизнес-разница
+
+Coinbase запускает сервис Trading как отдельную интеграцию с Business. CDP API Key ID не конвертирует ссылку в вставку JWT Key или Business Webhook subscription ID в области. С API, который использует ваша учетная запись, вам нужно иметь тот же продукт на платежной ссылке сайта.
+
+[Coinbase Commerce → описание бизнес-миграции](https://help.coinbase.com/ru/transitioning-from-coinbase-commerce-to-coinbase-business) рассказывает о текущих шагах по истории транзакций и счета.
+
+## История транзакций
+
+Предыдущие транзакции **Магазин → Платежи** Проверяйте номер транзакции, сумму и статус в разделе. Сопоставьте запись транзакции на стороне поставщика с тем же номером.
+
+[Платежные записи и история](/ru/guides/payment-gateways) [Методы оплаты](/ru/payments/overview)

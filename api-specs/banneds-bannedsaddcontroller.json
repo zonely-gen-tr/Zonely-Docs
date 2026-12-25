@@ -1,0 +1,163 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kullanıcıya yaptırım uygula",
+    "version": "2026-10-27",
+    "description": "Kullanıcıya yaptırım uygula işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://example.com",
+      "description": "Örnek alan adı — kendi Zonely kurulumunuzla değiştirin"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Banneds_BannedsAddController",
+        "summary": "Kullanıcıya yaptırım uygula",
+        "description": "Yaptırım türünü önce yönetim ekranından doğrula. 23 örnek kullanıcı kimliğidir; gerçek hesap kimliğini seçmeden isteği çalıştırma.",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Banneds"
+              ],
+              "default": "Banneds"
+            },
+            "example": "Banneds",
+            "description": "Bu işlemin modülü."
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "BannedsAddController"
+              ],
+              "default": "BannedsAddController"
+            },
+            "example": "BannedsAddController",
+            "description": "Modülle birlikte gönderilecek işlem adı."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "İstek alanı.",
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "title": "Kullanıcıya yaptırım uygula",
+                "type": "object",
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Yaptırım uygulanacak kullanıcı kimliği"
+                  },
+                  "bannedReason": {
+                    "type": "string",
+                    "description": "Gerekçe"
+                  },
+                  "method": {
+                    "type": "string",
+                    "description": "Yaptırım türü; 1: normal engel, 4: normal susturma, 7: normal uyarı"
+                  },
+                  "durationStatus": {
+                    "type": "string",
+                    "description": "0: kalıcı; 1: süreli"
+                  },
+                  "duration": {
+                    "type": "string",
+                    "description": "Süreli işlem seçildiğinde örneğin 10m"
+                  }
+                },
+                "required": [],
+                "additionalProperties": true,
+                "examples": [
+                  {
+                    "user": "23",
+                    "bannedReason": "Kuralların ihlali",
+                    "method": "7",
+                    "durationStatus": "0",
+                    "insertBanneds": "OTURUM_FORMUNUN_CSRF_DEGERI"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "İşlem controller'ının yanıtı.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "302": {
+            "description": "Oturum veya güvenlik katmanı yönlendirmesi olabilir."
+          },
+          "401": {
+            "description": "Oturum doğrulaması gerekli olabilir."
+          },
+          "403": {
+            "description": "İstek alanı."
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Banneds&container=BannedsAddController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --form 'user=ALAN_DEGERI' \\\n  --form 'bannedReason=ALAN_DEGERI' \\\n  --form 'method=ALAN_DEGERI' \\\n  --form 'durationStatus=ALAN_DEGERI' \\\n  --form 'duration=ALAN_DEGERI'"
+          }
+        ],
+        "security": [
+          {},
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    }
+  },
+  "x-zonely-evidence": {
+    "verification": "source-form-historical",
+    "historicalDate": "2026-10-16",
+    "sourceCheckedAt": "2026-10-27",
+    "liveExecuted": false,
+    "sources": [
+      {
+        "file": "Files/Src/MVC/Admin/TemplateRuntime/SourcesReadable/Navigations/scripts.php",
+        "line": 258
+      },
+      {
+        "file": "Files/Src/MVC/Admin/TemplateRuntime/SourcesReadable/Navigations/scripts.php",
+        "line": 264
+      },
+      {
+        "file": "Files/Src/MVC/TemplateRuntime/ScriptConfigs/navigations_scripts_page_progress.php",
+        "line": 6
+      }
+    ]
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

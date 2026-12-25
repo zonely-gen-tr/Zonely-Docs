@@ -1,0 +1,50 @@
+---
+title: "LimboAuth"
+description: "Velocity üzerinde Zonely hesaplarıyla giriş yapılandırması."
+icon: "/images/doc-icons/baglantilar--limboauth.svg"
+---
+
+LimboAuth, Velocity proxy üzerinde site hesaplarıyla giriş sağlar. Kullanıcı adı eşlemesi **userslist.nick** alanını kullanır.
+
+## Velocity paketlerini kurun
+
+[LimboAuth kurulum sayfasından](https://github.com/zonely-gen-tr/zonely-limboauth/blob/main/docs/KURULUM.md) kullandığınız Velocity sürümüne uygun **LimboAuth** ve **LimboAPI** dağıtımlarını alın. İki JAR dosyasını da Velocity’nin **plugins/** klasörüne koyun. Proxy’nin Java sürümü seçtiğiniz paketlerle uyumlu olmalıdır.
+
+## Veritabanını bağlayın
+
+Zonely panelinde **Ayarlar → Veritabanı** bölümünü açın. Kendi veritabanınızın adresini, portunu, adını ve erişim bilgilerini alın. İlk başlangıçta oluşan **plugins/limboauth/config.yml** dosyasındaki mevcut database bölümünü düzenleyin.
+
+<div className="zn-developer-code">
+
+```yaml title="LimboAuth · veritabanı bölümü"
+database:
+  storage-type: MYSQL
+  hostname: 'db.siteadresin.example:3306'
+  user: 'zonely_game'
+  password: 'KENDI_VERITABANI_SIFREN'
+  database: 'zonely'
+```
+
+</div>
+
+**hostname** değeri adres ve portu birlikte içerir. Hesap adı **nick**, parola **password** sütunundan okunur. AuthMe için kullanılan **subname** eşlemesini bu bağlantıya taşımayın.
+
+## Hesap seçeneklerini düzenleyin
+
+<div className="zn-developer-code">
+
+```yaml title="İlgili main seçenekleri"
+main:
+  protect-website-accounts: true
+  password-change-check-millis: 5000
+```
+
+</div>
+
+**protect-website-accounts**, site hesaplarının oyun içinden silinmesine karşı korumayı yönetir. **password-change-check-millis**, parola değişikliğinin açık oturuma yansıma aralığıdır. Mevcut parola biçiminizi koruyun; eklenti belgelerinde bcrypt ve eski AuthMe SHA kayıtları açıklanır.
+
+## Lobiye yönlendirin
+
+Velocity’nin **velocity.toml** dosyasında kendi lobi sunucunuzu tanımlayın. Proxy’yi yeniden başlattıktan sonra eklenti yüklenmesini ve SQL bağlantısını inceleyin. Giriş başarılı olduğu halde lobi açılmıyorsa proxy sunucu adreslerini kontrol edin.
+
+[Resmî kurulum](https://github.com/zonely-gen-tr/zonely-limboauth) · [AuthMe](/integrations/authme) · [Bağlantılar ve araçlar](/integrations/overview)

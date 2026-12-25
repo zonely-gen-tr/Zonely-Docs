@@ -1,0 +1,97 @@
+---
+title: "問題解決とよくある質問"
+description: "ゾーンリープラットフォーム、カテゴリベースの問題ソリューション、サポート手順に関する実際のサポート要求に基づいて迅速な診断ガイド。"
+icon: "/images/doc-icons/ui-life-buoy.svg"
+---
+
+Zonelyで直面する問題を解決する前に、正しいコンポーネントを検出する必要があります。 ウェブサイトは、ドメインネームリダイレクト、ゲームサーバープラグイン(ZonelyCore/WebSender)、データベースまたは支払い方法の独立して実行されます。 直接、混乱の他の部分に影響を与えません。
+
+<Accordion title="次のステップは無効です">
+
+ドメインが正しいサーバーを指し、HTTPS でリダイレクトなしに設定画面を開けることを確認してください。
+
+[ライセンスの自動認証](/ja/getting-started/licenses) · [Zonely のインストール](/ja/getting-started/installation)
+
+</Accordion>
+
+---
+
+## 速い診断パネル
+
+関連するフィールドに焦点を合わせ、システムに直接発生する問題のソースを検出します。
+
+<CardGroup cols={2}>
+  <Card title="WAF&ロードスクリーン" icon="/images/doc-icons/ui-shield-half.svg" href="/ja/troubleshooting/waf-and-loading-screen-preloader">
+    WAFブラウザのチャレンジ検証**負荷スクリーンを厳しく閉まらないため**ルールとクローズの問題.
+  </Card>
+  <Card title="ウェッブ・ベンダー/RCON" icon="/images/doc-icons/ui-terminal.svg" href="/ja/troubleshooting/websender-rcon-and-command-delivery-problems">
+    コマンドがポートとファイアウォールの許可のGame Server **TCP 8000** 制御に送信されていない場合。
+  </Card>
+  <Card title="クラウドフレア&SSL" icon="/images/doc-icons/ui-earth.svg" href="/ja/troubleshooting/domain-and-dns">
+    DNS レコードがホスティング事業者の指定と一致し、HTTPS 証明書がドメインに対応していることを確認します。
+  </Card>
+  <Card title="AuthMe と暗号化" icon="/images/doc-icons/ui-key-round.svg" href="/ja/troubleshooting/authme-limboauth-and-registration-problems">
+    本サイトから登録するプレイヤーのパスワードの遵守 **SHA256** ハッシュと LimboAuth MySQL 接続.
+  </Card>
+  <Card title="メール&SMTP" icon="/images/doc-icons/ui-mail.svg" href="/ja/troubleshooting/email-smtp-and-discord-bot-problems">
+    有効化メールが届かない場合は、SMTP の設定と SPF、DKIM のレコードを確認してください。
+  </Card>
+</CardGroup>
+
+---
+
+## 課題解決ページ トピックによる
+
+実際のカスタマーサポートリクエストとチケット履歴から800件をコンパイルした詳細なガイドは下記まで連絡できます。
+
+<CardGroup cols={2}>
+  <Card title="WAFとロード画面" icon="/images/doc-icons/ui-shield-half.svg" href="/ja/troubleshooting/waf-and-loading-screen-preloader">
+    プライベートZonely WAFブラウザ検証(チャレンジ)、ロード画面の閉鎖と40 /サイクルの問題のルール。
+  </Card>
+  <Card title="ドメイン名、DNS、およびCloudflare" icon="/images/doc-icons/ui-earth.svg" href="/ja/troubleshooting/domain-and-dns">
+    別のサイトが開く場合やリダイレクトが繰り返される場合は、DNS の参照先、公開フォルダー、HTTPS の転送設定を確認します。
+  </Card>
+  <Card title="サーバー接続とログインアドレス" icon="/images/doc-icons/ui-server.svg" href="/ja/troubleshooting/server-connection-login-address-and-player-status-problems">
+    サーバ `play/oyna` アドレスバインディング、SRV のプライベートポート、ライブプレーヤー数(クエリ)、BangeeCord IP リダイレクト。
+  </Card>
+  <Card title="AuthMe、LimboAuth、登録" icon="/images/doc-icons/ui-key-round.svg" href="/ja/troubleshooting/authme-limboauth-and-registration-problems">
+    'Enjoy パスワード' エラーをゲームエントリで、`SHA256` 暗号化マッチングとリモート MySQL (ポート 3306) 権限。
+  </Card>
+  <Card title="ウェブ送信者とコマンド配信" icon="/images/doc-icons/ui-terminal.svg" href="/ja/troubleshooting/websender-rcon-and-command-delivery-problems">
+    接続はエラーをタイムアウトし、ポート8000アクセスとプレーヤーがオンライン時に失われたコマンドを防ぐことができます。
+  </Card>
+  <Card title="ゾーンリーコアとライセンス" icon="/images/doc-icons/ui-puzzle.svg" href="/ja/troubleshooting/zonelycore-plugin-and-license-problems">
+    Spigot/Paper サーバーの要件、GUI ケース メニューのホックおよび外部 IP アドレスのライセンス検証。
+  </Card>
+  <Card title="決済方法とWebhook" icon="/images/doc-icons/ui-credit-card.svg" href="/ja/troubleshooting/payment-methods-and-webhook-notification-problems">
+    決済通知の確認.
+  </Card>
+  <Card title="デザイン、テーマ、ロゴ" icon="/images/doc-icons/ui-palette.svg" href="/ja/troubleshooting/design-theme-and-logo-problems">
+    アップロードロゴの変更はありません。90-100 KBサイズ制限と`Ctrl + F5`ブラウザキャッシュクリーニング手順。
+  </Card>
+  <Card title="岩盤とモバイルプレーヤー" icon="/images/doc-icons/ui-smartphone.svg" href="/ja/troubleshooting/bedrock-floodgate-and-mobile-player-problems">
+    ユーザー名 regex ルール (鹿/フロドゲイト選手の登録用) `^\.?[a-zA-Z0-9_]{3,16}$`).
+  </Card>
+  <Card title="メール、SMTP、Discord" icon="/images/doc-icons/ui-mail.svg" href="/ja/troubleshooting/email-smtp-and-discord-bot-problems">
+    ポート587(TLS)/465(SSL)分離、SPFレコードとDiscordボット特権ゲートウェイ意図の設定。
+  </Card>
+</CardGroup>
+
+---
+
+## 希望する時にサポートリクエストを提供する必要があります。
+
+問題がまだ継続中の場合は、当社の技術チームにご連絡ください。問題が解決しない場合は、サポートリクエストの次の情報を入力してください。
+
+```text title="サポートリクエストテンプレート"
+1. ドメイン：play.example.com または example.com
+2. 問題と正確なエラー：画面またはコンソールに表示されるメッセージ
+3. スクリーンショット / コンソールログ：画像またはログへのリンク
+4. サーバーソフトウェアとバージョン：Paper 1.20.4、Purpur 1.21など
+5. 直近の変更：DNS、プラグイン更新など
+6. 問題が発生するページまたはURL：/process/... または /login
+```
+
+<Note>
+  お使いのサポートリクエストでパスワード、データベースパスワード、API隠しキー(秘密鍵)を共有しないでください。当社の技術チームは、パスワードを要求しません。
+</Note>

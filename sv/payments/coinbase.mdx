@@ -1,0 +1,126 @@
+---
+title: "Coinbase"
+description: "Cryptocurrency-betalningar med Coinbase Commerce: API-nyckel, webhook URL och delade hemliga installationssteg."
+icon: "/images/doc-icons/odemeler--coinbase.png"
+---
+
+<img src="/images/doc-icons/odemeler--coinbase.png" alt="Coinbase logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Coinbase betalningsmetod, **Coinbase Trading** Använda sin infrastruktur, gör det möjligt att ladda automatisk balans med populära krypto mynt som Bitcoin, Ethereum, Litecoin och USDT på din webbplats.
+
+Coinbase betalningsregistrering **Hemliga nyckel** och **Webhook Key** Områden tillhör Commerce-anslutningen. Coinbase Business och CDP använder olika former av API och autentisering.
+
+## Registreringsområden
+
+| Zonely Area | Information för att ange |
+| --- | --- |
+| **Hemliga nyckel** | API nyckel genererad från Coinbase Commerce panel (`Settings → Security`). |
+| **Webhook Key** | Shared secret key used to verify notification signatures (`Webhook Shared Secret`). |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-coinbase-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNvaW5iYXNlLXN2LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jb2luYmFzZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJEb2xkIG55Y2tlbCwgV2ViaG9vayBLZXkiLCJsb2NhbGUiOiJzdiIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjE1NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjE4ODMxMTY4ODMxMTY4ODMyLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC40NjEwMzg5NjEwMzg5NjEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4xODgzMTE2ODgzMTE2ODgzMiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNTM4OTYxMDM4OTYxMDM5LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC44MTE2ODgzMTE2ODgzMTE3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNTM4OTYxMDM4OTYxMDM5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNvaW5iYXNlLnBuZyIsInN2IjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jb2luYmFzZS1zdi5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-coinbase-sv.png" alt="Hidden Key, Webhook Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="Dold nyckel">Enter API-nyckeln du skapade på Coinbase Commerce-panelen.</Card>
+  <Card title="Webhook Key">Enter den delade hemliga nyckeln du får för Coinbase-meddelanden.</Card>
+</CardGroup>
+
+## 1. Skapa API Key (Gizli Key)
+
+Logga in på Coinbase Commerce panel och skapa din API nyckel:
+
+1. från vänster meny eller övre **Inställningar** till sidan.
+2. Top flikar **Nyheter** Klicka på fliken.
+3. **API Keys** ligger i höger om kortet **Ny API-nyckel** Klicka på knappen.
+4. Kopiera den genererade API-nyckeln till en säker plats och kopiera den till din Zonely-hanteringspanel **Hemliga nyckel** Paste i rutan.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-01-create-api-key-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAxLWNyZWF0ZS1hcGkta2V5LXN2LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMS1jcmVhdGUtYXBpLWtleS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJOeSBBUEkgS2V5IChTa2FwYSBueSBBUEkgS2V5KSIsImxvY2FsZSI6InN2IiwibGF5b3V0Ijp7IndpZHRoIjoyMzUyLCJoZWlnaHQiOjU0NSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjMwNCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC44MTQ2MjU4NTAzNDAxMzYsInkiOjAuNjU1MDQ1ODcxNTU5NjMzLCJ4MiI6MC45Mjk4NDY5Mzg3NzU1MTAyLCJ5MiI6MC43NzYxNDY3ODg5OTA4MjU3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkzNDA5ODYzOTQ1NTc4MjMsInkiOjAuNjU1MDQ1ODcxNTU5NjMzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAxLWNyZWF0ZS1hcGkta2V5LnBuZyIsInN2IjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMS1jcmVhdGUtYXBpLWtleS1zdi5wbmcifX0= */}
+<img src="/images/panel/coinbase-20261028/coinbase-01-create-api-key-sv.png" alt="New API Key (Create New API Key)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Ny API-nyckel">Click knappen för att producera en ny Commerce API nyckel.</Card>
+</CardGroup>
+
+## 2 Lägg till Webhook Endpoint
+
+En webhook endpoint ska definieras för att få omedelbar tillgång till din webbplats:
+
+1. **Inställningar** Under menyn **Nyheter** Klicka på fliken.
+2. Dels botten av sidan **Webhook-prenumerationer** ligger i avsnittet **Lägg till en endpoint** Klicka på knappen.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-02-add-endpoint-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAyLWFkZC1lbmRwb2ludC1zdi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDItYWRkLWVuZHBvaW50LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkzDpGdnIHRpbGwgZW4gZW5kcG9pbnQgKEzDpGdnIHRpbGwgc2x1dHB1bmt0KSIsImxvY2FsZSI6InN2IiwibGF5b3V0Ijp7IndpZHRoIjoyMzUyLCJoZWlnaHQiOjExNDMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjIzMDQsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuNzkyNTE3MDA2ODAyNzIxMSwieSI6MC43ODU2NTE3OTM1MjU4MDkzLCJ4MiI6MC45MzI4MjMxMjkyNTE3MDA2LCJ5MiI6MC44NDQyNjk0NjYzMTY3MTA0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkzNzA3NDgyOTkzMTk3MjgsInkiOjAuNzg1NjUxNzkzNTI1ODA5MywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMi1hZGQtZW5kcG9pbnQucG5nIiwic3YiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAyLWFkZC1lbmRwb2ludC1zdi5wbmcifX0= */}
+<img src="/images/panel/coinbase-20261028/coinbase-02-add-endpoint-sv.png" alt="Add an endpoint (Add Endpoint)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Lägg till en slutpunkt">Click för att öppna den nya meddelandeadressen infoga fönster.</Card>
+</CardGroup>
+
+## 3. Webhook Notification Adress Definition
+
+Nära **Ny Webhook-prenumeration** modalfönster:
+
+1. Ange din webbplats Coinbase betalningsrutt i meddelandet URL-fältet:
+   ```txt
+   https://siteniz.com/process/coinbase
+   ```
+2. **Spara** Bekräfta adressen genom att trycka på knappen.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-03-webhook-url-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAzLXdlYmhvb2stdXJsLXN2LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMy13ZWJob29rLXVybC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJXZWJob29rIE5vdGlmaWNhdGlvbiBBZGRyZXNzIChodHRwczovL3NpdGVuaXouY29tL3Byb2Nlc3MvY29pbmJhc2UpLCBTcGFyYSAoU3BhcmEpIiwibG9jYWxlIjoic3YiLCJsYXlvdXQiOnsid2lkdGgiOjExNDgsImhlaWdodCI6NDMwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA2MDEwNDUyOTYxNjcyNDc0LCJ5IjowLjQ1MzQ4ODM3MjA5MzAyMzIzLCJ4MiI6MC45NDI1MDg3MTA4MDEzOTM4LCJ5MiI6MC42MTg2MDQ2NTExNjI3OTA3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1MTIxOTUxMjE5NTEyMTksInkiOjAuNDUzNDg4MzcyMDkzMDIzMjMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA2MDEwNDUyOTYxNjcyNDc0LCJ5IjowLjY4ODM3MjA5MzAyMzI1NTksIngyIjowLjk0MjUwODcxMDgwMTM5MzgsInkyIjowLjg1MzQ4ODM3MjA5MzAyMzMsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTUxMjE5NTEyMTk1MTIxOSwieSI6MC42ODgzNzIwOTMwMjMyNTU5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAzLXdlYmhvb2stdXJsLnBuZyIsInN2IjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMy13ZWJob29rLXVybC1zdi5wbmcifX0= */}
+<img src="/images/panel/coinbase-20261028/coinbase-03-webhook-url-sv.png" alt="Webhook Notification Address (https://siteniz.com/process/coinbase), Save (Save)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. anmälningsadress">`https://siteniz.com/process/coinbase` Type rutten.</Card>
+  <Card title="2. spara">Click för att slutföra Webhook-registreringen.</Card>
+</CardGroup>
+
+## 4. Ta emot Webhook Hidden Key (delad hemlighet)
+
+1. Webhook endpoint visas i listan efter att ha lagts till.
+2. höger om Webhook-prenumerationskortet **Visa delad hemlighet** Klicka på knappen.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-04-show-shared-secret-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA0LXNob3ctc2hhcmVkLXNlY3JldC1zdi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDQtc2hvdy1zaGFyZWQtc2VjcmV0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlZpc2EgZGVsYWQgaGVtbGlnaGV0IChWaXNhIGRlbiBkb2xkYSBueWNrZWxuIHNvbSBiZXRhbGFzKSIsImxvY2FsZSI6InN2IiwibGF5b3V0Ijp7IndpZHRoIjoyMjI4LCJoZWlnaHQiOjM2MCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjE4MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC42MzQ2NDk5MTAyMzMzOTMyLCJ5IjowLjE5NDQ0NDQ0NDQ0NDQ0NDQ1LCJ4MiI6MC44MTA1OTI0NTk2MDUwMjY5LCJ5MiI6MC4zOTE2NjY2NjY2NjY2NjY2NiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44MTUwODA3ODk5NDYxNDAxLCJ5IjowLjE5NDQ0NDQ0NDQ0NDQ0NDQ1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA0LXNob3ctc2hhcmVkLXNlY3JldC5wbmciLCJzdiI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDQtc2hvdy1zaGFyZWQtc2VjcmV0LXN2LnBuZyJ9fQ== */}
+<img src="/images/panel/coinbase-20261028/coinbase-04-show-shared-secret-sv.png" alt="Show shared secret (Show The Hidden Key That Be Paid)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="Visa delad hemlighet">Click för att visa den dolda webhook signaturnyckeln.</Card>
+</CardGroup>
+
+3. Stäng **Webhook delad hemlighet** Klicka på kopia knappen bredvid den dolda nyckeln i fönstret.
+4. Det värde du kopierade i din Zonely ledningspanel **Webhook Key** Paste it i fältet och spara betalningsmetoden.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-05-copy-shared-secret-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA1LWNvcHktc2hhcmVkLXNlY3JldC1zdi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDUtY29weS1zaGFyZWQtc2VjcmV0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IktvcGllcmEgKGRlbGFkIGhlbWxpZyBueWNrZWwpIiwibG9jYWxlIjoic3YiLCJsYXlvdXQiOnsid2lkdGgiOjExNDIsImhlaWdodCI6NDQ4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDk0LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjg4NzA0MDI4MDIxMDE1NzYsInkiOjAuNDYyMDUzNTcxNDI4NTcxNDUsIngyIjowLjk0OTIxMTkwODkzMTY5ODgsInkyIjowLjYyMDUzNTcxNDI4NTcxNDMsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU3OTY4NDc2MzU3MjY4LCJ5IjowLjQ2MjA1MzU3MTQyODU3MTQ1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA1LWNvcHktc2hhcmVkLXNlY3JldC5wbmciLCJzdiI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDUtY29weS1zaGFyZWQtc2VjcmV0LXN2LnBuZyJ9fQ== */}
+<img src="/images/panel/coinbase-20261028/coinbase-05-copy-shared-secret-sv.png" alt="Copy (Shared Secret Key)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Kopiera">Click för att kopiera den delade hemliga nyckeln till klippbordet.</Card>
+</CardGroup>
+
+## Handel och affärsskillnad
+
+Coinbase driver handelstjänsten som en separat integration till Business. CDP API nyckel ID konverterar inte länken till klistra in JWT nyckel eller Business webhook abonnemang ID i områden. Med API som ditt konto använder, måste du ha samma produkt på webbplatsens betalningslänk.
+
+[Coinbase's Commerce → Business migration beskrivning](https://help.coinbase.com/sv/transitioning-from-coinbase-commerce-to-coinbase-business)tells aktuella steg om konto- och transaktionshistoriken.
+
+## Transaktionshistoria
+
+Tidigare transaktioner **Store → Betalningar** Kontrollera transaktionsnumret, beloppet och statusen i avsnittet. Matcha transaktionsrekordet på leverantörssidan med samma nummer.
+
+[Betalningsregister och historia](/sv/guides/payment-gateways) · [Betalningsmetoder](/sv/payments/overview)

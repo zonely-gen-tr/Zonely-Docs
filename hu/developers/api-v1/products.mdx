@@ -1,0 +1,44 @@
+---
+title: "Termékek"
+description: "GET /api/v1/products"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[API v1 referencia](/hu/developers/api-v1)
+
+`GET /api/v1/products` · `GET /api/v1/products/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/products?limit=20&offset=0"
+```
+
+Listáknál a következő kérés offset értéke legyen next_offset. A null az utolsó oldalt jelzi.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/products/1"
+```
+
+Az árak és egyenlegek decimális karakterláncok. A tárolt értékek nem számolják ki a fizetési összeget vagy a változatok készletét.
+
+Más alkalmazásban megjelenítés előtt tisztítsa meg a HTML-mezőket.
+
+## Válaszmezők
+
+| Válaszmezők | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `category_id` | `integer` / `null` |
+| `name` | `string` / `null` |
+| `slug` | `string` / `null` |
+| `description_html` | `string` / `null` |
+| `type` | `string` / `null` |
+| `stored_price` | `string` / `null` |
+| `stored_discounted_price` | `string` / `null` |
+| `discount_expires_at` | `string` / `null` |
+| `stored_stock` | `integer` / `null` |
+| `image_id` | `string` / `null` |
+| `image_type` | `string` / `null` |
+| `created_at` | `string` / `null` |

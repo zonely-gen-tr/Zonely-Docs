@@ -1,0 +1,100 @@
+---
+title: "plăcile ajLeaders"
+description: "Conectați baza de date Minecraft Aj Leaderboards; configurați clasamente de sezon și opțional Ticket Sezon."
+icon: "/images/doc-icons/baglantilar--ajleaderboards.svg"
+---
+
+ajLeaderboards este un modul de clasament care colectează date PlaceholderAPI (măsură, echilibru, nivel insular sau puncte speciale de eveniment) pe serverul Minecraft și salvează în baza de date MySQL.
+
+Acest ghid este modul în care se conectează baza de date a Aj Leaderboards la panoul Zonely, cum se creează clasamente live sezon și opțional **Biletul de sezon** Puteți găsi cum să-l convertească în progres.
+
+## Instalează și adaugă clasament
+
+Serverul dvs. [Pachet API](https://www.spigotmc.org/resources/placeholderapi.6245/) și [plăcile ajLeaders](https://www.spigotmc.org/resources/ajleaderboards.85548/) Instalează module.
+
+Setează aperitivul pe care doriți să-l includă clasamente și adaugă clasament din consola jocului sau serverului:
+
+<div className="zn-developer-code">
+
+```bash title="Consolă server"
+# Exemplu: adaugă un clasament al eliminărilor de jucători
+ajlb add kills %statistic_player_kills%
+
+# Exemplu: adaugă un clasament pentru sold sau puncte personalizate
+ajlb add points %playerpoints_points%
+```
+
+</div>
+
+După adăugarea clasamentului, modulul începe să colecteze date.
+
+## Configurează setările MySQL
+
+Pentru a citi clasamentele panoului web, Aj Leaderboards ar trebui să salveze date la MySQL. Opriți serverul și **plug-in/milkerboards/config.yml** deschide fișierul.
+
+Zonely Panou **Configurări → Baza de date** Actualizare configurare prin luarea de informații link-ul de bază de date din secțiunea:
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/ajLeaderboards/config.yml"
+mysql:
+  enabled: true
+  host: 'DATABASE_HOST'
+  port: 3306
+  database: 'DATABASE_NAME'
+  username: 'DATABASE_USER'
+  password: 'DATABASE_PASSWORD'
+  table_prefix: 'ajlb_'
+  update_interval: 60
+```
+
+</div>
+
+**table_prefix**to nu amesteca tabele `ajlb_` determinat ca determinat. **update_interval** determină câte secunde de date vor fi transferate într-o bază de date (recompuse: 60 secunde). Salvează fișierul și restartează serverul.
+
+## Configurați link-ul de date sezon
+
+Panou de management **Diverse → Sezonuri** deschideți partea. Pentru a crea noul sezon **Adaugă sezon** Apăsați butonul sau editați un sezon curent.
+
+**Conexiune date** Potrivire Aj Leaderboards MySQL tabel și coloanele necesare pe fila:
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/s02-veri-baglantisi-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDItdmVyaS1iYWdsYW50aXNpLXJvLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvczAyLXZlcmktYmFnbGFudGlzaS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNeVNRTCBUYWJlbCwgVXRpbGl6YXRvciDImWkgY2xhc2FtZW50IiwibG9jYWxlIjoicm8iLCJsYXlvdXQiOnsid2lkdGgiOjg3NywiaGVpZ2h0Ijo0OTcsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjgyOSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDU2MTAwMzQyMDc1MjU2NiwieSI6MC4zNzAyMjEzMjc5Njc4MDY4LCJ4MiI6MC45NTQzODk5NjU3OTI0NzQ0LCJ5MiI6MC41MjUxNTA5MDU0MzI1OTU2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2NjkzMjcyNTE5OTU0MzksInkiOjAuMzcwMjIxMzI3OTY3ODA2OCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDMxOTI3MDIzOTQ1MjY3OTYsInkiOjAuNTczNDQwNjQzODYzMTc5MSwieDIiOjAuOTY4MDcyOTc2MDU0NzMyMSwieTIiOjAuNzI4MzcwMjIxMzI3OTY3OCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45ODA2MTU3MzU0NjE4MDE2LCJ5IjowLjU3MzQ0MDY0Mzg2MzE3OTEsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L3MwMi12ZXJpLWJhZ2xhbnRpc2kucG5nIiwicm8iOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDItdmVyaS1iYWdsYW50aXNpLXJvLnBuZyJ9fQ== */}
+<img src="/images/panel/participation-seasons-guide-20261025/s02-veri-baglantisi-ro.png" alt="MySQL Table, User and ranking" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Tabelul MySQL">Select tabelul de clasament creat de Aj Leaderboards.</Card>
+  <Card title="2. Utilizator și clasament">Match nume de utilizator coloană și scorul de rangare.</Card>
+</CardGroup>
+
+| Panel Area | Their |
+| --- | --- |
+| MySQL Table | ajLeaderboards table (eg `ajlb_data` or `ajlb_kills`). |
+| User Name Column | Column holding player’s name (`player` or `player_name`). |
+| Rank Column | Numerical score column (which determines ranking)`value` or `score`). |
+| History Column | If the plugin keeps instant total `Kullanılmasın` Select. |
+
+Asigurați-vă că numele de utilizator se potrivesc cu conturile de utilizator de pe site-ul.
+
+## Opțional: Configurația biletelor de sezon
+
+Sezon Ticket (Season Pass) este o caracteristică opțională care jucătorii pot sări peste nivelurile cu puncte câștigate prin intermediul ajLeaderboard-uri și să primească premii. Dacă doriți să arate doar lista de clasament, puteți sări peste acest pas.
+
+Pentru a activa Sezonul Biletul:
+
+1. Sezon de editare ecran **Biletul de sezon** Deschide fila.
+2. **Activează biletul de sezon** Deschideți opțiunea.
+3. **Statistici privind progresele înregistrate** Selectaţi coloana de clasament pe care o link-ul de la Aj Leaderboards.
+4. **Adaugă nivel** Identificați obiectivele scorului (de exemplu 50, 100, 250 puncte) și recompense (credit, comutator de caz sau comenzi de livrare a serverului).
+
+Jucătorii vor crește punctele în timp ce efectuează acțiuni urmate de aj Leaderboards pe Minecraft, Sezonul de bare Ticket de pe site-ul poate primi de la profilul de utilizator al recompenselor pe care le merită.
+
+## Control and descuamare
+
+- **Punctele nu sunt actualizate:** `config.yml` în interiorul `update_interval` Timpul de verificare și starea de conectare MySQL. Modulul trebuie să fie autorizat să scrie în baza de date.
+- **Utilizatorul nu a fost găsit:** Dacă AuthMe sau nLogin sunt folosite pe serverul dvs., asigurați-vă că numele contului de pe site se potrivește unu-la-unu cu numele de utilizator de pe joc.
+- **Sortare pare gol:** `ajlb_` Verificați dacă există date pe tabele; jucătorii pot obține mese goale până când intră în server și creează statistici.
+
+[Ghid de anotimpuri](/ro/guides/seasons) · [Setări bilete de sezon](/ro/guides/season-tickets) · [Gestionarea bazelor de date](/ro/guides/database) · [Conexiuni și unelte](/ro/integrations/overview)

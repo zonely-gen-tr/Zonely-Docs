@@ -1,0 +1,64 @@
+---
+title: "API v1 参考"
+description: "此版本提供读取权限。响应仅包含下文定义的字段。"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+此版本提供读取权限。响应仅包含下文定义的字段。
+
+[API 快速入门](/zh-CN/developers/overview)
+
+## 发布状态
+
+这些路由已在本地开发版本中验证。您的安装需要 API v1 更新。
+
+## 身份验证
+
+使用您自己的 Zonely 网站地址。在管理后台启用 API，并将密钥保存在服务器上。
+
+`X-API-Key` · `Authorization: Bearer <token>`
+
+## 分页
+
+对于列表，将 next_offset 作为下一次请求的 offset。null 表示最后一页。
+
+- `limit` (1–100, 20)
+- `offset` (0–1,000,000, 0)
+
+在列表 URL 后添加 `/{id}` 可获取单条记录。
+
+价格和余额以十进制字符串返回。存储的价格和库存不会计算结账金额或商品变体库存。
+
+在其他应用中渲染 HTML 字段前，请先进行清理。
+
+## 响应与错误
+
+| HTTP | JSON |
+| --- | --- |
+| 400 | `invalid_pagination` |
+| 401 | `api_key_required` / `status: error` |
+| 404 | `not_found` |
+| 405 | `method_not_allowed` |
+| 429 | `Retry-After` |
+| 503 | `unavailable` / `status: error` |
+
+[网站设置](/zh-CN/developers/api-v1/site) · `GET /api/v1/site`
+
+[商品分类](/zh-CN/developers/api-v1/categories) · `GET /api/v1/categories` · `GET /api/v1/categories/{id}`
+
+[商品](/zh-CN/developers/api-v1/products) · `GET /api/v1/products` · `GET /api/v1/products/{id}`
+
+[公告](/zh-CN/developers/api-v1/announcements) · `GET /api/v1/announcements` · `GET /api/v1/announcements/{id}`
+
+[轮播图](/zh-CN/developers/api-v1/sliders) · `GET /api/v1/sliders` · `GET /api/v1/sliders/{id}`
+
+[自定义页面](/zh-CN/developers/api-v1/pages) · `GET /api/v1/pages` · `GET /api/v1/pages/{id}`
+
+[货币](/zh-CN/developers/api-v1/currencies) · `GET /api/v1/currencies` · `GET /api/v1/currencies/{id}`
+
+[用户](/zh-CN/developers/api-v1/users) · `GET /api/v1/users` · `GET /api/v1/users/{id}`
+
+[订单](/zh-CN/developers/api-v1/orders) · `GET /api/v1/orders` · `GET /api/v1/orders/{id}`
+
+[支持工单](/zh-CN/developers/api-v1/support-tickets) · `GET /api/v1/support-tickets` · `GET /api/v1/support-tickets/{id}`

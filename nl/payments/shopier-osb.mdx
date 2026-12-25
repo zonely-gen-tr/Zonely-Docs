@@ -1,0 +1,146 @@
+---
+title: "Shopier OSB"
+description: "Automatische order notificatie en krediet verkoop installatie door het creëren van producten uit Shopier winkel."
+icon: "/images/doc-icons/odemeler--shopier-osb.png"
+---
+
+<img src="/images/doc-icons/odemeler--shopier-osb.png" alt="Shopier OSB logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+De basisinstallatie en automatische order notificatie stappen die nodig zijn om credit sale te maken via Shopier worden hieronder beschreven.
+
+Shopier OSB is de order notificatie integratie die wordt gebruikt door het maken van producten direct in uw Shopier winkel. [Shopier PAT](/nl/payments/shopier-pat) Verschillende producten van de methode worden geopend in uw Shopier winkel.
+
+<Note>
+**Belangrijk:** Wanneer de Shopier module wordt geactiveerd, worden kredietproducten nu niet beheerd vanuit de lokale kredietpakketten op het paneel, maar rechtstreeks vanuit de producten aan de Shopier kant. In dit geval blijven klassieke kredietpakketten uitgeschakeld.
+</Note>
+
+## Hoe te om krediet te berekenen?
+
+Het systeemkredietbedrag is gebaseerd op het aantal producten in de naam:
+
+* **100 Credits** 100 credit wordt geüpload naar de gebruiker als het product wordt gekocht.
+* **250 Credits**, **500 Credits** Het kredietbedrag moet duidelijk worden geschreven in productnamen.
+* Het product kan worden gebruikt als een nummer of prijs back-up als er geen. De meest garantie methode is om het bedrag van het krediet op de naam van het product duidelijk te schrijven.
+
+## 1. Activeer de Shopier module
+
+Vanuit het managementpanel:
+**Settings → Addons → Shopier**
+
+Activeer de Shopier module en log in op instellingen.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-3-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMy1ubC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0zLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlNob3AgTGlua2ksIFBlcnNvbmFsIEFjY2VzcyBTd2l0Y2ggKFBBVCksIE9TQiBHZWJydWlrZXJzbmFhbSBlbiB3YWNodHdvb3JkIiwibG9jYWxlIjoibmwiLCJsYXlvdXQiOnsid2lkdGgiOjEyNDAsImhlaWdodCI6NDgwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTkyLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjI3NzAxNjEyOTAzMjI1ODEsInkiOjAuMjU2MjUsIngyIjowLjk1MjQxOTM1NDgzODcwOTcsInkyIjowLjM0NzkxNjY2NjY2NjY2NjY1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2MDQ4Mzg3MDk2Nzc0MTksInkiOjAuMjU2MjUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjI3NzAxNjEyOTAzMjI1ODEsInkiOjAuMzgzMzMzMzMzMzMzMzMzMzYsIngyIjowLjk1MjQxOTM1NDgzODcwOTcsInkyIjowLjQ3NSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjA0ODM4NzA5Njc3NDE5LCJ5IjowLjM4MzMzMzMzMzMzMzMzMzM2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzcwMTYxMjkwMzIyNTgxLCJ5IjowLjUxMDQxNjY2NjY2NjY2NjYsIngyIjowLjk1MjQxOTM1NDgzODcwOTcsInkyIjowLjYwMjA4MzMzMzMzMzMzMzMsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYwNDgzODcwOTY3NzQxOSwieSI6MC41MTA0MTY2NjY2NjY2NjY2LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMy5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0zLW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-3-nl.png" alt="Shop Linki, Personal Access Switch (PAT), OSB User Name & Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Shop Link">Voer de volledige link in van uw Shopier store.</Card>
+  <Card title="2. Persoonlijke toegangsschakelaar (PAT)">Enter de sleutel die is gemaakt op het Shopier-paneel.</Card>
+  <Card title="3. OSB gebruikersnaam en wachtwoord">Voer de gebruikersnaam en het wachtwoord in in het veld ordermelding.</Card>
+</CardGroup>
+
+## 2. Haal Shopier winkellink
+
+1. Log in op uw Shopier-account.
+2. Kopieer uw winkellink.
+3. Beheerpaneel **Koppeling winkelen** Plak het in het veld.
+
+Monsterformaat:
+`www.shopier.com/magazaadi`
+
+> [!NOTE]
+> Het kan alleen werken als u de naam van de winkel, maar de meest gezonde methode is om de volledige winkel link.
+
+## 3. Maak persoonlijke toegangssleutel
+
+1. Activeer twee stappen verificatie op uw Shopier-account.
+2. Menu **Accountbeheer → Persoonlijke toegangsschakelaar** Voer de sectie in.
+3. Maak een nieuwe persoonlijke toegangssleutel aan.
+4. Kopieer de sleutel die u maakt.
+5. Beheerpaneel **Persoonlijke toegangssleutel** Plak het in het veld.
+
+> [!NOTE]
+> Als u voor uw eigen Shopier-account integreert, hoeft u de ontwikkelaarmodus niet te openen. Persoonlijke toegangsschakelaar is voldoende.
+
+## 4. OSB gebruikersnaam en OSB wachtwoord
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-0-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMC1ubC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0wLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkludGVncmF0aWVzIE1lbnUsIEF1dG9tYXRpc2NoZSBvcmRlcm5vdGlmaWNhdGllIChPU0IpIiwibG9jYWxlIjoibmwiLCJsYXlvdXQiOnsid2lkdGgiOjM4OCwiaGVpZ2h0Ijo2NDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjM0MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wOTI3ODM1MDUxNTQ2MzkxOCwieSI6MC40OTUzNzAzNzAzNzAzNzAzNSwieDIiOjAuNzUsInkyIjowLjU1NDAxMjM0NTY3OTAxMjQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzc1NzczMTk1ODc2Mjg4NywieSI6MC40OTUzNzAzNzAzNzAzNzAzNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMTc1MjU3NzMxOTU4NzYyODcsInkiOjAuNjA5NTY3OTAxMjM0NTY3OSwieDIiOjAuNzUsInkyIjowLjY4NjcyODM5NTA2MTcyODQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzc1NzczMTk1ODc2Mjg4NywieSI6MC42MDk1Njc5MDEyMzQ1Njc5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMC5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0wLW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-0-nl.png" alt="Integrations Menu, Automatic Order Notice (OSB)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Menu Integraties">Klik op het tabblad Integraties van het linkermenu van het Shopier-paneel.</Card>
+  <Card title="2. Automatische bestellingsnotificatie (OSB)">Krijg gebruikersnaam en wachtwoordinformatie door het OSB submenu te openen.</Card>
+</CardGroup>
+
+1. Shopier account **Aanvullende functies → Bestellingsbericht** Voer de sectie in.
+2. Home **OSB gebruikersnaam** en **OSB-wachtwoord** Informatie ophalen.
+3. Beheerpaneel **OSB gebruikersnaam** en **OSB Wachtwoord** Plak de velden.
+
+> [!IMPORTANT]
+> **Belangrijk:** OSB is een oude generatie functie van Automatische Order Notice. Het huidige alternatieve webhook systeem. Nogmaals, het is aanbevolen om OSB informatie te vullen omdat deze gebieden beschikbaar zijn op uw paneel.
+
+## 5. Voer melding URL in
+
+Als u een domein hebt dat een webhook, notificatie of ordermelding URL aan de Shopier kant wilt maken, vul dan het volgende adres in:
+
+```
+https://siteniz.com/process/shopier
+```
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-1-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMS1ubC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0xLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Ik5vdGlmaWNhdGllc3RhdHVzIChBY3RpdiksIGtlbm5pc2dldmluZyBVUkwgKHRlcnVncm9lcCkiLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6MTI4NCwiaGVpZ2h0Ijo0NTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyMzYsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuODY5MjMxODkyNTIzMzY0NSwieSI6MC4xMDY4MjgxOTM4MzI1OTkxMiwieDIiOjAuOTU3MTY1MTA5MDM0MjY3OSwieTIiOjAuMTYxODk0MjczMTI3NzUzMywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjQ5NTMyNzEwMjgwMzc0LCJ5IjowLjEwNjgyODE5MzgzMjU5OTEyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDI4MzQ4OTA5NjU3MzIwODUsInkiOjAuMjk2MjU1NTA2NjA3OTI5NTQsIngyIjowLjgwOTA1NjE3MjExODM4MDEsInkyIjowLjM4NDM2MTIzMzQ4MDE3NjIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuODE2ODQ0MzM0MTEyMTQ5NSwieSI6MC4yOTYyNTU1MDY2MDc5Mjk1NCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNob3BpZXItb3NiLTEucG5nIiwibmwiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMS1ubC5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-1-nl.png" alt="Notification Status (Activ), Notification URL (Callback)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Notificatiestatus (Activ)">Verifieer of de automatische order notificatiedienst actief is.</Card>
+  <Card title="2. Notificatie-URL (terugbellen)">https://siteniz.com/process/shopier adresini girin.</Card>
+</CardGroup>
+
+Dit adres maakt het mogelijk de orderinformatie automatisch op uw site aan te komen wanneer de betaling is voltooid.
+
+## 6. Maak een lening product
+
+Voer het volgende gedeelte in op het Shopier-paneel:
+**Products → Product Listing**
+
+1. **Nieuw product** Create.
+2. Typ de productnaam met krediethoeveelheid.
+   * `100 Kredi`
+   * `250 Kredi`
+   * `500 Kredi`
+3. Vul prijs, beschrijving, visuele en andere basisinformatie.
+4. Opslaan en lijst van het product.
+
+> [!NOTE]
+> Productbeschrijving is niet verplicht. Voor credit loading systeem **Notitie voor het aanpassen van bestellingen** niet vereist om de ruimte te vullen.
+
+## Hoe werkt e-mail match?
+
+Het systeem ontvangt het e-mailadres van de klant dat op het Shopier betaalscherm is ingevoerd en komt overeen met de gebruikersaccount op de site.
+
+Dus klant:
+* E-mailadres dat gebruikt op Shopier betaalscherm
+* E-mailadres op de site account
+
+**should be the same.**
+
+> [!WARNING]
+> **Belangrijk:** Als de klant betaalt met een ander e-mailadres, kan het systeem de gebruiker niet vinden en wordt het krediet niet automatisch geladen.
+
+## Wat te doen voor testen?
+
+1. Maak een laag consistent proefkrediet product in uw Shopier winkel:
+   * `1 Kredi` of `10 Kredi`
+2. Test uw website door het maken van een echte betaling met uw e-mailadres bent u geregistreerd.
+3. Controleer of het krediet automatisch wordt toegevoegd nadat de betaling is voltooid.
+
+Installatie is voltooid. Nu kunt u credit verkopen via Shopier en bieden automatisch laden van krediet na betalingen.
+
+[Beschikkingen](/nl/guides/orders) · [Overzicht van de betalingsmethoden](/nl/payments/overview) · [Shopier PAT](/nl/payments/shopier-pat)

@@ -1,0 +1,35 @@
+---
+title: "Objednávky"
+description: "GET /api/v1/orders"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[Referenční příručka API v1](/cs/developers/api-v1)
+
+`GET /api/v1/orders` · `GET /api/v1/orders/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/orders?limit=20&offset=0"
+```
+
+U seznamů předejte next_offset jako offset dalšího požadavku. Hodnota null označuje poslední stránku.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/orders/1"
+```
+
+Ceny a zůstatky jsou desetinné řetězce. Cena a sklad produktu jsou uložené hodnoty bez výpočtu pokladny a variant.
+
+## Pole odpovědi
+
+| Pole odpovědi | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `user_id` | `integer` / `null` |
+| `subtotal` | `string` / `null` |
+| `discount` | `string` / `null` |
+| `total` | `string` / `null` |
+| `created_at` | `string` / `null` |

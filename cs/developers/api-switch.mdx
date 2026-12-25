@@ -1,0 +1,21 @@
+---
+title: "API přepínač"
+description: "Přístup k existujícím transakcím API s klíčem v panelu managementu."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+Řídící panel **API klíč** Otevřete stránku. Aktivujte stav API a zkopírujte svůj klíč.
+
+Při odesílání žádostí na existující GET a POST adresy přidejte následující záhlaví:
+
+```http
+X-API-Key: ANAHTARINIZ
+```
+
+Lze použít také partnerský regulátor `Authorization: Bearer ANAHTARINIZ`. Adresy a parametry transakce jsou uvedeny na referenčních stránkách. Pro klíčové požadavky nemusíte posílat relaci prohlížeče nebo ověření formulářů.
+
+API klíč zpracovává řídící orgán vašeho webu. Ukládejte svůj klíč na vašem serveru. Aktualizujte své odkazy s novou hodnotou, pokud obnovíte.
+
+## Request limit
+
+Průměrné 2 požadavky za sekundu na klíč jsou 30 požadavků v krátkodobé hustotě. `429` v odpovědi `Retry-After` čekat do určených sekund.

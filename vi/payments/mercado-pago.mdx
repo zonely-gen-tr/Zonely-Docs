@@ -1,0 +1,45 @@
+---
+title: "Mercado Pago"
+description: "Kết nối thông báo và truy cập của ứng dụng Mercado Pago của bạn."
+icon: "/images/doc-icons/odemeler--mercado-pago.png"
+---
+
+<img src="/images/doc-icons/odemeler--mercado-pago.png" alt="Mercado Pago logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Kết nối thông báo và truy cập của ứng dụng Mercado Pago của bạn.
+
+## Chuẩn bị chi tiết tài khoản
+
+Tài khoản nhà phát triển Lòng trung thành **Sự kết hợp của bạn** Mở ứng dụng của bạn từ phần. Môi trường của bạn ở trên trang Credentials **Truy cập Token** Lấy giá trị đi.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-mercado-pago-1-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEtdmkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiROG6pXUgaGnhu4d1IHRydXkgY+G6rXAgc+G6o24geHXhuqV0IiwibG9jYWxlIjoidmkiLCJsYXlvdXQiOnsid2lkdGgiOjk3MSwiaGVpZ2h0IjoxMDYsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjkyMywiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNTQ1ODI5MDQyMjI0NTEwOCwieSI6MC4yNjQxNTA5NDMzOTYyMjY0LCJ4MiI6MC45MzA5OTg5NzAxMzM4ODI2LCJ5MiI6MC42NDE1MDk0MzM5NjIyNjQxLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0MTI5NzYzMTMwNzkzLCJ5IjowLjI2NDE1MDk0MzM5NjIyNjQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1tZXJjYWRvLXBhZ28tMS5wbmciLCJ2aSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1tZXJjYWRvLXBhZ28tMS12aS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-mercado-pago-1-vi.png" alt="Production Access token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. thẻ truy cập sản xuất">Sao chép giá trị hiệu suất của môi trường sản xuất.</Card>
+</CardGroup>
+
+## Tạo thành một kỷ lục thanh toán #
+
+Bảng quản lý **Lưu các phương pháp thanh toán** Mở ra đi. **Thêm phương pháp thanh toán** Chuẩn bị đăng ký mới với; **Tựa** Gõ tên để hiển thị người dùng ra trường. **Mercado Pago** Chọn và điền vào những thông tin sau.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Access Token** | The specific Access Token value of the app. |
+| **Country** | Mercado Pago is the country where your account is connected. |
+| **Webhook Secret** | The key to the signature given in the Webhooks section of the same application. |
+
+## Thông báo và thiết lập môi trường
+
+Xác định mục tiêu của thông báo thanh công cụ trong phần App Weboks. Hãy gọi lại sau. URL trong bản đăng ký và trình chọn lựa thông tin mật của cùng ứng dụng. Lựa chọn quốc gia nên khớp với tài khoản ứng dụng và tiền tệ bộ sưu tập.
+
+Sau khi anh đăng nhập **Sửa** Mở lại với. **Gọi lại URL** Hãy lấy địa chỉ đầy đủ của tờ này với cái nút sao chép trên dòng. Hãy chuyển đổi địa chỉ này, gồm cả trường thông báo trong nhà cung cấp, tham số truy vấn.
+
+## Theo dõi thanh toán
+
+Số hiệu giao tiếp, số lượng và tình trạng thanh công cụ **Lưu trả tiền** Theo hướng đó. Zonely Đăng ký nên hiển thị cùng một thao tác với giấy đăng ký nhà cung cấp. Kiểm tra lại việc giao hàng từ thứ tự.
+
+[Tài liệu Mercado Pago](https://www.mercadopago.com.br/developers/vi/docs/your-integrations/credentials)* [Thanh toán hồ sơ và lịch sử](/vi/guides/payment-gateways)* [Phương pháp thanh toán](/vi/payments/overview)

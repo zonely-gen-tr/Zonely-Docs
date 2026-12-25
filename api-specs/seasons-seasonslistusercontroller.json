@@ -1,0 +1,127 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Sezonlar",
+    "version": "2026-10-27",
+    "description": "Sezonlar işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://example.com",
+      "description": "Örnek alan adı — kendi Zonely kurulumunuzla değiştirin"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "get": {
+        "operationId": "Seasons_SeasonsListUserController",
+        "summary": "Sezonlar",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Seasons"
+              ],
+              "default": "Seasons"
+            },
+            "example": "Seasons",
+            "description": "Bu işlemin modülü."
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SeasonsListUserController"
+              ],
+              "default": "SeasonsListUserController"
+            },
+            "example": "SeasonsListUserController",
+            "description": "Modülle birlikte gönderilecek işlem adı."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Yanıt alanları.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "number"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "season_start": {
+                        "type": "string"
+                      },
+                      "table_columns": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "title": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request GET \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Seasons&container=SeasonsListUserController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\""
+          }
+        ],
+        "security": [
+          {},
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    }
+  },
+  "x-zonely-evidence": {
+    "verification": "historical-response",
+    "historicalDate": "2026-10-16",
+    "sourceCheckedAt": "2026-10-27",
+    "liveExecuted": false,
+    "sources": [
+      {
+        "file": "Files/Src/MVC/TemplateRuntime/ScriptConfigs/pages_main_main_seasons_data_table.php",
+        "line": 7
+      }
+    ]
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

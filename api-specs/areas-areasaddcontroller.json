@@ -1,0 +1,107 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kayıt oluştur",
+    "version": "1.0",
+    "description": "Kayıt oluştur işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Areas_AreasAddController_POST",
+        "summary": "Kayıt oluştur",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Areas"
+              ],
+              "default": "Areas"
+            },
+            "example": "Areas"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "AreasAddController"
+              ],
+              "default": "AreasAddController"
+            },
+            "example": "AreasAddController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "Ad."
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "Açıklama."
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "is_public": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "is_required": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Areas&container=AreasAddController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --form 'name=ALAN_DEGERI' \\\n  --form 'description=ALAN_DEGERI' \\\n  --form 'type=ALAN_DEGERI' \\\n  --form 'is_public=ALAN_DEGERI' \\\n  --form 'is_required=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

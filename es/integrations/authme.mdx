@@ -1,0 +1,92 @@
+---
+title: "AuthMe"
+description: "Coincide con las entradas de Minecraft con la tabla de usuarios del sitio."
+icon: "/images/doc-icons/baglantilar--authme.svg"
+---
+
+Con AuthMe, puede conectar Minecraft y cuentas de sitio a la tabla de usuarios comunes. Conexión de cuenta AuthMe si el producto comandos [WebSender](/es/integrations/websender) o [ZonelyCore](/es/integrations/zonelycore) manage.
+
+## Prepare the plugin
+
+[Puestos de AuthMe](https://github.com/AuthMe/AuthMeReloaded/releases) Obtener JAR archivo que se ajusta a la versión del servidor. **plugs/** Ponlo en la carpeta y comienza el servidor para crear el archivo del conjunto. Edita la configuración cuando el servidor está cerrado.
+
+## Make Database Match
+
+Panel Zonely **Ajustes → Base de datos** abre la parte. Obtener la dirección, puerto, nombre y acceso información de su propia base de datos. **Constructor de integración → AuthMe** Caja de enlace de la sección. Disponible **plug-ins/AuthMe/config.yml** en el archivo **DataSource** Editar la parte.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-03-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLWVzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTZWxlY2Npb25lIGVsIHBsdWdpbiwgcHJlY29uZmlndXJhZG8iLCJsb2NhbGUiOiJlcyIsImxheW91dCI6eyJ3aWR0aCI6MTE0OCwiaGVpZ2h0Ijo1MTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQwMDY5Njg2NDExMTQ5ODIsInkiOjAuMTM2MTg2NzcwNDI4MDE1NTUsIngyIjowLjI1NDM1NTQwMDY5Njg2NDEzLCJ5MiI6MC41NDA4NTYwMzExMjg0MDQ2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI2MzA2NjIwMjA5MDU5MjM0LCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzUyNjEzMjQwNDE4MTE4NiwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwieDIiOjAuOTU5OTMwMzEzNTg4ODUwMiwieTIiOjAuODM2NTc1ODc1NDg2MzgxMywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Njg2NDExMTQ5ODI1Nzg0LCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLnBuZyIsImVzIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1lcy5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-03-es.png" alt="Select the plugin, Pre-configured" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Seleccione el plugin">Abre el borrador de configuración del plugin que conectará.</Card>
+  <Card title="2. Listo para configurar">Copiar la partición producida por su propio enlace.</Card>
+</CardGroup>
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/AuthMe/config.yml · la sección relevante"
+DataSource:
+  backend: MYSQL
+  caching: false
+  mySQLHost: 'db.example.com'
+  mySQLPort: 3306
+  mySQLDatabase: 'zonely'
+  mySQLUsername: 'zonely_game'
+  mySQLPassword: 'DATABASE_PASSWORD'
+  mySQLTablename: userslist
+  mySQLColumnId: id
+  mySQLColumnName: subname
+  mySQLRealName: nick
+  mySQLColumnPassword: password
+  mySQLColumnSalt: ''
+  mySQLColumnEmail: email
+  mySQLColumnLogged: authme_logged
+  mySQLColumnHasSession: authme_session
+  mySQLtotpKey: totp
+  mySQLColumnIp: ip
+  mySQLColumnLastLogin: authme_lastlogin
+  mySQLColumnRegisterDate: authme_created_at
+  mySQLColumnRegisterIp: authme_regip
+  mySQLlastlocX: x
+  mySQLlastlocY: y
+  mySQLlastlocZ: z
+  mySQLlastlocWorld: world
+  mySQLlastlocYaw: yaw
+  mySQLlastlocPitch: pitch
+  poolSize: 3
+  maxLifetime: 1140000
+```
+
+</div>
+
+La gráfica de la cuenta en este mapa **Newslist**, nombre de usuario **subname**, nombre del reproductor **nick**, contraseña **password** es la zona. Cambiar la información de host y usuario con su propia base de datos. Obtener la copia de seguridad de su base de datos antes de cambiar la tabla de cuenta existente.
+
+## Coincide con el método de contraseña
+
+El algoritmo de cifrado de contraseñas de su sitio en la configuración de AuthMe **passwordHash** el ajuste debe ser el mismo uno a uno. Desde el panel de administración para hacer el tipo de cifrado de la misma:
+
+**Settings → System Settings → Cryptographic Encryption**
+
+Introduzca la sección y el algoritmo que es adecuado para su configuración de AuthMe (por ejemplo, **BCRYPT** o **SHA256**Select ) Modifica alternativamente el algoritmo en su archivo AuthMe de acuerdo con la selección activa en el panel.
+
+<div className="zn-developer-code">
+
+```yaml title="Ejemplo de un sitio usando BCRYPT"
+settings:
+  security:
+    passwordHash: BCRYPT
+```
+
+</div>
+
+> √≥ [WARNING]
+> √ Las contraseñas registradas existentes no se convierten automáticamente cuando se cambia el algoritmo de cifrado. En el servidor de juegos `passwordHash` valor en el sitio `Kriptografik Şifreleme` Si los usuarios no están conectados, los usuarios reciben error de contraseña al iniciar sesión en el juego.
+
+## Check the input
+
+Reinicie el servidor y revise el enlace de base de AuthMe. Si no se encuentra la cuenta, compare el formato de la tabla y el mapeo de nombres de usuario; si la contraseña es rechazada, compare el formato del hash. El nuevo registro y cambio de contraseña debe ser escrito al mismo registro de usuario.
+
+[Fuente de configuración de AuthMe](https://github.com/AuthMe/AuthMeReloaded) · [Base de datos](/es/guides/database) · [Ajustes del sistema](/es/guides/system-settings) · [Conexiones y herramientas](/es/integrations/overview)

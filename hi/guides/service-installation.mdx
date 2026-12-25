@@ -1,0 +1,40 @@
+---
+title: "अपने सर्वर पर सेवाओं को स्थापित करें"
+icon: "/images/doc-icons/ui-server.svg"
+description: "विंडोज या लिनक्स पैकेज डाउनलोड करें, सेटअप चलाएं और प्रासंगिक व्यवस्थापक पृष्ठ पर कनेक्शन का परीक्षण करें।"
+---
+
+केवल वही सेवा जो आपको चाहिए डाउनलोड करें। मुख्य वेबसाइट स्वतंत्र रूप से चलती है। डिसकॉर्ड बॉट और Zonely MCP एक स्थानीय सेवा स्थापना के बिना काम करते हैं।
+
+## पैकेज चुनें
+
+| डाउनलोड | Windows | Linux | SHA256 |
+| --- | --- | --- | --- |
+| LiveKit | [Windows](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest/download/Zonely-LiveKit-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest/download/Zonely-LiveKit-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest) |
+| Minigame | [Windows](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest) |
+| AFK | [Windows](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest/download/Zonely-AFK-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest/download/Zonely-AFK-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest) |
+| SFTPGo | [Windows](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest) |
+| WAF | [Windows](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest) |
+
+## Windows or Linux
+
+1. अपने ऑपरेटिंग सिस्टम के लिए ZIP डाउनलोड करें। उसी रिलीज में फ़ाइल के साथ चेकसम की तुलना करें। वेब रूट के बाहर एक अलग निर्देशिका में संग्रह निकालें।
+
+   `SHA256SUMS.txt`
+2. कॉन्फ़िगरेशन फ़ाइल के साइट क्षेत्र में अपना डोमेन दर्ज करें। प्रोटोकॉल, पथ और www उपसर्ग को छोड़ दें। सेवा के लिए DNS रिकॉर्ड तैयार करें।
+
+   `setup.json → site → example.com`
+3. विंडोज 10 या 11 पर डोकर डेस्कटॉप में लिनक्स कंटेनरों का चयन करें। विंडोज सर्वर के लिए, लिनक्स वर्चुअल मशीन में लिनक्स चरणों का पालन करें।
+
+   `Setup-Windows.cmd`
+4. लिनक्स पर Docker Engine और Compose v2 का उपयोग करें। निकाले गए निर्देशिका से इस कमांड को चलाएं।
+
+   `bash setup-linux.sh`
+
+## कनेक्शन सत्यापित करें
+
+स्टार्टअप के बाद, उस सेवा के लिए सेटिंग खोलें। बचत से पहले कनेक्शन का परीक्षण करें। सार्वजनिक निर्देशिका, भंडार और समर्थन संदेश से कनेक्शन फ़ाइलों, पर्यावरण चर और कुंजी को बाहर रखें।
+
+**संबंधित गाइड**
+
+[बैठक](/hi/guides/meeting) · [मिनिमल स्टूडियो](/hi/guides/minigame-studio) · [Minecraft AFK बॉट](/hi/guides/minecraft-afk-bot) · [टेम्पलेट्स](/hi/guides/templates) · [फ़ायरवॉल और यातायात](/hi/guides/firewall-waf)

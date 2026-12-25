@@ -1,0 +1,65 @@
+---
+title: "Mini server di gioco"
+description: "Collegare il processo di gioco al pannello di gestione con JSON."
+icon: "/images/doc-icons/baglantilar--mini-oyun-sunucusu.svg"
+---
+
+## Connessione in camera e agente server
+
+Collegare il gateway prima in modo che i giocatori del browser possono condividere una stanza. L'agente del server qui sotto è per la gestione di un processo di gioco sulla propria macchina.
+
+**Guide correlate**
+
+[Minigame Studio](/it/guides/minigame-studio)
+
+Lo strumento del server di gioco mini collega il processo di gioco nella tua macchina a Zonely Minigame Gateway. Lo stato di connessione da pannello, l'output di processo e le misurazioni del sistema possono essere monitorate.
+
+## Preparare il record di connessione
+
+**Gestione → Mini Giochi** Creare la connessione server per il gioco corrispondente nella sezione. Ottieni la connessione JSON prodotta dal pannello. Questi dati contengono ID specifici per il sito e il server.
+
+## Avvia lo strumento
+
+[Pacchetto ufficiale](https://github.com/zonely-gen-tr/zonely-minigame-server) Scarica e tieni i file nella stessa cartella. È richiesto **Node.js 20 o superiore**. Eseguire il launcher del sistema:
+
+<Tabs>
+<Tab title="Windows">
+<div className="zn-developer-code">
+
+```bat title="Windows" icon="/images/doc-icons/ui-monitor.svg"
+Zonely-Minigame-Server.bat
+```
+
+</div>
+</Tab>
+<Tab title="Linux">
+<div className="zn-developer-code">
+
+```bash title="Linux" icon="/images/doc-icons/ui-terminal.svg" lines
+chmod +x zonely-minigame-server.sh
+./zonely-minigame-server.sh
+```
+
+</div>
+</Tab>
+</Tabs>
+
+Il primo formato **config.json** Digitare il JSON completo che si ottiene dal pannello al file.
+
+## Selezionare il processo di gioco
+
+| Area | Funzione |
+| --- | --- |
+| process.command | Applicazione per avviare il processo di gioco. |
+| Process.args | Parametri di avvio. |
+| Process.cwd | Cartella di lavoro del processo. |
+| process.env | Valori dell'ambiente. |
+| auto_start | Avvio automatico quando la connessione viene installata. |
+
+Aree di processo complete secondo la propria applicazione e riavviare lo strumento. **connection_key** e proteggere altri ID di connessione sotto forma di pannello prodotto.
+
+## Guarda dal pannello
+
+Apri lo stato di connessione e l'output di log. Controlla il comando di processo, i parametri e la cartella di lavoro se il veicolo è collegato e il gioco non è avviato.
+
+[Gestione dei giochi](/it/guides/minigame-studio) · [Collegamenti e strumenti](/it/integrations/overview)

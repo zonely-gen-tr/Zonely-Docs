@@ -1,0 +1,146 @@
+---
+title: "Shopier OSB"
+description: "Automatické oznámení objednávky a prodej úvěru instalace vytvořením produktů z Shopier obchodu."
+icon: "/images/doc-icons/odemeler--shopier-osb.png"
+---
+
+<img src="/images/doc-icons/odemeler--shopier-osb.png" alt="Shopier OSB logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Základní instalační a automatické kroky pro oznámení objednávky potřebné k prodeji úvěru prostřednictvím Shopier jsou popsány níže.
+
+Shopier OSB je integrace oznámení o objednávce, která se používá při vytváření produktů přímo ve Vašem Shopier Obchod. [Obývací papír](/cs/payments/shopier-pat) Různé produkty z metody jsou otevřeny ve vašem Shopier Obchod.
+
+<Note>
+**Důležité:** Když je aktivován modul Shopier, úvěrové produkty nejsou nyní spravovány z místních úvěrových balíčků na panelu, ale přímo z produktů na straně Shopier. V tomto případě jsou klasické úvěrové balíčky nadále zakázány.
+</Note>
+
+## How to calculation credit?
+
+Výše systémového úvěru se bere z počtu produktů v názvu:
+
+* **100 kreditů** 100 je nahrán na uživatele, pokud je produkt zakoupen.
+* **250 kreditů**, **500 kreditů** Částka úvěru by měla být jasně zapsána v názvech produktů.
+* Produkt může být použit jako číslo nebo cenovou zálohu, pokud neexistuje. Nejgarantovanější metodou je jasně zapsat částku úvěru ve jménu produktu.
+
+## 1. Aktivujte modul Shopier
+
+Z řídící komise:
+**Settings → Addons → Shopier**
+
+Aktivujte modul Shopier a přihlaste se k nastavení.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-3-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMy1jcy5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0zLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Ik9iY2hvZCBMaW5raSwgUMWZZXDDrW5hxI0gb3NvYm7DrWNoIHDFmcOtc3R1cMWvIChQQVQpLCBPU0IgVcW+aXZhdGVsc2vDqSBqbcOpbm8gYSBoZXNsbyIsImxvY2FsZSI6ImNzIiwibGF5b3V0Ijp7IndpZHRoIjoxMjQwLCJoZWlnaHQiOjQ4MCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTE5MiwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4yNzcwMTYxMjkwMzIyNTgxLCJ5IjowLjI1NjI1LCJ4MiI6MC45NTI0MTkzNTQ4Mzg3MDk3LCJ5MiI6MC4zNDc5MTY2NjY2NjY2NjY2NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjA0ODM4NzA5Njc3NDE5LCJ5IjowLjI1NjI1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzcwMTYxMjkwMzIyNTgxLCJ5IjowLjM4MzMzMzMzMzMzMzMzMzM2LCJ4MiI6MC45NTI0MTkzNTQ4Mzg3MDk3LCJ5MiI6MC40NzUsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYwNDgzODcwOTY3NzQxOSwieSI6MC4zODMzMzMzMzMzMzMzMzMzNiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjc3MDE2MTI5MDMyMjU4MSwieSI6MC41MTA0MTY2NjY2NjY2NjY2LCJ4MiI6MC45NTI0MTkzNTQ4Mzg3MDk3LCJ5MiI6MC42MDIwODMzMzMzMzMzMzMzLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2MDQ4Mzg3MDk2Nzc0MTksInkiOjAuNTEwNDE2NjY2NjY2NjY2NiwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNob3BpZXItb3NiLTMucG5nIiwiY3MiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMy1jcy5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-3-cs.png" alt="Shop Linki, Personal Access Switch (PAT), OSB User Name & Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Odkaz na obchod">Enter celý odkaz na váš Shopier store.</Card>
+  <Card title="2. Osobní přístupový vypínač (PAT)">Zadejte klíč vytvořený na klávesy Shopier panel.</Card>
+  <Card title="3. Uživatelské jméno OSB & heslo">Enter uživatelské jméno a heslo v poli oznámení objednávky.</Card>
+</CardGroup>
+
+## 2. Získejte Shopier shop link
+
+1. Přihlášení na váš Shopier účet.
+2. Kopírujte svůj odkaz na obchod.
+3. Řídící panel **Odkaz na obchod** Vložit v poli.
+
+Formát vzorku:
+`www.shopier.com/magazaadi`
+
+> [! NOTE]
+> Může fungovat pouze, pokud zapíšete název obchodu, ale nejzdravější metodou je zadat celý odkaz na obchod.
+
+## 3. Vytvořit osobní přístupový klíč
+
+1. Aktivujte dvoustupňovou kontrolu na vašem účtu Shopier.
+2. Menu **Správa účtu → Přepínač osobních přístupů** Zadejte sekci.
+3. Vytvořit nový osobní přístupový klíč.
+4. Kopírovat klíč, který vytvoříte.
+5. Řídící panel **Osobní přístupový klíč** Vložit v poli.
+
+> [! NOTE]
+> Pokud integrujete pro svůj vlastní účet Shopier, nemusíte otevřít developerský režim. Osobní přístupový spínač stačí.
+
+## 4. OSB uživatelské jméno a OSB heslo
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-0-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMC1jcy5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0wLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Ik1lbnUgSW50ZWdyYXRpb25zLCBBdXRvbWF0aWNrw6kgb3puw6FtZW7DrSBvIG9iamVkbsOhdmNlIChPU0IpIiwibG9jYWxlIjoiY3MiLCJsYXlvdXQiOnsid2lkdGgiOjM4OCwiaGVpZ2h0Ijo2NDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjM0MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wOTI3ODM1MDUxNTQ2MzkxOCwieSI6MC40OTUzNzAzNzAzNzAzNzAzNSwieDIiOjAuNzUsInkyIjowLjU1NDAxMjM0NTY3OTAxMjQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzc1NzczMTk1ODc2Mjg4NywieSI6MC40OTUzNzAzNzAzNzAzNzAzNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMTc1MjU3NzMxOTU4NzYyODcsInkiOjAuNjA5NTY3OTAxMjM0NTY3OSwieDIiOjAuNzUsInkyIjowLjY4NjcyODM5NTA2MTcyODQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzc1NzczMTk1ODc2Mjg4NywieSI6MC42MDk1Njc5MDEyMzQ1Njc5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMC5wbmciLCJjcyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0wLWNzLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-0-cs.png" alt="Integrations Menu, Automatic Order Notice (OSB)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Integrace Menu">Klikněte na záložku Integrations z karty Shopier menu vlevo od panelu.</Card>
+  <Card title="2. Automatické oznámení o objednávce (OSB)">Získat uživatelské jméno a heslo informace otevřením OSB sub menu.</Card>
+</CardGroup>
+
+1. Shopier účet **Dodatečné funkce → Oznámení o objednávce** Zadejte sekci.
+2. Domů **Uživatelské jméno OSB** a **Heslo OSB** Získat informace.
+3. Řídící panel **Uživatelské jméno OSB** a **Heslo OSB** Vložit pole.
+
+> [! IMPORTANT]
+> **Důležité:** OSB je funkce staré generace Automatické oznámení objednávky. Současný alternativní webhook systém. Opět se doporučuje vyplnit OSB informace o těchto oblastech jsou k dispozici na vašem panelu.
+
+## 5. Zadejte oznámení URL
+
+Pokud máte doménu, která chce webhook, upozornění nebo objednávky oznámení URL na straně Shopier, zadejte adresu:
+
+```
+https://siteniz.com/process/shopier
+```
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-1-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMS1jcy5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0xLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlN0YXYgb3puw6FtZW7DrSAoQWN0aXYpLCBPem7DoW1lbsOtIFVSTCAoQ2FsbGJhY2spIiwibG9jYWxlIjoiY3MiLCJsYXlvdXQiOnsid2lkdGgiOjEyODQsImhlaWdodCI6NDU0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjM2LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjg2OTIzMTg5MjUyMzM2NDUsInkiOjAuMTA2ODI4MTkzODMyNTk5MTIsIngyIjowLjk1NzE2NTEwOTAzNDI2NzksInkyIjowLjE2MTg5NDI3MzEyNzc1MzMsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY0OTUzMjcxMDI4MDM3NCwieSI6MC4xMDY4MjgxOTM4MzI1OTkxMiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQyODM0ODkwOTY1NzMyMDg1LCJ5IjowLjI5NjI1NTUwNjYwNzkyOTU0LCJ4MiI6MC44MDkwNTYxNzIxMTgzODAxLCJ5MiI6MC4zODQzNjEyMzM0ODAxNzYyLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjgxNjg0NDMzNDExMjE0OTUsInkiOjAuMjk2MjU1NTA2NjA3OTI5NTQsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0xLnBuZyIsImNzIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNob3BpZXItb3NiLTEtY3MucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-1-cs.png" alt="Notification Status (Activ), Notification URL (Callback)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Stav oznámení (Activ)">Ověření, že služba automatického oznámení objednávky je aktivní.</Card>
+  <Card title="2. URL oznámení (Callback)">https://siteniz.com/process/shopier Adresini girin.</Card>
+</CardGroup>
+
+Tato adresa umožňuje, aby informace o objednávce automaticky dorazily na vaše stránky po dokončení platby.
+
+## 6. Vytvořit produkt úvěru
+
+Na panelu Shopier zadejte následující oddíl:
+**Products → Product Listing**
+
+1. **Nový produkt** Vytvořit.
+2. Zadejte název produktu s úvěrovým množstvím.
+   * `100 Kredi`
+   * `250 Kredi`
+   * `500 Kredi`
+3. Vyplňte ceny, popis, vizuální a další základní informace.
+4. Uložit a seznam produktu.
+
+> [! NOTE]
+> Popis produktu není povinný. Pro systém nabíjení kreditů **Objednat si uzpůsobení poznámky** není nutné vyplnit prostor.
+
+## 7. Jak funguje email?
+
+Systém přijímá zákaznickou e-mailovou adresu zadanou na platební obrazovce Shopier a odpovídá uživatelskému účtu na webu.
+
+Takže zákazník:
+* Emailová adresa, která se používá na platební obrazovce Shopier
+* Emailová adresa na účtu webu
+
+**should be the same.**
+
+> [! WARNING]
+> **Důležité:** Pokud zákazník zaplatí jinou e-mailovou adresou, systém nemůže najít uživatele a úvěr se nenačítá automaticky.
+
+## 8. Co dělat pro testování?
+
+1. Vytvořte si ve vašem obchodě Shopier malý konzistentní produkt pro testování:
+   * `1 Kredi` nebo `10 Kredi`
+2. Otestujte si své webové stránky tím, že skutečné platby s vaší e-mailovou adresou jste registrováni.
+3. Ověřte, zda je úvěr automaticky přidán po dokončení platby.
+
+Instalace je kompletní. Nyní můžete prodávat úvěry přes Shopier a zajistit automatické zatížení úvěru po platbách.
+
+[Příkazy](/cs/guides/orders) · [Přehled platebních metod](/cs/payments/overview) · [Obývací papír](/cs/payments/shopier-pat)

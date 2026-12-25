@@ -1,0 +1,21 @@
+---
+title: "API-bryter"
+description: "Få tilgang til eksisterende API-transaksjoner med nøkkel i forvaltningspanelet."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+Ledelsespanel **API Nøkkel** Åpne siden. Aktiver siden API status og kopier nøkkelen din.
+
+Legg til følgende header når du sender forespørsler til eksisterende GET og POST-adresser:
+
+```http
+X-API-Key: ANAHTARINIZ
+```
+
+Partnerstyreenheten `Authorization: Bearer ANAHTARINIZ` kan også brukes. Forespørselsadresser og transaksjonsparametre vises på referansesidene. For nøkkelforespørsler, trenger du ikke sende nettleserøkt eller skjemaverifisering.
+
+Den API Nøkkelen behandler nettstedets forvaltningsmyndighet. Lagre nøkkelen på serveren din. Oppdater lenkene med ny verdi hvis du fornyer.
+
+## Begrensningsgrense
+
+De gjennomsnittlige 2 forespørsler i sekundet per nøkkel er 30 forespørsler i kortsiktig tetthet. `429` som svar `Retry-After` Vent til de angitte sekunder.

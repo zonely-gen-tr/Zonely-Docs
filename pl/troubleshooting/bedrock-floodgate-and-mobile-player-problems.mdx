@@ -1,0 +1,31 @@
+---
+title: "Problemy z bedrockiem, floodgate i odtwarzaczem mobilnym"
+description: "Gracze Bedrock (mobilne / konsol) nie mogą się zarejestrować na stronie internetowej, ustawieniach nazwy użytkownika Floodgate i dopasowywaniu UUID."
+icon: "/images/doc-icons/ui-smartphone.svg"
+---
+
+Dzięki deserMC i wtyczkom Floodgate, Minecraft Java może połączyć się z serwerem z odtwarzaczami mobilnymi (Bedrock). Jeśli jednak filtry nazwy użytkownika strony internetowej nie akceptują specjalnych znaków graczy mobilnych, nie ma błędów rejestracyjnych.
+
+---
+
+## Najczęściej zadawane problemy i rozwiązania
+
+<AccordionGroup>
+  <Accordion title="Gracze bedrocków otrzymują błąd Niepoprawnej nazwy użytkownika i nie mogą się zarejestrować">
+    Częsta niezgodność w żądaniach wsparcia.
+
+    * **Dlaczego Root:** Wtyczka Floodgate dodaje autoprefiks na nazwy użytkownika do oddzielenia Bedrocków od Java graczy (jest punktem do prefiksu: `.PlayerName` lub dolną linią: `_PlayerName`). Standardowy filtr nazw użytkowników na ekranie rejestracyjnym Zonely jest przeznaczony wyłącznie do liter i liczb (`[a-zA-Z0-9]`Jeśli jest dozwolone, w formie rejestracji ze względu na punkt lub podlinię na początku * "Nazwa użytkownika zawiera niepoprawnych znaków" * podano błąd.
+    * **Roztwór:**
+      1. Zonely Panel zarządzania - > **Ustawienia → Ustawienia rejestracji** Przejdź do zakładki.
+      2. **Nazwa użytkownika Regex (Edytowane wyrażenie)** Uaktualnij regułę następującym oświadczeniem:
+         ```regex title="Recommended Bedrock- kompatybilny Regex"
+         ^\.?[a-zA-Z0-9_]{3,16}$
+         ```
+      3. Ta zasada; opcjonalne miejsce na początku nazwy użytkownika (`.`), następnie 3 do 16 znaków długie litery, cyfry i dolna linia (`_`) Pozwala na znalezienie.
+  </Accordion>
+
+  <Accordion title="Gracz Bedrock nie dostarcza do gry, gdy pochodzi ze sklepu">
+    * **Rozdzielanie Floodgate UUID:** Floodgate tworzy specjalny format UUID, aby nie kolidować z Java graczy Bedrock.
+    * **Roztwór:** Jako zmienna nazwy gracza podczas korzystania WebSender lub ZonelyCore w składzie polecenia dostawy `%player%` Użyj parametru. Twój serwer `Floodgate-Spigot.jar` Upewnij się, że wtyczka jest up- to- date i obwodu.
+  </Accordion>
+</AccordionGroup>

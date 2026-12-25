@@ -1,0 +1,65 @@
+---
+title: "Mini spillserver"
+description: "Koble spillet prosessen til styringspanelet med JSON."
+icon: "/images/doc-icons/baglantilar--mini-oyun-sunucusu.svg"
+---
+
+## Romtilkobling og serveragent
+
+Koble gatewayen først slik at nettleserspillerne kan dele et rom. Serveragenten nedenfor er for å administrere en spillprosess på din egen maskin.
+
+**Relaterte guider**
+
+[Minigame Studio](/nb/guides/minigame-studio)
+
+Mini spill server verktøy kobler spillet prosessen i din egen maskin til Zonely Minigame Gateway. Tilkoblingsstatus fra panel, prosessutgang og systemmålinger kan overvåkes.
+
+## Forbered tilkoblingsrekord
+
+**Ledelse → Minispill** Opprett servertilkobling for det tilsvarende spillet i delen. Få tilkoblingen JSON produsert av panelet. Denne dataen inneholder bestemte ID-er til nettstedet og serveren.
+
+## Start verktøyet
+
+[Offisiell pakke](https://github.com/zonely-gen-tr/zonely-minigame-server) Last ned og hold filer i samme mappe. **Node.js 20 eller høyere** kreves. Kjør oppstarteren av systemet ditt:
+
+<Tabs>
+<Tab title="Windows">
+<div className="zn-developer-code">
+
+```bat title="Windows" icon="/images/doc-icons/ui-monitor.svg"
+Zonely-Minigame-Server.bat
+```
+
+</div>
+</Tab>
+<Tab title="Linux">
+<div className="zn-developer-code">
+
+```bash title="Linux" icon="/images/doc-icons/ui-terminal.svg" lines
+chmod +x zonely-minigame-server.sh
+./zonely-minigame-server.sh
+```
+
+</div>
+</Tab>
+</Tabs>
+
+Den første dannede **config.json** Skriv inn den fulle JSON du får fra panelet til filen.
+
+## Velg spillprosess
+
+| Area | Funksjon |
+| --- | --- |
+| prosedyre.command | Søknad om å starte spillet prosessen. |
+| process.args | Start parameters. |
+| process.cwd | Work folder of the process. |
+| process.env | Timely to be given environment values. |
+| auto_start | Automatisk start når tilkoblingen er installert. |
+
+Komplett prosessområder i henhold til ditt eget program og start verktøyet på nytt. **connection_key** og beskytte andre tilkoblings-ID-er i form av panelet produsert.
+
+## Se fra panelet
+
+Åpne tilkoblingsstatus og loggutgang. Sjekk prosesskommandoen, parametrene og arbeidsmappen hvis kjøretøyet er koblet til og spillet ikke startes.
+
+[Mini spillstyring](/nb/guides/minigame-studio) · [Tilkoblinger og verktøy](/nb/integrations/overview)

@@ -1,0 +1,97 @@
+---
+title: "Probleemoplossing en veelgestelde vragen"
+description: "Snelle kenmerkende gids gebaseerd op de werkelijke ondersteuning eisen op Zonely platform, categorie gebaseerde probleemoplossingen en ondersteuning stappen."
+icon: "/images/doc-icons/ui-life-buoy.svg"
+---
+
+Het is noodzakelijk om het juiste onderdeel te detecteren voordat u een probleem op te lossen op Zonely. De website draait onafhankelijk van domeinnaam omleidingen, game server plugin (ZonelyCore/WebSender), database of betaalmethoden; heeft geen directe invloed op de andere van de verstoring in een.
+
+<Accordion title="De volgende stap blijft uitgeschakeld">
+
+Controleer of het domein naar de juiste server verwijst en of de installatiepagina zonder omleiding via HTTPS opent.
+
+[Automatische activering](/nl/getting-started/licenses) · [Zonely installeren](/nl/getting-started/installation)
+
+</Accordion>
+
+---
+
+## Snel Kenmerkend Panel
+
+Focus op het relevante veld om de bron van het probleem dat zich in uw systeem direct voordoet te detecteren:
+
+<CardGroup cols={2}>
+  <Card title="WAF-scherm & laden" icon="/images/doc-icons/ui-shield-half.svg" href="/nl/troubleshooting/waf-and-loading-screen-preloader">
+    WAF browser uitdaging verificatie **niet om het laadscherm strikt te sluiten** Problemen met de regel en sluiten.
+  </Card>
+  <Card title="WebSender / RCON" icon="/images/doc-icons/ui-terminal.svg" href="/nl/troubleshooting/websender-rcon-and-command-delivery-problems">
+    Als de commando's niet worden verzonden naar de spelserver **TCP 8000** controle van poort- en firewallrechten.
+  </Card>
+  <Card title="Cloudflare & SSL" icon="/images/doc-icons/ui-earth.svg" href="/nl/troubleshooting/domain-and-dns">
+    Vergelijk de DNS-records met het doel dat je hostingprovider heeft opgegeven. Controleer of het HTTPS-certificaat je domein dekt.
+  </Card>
+  <Card title="AuthMe & versleuteling" icon="/images/doc-icons/ui-key-round.svg" href="/nl/troubleshooting/authme-limboauth-and-registration-problems">
+    Voor het naleven van het wachtwoord van spelers die zich registreren vanaf de site **SHA256** Hash en LimboAuth MySQL verbinding.
+  </Card>
+  <Card title="E-mail & SMTP" icon="/images/doc-icons/ui-mail.svg" href="/nl/troubleshooting/email-smtp-and-discord-bot-problems">
+    Komen activeringsmails niet aan? Controleer de SMTP-instellingen en de SPF- en DKIM-records.
+  </Card>
+</CardGroup>
+
+---
+
+## Problemen Oplossing pagina's door Onderwerpen
+
+U kunt hieronder contact opnemen met gedetailleerde gidsen, die zijn samengesteld uit 800 werkelijke klantenserviceverzoeken en ticketgeschiedenis:
+
+<CardGroup cols={2}>
+  <Card title="WAF en laden scherm" icon="/images/doc-icons/ui-shield-half.svg" href="/nl/troubleshooting/waf-and-loading-screen-preloader">
+    Privé Zonely WAF browser verificatie (challenge), de regel van het sluiten van het laadscherm en 403/cyclus problemen.
+  </Card>
+  <Card title="Domeinnaam, DNS en Cloudflare" icon="/images/doc-icons/ui-earth.svg" href="/nl/troubleshooting/domain-and-dns">
+    Verschijnt een andere site of blijft de pagina doorverwijzen? Controleer dan het DNS-doel, de hoofdmap en de HTTPS-omleidingen.
+  </Card>
+  <Card title="Serververbinding en loginadres" icon="/images/doc-icons/ui-server.svg" href="/nl/troubleshooting/server-connection-login-address-and-player-status-problems">
+    Game server `play/oyna` Adresbinding, SRV opname voor privé-poorten, aantal live spelers (Query) en BungeeCord IP redirect.
+  </Card>
+  <Card title="AuthMe, LimboAuth en registratie" icon="/images/doc-icons/ui-key-round.svg" href="/nl/troubleshooting/authme-limboauth-and-registration-problems">
+    'Geniet van wachtwoord'-fout in de spelinvoer, `SHA256`-coderingsmatching en remote MySQL (Port 3306) permissies.
+  </Card>
+  <Card title="WebSender en opdrachtlevering" icon="/images/doc-icons/ui-terminal.svg" href="/nl/troubleshooting/websender-rcon-and-command-delivery-problems">
+    Verbindingstijden verlopen, poort 8000 toegang en voorkomen dat commando's verloren gaan wanneer de speler online is.
+  </Card>
+  <Card title="ZonelyCore en licentie" icon="/images/doc-icons/ui-puzzle.svg" href="/nl/troubleshooting/zonelycore-plugin-and-license-problems">
+    Spigot/Paper server vereiste, GUI case menu haken en externe IP adres licentie verificatie.
+  </Card>
+  <Card title="Betaalmethoden en Webhook" icon="/images/doc-icons/ui-credit-card.svg" href="/nl/troubleshooting/payment-methods-and-webhook-notification-problems">
+    Betalingsmeldingen controleren.
+  </Card>
+  <Card title="Ontwerp, thema en logo" icon="/images/doc-icons/ui-palette.svg" href="/nl/troubleshooting/design-theme-and-logo-problems">
+    Geen wijziging van geüploade logo, 90-100 KB grootte limieten en `Ctrl + F5` browser caching reiniging stappen.
+  </Card>
+  <Card title="Bedrock en mobiele spelers" icon="/images/doc-icons/ui-smartphone.svg" href="/nl/troubleshooting/bedrock-floodgate-and-mobile-player-problems">
+    Gebruikersnaam regex regel (voor de registratie van herten/Floodgate spelers)`^\.?[a-zA-Z0-9_]{3,16}$`).
+  </Card>
+  <Card title="E-mail, SMTP en Discord" icon="/images/doc-icons/ui-mail.svg" href="/nl/troubleshooting/email-smtp-and-discord-bot-problems">
+    Port 587 (TLS)/465 (SSL) scheiding, SPF records en Discord bot Privigeged Gateway Intents configuratie.
+  </Card>
+</CardGroup>
+
+---
+
+## Informatie moet ondersteuningsverzoek geven wanneer u wilt
+
+Als uw probleem nog steeds aanhoudt, neem dan contact op met ons technisch team om uw probleem in één reactie op te lossen, vul dan de volgende informatie in uw supportverzoek in:
+
+```text title="Sjabloon voor ondersteuningsverzoek"
+1. Domein: play.example.com of example.com
+2. Probleem en exacte foutmelding: bericht op het scherm of in de console
+3. Schermafbeelding / consolelog: afbeelding of link naar het log
+4. Serversoftware en versie: Paper 1.20.4, Purpur 1.21 enz.
+5. Laatste wijziging: DNS, pluginupdate enz.
+6. Betrokken pagina of URL: /process/... of /login
+```
+
+<Note>
+  Deel uw wachtwoord, databasewachtwoord of API verborgen sleutels (Secret Key) niet in uw supportverzoeken. Ons technisch team zal u nooit om uw wachtwoord vragen.
+</Note>

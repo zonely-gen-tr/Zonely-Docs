@@ -1,0 +1,40 @@
+---
+title: "Diensten installeren op uw eigen server"
+icon: "/images/doc-icons/ui-server.svg"
+description: "Download de Windows- of Linux-pakketten, start de installatie en test de verbinding op de relevante admin pagina."
+---
+
+Download alleen de service die u nodig heeft. De belangrijkste website draait onafhankelijk. De Discord bot en Zonely MCP werken zonder een lokale dienst installatie.
+
+## Kies een pakket
+
+| Downloads | Windows | Linux | SHA256 |
+| --- | --- | --- | --- |
+| LiveKit | [Windows](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest/download/Zonely-LiveKit-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest/download/Zonely-LiveKit-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest) |
+| Minigame | [Windows](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest) |
+| AFK | [Windows](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest/download/Zonely-AFK-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest/download/Zonely-AFK-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest) |
+| SFTPGo | [Windows](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest) |
+| WAF | [Windows](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest) |
+
+## Windows of Linux
+
+1. Download de ZIP voor uw besturingssysteem. Vergelijk het checksum met het bestand in dezelfde release. Pak het archief uit naar een aparte map buiten de web root.
+
+   `SHA256SUMS.txt`
+2. Voer uw domein in het veld van de site van het configuratiebestand. Geef het protocol, pad en www voorvoegsel. Bereid de DNS record voor de dienst.
+
+   `setup.json → site → example.com`
+3. Op Windows 10 of 11 selecteer Linux containers in Docker Desktop. Volg voor WindowServer de Linux stappen in een Linux virtuele machine.
+
+   `Setup-Windows.cmd`
+4. Gebruik Docker Engine en componeer v2 op Linux. Voer dit commando uit vanuit de uitgepakte map.
+
+   `bash setup-linux.sh`
+
+## Verifieer de verbinding
+
+Na het opstarten, open de instellingen voor die dienst. Test de verbinding alvorens op te slaan. Houd verbindingsbestanden, omgevingsvariabelen en sleutels uit de openbare directory, repositories en ondersteuningsberichten.
+
+**Gerelateerde gidsen**
+
+[Vergadering](/nl/guides/meeting) · [Minigame Studio](/nl/guides/minigame-studio) · [Minecraft AFK Bot](/nl/guides/minecraft-afk-bot) · [Sjablonen](/nl/guides/templates) · [Firewall en verkeer](/nl/guides/firewall-waf)

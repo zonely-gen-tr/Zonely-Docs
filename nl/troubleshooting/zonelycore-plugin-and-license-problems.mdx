@@ -1,0 +1,33 @@
+---
+title: "ZonelyCore: installatie- en verbindingsproblemen"
+description: "ZonelyCore verbindt accounts, de winkel en andere ingeschakelde Minecraft-servermodules met je Zonely-webpaneel."
+icon: "/images/doc-icons/ui-puzzle.svg"
+---
+
+ZonelyCore verbindt accounts, de winkel en andere ingeschakelde Minecraft-servermodules met je Zonely-webpaneel.
+
+---
+
+## Meest gestelde problemen en oplossingen
+
+<AccordionGroup>
+  <Accordion title="ZonelyCore BungeeCord of Velocity proxyserver werkt niet">
+
+Installeer de ZonelyCore-JAR in de map `plugins/` van de Spigot/Paper-gameserver, niet op de BungeeCord- of Velocity-proxy. Herstart de gameserver en controleer het opstartlog.
+
+  </Accordion>
+
+  <Accordion title="ZonelyCore kan geen verbinding maken met de database van het paneel">
+
+Controleer de `database.mysql`-gegevens in `plugins/ZonelyCore/config.yml` en de bereikbaarheid van de database. Voor de winkel moet `web-token` overeenkomen met het token dat in het paneel voor die gameserver is aangemaakt. Voor de algemene installatie is geen `web-token` nodig.
+
+  </Accordion>
+
+  <Accordion title="De menu’s in het spel openen niet">
+
+Gebruik `/store` voor de winkel, `/webprofile` voor het profiel en `/zc` voor beheerhulp. Installeer ProtocolLib en PlaceholderAPI en schakel de benodigde module in `config.yml` in. Herstart de server en controleer de console op laadfouten.
+
+  </Accordion>
+</AccordionGroup>
+
+[ZonelyCore · SpigotMC](https://www.spigotmc.org/resources/core-zonely-eklentisi-web-paneli-ma%C4%9Faza-hesap-g%C3%BCvenli%C4%9Fi-ve-turnuva-sistemleri.129652/)

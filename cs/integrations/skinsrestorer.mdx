@@ -1,0 +1,56 @@
+---
+title: "SkinsRestorer"
+description: "Připravte společný MySQL obchod a vlastní kůže pro zobrazení hráčů."
+icon: "/images/doc-icons/baglantilar--skinsrestorer.svg"
+---
+
+SkinsRestorer spravuje názory hráčů. Připojte stejné informace MySQL a tabulku přednastavením používat společné kožní sklad na více serverech.
+
+<Note>
+**Soulad databáze Zonely:** SkinsRestorer je databázový graf přizpůsobený speciálně Zonely; díky dodatečným sloupcům přidaným do systému funguje mnohem optimalizovanější a výkonnější. Zápas UUID je vytvořen automaticky přes registrovaný uživatelský účet na webu.
+</Note>
+
+## Nainstalujte platformu
+
+[SkinsRestorer z pracovních míst](https://github.com/SkinsRestorer/SkinsRestorer/releases) Získejte balíček, který vyhovuje vaší vlastní platformě. JAR v papírové / Spigot instalaci **plugs/** vložen do složky. Proxy síť [kroky k instalaci resmş@@](https://skinsrestorer.net/docs/installation) Aplikujte oba proxy na backend rozložení.
+
+## Vybrat společnou databázi
+
+Zonely panel **Nastavení → Databáze** Otevřete část. Získejte adresu, port, jméno a přístupové informace z vlastní databáze. **Integrační stavitel → SkinsRestorer** Otevři tu část. **15.12.6** Typ uložení v konfiguraci **datasase.type** zvoleno polem.
+
+<div className="zn-developer-code">
+
+```yaml title="SkinsRestorer 15.12.6 · relevantní sekce"
+database:
+  type: MYSQL
+  host: 'db.example.com'
+  port: 3306
+  database: 'zonely'
+  username: 'zonely_game'
+  password: 'DATABASE_PASSWORD'
+  tablePrefix: 'zonely_'
+```
+
+</div>
+
+**TablePrefix: zonely _** Zápas hodnoty se společným připojením. Na základě jmen domén v souboru, který vytvoří, pokud používáte jinou verzi. Restartujte a restartujte; také mějte stávající záznamy o přestupu na různé typy úložiště.
+
+## Add custom look
+
+Můžete vytvořit pleť, která je pojmenována přímo s vlastní vizuální adresou, která nabízí PNG:
+
+<div className="zn-developer-code">
+
+```text title="Příklad pro autorizovaný server nebo proxy konzoli"
+sr createcustom lobi "https://siteadresin.example/skins/lobi.png" classic
+```
+
+</div>
+
+Změňte adresu ve vzorku vlastním odkazem PNG. Herec **/skin set lobi** s registrovaným pohledem, který si můžete vybrat. Proveďte proces na síti instalaci přes proxy, který spravuje obchod s kůží.
+
+## If the appeate doesn 't change
+
+Nejprve zkontrolujte platformu a úložné připojení. Porovnejte název kůže, přímou adresu PNG a běžnou přednastavenou tabulku. Všimněte si, že registrace MySQL se uložením souboru může lišit.
+
+[Nastavení úložiště](https://skinsrestorer.net/docs/configuration/database) · [Speciální kůže](https://skinsrestorer.net/docs/features/custom-skins) · [Spojovací a nástrojové nástroje](/cs/integrations/overview)

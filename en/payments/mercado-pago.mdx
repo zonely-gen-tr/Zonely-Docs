@@ -1,0 +1,45 @@
+---
+title: "Mercado Pago"
+description: "Connect the access and notification information of your Mercado Pago app."
+icon: "/images/doc-icons/odemeler--mercado-pago.png"
+---
+
+<img src="/images/doc-icons/odemeler--mercado-pago.png" alt="Mercado Pago logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Connect the access and notification information of your Mercado Pago app.
+
+## Prepare account details
+
+Mercado Pago Developers account **Your integrations** Open your app from the section. Your environment is in Credentials page **Access Token** Get the value.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-mercado-pago-1-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEtZW4ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiUHJvZHVjdGlvbiBBY2Nlc3MgdG9rZW4iLCJsb2NhbGUiOiJlbiIsImxheW91dCI6eyJ3aWR0aCI6OTcxLCJoZWlnaHQiOjEwNiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6OTIzLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA1NDU4MjkwNDIyMjQ1MTA4LCJ5IjowLjI2NDE1MDk0MzM5NjIyNjQsIngyIjowLjkzMDk5ODk3MDEzMzg4MjYsInkyIjowLjY0MTUwOTQzMzk2MjI2NDEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQxMjk3NjMxMzA3OTMsInkiOjAuMjY0MTUwOTQzMzk2MjI2NCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLW1lcmNhZG8tcGFnby0xLnBuZyIsImVuIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLW1lcmNhZG8tcGFnby0xLWVuLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-mercado-pago-1-en.png" alt="Production Access token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Production Access token">Copy the Access token value of the production environment.</Card>
+</CardGroup>
+
+## Create a payment record
+
+Management panel **Store → Payment Methods** open the part. **Add Payment Method** prepare new registration with; **Title** type the name to show the user to the field. From the infrastructure list **Mercado Pago** Select and fill in the following information.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Access Token** | The specific Access Token value of the app. |
+| **Country** | Mercado Pago is the country where your account is connected. |
+| **Webhook Secret** | The key to the signature given in the Webhooks section of the same application. |
+
+## Notification and environment settings
+
+Define the target of payment notice in the App Webhooks section. Use Callback URL value in the registration and Webhook Secret information of the same application. The country choice should match the application account and the collection currency.
+
+After you have logged in **Edit** Reopen with. **Callback URL** Get full address of this slip with the copy button on the line. Transfer this address, including the notification field in the provider, query parameters.
+
+## Payment tracking
+
+Transaction number, amount and payment status **Store → Payments** Follow the section. Zonely registration should show the same operation with the provider registration. Check the product delivery from the order.
+
+[Mercado Pago document](https://www.mercadopago.com.br/developers/en/docs/your-integrations/credentials) · [Payment records and history](/en/guides/payment-gateways) · [Payment methods](/en/payments/overview)

@@ -1,0 +1,70 @@
+---
+title: "iyzico"
+description: "API スイッチ、テスト、またはライブ環境、支払い通知を設定します。"
+icon: "/images/doc-icons/odemeler--iyzico.png"
+---
+
+<img src="/images/doc-icons/odemeler--iyzico.png" alt="iyzico logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+API スイッチ、テスト、またはライブ環境、支払い通知を設定します。
+
+## プロバイダー情報の取得
+
+iyzico の販売者パネルから **設定 → 会社設定** を開き、API Key と Secret Key を確認します。キーは外部に公開しないでください。
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-iyzico-1-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItaXl6aWNvLTEtamEucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItaXl6aWNvLTEtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQVBJ44Gu44Kt44O8KEFQSeOBruOCreODvCnjgIHkv53oqLzjgq3jg7wo56eY5a+G44Gu44Kt44O8KSIsImxvY2FsZSI6ImphIiwibGF5b3V0Ijp7IndpZHRoIjoxMzI4LCJoZWlnaHQiOjQzNSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTI4MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDc0Mzk3NTkwMzYxNDQ2MiwieSI6MC4zMDgwNDU5NzcwMTE0OTQzLCJ4MiI6MC45NTI1NjAyNDA5NjM4NTU0LCJ5MiI6MC40NzM1NjMyMTgzOTA4MDQ2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2MDA5MDM2MTQ0NTc4MzEsInkiOjAuMzA4MDQ1OTc3MDExNDk0MywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ3NDM5NzU5MDM2MTQ0NjIsInkiOjAuNTE0OTQyNTI4NzM1NjMyMiwieDIiOjAuOTUyNTYwMjQwOTYzODU1NCwieTIiOjAuNjgwNDU5NzcwMTE0OTQyNSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjAwOTAzNjE0NDU3ODMxLCJ5IjowLjUxNDk0MjUyODczNTYzMjIsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1peXppY28tMS5wbmciLCJqYSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1peXppY28tMS1qYS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-iyzico-1-ja.png" alt="API Key (API Key), Security Key (Secret Key)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. API スイッチ(API キー)">Copy ストアの iyzico. の全体的な ID のキーをコピーします</Card>
+  <Card title="2. 保安キー(秘密鍵)">transfer は、暗号化する隠しキーをコピーすることにより、Zonely パネルへの支払いと残高取引を転送します。</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-iyzico-2-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItaXl6aWNvLTItamEucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItaXl6aWNvLTItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi5pSv5omV6YCa55+l44CB6IG35aC06YCa55+lIFVSTCDjgpLplovjgY3jgIHkv53lrZjjgZfjgb7jgZkiLCJsb2NhbGUiOiJqYSIsImxheW91dCI6eyJ3aWR0aCI6MTMyOCwiaGVpZ2h0IjozNTYsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyODAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ3NDM5NzU5MDM2MTQ0NTgsInkiOjAuMzc3MTA2NzQxNTczMDMzNywieDIiOjAuOTUyNTYwMjQwOTYzODU1NCwieTIiOjAuNDQ0NTIyNDcxOTEwMTEyMzUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYwMDkwMzYxNDQ1NzgzMSwieSI6MC4zNzcxMDY3NDE1NzMwMzM3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDc0Mzk3NTkwMzYxNDQ1OCwieSI6MC41MDA3MDIyNDcxOTEwMTEyLCJ4MiI6MC45NTI1NjAyNDA5NjM4NTU0LCJ5MiI6MC42ODA0Nzc1MjgwODk4ODc2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2MDA5MDM2MTQ0NTc4MzEsInkiOjAuNTAwNzAyMjQ3MTkxMDExMiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ3NDM5NzU5MDM2MTQ0NTgsInkiOjAuNzM2NjU3MzAzMzcwNzg2NSwieDIiOjAuMTE3NDgxNjQ1MzMxMzI1MywieTIiOjAuODM0OTcxOTEwMTEyMzU5NiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4xMjUwMTE3NjU4MTMyNTMwMiwieSI6MC43MzY2NTczMDMzNzA3ODY1LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItaXl6aWNvLTIucG5nIiwiamEiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItaXl6aWNvLTItamEucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-iyzico-2-ja.png" alt="Open Payment Notifications, Workplace Notifications URL, Save" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 決済通知を開く">支払い結果のサーバーへの通知をアクティブにします。</Card>
+  <Card title="2. 職場通知URL">コールバックをすべて入力 URL アドレス Zonely 参加申し込み</Card>
+  <Card title="3. 保存">Click 保存ボタンで変更を加える。</Card>
+</CardGroup>
+
+## Zonelyレコードを用意する
+
+管理パネル **ストア → 支払い方法** は、その部分を開きます。 **支払い方法を追加** は、新規登録の準備をします。 **タイトル** は、ユーザーにフィールドに表示する名前を入力します。 インフラストラクチャリストから **イーツィコ** 選択します。
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **APIのキー** | iyzico API 鍵盤 |
+| **秘密鍵** | iyzico 秘密鍵・セキュリティキー |
+| **ベース URL** | ライブアカウントのApi.iyzipay.com、サンドボックスアカウントのサンドボックスAPI.iyzipay.comのオプション |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-iyzico-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWl5emljby1qYS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktaXl6aWNvLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkFQSeOBruOCreODvOOAgemaoOOBleOCjOOBn+OCreODvOOAgeWfuuacrOeahOOBqlVSTCIsImxvY2FsZSI6ImphIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6MjA4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMTM5NDIzMDc2OTIzMDc2OTMsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjM0MTM0NjE1Mzg0NjE1Mzg1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMTM5NDIzMDc2OTIzMDc2OTMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjM5OTAzODQ2MTUzODQ2MTU2LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC42MDA5NjE1Mzg0NjE1Mzg0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMzk5MDM4NDYxNTM4NDYxNTYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjY1ODY1Mzg0NjE1Mzg0NjEsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjg2MDU3NjkyMzA3NjkyMzEsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC42NTg2NTM4NDYxNTM4NDYxLCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWl5emljby5wbmciLCJqYSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktaXl6aWNvLWphLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-iyzico-ja.png" alt="API Key, Hidden Key, Basic URL" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. API スイッチ">は同じ提供者アカウントのAPIのキー情報を入力します。</Card>
+  <Card title="2. 隠されたキー">は、同じプロバイダーアカウントに隠されたキー情報を入力します。</Card>
+  <Card title="3. 基本URL">は同じプロバイダのアカウントで基本的なURL情報を入力します。</Card>
+</CardGroup>
+
+## 通知アドレスを接続する
+
+**編集** でリオープンしたあと。**コールバック URL** 行のコピーボタンでこのスリップのアドレスをフル取得します。このアドレスをプロバイダの通知フィールド、クエリパラメータを含む転送します。
+
+iyzicoパネルで決済通知を開きます。 **職場通知 URL**転送フルコールバックURLフィールドでZonely登録の値を転送し、変更を保存します。
+
+## プロセスをフォローする
+
+決済**ストア → お支払い** セクションから開きます。 プロバイダーのトランザクション番号、金額、および支払い状況を該当する登録と比較します。 製品は、残高のロードで別のレコードから監視されます。
+
+[iyzico ソース](https://docs.iyzico.com/) · [支払い記録と履歴](/ja/guides/payment-gateways) · [支払い方法](/ja/payments/overview)

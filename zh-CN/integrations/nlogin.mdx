@@ -1,0 +1,86 @@
+---
+title: "宁能线"
+description: "匹配 nLogin 的账户列和密码格式 。"
+icon: "/images/doc-icons/baglantilar--nlogin.svg"
+---
+
+用户名,密码和辅助账户区域按照nLogin连接中的同一张表格结构设置. Zonely **新闻列表** 使用表格时准备 nLogin 所需的列。
+
+## 安装发行
+
+[n 从安装指南中取出](https://docs.nickuc.com/nlogin/) 选择符合服务器或代理架构的软件包。 创建设置文件后停止服务器。 在一服务器上 **plug-in/nLogin/config.yml** 文件可以编辑;用于代理版式 [代理安装](https://docs.nickuc.com/nlogin/proxy/setup/) 跟着
+
+## 连接账户表
+
+Zonely 面板 **设置 ~ 数据库** 打开该部分。获取您数据库的地址、端口、名称和访问信息。可用 **database** 匹配该节中的链接和表格列 :
+
+<div className="zn-developer-code">
+
+```yaml title="nLogin 配置. yml 数据基和字段映射"
+database:
+  type: MySQL
+  remote:
+    hostname: 'DATABASE_HOST:3306'
+    database: 'DATABASE_NAME'
+    username: 'DATABASE_USER'
+    password: 'DATABASE_PASSWORD'
+    properties:
+      useUnicode: true
+      characterEncoding: 'utf8'
+  pool-settings:
+    maximum-pool-size: 10
+    minimum-idle: 10
+    maximum-lifetime: 1800000
+    connection-timeout: 5000
+  table:
+    account:
+      table-name: 'userslist'
+      columns:
+        ai: 'ai'
+        last-name: 'nick'
+        unique-id: 'unique_id'
+        mojang-id: 'mojang_id'
+        bedrock-id: 'bedrock_id'
+        password: 'password'
+        premium: 'premium'
+        last-ip: 'last_ip'
+        last-seen: 'last_seen'
+        creation-date: 'creation_date'
+        email: 'email'
+        discord: 'discord'
+        settings: 'settings'
+    data:
+      table-name: 'nlogin_data'
+      columns:
+        id: 'id'
+        key: 'key'
+        value: 'value'
+```
+
+</div>
+
+玩家名称 **nick**密码 **password** 样本 **单位:千欧元**电话 UUID 和 nLogin 辅助列应当与表格中预期的插件类型相符合。如果表格结构不同,请按照您现有的方案编制列;不要以同名创建第二个图表。
+
+## 制作密码设置
+
+BCRYPT 使用 **M2A** 在您自己的 nLogin 版本的配置结构中使用此选项。
+
+<div className="zn-developer-code">
+
+```yaml title="设置带有根密码的版本"
+passwords:
+  hashing:
+    algorithm: 'BCRYPT2A'
+    bcrypt:
+      rounds: 10
+```
+
+</div>
+
+电话 SHA256 输出另一个插件的旧 AuthMe SHA 网站的记录可能不是相同的。根据已有账户匹配密码格式。保存配置并重新启动服务器。
+
+## 查看账户流量
+
+表格和表格 **昵称** 检查未接受地图的散列设置。在同一账户布局中使用注册、登录和密码更改。
+
+[n  Login 配置](https://docs.nickuc.com/nlogin/config/template/) · [数据库](/zh-CN/guides/database) · [连接和工具](/zh-CN/integrations/overview)

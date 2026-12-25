@@ -1,0 +1,29 @@
+---
+title: "Forespørselsprøver"
+description: "Send forespørsel til eksisterende handelsadresser med API-nøkkelen din."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+## GET · Liste Kategorier
+
+```bash
+curl "https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Products&container=CategoriesListController&start=0&length=20" \
+  --header "X-API-Key: $ZONELY_API_KEY"
+```
+
+## GET THIS WEBSITE
+
+Fra den kjører appen på serveren din:
+
+```javascript
+const response = await fetch(
+  "https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Products&container=ProductsListController&start=0&length=10",
+  { headers: { "X-API-Key": process.env.ZONELY_API_KEY } }
+);
+const result = await response.json();
+console.log(result);
+```
+
+## Filinnlegg
+
+Send filer i skjemakropp, for eksempel produktvisual. [Produktskaping for eksempel](/nb/developers/overview)-felter og filinnsending vises sammen. JSON i aksepterte operasjoner `Content-Type: application/json` Bruk.

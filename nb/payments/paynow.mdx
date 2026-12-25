@@ -1,0 +1,20 @@
+---
+title: "PayNow"
+description: "Fyll på saldo med PayNow"
+icon: "/images/payments/paynow.png"
+---
+
+<img src="/images/payments/paynow.png" alt="PayNow" width="56" height="56" />
+
+Spilleren velger beløpet, og systemet oppretter varen ved betaling.
+
+## Fyll på saldo med PayNow
+
+1. Velg PayNow under betalingsmetoder i butikken.
+2. Skriv inn butikk-ID og API-nøkkel. **Store ID** · [API Key](https://dashboard.paynow.gg/api-keys)
+3. Kopier varslingsadressen til PayNow og velg denne hendelsen. `ON_ORDER_COMPLETED`
+4. Legg inn signeringsnøkkelen i **Webhook Secret** og lagre.
+
+Kontroller at butikken er i produksjon og sjekk valutakursen. Saldoen oppdateres når ordren er bekreftet.
+
+[PayNow Dashboard](https://dashboard.paynow.gg/) · [PayNow Webhooks](https://docs.paynow.gg/webhooks/events/on-order-completed/)

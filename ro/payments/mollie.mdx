@@ -1,0 +1,54 @@
+---
+title: "Mollie"
+description: "Pregătiți link-ul de plată cu tasta standard API pentru profilul site-ului."
+icon: "/images/doc-icons/odemeler--mollie.png"
+---
+
+<img src="/images/doc-icons/odemeler--mollie.png" alt="Mollie logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Pregatiti link-ul de plata cu tasta Standard API pentru profilul site-ului.
+
+## Prepara detalii despre cont
+
+În Mollie **Dezvoltatori → Cheile API** deschideți partea. Pentru profilul site-ului relevant **Standard API Key** Creați sau obțineți cheia existentă. Faceți testul și selectați live în conformitate cu același profil.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-mollie-0-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbW9sbGllLTAtcm8ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbW9sbGllLTAtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU3RhbmRhcmQgQVBJIEtleSIsImxvY2FsZSI6InJvIiwibGF5b3V0Ijp7IndpZHRoIjoxMjY3LCJoZWlnaHQiOjMyMiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTIxOSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMjQ0NjcyNDU0NjE3MjA2LCJ5IjowLjU1OTAwNjIxMTE4MDEyNDIsIngyIjowLjQ2NDA4ODM5Nzc5MDA1NTIzLCJ5MiI6MC45MDM3MjY3MDgwNzQ1MzQxLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjQ3MTk4MTA1NzYxNjQxNjczLCJ5IjowLjU1OTAwNjIxMTE4MDEyNDIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1tb2xsaWUtMC5wbmciLCJybyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1tb2xsaWUtMC1yby5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-mollie-0-ro.png" alt="Standard API Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Cheia standard API">Select Standard API cheie în secțiunea tip token.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-mollie-2-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbW9sbGllLTItcm8ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbW9sbGllLTItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQVBJIEtleSwgbGl2ZSDImWkgcHJvZmlsIiwibG9jYWxlIjoicm8iLCJsYXlvdXQiOnsid2lkdGgiOjEyNjEsImhlaWdodCI6NzIyLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjEzLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0NTk5NTI0MTg3MTUzMDUzNCwieSI6MC4xMjA0OTg2MTQ5NTg0NDg3NSwieDIiOjAuOTU0MDA0NzU4MTI4NDY5NSwieTIiOjAuMTk5NDQ1OTgzMzc5NTAxNCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjE5MzQ5NzIyNDQyNTA2LCJ5IjowLjEyMDQ5ODYxNDk1ODQ0ODc1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMjI5OTc2MjA5MzU3NjUyNjcsInkiOjAuNjkyNTIwNzc1NjIzMjY4NywieDIiOjAuOTc3MDAyMzc5MDY0MjM0NywieTIiOjAuODUwNDE1NTEyNDY1Mzc0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4NDkzMjU5MzE4MDAxNTksInkiOjAuNjkyNTIwNzc1NjIzMjY4NywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLW1vbGxpZS0yLnBuZyIsInJvIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLW1vbGxpZS0yLXJvLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-mollie-2-ro.png" alt="API Key, Live and Profile" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Cheia API">ENTTER cheia ta în Zonely API Câmp cheie.</Card>
+  <Card title="2. Live și profil">Selectaţi modul API şi profilul conectat pe care îl veţi utiliza.</Card>
+</CardGroup>
+
+## Creați un record de plată
+
+Panoul de management **Stocare → Metode de plată** deschide partea. **Adaugă metoda de plată** pregăteşte o nouă înregistrare cu **Titlu** tastaţi numele pentru a arăta utilizatorului la câmpul. Din lista de infrastructură **Mollie** Selectaţi şi completaţi următoarele informaţii.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Cheie API** | Test or Live Standard API key value of selected site profile. |
+
+## Notificare și setări de mediu
+
+Atunci când plata este creată în acest flux **webhookUrl** și **redirecționare** este transmisă ca informații separate. Nu aveți nevoie pentru a produce un secret de webook în panoul Mollie. Actualizare Zonely înregistrare atunci când modificați testul sau cheie live.
+
+Puteți vedea informații Callback URL prin deschiderea înregistrării cu reordonarea.
+
+## Payment tracking
+
+Numărul de tranzacţie, suma şi starea plăţii **Depozitare → Plăți** Urmează secţiunea. Înregistrarea Zonely trebuie să arate aceeaşi operaţiune cu înregistrarea furnizorului. Verificaţi livrarea produsului din comandă.
+
+[Document mollie](https://docs.mollie.com/reference/create-payment) · [Înregistrările de plată și istoricul](/ro/guides/payment-gateways) · [Metode de plată](/ro/payments/overview)

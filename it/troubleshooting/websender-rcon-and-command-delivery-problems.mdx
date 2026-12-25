@@ -1,0 +1,54 @@
+---
+title: "Problemi di WebSender, RCON e Command Delivery"
+description: "I prodotti ricevuti dal sito web non sono consegnati nel gioco, WebSender 8000 port e console script."
+icon: "/images/doc-icons/ui-terminal.svg"
+---
+
+Quando acquisti un prodotto o un saldo dal tuo negozio Zonely, la trasmissione di comando al server di gioco corrispondente viene effettuata tramite il protocollo WebSender o RCON.
+
+---
+
+## La maggior parte dei problemi e delle soluzioni richieste
+
+<AccordionGroup>
+  <Accordion title="WebSender report Connessione time out o Connessione rifiutata">
+    Si ottiene questo errore quando il sito Web non può accedere al plugin WebSender su TCP sul server di gioco.
+
+    * **1. Muro di sicurezza (Port 8000) Regola:**
+      Predefinizione WebSender **TCP 8000** Se il server di gioco è chiuso alla macchina (Windows Firewall o Linux ?) 8000 connessioni esterne della porta, Zonely La connessione del server non può essere impostata.
+      * **Linux (UFW):**
+        ```bash title="Terminale server"
+        sudo ufw allow 8000/tcp
+        sudo ufw reload
+        ```
+      * **Server di Windows:** Windows Defender Firewall -> * * Regole di default (Regole di ingresso ->)* Nuova regola -> * Porta * TCP 8000 -> * Consentire Link *
+      * **Pannello di Hosting:** Conferma che la porta WebSender è aperta sulle schede "Port Management" o "Security Wall" sui pannelli server di gioco come Keyubu, Batihost o Rabisu.
+
+    * **2. Cloudflare Orange Cloud Errore:**
+      Per il tuo indirizzo WebSender `websender.alanadiniz.com` Se stai usando un sottodominio, questa registrazione è su Cloudflare **Nuvola arancione (proxied)** non, necessariamente **Nuvola grigia (solo DNS)** deve essere.
+  </Accordion>
+
+  <Accordion title="WebSender sembra essere collegato ma i comandi cadono nella console di gioco">
+    Se il test di connessione non funziona dopo l'acquisto nonostante il passaggio di successo:
+
+    * **Password e Discussione di Algoritmo di Cessata:**
+      Zonely nel pannello di gestione **Server → Modifica → Password WebSender** con il tuo server di gioco `plugins/WebSender/config.yml` nel file `password` assicurarsi che l'area sia la stessa della lettera. carattere turco nella password (`ş`, `ı`, `ğ`) o non utilizzare lo spazio.
+    * **Formato variabile nel comando:**
+      Per il nome del giocatore nei modelli di comando `%player%`Per i pc `%amount%` Utilizzare variabili standard Zonely come. Le variabili False-post (ad esempio `{player}` o `%username%`) portano all'errore di sintassi sul server.
+  </Accordion>
+
+  <Accordion title="Il giocatore non consegna o scompare quando non è nel gioco">
+    Alcuni comandi Minecraft (ad esempio `/give %player% ...` o `/eco give %player% ...`) richiedono che il giocatore venga registrato attivamente sul server.
+
+    * **Perché Root:** Se il giocatore non è nel gioco quando si acquista sul sito, il comando del server viene eseguito *"Nota di giocatore trovato"* (Nessun giocatore trovato) errore e l'elemento può sparire senza cadere a terra.
+    * **Soluzione:**
+      1. Pannello di gestione Zonely -> **Negozio → Prodotti** Vai alla sezione.
+      2. Modifica e **"Deliver while in the game" (Online Required)** attivano l'opzione.
+      3. Quando questa opzione è aperta, Zonely porta il prodotto al quantum; il giocatore attiva automaticamente il comando WebSender o ZonelyCore quando accede al server.
+  </Accordion>
+
+  <Accordion title="Qual è la differenza tra RCON e WebSender, che dovrei scegliere?">
+    * **WebSender (richiesto):** Minecraft è un plugin appositamente sviluppato, che utilizza la verifica dell'hash crittografata, il peso leggero e funziona stabile su server di grandi dimensioni.
+    * **RCON:** Minecraft server `server.properties` è il protocollo situato nel file. Il plugin aggiuntivo non richiede, ma in termini di crittografia e sicurezza della porta `rcon.password` molto forte ritenzione dell'area e `rcon.port` deve essere aperto in modo sicuro all'accesso esterno della porta.
+  </Accordion>
+</AccordionGroup>

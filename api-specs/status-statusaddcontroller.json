@@ -1,0 +1,99 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kayıt oluştur",
+    "version": "1.0",
+    "description": "Kayıt oluştur işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Status_StatusAddController_POST",
+        "summary": "Kayıt oluştur",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Status"
+              ],
+              "default": "Status"
+            },
+            "example": "Status"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "StatusAddController"
+              ],
+              "default": "StatusAddController"
+            },
+            "example": "StatusAddController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ipSite": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Ad."
+                  },
+                  "port": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Status&container=StatusAddController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --form 'ipSite=ALAN_DEGERI' \\\n  --form 'name=ALAN_DEGERI' \\\n  --form 'port=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

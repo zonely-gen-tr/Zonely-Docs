@@ -1,0 +1,104 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kaydı kopyala",
+    "version": "1.0",
+    "description": "Kaydı kopyala işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Consultations_SectionsCopyController_POST",
+        "summary": "Kaydı kopyala",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Consultations"
+              ],
+              "default": "Consultations"
+            },
+            "example": "Consultations"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SectionsCopyController"
+              ],
+              "default": "SectionsCopyController"
+            },
+            "example": "SectionsCopyController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "Ad."
+                  },
+                  "content": {
+                    "type": "string",
+                    "description": "İçerik."
+                  },
+                  "image": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Görsel."
+                  },
+                  "categoryID": {
+                    "type": "string",
+                    "description": "Kategori kimliği."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Consultations&container=SectionsCopyController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --form 'name=ALAN_DEGERI' \\\n  --form 'content=ALAN_DEGERI' \\\n  --form 'image=@DOSYA_YOLU' \\\n  --form 'categoryID=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+---
+title: "ZonelyCoreの設定と接続の問題"
+description: "ZonelyCoreはMinecraftサーバーのアカウント、ストア、有効な各モジュールをZonelyのウェブパネルに接続します。"
+icon: "/images/doc-icons/ui-puzzle.svg"
+---
+
+ZonelyCoreはMinecraftサーバーのアカウント、ストア、有効な各モジュールをZonelyのウェブパネルに接続します。
+
+---
+
+## よくある質問と解決策
+
+<AccordionGroup>
+  <Accordion title="ZonelyCore BungeeCord または Velocity プロキシサーバーが動作しない">
+
+ZonelyCoreのJARはBungeeCordやVelocityのプロキシではなく、Spigot/Paperゲームサーバーの`plugins/`フォルダーに配置してください。ゲームサーバーを再起動し、起動ログを確認します。
+
+  </Accordion>
+
+  <Accordion title="ZonelyCoreがパネルのデータベースに接続できない">
+
+`plugins/ZonelyCore/config.yml`の`database.mysql`接続情報とデータベースへのアクセスを確認してください。ストアを利用する場合、`web-token`はパネルでそのゲームサーバー用に作成したトークンと一致させます。通常の設定では`web-token`は不要です。
+
+  </Accordion>
+
+  <Accordion title="ゲーム内メニューが開かない">
+
+ストアには`/store`、プロフィールには`/webprofile`、管理ヘルプには`/zc`を使用します。ProtocolLibとPlaceholderAPIを導入し、必要なモジュールを`config.yml`で有効にしてください。サーバーを再起動し、コンソールで読み込みエラーを確認します。
+
+  </Accordion>
+</AccordionGroup>
+
+[ZonelyCore · SpigotMC](https://www.spigotmc.org/resources/core-zonely-eklentisi-web-paneli-ma%C4%9Faza-hesap-g%C3%BCvenli%C4%9Fi-ve-turnuva-sistemleri.129652/)

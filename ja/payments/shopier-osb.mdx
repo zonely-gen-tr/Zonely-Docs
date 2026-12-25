@@ -1,0 +1,146 @@
+---
+title: "Shopier OSB"
+description: "ショップショップから商品を作成することにより、自動注文通知とクレジット販売インストール。"
+icon: "/images/doc-icons/odemeler--shopier-osb.png"
+---
+
+<img src="/images/doc-icons/odemeler--shopier-osb.png" alt="Shopier OSB logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Shopierによるクレジット販売に必要な基本的なインストールと自動注文通知手順は、以下に記載されています。
+
+Shopier OSBは、Shopierストアで直接製品を作成することによって使用される注文の通知の統合です。 [ショウアーパット](/ja/payments/shopier-pat)メソッドの異なる製品がShopierショップで開きます。
+
+<Note>
+**重要:** いつか Shopier モジュールは、クレジット製品をパネルのローカルクレジットパッケージからではなく、直接製品から管理されます。 Shopier 側。この場合、古典的なクレジットパッケージは無効になっています。
+</Note>
+
+## クレジットの計算方法は?
+
+システムのクレジット金額は、名前の商品数からかかります。
+
+* ※商品購入時に**100クレジット** 100クレジットをユーザーにアップロードします。
+* ※ **250クレジット**、**500クレジット** クレジットの金額は商品名で明確に書かれている必要があります。
+* ※商品が数や価格のバックアップとして使用でき、商品名にクレジットの金額を明示的に記述する。
+
+## 1. Shopierモジュールの有効化
+
+管理パネルから:
+**Settings → Addons → Shopier**
+
+Shopierモジュールをアクティブ化し、設定にログインします。
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-3-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMy1qYS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0zLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuOCt+ODp+ODg+ODl0xpbmtp44CB5YCL5Lq644Ki44Kv44K744K544K544Kk44OD44OBKFBBVCnjgIFPU0Ljg6bjg7zjgrbjg7zjg43jg7zjg6Am44OR44K544Ov44O844OJIiwibG9jYWxlIjoiamEiLCJsYXlvdXQiOnsid2lkdGgiOjEyNDAsImhlaWdodCI6NDgwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTkyLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjI3NzAxNjEyOTAzMjI1ODEsInkiOjAuMjU2MjUsIngyIjowLjk1MjQxOTM1NDgzODcwOTcsInkyIjowLjM0NzkxNjY2NjY2NjY2NjY1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2MDQ4Mzg3MDk2Nzc0MTksInkiOjAuMjU2MjUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjI3NzAxNjEyOTAzMjI1ODEsInkiOjAuMzgzMzMzMzMzMzMzMzMzMzYsIngyIjowLjk1MjQxOTM1NDgzODcwOTcsInkyIjowLjQ3NSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjA0ODM4NzA5Njc3NDE5LCJ5IjowLjM4MzMzMzMzMzMzMzMzMzM2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzcwMTYxMjkwMzIyNTgxLCJ5IjowLjUxMDQxNjY2NjY2NjY2NjYsIngyIjowLjk1MjQxOTM1NDgzODcwOTcsInkyIjowLjYwMjA4MzMzMzMzMzMzMzMsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYwNDgzODcwOTY3NzQxOSwieSI6MC41MTA0MTY2NjY2NjY2NjY2LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMy5wbmciLCJqYSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0zLWphLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-3-ja.png" alt="Shop Linki, Personal Access Switch (PAT), OSB User Name & Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 店舗リンク">あなたのShopier店の完全なリンクを進水させます。</Card>
+  <Card title="2. パーソナルアクセススイッチ(PAT)">は、Shopierパネルで作成されるキーを入力します。</Card>
+  <Card title="3. OSBのユーザー名とパスワード">注文通知フィールドにユーザー名とパスワードを入力します。</Card>
+</CardGroup>
+
+## 2. Shopierショップリンクを入手
+
+1. Shopierアカウントにログインします。
+2. 店舗のリンクをコピーします。
+3. 管理パネル **ショップリンク** はフィールドに貼り付けます。
+
+サンプル形式:
+`www.shopier.com/magazaadi`
+
+> [!NOTE]
+> 店名を書いていれば、店名を書いていれば、一番ヘルシーな方法は、お店のリンクを全て入れるだけです。
+
+## 3. パーソナルアクセスキーを作成する
+
+1. Shopierアカウントで2段階の検証を有効化します。
+2. メニュー **口座管理 → パーソナルアクセススイッチ** セクションを入力します。
+3. 新しい個人アクセスキーを作成します。
+4. 作成するキーをコピーします。
+5. 管理パネル **パーソナルアクセスキー** はフィールドに貼り付けます。
+
+> [!NOTE]
+> 独自のShopierアカウントに統合している場合は、開発者モードを開く必要はありません。 個人アクセススイッチは十分です。
+
+## 4. OSB ユーザー名と OSB パスワード
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-0-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMC1qYS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0wLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Iue1seWQiOODoeODi+ODpeODvOOAgeiHquWLleazqOaWh+mAmuefpShPU0IpIiwibG9jYWxlIjoiamEiLCJsYXlvdXQiOnsid2lkdGgiOjM4OCwiaGVpZ2h0Ijo2NDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjM0MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wOTI3ODM1MDUxNTQ2MzkxOCwieSI6MC40OTUzNzAzNzAzNzAzNzAzNSwieDIiOjAuNzUsInkyIjowLjU1NDAxMjM0NTY3OTAxMjQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzc1NzczMTk1ODc2Mjg4NywieSI6MC40OTUzNzAzNzAzNzAzNzAzNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMTc1MjU3NzMxOTU4NzYyODcsInkiOjAuNjA5NTY3OTAxMjM0NTY3OSwieDIiOjAuNzUsInkyIjowLjY4NjcyODM5NTA2MTcyODQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzc1NzczMTk1ODc2Mjg4NywieSI6MC42MDk1Njc5MDEyMzQ1Njc5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMC5wbmciLCJqYSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0wLWphLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-0-ja.png" alt="Integrations Menu, Automatic Order Notice (OSB)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 統合メニュー">統合タブをクリックします。 Shopier パネル左メニュー。</Card>
+  <Card title="2. 自動注文通知(OSB)">ZZOSBサブメニューを開くことで、ユーザー名とパスワード情報を入手します。</Card>
+</CardGroup>
+
+1. Shopierの記述 **追加機能 → 注文通知**はセクションを書き入れます。
+2. ホーム **OSB ユーザー名** と **OSBのパスワード** 情報を取得します。.
+3. 管理のパネル **OSB ユーザー名** および **OSBパスワード** は分野を貼り付けます。
+
+> [!IMPORTANT]
+> **重要:** OSBは自動注文通知の古い世代別機能です。現在の代替Webhookシステム。また、これらの領域がパネルで利用可能であるので、OSB情報を埋めるために推奨されます。
+
+## 5. 通知URLを入力してください
+
+もし、もし、Webhook、通知、またはShopier 側で通知 URL を注文したいドメインがある場合、次のアドレスを入力します。
+
+```
+https://siteniz.com/process/shopier
+```
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-1-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMS1qYS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0xLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IumAmuefpeOCueODhuODvOOCv+OCuSjjgqLjgq/jg4bjgqPjg5njg7zjg4gp44CB6YCa55+lVVJMKOOCs+ODvOODq+ODkOODg+OCrykiLCJsb2NhbGUiOiJqYSIsImxheW91dCI6eyJ3aWR0aCI6MTI4NCwiaGVpZ2h0Ijo0NTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyMzYsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuODY5MjMxODkyNTIzMzY0NSwieSI6MC4xMDY4MjgxOTM4MzI1OTkxMiwieDIiOjAuOTU3MTY1MTA5MDM0MjY3OSwieTIiOjAuMTYxODk0MjczMTI3NzUzMywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjQ5NTMyNzEwMjgwMzc0LCJ5IjowLjEwNjgyODE5MzgzMjU5OTEyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDI4MzQ4OTA5NjU3MzIwODUsInkiOjAuMjk2MjU1NTA2NjA3OTI5NTQsIngyIjowLjgwOTA1NjE3MjExODM4MDEsInkyIjowLjM4NDM2MTIzMzQ4MDE3NjIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuODE2ODQ0MzM0MTEyMTQ5NSwieSI6MC4yOTYyNTU1MDY2MDc5Mjk1NCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNob3BpZXItb3NiLTEucG5nIiwiamEiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMS1qYS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-1-ja.png" alt="Notification Status (Activ), Notification URL (Callback)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 通知状況(活動)">Verifyは自動注文通知サービスがアクティブであることを確認します。</Card>
+  <Card title="2. 通知URL(コールバック)">https://siteniz.com/process/shopier adresini girin.</Card>
+</CardGroup>
+
+注文情報は、決済が完了したときに自動的にサイトに到着することができます。
+
+## 6. ローン製品を作成する
+
+Shopierパネルの次のセクションを入力してください。
+**Products → Product Listing**
+
+1. **新製品** の作成。
+2. クレジット数量で商品名を入力。
+   * `100 Kredi`
+   * `250 Kredi`
+   * `500 Kredi`
+3. 価格、説明、ビジュアル、その他の基本情報を記入してください。
+4. 保存し、プロダクトをリストして下さい。
+
+> [!NOTE]
+> 商品説明は必須ではありません。 クレジットローディングシステム**注文カスタム化ノート**は、スペースを埋める必要はありません。
+
+## 7. 電子メールのマッチはどのように機能しますか?
+
+システムは、Shopier決済画面に入力された顧客のメールアドレスを受信し、サイト上のユーザーアカウントと一致させます。
+
+従って顧客:
+* Shopierの支払画面で使用されるメールアドレス
+* *サイトアカウントのメールアドレス
+
+**should be the same.**
+
+> [!WARNING]
+> **重要:** 顧客が別のメールアドレスと支払う場合、システムはユーザーとクレジットが自動的に読み込まれることができません。
+
+## 8. テストのために何をすべきですか?
+
+1. Shopierストアで低一貫したトライアルクレジット製品を作成する:
+   * `1 Kredi`か`10 Kredi`
+2. 登録したメールアドレスで実際の支払いを行うことで、ウェブサイトをテストします。
+3. お支払い完了後、自動的にクレジットが加算されることを確認します。
+
+インストールが完了します。. 今、あなたは、支払い後にクレジットの自動ローディングを提供し、Shopierを介してクレジットを販売することができます.
+
+[注文](/ja/guides/orders) · [支払い方法の概要](/ja/payments/overview) · [ショウアーパット](/ja/payments/shopier-pat)

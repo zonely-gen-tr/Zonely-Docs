@@ -1,0 +1,288 @@
+---
+title: "Paddle"
+description: "Sluit uw Paddle Billing-account aan; bereid product-, betaalvenster- en webhookinstellingen voor."
+icon: "/images/doc-icons/odemeler--paddle.png"
+---
+
+<img src="/images/payments/merchant-providers-20261028/paddle.png" alt="Paddle logo" width="56" height="56" style={{background: "#fff", borderRadius: "12px", padding: "6px"}} />
+
+[Betaaldienstverleners](/nl/payments/overview)
+
+Controleer de uitbetalingen en kosten bij de aanbieder. Beoordeel uw eigen facturerings- en belastingverplichtingen afzonderlijk.
+
+<Note>
+`transaction_checkout_not_enabled` De fout geeft aan dat de Checkout-functie in uw Paddle-account nog niet geopend is. Controleer de verificatiestatus van uw account vanaf het Paddle-paneel en complete live onboarding-stappen.
+</Note>
+
+[Paddle](https://www.paddle.com/help/start/account-verification/what-is-account-verification): Beschikbaarheid en uitbetalingen hangen af van de ondersteunde landen en de goedkeuring van je account door de aanbieder. Controleer vóór de lancering de verificatievereisten en accountvoorwaarden.
+
+## Registratiegebieden
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **API-sleutel** | Your live account `pdl_live_apikey_` Starting with the server API key. |
+| **Product-ID** | Of the product `pro_` Starting ID. Price ID is not used. |
+| **Webhook Secret** | Paddle notification link `pdl_ntfset_` Secret key value starting with. |
+| **Klant-kant Token** | Your live account `live_` with the starting browser switch. |
+| **Milieu** | For actual collection **levend** Select. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-paddle-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBhZGRsZS1ubC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGFkZGxlLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkFQSSBLZXksIFByb2R1Y3QgSUQsIFdlYmhvb2sgU2VjcmV0LCBDbGllbnQtc2lkZSBUb2tlbiwgT21nZXZpbmciLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjMxNiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjA5MTc3MjE1MTg5ODczNDE4LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC4yMjQ2ODM1NDQzMDM3OTc0NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjA5MTc3MjE1MTg5ODczNDE4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4yNjI2NTgyMjc4NDgxMDEzLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC4zOTU1Njk2MjAyNTMxNjQ1NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjI2MjY1ODIyNzg0ODEwMTMsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjQzMzU0NDMwMzc5NzQ2ODMzLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC41NjY0NTU2OTYyMDI1MzE3LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNDMzNTQ0MzAzNzk3NDY4MzMsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjYwNDQzMDM3OTc0NjgzNTQsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjczNzM0MTc3MjE1MTg5ODgsImNvbG9yIjoiI2ZiYmYyNCIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC42MDQ0MzAzNzk3NDY4MzU0LCJ0ZXh0IjoiNCIsImNvbG9yIjoiI2ZiYmYyNCIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC43NzUzMTY0NTU2OTYyMDI2LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC45MDgyMjc4NDgxMDEyNjU4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNzc1MzE2NDU1Njk2MjAyNiwidGV4dCI6IjUiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1wYWRkbGUucG5nIiwibmwiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBhZGRsZS1ubC5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-paddle-nl.png" alt="API Key, Product ID, Webhook Secret, Client-side Token, Environment" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. API sleutel">Voer de pdl live apickey sleutel in van uw live account.</Card>
+  <Card title="2. Product ID">Voer de ID in die begint met de pro  van het product.</Card>
+  <Card title="3. Webhook geheim">Enter the pdl ntfset  Secret key value of the paddle notification link.</Card>
+  <Card title="4. Klant-kant Token">Enter Client-side Token, te beginnen met live  van je live-account.</Card>
+  <Card title="5. Milieu">Select Live voor echte collectie.</Card>
+</CardGroup>
+
+<Note>
+De producten, de adressen van de berichten en de API schakelaars van live (live) en testomgevingen op de paddle zijn volledig onafhankelijk van elkaar. Aangezien alle stappen zijn voltooid in het live Paddle managementpaneel om echte collectie te maken en zijn in Zonely panel **levend** zorg ervoor dat de omgeving is geselecteerd.
+</Note>
+
+## 1. Definieer standaard betaling koppeling (standaard betaling koppeling)
+
+Identificeer de standaard domeinnaam die overeenkomt met het Paddle betaalvenster met uw site:
+
+1. Vanuit het linkermenu van de paddle **Afrekenen** opent u de kop **Afrekenconfiguratie** naar de pagina.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-01a-checkout-config-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDFhLWNoZWNrb3V0LWNvbmZpZy1ubC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wMS1jaGVja291dC1saW5rLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkFmcmVrZW5lbiDihpIgQWZyZWtlbmVuIGNvbmZpZ3VyYXRpZW1lbnUiLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6MzA4LCJoZWlnaHQiOjIxMywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjYwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjEyLCJ4MiI6MC45NiwieTIiOjAuODgsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuMTIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTAxYS1jaGVja291dC1jb25maWcucG5nIiwibmwiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDFhLWNoZWNrb3V0LWNvbmZpZy1ubC5wbmcifX0= */}
+<img src="/images/panel/paddle-20261028/paddle-01a-checkout-config-nl.png" alt="Checkout → Checkout configuration Menu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Afrekenen configuratie">Open Afrekenen configuratie pagina van het linker menu.</Card>
+</CardGroup>
+
+2. **Instellingen** Gelegen op het tabblad **Standaard betaling koppeling** voer uw site te melden adres **Opslaan** Opslaan in:
+   ```txt
+   https://siteniz.com/process/paddle
+   ```
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-01b-default-payment-link-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDFiLWRlZmF1bHQtcGF5bWVudC1saW5rLW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTAxLWNoZWNrb3V0LWxpbmstc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU3RhbmRhYXJkIGJldGFsaW5nIGtvcHBlbGluZyAoaHR0cHM6Ly9zaXRlbml6LmNvbS9wcm9jZXNzL3BhZGRsZSkgZW4gT3BzbGFhbi1rbm9wIiwibG9jYWxlIjoibmwiLCJsYXlvdXQiOnsid2lkdGgiOjQ4MywiaGVpZ2h0IjoxNDMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjQzNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMiwieSI6MC4xOCwieDIiOjAuOTgsInkyIjowLjgyLCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4LCJ5IjowLjE4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wMWItZGVmYXVsdC1wYXltZW50LWxpbmsucG5nIiwibmwiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDFiLWRlZmF1bHQtcGF5bWVudC1saW5rLW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-01b-default-payment-link-nl.png" alt="Default payment link (https://siteniz.com/process/paddle) and Save Button" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Standaard betaling koppeling">`https://siteniz.com/process/paddle` Sla het adres op.</Card>
+</CardGroup>
+
+## 2. Live API sleutel en klant-kant Token ontvangen
+
+Bereid uw sleutel en token waarden om te communiceren met uw site Paddle API en het betalingsvenster openen:
+
+1. Onder het linkermenu van de paddle **Instellingen** opent en opent deel **DEVELOPER TOOLS** Van **Afdruk** Klik op het tabblad.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-02-authentication-menu-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDItYXV0aGVudGljYXRpb24tbWVudS1ubC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wMi1hdXRoZW50aWNhdGlvbi1tZW51LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkRFVkVMT1BFUiBUT09MUyDihpIgQXV0aGVudGljYXRpZW1lbnUiLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6MzEwLCJoZWlnaHQiOjE1MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjYyLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjQ4LCJ4MiI6MC45NiwieTIiOjAuODgsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuNDgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTAyLWF1dGhlbnRpY2F0aW9uLW1lbnUucG5nIiwibmwiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDItYXV0aGVudGljYXRpb24tbWVudS1ubC5wbmcifX0= */}
+<img src="/images/panel/paddle-20261028/paddle-02-authentication-menu-nl.png" alt="DEVELOPER TOOLS → Authentication Menu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Authenticatie">Switch to Developer Tools → Authenticatie onder Instellingen.</Card>
+</CardGroup>
+
+2. Rijen per pagina **Nieuwe API-sleutel** Klik op de knop.
+3. Geef uw sleutel in het pop-up formulier (bijv. `Zonely`).
+4. **Verloopt op** om de sleutel actief te houden in het veld **Nooit uit te betalen** Selecteer optie.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-03-new-api-key-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDMtbmV3LWFwaS1rZXktbmwucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDMtbmV3LWFwaS1rZXktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTmFhbSAoWm9uZWx5KSwgVmVydmFsdCBiaWogKE5vb2l0IFZlcnZhbHQpIiwibG9jYWxlIjoibmwiLCJsYXlvdXQiOnsid2lkdGgiOjY0MywiaGVpZ2h0IjozOTMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjU5NSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNCwieSI6MC4wOCwieDIiOjAuOTYsInkyIjowLjMyLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjA4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjc0LCJ4MiI6MC45NiwieTIiOjAuOTUsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuNzQsInRleHQiOiIyIiwiY29sb3IiOiIjMTBiOTgxIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTAzLW5ldy1hcGkta2V5LnBuZyIsIm5sIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTAzLW5ldy1hcGkta2V5LW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-03-new-api-key-nl.png" alt="Name (Zonely), Expires at (Never Expires)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Sleutelnaam">Geef je sleutelnaam Zonely.</Card>
+  <Card title="2. Nooit uitgaven">Select verloopt nooit voor uw tijdloze geldigheid.</Card>
+</CardGroup>
+
+5. **Tags** in sectie **Alles** Vind de groep. Om uw site te maken om betaling te starten en bestellingen te verifiëren **Lees verder** en **AaUppercase** Controleer beide rechten en sla de switch op.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-04-permissions-all-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDQtcGVybWlzc2lvbnMtYWxsLW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA0LXBlcm1pc3Npb25zLWFsbC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJSZWNodGVuIChBbGxlKSwgQXV0ZXVycyAoTGVlcyBlbiBzY2hyaWpmKSIsImxvY2FsZSI6Im5sIiwibGF5b3V0Ijp7IndpZHRoIjo2MjgsImhlaWdodCI6MTQ4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1ODAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDIsInkiOjAuMzUsIngyIjowLjI4LCJ5MiI6MC44NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yOCwieSI6MC4zNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJyZWN0IiwieCI6MC42NCwieSI6MC4zNSwieDIiOjAuOTgsInkyIjowLjg1LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4LCJ5IjowLjM1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wNC1wZXJtaXNzaW9ucy1hbGwucG5nIiwibmwiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDQtcGVybWlzc2lvbnMtYWxsLW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-04-permissions-all-nl.png" alt="Permissions (All), Authors (Read and write)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Autorisatiegroep: Alle">Selecteer alle autorisatieregel.</Card>
+  <Card title="2. Lees & schrijf">Lees en sla twee van de Write boxlets door markering.</Card>
+</CardGroup>
+
+6. Live API sleutel van het venster naar het display (`pdl_live_apikey_...`) Kopiëren en kopiëren in uw Zonely beheerpaneel **API-sleutel** Plakken in het veld.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-05-copy-api-key-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDUtY29weS1hcGkta2V5LW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA1LWNvcHktYXBpLWtleS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJMaXZlIEFQSSBzbGV1dGVsIGtvcGnDq3JlbiAocGRsIGxpdmUgYXBpY2tleSAuLi4pIiwibG9jYWxlIjoibmwiLCJsYXlvdXQiOnsid2lkdGgiOjEwNDIsImhlaWdodCI6MTc4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo5OTQsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDEsInkiOjAuMjUsIngyIjowLjk5LCJ5MiI6MC44NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45OSwieSI6MC4yNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDUtY29weS1hcGkta2V5LnBuZyIsIm5sIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA1LWNvcHktYXBpLWtleS1ubC5wbmcifX0= */}
+<img src="/images/panel/paddle-20261028/paddle-05-copy-api-key-nl.png" alt="Copy Live API Key (pdl_live_apikey_...)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. API sleutel kopiëren">`pdl_live_apikey_` Plak het paneel door de sleutel te kopiëren die begint met.</Card>
+</CardGroup>
+
+7. **Afdruk** pagina van de bovenste tabbladen **Tekens aan de clientzijde** Klik op het tabblad.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-06-client-side-token-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDYtY2xpZW50LXNpZGUtdG9rZW4tbmwucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDYtY2xpZW50LXNpZGUtdG9rZW4tc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiVGFiYmxhZCBDbGllbnQtc2lkZSB0b2tlbnMiLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6MzY4LCJoZWlnaHQiOjEyOCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MzIwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjM4LCJ5IjowLjM4LCJ4MiI6MC44MiwieTIiOjAuODIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuODIsInkiOjAuMzgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA2LWNsaWVudC1zaWRlLXRva2VuLnBuZyIsIm5sIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA2LWNsaWVudC1zaWRlLXRva2VuLW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-06-client-side-token-nl.png" alt="Client-side tokens Tab" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Klantzijde tokens">Van de bovenste tabbladen tot het gebied van de klantzijde tokens.</Card>
+</CardGroup>
+
+8. Drie punten rechts van de actieve token in de lijst (`...`) openen en openen menu **Token kopiëren** Klik op de knop. Kopiëren `live_` Starten van browsersleutel met Zonely in uw managementpaneel **Klant-kant Token** Plakken in het veld.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-06b-copy-token-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDZiLWNvcHktdG9rZW4tbmwucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDYtY2xpZW50LXNpZGUtdG9rZW4tc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTGl2ZSBUb2tlbiBrb3Bpw6tyZW4gbWV0IEtvcGllZXIgdG9rZW4gb3B0aWUiLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6Mjk4LCJoZWlnaHQiOjE5OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjIsInkiOjAuMjcsIngyIjowLjgsInkyIjowLjksImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOCwieSI6MC4yNywidGV4dCI6IjEiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDZiLWNvcHktdG9rZW4ucG5nIiwibmwiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDZiLWNvcHktdG9rZW4tbmwucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-06b-copy-token-nl.png" alt="Copy Live Token with Copy token Option" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Kopieer token">Kopieer de live token met de optie Kopieer token uit drie punten menu.</Card>
+</CardGroup>
+
+## 3. Productcreatie en product-ID-waarde-overname
+
+Er moet een product worden gecreëerd om de betaling te starten in de Paddle-infrastructuur en de identificatie van dit product (**Product-ID**) moet worden genomen:
+
+1. Links menu **Catalogus** Onder de kop **Begin** Klik op het tabblad.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-07-catalog-products-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDctY2F0YWxvZy1wcm9kdWN0cy1ubC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wNy1jYXRhbG9nLXByb2R1Y3RzLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkNhdGFsb2d1c21lbnUgZW4gcHJvZHVjdGVudGFiYmxhZCIsImxvY2FsZSI6Im5sIiwibGF5b3V0Ijp7IndpZHRoIjozMDEsImhlaWdodCI6MjM0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyNTMsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMTYsInkiOjAuNDIsIngyIjowLjY5LCJ5MiI6MC41NCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC42OSwieSI6MC40MiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDctY2F0YWxvZy1wcm9kdWN0cy5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wNy1jYXRhbG9nLXByb2R1Y3RzLW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-07-catalog-products-nl.png" alt="Catalog Menu and Products Tab" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Het menu Producten">Ga naar Catalog → Producten pagina van het linker menu.</Card>
+</CardGroup>
+
+2. Rechts in de bovenste hoek **+ Nieuw product** Klik op de knop.
+3. Vul productinformatie in in het pop-up formulier:
+   - **Naam van het product:** Vul de productnaam in (bv. `Kredi`).
+   - **Belastingcategorie:** Voor Digitale Producten `Standard digital goods` Selecteer categorie.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-08-new-product-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDgtbmV3LXByb2R1Y3QtbmwucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDgtbmV3LXByb2R1Y3Qtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiUHJvZHVjdG5hYW0gKEtyZWRpKSwgYmVsYXN0aW5nY2F0ZWdvcmllIChzdGFuZGFhcmQgZGlnaXRhbGUgZ29lZGVyZW4pIiwibG9jYWxlIjoibmwiLCJsYXlvdXQiOnsid2lkdGgiOjY1OCwiaGVpZ2h0IjozNjgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYxMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMiwieSI6MC4wOSwieDIiOjAuOTgsInkyIjowLjM1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4LCJ5IjowLjA5LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAyLCJ5IjowLjY5LCJ4MiI6MC45OCwieTIiOjAuOTUsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTgsInkiOjAuNjksInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA4LW5ldy1wcm9kdWN0LnBuZyIsIm5sIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA4LW5ldy1wcm9kdWN0LW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-08-new-product-nl.png" alt="Product name (Kredi), Tax category (Standard digital goods)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Productnaam">Productnaam `Kredi` Voer het in als</Card>
+  <Card title="2. Belastingcategorie">`Standard digital goods` Selecteer categorie.</Card>
+</CardGroup>
+
+4. **Opslaan** Sla het product op door op de knop te drukken.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-08b-save-product-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDhiLXNhdmUtcHJvZHVjdC1ubC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wOC1uZXctcHJvZHVjdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJLbm9wIG9wc2xhYW4gb20gdXcgcHJvZHVjdCBvcCB0ZSBzbGFhbiIsImxvY2FsZSI6Im5sIiwibGF5b3V0Ijp7IndpZHRoIjoyMzMsImhlaWdodCI6MTU4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxODUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMzIsInkiOjAuMjcsIngyIjowLjkyLCJ5MiI6MC45MSwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MiwieSI6MC4yNywidGV4dCI6IjEiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDhiLXNhdmUtcHJvZHVjdC5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wOGItc2F2ZS1wcm9kdWN0LW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-08b-save-product-nl.png" alt="Save Button to Save Your Product" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Opslaan">Klik op de knop Opslaan om het product op te slaan.</Card>
+</CardGroup>
+
+5. Gelegen in de detail pagina van het product gemaakt `pro_` Begin met **Product-ID** kopieer waarde en kopieer de waarde in Zonely beheerpaneel **Product-ID** Plakken in het vak.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-09-product-id-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDktcHJvZHVjdC1pZC1ubC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wOS1wcm9kdWN0LWlkLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlByb2R1Y3QtSUQgKHBybyAuLi4pIEtvcGnDq3JlbiIsImxvY2FsZSI6Im5sIiwibGF5b3V0Ijp7IndpZHRoIjozNzgsImhlaWdodCI6MTQzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjozMzAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDcsInkiOjAuNDIsIngyIjowLjg3LCJ5MiI6MC44NCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44NywieSI6MC40MiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDktcHJvZHVjdC1pZC5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wOS1wcm9kdWN0LWlkLW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-09-product-id-nl.png" alt="Product ID (pro_...) Copy" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Product ID kopie">`pro_` Kopieer het product-ID beginnend met.</Card>
+</CardGroup>
+
+## 4. Webhook notificaties instellen
+
+Open webhook registratie op het Paddle paneel om betalingen direct over te dragen naar uw site:
+
+1. Gelegen in het linkermenu van de paddle **Nieuws** Onder de kop **Nieuws** Klik op het tabblad.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-10-notifications-menu-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTAtbm90aWZpY2F0aW9ucy1tZW51LW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTEwLW5vdGlmaWNhdGlvbnMtbWVudS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNZW51IEV2ZW5lbWVudGVuIGVuIE5vdGlmaWNhdGllcyBUYWJibGFkIiwibG9jYWxlIjoibmwiLCJsYXlvdXQiOnsid2lkdGgiOjI4OSwiaGVpZ2h0IjoyMjMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjI0MSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4xNSwieSI6MC40MiwieDIiOjAuNzksInkyIjowLjU1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjc5LCJ5IjowLjQyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMC1ub3RpZmljYXRpb25zLW1lbnUucG5nIiwibmwiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTAtbm90aWZpY2F0aW9ucy1tZW51LW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-10-notifications-menu-nl.png" alt="Events Menu and Notifications Tab" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Kennisgevingen">Het tabblad Open Meldingen uit het menu Evenementen.</Card>
+</CardGroup>
+
+2. Op de pagina die **Nieuwe bestemming** opent Klik op de knop.
+3. Vul de notificatie-instellingen in:
+   - **Type kennisgeving:** **webhook** Controleer de optie.
+   - **URL:** Voer uw site
+     ```txt
+     https://siteniz.com/process/paddle
+     ```
+   - **Beschrijving:** Schrijf een beschrijving voor dit doel (bijv. `Server`).
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-11-new-destination-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTEtbmV3LWRlc3RpbmF0aW9uLW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTExLW5ldy1kZXN0aW5hdGlvbi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUeXBlIG1lbGRpbmcgKFdlYmhvb2spLCBlaW5kcHVudCBVUkwgKGh0dHBzOi8vc2l0ZW5pei5jb20vcHJvY2Vzcy9wYWRkbGUpLCBCZXNjaHJpanZpbmciLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6NjMzLCJoZWlnaHQiOjQ4OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NTg1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzLCJ5IjowLjA4LCJ4MiI6MC45NSwieTIiOjAuMTksImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTUsInkiOjAuMDgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDMsInkiOjAuNTcsIngyIjowLjk1LCJ5MiI6MC42OSwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NSwieSI6MC41NywidGV4dCI6IjIiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMywieSI6MC44MiwieDIiOjAuOTUsInkyIjowLjk0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1LCJ5IjowLjgyLCJ0ZXh0IjoiMyIsImNvbG9yIjoiI2E3OGJmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMS1uZXctZGVzdGluYXRpb24ucG5nIiwibmwiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTEtbmV3LWRlc3RpbmF0aW9uLW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-11-new-destination-nl.png" alt="Notification type (Webhook), Endpoint URL (https://siteniz.com/process/paddle), Description" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={3}>
+  <Card title="1. Soort kennisgeving">Check Webhook optie.</Card>
+  <Card title="2. Eindpunt URL">`https://siteniz.com/process/paddle` typ het adres.</Card>
+  <Card title="3. Omschrijving">Enter een beschrijving voor uw server.</Card>
+</CardGroup>
+
+4. **Gebruikstype** menu **platform** Selecteer.
+5. **Nieuws** Om ervoor te zorgen dat uw site is voltooid en volledig accountbewegingen **Alles** in kaart te brengen Controleer het vakje en sla het doel op.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-12-events-all-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTItZXZlbnRzLWFsbC1ubC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMi1ldmVudHMtYWxsLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkdlYnJ1aWtzdHlwZSAoUGxhdGZvcm0pLCBnZWJldXJ0ZW5pc3NlbiAoQWxsZXMpIiwibG9jYWxlIjoibmwiLCJsYXlvdXQiOnsid2lkdGgiOjYyOCwiaGVpZ2h0IjoyNjgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjU4MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNCwieSI6MC4xNiwieDIiOjAuOTUsInkyIjowLjM4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1LCJ5IjowLjE2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjcsIngyIjowLjk2LCJ5MiI6MC45MiwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC43LCJ0ZXh0IjoiMiIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMi1ldmVudHMtYWxsLnBuZyIsIm5sIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTEyLWV2ZW50cy1hbGwtbmwucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-12-events-all-nl.png" alt="Usage type (Platform), Events (All)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Gebruikstype">Select Platform optie.</Card>
+  <Card title="2. Alle">Check Alle vakjes om alle melding evenementen.</Card>
+</CardGroup>
+
+6. Klik op de aangemaakte webhook target **Nieuws** Voer de optie.
+7. In het venster dat `pdl_ntfset_` opent Begin met **Geheime sleutel** kopieer waarde en kopieer de waarde in Zonely beheerpaneel **Webhook Secret** Plakken in het vak.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-13-secret-key-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTMtc2VjcmV0LWtleS1ubC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMy1zZWNyZXQta2V5LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkdlaGVpbWUgc2xldXRlbCAocGRsIG50ZnNldCAuLi4pIiwibG9jYWxlIjoibmwiLCJsYXlvdXQiOnsid2lkdGgiOjYzOCwiaGVpZ2h0IjoxMjMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjU5MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMywieSI6MC4yOSwieDIiOjAuOTcsInkyIjowLjc3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3LCJ5IjowLjI5LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMy1zZWNyZXQta2V5LnBuZyIsIm5sIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTEzLXNlY3JldC1rZXktbmwucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-13-secret-key-nl.png" alt="Secret key (pdl_ntfset_...)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Geheime sleutel">`pdl_ntfset_` Plak het Webhook Secret veld door de sleutel te kopiëren die begint met.</Card>
+</CardGroup>
+
+## Sluit de betalingsbericht
+
+Betaalrecord **Bewerken** met open en **Terugbellen URL** Kopieer al het adres. Update het URL-gedeelte van de meldingslink die u in de Paddle hebt gemaakt met dit volledige adres. Link **Geheime sleutel**-waarde in Zonely **Webhook Secret** moet in het veld worden geregistreerd.
+
+<Tip>
+**API-sleutel** met **Klant-kant Token** verschillend. Schrijf geen server API sleutel naar het sleutelveld van de browser. Beheerpaneel **Testverbinding** De knop controleert product en API toegang.
+</Tip>
+
+Deze link is voor eenmalige inning. Betaling bedrag wordt bereid volgens bestelling en belasting inbegrepen. Voltooid betalingen **Store → Betalingen** Volg het gedeelte.
+
+[Payments](/nl/guides/payments)

@@ -1,0 +1,61 @@
+---
+title: "ZonelyCoreFiveM"
+description: "FiveM स्रोत और HTTP कमांड कनेक्शन तैयार करें।"
+icon: "/images/doc-icons/baglantilar--fivem.svg"
+---
+
+ZonelyCoreFiveM साइट से भेजे गए कमांड को FiveM स्रोत पर संसाधित करता है। पैनल रिकॉर्ड में सर्वर पता, HTTP पोर्ट और साझा API Key का उपयोग किया जाता है।
+
+## स्रोत रखें
+
+[परियोजना फाइलें](https://github.com/zonely-gen-tr/ZonelyCoreFiveM) **resources/zonelycorefivem/** इसे फ़ोल्डर में डाल दें। **Fxmanifest.lua**, **Server.js** और **config.json** को सीधे इस फ़ोल्डर में होना चाहिए। फ़ाइल शुरू करने के लिए स्रोत जोड़ें:
+
+<div className="zn-developer-code">
+
+```text title="सर्वर.cfg · संसाधन चालू होना"
+ensure zonelycorefivem
+```
+
+</div>
+
+## कुंजी और अनुमतियां संपादित करें
+
+<div className="zn-developer-code">
+
+```json title="config.json · प्रासंगिक फ़ील्ड"
+{
+  "apiKey": "KENDI_UZUN_BENZERSIZ_ANAHTARIN",
+  "allowedOrigins": ["https://siteadresin.example"],
+  "ipWhitelist": ["203.0.113.10"],
+  "whitelist": ["say", "add_principal", "remove_principal"],
+  "logCommands": true
+}
+```
+
+</div>
+
+**apiKey** पैनल पर API कुंजी क्षेत्र के साथ मूल्य का मिलान करें। **असहाय** साइट पते, **ipWhitelist** वेब सर्वर का आईपी पता, **whitelist** अनुमति आदेश निर्धारित करता है। नमूना आईपी के बजाय अपने सर्वर की आईपी जानकारी का उपयोग करें।
+
+## HTTP लिंक जोड़ें
+
+प्रबंधन पैनल में **स्टोर → सर्वर** अनुभाग खोलें। नया सर्वर जोड़ें या संबंधित रिकॉर्ड संपादित करें। **ZonelyCoreFiveM** चुनें। बाहर से एक्सेस होने वाला FiveM TCP/HTTP पोर्ट दर्ज करें। स्रोत **SetHttpHandler** का उपयोग करता है; पोर्ट FiveM की शुरुआती सेटिंग में **endpoint_add_tcp** और होस्टिंग रीडायरेक्शन से निर्धारित होता है।
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-fivem-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1maXZlbS1oaS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLWZpdmVtLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuCkuOCksOCljeCkteCksCDgpIbgpIjgpKrgpYAg4KSq4KSk4KS+LCDgpJDgpKEt4KSR4KSoIOCkquCli+CksOCljeCknywgQVBJIOCkleClgeCkguCknOClgCIsImxvY2FsZSI6ImhpIiwibGF5b3V0Ijp7IndpZHRoIjo3NzMsImhlaWdodCI6NDkxLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo3MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjU5MDYzMTM2NDU2MjExODIsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC42NzYxNzEwNzk0Mjk3MzUyLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNTkwNjMxMzY0NTYyMTE4MiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjcwMDYxMDk5Nzk2MzM0MDEsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC43ODYxNTA3MTI4MzA5NTczLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNzAwNjEwOTk3OTYzMzQwMSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjgxMDU5MDYzMTM2NDU2MjEsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC45NDIzMDUyNDQzOTkxODUzLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuODEwNTkwNjMxMzY0NTYyMSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tZml2ZW0ucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1maXZlbS1oaS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-fivem-hi.png" alt="Server IP Address, Add-on Port, API Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. सर्वर आईपी पता">Enter अपने सर्वर विन्यास में प्रतिकार।</Card>
+  <Card title="2. ऐड-ऑन पोर्ट">Enter अपने सर्वर विन्यास में प्रतिकार।</Card>
+  <Card title="3. एपीआई कुंजी">Enter अपने सर्वर विन्यास में प्रतिकार।</Card>
+</CardGroup>
+
+स्रोत को फिर से शुरू करें और उत्पाद को संबंधित सर्वर रिकॉर्ड से कनेक्ट करें। उत्पाद कमांड का पहला शब्द स्रोत में अनुमति देने वाले कमांडों में से होना चाहिए।
+
+## त्रुटियां लेना
+
+API कुंजी और सर्वर घड़ी की जाँच करें 401 उत्तर में; IP, मूल और कमांड अनुमतियों 403 उत्तर में। स्रोत फ़ोल्डर नाम और स्रोत की जाँच करें 404 प्रतिक्रिया में शुरू होती है। समय के साथ बाहरी TCP पहुँच देखें।
+
+[वेल्डिंग विन्यास](https://github.com/zonely-gen-tr/ZonelyCoreFiveM/blob/main/config.json)· [सर्वर](/hi/guides/servers#zonelycorefivem)· [कनेक्शन और उपकरण](/hi/integrations/overview)

@@ -1,0 +1,60 @@
+---
+title: "FreeKassa"
+description: "Laden-ID und zwei separate Signaturschlüssel zum Zahlungsdatensatz übertragen."
+icon: "/images/doc-icons/odemeler--freekassa.png"
+---
+
+<img src="/images/doc-icons/odemeler--freekassa.png" alt="FreeKassa logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Laden-ID und zwei separate Signaturschlüssel zum Zahlungsdatensatz übertragen.
+
+## Holen Sie sich Anbieterinformationen
+
+Wählen Sie Ihren Shop auf dem FreeKassa Merchant-Panel aus. **SECRET WORD 1** und **SECRET WORD 2** Bereiten Sie Werte als separate Bereiche vor; erhalten Sie die API-Schlüsselinformationen des Shops.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-freekassa-2-de.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItZnJlZWthc3NhLTItZGUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItZnJlZWthc3NhLTItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU0VDUkVUIFdPUkQgMSwgU0VDUkVUIFdPUkQgMiIsImxvY2FsZSI6ImRlIiwibGF5b3V0Ijp7IndpZHRoIjo1ODcsImhlaWdodCI6MzAzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1MzksImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ1OTk2NTkyODQ0OTc0NDUsInkiOjAuMzY5NjM2OTYzNjk2MzY5NjcsIngyIjowLjkzMTg1Njg5OTQ4ODkyNjksInkyIjowLjU3NzU1Nzc1NTc3NTU3NzYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ4ODkyNjc0NjE2Njk1MiwieSI6MC4zNjk2MzY5NjM2OTYzNjk2NywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ1OTk2NTkyODQ0OTc0NDUsInkiOjAuNjUzNDY1MzQ2NTM0NjUzNSwieDIiOjAuNjkxNjUyNDcwMTg3MzkzNSwieTIiOjAuODk0Mzg5NDM4OTQzODk0NCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43MDg2ODgyNDUzMTUxNjE4LCJ5IjowLjY1MzQ2NTM0NjUzNDY1MzUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1mcmVla2Fzc2EtMi5wbmciLCJkZSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1mcmVla2Fzc2EtMi1kZS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-freekassa-2-de.png" alt="SECRET WORD 1, SECRET WORD 2" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. GEHEIMNIS WORD 1">Der erste geheime Wert, der in der Signatur des Zahlungsformulars verwendet wird.</Card>
+  <Card title="2. GEHEIMNIS WORD 2">Der zweite geheime Wert, der bei der Überprüfung der Zahlungsaufforderung verwendet wurde.</Card>
+</CardGroup>
+
+## Zonely-Datensatz vorbereiten
+
+Verwaltungsgremium **Store → Zahlungsmethoden** Öffnen Sie den Teil. **Add Payment Methode** Vorbereitung einer neuen Registrierung mit; **Titel** Geben Sie den Namen ein, um den Benutzer in das Feld einzublenden. **Frei frei** Wählen.
+
+| Zonely Bereich | Informationen zum Betreten |
+| --- | --- |
+| **Speicherkennung** | Händler / Store ID. |
+| **Secret Key 1 Ubersetzungen** | SECRET WORD 1. |
+| **Secret Key 2** | SECRET WORD 2. |
+| **API Schlüssel** | API Schlüsselwert des gleichen Shops. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-freekassa-de.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWZyZWVrYXNzYS1kZS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktZnJlZWthc3NhLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlN0b3JlIElELCBIaWRkZW4gS2V5IDEsIEhpZGRlbiBLZXkgMiwgQVBJIEtleSIsImxvY2FsZSI6ImRlIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6MjYyLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMTEwNjg3MDIyOTAwNzYzMzYsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjI3MDk5MjM2NjQxMjIxMzc1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMTEwNjg3MDIyOTAwNzYzMzYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjMxNjc5Mzg5MzEyOTc3MDk2LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC40NzcwOTkyMzY2NDEyMjE0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMzE2NzkzODkzMTI5NzcwOTYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjUyMjkwMDc2MzM1ODc3ODcsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjY4MzIwNjEwNjg3MDIyOSwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjUyMjkwMDc2MzM1ODc3ODcsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjcyOTAwNzYzMzU4Nzc4NjMsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjg4OTMxMjk3NzA5OTIzNjYsImNvbG9yIjoiI2ZiYmYyNCIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC43MjkwMDc2MzM1ODc3ODYzLCJ0ZXh0IjoiNCIsImNvbG9yIjoiI2ZiYmYyNCIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWZyZWVrYXNzYS5wbmciLCJkZSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktZnJlZWthc3NhLWRlLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-freekassa-de.png" alt="Store ID, Hidden Key 1, Hidden Key 2, API Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Lager-ID">Enter Store ID-Informationen auf demselben Anbieterkonto.</Card>
+  <Card title="2. Hidden Key 1">Enter 1 Informationen des Hidden Key im gleichen Provider-Konto.</Card>
+  <Card title="3. Hidden Key 2">Enter die 2 Informationen des versteckten Schlüssels auf dem gleichen Anbieter-Konto.</Card>
+  <Card title="4. API Switch">Enterer die API Schlüsselinformationen auf dem gleichen Anbieterkonto.</Card>
+</CardGroup>
+
+## Verbinden Sie die Benachrichtigungsadresse
+
+Nachdem Sie sich in **Edit** angemeldet haben, öffnen Sie mit. **Rückruf URL** Erhalten Sie die vollständige Adresse dieses Zettels mit der Kopierschaltfläche in der Zeile. Übertragen Sie diese Adresse, einschließlich des Benachrichtigungsfeldes im Anbieter, Abfrageparameter.
+
+Speichereinstellungen **Mitteilung URL** Schreiben Sie den vollständigen Rückruf URL-Wert in das Feld. Erfolgreiche / unausgewogene Kundenrückgabeadressen sind von diesem Benachrichtigungsbereich getrennt.
+
+## Befolgen Sie den Prozess
+
+Zahlung **Store → Zahlungen** Offen aus dem Abschnitt. Vergleichen Sie die Transaktionsnummer des Anbieters, den Betrag und den Zahlungsstatus mit der entsprechenden Registrierung. Das Produkt wird aus separaten Aufzeichnungen mit der Restlast überwacht.
+
+[FreeKassa Quelle](https://docs.freekassa.net/) · [Zahlungsaufzeichnungen und -historie](/de/guides/payment-gateways) · [Zahlungsmethoden](/de/payments/overview)

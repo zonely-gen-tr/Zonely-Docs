@@ -1,0 +1,53 @@
+---
+title: "CS:GO RCON"
+description: "सर्वर पंजीकरण के साथ दूरस्थ सेटिंग्स का मिलान करें।"
+icon: "/images/doc-icons/baglantilar--csgo-rcon.svg"
+---
+
+CS:GO RCON कनेक्शन के साथ, आप गेम सर्वर के कंसोल को स्टोर कमांड भेज सकते हैं। सर्वर से पहले, रिमोट कंसोल, फिर पैनल पर पंजीकरण तैयार करें।
+
+## सर्वर फ़ाइल संपादित करें
+
+सर्वर को बंद करें **CSGOServer.cfg** फ़ाइल को खोलें। उपलब्ध प्रासंगिक अनुभाग में निम्नलिखित सेटिंग्स का उपयोग करें:
+
+<div className="zn-developer-code">
+
+```text title="csgo/cfg/server.cfg"
+rcon_password "YOUR_LONG_UNIQUE_RCON_PASSWORD"
+```
+
+</div>
+
+CS:GO प्रारंभिक सेटिंग्स में RCON का समर्थन करता है और यदि आवश्यक हो तो **-usercon** विकल्प का उपयोग करें। सर्वर को रिबूट करें। यदि यह फ़ाइल को फिर से बनाता है तो अपने होस्टिंग पैनल को स्थायी सेटिंग पैनल से संपादित करें।
+
+## पैनल रिकॉर्ड जोड़ें
+
+प्रबंधन पैनल **स्टोर → सर्वर** भाग को खुला है। नया सर्वर जोड़ें या संबंधित रिकॉर्ड संपादित करें। अपने गेम को पंजीकृत करें **RCON** लिंक का चयन करें।
+
+| Panel area | Their |
+| --- | --- |
+| Server address | The game server address accessed from the web server. |
+| RCON Port | External TCP port of RCON service. |
+| RCON Password | rcon_password value. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-rcon-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1yY29uLWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcmNvbi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLgpLjgpLDgpY3gpLXgpLAg4KSG4KSI4KSq4KWAIOCkquCkpOCkviwgUkNPTiDgpKrgpYvgpLDgpY3gpJ8sIFJDT04g4KSq4KS+4KS44KS14KSw4KWN4KShIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjc3MywiaGVpZ2h0IjoyNjIsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjcyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuMzE2NzkzODkzMTI5NzcwOTYsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC40NzcwOTkyMzY2NDEyMjE0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuMzE2NzkzODkzMTI5NzcwOTYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC41MjI5MDA3NjMzNTg3Nzg3LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNjgzMjA2MTA2ODcwMjI5LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNTIyOTAwNzYzMzU4Nzc4NywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjcyOTAwNzYzMzU4Nzc4NjMsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC44ODkzMTI5NzcwOTkyMzY2LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNzI5MDA3NjMzNTg3Nzg2MywidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcmNvbi5wbmciLCJoaSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXJjb24taGkucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-rcon-hi.png" alt="Server IP Address, RCON Port, RCON Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. सर्वर आईपी पता">Enter अपने सर्वर विन्यास में प्रतिकार।</Card>
+  <Card title="2. RCON पोर्ट">Enter अपने सर्वर विन्यास में प्रतिकार।</Card>
+  <Card title="3. RCON पासवर्ड">Enter अपने सर्वर विन्यास में प्रतिकार।</Card>
+</CardGroup>
+
+RCON TCP को गेम कनेक्शन के UDP पोर्ट के साथ एक्सेस तैयार करें। 27015 एक आम तौर पर इस्तेमाल किया जाने वाला पोर्ट उदाहरण है; अपने सर्वर के बाहरी बंदरगाह में प्रवेश करें।
+
+## उत्पाद को सर्वर से कनेक्ट करें
+
+इस वितरण सर्वर को उत्पाद पंजीकरण में चुनें। गेम के कंसोल सिंटैक्स के अनुसार कमांड टाइप करें। मोड / प्लगइन्स जो खिलाड़ी आईडी प्रदान करते हैं और कमांड को भी सही होना चाहिए।
+
+टाइमआउट पते में सक्रिय कंसोल पासवर्ड और TCP पहुँच की जाँच करें; सत्यापन त्रुटि। यदि कनेक्शन काम नहीं कर रहा है और वितरित नहीं किया जाता है तो उत्पाद के आदेश की जाँच करें।
+
+[सर्वर स्रोत](https://developer.valvesoftware.com/wiki/Source_RCON_Protocol)· [आम RCON फ़ील्ड](/hi/guides/servers#rcon)· [कनेक्शन और उपकरण](/hi/integrations/overview)

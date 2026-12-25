@@ -1,0 +1,47 @@
+---
+title: "Paymes Mobile"
+description: "Připravte veřejné a tajné klíčové oblasti mobilního platebního připojení."
+icon: "/images/doc-icons/odemeler--paymes-mobile.png"
+---
+
+<img src="/images/doc-icons/odemeler--paymes-mobile.png" alt="Paymes Mobile logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Připravte veřejné a tajné klíčové oblasti mobilního platebního připojení.
+
+## Get Provider information
+
+Získejte informace o integraci používané pro mobilní sbírku na vašem účtu Paymes.
+
+
+
+## Preparovat Zonely záznam
+
+Řídící panel **Store → Platební metody** otevře část. **Přidat platební metodu** připraví novou registraci s; **Název** typ názvu ukázat uživatele do pole. Ze seznamu infrastruktury **Mobilní** Select.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Paymes Public Key** | Public Key value of mobile payment connection. |
+| **Paymes Private Key** | Secret Key value of the same connection. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-paymes_mobile-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheW1lc19tb2JpbGUtY3MucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheW1lc19tb2JpbGUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiUGF5bWVzIEdlbmVyYWwgS2V5LCBQYXltZXMgU2tyeXTDvSBLZXkiLCJsb2NhbGUiOiJjcyIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjE1NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjE4ODMxMTY4ODMxMTY4ODMyLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC40NjEwMzg5NjEwMzg5NjEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4xODgzMTE2ODgzMTE2ODgzMiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNTM4OTYxMDM4OTYxMDM5LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC44MTE2ODgzMTE2ODgzMTE3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNTM4OTYxMDM4OTYxMDM5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheW1lc19tb2JpbGUucG5nIiwiY3MiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheW1lc19tb2JpbGUtY3MucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-paymes_mobile-cs.png" alt="Paymes General Key, Paymes Hidden Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Paymes generální klíč">Enter Obecné klíčové informace Paymes ve stejném poskytovateli účtu.</Card>
+  <Card title="2. Paymes skrytý klíč">Zadejte informace o Skrytých klíčích na Paymes na stejném účtu poskytovatele.</Card>
+</CardGroup>
+
+## Connect the notification address
+
+Po přihlášení **Upravit** Reopen. **Callback URL** Získejte plnou adresu tohoto slipu s tlačítkem kopírování na řádku. Přeneste tuto adresu, včetně pole oznámení v poskytovateli, parametry dotazu.
+
+Použijte hodnotu URL z mobilního záznamu. Pokud jste otevřeli jiný platební záznam od standardní registrace Paymes, aktualizujte také jeho adresu oznámení.
+
+## Follow the process
+
+Platba **Skladujte → Platby** Otevřeno z sekce. Porovnejte číslo transakce, částku a platební stav poskytovatele s příslušnou registrací. Produkt je monitorován ze samostatných záznamů s načtením zůstatku.
+
+[Paymes Mobilní zdroj](https://paymes.com/) · [Záznamy o platbách a historie](/cs/guides/payment-gateways) · [Platební metody](/cs/payments/overview)

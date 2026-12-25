@@ -1,0 +1,100 @@
+---
+title: "ajLeaderboards"
+description: "Conectar Minecraft ajLeaderboards base de datos; configurar el ranking de temporada y el ticket opcional de temporada."
+icon: "/images/doc-icons/baglantilar--ajleaderboards.svg"
+---
+
+ajLeaderboards es un plugin de ranking que recopila datos de PlaceholderAPI (medida, equilibrio, nivel de isla o puntos de evento especiales) en su servidor Minecraft y guarda en la base de datos MySQL.
+
+Esta guía es cómo conectar la base de datos ajLeaderboards a panel Zonely, cómo crear clasificaciones de temporada en vivo y opcional **Entrada de temporada** Puede encontrar cómo convertirla en progreso.
+
+## Instala y agrega el ranking
+
+Su servidor [Titular de posiciónAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) y [ajLeaderboards](https://www.spigotmc.org/resources/ajleaderboards.85548/) Instala plugins.
+
+Establecer el aperitivo que desea incluir rankings y añadir ranking desde la consola de juego o servidor:
+
+<div className="zn-developer-code">
+
+```bash title="Consola de servidor"
+# Ejemplo: añadir una clasificación de bajas de jugadores
+ajlb add kills %statistic_player_kills%
+
+# Ejemplo: añadir una clasificación de saldo o puntos personalizados
+ajlb add points %playerpoints_points%
+```
+
+</div>
+
+Después de añadir el ranking, el plugin comienza a recopilar datos.
+
+## Configuración MySQL
+
+Para leer la clasificación del panel web, ajLeaderboards debe guardar datos a MySQL. Detén el servidor y **plug-in/milkerboards/config.yml** abre el archivo.
+
+Panel Zonely **Ajustes → Base de datos** Actualizar configuración tomando la información de enlace de su base de datos de la sección:
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/ajLeaderboards/config.yml"
+mysql:
+  enabled: true
+  host: 'DATABASE_HOST'
+  port: 3306
+  database: 'DATABASE_NAME'
+  username: 'DATABASE_USER'
+  password: 'DATABASE_PASSWORD'
+  table_prefix: 'ajlb_'
+  update_interval: 60
+```
+
+</div>
+
+**table_prefix**to no mezcla tablas `ajlb_` determinada como determinada. **update_interval** determina cuántos segundos de datos serán transferidos a una base de datos (recompuesto: 60 segundos). Guardar el archivo y reiniciar el servidor.
+
+## Establecer el enlace de datos de la estación
+
+Panel de gestión **Diversas → Estaciones** abre la parte. Para crear nueva temporada **Agregar temporada** Presione el botón o edite una temporada actual.
+
+**Conexión de datos** Coincide con la tabla ajLeaderboards MySQL y las columnas necesarias en la pestaña:
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/s02-veri-baglantisi-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDItdmVyaS1iYWdsYW50aXNpLWVzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvczAyLXZlcmktYmFnbGFudGlzaS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNeVNRTCBUYWJsYSwgVXN1YXJpbyB5IHJhbmtpbmciLCJsb2NhbGUiOiJlcyIsImxheW91dCI6eyJ3aWR0aCI6ODc3LCJoZWlnaHQiOjQ5NywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6ODI5LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0NTYxMDAzNDIwNzUyNTY2LCJ5IjowLjM3MDIyMTMyNzk2NzgwNjgsIngyIjowLjk1NDM4OTk2NTc5MjQ3NDQsInkyIjowLjUyNTE1MDkwNTQzMjU5NTYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY2OTMyNzI1MTk5NTQzOSwieSI6MC4zNzAyMjEzMjc5Njc4MDY4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzE5MjcwMjM5NDUyNjc5NiwieSI6MC41NzM0NDA2NDM4NjMxNzkxLCJ4MiI6MC45NjgwNzI5NzYwNTQ3MzIxLCJ5MiI6MC43MjgzNzAyMjEzMjc5Njc4LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4MDYxNTczNTQ2MTgwMTYsInkiOjAuNTczNDQwNjQzODYzMTc5MSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvczAyLXZlcmktYmFnbGFudGlzaS5wbmciLCJlcyI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L3MwMi12ZXJpLWJhZ2xhbnRpc2ktZXMucG5nIn19 */}
+<img src="/images/panel/participation-seasons-guide-20261025/s02-veri-baglantisi-es.png" alt="MySQL Table, User and ranking" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. MySQL Table">Seleccione la tabla de clasificación creada por ajLeaderboards.</Card>
+  <Card title="2. Usuario y ranking">Match nombre del usuario columna y puntuación de ranking.</Card>
+</CardGroup>
+
+| Panel Area | Their |
+| --- | --- |
+| MySQL Table | ajLeaderboards table (eg `ajlb_data` or `ajlb_kills`). |
+| User Name Column | Column holding player’s name (`player` or `player_name`). |
+| Rank Column | Numerical score column (which determines ranking)`value` or `score`). |
+| Columna de historia | If the plugin keeps instant total `Kullanılmasın` Select. |
+
+Asegúrese de que los nombres de usuario coincidan con las cuentas de usuario en el sitio.
+
+## Opcional: Configuración de entradas de temporada
+
+Season Ticket (Season Pass) es una característica opcional que los jugadores pueden saltar niveles con puntos ganados ajLeaderboards y recibir premios. Si desea mostrar sólo la lista de rankings, puede saltarse este paso.
+
+Para activar el boleto de temporada:
+
+1. Pantalla de edición de temporada **Entrada de temporada** Abra la pestaña.
+2. **Activar el boleto de temporada** Abra la opción.
+3. **Estadísticas de progreso** Seleccione la columna de clasificación que se une desde ajLeaderboards.
+4. **Nivel de adición** Identificar los objetivos de puntuación (por ejemplo 50, 100, 250 puntos) y recompensas (crédito, conmutador de caso o comandos de entrega del servidor).
+
+Los jugadores aumentarán puntos a medida que realicen acciones seguidas por ajLeaderboards en Minecraft, las barras de entradas de temporada en el sitio pueden recibir del perfil de usuario de las recompensas que merecen.
+
+## Control y solución de problemas
+
+- **Los puntos no se actualizan:** `config.yml` dentro de `update_interval` Compruebe el tiempo y el estado de conexión MySQL. El plugin debe ser autorizado para escribir a la base de datos.
+- **No se ha encontrado el usuario:** Si AuthMe o nLogin se utilizan en su servidor, asegúrese de que el nombre de cuenta en el sitio coincida con el nombre de usuario en el juego.
+- **Parece que está en blanco.** `ajlb_` Compruebe si hay datos en tablas; los jugadores pueden obtener tablas vacías hasta que entren en el servidor y crear estadísticas.
+
+[Guía de la temporada](/es/guides/seasons) · [Ajustes de entradas de la temporada](/es/guides/season-tickets) · [Gestión de bases de datos](/es/guides/database) · [Conexiones y herramientas](/es/integrations/overview)

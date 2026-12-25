@@ -1,0 +1,70 @@
+---
+title: "PayTR Havale / EFT"
+description: "Připojte PayTR Air / EFT účet a konečné oznámení o platbě."
+icon: "/images/doc-icons/odemeler--paytr-eft.png"
+---
+
+<img src="/images/doc-icons/odemeler--paytr-eft.png" alt="PayTR By / EFT logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Připojte PayTR Air / EFT účet a konečné oznámení o platbě.
+
+## Get Provider information
+
+Připravte si svůj PayTR obchod s vzduchem /EFT servisní a integrační informace. Zatímco má stejné hlavičky s metodou karty, je v panelu **PayTR Transfer / EFT** Vyberte infrastrukturu.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-paytr-eft-2-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTItY3MucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiVWxvxb5pdCDEjS4sIFVsb8W+aXQgaGVzbG8sIFVsb8W+aXQgc2tyeXTDvSBrbMOtxI0iLCJsb2NhbGUiOiJjcyIsImxheW91dCI6eyJ3aWR0aCI6NTYyLCJoZWlnaHQiOjQyOCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NTE0LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA2NDA1NjkzOTUwMTc3OTI2LCJ5IjowLjIyODk3MTk2MjYxNjgyMjQzLCJ4MiI6MC45NDEyODExMzg3OTAwMzU2LCJ5MiI6MC40MTU4ODc4NTA0NjcyODk3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1OTA3NDczMzA5NjA4NTQsInkiOjAuMjI4OTcxOTYyNjE2ODIyNDMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA2NDA1NjkzOTUwMTc3OTI2LCJ5IjowLjQ3ODk3MTk2MjYxNjgyMjQ2LCJ4MiI6MC45NDEyODExMzg3OTAwMzU2LCJ5MiI6MC42NjgyMjQyOTkwNjU0MjA2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1OTA3NDczMzA5NjA4NTQsInkiOjAuNDc4OTcxOTYyNjE2ODIyNDYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA2NDA1NjkzOTUwMTc3OTI2LCJ5IjowLjcyODk3MTk2MjYxNjgyMjQsIngyIjowLjk0MTI4MTEzODc5MDAzNTYsInkyIjowLjkxODIyNDI5OTA2NTQyMDYsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU5MDc0NzMzMDk2MDg1NCwieSI6MC43Mjg5NzE5NjI2MTY4MjI0LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTIucG5nIiwiY3MiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTItY3MucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-paytr-eft-2-cs.png" alt="Store No, Store Password, Store Hidden Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Uchovávejte">Merchant_id → PayTR Uložit č.:</Card>
+  <Card title="2. Uložit heslo">Merchant_key → PayTR Heslo.</Card>
+  <Card title="3. Uložit skrytý klíč">Merchant_salt → PayTR Speciální klíč.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-paytr-eft-5-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTUtY3MucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiS29uZcSNbsOpIG96bsOhbWVuw60gVVJMLCBLQVlERVQiLCJsb2NhbGUiOiJjcyIsImxheW91dCI6eyJ3aWR0aCI6MTU0NSwiaGVpZ2h0Ijo0MTYsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjE0OTcsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDIyNjUzNzIxNjgyODQ3ODk4LCJ5IjowLjU0MzI2OTIzMDc2OTIzMDcsIngyIjowLjk3NjA1MTc3OTkzNTI3NSwieTIiOjAuNzIxMTUzODQ2MTUzODQ2MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45ODI1MjQyNzE4NDQ2NjAyLCJ5IjowLjU0MzI2OTIzMDc2OTIzMDcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAyMzMwMDk3MDg3Mzc4NjQxLCJ5IjowLjgwNTI4ODQ2MTUzODQ2MTYsIngyIjowLjE2Mzc1NDA0NTMwNzQ0MzM0LCJ5MiI6MC45MTU4NjUzODQ2MTUzODQ2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjE3MDIyNjUzNzIxNjgyODQ4LCJ5IjowLjgwNTI4ODQ2MTUzODQ2MTYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1wYXl0ci1lZnQtNS5wbmciLCJjcyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1wYXl0ci1lZnQtNS1jcy5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-paytr-eft-5-cs.png" alt="Ultimate Notification URL, KAYDET" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Závěrečná URL oznámení">Enter the Callback URL address of your eFT registration.</Card>
+  <Card title="2. Cukr">Uložit protokol a úplnou adresu způsobem kontroly.</Card>
+</CardGroup>
+
+## Preparovat Zonely záznam
+
+Řídící panel **Store → Platební metody** otevře část. **Přidat platební metodu** připraví novou registraci s; **Název** typ názvu ukázat uživatele do pole. Ze seznamu infrastruktury **ShareTR (EFT)** Select.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **ShareTR Store No** | Merchant_id/Shop No. |
+| **PayTR Password** | Merchant_key / Shop Password. |
+| **PayTR Special Key** | Merchant_salt / Store Hidden Key. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-paytr_eft-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheXRyX2VmdC1jcy5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGF5dHJfZWZ0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlBheVRSIFN0b3JlIE5vLCBQYXlUUiBQYXNzd29yZCwgUGF5VFIgU3BlY2lhbCBLZXkiLCJsb2NhbGUiOiJjcyIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjIwOCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjEzOTQyMzA3NjkyMzA3NjkzLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC4zNDEzNDYxNTM4NDYxNTM4NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjEzOTQyMzA3NjkyMzA3NjkzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4zOTkwMzg0NjE1Mzg0NjE1NiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNjAwOTYxNTM4NDYxNTM4NCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjM5OTAzODQ2MTUzODQ2MTU2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC42NTg2NTM4NDYxNTM4NDYxLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC44NjA1NzY5MjMwNzY5MjMxLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNjU4NjUzODQ2MTUzODQ2MSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1wYXl0cl9lZnQucG5nIiwiY3MiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheXRyX2VmdC1jcy5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-paytr_eft-cs.png" alt="PayTR Store No, PayTR Password, PayTR Special Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. PayTR Store No.">Enter the PayTR Store Žádné informace o stejném poskytovateli účtu.</Card>
+  <Card title="2. PayTR Heslo">Enter the PayTR Password information on the same provider account.</Card>
+  <Card title="3. Speciální klíč PayTR">Enter the PayTR Private Key information on the same provider account.</Card>
+</CardGroup>
+
+## Connect the notification address
+
+Po přihlášení **Upravit** Reopen. **Callback URL** Získejte plnou adresu tohoto slipu s tlačítkem kopírování na řádku. Přeneste tuto adresu, včetně pole oznámení v poskytovateli, parametry dotazu.
+
+PayTR V režimu Air / EFT nastavení **Konečné oznámení URL** Vyplňte oblast pomocí Callback URL hodnoty této registrace. Vyhledávání Oznámení URL je odlišné od konečného oznámení o dokončené platbě.
+
+## Follow the process
+
+Platba **Skladujte → Platby** Otevřeno z sekce. Porovnejte číslo transakce, částku a platební stav poskytovatele s příslušnou registrací. Produkt je monitorován ze samostatných záznamů s načtením zůstatku.
+
+[Zdroj vzduchu / EFT PayTR](https://dev.paytr.com/havale-eft-iframe-api) · [Záznamy o platbách a historie](/cs/guides/payment-gateways) · [Platební metody](/cs/payments/overview)

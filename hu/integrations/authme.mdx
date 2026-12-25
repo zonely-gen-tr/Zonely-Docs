@@ -1,0 +1,92 @@
+---
+title: "AuthMe"
+description: "Match Minecraft bejegyzések a felhasználói táblázat a helyszínen."
+icon: "/images/doc-icons/baglantilar--authme.svg"
+---
+
+Az AuthMe-vel a Minecraft-t és a webes fiókokat a közös felhasználói táblához lehet csatlakoztatni. Számlakapcsolat AuthMe, ha a termék [Webfeladó](/hu/integrations/websender) vagy [ZonelyCore](/hu/integrations/zonelycore)-t parancsol.
+
+## Készítsd elő a plugint.
+
+[AuthMe hozzászólások](https://github.com/AuthMe/AuthMeReloaded/releases) Menj! JAR a kiszolgáló verziójára illeszkedő fájl. **plugs/** Rakja a mappába, és indítsa el a szervert a beállított fájl létrehozása érdekében. A beállítás módosítása a kiszolgáló bezárásakor.
+
+## Make Database Match
+
+Zonely panel **Beállítások → Adatbázis** nyissa meg a részt. Szerezze meg a címet, portot, nevet és hozzáférési információt a saját adatbázis. **Integrációs Builder → AuthMe** Másolás linktámogatás a szakaszból. Elérhető **plug-ins/AuthMe/config.yml** a fájl **Adatforrás** Szerkesztése a részt.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-03-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJWw6FsYXNzemEga2kgYSBwbHVnaW50LCBiZcOhbGzDrXRvdHQiLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6MTE0OCwiaGVpZ2h0Ijo1MTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQwMDY5Njg2NDExMTQ5ODIsInkiOjAuMTM2MTg2NzcwNDI4MDE1NTUsIngyIjowLjI1NDM1NTQwMDY5Njg2NDEzLCJ5MiI6MC41NDA4NTYwMzExMjg0MDQ2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI2MzA2NjIwMjA5MDU5MjM0LCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzUyNjEzMjQwNDE4MTE4NiwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwieDIiOjAuOTU5OTMwMzEzNTg4ODUwMiwieTIiOjAuODM2NTc1ODc1NDg2MzgxMywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Njg2NDExMTQ5ODI1Nzg0LCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLnBuZyIsImh1IjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1odS5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-03-hu.png" alt="Select the plugin, Pre-configured" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Válassza ki a plugint">Open a konfigurációs vázlat a plugin akkor csatlakoztatni.</Card>
+  <Card title="2. Ready- to- beállítás">Cope a saját link.</Card>
+</CardGroup>
+
+<div className="zn-developer-code">
+
+```yaml title="Pluginok / AuthMe / konfigur.yml · vonatkozó rész"
+DataSource:
+  backend: MYSQL
+  caching: false
+  mySQLHost: 'db.example.com'
+  mySQLPort: 3306
+  mySQLDatabase: 'zonely'
+  mySQLUsername: 'zonely_game'
+  mySQLPassword: 'DATABASE_PASSWORD'
+  mySQLTablename: userslist
+  mySQLColumnId: id
+  mySQLColumnName: subname
+  mySQLRealName: nick
+  mySQLColumnPassword: password
+  mySQLColumnSalt: ''
+  mySQLColumnEmail: email
+  mySQLColumnLogged: authme_logged
+  mySQLColumnHasSession: authme_session
+  mySQLtotpKey: totp
+  mySQLColumnIp: ip
+  mySQLColumnLastLogin: authme_lastlogin
+  mySQLColumnRegisterDate: authme_created_at
+  mySQLColumnRegisterIp: authme_regip
+  mySQLlastlocX: x
+  mySQLlastlocY: y
+  mySQLlastlocZ: z
+  mySQLlastlocWorld: world
+  mySQLlastlocYaw: yaw
+  mySQLlastlocPitch: pitch
+  poolSize: 3
+  maxLifetime: 1140000
+```
+
+</div>
+
+A fiók diagramja ebben a térképen **Hírlista**, bejelentkezési név **subname**, a játékos neve **nick**, jelszó **password** a terület. A Host és a felhasználói információk módosítása a saját adatbázisoddal. A meglévő fiókos tábla módosítása előtt szerezze meg az adatbázis mentését.
+
+## Match a jelszó módszer
+
+A webhely jelszó titkosítási algoritmusa az AuthMe konfigurációban **passwordHash** A beállítás legyen ugyanaz az egy-egy. A menedzsment panel, hogy a titkosítási típus ugyanaz:
+
+**Settings → System Settings → Cryptographic Encryption**
+
+Adja meg az AuthMe konfigurációjához alkalmas szakaszt és algoritmust (pl. **BCRYPT** vagy **SHA256**Select), vagy módosítsa az AuthMe fájlján az algoritmust a panel aktív kiválasztásának megfelelően.
+
+<div className="zn-developer-code">
+
+```yaml title="Példa egy BCRYPT-et használó webhelyre"
+settings:
+  security:
+    passwordHash: BCRYPT
+```
+
+</div>
+
+> [!WARNING]
+> A meglévő regisztrált jelszavak nem lesznek automatikusan konvertálva, ha a titkosítási algoritmust megváltoztatják. `passwordHash` érték a helyszínen `Kriptografik Şifreleme` Ha a felhasználók nem egyeznek, a felhasználók jelszó hibát kapnak, amikor bejelentkeznek a játékba.
+
+## Ellenőrizze a bemenetet
+
+Ha nem található meg a fiók, hasonlítsa össze a tábla formátumát és a felhasználónév-leképezést; ha a jelszót elutasítják, akkor hasonlítsa össze a hash formátumát. Az új regisztrációt és jelszó-változást ugyanabba a felhasználói nyilvántartásba kell írni.
+
+[AuthMe konfigurációs forrás](https://github.com/AuthMe/AuthMeReloaded) · [Adatbázis](/hu/guides/database) · [Rendszerbeállítások](/hu/guides/system-settings) · [Kapcsolatok és eszközök](/hu/integrations/overview)

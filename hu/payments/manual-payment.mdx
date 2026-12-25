@@ -1,0 +1,56 @@
+---
+title: "Kézi fizetés"
+description: "Készítse el az időjárási adatokat, tegye közzé a fizetési leírást, és kövesse a bejövő műveleteket."
+icon: "/images/doc-icons/odemeler--manuel-odeme.svg"
+---
+
+<img src="/images/doc-icons/odemeler--manuel-odeme.svg" alt="Manual payment logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+A kézi fizetés az Ön által követett gyűjtési útvonalak adatait mutatja, például banki átutalást. Ehhez a módszerhez a szolgáltató API A kulcs nincs beírva.
+
+## Készítsd elő a fizetési módot.
+
+Irányító testület **Store → Fizetési módszerek** Nyisd ki a részt. **Fizetési mód hozzáadása** új nyilvántartásba vételt kell készíteni; **Cím** a név beírása a felhasználó mezőbe. Az infrastruktúra listából **Kézi** Válassza ki. Például fejléc **Banki átutalás** De igen.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-common-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNvbW1vbi1odS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktY29tbW9uLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkPDrW0sIEZpemV0w6lzaSBpbmZyYXN0cnVrdMO6cmEiLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjE1NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjE4ODMxMTY4ODMxMTY4ODMyLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC40NjEwMzg5NjEwMzg5NjEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4xODgzMTE2ODgzMTE2ODgzMiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNTM4OTYxMDM4OTYxMDM5LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC44MTE2ODgzMTE2ODgzMTE3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNTM4OTYxMDM4OTYxMDM5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNvbW1vbi5wbmciLCJodSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktY29tbW9uLWh1LnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-common-hu.png" alt="Title, Payment infrastructure" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Cím">Type a név a felhasználó látni fogja a fizetési opciók.</Card>
+  <Card title="2. Fizetési infrastruktúra">Select a szolgáltató szeretne kapcsolódni.</Card>
+</CardGroup>
+
+## Írj fiókot és leírást
+
+**Tartalom** a banknév, a számlatulajdonos és IBAN a mező információi. Adja meg, hogy a felhasználó mit ír a levegő leírása és hogyan érheti el Önt fizetés után.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-manual-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LW1hbnVhbC1odS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktbWFudWFsLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlTDoWrDqWtvenRhdMOzIGZlamzDqWMsIEZpemV0w6lzaSBsZcOtcsOhcyIsImxvY2FsZSI6Imh1IiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6NzA4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMzE5NDY1MDgxNzIzNjI1NTMsInkiOjAuMjA2MjE0Njg5MjY1NTM2NywieDIiOjAuOTM5MDc4NzUxODU3MzU1MSwieTIiOjAuMjY1NTM2NzIzMTYzODQxOCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTM5Mzc1OTI4Njc3NTY0LCJ5IjowLjIwNjIxNDY4OTI2NTUzNjcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjM0NDcyNTExMTQ0MTMwNzYsInkiOjAuMzAzNjcyMzE2Mzg0MTgwOCwieDIiOjAuOTEzODE4NzIyMTM5NjczMSwieTIiOjAuNjczMDIyNTk4ODcwMDU2NCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Mjg2Nzc1NjMxNTAwNzQzLCJ5IjowLjMwMzY3MjMxNjM4NDE4MDgsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktbWFudWFsLnBuZyIsImh1IjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1tYW51YWwtaHUucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-manual-hu.png" alt="Information header, Payment description" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Információfejléc">Type a header a fizetési leírás.</Card>
+  <Card title="2. Fizetési leírás">Adja meg az információt és a nyomkövető csatornát írni a számlainformációk, leírás field.</Card>
+</CardGroup>
+
+Rövid leírás tartalmazhat:
+
+- **Bank és vevő:** A bank és a számlatulajdonos fizet.
+- **IBAN:** A felhasználó átviszi a számlát.
+- **A levegő leírása:** Információ szükséges, hogy megfeleljen a folyamat a felhasználó.
+- **Fizetési nyomon követés:** A támogatási kérelemmel megosztandó dátum, összeg és ügyleti szám.
+
+A felhasználó látja a leírást készített, amikor kiválasztja ezt a módszert a hitelbetöltés.
+
+## Teljes beérkező fizetés
+
+Egyezik a gyűjtés a számlamozgások a felhasználó, összeg és tranzakciós szám. Ezután töltse ki a hitelezési folyamat a megfelelő felhasználó a menedzsment panel. A megjelenítés a manuális leírás nem betöltése automatikus egyensúly.
+
+A felhasználó a kérés. Hitelmozgások [Felhasználók](/hu/guides/users)For tárgyalások [Támogatási kérelmek](/hu/guides/live-support) Használja az útmutatót.
+
+[Fizetési nyilvántartások és történeti adatok](/hu/guides/payment-gateways) · [Fizetési módszerek](/hu/payments/overview)

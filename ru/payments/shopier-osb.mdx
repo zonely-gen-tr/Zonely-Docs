@@ -1,0 +1,146 @@
+---
+title: "Shopier OSB"
+description: "Автоматическое уведомление о заказе и установка кредитной продажи путем создания продуктов из магазина Shopier."
+icon: "/images/doc-icons/odemeler--shopier-osb.png"
+---
+
+<img src="/images/doc-icons/odemeler--shopier-osb.png" alt="Shopier OSB logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Основные этапы установки и автоматического уведомления о заказе, необходимые для осуществления кредитной продажи через Shopier, описаны ниже.
+
+Shopier OSB - это интеграция уведомлений о заказе, используемая для создания продуктов непосредственно в вашем магазине Shopier. [Покупатель PAT](/ru/payments/shopier-pat) Различные продукты из этого метода открываются в вашем магазине Shopier.
+
+<Note>
+**Важно:** При активации модуля Shopier кредитные продукты теперь управляются не из локальных кредитных пакетов на панели, а непосредственно из продуктов на стороне Shopier. В этом случае классические кредитные пакеты остаются отключенными.
+</Note>
+
+## Как рассчитать кредит?
+
+Сумма системного кредита берется из количества продуктов в названии:
+
+* Кредит **100 кредитов** 100 загружается пользователю при покупке продукта.
+* **250 кредитов**, **500 кредитов** Сумма кредита должна быть четко указана в названиях продуктов.
+* Продукт может быть использован в качестве резервного номера или цены, если нет.Самый надежный способ - четко указать сумму кредита в названии продукта.
+
+## 1. Активировать модуль Shopier
+
+Из панели управления:
+**Settings → Addons → Shopier**
+
+Активируйте модуль Shopier и войдите в настройки.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-3-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMy1ydS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0zLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6ItCc0LDQs9Cw0LfQuNC9IExpbmtpLCDQmtC+0LzQvNGD0YLQsNGC0L7RgCDQv9C10YDRgdC+0L3QsNC70YzQvdC+0LPQviDQtNC+0YHRgtGD0L/QsCAoUEFUKSwg0JjQvNGPINC/0L7Qu9GM0LfQvtCy0LDRgtC10LvRjyBPU0Ig0Lgg0L/QsNGA0L7Qu9GMIiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjEyNDAsImhlaWdodCI6NDgwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTkyLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjI3NzAxNjEyOTAzMjI1ODEsInkiOjAuMjU2MjUsIngyIjowLjk1MjQxOTM1NDgzODcwOTcsInkyIjowLjM0NzkxNjY2NjY2NjY2NjY1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2MDQ4Mzg3MDk2Nzc0MTksInkiOjAuMjU2MjUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjI3NzAxNjEyOTAzMjI1ODEsInkiOjAuMzgzMzMzMzMzMzMzMzMzMzYsIngyIjowLjk1MjQxOTM1NDgzODcwOTcsInkyIjowLjQ3NSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjA0ODM4NzA5Njc3NDE5LCJ5IjowLjM4MzMzMzMzMzMzMzMzMzM2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzcwMTYxMjkwMzIyNTgxLCJ5IjowLjUxMDQxNjY2NjY2NjY2NjYsIngyIjowLjk1MjQxOTM1NDgzODcwOTcsInkyIjowLjYwMjA4MzMzMzMzMzMzMzMsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYwNDgzODcwOTY3NzQxOSwieSI6MC41MTA0MTY2NjY2NjY2NjY2LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMy5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0zLXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-3-ru.png" alt="Shop Linki, Personal Access Switch (PAT), OSB User Name & Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Ссылка на магазин">Введите полную ссылку вашего магазина Shopier.</Card>
+  <Card title="2. Переключатель персонального доступа (PAT)">Введите ключ, созданный на панели Shopier.</Card>
+  <Card title="3.Имя пользователя и пароль OSB">Введите имя пользователя и пароль в поле уведомления о заказе.</Card>
+</CardGroup>
+
+## 2 Получить ссылку на магазин Shopier
+
+1. 1.Войти в свою учетную запись Shopier.
+2. Копируйте ссылку на ваш магазин.
+3. Панель управления **Магазин Ссылка** Вставить его в поле.
+
+Формат выборки:
+`www.shopier.com/magazaadi`
+
+> [!NOTE]
+> Он может работать только в том случае, если вы пишете название магазина, но самый здоровый способ — ввести полную ссылку на магазин.
+
+## 3: Создайте персональный ключ доступа
+
+1. Активировать двухэтапную проверку на своей учетной записи Shopier.
+2. Меню **Управление аккаунтами → Коммутатор персонального доступа** Введите раздел.
+3. 3.Создать новый персональный ключ доступа.
+4. 4.Копируйте ключ, который вы создаете.
+5. Панель управления **Ключ личного доступа** Вставить его в поле.
+
+> [!NOTE]
+> Если вы интегрируете свою учетную запись Shopier, вам не нужно открывать режим разработчика.
+
+## 4. Имя пользователя OSB и пароль OSB
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-0-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMC1ydS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0wLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6ItCc0LXQvdGOINC40L3RgtC10LPRgNCw0YbQuNC4LCDQsNCy0YLQvtC80LDRgtC40YfQtdGB0LrQvtC1INGD0LLQtdC00L7QvNC70LXQvdC40LUg0L4g0LfQsNC60LDQt9C1IChPU0IpIiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjM4OCwiaGVpZ2h0Ijo2NDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjM0MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wOTI3ODM1MDUxNTQ2MzkxOCwieSI6MC40OTUzNzAzNzAzNzAzNzAzNSwieDIiOjAuNzUsInkyIjowLjU1NDAxMjM0NTY3OTAxMjQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzc1NzczMTk1ODc2Mjg4NywieSI6MC40OTUzNzAzNzAzNzAzNzAzNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMTc1MjU3NzMxOTU4NzYyODcsInkiOjAuNjA5NTY3OTAxMjM0NTY3OSwieDIiOjAuNzUsInkyIjowLjY4NjcyODM5NTA2MTcyODQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzc1NzczMTk1ODc2Mjg4NywieSI6MC42MDk1Njc5MDEyMzQ1Njc5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMC5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0wLXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-0-ru.png" alt="Integrations Menu, Automatic Order Notice (OSB)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Меню интеграции">Click на вкладке Интеграции с панели Shopier левое меню.</Card>
+  <Card title="2. Автоматическое уведомление о заказе (OSB)">Get имя пользователя и пароль, открыв подменю OSB.</Card>
+</CardGroup>
+
+1. 1.Учетная запись Shopier **Дополнительные функции → Уведомление о заказе** Введите раздел.
+2. Home **Имя пользователя OSB** и **OSB пароль** Получить информацию.
+3. Панели управления **Имя пользователя OSB** и **OSB Пароль** Вставить поля.
+
+> [!IMPORTANT]
+> **Важно:** OSB - это функция автоматического уведомления о заказе старого поколения. Текущая альтернативная система веб-хуков. Опять же, рекомендуется заполнять информацию OSB, поскольку эти области доступны на вашей панели.
+
+## 5 Введите уведомление URL
+
+Если у вас есть домен, который хочет заказать или заказать уведомление URL на стороне Shopier, введите следующий адрес:
+
+```
+https://siteniz.com/process/shopier
+```
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-1-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMS1ydS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0xLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6ItCj0LLQtdC00L7QvNC70LXQvdC40LUg0L4g0YHRgtCw0YLRg9GB0LUgKEFjdGl2KSwg0KPQstC10LTQvtC80LvQtdC90LjQtSBVUkwgKENhbGxiYWNrKSIsImxvY2FsZSI6InJ1IiwibGF5b3V0Ijp7IndpZHRoIjoxMjg0LCJoZWlnaHQiOjQ1NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTIzNiwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC44NjkyMzE4OTI1MjMzNjQ1LCJ5IjowLjEwNjgyODE5MzgzMjU5OTEyLCJ4MiI6MC45NTcxNjUxMDkwMzQyNjc5LCJ5MiI6MC4xNjE4OTQyNzMxMjc3NTMzLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2NDk1MzI3MTAyODAzNzQsInkiOjAuMTA2ODI4MTkzODMyNTk5MTIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MjgzNDg5MDk2NTczMjA4NSwieSI6MC4yOTYyNTU1MDY2MDc5Mjk1NCwieDIiOjAuODA5MDU2MTcyMTE4MzgwMSwieTIiOjAuMzg0MzYxMjMzNDgwMTc2MiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44MTY4NDQzMzQxMTIxNDk1LCJ5IjowLjI5NjI1NTUwNjYwNzkyOTU0LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMS5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0xLXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-1-ru.png" alt="Notification Status (Activ), Notification URL (Callback)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Уведомительный статус (Актив)">Verify, что служба автоматического уведомления о заказе активна.</Card>
+  <Card title="2. URL уведомления (Callback)">https://siteniz.com/process/shopier Adresini girin.</Card>
+</CardGroup>
+
+Этот адрес позволяет информации о заказе автоматически поступать на ваш сайт, когда оплата будет завершена.
+
+## 6. Создайте кредитный продукт
+
+Введите следующий раздел на панели Shopier:
+**Products → Product Listing**
+
+1. **Новый продукт** Create.
+2. 2.Назовите название продукта с указанием суммы кредита.
+   * `100 Kredi`
+   * `250 Kredi`
+   * `500 Kredi`
+3. Заполнить цену, описание, визуальную и другую основную информацию.
+4. 4 Сохранить и перечислить продукт.
+
+> [!NOTE]
+> Описание продукта не является обязательным. Для системы кредитной загрузки **Заказ на заказ Примечание** не требуется заполнять пространство.
+
+## 7 Как работает электронная почта?
+
+Система получает адрес электронной почты клиента, введенный на экране оплаты Shopier, и соответствует учетной записи пользователя на сайте.
+
+Итак, клиент:
+* Адрес электронной почты, который используется на экране оплаты Shopier
+* Адрес электронной почты на аккаунте сайта
+
+**should be the same.**
+
+> [!WARNING]
+> **Важно:** Если клиент платит другим адресом электронной почты, система не может найти пользователя, и кредит не загружается автоматически.
+
+## 8 Что делать при тестировании?
+
+1. Создайте низкопостоянный пробный кредитный продукт в вашем магазине Shopier:
+   * `1 Kredi` или `10 Kredi`
+2. 2.Проверить свой сайт, сделав реальный платеж с вашего адреса электронной почты, вы зарегистрированы.
+3. 3.Проверить, что кредит автоматически добавляется после завершения платежа.
+
+Установка завершена. Теперь можно продавать кредит через Shopier и обеспечивать автоматическую загрузку кредита после платежей.
+
+[Заказы](/ru/guides/orders) · [Методы оплаты Обзор](/ru/payments/overview) · [Покупатель PAT](/ru/payments/shopier-pat)

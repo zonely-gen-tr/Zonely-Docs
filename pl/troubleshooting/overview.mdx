@@ -1,0 +1,97 @@
+---
+title: "Rozwiązanie problemu i często zadawane pytania"
+description: "Szybki przewodnik diagnostyczny oparty na rzeczywistych wymaganiach wsparcia na platformie Zonely, oparte na kategorycznych rozwiązaniach problemów i etapach wsparcia."
+icon: "/images/doc-icons/ui-life-buoy.svg"
+---
+
+Konieczne jest wykrycie poprawnego komponentu przed rozwiązaniem problemu, przed którym się stajesz na Zonely. Strona internetowa działa niezależnie od przekierowywania nazwy domeny, wtyczki serwera gier (ZonelyCore / WebSender), bazy danych lub metod płatności; nie wpływa bezpośrednio na inne zakłócenia w jednym.
+
+<Accordion title="Następny krok pozostaje wyłączony">
+
+Sprawdź, czy domena wskazuje właściwy serwer i czy instalator otwiera się przez HTTPS bez przekierowań.
+
+[Automatyczna aktywacja](/pl/getting-started/licenses) · [Instalacja Zonely](/pl/getting-started/installation)
+
+</Accordion>
+
+---
+
+## Szybki panel diagnostyczny
+
+Skoncentrowanie się na odpowiednim polu, aby wykryć źródło problemu, który występuje w Twoim systemie bezpośrednio:
+
+<CardGroup cols={2}>
+  <Card title="WWAF & Wczytywanie ekranu" icon="/images/doc-icons/ui-shield-half.svg" href="/pl/troubleshooting/waf-and-loading-screen-preloader">
+    WAF weryfikacja przeglądarki wyzwanie **nie zamykać ekranu obciążenia ściśle** Problemy z regułą i zamykania.
+  </Card>
+  <Card title="WebSender / RCON" icon="/images/doc-icons/ui-terminal.svg" href="/pl/troubleshooting/websender-rcon-and-command-delivery-problems">
+    Jeśli polecenia nie są przekazywane na serwer gry **TCP 8000** kontroli portu i praw firewall.
+  </Card>
+  <Card title="Cloudflaud & SSL" icon="/images/doc-icons/ui-earth.svg" href="/pl/troubleshooting/domain-and-dns">
+    Porównaj rekordy DNS z adresem podanym przez dostawcę hostingu. Sprawdź, czy certyfikat HTTPS obejmuje domenę.
+  </Card>
+  <Card title="& Szyfrowanie authMe" icon="/images/doc-icons/ui-key-round.svg" href="/pl/troubleshooting/authme-limboauth-and-registration-problems">
+    Za zgodność z hasłem graczy, którzy zarejestrowani są z witryny **SHA256** Hash i LimboAuth MySQL połączenia.
+  </Card>
+  <Card title="& SMTP" icon="/images/doc-icons/ui-mail.svg" href="/pl/troubleshooting/email-smtp-and-discord-bot-problems">
+    Jeśli e-maile aktywacyjne nie docierają, sprawdź ustawienia SMTP oraz rekordy SPF i DKIM.
+  </Card>
+</CardGroup>
+
+---
+
+## Problemy Rozwiązania Strony przez Topics
+
+Poniżej można skontaktować się ze szczegółowymi przewodnikami, które są zestawione z 800 próbami obsługi klienta i historią biletów:
+
+<CardGroup cols={2}>
+  <Card title="WAF i ekran wczytywania" icon="/images/doc-icons/ui-shield-half.svg" href="/pl/troubleshooting/waf-and-loading-screen-preloader">
+    Private Zonely WAF weryfikacja przeglądarki (wyzwanie), zasada zamykania ekranu obciążenia i 403 / cykl problemów.
+  </Card>
+  <Card title="Nazwa domeny, DNS i Cloudflash" icon="/images/doc-icons/ui-earth.svg" href="/pl/troubleshooting/domain-and-dns">
+    Jeśli otwiera się inna strona lub pojawia się pętla przekierowań, sprawdź adres docelowy DNS, katalog główny i przekierowania HTTPS.
+  </Card>
+  <Card title="Połączenie serwera i adres logowania" icon="/images/doc-icons/ui-server.svg" href="/pl/troubleshooting/server-connection-login-address-and-player-status-problems">
+    Serwer gier `play/oyna` Address indicated, SRV recording for private ports, number of live players (Query) and BungeeCord IP redirect.
+  </Card>
+  <Card title="AuthMe, LimboAuth i Rejestracja" icon="/images/doc-icons/ui-key-round.svg" href="/pl/troubleshooting/authme-limboauth-and-registration-problems">
+    Błąd 'Enjoy Hasło' w pozycji gry, szyfrowanie `SHA256` dopasowanie i zdalne uprawnienia MySQL (Port 3306).
+  </Card>
+  <Card title="Dostawa WebSender i poleceń" icon="/images/doc-icons/ui-terminal.svg" href="/pl/troubleshooting/websender-rcon-and-command-delivery-problems">
+    Połączenie timeded się błędy, Port 8000 dostępu i zapobiec zagubieniu komend, gdy gracz jest online.
+  </Card>
+  <Card title="ZonelyCore i licencja" icon="/images/doc-icons/ui-puzzle.svg" href="/pl/troubleshooting/zonelycore-plugin-and-license-problems">
+    Wymóg posiadania serwera Spigot / Paper, haki z menu przypadku GUI oraz weryfikacja zewnętrznej licencji adresowej IP.
+  </Card>
+  <Card title="Metody płatności i haczyk internetowy" icon="/images/doc-icons/ui-credit-card.svg" href="/pl/troubleshooting/payment-methods-and-webhook-notification-problems">
+    Sprawdzanie powiadomień o płatności.
+  </Card>
+  <Card title="Projektowanie, motyw i logo" icon="/images/doc-icons/ui-palette.svg" href="/pl/troubleshooting/design-theme-and-logo-problems">
+    Brak zmiany w załadowanym logo, ograniczenie rozmiaru 90- 100 KB i kroki czyszczące do przeglądarki `Ctrl + F5`.
+  </Card>
+  <Card title="Bedrock i Mobile Gracze" icon="/images/doc-icons/ui-smartphone.svg" href="/pl/troubleshooting/bedrock-floodgate-and-mobile-player-problems">
+    Reguła nazwy użytkownika regex (dla rejestracji graczy jelenia / floodgate) `^\.?[a-zA-Z0-9_]{3,16}$`).
+  </Card>
+  <Card title="E-mail, SMTP i Discord" icon="/images/doc-icons/ui-mail.svg" href="/pl/troubleshooting/email-smtp-and-discord-bot-problems">
+    Oddzielanie Port 587 (TLS) / 465 (SSL), rekordy SPF i konfiguracja bramek uprzywilejowanych Discord bot.
+  </Card>
+</CardGroup>
+
+---
+
+## / Informacja, / musisz dostarczyć wsparcie, / gdy chcesz
+
+Jeśli problem jest nadal w toku, prosimy o kontakt z naszym zespołem technicznym, aby rozwiązać problem w jednej odpowiedzi, proszę wypełnić następujące informacje w swoim wniosku o wsparcie:
+
+```text title="Pomocniczy szablon wniosku"
+1. Domena: play.example.com lub example.com
+2. Problem i dokładna treść błędu: komunikat na ekranie lub w konsoli
+3. Zrzut ekranu / dziennik konsoli: obraz lub odnośnik do dziennika
+4. Oprogramowanie serwera i wersja: Paper 1.20.4, Purpur 1.21 itp.
+5. Ostatnia zmiana: DNS, aktualizacja wtyczki itp.
+6. Strona lub URL z błędem: /process/... lub /login
+```
+
+<Note>
+  Nie udostępniaj swojego hasła, hasła do bazy danych lub ukrytych kluczy API (Secret Key) w swoich prośbach o wsparcie. Nasz zespół techniczny nigdy nie poprosi Cię o hasło.
+</Note>

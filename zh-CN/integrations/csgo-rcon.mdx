@@ -1,0 +1,53 @@
+---
+title: "CS:GO RCON"
+description: "将远程设置与服务器注册匹配 。"
+icon: "/images/doc-icons/baglantilar--csgo-rcon.svg"
+---
+
+与CS:GO(GO) : GO: RCON 连接,您可以将存储命令发送到游戏服务器的控制台。在服务器之前,远程控制台,然后准备面板上的注册。
+
+## 编辑服务器文件
+
+先停止服务器，再打开 **csgo/cfg/server.cfg** 文件。修改前备份原有配置。
+
+<div className="zn-developer-code">
+
+```text title="csgo/cfg/server.cfg"
+rcon_password "YOUR_LONG_UNIQUE_RCON_PASSWORD"
+```
+
+</div>
+
+CS:GO支助 RCON 初始设置中,必要时 **- 用户** 使用选项。 重新启动服务器。 如果永久设置面板重现文件, 请从它中编辑您的主机面板 。
+
+## 添加面板记录
+
+管理小组 **存储 ~ 服务器** 打开该部分。添加新服务器或编辑相应的记录。注册您的游戏 **RCON** 选择链接。
+
+| Panel area | Their |
+| --- | --- |
+| Server address | The game server address accessed from the web server. |
+| RCON Port | External TCP port of RCON service. |
+| RCON Password | rcon_password value. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-rcon-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1yY29uLXpoLUNOLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcmNvbi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLmnI3liqHlmaggSVAg5Zyw5Z2ALCBSQ09OIOW3pui9rCBSQ09OIOWvhueggSIsImxvY2FsZSI6InpoLUNOIiwibGF5b3V0Ijp7IndpZHRoIjo3NzMsImhlaWdodCI6MjYyLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo3MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjMxNjc5Mzg5MzEyOTc3MDk2LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNDc3MDk5MjM2NjQxMjIxNCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjMxNjc5Mzg5MzEyOTc3MDk2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNTIyOTAwNzYzMzU4Nzc4NywieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjY4MzIwNjEwNjg3MDIyOSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjUyMjkwMDc2MzM1ODc3ODcsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC43MjkwMDc2MzM1ODc3ODYzLCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuODg5MzEyOTc3MDk5MjM2NiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjcyOTAwNzYzMzU4Nzc4NjMsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXJjb24ucG5nIiwiemgtQ04iOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1yY29uLXpoLUNOLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-rcon-zh-CN.png" alt="Server IP Address, RCON Port, RCON Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 服务器IP地址">在服务器配置中输入计数器。</Card>
+  <Card title="2. RCON港口">在服务器配置中输入计数器。</Card>
+  <Card title="3. RCON密码">在服务器配置中输入计数器。</Card>
+</CardGroup>
+
+准备 RCON TCP 访问方式 UDP 游戏连接的端口. 27015是一个常用端口实例; 输入您自己的服务器的外部端口.
+
+## 将产品连接到服务器
+
+在产品注册中选择此送出服务器。 根据游戏控制台语法输入命令。 提供玩家ID和命令的模式/ 插件也应该正确 。
+
+检查超时地址中活动控制台密码, TCP 访问; 校验错误。 如果连接不工作且无法交付, 请检查产品的命令 。
+
+[服务器源](https://developer.valvesoftware.com/wiki/Source_RCON_Protocol) · [常见的 RCON 字段](/zh-CN/guides/servers#rcon) · [连接和工具](/zh-CN/integrations/overview)

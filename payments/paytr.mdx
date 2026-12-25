@@ -1,0 +1,71 @@
+---
+title: "PayTR"
+description: "Mağaza No, Mağaza Parola ve Mağaza Gizli Anahtar bilgilerini eşleştirin."
+icon: "/images/doc-icons/odemeler--paytr.png"
+---
+
+<img src="/images/doc-icons/odemeler--paytr.png" alt="PayTR logosu" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Mağaza No, Mağaza Parola ve Mağaza Gizli Anahtar bilgilerini eşleştirin.
+
+## Sağlayıcı bilgilerini alın
+
+PayTR mağaza panelinde **Destek & Kurulum → Entegrasyon Bilgileri** bölümünü açın. Mağazanıza ait üç kimlik bilgisini alın.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-paytr-1.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItMS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1wYXl0ci0xLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Ik1hxJ9hemEgTm8sIE1hxJ9hemEgUGFyb2xhLCBNYcSfYXphIEdpemxpIEFuYWh0YXIiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6NTYyLCJoZWlnaHQiOjQyOCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NTE0LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA2NDA1NjkzOTUwMTc3OTI2LCJ5IjowLjIyODk3MTk2MjYxNjgyMjQzLCJ4MiI6MC45NDEyODExMzg3OTAwMzU2LCJ5MiI6MC40MTU4ODc4NTA0NjcyODk3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1OTA3NDczMzA5NjA4NTQsInkiOjAuMjI4OTcxOTYyNjE2ODIyNDMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA2NDA1NjkzOTUwMTc3OTI2LCJ5IjowLjQ3ODk3MTk2MjYxNjgyMjQ2LCJ4MiI6MC45NDEyODExMzg3OTAwMzU2LCJ5MiI6MC42NjgyMjQyOTkwNjU0MjA2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1OTA3NDczMzA5NjA4NTQsInkiOjAuNDc4OTcxOTYyNjE2ODIyNDYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA2NDA1NjkzOTUwMTc3OTI2LCJ5IjowLjcyODk3MTk2MjYxNjgyMjQsIngyIjowLjk0MTI4MTEzODc5MDAzNTYsInkyIjowLjkxODIyNDI5OTA2NTQyMDYsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU5MDc0NzMzMDk2MDg1NCwieSI6MC43Mjg5NzE5NjI2MTY4MjI0LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-paytr-1.png" alt="Mağaza No, Mağaza Parola, Mağaza Gizli Anahtar" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Mağaza No">merchant_id → PayTR Mağaza No.</Card>
+  <Card title="2. Mağaza Parola">merchant_key → PayTR Şifresi.</Card>
+  <Card title="3. Mağaza Gizli Anahtar">merchant_salt → PayTR Özel Anahtarı.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-paytr-4.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItNC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1wYXl0ci00LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkJpbGRpcmltIFVSTCBQcm90b2tvbCwgQmlsZGlyaW0gVVJMLCBLQVlERVQiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6MTU0NSwiaGVpZ2h0Ijo0MTYsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjE0OTcsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDIyNjUzNzIxNjgyODQ3ODk4LCJ5IjowLjU0MzI2OTIzMDc2OTIzMDcsIngyIjowLjI0NDAxMjk0NDk4MzgxODc2LCJ5MiI6MC43MTg3NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNTA0ODU0MzY4OTMyMDM5LCJ5IjowLjU0MzI2OTIzMDc2OTIzMDcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjI2NjAxOTQxNzQ3NTcyODE2LCJ5IjowLjU0NTY3MzA3NjkyMzA3NjksIngyIjowLjk3NTQwNDUzMDc0NDMzNjUsInkyIjowLjcyMTE1Mzg0NjE1Mzg0NjEsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTgxODc3MDIyNjUzNzIxNywieSI6MC41NDU2NzMwNzY5MjMwNzY5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMjMzMDA5NzA4NzM3ODY0MSwieSI6MC44MDUyODg0NjE1Mzg0NjE2LCJ4MiI6MC4xNjM3NTQwNDUzMDc0NDMzNCwieTIiOjAuOTE1ODY1Mzg0NjE1Mzg0NiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4xNzAyMjY1MzcyMTY4Mjg0OCwieSI6MC44MDUyODg0NjE1Mzg0NjE2LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-paytr-4.png" alt="Bildirim URL Protokol, Bildirim URL, KAYDET" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Bildirim URL Protokol">HTTPS adresiniz için https:// seçin.</Card>
+  <Card title="2. Bildirim URL">Zonely Callback URL adresini, protokolü tekrar yazmadan girin.</Card>
+  <Card title="3. KAYDET">Bildirim adresini kaydetmek için bu düğmeyi kullanın.</Card>
+</CardGroup>
+
+## Zonely kaydını hazırlayın
+
+Yönetim panelinde **Mağaza → Ödeme Yöntemleri** bölümünü açın. **Ödeme Yöntemi Ekle** ile yeni kayıt hazırlayın; **Başlık** alanına kullanıcıya gösterilecek adı yazın. Altyapı listesinden **PayTR** seçin.
+
+| Zonely alanı | Girilecek bilgi |
+| --- | --- |
+| **PayTR Mağaza No** | merchant_id / Mağaza No. |
+| **PayTR Şifresi** | merchant_key / Mağaza Parola. |
+| **PayTR Özel Anahtarı** | merchant_salt / Mağaza Gizli Anahtar. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-paytr.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheXRyLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1wYXl0ci1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJQYXlUUiBNYcSfYXphIE5vLCBQYXlUUiDFnmlmcmVzaSwgUGF5VFIgw5Z6ZWwgQW5haHRhcsSxIiwibG9jYWxlIjoidHIiLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjoyMDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4xMzk0MjMwNzY5MjMwNzY5MywieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuMzQxMzQ2MTUzODQ2MTUzODUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4xMzk0MjMwNzY5MjMwNzY5MywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMzk5MDM4NDYxNTM4NDYxNTYsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjYwMDk2MTUzODQ2MTUzODQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4zOTkwMzg0NjE1Mzg0NjE1NiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNjU4NjUzODQ2MTUzODQ2MSwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuODYwNTc2OTIzMDc2OTIzMSwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjY1ODY1Mzg0NjE1Mzg0NjEsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-paytr.png" alt="PayTR Mağaza No, PayTR Şifresi, PayTR Özel Anahtarı" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. PayTR Mağaza No">Aynı sağlayıcı hesabındaki PayTR Mağaza No bilgisini girin.</Card>
+  <Card title="2. PayTR Şifresi">Aynı sağlayıcı hesabındaki PayTR Şifresi bilgisini girin.</Card>
+  <Card title="3. PayTR Özel Anahtarı">Aynı sağlayıcı hesabındaki PayTR Özel Anahtarı bilgisini girin.</Card>
+</CardGroup>
+
+## Bildirim adresini bağlayın
+
+Kaydı sakladıktan sonra **Düzenle** ile yeniden açın. **Callback URL** satırındaki kopyalama düğmesiyle bu kayda ait tam adresi alın. Sağlayıcıdaki bildirim alanına, sorgu parametreleri dahil, bu adresi aktarın.
+
+PayTR bildirim ayarlarında protokolü ve Bildirim URL alanını tam Callback URL ile eşleştirin. Sitenin ana sayfasını veya kullanıcının dönüş sayfasını bildirim hedefi olarak yazmayın. Havale için ayrı [PayTR EFT](/payments/paytr-eft) kaydı kullanılır.
+
+## İşlemi takip edin
+
+Ödemeyi **Mağaza → Ödemeler** bölümünden açın. Sağlayıcının işlem numarasını, tutarı ve ödeme durumunu ilgili kayıtla karşılaştırın. Bakiye yüklenmesi ile ürün teslimi ayrı kayıtlardan izlenir.
+
+[PayTR kaynağı](https://dev.paytr.com/iframe-api) · [Ödeme kayıtları ve geçmiş](/guides/payment-gateways) · [Ödeme yöntemleri](/payments/overview)

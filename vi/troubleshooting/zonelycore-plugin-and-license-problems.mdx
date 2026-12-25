@@ -1,0 +1,33 @@
+---
+title: "ZonelyCore: thiết lập và sự cố kết nối"
+description: "ZonelyCore kết nối tài khoản, cửa hàng và các mô-đun đang bật của máy chủ Minecraft với bảng quản trị web Zonely."
+icon: "/images/doc-icons/ui-puzzle.svg"
+---
+
+ZonelyCore kết nối tài khoản, cửa hàng và các mô-đun đang bật của máy chủ Minecraft với bảng quản trị web Zonely.
+
+---
+
+## Nhiều người thường xuyên hỏi về các vấn đề và giải pháp
+
+<AccordionGroup>
+  <Accordion title="Máy chủ ủy nhiệm Velocity không hoạt động">
+
+Cài JAR ZonelyCore vào thư mục `plugins/` của máy chủ trò chơi Spigot/Paper, không cài trên proxy BungeeCord hoặc Velocity. Khởi động lại máy chủ trò chơi và kiểm tra nhật ký khởi động.
+
+  </Accordion>
+
+  <Accordion title="ZonelyCore không kết nối được với cơ sở dữ liệu của bảng quản trị">
+
+Kiểm tra thông tin `database.mysql` trong `plugins/ZonelyCore/config.yml` và khả năng truy cập cơ sở dữ liệu. Khi dùng cửa hàng, `web-token` phải khớp với token được tạo trong bảng quản trị cho máy chủ trò chơi đó. Thiết lập chung không yêu cầu `web-token`.
+
+  </Accordion>
+
+  <Accordion title="Menu trong trò chơi không mở">
+
+Dùng `/store` cho cửa hàng, `/webprofile` cho hồ sơ và `/zc` để xem trợ giúp quản trị. Cài ProtocolLib và PlaceholderAPI rồi bật mô-đun cần dùng trong `config.yml`. Khởi động lại máy chủ và kiểm tra lỗi tải trong bảng điều khiển.
+
+  </Accordion>
+</AccordionGroup>
+
+[ZonelyCore · SpigotMC](https://www.spigotmc.org/resources/core-zonely-eklentisi-web-paneli-ma%C4%9Faza-hesap-g%C3%BCvenli%C4%9Fi-ve-turnuva-sistemleri.129652/)

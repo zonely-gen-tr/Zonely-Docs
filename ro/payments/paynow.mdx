@@ -1,0 +1,20 @@
+---
+title: "PayNow"
+description: "Alimentarea soldului prin PayNow"
+icon: "/images/payments/paynow.png"
+---
+
+<img src="/images/payments/paynow.png" alt="PayNow" width="56" height="56" />
+
+Jucătorul introduce suma, iar sistemul creează articolul la plată.
+
+## Alimentarea soldului prin PayNow
+
+1. Selectează PayNow în metodele de plată ale magazinului.
+2. Introdu ID-ul magazinului și cheia API. **Store ID** · [API Key](https://dashboard.paynow.gg/api-keys)
+3. Copiază adresa de notificare în PayNow și selectează acest eveniment. `ON_ORDER_COMPLETED`
+4. Introdu cheia de semnare în **Webhook Secret** și salvează.
+
+Verifică modul de producție și cursul valutar. Soldul se actualizează după verificarea comenzii.
+
+[PayNow Dashboard](https://dashboard.paynow.gg/) · [PayNow Webhooks](https://docs.paynow.gg/webhooks/events/on-order-completed/)

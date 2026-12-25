@@ -1,0 +1,49 @@
+---
+title: "WeePay"
+description: "Identifikace dealera a API klíče."
+icon: "/images/doc-icons/odemeler--weepay.svg"
+---
+
+<img src="/images/doc-icons/odemeler--weepay.svg" alt="WeePay logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Shoda prodejce ID a API klíče.
+
+## Get Provider information
+
+Připravte se. API informace o odkazu na účet WeePay. ID prodejce, API Klíč a tajný klíč by měl být stejný účet.
+
+
+
+## Preparovat Zonely záznam
+
+Řídící panel **Store → Platební metody** otevře část. **Přidat platební metodu** připraví novou registraci s; **Název** typ názvu ukázat uživatele do pole. Ze seznamu infrastruktury **WeePay** Select.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **WeePay ID** | dealerId / member workplace ID. |
+| **WeePay API Key** | apiKey. |
+| **WeePay Private Key** | secretKey. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-weepay-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXdlZXBheS1jcy5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktd2VlcGF5LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IklEIFdlZVBheSwgV2VlUGF5IEFQSSBrbMOtxI0sIFdlZVBheSBza3J5dMO9IGtsw63EjSIsImxvY2FsZSI6ImNzIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6MjA4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMTM5NDIzMDc2OTIzMDc2OTMsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjM0MTM0NjE1Mzg0NjE1Mzg1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMTM5NDIzMDc2OTIzMDc2OTMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjM5OTAzODQ2MTUzODQ2MTU2LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC42MDA5NjE1Mzg0NjE1Mzg0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMzk5MDM4NDYxNTM4NDYxNTYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjY1ODY1Mzg0NjE1Mzg0NjEsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjg2MDU3NjkyMzA3NjkyMzEsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC42NTg2NTM4NDYxNTM4NDYxLCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXdlZXBheS5wbmciLCJjcyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktd2VlcGF5LWNzLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-weepay-cs.png" alt="WeePay ID, WeePay API Key, WeePay Hidden Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. ID WeePay">Zadejte ID WeePay na stejném účtu poskytovatele.</Card>
+  <Card title="2. WeePay API klíč">Zadejte WeePay API Klíčové informace o stejném účtu poskytovatele.</Card>
+  <Card title="3. WeePay skrytý klíč">enter WeePay Skryté klíčové informace o stejném poskytovateli účtu.</Card>
+</CardGroup>
+
+## Connect the notification address
+
+Po přihlášení **Upravit** Reopen. **Callback URL** Získejte plnou adresu tohoto slipu s tlačítkem kopírování na řádku. Přeneste tuto adresu, včetně pole oznámení v poskytovateli, parametry dotazu.
+
+Pro adresu oznámení o platbě použijte hodnotu URL. Všimněte si, že ID oblasti Reseller v autentizaci API se liší od hlavičky obchodu.
+
+## Follow the process
+
+Platba **Skladujte → Platby** Otevřeno z sekce. Porovnejte číslo transakce, částku a platební stav poskytovatele s příslušnou registrací. Produkt je monitorován ze samostatných záznamů s načtením zůstatku.
+
+[Zdroj WeePay](https://developer.weepay.co/) · [Záznamy o platbách a historie](/cs/guides/payment-gateways) · [Platební metody](/cs/payments/overview)

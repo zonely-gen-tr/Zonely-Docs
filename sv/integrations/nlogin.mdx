@@ -1,0 +1,86 @@
+---
+title: "NLogin"
+description: "Match konto kolumner och lösenord format med nLogin."
+icon: "/images/doc-icons/baglantilar--nlogin.svg"
+---
+
+Användarnamn, lösenord och hjälpkontoområden anges enligt samma tabellstruktur i nLogin-anslutningen. Zonely **Nyhetslista** Förbered kolumnerna som nLogin behöver när du använder tabellen.
+
+## Installera distribution
+
+[nLogin från installationsguiden](https://docs.nickuc.com/nlogin/) Välj det paket som passar din server eller proxystruktur. Stoppa servern efter att du har skapat inställningarna filer. På en server **plug-in/nLogin/config.yml** filen är redigerbar; för proxy layout [Proxy installation](https://docs.nickuc.com/nlogin/proxy/setup/) Följ.
+
+## Anslut kontotabellen
+
+Zonely panel **Inställningar → Databas** öppna delen. Få adress, port, namn och åtkomst information i din egen databas. Tillgänglig **database** Match länk- och tabellkolumner i avsnittet:
+
+<div className="zn-developer-code">
+
+```yaml title="nLogin config.yml · databas och fältkartläggning"
+database:
+  type: MySQL
+  remote:
+    hostname: 'DATABASE_HOST:3306'
+    database: 'DATABASE_NAME'
+    username: 'DATABASE_USER'
+    password: 'DATABASE_PASSWORD'
+    properties:
+      useUnicode: true
+      characterEncoding: 'utf8'
+  pool-settings:
+    maximum-pool-size: 10
+    minimum-idle: 10
+    maximum-lifetime: 1800000
+    connection-timeout: 5000
+  table:
+    account:
+      table-name: 'userslist'
+      columns:
+        ai: 'ai'
+        last-name: 'nick'
+        unique-id: 'unique_id'
+        mojang-id: 'mojang_id'
+        bedrock-id: 'bedrock_id'
+        password: 'password'
+        premium: 'premium'
+        last-ip: 'last_ip'
+        last-seen: 'last_seen'
+        creation-date: 'creation_date'
+        email: 'email'
+        discord: 'discord'
+        settings: 'settings'
+    data:
+      table-name: 'nlogin_data'
+      columns:
+        id: 'id'
+        key: 'key'
+        value: 'value'
+```
+
+</div>
+
+Spelarnamn **nick**, lösenord **password** läst från fältet. Prov **Ai** UUID och nLogin auxiliary kolumner bör vara med de typer av plugin som förväntas i din tabell. Om tabellstrukturen är annorlunda, förbereda kolumnerna enligt ditt befintliga system; skapa inte ett andra diagram i samma namn.
+
+## Gör lösenordsinställning
+
+BCRYPT producerar standardbcrypt på webbplatsen med hjälp av **M2A** Använd alternativet i konfigurationsstrukturen för din egen nLogin-version.
+
+<div className="zn-developer-code">
+
+```yaml title="Inställning för versioner med en root lösenordssektion"
+passwords:
+  hashing:
+    algorithm: 'BCRYPT2A'
+    bcrypt:
+      rounds: 10
+```
+
+</div>
+
+SHA256-utgången av ett annat plugin med de äldre AuthMe SHA-posterna på webbplatsen kanske inte är på samma sätt. Matcha lösenordsformatet enligt befintliga konton. Spara konfigurationen och starta om servern.
+
+## Visa kontoflöde
+
+Tabell och **Nick** kontrollera hashinställningen om kartan inte accepteras. Använd registrering, inloggning och lösenordsändring i samma kontolayout.
+
+[nLogin konfiguration](https://docs.nickuc.com/nlogin/config/template/) · [Databas](/sv/guides/database) · [Anslutningar och verktyg](/sv/integrations/overview)

@@ -1,0 +1,36 @@
+---
+title: "Zonely API"
+description: "Használja a GET és POST műveletek elérhető az API gombot a panel."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+A referenciára összesen **507 API művelet** Elérhető: **137 GET**, **370 POST**.
+
+
+## Post · Hozzon létre egy terméket
+
+```bash
+curl --request POST \
+  "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsAddController" \
+  --header "X-API-Key: $ZONELY_API_KEY" \
+  --form "name=Kezdőcsomag" \
+  --form "categoryIDs=1" \
+  --form "details=Csomagleírás" \
+  --form "price=149" \
+  --form "image=@product.png"
+```
+
+`example.com` Helyette írja be a webhely címét. `ZONELY_API_KEY`A API Váltás a vezetőségi panelről. Termék területek [Termékek létrehozása](/hu/developers/operations/create-products) - A hely.
+
+## GET · Lista Termékek
+
+```bash
+curl "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsListController&start=0&length=10" \
+  --header "X-API-Key: $ZONELY_API_KEY"
+```
+
+## Send request
+
+A API a panel kulcsa érvényes a meglévő kereskedési címeken. `X-API-Key` Hozzáadás; a címhez `main` és `container` Szerezze meg az értékeket a referenciából. Küldje be a testet JSON vagy formátumuk, hogy megjelenjen.
+
+[API kapcsoló](/hu/developers/api-switch) · [Minden tranzakció](/hu/developers/api-operations) · [Kérjen mintákat](/hu/developers/request-samples)

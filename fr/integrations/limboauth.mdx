@@ -1,0 +1,50 @@
+---
+title: "LimboAuth"
+description: "Configuration d'introduction avec comptes Zonely sur Velocity."
+icon: "/images/doc-icons/baglantilar--limboauth.svg"
+---
+
+LimboAuth permet d'accéder aux comptes du site sur le proxy Velocity. La cartographie du nom d'utilisateur **userslist.nick** utilise le champ.
+
+## Installer les paquets Velocity
+
+[Page d'installation de LimboAuth](https://github.com/zonely-gen-tr/zonely-limboauth/blob/main/docs/KURULUM.md) Convient pour la version Velocity que vous utilisez **LimboAuth** et **LimboAPI** Obtenez des distributions. Deux fichiers JAR sont Velocity **plugs/** Mettez-le dans le dossier. La version Java de Proxy doit être compatible avec les paquets que vous choisissez.
+
+## Connectez la base de données
+
+Zonely panneau **Paramètres → Base de données** ouvrir la partie. Obtenez l'adresse, le port, le nom et les informations d'accès de votre propre base de données. La première **plug-ins/limboauth/config.yml** formée Modifier la section de base de données existante dans le fichier.
+
+<div className="zn-developer-code">
+
+```yaml title="LimboAuth · section base de données"
+database:
+  storage-type: MYSQL
+  hostname: 'db.example.com:3306'
+  user: 'zonely_game'
+  password: 'DATABASE_PASSWORD'
+  database: 'zonely'
+```
+
+</div>
+
+**hostname** La valeur comprend l'adresse et le port ensemble.Nom de compte **nick**, mot de passe **password** lu depuis la colonne. Utilisé pour AuthMe **subname** Ne portez pas la carte sur ce lien.
+
+## Modifier les options de compte
+
+<div className="zn-developer-code">
+
+```yaml title="Principales options"
+main:
+  protect-website-accounts: true
+  password-change-check-millis: 5000
+```
+
+</div>
+
+**protéger-site-comptes**manages pour protéger les comptes du site d'être supprimés du jeu. **mot de passe-changement-check-millis**La plage de réflexion du mot de passe change pour la session ouverte. Protégez votre format de mot de passe existant; bcrypt et les anciens enregistrements AuthMe SHA sont expliqués dans les documents complémentaires.
+
+## Voir le hall
+
+Velocity **vitesse.toml** Identifiez votre propre serveur de lobby dans le fichier. Après avoir redémarré le proxy, vérifiez l'installation du plugin et le lien SQL. Vérifiez les adresses du serveur proxy si la connexion n'est pas réussie.
+
+[Installation officielle](https://github.com/zonely-gen-tr/zonely-limboauth) · [AuthMe](/fr/integrations/authme) · [Connexions et outils](/fr/integrations/overview)

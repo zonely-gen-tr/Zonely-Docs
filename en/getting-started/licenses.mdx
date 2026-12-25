@@ -1,0 +1,41 @@
+---
+title: "Domain and Zonely license"
+sidebarTitle: "Licenses and installation"
+icon: "/images/doc-icons/baslangic--lisans-islemleri.svg"
+---
+
+The free license is tied to your domain. Reinstalling reuses that license and cannot reactivate a suspended or revoked license.
+
+A free license does not give you permission to redistribute the core. Check the [core license](https://github.com/zonely-gen-tr/Zonely/blob/main/LICENSE.md) and each component’s own license.
+
+Encoding a distributed core file makes its source harder to read or change. It does not prevent copying the file. The domain check determines where the installation can run.
+
+## How verification works
+
+Zonely records the domain, server IP, OS, architecture, PHP and software versions for automatic licensing. Your site saves the signed license in a private directory on your server. Zonely also records the first and last contact times.
+
+Zonely checks a temporary code on your site over HTTPS. The domain with or without www uses the same license. The license request excludes administrator and database passwords.
+
+The site checks the signature locally. It normally caches an active status for 15 minutes. The first request after that interval triggers another check.
+
+During a temporary outage the last signed status can be used until it expires, for at most 24 hours from the last verification. The initial installation requires a connection.
+
+## What connects to Zonely?
+
+Your website and database run on your server. Installation and periodic checks send the domain and signed license information to Zonely. The following two services are optional.
+
+- **[Discord bot](/en/guides/discord-bot)** runs on Zonely’s infrastructure. Invite it to your server and configure its permissions and role mappings.
+- **[Zonely AI](/en/guides/zonely-ai)** sends your request and relevant conversation context to the central service. Do not include passwords, API keys or real customer records.
+
+You connect your own [payment provider account](/en/guides/payment-gateways). License verification does not process store payments.
+
+## The next step stays disabled
+
+- Check that the domain points to the right server and that the setup URL opens over HTTPS without a redirect.
+- When moving domains, verify the license for the new address first. Copying site files does not change the licensed domain.
+
+Licenses for products sold in your store are managed separately.
+
+**Related guides**
+
+[Install Zonely](/en/getting-started/installation) · [Licensed products](/en/guides/licensed-products) · [First site setup](/en/getting-started/initial-site-setup)

@@ -1,0 +1,40 @@
+---
+title: "在自己的服务器上安装服务"
+icon: "/images/doc-icons/ui-server.svg"
+description: "下载Windows或Linux包,运行设置并在相关管理员页面上测试连接."
+---
+
+只下载您需要的服务。 主网站独立运行。 Discord bot 和 Zonely MCP 在没有本地服务安装的情况下工作 。
+
+## 选择软件包
+
+| 下载 | Windows | Linux | SHA256 |
+| --- | --- | --- | --- |
+| LiveKit | [Windows](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest/download/Zonely-LiveKit-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest/download/Zonely-LiveKit-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest) |
+| Minigame | [Windows](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest) |
+| AFK | [Windows](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest/download/Zonely-AFK-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest/download/Zonely-AFK-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest) |
+| SFTPGo | [Windows](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest) |
+| WAF | [Windows](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest) |
+
+## 窗口或 Linux
+
+1. 为您的操作系统下载 ZIP 。 将校验和与同一版本中的文件进行比较。 将归档提取到网络根以外的一个单独的目录 。
+
+   `SHA256SUMS.txt`
+2. 在配置文件的网站域中输入您的域名。 关闭协议、 路径和 www 前缀。 为服务准备 DNS 记录 。
+
+   `setup.json → site → example.com`
+3. 在 Windows 10 或 11 上选择 Docker 桌面中的 Linux 容器。对于 Windon 服务器,请在 Linux虚拟机中遵循 Linux的步骤。
+
+   `Setup-Windows.cmd`
+4. 在 Linux 上使用 Docker 引擎和 Compose v2。 从提取的目录中运行此命令 。
+
+   `bash setup-linux.sh`
+
+## 校验连接
+
+启动后, 请打开此服务的设置。 在保存前先测试连接。 将连接文件、 环境变量和密钥保存在公共目录、 寄存器及支持信件中 。
+
+**相关指南**
+
+[会议](/zh-CN/guides/meeting) · [迷你游戏工作室](/zh-CN/guides/minigame-studio) · [矿产品 AFK 瓶](/zh-CN/guides/minecraft-afk-bot) · [模板](/zh-CN/guides/templates) · [防火墙和交通](/zh-CN/guides/firewall-waf)

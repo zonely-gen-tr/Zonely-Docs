@@ -1,0 +1,57 @@
+---
+title: "WAF és betöltő képernyő (Preloader)"
+description: "A szabály, hogy nem zárja le a terhelést képernyőn az oldalon, problémák tapasztalt, amikor a privát Zonely WAF böngésző ellenőrzése és bezárása."
+icon: "/images/doc-icons/ui-shield-half.svg"
+---
+
+Zonely telepítve van az első megnyitása a helyszínen (előtöltő / dom képernyő), ez nem egy közönséges vizuális animáció vagy esztétikai készenléti hatás. Ez a képernyő, **Privát Zonely WAF (Web Application Firewall)** A motor egy kritikus biztonsági pajzs, amely fut a hátsó-föld millisecundum böngésző ellenőrzés (böngésző kihívás) és Layer 7 bot védelem.
+
+<Warning>
+  **Pontos biztonsági szabály:** A menedzsment panelből, téma szerkesztő vagy egyedi CSS/ JS-kódok (`display: none`terhelésmérő szűrővel, szeptikus zárolással stb. **nem zárható szigorúan**. Zárása a képernyő vezet zárolja a webhely és blokkolja a jogos látogatók.
+</Warning>
+
+---
+
+## Mit csinál a terhelés képernyőn a háttérben?
+
+A következő folyamatok kerülnek a háttérben, amikor a látogató belép az Ön webhelyére:
+
+1. **Browser hitelesítés (JavaScript Kihívás):** Ha a látogató egy igazi ember / látó vagy egy automatikus támadó bot, kaparó eszköz vagy SQL injekciós böngésző, akkor a szkenner 0.2-0.5 másodperc.
+2. **Biztonsági munkamenet-váltások gyártása:** Speciális titkosítás CSRF és WAF A látogató munkamenet-jeljegyét (tokentert) a látogató munkakörébe rendelik.
+3. **A Page Security szolgáltatása:** A hitelesítés sikeres, a pillanat betöltődik a képernyőn maga eltűnik, és a látogató közvetlenül bejelentkezik az oldalra.
+
+---
+
+## Mi történik, ha a feltöltött képernyő zárva van?
+
+Amikor a betöltési képernyő van elrejtve a speciális CSS vagy fogyatékkal élő, ezek a kritikus problémák merülnek fel a rendszerben:
+
+<AccordionGroup>
+  <Accordion title="1. 403 Tiltott és Infinite- Hozzáadás ciklus (Challenge Loop)" defaultOpen>
+    * **Probléma:** WAF böngésző ellenőrzés próbálja megnyitni az oldalt DOM befejezése nélkül.
+    * **Következtetés:** A biztonsági motor észleli a kérést a bejövő, mint érintetlen gyanús hajó forgalom. Látogatók `HTTP 403 Forbidden` hiba van megadva, vagy az oldal végtelen hurok folyamatos újratöltésével.
+  </Accordion>
+
+  <Accordion title="2. Token veszteség a bolt vásárlások és belépési űrlapok" defaultOpen>
+    * **Probléma:** Logs és CSRF biztonsági tokens, hogy kell előállítani a rakodóképernyő alatt.
+    * **Következtetés:** Ha a felhasználók a raktárból kapnak termékeket, töltsön fel egyenleget vagy töltse ki a regisztrációs / bemeneti űrlapot * "Biztonsági ellenőrzés nem sikerül" * vagy * "Szükséges kérés" * hiba; fizetés és megrendelés áramlása megszakítás.
+  </Accordion>
+
+  <Accordion title="3. Definivitás a 7. réteg támadásaival és Bot Blitz-szel szemben" defaultOpen>
+    * **Probléma:** Minden nyers kérés a szerver közvetlenül az adatbázisba, és PHP mag a bot szűrő kimarad.
+    * **Következtetés:** A szerver teljesen sebezhető HTTP árvíz, brutális erőfeszítés, és automatizált spambotok; a túlforrástól való elesések vagy összeomlások.
+  </Accordion>
+
+  <Accordion title="4. Fehér oldal és téma interfész clamps">
+    * **Probléma:** A stílus és a forgatókönyv eszközei a téma strukturált dolgozni szinkronizálja a biztonsági ellenőrzés.
+    * **Következtetés:** Amikor a képernyő kényszerített, a böngésző gyorsítótár van horgolva WAF; a látogatók ellen üres fehér képernyő (White Screen) látható.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Pontos használat és megoldás
+
+* **A kijelző kijelzése:** Zonely WAF a betöltött képernyő akkor készül el, amikor a jogszerű felhasználók számára a 10 másodperc egyike, és nem befolyásolja negatívan a felhasználói élményt.
+* **Egyéni hozzáadása CSS:** Menedzsment panel - > Témabeállítások - > Egyéni CSS mező `.preloader { display: none; }` vagy ne adjunk hozzá, mint a rejtett kódok. Ha nem adta hozzá ezeket a kódokat azonnal távolítsa el.
+* **A gyorsítótár tisztítása:** A billentyűzettől a felhasználóidig, akik ékszerekben élnek a töltőképernyőn `Ctrl + F5` (Mac esetében) `Cmd + Shift + R`) Javasoljuk a böngésző gyorsítótárának tisztítását.

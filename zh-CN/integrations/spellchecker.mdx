@@ -1,0 +1,41 @@
+---
+title: "撰写审计"
+description: "管理土耳其对玩家Minecraft聊天的审计."
+icon: "/images/doc-icons/baglantilar--yazim-denetimi.svg"
+---
+
+ZonelySpellChecker用土耳其打字服务检查玩家的选定聊天文本。审计以玩家为基础打开;在第一个情况下关闭。
+
+## 安装插件
+
+[官方出版物](https://github.com/zonely-gen-tr/ZonelySpellChecker/releases/latest) 获取 JAR 文件。 服务器 **plugs/** 把它放入文件夹并重新启动。 插件必须通过 HTTPS.
+
+## 公开审计
+
+玩家可以在游戏中选择模式 :
+
+<div className="zn-developer-code">
+
+```text title="玩家命令"
+/spellchecker fast
+/spellchecker full
+/spellchecker status
+/spellchecker off
+```
+
+</div>
+
+**快点** 拼写、土耳其字符、指向和检查大字母布局。 **full**包括服务方的语言信息控制。 **status** 表明个人状况; **off** 关闭控制。
+
+## 编辑配置
+
+**Plugins/ZonelySpellChecker/config.yml** 设置超时、缓存和请求限制。玩家选择 **data.yml** 存储于 UUID。管理员配置 **/spellchecker reload** 重新装入。
+
+选中的信件在检查打开时会发送到外部打字服务。 服务出错的原始信件运行在正常的聊天流中。 使用完全私有的聊天包的插件可以跳过标准的 Bukkit 聊天事件 。
+
+[图标和设置](https://github.com/zonely-gen-tr/ZonelySpellChecker) · [连接和工具](/zh-CN/integrations/overview)
+
+
+<Note>
+拼写检查仅支持土耳其语文本。切换文档语言不会改变该工具支持的语言。
+</Note>

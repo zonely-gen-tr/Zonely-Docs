@@ -1,0 +1,34 @@
+---
+title: "Richieste di assistenza"
+description: "GET /api/v1/support-tickets"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[Riferimento API v1](/it/developers/api-v1)
+
+`GET /api/v1/support-tickets` · `GET /api/v1/support-tickets/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/support-tickets?limit=20&offset=0"
+```
+
+Per le liste, passa next_offset come offset nella richiesta successiva. null indica l’ultima pagina.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/support-tickets/1"
+```
+
+## Campi di risposta
+
+| Campi di risposta | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `user_id` | `integer` / `null` |
+| `category_id` | `integer` / `null` |
+| `title` | `string` / `null` |
+| `status_id` | `integer` / `null` |
+| `created_at` | `string` / `null` |
+| `updated_at` | `string` / `null` |

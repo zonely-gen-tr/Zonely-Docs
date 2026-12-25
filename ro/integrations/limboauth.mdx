@@ -1,0 +1,50 @@
+---
+title: "Limba Auth"
+description: "Configurație introducere cu conturi Zonely pe Velocity."
+icon: "/images/doc-icons/baglantilar--limboauth.svg"
+---
+
+LimbaAuth oferă acces la conturile site-ului pe proxy Velocity. Numele utilizatorului cartografiere **Nick** folosește câmpul.
+
+## Instalează pachete de viteze
+
+[De la pagina de instalare LimbaAuth](https://github.com/zonely-gen-tr/zonely-limboauth/blob/main/docs/KURULUM.md) Potrivit pentru versiunea Velocity pe care o utilizați **Limba Auth** și **LimboAPI** Obțineți distribuții. Două fișiere JAR sunt Velocity **plugs/** Pune-l în dosar. Versiunea Java a Proxy ar trebui să fie compatibilă cu pachetele pe care le alegeți.
+
+## Connect database
+
+Zonely Panou **Configurări → Baza de date** deschide partea. Obțineți adresa, portul, numele și informațiile de acces ale bazei de date proprii. Primul format **plug-ins/limboauth/config.yml** Editați secțiunea de baze de date existentă în fișier.
+
+<div className="zn-developer-code">
+
+```yaml title="LimboAuth · secțiunea de baze de date"
+database:
+  storage-type: MYSQL
+  hostname: 'db.example.com:3306'
+  user: 'zonely_game'
+  password: 'DATABASE_PASSWORD'
+  database: 'zonely'
+```
+
+</div>
+
+**hostname** Valoarea include adresa și portul împreună. Numele contului **nick**, parola **password** citit din coloana. Utilizat pentru AuthMe **subname** Nu transporta harta la acest link.
+
+## Editează opțiunile contului
+
+<div className="zn-developer-code">
+
+```yaml title="Opțiuni principale relevante"
+main:
+  protect-website-accounts: true
+  password-change-check-millis: 5000
+```
+
+</div>
+
+**conturi de proprietate-website**manages pentru a proteja conturile site-ului de a fi șterse din joc. **parolă-schimbare-verificare-milli** Gama de reflecție a schimbării parolei pentru a deschide sesiunea. Protejați formatul parolei existente; bcript și înregistrările vechi SHA sunt explicate în documentele suplimentare.
+
+## Referent to the hol
+
+Velocity **viteza.toml** Identifică propriul server de lobby din fișier. După repornirea proxy, verificați instalarea plugin-ului și link-ul SQL. Verificați adresele serverului proxy dacă login-ul nu are succes.
+
+[Instalare oficială](https://github.com/zonely-gen-tr/zonely-limboauth) · [AuthMe](/ro/integrations/authme) · [Conexiuni și unelte](/ro/integrations/overview)

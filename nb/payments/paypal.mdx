@@ -1,0 +1,77 @@
+---
+title: "PayPal"
+description: "Forbered kunde-ID, Secret og webhook-linken i REST-appen."
+icon: "/images/doc-icons/odemeler--paypal.png"
+---
+
+<img src="/images/doc-icons/odemeler--paypal.png" alt="PayPal logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Forbered kunde-ID, Secret og webhook-lenken i REST-appen.
+
+## Få informasjon om leverandøren
+
+PayPal Utvikler Dashboard **Apps & pålegg** Åpne delen. Velg eller lag en REST app i miljøet der du bruker. **Kunde-ID** og **Hemmelig** Få verdier.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-paypal-0-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5cGFsLTAtbmIucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5cGFsLTAtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQXBwcyAmIHDDpWxlZ2dzbWVueSIsImxvY2FsZSI6Im5iIiwibGF5b3V0Ijp7IndpZHRoIjoxMTQ4LCJoZWlnaHQiOjE4OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTEwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4zNTc4NjQyMjAzODMyNzUyNiwieSI6MC4xMzU2MzgyOTc4NzIzNDA0LCJ4MiI6MC40Nzc4MjgyODgzMjc1MjYxLCJ5MiI6MC40ODY3MDIxMjc2NTk1NzQ1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjQ4NjUzOTA4OTcyMTI1NDM3LCJ5IjowLjEzNTYzODI5Nzg3MjM0MDQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1wYXlwYWwtMC5wbmciLCJuYiI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1wYXlwYWwtMC1uYi5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-paypal-0-nb.png" alt="Apps &amp; Credentials Menu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Apps &amp; Bekreftelsesmeny">Åpne apper &amp; Påloggingsfanen fra øverste meny på PayPal Utviklerpanelet.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-paypal-1-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5cGFsLTEtbmIucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5cGFsLTEtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiUGF5UGFsIGtsaWVudC1JRCwgaGVtbWVsaWcgbsO4a2tlbCAoQ3VzdG9tIEtleSkiLCJsb2NhbGUiOiJuYiIsImxheW91dCI6eyJ3aWR0aCI6MTU0OCwiaGVpZ2h0IjozMjYsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjE1MDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQwNjk3Njc0NDE4NjA0NjU0LCJ5IjowLjQzODY1MDMwNjc0ODQ2NjMsIngyIjowLjk1OTMwMjMyNTU4MTM5NTQsInkyIjowLjU2MTM0OTY5MzI1MTUzMzcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY1NzYyMjczOTAxODA4OCwieSI6MC40Mzg2NTAzMDY3NDg0NjYzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDA2OTc2NzQ0MTg2MDQ2NTQsInkiOjAuNjk2MzE5MDE4NDA0OTA4LCJ4MiI6MC45NTkzMDIzMjU1ODEzOTU0LCJ5MiI6MC44MTkwMTg0MDQ5MDc5NzU1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2NTc2MjI3MzkwMTgwODgsInkiOjAuNjk2MzE5MDE4NDA0OTA4LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5cGFsLTEucG5nIiwibmIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5cGFsLTEtbmIucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-paypal-1-nb.png" alt="PayPal Client ID, Secret Key (Custom Key)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. PayPal-klient-ID">Kopier den generelle klient ID-nøkkelen til din PayPal REST app.</Card>
+  <Card title="2. Hemmelig nøkkel (tilpasset nøkkel)">Åpne og kopiere den skjulte tasten ved å klikke på den åpenbare hemmelige knappen.Z</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-paypal-2-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5cGFsLTItbmIucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5cGFsLTItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiV2ViaG9vayBVUkwgKENhbGxiYWNrIEFkZHJlc3MpLCBUcmlnZ2VyIGhlbmRlbHNlciAoRXZlbnRzKSIsImxvY2FsZSI6Im5iIiwibGF5b3V0Ijp7IndpZHRoIjoxNTQ4LCJoZWlnaHQiOjMzMCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTUwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNTQyNjM1NjU4OTE0NzI4NywieSI6MC40NjA2MDYwNjA2MDYwNjA2MywieDIiOjAuOTQ1NzM2NDM0MTA4NTI3MSwieTIiOjAuNTgxODE4MTgxODE4MTgxOCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTIxOTYzODI0Mjg5NDA2LCJ5IjowLjQ2MDYwNjA2MDYwNjA2MDYzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC41MDUxNjc5NTg2NTYzMzA4LCJ5IjowLjYyNDI0MjQyNDI0MjQyNDMsIngyIjowLjk0NTczNjQzNDEwODUyNzEsInkyIjowLjc2OTY5Njk2OTY5Njk2OTcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTUyMTk2MzgyNDI4OTQwNiwieSI6MC42MjQyNDI0MjQyNDI0MjQzLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5cGFsLTIucG5nIiwibmIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5cGFsLTItbmIucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-paypal-2-nb.png" alt="Webhook URL (Callback Address), Trigger Events (Events)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Webhook URL (Callback Address)">Skriv inn Tilbakekall URL Adresse fra Zonely - Panel.</Card>
+  <Card title="2. Utløselige hendelser (anmeldelser)">Legg til kreditter.CAPTURE.COMPLETED og CHECKOUT.ORDER.APPROVED hendelser for betalingsgodkjenning.</Card>
+</CardGroup>
+
+## Forbered Zonely-rekord
+
+Ledelsespanelet **Betalingsmetoder** åpner delen. **Legg til betalingsmetode** forbereder ny registrering med; **Title** skriver navnet for å vise brukeren til feltet. Fra infrastrukturlisten **PayPal Utsjekking** Select.
+
+| Zonely Area | Informasjon å skrive inn |
+| --- | --- |
+| **PayPal Client ID** | Client ID value of the selected REST application. |
+| **PayPal Custom Key** | Secret value of the same application. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-paypal-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheXBhbC1uYi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGF5cGFsLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlBheVBhbCBLdW5kZS1JRCwgUGF5UGFsIEN1c3RvbSBLZXkiLCJsb2NhbGUiOiJuYiIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjE1NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjE4ODMxMTY4ODMxMTY4ODMyLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC40NjEwMzg5NjEwMzg5NjEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4xODgzMTE2ODgzMTE2ODgzMiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNTM4OTYxMDM4OTYxMDM5LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC44MTE2ODgzMTE2ODgzMTE3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNTM4OTYxMDM4OTYxMDM5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheXBhbC5wbmciLCJuYiI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGF5cGFsLW5iLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-paypal-nb.png" alt="PayPal Client ID, PayPal Custom Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. PayPal-klient-ID">Skriv inn PayPal-klient-ID-informasjon på samme leverandørkonto.</Card>
+  <Card title="2. PayPal egendefinert nøkkel">Enter PayPal Privat Nøkkel informasjon på samme leverandørkonto.</Card>
+</CardGroup>
+
+## Koble til varslingsadressen
+
+Etter at du har logget deg på **Rediger** Åpne med. **Tilbaketrekk URL** Få full adresse på denne slipen med kopiknappen på linjen. Overfør denne adressen, inkludert varslingsfeltet i leverandøren, spørringsparametre.
+
+Opprette varslingsmål i Webhooks-delen i samme applikasjon. Velg betalingshendingene i samsvar med PayPal stream du lenke; ikke bruk webhook-posten til en annen app.
+
+## Følg prosessen
+
+Betaling **Kjøp → Betalinger** Åpne fra delen. Sammenlign leverandørens transaksjonsnummer, beløp og betalingsstatus med tilsvarende registrering. Produktet overvåkes fra separate poster med balanselasting.
+
+[PayPal-kilde](https://developer.paypal.com/api/get-started/) · [Betalingsposter og historie](/nb/guides/payment-gateways) · [Betalingsformer](/nb/payments/overview)

@@ -1,0 +1,65 @@
+---
+title: "ミニゲームサーバー"
+description: "ゲームのプロセスをJSONで管理パネルに接続します。"
+icon: "/images/doc-icons/baglantilar--mini-oyun-sunucusu.svg"
+---
+
+## ルーム接続とサーバーのエージェント
+
+ブラウザのプレイヤーが部屋を共有できるように、最初にゲートウェイを接続します。 以下のサーバーエージェントは、自分のマシンでゲームプロセスを管理するためのものです。
+
+**関連ガイド**
+
+[ミニゲームスタジオ](/ja/guides/minigame-studio)
+
+ミニゲームサーバーツールは、自分のマシンでゲームプロセスをZonely Minigame Gatewayに接続します。 パネル、プロセス出力、システム測定から接続状況を監視できます。
+
+## 接続レコードの準備
+
+**管理 → ミニゲーム** セクション内の対応するゲーム用のサーバー接続を作成します。 パネルで生成された接続 JSON を取得します。 このデータは、サイトやサーバーに特定の ID が含まれています。
+
+## ツールを起動する
+
+[公式パッケージ](https://github.com/zonely-gen-tr/zonely-minigame-server) 同じフォルダにファイルをダウンロードして保持します。 **Node.js 20以上** 必須。 お使いのシステムのランチャーを実行します。
+
+<Tabs>
+<Tab title="Windows">
+<div className="zn-developer-code">
+
+```bat title="Windows" icon="/images/doc-icons/ui-monitor.svg"
+Zonely-Minigame-Server.bat
+```
+
+</div>
+</Tab>
+<Tab title="Linux">
+<div className="zn-developer-code">
+
+```bash title="Linux" icon="/images/doc-icons/ui-terminal.svg" lines
+chmod +x zonely-minigame-server.sh
+./zonely-minigame-server.sh
+```
+
+</div>
+</Tab>
+</Tabs>
+
+最初に形成される **config.json** 種類 満 JSON パネルからファイルへアクセスします。
+
+## ゲームプロセスの選択
+
+| エリア | Function |
+| --- | --- |
+| プロセス.command | ゲームのプロセスを開始するためのアプリケーション |
+| プロセス・アーグ | スタートパラメータ |
+| プロセス.cwd | プロセスの作業フォルダ |
+| プロセス.env | 時給環境値 |
+| auto_start | 接続がインストールされた際の自動起動 |
+
+独自のアプリケーションに応じて、プロセス領域を完成させ、ツールを再起動します。 **connection_key** と、生成されたパネルの形で他の接続 ID を保護します。
+
+## パネルから見る
+
+接続状況を開き、出力ログを記録します。 車両が接続され、ゲームが起動されていない場合は、プロセスコマンド、パラメータ、作業フォルダを確認します。
+
+[ミニゲーム管理](/ja/guides/minigame-studio)・[接続とツール](/ja/integrations/overview)

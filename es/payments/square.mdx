@@ -1,0 +1,88 @@
+---
+title: "Square"
+description: "Match Access token, ID de ubicación y webhook target."
+icon: "/images/doc-icons/odemeler--square.png"
+---
+
+<img src="/images/doc-icons/odemeler--square.png" alt="Square logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Match Access token, ID de ubicación y webhook target.
+
+## Obtener información del proveedor
+
+Abra su aplicación en Square Developer Console. **Credenciales** Seleccione el medio ambiente en la sección y **Acceso a la ficha** Obtenga el valor. Ubicación **Ubicación** en el mismo entorno **Ubicación** Copia la información.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-square-5-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTUtZXMucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiSUQgZGUgYXBsaWNhY2nDs24sIGFjY2VzbyBhIGZpY2hhIiwibG9jYWxlIjoiZXMiLCJsYXlvdXQiOnsid2lkdGgiOjk0NSwiaGVpZ2h0IjoyODUsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjg5NywiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzM4NjI0MzM4NjI0MzM4NjUsInkiOjAuMTA4NzcxOTI5ODI0NTYxNDIsIngyIjowLjk2Mjk2Mjk2Mjk2Mjk2MjksInkyIjowLjQ3MDE3NTQzODU5NjQ5MTI1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MzU0NDk3MzU0NDk3MzUsInkiOjAuMTA4NzcxOTI5ODI0NTYxNDIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzMzg2MjQzMzg2MjQzMzg2NSwieSI6MC41NDM4NTk2NDkxMjI4MDcsIngyIjowLjk2Mjk2Mjk2Mjk2Mjk2MjksInkyIjowLjkwODc3MTkyOTgyNDU2MTUsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTczNTQ0OTczNTQ0OTczNSwieSI6MC41NDM4NTk2NDkxMjI4MDcsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zcXVhcmUtNS5wbmciLCJlcyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zcXVhcmUtNS1lcy5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-square-5-es.png" alt="Application ID, Access token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. ID de aplicación">Application ID. Access token is entered instead of Zonely Access Switch.</Card>
+  <Card title="2. Acceso a la ficha">Obtenga del icono de copiado; introduzca el campo de conmutación de acceso Zonely.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-square-7-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTctZXMucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTctc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiVWJpY2FjacOzbiIsImxvY2FsZSI6ImVzIiwibGF5b3V0Ijp7IndpZHRoIjoyMzIsImhlaWdodCI6MTcxLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxODQsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMTM3OTMxMDM0NDgyNzU4NjIsInkiOjAuMjA0Njc4MzYyNTczMDk5NCwieDIiOjAuODY2Mzc5MzEwMzQ0ODI3NiwieTIiOjAuODA3MDE3NTQzODU5NjQ5MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MDk0ODI3NTg2MjA2ODk2LCJ5IjowLjIwNDY3ODM2MjU3MzA5OTQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zcXVhcmUtNy5wbmciLCJlcyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zcXVhcmUtNy1lcy5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-square-7-es.png" alt="Location" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. ID de ubicación">Enter el valor de la ubicación relevante en esta columna Zonely Localización ID area.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-square-12-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTEyLWVzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNxdWFyZS0xMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJOb21icmUgZGUgc3VzY3JpcGNpw7NuLCBOb3RpZmljYWNpw7NuIFVSTCwgQVBJIHZlcnNpw7NuIiwibG9jYWxlIjoiZXMiLCJsYXlvdXQiOnsid2lkdGgiOjgwMiwiaGVpZ2h0Ijo0MDcsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjc1NCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDIzOTQwMTQ5NjI1OTM1MiwieSI6MC4wODM1MzgwODM1MzgwODM1NCwieDIiOjAuOTU3NjA1OTg1MDM3NDA2NSwieTIiOjAuMjg1MDEyMjg1MDEyMjg1MDQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcwMDc0ODEyOTY3NTgxLCJ5IjowLjA4MzUzODA4MzUzODA4MzU0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDIzOTQwMTQ5NjI1OTM1MiwieSI6MC4zMzE2OTUzMzE2OTUzMzE3LCJ4MiI6MC45NTc2MDU5ODUwMzc0MDY1LCJ5MiI6MC41MzMxNjk1MzMxNjk1MzMyLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MDA3NDgxMjk2NzU4MSwieSI6MC4zMzE2OTUzMzE2OTUzMzE3LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDIzOTQwMTQ5NjI1OTM1MiwieSI6MC42NTYwMTk2NTYwMTk2NTYxLCJ4MiI6MC45NTc2MDU5ODUwMzc0MDY1LCJ5MiI6MC44NTk5NTA4NTk5NTA4NiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzAwNzQ4MTI5Njc1ODEsInkiOjAuNjU2MDE5NjU2MDE5NjU2MSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNxdWFyZS0xMi5wbmciLCJlcyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zcXVhcmUtMTItZXMucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-square-12-es.png" alt="Subscription name, Notification URL, API version" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Nombre de suscripción">Write un nombre que usted sabrá como Zonely.</Card>
+  <Card title="2. URL de notificación">Enter all Zonely Callback URL dirección.</Card>
+  <Card title="3. Versión de API">Seleccione la versión API que su receptor admite.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-square-13-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTEzLWVzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNxdWFyZS0xMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJOb3RpY2lhcyIsImxvY2FsZSI6ImVzIiwibGF5b3V0Ijp7IndpZHRoIjo4MDIsImhlaWdodCI6Mjc5LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo3NTQsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQyMzk0MDE0OTYyNTkzNTIsInkiOjAuNDU4NzgxMzYyMDA3MTY4NDYsIngyIjowLjk1ODg1Mjg2NzgzMDQyMzksInkyIjowLjg3NDU1MTk3MTMyNjE2NDksImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxMzIxNjk1NzYwNTk4NSwieSI6MC40NTg3ODEzNjIwMDcxNjg0NiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNxdWFyZS0xMy5wbmciLCJlcyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zcXVhcmUtMTMtZXMucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-square-13-es.png" alt="News" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Eventos">Seleccione los eventos de notificación de su destinatario.</Card>
+</CardGroup>
+
+## Prepare Zonely record
+
+Panel de administración **Tienda → Métodos de pago** abre la parte. **Agregar método de pago** prepara nuevo registro con; **Título** escribe el nombre para mostrar al usuario al campo. Desde la lista de infraestructuras **Hotel** Select.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Access Key** | Access token is not the Application ID. |
+| **Location ID** | Location ID; webhook Signature is not key. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-square-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNxdWFyZS1lcy5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktc3F1YXJlLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkFjY2VzcyBTd2l0Y2gsIElEIGRlIHViaWNhY2nDs24iLCJsb2NhbGUiOiJlcyIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjE1NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjE4ODMxMTY4ODMxMTY4ODMyLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC40NjEwMzg5NjEwMzg5NjEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4xODgzMTE2ODgzMTE2ODgzMiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNTM4OTYxMDM4OTYxMDM5LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC44MTE2ODgzMTE2ODgzMTE3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNTM4OTYxMDM4OTYxMDM5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNxdWFyZS5wbmciLCJlcyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktc3F1YXJlLWVzLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-square-es.png" alt="Access Switch, Location ID" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Interruptor de acceso">Enter el acceso Información clave sobre la misma cuenta del proveedor.</Card>
+  <Card title="2. ID de ubicación">Enter la información de identificación de ubicación en la misma cuenta de proveedor.</Card>
+</CardGroup>
+
+## Conecta la dirección de notificación
+
+Después de haber iniciado sesión en **Editar** Reabrir con. **Retroalimentación URL** Obtener la dirección completa de este deslizamiento con el botón de copia en la línea. Transferir esta dirección, incluyendo el campo de notificación en el proveedor, parámetros de consulta.
+
+Aplicación **Webhooks → Suscripciones** abre la parte. Llena la Notificación URL área con el valor Callback URL de este registro; seleccione los eventos que el flujo de pago utiliza. El valor de la firma clave de la suscripción no está escrito en lugar del ID de ubicación.
+
+## Follow the process
+
+Pago **Tienda → Pagos** Abierto desde la sección. Compare el número de transacción, cantidad y estado de pago del proveedor con el registro correspondiente. El producto se monitoriza desde registros separados con la carga de saldo.
+
+[Soldadura cuadrada](https://developer.squareup.com/docs/build-basics/access-tokens) · [Registros de pagos e historia](/es/guides/payment-gateways) · [Métodos de pago](/es/payments/overview)

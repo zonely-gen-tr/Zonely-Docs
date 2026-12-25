@@ -1,0 +1,37 @@
+---
+title: "Monede"
+description: "GET /api/v1/currencies"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[Referință API v1](/ro/developers/api-v1)
+
+`GET /api/v1/currencies` · `GET /api/v1/currencies/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/currencies?limit=20&offset=0"
+```
+
+Pentru liste, trimite next_offset ca offset în cererea următoare. null indică ultima pagină.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/currencies/1"
+```
+
+Prețurile și soldurile sunt șiruri zecimale. Valorile stocate nu calculează totalul la plată sau stocul variantelor.
+
+## Câmpuri din răspuns
+
+| Câmpuri din răspuns | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `code` | `string` / `null` |
+| `symbol` | `string` / `null` |
+| `label` | `string` / `null` |
+| `prefix` | `string` / `null` |
+| `suffix` | `string` / `null` |
+| `rate` | `string` / `null` |
+| `is_default` | `boolean` / `null` |

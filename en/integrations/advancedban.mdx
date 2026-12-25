@@ -1,0 +1,57 @@
+﻿---
+title: "AdvancedBan"
+description: "Select the AdvancedBan penalty database and select the panel provider."
+icon: "/images/doc-icons/baglantilar--advancedban.svg"
+---
+
+The add-on and site must access the same penalty database to use the game penalties recorded with AdvancedBan on the panel.
+
+## Install the plugin
+
+[AdvancedBan installation source](https://github.com/DevLeoko/AdvancedBan) Get the file that fits your server platform. Install the plugin and create the first configuration. When the server is closed **Plugins/AdvancedBan/config.yml** open the file.
+
+## Configure MySQL settings
+
+Zonely panel **Settings â†’ Database** open the part. Get the address, port, name and access information of your own database. Edit the relevant part of the existing configuration:
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/AdvancedBan/config.yml"
+UseMySQL: true
+MySQL:
+  IP: DATABASE_HOST
+  DB-Name: DATABASE_NAME
+  Username: DATABASE_USER
+  Password: 'DATABASE_PASSWORD'
+  Port: 3306
+```
+
+</div>
+
+**UseMySQL: true** Open SQL storage with. **MySQL** Match IP, port, database name and access information under the bottom. Save the file and restart the game server.
+
+## Select the provider in the panel
+
+**Add-ons â†’ Uploaded â†’ Penal Configuration â†’ Options â†’ Edit** open the way. **AdvancedBan** Activate the option. This screen determines the provider to be used in criminal records.
+
+<a className="zn-doc-figure" href="/images/panel/community-guides-20261025/p01-ceza-saglayicisi-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2ktZW4ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2ktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU3lzdGVtLCBBZHZhbmNlZEJhbiwgTGl0ZUJhbnMiLCJsb2NhbGUiOiJlbiIsImxheW91dCI6eyJ3aWR0aCI6NTU2LCJoZWlnaHQiOjQ3NSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NTA4LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjExNTEwNzkxMzY2OTA2NDc1LCJ5IjowLjM0ODQyMTA1MjYzMTU3ODk2LCJ4MiI6MC44ODQ4OTIwODYzMzA5MzUzLCJ5MiI6MC40NzA1MjYzMTU3ODk0NzM3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkwNDY3NjI1ODk5MjgwNTgsInkiOjAuMzQ4NDIxMDUyNjMxNTc4OTYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjExNTEwNzkxMzY2OTA2NDc1LCJ5IjowLjQ3MDUyNjMxNTc4OTQ3MzcsIngyIjowLjg4NDg5MjA4NjMzMDkzNTMsInkyIjowLjU5MjYzMTU3ODk0NzM2ODQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTA0Njc2MjU4OTkyODA1OCwieSI6MC40NzA1MjYzMTU3ODk0NzM3LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4xMTUxMDc5MTM2NjkwNjQ3NSwieSI6MC41OTI2MzE1Nzg5NDczNjg0LCJ4MiI6MC44ODQ4OTIwODYzMzA5MzUzLCJ5MiI6MC43MTQ3MzY4NDIxMDUyNjMxLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkwNDY3NjI1ODk5MjgwNTgsInkiOjAuNTkyNjMxNTc4OTQ3MzY4NCwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb21tdW5pdHktZ3VpZGVzLTIwMjYxMDI1L3AwMS1jZXphLXNhZ2xheWljaXNpLnBuZyIsImVuIjoiL2ltYWdlcy9wYW5lbC9jb21tdW5pdHktZ3VpZGVzLTIwMjYxMDI1L3AwMS1jZXphLXNhZ2xheWljaXNpLWVuLnBuZyJ9fQ== */}
+<img src="/images/panel/community-guides-20261025/p01-ceza-saglayicisi-en.png" alt="System, AdvancedBan, LiteBans" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. System">Use ZonelyCore penalty records.</Card>
+  <Card title="2. AdvancedBan">Select the AdvancedBan penalty store.</Card>
+  <Card title="3. LiteBans">Select the LiteBans penalty store.</Card>
+</CardGroup>
+
+## Review penalty records
+
+**Member Settings â†’ Penalties** Select the type of punishment from the section. Search by user name and open registration detail. If the registration does not appear, check if the plugin writes to the correct database and the same provider is selected on the panel.
+
+[Penalty configuration](/en/guides/addons/penalty-configuration) Â· [Penalties](/en/guides/blocked-users) Â· [Connections and tools](/en/integrations/overview)
+
+
+
+

@@ -1,0 +1,25 @@
+---
+title: "Svar och felkoder"
+description: "Läs transaktionsresponser och felmeddelanden."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+| HTTP | Beskrivning |
+| --- | --- |
+| `200` | Processen återvände till svaret. Resultaten visas i referensen av processen. |
+| `401` | Nyckel ogiltig eller av API. |
+| `403` | Transaktion eller registreringsåtkomst avvisades. |
+| `404` | Ingen källa. |
+| `405` | Förfrågan metod stöds inte. |
+| `413` | Förfrågan på organ överskrids. |
+| `422` | Invalid request områden eller JSON kropp. |
+| `429` | Förfrågan gränsen överskreds. Antagande `Retry-After` vänta tills tiden. |
+| `503` | Processen misslyckades med att slutföra tillfälligt. |
+
+Returnerar resultatet av processen `status`, `success` och `message` Läs från områdena.
+
+```json
+{"status":"success","message":"Produkten har lagts till."}
+```
+
+Kontrollera motsvarande lista innan du skickar dem igen till en begäran som skapar registrering.

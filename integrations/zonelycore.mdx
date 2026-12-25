@@ -1,0 +1,78 @@
+---
+title: "ZonelyCore"
+description: "Minecraft hesap, mağaza ve ceza modüllerini siteye bağlayın."
+icon: "/images/doc-icons/baglantilar--zonelycore.svg"
+---
+
+ZonelyCore; Minecraft sunucusunun hesap, mağaza ve ceza modüllerini Zonely ile birlikte kullanmasını sağlar. İhtiyacınız olan modülleri yapılandırma dosyasında açın.
+
+## Eklentiyi ve bağımlılıkları kurun
+
+[ZonelyCore kurulum rehberinden](https://github.com/zonely-gen-tr/ZonelyCore/blob/main/docs/KURULUM.md) sunucu sürümünüze uygun paketi alın. Gerekli **ProtocolLib** ve **PlaceholderAPI** sürümlerini kurun. JAR dosyalarını **plugins/** klasörüne koyup ayar dosyalarını oluşturun.
+
+## Site veritabanına bağlanın
+
+Zonely panelinde **Ayarlar → Veritabanı** bölümünü açın. Kendi veritabanınızın adresini, portunu, adını ve erişim bilgilerini alın. **plugins/ZonelyCore/config.yml** dosyasındaki mevcut **database** bölümünü düzenleyin.
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/ZonelyCore/config.yml — veritabanı"
+database:
+  type: "MySQL"
+  require-mysql: true
+  fail-open: false
+  mysql:
+    hikari: true
+    mariadb: false
+    host: "VERITABANI_ADRESI"
+    port: "3306"
+    name: "VERITABANI_ADI"
+    username: "VERITABANI_KULLANICISI"
+    password: "VERITABANI_SIFRESI"
+```
+
+</div>
+
+**host**, **name**, **username** ve **password** alanlarını kendi bağlantınızla doldurun. MySQL veya MariaDB sürücü tercihini kullandığınız veritabanına göre belirleyin.
+
+<a id="ceza-sistemi"></a>
+
+## Ceza modülünü hazırlayın
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/ZonelyCore/config.yml — cezalar"
+punishments:
+  enabled: true
+  allow:
+    ban: true
+    mute: true
+    warning: true
+  history:
+    page-size: 10
+  default-reason: "Sebep belirtilmedi"
+```
+
+</div>
+
+Panelde **Eklentiler → Yüklenenler → Ceza Yapılandırması → Düzenle** bölümünden **Sistem** sağlayıcısını seçin. Yasaklama, susturma ve uyarı kayıtlarını [Cezalar](/guides/blocked-users) bölümünden takip edin.
+
+## Mağaza sunucusunu bağlayın
+
+Yönetim panelinde **Mağaza → Sunucular** bölümünü açın. Yeni sunucu ekleyin veya ilgili kaydı düzenleyin. **ZonelyCore** bağlantısını seçin. Bu sunucuya ait token değerini eklentinin mağaza ayarındaki **web-token** ile eşleştirin. Mağaza modülünün diğer seçeneklerini [mağaza rehberine](https://github.com/zonely-gen-tr/ZonelyCore/blob/main/docs/MAGAZA.md) göre tamamlayın.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-core.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1jb3JlLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tY29yZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTdW51Y3UgSVAgQWRyZXNpLCBFa2xlbnRpIFBvcnR1LCBUb2tlbiIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjo3NzMsImhlaWdodCI6NTEyLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo3MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjYwNzQyMTg3NSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjY4OTQ1MzEyNSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjYwNzQyMTg3NSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjcxMjg5MDYyNSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjc5NDkyMTg3NSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjcxMjg5MDYyNSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjgxODM1OTM3NSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjk0NDY3MTYzMDg1OTM3NSwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjgxODM1OTM3NSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-core.png" alt="Sunucu IP Adresi, Eklenti Portu, Token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Sunucu IP Adresi">Sunucu yapılandırmanızdaki karşılığını girin.</Card>
+  <Card title="2. Eklenti Portu">Sunucu yapılandırmanızdaki karşılığını girin.</Card>
+  <Card title="3. Token">Sunucu yapılandırmanızdaki karşılığını girin.</Card>
+</CardGroup>
+
+Ürünün teslim hedefi olarak bu kaydı seçin. Sunucuyu yeniden başlattıktan sonra SQL bağlantısını ve kullanacağınız modülün başlangıç kayıtlarını inceleyin.
+
+[Ceza sağlayıcıları](/guides/addons/penalty-configuration) · [Sunucular](/guides/servers) · [Bağlantılar ve araçlar](/integrations/overview)

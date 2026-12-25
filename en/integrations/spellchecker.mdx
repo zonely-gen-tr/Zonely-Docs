@@ -1,0 +1,41 @@
+---
+title: "Writing audit"
+description: "Manage Turkish audit on Minecraft chat on the player basis."
+icon: "/images/doc-icons/baglantilar--yazim-denetimi.svg"
+---
+
+ZonelySpellChecker checks the player's selected chat texts with Turkish typing service. The audit is opened on the player basis; in the first case is closed.
+
+## Install the plugin
+
+[From Official publications](https://github.com/zonely-gen-tr/ZonelySpellChecker/releases/latest) Get JAR file. Server **plugs/** Put it in the folder and restart it. The plugin must access typing service via HTTPS.
+
+## Open Audit
+
+Player can choose mode in game:
+
+<div className="zn-developer-code">
+
+```text title="Player commands"
+/spellchecker fast
+/spellchecker full
+/spellchecker status
+/spellchecker off
+```
+
+</div>
+
+**Fast** spell, Turkish characters, pointing and checking the large letter layout. **full**includes language information control on the service side. **status** indicates personal status; **off** closes control.
+
+## Edit Configuration
+
+**Plugins/ZonelySpellChecker/config.yml** set the timeout, cache and request limits through it. Player choice **data.yml** stored in UUID. Admin configuration **/spellchecker reload** with reload.
+
+The selected messages are sent to the external typing service while checking is open. The original message in service error runs in normal chat stream. Plugins using a completely private chat package can skip the standard Bukkit chat event.
+
+[Commands and settings](https://github.com/zonely-gen-tr/ZonelySpellChecker) · [Connections and tools](/en/integrations/overview)
+
+
+<Note>
+Spellchecking supports Turkish text only. Changing the documentation language does not change the languages supported by this tool.
+</Note>

@@ -1,0 +1,88 @@
+---
+title: "Square"
+description: "Match Access token, plats-ID och webhook mål."
+icon: "/images/doc-icons/odemeler--square.png"
+---
+
+<img src="/images/doc-icons/odemeler--square.png" alt="Square logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Match Access token, plats-ID och webhook mål.
+
+## Få leverantörsinformation
+
+Öppna din app på Square Developer Console. **Krediterier** Välj miljön i avsnittet och **Access token** Få värdet. **Plats** plats i samma miljö **Plats** Kopiera informationen.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-square-5-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTUtc3YucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQXBwbGljYXRpb24gSUQsIEFjY2VzcyBUb2tlbiIsImxvY2FsZSI6InN2IiwibGF5b3V0Ijp7IndpZHRoIjo5NDUsImhlaWdodCI6Mjg1LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo4OTcsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDMzODYyNDMzODYyNDMzODY1LCJ5IjowLjEwODc3MTkyOTgyNDU2MTQyLCJ4MiI6MC45NjI5NjI5NjI5NjI5NjI5LCJ5MiI6MC40NzAxNzU0Mzg1OTY0OTEyNSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzM1NDQ5NzM1NDQ5NzM1LCJ5IjowLjEwODc3MTkyOTgyNDU2MTQyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzM4NjI0MzM4NjI0MzM4NjUsInkiOjAuNTQzODU5NjQ5MTIyODA3LCJ4MiI6MC45NjI5NjI5NjI5NjI5NjI5LCJ5MiI6MC45MDg3NzE5Mjk4MjQ1NjE1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MzU0NDk3MzU0NDk3MzUsInkiOjAuNTQzODU5NjQ5MTIyODA3LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTUucG5nIiwic3YiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTUtc3YucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-square-5-sv.png" alt="Application ID, Access token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Ansöknings-ID">Application ID. Access token är inmatad i stället för Zonely Access Switch.</Card>
+  <Card title="2. tillgång token">Get från kopieringsikonen; ange Zonely Access Switch-fältet.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-square-7-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTctc3YucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTctc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiUGxhdHMiLCJsb2NhbGUiOiJzdiIsImxheW91dCI6eyJ3aWR0aCI6MjMyLCJoZWlnaHQiOjE3MSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTg0LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjEzNzkzMTAzNDQ4Mjc1ODYyLCJ5IjowLjIwNDY3ODM2MjU3MzA5OTQsIngyIjowLjg2NjM3OTMxMDM0NDgyNzYsInkyIjowLjgwNzAxNzU0Mzg1OTY0OTEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTA5NDgyNzU4NjIwNjg5NiwieSI6MC4yMDQ2NzgzNjI1NzMwOTk0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTcucG5nIiwic3YiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTctc3YucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-square-7-sv.png" alt="Location" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. plats ID">Enter värdet av den relevanta platsen i denna kolumn Zonely Location ID-område.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-square-12-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTEyLXN2LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNxdWFyZS0xMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJQcmVudW1lcmF0aW9uc25hbW4sIE5vdGlmaWVyaW5nIFVSTCwgQVBJIHZlcnNpb24iLCJsb2NhbGUiOiJzdiIsImxheW91dCI6eyJ3aWR0aCI6ODAyLCJoZWlnaHQiOjQwNywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzU0LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MjM5NDAxNDk2MjU5MzUyLCJ5IjowLjA4MzUzODA4MzUzODA4MzU0LCJ4MiI6MC45NTc2MDU5ODUwMzc0MDY1LCJ5MiI6MC4yODUwMTIyODUwMTIyODUwNCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzAwNzQ4MTI5Njc1ODEsInkiOjAuMDgzNTM4MDgzNTM4MDgzNTQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MjM5NDAxNDk2MjU5MzUyLCJ5IjowLjMzMTY5NTMzMTY5NTMzMTcsIngyIjowLjk1NzYwNTk4NTAzNzQwNjUsInkyIjowLjUzMzE2OTUzMzE2OTUzMzIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcwMDc0ODEyOTY3NTgxLCJ5IjowLjMzMTY5NTMzMTY5NTMzMTcsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MjM5NDAxNDk2MjU5MzUyLCJ5IjowLjY1NjAxOTY1NjAxOTY1NjEsIngyIjowLjk1NzYwNTk4NTAzNzQwNjUsInkyIjowLjg1OTk1MDg1OTk1MDg2LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MDA3NDgxMjk2NzU4MSwieSI6MC42NTYwMTk2NTYwMTk2NTYxLCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTEyLnBuZyIsInN2IjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNxdWFyZS0xMi1zdi5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-square-12-sv.png" alt="Subscription name, Notification URL, API version" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Prenumerationsnamn">Write ett namn som du kommer att känna till som Zonely.</Card>
+  <Card title="2. anmäla URL">Enter all Zonely Callback URL adress.</Card>
+  <Card title="3. API version">Select API version som din mottagare stöder.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-square-13-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTEzLXN2LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNxdWFyZS0xMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJOeWhldGVyIiwibG9jYWxlIjoic3YiLCJsYXlvdXQiOnsid2lkdGgiOjgwMiwiaGVpZ2h0IjoyNzksImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjc1NCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDIzOTQwMTQ5NjI1OTM1MiwieSI6MC40NTg3ODEzNjIwMDcxNjg0NiwieDIiOjAuOTU4ODUyODY3ODMwNDIzOSwieTIiOjAuODc0NTUxOTcxMzI2MTY0OSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzEzMjE2OTU3NjA1OTg1LCJ5IjowLjQ1ODc4MTM2MjAwNzE2ODQ2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTEzLnBuZyIsInN2IjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNxdWFyZS0xMy1zdi5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-square-13-sv.png" alt="News" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Händelser">Select your recipient’s notification events.</Card>
+</CardGroup>
+
+## Förbered Zonely rekord
+
+Ledningspanelen **Store → Betalningsmetoder** öppnar delen. **Lägg till betalningsmetod** förbereder ny registrering med; **Titel** typ namnet för att visa användaren på fältet. Från infrastrukturlistan **Hotell nära Hotel Hotel Hotel** Select.
+
+| Zonely Area | Information för att ange |
+| --- | --- |
+| **Access Key** | Access token är inte Application ID. |
+| **Plats ID** | Plats ID; webhook signatur är inte nyckeln. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-square-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNxdWFyZS1zdi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktc3F1YXJlLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkFjY2VzcyBTd2l0Y2gsIHBsYXRzIElEIiwibG9jYWxlIjoic3YiLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjoxNTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4xODgzMTE2ODgzMTE2ODgzMiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNDYxMDM4OTYxMDM4OTYxLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMTg4MzExNjg4MzExNjg4MzIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjUzODk2MTAzODk2MTAzOSwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuODExNjg4MzExNjg4MzExNywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjUzODk2MTAzODk2MTAzOSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1zcXVhcmUucG5nIiwic3YiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNxdWFyZS1zdi5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-square-sv.png" alt="Access Switch, Location ID" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Access Switch">Ange Access Key-informationen på samma leverantörskonto.</Card>
+  <Card title="Lokalisering ID">Enter plats-ID-informationen på samma leverantörskonto.</Card>
+</CardGroup>
+
+## Anslut meddelandeadressen
+
+När du har loggat in **Edit** Reopen med. **Callback URL** Få full adress på denna slip med kopiaknappen på linjen. Överför denna adress, inklusive meddelandefältet i leverantören, frågaparametrar.
+
+Ansökan **Webhooks → Prenumerationer** öppnar delen. Fyll i meddelande URL-området med Callback URL-värdet av denna registrering; välj de händelser som betalningsflödet använder. Signaturnyckelvärdet för prenumerationen skrivs inte i stället för plats-ID.
+
+## Följ processen
+
+Betalning **Store → Betalningar** Öppna från avsnittet. Jämför leverantörens transaktionsnummer, belopp och betalningsstatus med motsvarande registrering. Produkten övervakas från separata poster med balansbelastningen.
+
+[Square Svetsning](https://developer.squareup.com/docs/build-basics/access-tokens) · [Betalningsregister och historia](/sv/guides/payment-gateways) · [Betalningsmetoder](/sv/payments/overview)

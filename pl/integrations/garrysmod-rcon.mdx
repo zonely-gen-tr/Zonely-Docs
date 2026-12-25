@@ -1,0 +1,53 @@
+---
+title: "Garry’s Mod RCON"
+description: "Dopasuj ustawienia zdalne z rejestracją serwera."
+icon: "/images/doc-icons/baglantilar--garrysmod-rcon.svg"
+---
+
+Polecenia sklepowe można wysyłać na konsolę serwera gier z połączeniem z Grry 'm Mod RCON. Przed serwerem, zdalna konsola, a następnie przygotować rejestrację na panelu.
+
+## Edytuj plik serwera
+
+Zatrzymaj i zatrzymaj serwer **g/server.cfg/server.cfg**. Użyj następujących ustawień w odpowiedniej sekcji dostępnej:
+
+<div className="zn-developer-code">
+
+```text title="garrysmod/cfg/server.cfg"
+rcon_password "YOUR_LONG_UNIQUE_RCON_PASSWORD"
+```
+
+</div>
+
+Przygotuj polecenia dla add- ons jak tryb gry lub ULX z konsoli formatu wtyczki związane. Restart serwera. Edytuj panel hostingowy z stałego panelu ustawień, jeśli odtwarza plik.
+
+## Dodaj rekord panelu
+
+Panel zarządzający **Przechowywanie → Serwery** otwiera część. Dodaj nowy serwer lub edytuj odpowiedni rekord. Zarejestruj się na swojej grze **RCON** Wybierz link.
+
+| Panel area | Their |
+| --- | --- |
+| Server address | The game server address accessed from the web server. |
+| RCON Port | External TCP port of RCON service. |
+| RCON Password | rcon_password value. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-rcon-pl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1yY29uLXBsLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcmNvbi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBZHJlcyBJUCBzZXJ3ZXJhLCBQb3J0IFJDT04sIEhhc8WCbyBSQ09OIiwibG9jYWxlIjoicGwiLCJsYXlvdXQiOnsid2lkdGgiOjc3MywiaGVpZ2h0IjoyNjIsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjcyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuMzE2NzkzODkzMTI5NzcwOTYsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC40NzcwOTkyMzY2NDEyMjE0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuMzE2NzkzODkzMTI5NzcwOTYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC41MjI5MDA3NjMzNTg3Nzg3LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNjgzMjA2MTA2ODcwMjI5LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNTIyOTAwNzYzMzU4Nzc4NywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjcyOTAwNzYzMzU4Nzc4NjMsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC44ODkzMTI5NzcwOTkyMzY2LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNzI5MDA3NjMzNTg3Nzg2MywidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcmNvbi5wbmciLCJwbCI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXJjb24tcGwucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-rcon-pl.png" alt="Server IP Address, RCON Port, RCON Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Adres IP serwera">Enter kontrastowość w konfiguracji serwera.</Card>
+  <Card title="2. Port RCON">Enter kontrastowość w konfiguracji serwera.</Card>
+  <Card title="3. Hasło RCON">Enter kontrastowość w konfiguracji serwera.</Card>
+</CardGroup>
+
+Przygotuj RCON TCP dostęp z portu UDP połączenia gry. 27015 jest powszechnie używanym przykładem portu; wprowadzić port zewnętrzny własnego serwera.
+
+## Podłącz produkt do serwera
+
+Wybierz ten serwer dostawy w rejestracji produktu. Wpisz polecenie zgodnie z składnią konsoli gry. Tryb / wtyczki, które zapewniają ID gracza i polecenie powinny być również poprawne.
+
+Sprawdź aktywne hasło konsoli w adresie timeout i dostęp TCP; błąd weryfikacji. Sprawdź polecenie produktu, jeśli połączenie nie działa i nie jest dostarczone.
+
+[Źródło serwera](https://wiki.facepunch.com/gmod/ConVars_In_Garrysmod) · [Pola wspólnego RCON](/pl/guides/servers#rcon) · [Połączenia i narzędzia](/pl/integrations/overview)

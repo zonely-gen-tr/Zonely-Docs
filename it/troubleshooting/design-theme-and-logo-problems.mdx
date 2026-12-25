@@ -1,0 +1,39 @@
+---
+title: "Design, tema e problemi di logo"
+description: "Nessun cambiamento del logo Caricato, 90-100 KB limiti di dimensione visiva, pulizia cache Ctrl+F5 e impostazioni di colore tema."
+icon: "/images/doc-icons/ui-palette.svg"
+---
+
+Quando personalizzazione visiva e stile sui temi Zonely, ci possono verificarsi quando le modifiche non vengono immediatamente riflesse a causa di restrizioni della cache del browser e delle dimensioni dei file.
+
+---
+
+## La maggior parte dei problemi e delle soluzioni richieste
+
+<AccordionGroup>
+  <Accordion title="Logomu yönetim pannello inden yükledim fakat logo hala eski / 'Zonely' görünüyor">
+    I biglietti di supporto sono uno degli argomenti più comuni (*"Non posso aggiungere il mio logo o scrivere Zonely"*).
+
+    * **1. Browser e CDN Cache (la ragione più comune):**
+      I browser moderni e Cloudflare mantengono il logo, il favicon e i file CSS nella memoria locale per migliorare la velocità dei siti web. Anche se si modifica il file, il browser continua a mostrare il vecchio logo.
+      * **Soluzione:** Dalla tastiera **+ F5** (Per Mac `Cmd + Shift + R`) Pulisci completamente la cache del browser premendo i tasti e aggiorna la pagina forzata. Puoi anche controllare da un browser diverso o scheda nascosta.
+
+    * **2. dimensione del file e limitazioni di formato:**
+      * Il tuo Logo File **90-100 KB** Se la dimensione è finita o se è un file grezzo enorme con risoluzione molto alta, il sistema può smettere di installare a causa di ottimizzazione di sicurezza e velocità.
+      * Il tuo logo [TinyPNG](https://tinypng.com/) compattato con uno strumento di ottimizzazione e sfondo trasparente **Psicopa** o **SVG** reinstallare in formato.
+
+    * **3. Accurata area del logo:**
+      Ci sono aree di logo separate per l'aspetto desktop e mobile in temi Zonely. Assicurarsi che entrambe le aree siano aggiornate.
+  </Accordion>
+
+  <Accordion title="Ho cambiato i codici a colori tema ma i pulsanti o i menu sono stati rotti">
+    * **Errore di formato HEX:** Diciamo all'inizio quando si entra nel codice colore (`#`) Ricordando il segno (ad esempio `#2563eb` invece di `2563eb` scrittura) porta al colore del browser e l'interfaccia per girare a colore predefinito o trasparente.
+    * **Conflitti CSS personalizzati:** *Special CSS* nel pannello di gestione è un brace decorato che non sono stati chiusi in codice aggiunto al campo (`}`) o qualsiasi CSS regole dopo il marchio del chiodo possono essere invalide. Verificare la validità della sintassi quando si aggiunge la consuetudine CSS.
+  </Accordion>
+
+  <Accordion title="Ho installato Favicon ma non ho cambiato la scheda del browser">
+    I file di Favicon sono i beni più aggressivamente memorizzati nella cache dai browser.
+
+    * **Soluzione:** Il tuo Favicon `32x32` o `64x64` pixels misura `.ico` o `.png` Assicurarsi che sia nel formato. Pulire la cronologia del browser e la cache; il cambiamento si siederà completamente entro 1-2 ore a seconda del browser.
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,288 @@
+---
+title: "Paddle"
+description: "连接您的 Paddle 帐号; 准备产品、 支付窗口和网络选择设置 。"
+icon: "/images/doc-icons/odemeler--paddle.png"
+---
+
+<img src="/images/payments/merchant-providers-20261028/paddle.png" alt="Paddle logo" width="56" height="56" style={{background: "#fff", borderRadius: "12px", padding: "6px"}} />
+
+[支付服务商](/zh-CN/payments/overview)
+
+在服务商后台查看结算日期和费用，另行核实自己的开票和纳税义务。
+
+<Note>
+`transaction_checkout_not_enabled` 错误显示您中的“ 退出” 功能 Paddle 账户尚未打开。从 Paddle 面板和完成现场登机步骤。
+</Note>
+
+[Paddle](https://www.paddle.com/help/start/account-verification/what-is-account-verification): 服务可用性和款项结算取决于支持的国家以及提供商对账户的审核。上线前，请检查身份验证要求和账户条款。
+
+## 登记区
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **API Key** | Your live account `pdl_live_apikey_` Starting with the server API key. |
+| **Product ID** | Of the product `pro_` Starting ID. Price ID is not used. |
+| **Webhook Secret** | Paddle notification link `pdl_ntfset_` Secret key value starting with. |
+| **Client-side Token** | Your live account `live_` with the starting browser switch. |
+| **Environment** | For actual collection **live** Select. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-paddle-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBhZGRsZS16aC1DTi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGFkZGxlLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkFQSSDlr4bpkqUg5Lqn5ZOB5qCH6K+GICBXZWJob29rIOWvhumSpSDlrqLmiLfnq68gVG9rZW4g546v5aKDIiwibG9jYWxlIjoiemgtQ04iLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjozMTYsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4wOTE3NzIxNTE4OTg3MzQxOCwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuMjI0NjgzNTQ0MzAzNzk3NDcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4wOTE3NzIxNTE4OTg3MzQxOCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMjYyNjU4MjI3ODQ4MTAxMywieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuMzk1NTY5NjIwMjUzMTY0NTYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4yNjI2NTgyMjc4NDgxMDEzLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC40MzM1NDQzMDM3OTc0NjgzMywieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNTY2NDU1Njk2MjAyNTMxNywiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjQzMzU0NDMwMzc5NzQ2ODMzLCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC42MDQ0MzAzNzk3NDY4MzU0LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC43MzczNDE3NzIxNTE4OTg4LCJjb2xvciI6IiNmYmJmMjQiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNjA0NDMwMzc5NzQ2ODM1NCwidGV4dCI6IjQiLCJjb2xvciI6IiNmYmJmMjQiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNzc1MzE2NDU1Njk2MjAyNiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuOTA4MjI3ODQ4MTAxMjY1OCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjc3NTMxNjQ1NTY5NjIwMjYsInRleHQiOiI1IiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGFkZGxlLnBuZyIsInpoLUNOIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1wYWRkbGUtemgtQ04ucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-paddle-zh-CN.png" alt="API Key, Product ID, Webhook Secret, Client-side Token, Environment" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. API 密钥">从您的活账户中输入 pdl live  apikey  密钥 。</Card>
+  <Card title="2. 产品标识">输入从产品 pro  开始的 ID 。</Card>
+  <Card title="3. 网络呼声秘密">输入划桨通知链接的 pdl ntfset  密钥值 。</Card>
+  <Card title="4. 客户端托肯">输入客户端的托肯, 开始为您的活账户的活页 。</Card>
+  <Card title="5. 环境">选择真实收藏的 Live 。</Card>
+</CardGroup>
+
+<Note>
+产品、通知地址和 API 活(活)和试验环境的开关完全相互独立。由于所有步骤都已完成活(活)和试验环境。 Paddle 管理面板,以制作真实的收藏,并进入 Zonely 面板 **现场直播** 确定环境的选择。
+</Note>
+
+## ^ 1. 定义默认支付链接( 默认支付链接)
+
+识别默认域名以匹配 Paddle 使用您的站点的支付窗口 :
+
+1. 从桨的左菜单 **离职** 打开信头 **退出配置** 转到页面。
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-01a-checkout-config-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDFhLWNoZWNrb3V0LWNvbmZpZy16aC1DTi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wMS1jaGVja291dC1saW5rLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuWHuuWHuiDigJMg5Ye65Ye65Ye66YWN572u6I+c5Y2VIiwibG9jYWxlIjoiemgtQ04iLCJsYXlvdXQiOnsid2lkdGgiOjMwOCwiaGVpZ2h0IjoyMTMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjI2MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNCwieSI6MC4xMiwieDIiOjAuOTYsInkyIjowLjg4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjEyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wMWEtY2hlY2tvdXQtY29uZmlnLnBuZyIsInpoLUNOIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTAxYS1jaGVja291dC1jb25maWctemgtQ04ucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-01a-checkout-config-zh-CN.png" alt="Checkout → Checkout configuration Menu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 离职配置">从左菜单打开出账配置页面 。</Card>
+</CardGroup>
+
+2. **设置** 位于标签 **默认支付链接** 输入您的网站通知地址 **保存** 保存为 :
+   ```txt
+   https://siteniz.com/process/paddle
+   ```
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-01b-default-payment-link-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDFiLWRlZmF1bHQtcGF5bWVudC1saW5rLXpoLUNOLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTAxLWNoZWNrb3V0LWxpbmstc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi6buY6K6k5pSv5LuY6ZO+5o6lKCBFKWh0dHBzOi8vc2l0ZW5pei5jb20vcHJvY2Vzcy9wYWRkbGUp5ZKM5L+d5a2Y5oyJ6ZKuIiwibG9jYWxlIjoiemgtQ04iLCJsYXlvdXQiOnsid2lkdGgiOjQ4MywiaGVpZ2h0IjoxNDMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjQzNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMiwieSI6MC4xOCwieDIiOjAuOTgsInkyIjowLjgyLCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4LCJ5IjowLjE4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wMWItZGVmYXVsdC1wYXltZW50LWxpbmsucG5nIiwiemgtQ04iOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDFiLWRlZmF1bHQtcGF5bWVudC1saW5rLXpoLUNOLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-01b-default-payment-link-zh-CN.png" alt="Default payment link (https://siteniz.com/process/paddle) and Save Button" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 默认支付链接">`https://siteniz.com/process/paddle` 保存地址。 。</Card>
+</CardGroup>
+
+## 2. 现场直播 API 密钥和客户端的收件
+
+准备您的键盘和符号值, 与您的网站进行通信 Paddle API 并打开支付窗口 :
+
+1. 在桨的左菜单下方 **设置** 打开和打开部分 **DEVELOPER TOOLS** 从 **印记** 点击标签 。
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-02-authentication-menu-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDItYXV0aGVudGljYXRpb24tbWVudS16aC1DTi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wMi1hdXRoZW50aWNhdGlvbi1tZW51LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkRFVkVMT1BFUiBUT09MUyArIOiupOivgeiPnOWNlSIsImxvY2FsZSI6InpoLUNOIiwibGF5b3V0Ijp7IndpZHRoIjozMTAsImhlaWdodCI6MTUzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyNjIsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuNDgsIngyIjowLjk2LCJ5MiI6MC44OCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC40OCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDItYXV0aGVudGljYXRpb24tbWVudS5wbmciLCJ6aC1DTiI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wMi1hdXRoZW50aWNhdGlvbi1tZW51LXpoLUNOLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-02-authentication-menu-zh-CN.png" alt="DEVELOPER TOOLS → Authentication Menu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 认证">切换到开发者工具 – 设置下的认证页面 。</Card>
+</CardGroup>
+
+2. 每页行数 **新设 API 键** 点击按钮。
+3. 以弹出形式(如: `Zonely`).
+4. **过期时间** 以保持键在外地的活性 **永不耗用** 选择选项。
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-03-new-api-key-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDMtbmV3LWFwaS1rZXktemgtQ04ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDMtbmV3LWFwaS1rZXktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi5ZCN56ewKCA0KVpvbmVseSks6L+H5pyfIGF0IChOZXZlciBleGlyZXMpICjmsLjov5zkuI3ov4fmnJ8pIiwibG9jYWxlIjoiemgtQ04iLCJsYXlvdXQiOnsid2lkdGgiOjY0MywiaGVpZ2h0IjozOTMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjU5NSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNCwieSI6MC4wOCwieDIiOjAuOTYsInkyIjowLjMyLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjA4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjc0LCJ4MiI6MC45NiwieTIiOjAuOTUsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuNzQsInRleHQiOiIyIiwiY29sb3IiOiIjMTBiOTgxIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTAzLW5ldy1hcGkta2V5LnBuZyIsInpoLUNOIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTAzLW5ldy1hcGkta2V5LXpoLUNOLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-03-new-api-key-zh-CN.png" alt="Name (Zonely), Expires at (Never Expires)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 关键名称">给您键名 Zonely.</Card>
+  <Card title="2. 永远不支出">选择永不过期的无时有效性 。</Card>
+</CardGroup>
+
+5. **标记** 节次 **全部( A)** 找到小组,让你的工地开始付款和核实订单 **更多信息** 财务报告和已审计财务报表 **高级** 检查两个权限并保存开关 。
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-04-permissions-all-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDQtcGVybWlzc2lvbnMtYWxsLXpoLUNOLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA0LXBlcm1pc3Npb25zLWFsbC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLmnYPpmZAoIOaJgOaciSksIOS9nOiAhSgg6K+75Y+W5bm25YaZ5YWlKSIsImxvY2FsZSI6InpoLUNOIiwibGF5b3V0Ijp7IndpZHRoIjo2MjgsImhlaWdodCI6MTQ4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1ODAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDIsInkiOjAuMzUsIngyIjowLjI4LCJ5MiI6MC44NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yOCwieSI6MC4zNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJyZWN0IiwieCI6MC42NCwieSI6MC4zNSwieDIiOjAuOTgsInkyIjowLjg1LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4LCJ5IjowLjM1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wNC1wZXJtaXNzaW9ucy1hbGwucG5nIiwiemgtQ04iOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDQtcGVybWlzc2lvbnMtYWxsLXpoLUNOLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-04-permissions-all-zh-CN.png" alt="Permissions (All), Authors (Read and write)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 授权组:所有">选择所有授权行 。</Card>
+  <Card title="2. 读取和写作">通过标记读取并保存了"写作"中的两个"写作"的"活字盒".</Card>
+</CardGroup>
+
+6. 现场直播 API 从窗口到显示键( E)`pdl_live_apikey_...`复制并复制到您的 Zonely 管理面板 **API 键** 贴入地中.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-05-copy-api-key-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDUtY29weS1hcGkta2V5LXpoLUNOLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA1LWNvcHktYXBpLWtleS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLlpI3liLYgTGl2ZSDkuK0gQVBJIOWvhumSpSggcGRsICBsaXZlICBhcGlrZXkgLi4uKSIsImxvY2FsZSI6InpoLUNOIiwibGF5b3V0Ijp7IndpZHRoIjoxMDQyLCJoZWlnaHQiOjE3OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6OTk0LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAxLCJ5IjowLjI1LCJ4MiI6MC45OSwieTIiOjAuODUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTksInkiOjAuMjUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA1LWNvcHktYXBpLWtleS5wbmciLCJ6aC1DTiI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wNS1jb3B5LWFwaS1rZXktemgtQ04ucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-05-copy-api-key-zh-CN.png" alt="Copy Live API Key (pdl_live_apikey_...)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. API 密钥复制">`pdl_live_apikey_` 复制键开始粘贴面板 。</Card>
+</CardGroup>
+
+7. **印记** 从上标签页 **客户端符号** 点击标签 。
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-06-client-side-token-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDYtY2xpZW50LXNpZGUtdG9rZW4temgtQ04ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDYtY2xpZW50LXNpZGUtdG9rZW4tc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi5a6i5oi356uv56ym5Y+35qCH562+IiwibG9jYWxlIjoiemgtQ04iLCJsYXlvdXQiOnsid2lkdGgiOjM2OCwiaGVpZ2h0IjoxMjgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjMyMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4zOCwieSI6MC4zOCwieDIiOjAuODIsInkyIjowLjgyLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjgyLCJ5IjowLjM4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wNi1jbGllbnQtc2lkZS10b2tlbi5wbmciLCJ6aC1DTiI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wNi1jbGllbnQtc2lkZS10b2tlbi16aC1DTi5wbmcifX0= */}
+<img src="/images/panel/paddle-20261028/paddle-06-client-side-token-zh-CN.png" alt="Client-side tokens Tab" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 客户方代币">从上标签到客户端侧符号区域.</Card>
+</CardGroup>
+
+8. 关于清单中活性符号的右侧分三分(第1行)`...`() 打开和打开菜单 **复制符号** 点击按钮。复制 `live_` 启动浏览器密钥 Zonely 您的管理面板中 **客户端托肯** 贴入地中.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-06b-copy-token-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDZiLWNvcHktdG9rZW4temgtQ04ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDYtY2xpZW50LXNpZGUtdG9rZW4tc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi5aSN5Yi2IExpdmUg6ZSu5bm25aSN5Yi256ym5Y+36YCJ6aG5IiwibG9jYWxlIjoiemgtQ04iLCJsYXlvdXQiOnsid2lkdGgiOjI5OCwiaGVpZ2h0IjoxOTgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjI1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4yLCJ5IjowLjI3LCJ4MiI6MC44LCJ5MiI6MC45LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjgsInkiOjAuMjcsInRleHQiOiIxIiwiY29sb3IiOiIjMTBiOTgxIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA2Yi1jb3B5LXRva2VuLnBuZyIsInpoLUNOIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA2Yi1jb3B5LXRva2VuLXpoLUNOLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-06b-copy-token-zh-CN.png" alt="Copy Live Token with Copy token Option" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 复制证">从三分菜单复制活的代号, 并使用 Copy 代号选项 。</Card>
+</CardGroup>
+
+## 3. 产品创造和产品标识价值的获取
+
+应在 Paddle 基础设施以及该产品的标识(第1款)**产品标识**应采取下列措施:
+
+1. 左菜单 **目录** 标题下 **ưμ㼯A** 点击标签 。
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-07-catalog-products-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDctY2F0YWxvZy1wcm9kdWN0cy16aC1DTi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wNy1jYXRhbG9nLXByb2R1Y3RzLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuebruW9leiPnOWNleWSjOS6p+WTgeagh+etviIsImxvY2FsZSI6InpoLUNOIiwibGF5b3V0Ijp7IndpZHRoIjozMDEsImhlaWdodCI6MjM0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyNTMsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMTYsInkiOjAuNDIsIngyIjowLjY5LCJ5MiI6MC41NCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC42OSwieSI6MC40MiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDctY2F0YWxvZy1wcm9kdWN0cy5wbmciLCJ6aC1DTiI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wNy1jYXRhbG9nLXByb2R1Y3RzLXpoLUNOLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-07-catalog-products-zh-CN.png" alt="Catalog Menu and Products Tab" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 产品菜单">转到目录 → 产品页从左菜单。</Card>
+</CardGroup>
+
+2. 上角处 **+ 新产品** 点击按钮。
+3. 填写出品信息:
+   - **产品名称 :** 输入产品名称( 如 ) `Kredi`).
+   - **税种 :** 数字产品 `Standard digital goods` 选择类别。
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-08-new-product-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDgtbmV3LXByb2R1Y3QtemgtQ04ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDgtbmV3LXByb2R1Y3Qtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi5Lqn5ZOB5ZCN56ewKOWFi+adpeWcsCks56iO57G7KOagh+WHhuaVsOWtl+WVhuWTgSkiLCJsb2NhbGUiOiJ6aC1DTiIsImxheW91dCI6eyJ3aWR0aCI6NjU4LCJoZWlnaHQiOjM2OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjEwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAyLCJ5IjowLjA5LCJ4MiI6MC45OCwieTIiOjAuMzUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTgsInkiOjAuMDksInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDIsInkiOjAuNjksIngyIjowLjk4LCJ5MiI6MC45NSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45OCwieSI6MC42OSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDgtbmV3LXByb2R1Y3QucG5nIiwiemgtQ04iOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDgtbmV3LXByb2R1Y3QtemgtQ04ucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-08-new-product-zh-CN.png" alt="Product name (Kredi), Tax category (Standard digital goods)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 产品名称">产品名称 `Kredi` 输入为</Card>
+  <Card title="2. 税 税 类">`Standard digital goods` 选择类别。</Card>
+</CardGroup>
+
+4. **保存** 通过按下按钮来保存产品.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-08b-save-product-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDhiLXNhdmUtcHJvZHVjdC16aC1DTi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wOC1uZXctcHJvZHVjdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLkv53lrZjmjInpkq7ku6Xkv53lrZjmgqjnmoTkuqflk4EiLCJsb2NhbGUiOiJ6aC1DTiIsImxheW91dCI6eyJ3aWR0aCI6MjMzLCJoZWlnaHQiOjE1OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTg1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjMyLCJ5IjowLjI3LCJ4MiI6MC45MiwieTIiOjAuOTEsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTIsInkiOjAuMjcsInRleHQiOiIxIiwiY29sb3IiOiIjMTBiOTgxIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA4Yi1zYXZlLXByb2R1Y3QucG5nIiwiemgtQ04iOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDhiLXNhdmUtcHJvZHVjdC16aC1DTi5wbmcifX0= */}
+<img src="/images/panel/paddle-20261028/paddle-08b-save-product-zh-CN.png" alt="Save Button to Save Your Product" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 保存">点击保存按钮保存产品 。</Card>
+</CardGroup>
+
+5. 打开商品详情页，复制以 **pro_** 开头的 **Product ID**，并将其粘贴到 Zonely 管理面板的同名字段。
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-09-product-id-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDktcHJvZHVjdC1pZC16aC1DTi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wOS1wcm9kdWN0LWlkLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuS6p+WTgeagh+ivhiggcHJvIC4uLikg5aSN5Yi2IiwibG9jYWxlIjoiemgtQ04iLCJsYXlvdXQiOnsid2lkdGgiOjM3OCwiaGVpZ2h0IjoxNDMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjMzMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNywieSI6MC40MiwieDIiOjAuODcsInkyIjowLjg0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjg3LCJ5IjowLjQyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wOS1wcm9kdWN0LWlkLnBuZyIsInpoLUNOIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA5LXByb2R1Y3QtaWQtemgtQ04ucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-09-product-id-zh-CN.png" alt="Product ID (pro_...) Copy" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 产品标识副本">`pro_` 复制产品标识开始。</Card>
+</CardGroup>
+
+## 4. 配置 Webhook 通知
+
+打开 webhook 注册 Paddle 将付款立即转入您的站点的面板:
+
+1. 位于桨的左菜单 **新闻** 标题下 **新闻** 点击标签 。
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-10-notifications-menu-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTAtbm90aWZpY2F0aW9ucy1tZW51LXpoLUNOLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTEwLW5vdGlmaWNhdGlvbnMtbWVudS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLkuovku7boj5zljZXlkozpgJrnn6XmoIfnrb4iLCJsb2NhbGUiOiJ6aC1DTiIsImxheW91dCI6eyJ3aWR0aCI6Mjg5LCJoZWlnaHQiOjIyMywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjQxLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjE1LCJ5IjowLjQyLCJ4MiI6MC43OSwieTIiOjAuNTUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzksInkiOjAuNDIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTEwLW5vdGlmaWNhdGlvbnMtbWVudS5wbmciLCJ6aC1DTiI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMC1ub3RpZmljYXRpb25zLW1lbnUtemgtQ04ucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-10-notifications-menu-zh-CN.png" alt="Events Menu and Notifications Tab" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 通知">打开事件菜单中的通知标签 。</Card>
+</CardGroup>
+
+2. 在打开的一页 **新目的地** 点击按钮。
+3. 填写通知设置:
+   - **通知类型 :** **网络浏览** 检查选项。
+   - **URL:** 输入您的网站通知地址 :
+     ```txt
+     https://siteniz.com/process/paddle
+     ```
+   - **说明 :** 写一个此目标的说明( 例如 ) 。 `Server`).
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-11-new-destination-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTEtbmV3LWRlc3RpbmF0aW9uLXpoLUNOLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTExLW5ldy1kZXN0aW5hdGlvbi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLpgJrnn6XnsbvlnosgKFdlYmhvb2spLCDnu4jngrkgVVJMIChodHRwczovL3NpdGVuaXouY29tL3Byb2Nlc3MvcGFkZGxlKSzor7TmmI4iLCJsb2NhbGUiOiJ6aC1DTiIsImxheW91dCI6eyJ3aWR0aCI6NjMzLCJoZWlnaHQiOjQ4OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NTg1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzLCJ5IjowLjA4LCJ4MiI6MC45NSwieTIiOjAuMTksImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTUsInkiOjAuMDgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDMsInkiOjAuNTcsIngyIjowLjk1LCJ5MiI6MC42OSwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NSwieSI6MC41NywidGV4dCI6IjIiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMywieSI6MC44MiwieDIiOjAuOTUsInkyIjowLjk0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1LCJ5IjowLjgyLCJ0ZXh0IjoiMyIsImNvbG9yIjoiI2E3OGJmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMS1uZXctZGVzdGluYXRpb24ucG5nIiwiemgtQ04iOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTEtbmV3LWRlc3RpbmF0aW9uLXpoLUNOLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-11-new-destination-zh-CN.png" alt="Notification type (Webhook), Endpoint URL (https://siteniz.com/process/paddle), Description" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={3}>
+  <Card title="1. 通知类型">检查 Webhook 选项 。</Card>
+  <Card title="2. 端点URL">`https://siteniz.com/process/paddle` 键入地址。</Card>
+  <Card title="3. 说明">输入服务器的描述 。</Card>
+</CardGroup>
+
+4. **使用类型** 菜单 **平台** 选择
+5. **新闻** 为了确保您的网站完成并充分记录账户移动情况 **全部( A)** 检查好盒子并保存入球.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-12-events-all-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTItZXZlbnRzLWFsbC16aC1DTi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMi1ldmVudHMtYWxsLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IueUqOazleexu+Weiygg5qC85byPKSwg5LqL5Lu2KCDmiYDmnIkpIiwibG9jYWxlIjoiemgtQ04iLCJsYXlvdXQiOnsid2lkdGgiOjYyOCwiaGVpZ2h0IjoyNjgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjU4MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNCwieSI6MC4xNiwieDIiOjAuOTUsInkyIjowLjM4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1LCJ5IjowLjE2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjcsIngyIjowLjk2LCJ5MiI6MC45MiwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC43LCJ0ZXh0IjoiMiIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMi1ldmVudHMtYWxsLnBuZyIsInpoLUNOIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTEyLWV2ZW50cy1hbGwtemgtQ04ucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-12-events-all-zh-CN.png" alt="Usage type (Platform), Events (All)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 使用类型">选择平台选项 。</Card>
+  <Card title="2. 全体">检查所有框以获取所有通知事件 。</Card>
+</CardGroup>
+
+6. 点击创建的 Webhook 目标 **新闻** 输入选项。
+7. 复制窗口中以 **pdl_ntfset_** 开头的密钥，并将其粘贴到 Zonely 管理面板的 **Webhook Secret** 字段。
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-13-secret-key-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTMtc2VjcmV0LWtleS16aC1DTi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMy1zZWNyZXQta2V5LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuWvhumSpSAocGRsIG50ZnNldCAuLi4pIiwibG9jYWxlIjoiemgtQ04iLCJsYXlvdXQiOnsid2lkdGgiOjYzOCwiaGVpZ2h0IjoxMjMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjU5MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMywieSI6MC4yOSwieDIiOjAuOTcsInkyIjowLjc3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3LCJ5IjowLjI5LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMy1zZWNyZXQta2V5LnBuZyIsInpoLUNOIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTEzLXNlY3JldC1rZXktemgtQ04ucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-13-secret-key-zh-CN.png" alt="Secret key (pdl_ntfset_...)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 密钥">`pdl_ntfset_` 通过复制键开始粘贴 Webhook 密钥字段 。</Card>
+</CardGroup>
+
+## 连接付款通知
+
+付款记录 **编辑** 开放和 **回电 URL** 复制所有地址。 更新 URL 您在您创建的通知链接区域中 Paddle 链接 **密钥** 值在 Zonely **网络隐藏秘诀** 必须在现场注册。
+
+<Tip>
+**API 键** 与 **客户端托肯** 不同。不写入服务器 API 浏览器密钥字段的密钥。管理面板 **测试连接** 按钮可以验证产品和 API 访问。
+</Tip>
+
+这笔链接用于一次性收款,付款数额按顺序和包括的税项计算。 **储存 – 付款** 随部入.
+
+[Payments](/zh-CN/guides/payments)

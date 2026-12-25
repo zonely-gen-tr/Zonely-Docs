@@ -1,0 +1,34 @@
+---
+title: "Strony niestandardowe"
+description: "GET /api/v1/pages"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[Dokumentacja API v1](/pl/developers/api-v1)
+
+`GET /api/v1/pages` · `GET /api/v1/pages/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/pages?limit=20&offset=0"
+```
+
+Dla list przekaż next_offset jako offset następnego żądania. null oznacza ostatnią stronę.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/pages/1"
+```
+
+Oczyść pola HTML przed wyświetleniem w innej aplikacji.
+
+## Pola odpowiedzi
+
+| Pola odpowiedzi | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `name` | `string` / `null` |
+| `slug` | `string` / `null` |
+| `content_html` | `string` / `null` |
+| `created_at` | `string` / `null` |

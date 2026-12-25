@@ -1,0 +1,78 @@
+---
+title: "Stripe"
+description: "Komt overeen met Uitgeverijbare sleutel, Geheime sleutel en Geheime Ondertekende Gebieden."
+icon: "/images/doc-icons/odemeler--stripe.png"
+---
+
+<img src="/images/doc-icons/odemeler--stripe.png" alt="Stripe logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Komt overeen met Uitgeverijbare sleutel, Geheime sleutel en Geheime Ondertekende Gebieden.
+
+## Provider-informatie opvragen
+
+Stripe Dashboard **API-sleutels** opent het onderdeel. Uw omgeving **Uitgeverijsleutel** en **Geheime sleutel** Krijgen waarden. Voor Webhook wordt ook een doel gecreëerd; de sleutel is anders dan API schakelaars.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-stripe-7-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTctbmwucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTctc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiVWl0Z2V2ZXJpanNsZXV0ZWwiLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6NjI4LCJoZWlnaHQiOjExMywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NTgwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA1ODkxNzE5NzQ1MjIyOTMsInkiOjAuMjgzMTg1ODQwNzA3OTY0NiwieDIiOjAuNjc2NzUxNTkyMzU2Njg3OSwieTIiOjAuNjM3MTY4MTQxNTkyOTIwMywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC42OTI2NzUxNTkyMzU2Njg4LCJ5IjowLjI4MzE4NTg0MDcwNzk2NDYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zdHJpcGUtNy5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zdHJpcGUtNy1ubC5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-stripe-7-nl.png" alt="Publishable key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Uitgeverijsleutel">Kopie de sleutel rechtsboven op de API Schakel deze pagina om. Stripe API Switch is ingevoerd in Zonely.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-stripe-12-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTEyLW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXN0cmlwZS0xMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJEb2VsIGFhbm1ha2VuIiwibG9jYWxlIjoibmwiLCJsYXlvdXQiOnsid2lkdGgiOjY5OCwiaGVpZ2h0Ijo3NzMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjY1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNTAxNDMyNjY0NzU2NDQ2OTYsInkiOjAuNDMwNzg5MTMzMjQ3MDg5MywieDIiOjAuOTMyNjY0NzU2NDQ2OTkxNCwieTIiOjAuNDcwODkyNjI2MTMxOTUzNDMsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ2OTkxNDA0MDExNDYxMywieSI6MC40MzA3ODkxMzMyNDcwODkzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC43NTIxNDg5OTcxMzQ2NzA1LCJ5IjowLjkxNzIwNTY5MjEwODY2NzUsIngyIjowLjkzNDA5NzQyMTIwMzQzODQsInkyIjowLjk1NjAxNTUyMzkzMjcyOTYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ4NDI0MDY4NzY3OTA4MywieSI6MC45MTcyMDU2OTIxMDg2Njc1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTEyLnBuZyIsIm5sIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXN0cmlwZS0xMi1ubC5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-stripe-12-nl.png" alt="Create destination" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Eindpunt URL">Copy terugbellen URL adres in Zonely betalingslogboek.</Card>
+  <Card title="2. Bestemming aanmaken">Save het doeltype na het selecteren van Webhook eindpunt en het invoeren van het adres.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-stripe-13-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTEzLW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXN0cmlwZS0xMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJHZWhlaW0gb25kZXJ0ZWtlbmVuIiwibG9jYWxlIjoibmwiLCJsYXlvdXQiOnsid2lkdGgiOjY1OCwiaGVpZ2h0IjozMzAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYxMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNTkyNzA1MTY3MTczMjUyMywieSI6MC43NzU3NTc1NzU3NTc1NzU4LCJ4MiI6MC45Mzc2ODk5Njk2MDQ4NjMyLCJ5MiI6MC44ODQ4NDg0ODQ4NDg0ODQ5LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1Mjg4NzUzNzk5MzkyMSwieSI6MC43NzU3NTc1NzU3NTc1NzU4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTEzLnBuZyIsIm5sIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXN0cmlwZS0xMy1ubC5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-stripe-13-nl.png" alt="Signing secret" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Geheim ondertekenen">Kopiëren van deze sleutel in het overzichtsgedeelte. Stripe Webhook Switch is ingevoerd in Zonely.</Card>
+</CardGroup>
+
+## Zonely record voorbereiden
+
+Beheerpaneel **Store → Betaalmethoden** opent het onderdeel. **Betaalmethode toevoegen** bereidt nieuwe registratie voor; **Titel** typt de naam om de gebruiker naar het veld te laten zien. Vanaf de infrastructuurlijst **Stripe** Select.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **API-sleutel** | Publishable key: value starting with pk_. |
+| **Geheime sleutel** | Secret key: value starting with sk_. |
+| **Webhook-sleutel** | Signing secret value of the Webhook goal: starts with whsec_. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-stripe-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXN0cmlwZS1ubC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktc3RyaXBlLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkFQSSBLZXksIFZlcmJvcmdlbiBTbGV1dGVsLCBXZWJob29rIEtleSIsImxvY2FsZSI6Im5sIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6MjA4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMTM5NDIzMDc2OTIzMDc2OTMsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjM0MTM0NjE1Mzg0NjE1Mzg1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMTM5NDIzMDc2OTIzMDc2OTMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjM5OTAzODQ2MTUzODQ2MTU2LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC42MDA5NjE1Mzg0NjE1Mzg0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMzk5MDM4NDYxNTM4NDYxNTYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjY1ODY1Mzg0NjE1Mzg0NjEsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjg2MDU3NjkyMzA3NjkyMzEsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC42NTg2NTM4NDYxNTM4NDYxLCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXN0cmlwZS5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktc3RyaXBlLW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-stripe-nl.png" alt="API Key, Hidden Key, Webhook Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. API-schakelaar">Voer de API in Kerngegevens op dezelfde provider account.</Card>
+  <Card title="2. Verborgen Sleutel">Enter the Hidden Key information on the same provider account.</Card>
+  <Card title="3. Webhook sleutel">Enter Webhook Kerngegevens op dezelfde provider account.</Card>
+</CardGroup>
+
+## Verbind het meldingsadres
+
+Nadat u bent ingelogd **Bewerken** Reopen with. **Terugbellen URL** Krijg het volledige adres van deze slip met de kopieerknop op de regel. Transfer dit adres, inclusief het meldingsveld in de provider, zoekparameters.
+
+Stripe **Werkbank → Webhooks → Maak bestemming** Volg stappen. Selecteer het evenementformaat waar uw eigen account wordt verwacht en de integratie wordt verwacht. **Eindpunt URL** typ het adres dat u vanuit het domein hebt gekopieerd. Nadat u het doel **Geheim ondertekenen** heeft gemaakt, voeg waarde toe aan het Webhook Key veld in Zonely.
+
+## Volg het proces
+
+Betaling **Store → Betalingen** Open vanuit de sectie. Vergelijk de transactienummer, bedrag en betalingsstatus van de provider met de bijbehorende registratie. Het product wordt gecontroleerd vanuit afzonderlijke records met het saldo laden.
+
+[Streepbron](https://docs.stripe.com/webhooks) · [Betalingsgegevens en -geschiedenis](/nl/guides/payment-gateways) · [Betalingsmethoden](/nl/payments/overview)

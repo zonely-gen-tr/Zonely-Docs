@@ -1,0 +1,33 @@
+---
+title: "ZonelyCore: configurare și probleme de conectare"
+description: "ZonelyCore conectează conturile, magazinul și alte module active ale serverului Minecraft la panoul web Zonely."
+icon: "/images/doc-icons/ui-puzzle.svg"
+---
+
+ZonelyCore conectează conturile, magazinul și alte module active ale serverului Minecraft la panoul web Zonely.
+
+---
+
+## Cele mai frecvente probleme și soluții
+
+<AccordionGroup>
+  <Accordion title="ZonelyCore BungeeCord sau server proxy Velocity nu funcționează">
+
+Instalează fișierul JAR ZonelyCore în directorul `plugins/` al serverului de joc Spigot/Paper, nu pe proxy-ul BungeeCord sau Velocity. Repornește serverul de joc și verifică jurnalul de pornire.
+
+  </Accordion>
+
+  <Accordion title="ZonelyCore nu se poate conecta la baza de date a panoului">
+
+Verifică datele `database.mysql` din `plugins/ZonelyCore/config.yml` și accesul la baza de date. Pentru magazin, `web-token` trebuie să corespundă tokenului creat în panou pentru acel server de joc. Configurarea generală nu necesită `web-token`.
+
+  </Accordion>
+
+  <Accordion title="Meniurile din joc nu se deschid">
+
+Folosește `/store` pentru magazin, `/webprofile` pentru profil și `/zc` pentru ajutorul de administrare. Instalează ProtocolLib și PlaceholderAPI și activează modulul necesar în `config.yml`. Repornește serverul și verifică erorile de încărcare din consolă.
+
+  </Accordion>
+</AccordionGroup>
+
+[ZonelyCore · SpigotMC](https://www.spigotmc.org/resources/core-zonely-eklentisi-web-paneli-ma%C4%9Faza-hesap-g%C3%BCvenli%C4%9Fi-ve-turnuva-sistemleri.129652/)

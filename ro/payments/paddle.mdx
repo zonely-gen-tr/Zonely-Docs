@@ -1,0 +1,288 @@
+---
+title: "Paddle"
+description: "Conectați contul dvs. Paddle Billing; pregătiți produsul, fereastra de plată și setările webhook."
+icon: "/images/doc-icons/odemeler--paddle.png"
+---
+
+<img src="/images/payments/merchant-providers-20261028/paddle.png" alt="Paddle logo" width="56" height="56" style={{background: "#fff", borderRadius: "12px", padding: "6px"}} />
+
+[Furnizori de plăți](/ro/payments/overview)
+
+Verificați datele plăților și comisioanele în panoul furnizorului. Analizați separat obligațiile fiscale și de facturare.
+
+<Note>
+`transaction_checkout_not_enabled` Eroarea indică faptul că funcția Checkout în contul dvs. Paddle nu a fost încă deschisă. Verificați starea verificării contului din panoul Paddle și completați pașii live la bord.
+</Note>
+
+[Paddle](https://www.paddle.com/help/start/account-verification/what-is-account-verification): Disponibilitatea și plățile către comerciant depind de țările acceptate și de aprobarea contului de către furnizor. Înainte de lansare, verifică cerințele de verificare și condițiile contului.
+
+## Arii de înregistrare
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Cheie API** | Your live account `pdl_live_apikey_` Starting with the server API key. |
+| **ID-ul produsului** | Of the product `pro_` Starting ID. Price ID is not used. |
+| **Secretul webhook** | Paddle notification link `pdl_ntfset_` Secret key value starting with. |
+| **Token pentru client** | Your live account `live_` with the starting browser switch. |
+| **Mediu** | For actual collection **viu** Select. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-paddle-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBhZGRsZS1yby5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGFkZGxlLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkFQSSBLZXksIElELXVsIHByb2R1c3VsdWksIFdlYmhvb2sgU2VjcmV0LCBDbGllbnQtc2lkZSBUb2tlbiwgTWVkaXUiLCJsb2NhbGUiOiJybyIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjMxNiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjA5MTc3MjE1MTg5ODczNDE4LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC4yMjQ2ODM1NDQzMDM3OTc0NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjA5MTc3MjE1MTg5ODczNDE4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4yNjI2NTgyMjc4NDgxMDEzLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC4zOTU1Njk2MjAyNTMxNjQ1NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjI2MjY1ODIyNzg0ODEwMTMsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjQzMzU0NDMwMzc5NzQ2ODMzLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC41NjY0NTU2OTYyMDI1MzE3LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNDMzNTQ0MzAzNzk3NDY4MzMsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjYwNDQzMDM3OTc0NjgzNTQsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjczNzM0MTc3MjE1MTg5ODgsImNvbG9yIjoiI2ZiYmYyNCIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC42MDQ0MzAzNzk3NDY4MzU0LCJ0ZXh0IjoiNCIsImNvbG9yIjoiI2ZiYmYyNCIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC43NzUzMTY0NTU2OTYyMDI2LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC45MDgyMjc4NDgxMDEyNjU4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNzc1MzE2NDU1Njk2MjAyNiwidGV4dCI6IjUiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1wYWRkbGUucG5nIiwicm8iOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBhZGRsZS1yby5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-paddle-ro.png" alt="API Key, Product ID, Webhook Secret, Client-side Token, Environment" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Cheia API">ENTTER cheia pdl live apikey  din contul tău live.</Card>
+  <Card title="2. ID-ul produsului">ENTTER ID-ul incepand cu pro  al produsului.</Card>
+  <Card title="3. Secretul webhook">ENTTER Pdl ntfset  Valoarea cheie secretă a link-ului de notificare a vâslei.</Card>
+  <Card title="4. Token-ul client-side">Enter Token, începând cu live  al contului tău live.</Card>
+  <Card title="5. Mediu">Select Live pentru colectare reală.</Card>
+</CardGroup>
+
+<Note>
+Produsele, adresele de notificare și comutatoarele API de live (live) și mediile de testare de pe padele sunt complet independente unul de celălalt. Deoarece toate etapele sunt completate în panoul de management live Paddle pentru a face colecție reală și sunt în Zonely panou **viu** asigurați-vă că mediul este selectat.
+</Note>
+
+## 1. Defineşte legătura implicită de plată (legătura de plată în caz de defecţiune)
+
+Identificați numele de domeniu implicit pentru a se potrivi fereastra de plată Paddle cu site-ul dumneavoastră:
+
+1. Din meniul din stânga al padelei **Checkout** deschide antetul **Configurare verificare** la pagina.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-01a-checkout-config-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDFhLWNoZWNrb3V0LWNvbmZpZy1yby5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wMS1jaGVja291dC1saW5rLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkNoZWNrb3V0IOKGkiBNZW5pdSBkZSBjb25maWd1cmFyZSBDaGVja291dCIsImxvY2FsZSI6InJvIiwibGF5b3V0Ijp7IndpZHRoIjozMDgsImhlaWdodCI6MjEzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyNjAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuMTIsIngyIjowLjk2LCJ5MiI6MC44OCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC4xMiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDFhLWNoZWNrb3V0LWNvbmZpZy5wbmciLCJybyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wMWEtY2hlY2tvdXQtY29uZmlnLXJvLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-01a-checkout-config-ro.png" alt="Checkout → Checkout configuration Menu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Configurația de verificare">OPEN Pagina de configurare Checkout din meniul din stânga.</Card>
+</CardGroup>
+
+2. **Configurări** Situat pe fila **Link de plată implicit** introduceți adresa site-ului dvs. de notificare **Salvează** Salvează cu:
+   ```txt
+   https://siteniz.com/process/paddle
+   ```
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-01b-default-payment-link-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDFiLWRlZmF1bHQtcGF5bWVudC1saW5rLXJvLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTAxLWNoZWNrb3V0LWxpbmstc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTGluayBkZSBwbGF0xIMgaW1wbGljaXQgKGh0dHBzOi8vc2l0ZW5pei5jb20vcHJvY2Vzcy9wYWRkbGUpIMiZaSBidXRvbnVsIFNhbHZhcmUiLCJsb2NhbGUiOiJybyIsImxheW91dCI6eyJ3aWR0aCI6NDgzLCJoZWlnaHQiOjE0MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NDM1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAyLCJ5IjowLjE4LCJ4MiI6MC45OCwieTIiOjAuODIsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTgsInkiOjAuMTgsInRleHQiOiIxIiwiY29sb3IiOiIjMTBiOTgxIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTAxYi1kZWZhdWx0LXBheW1lbnQtbGluay5wbmciLCJybyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wMWItZGVmYXVsdC1wYXltZW50LWxpbmstcm8ucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-01b-default-payment-link-ro.png" alt="Default payment link (https://siteniz.com/process/paddle) and Save Button" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Link de plată implicit">`https://siteniz.com/process/paddle` Salvează adresa.</Card>
+</CardGroup>
+
+## 2. Live API Key and Client-side Token Receding
+
+Pregătiți-vă valorile cheie și token pentru a comunica cu site-urile dumneavoastră Paddle API și deschide fereastra de plată:
+
+1. Sub meniul din stânga al padelei **Configurări** deschideți și deschideți partea **DEVELOPER TOOLS** Din **Imprimantă** Faceți clic pe filă.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-02-authentication-menu-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDItYXV0aGVudGljYXRpb24tbWVudS1yby5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wMi1hdXRoZW50aWNhdGlvbi1tZW51LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkRFVkVMT1BFUiBUT09MUyDihpIgTWVuaXUgZGUgYXV0ZW50aWZpY2FyZSIsImxvY2FsZSI6InJvIiwibGF5b3V0Ijp7IndpZHRoIjozMTAsImhlaWdodCI6MTUzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyNjIsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuNDgsIngyIjowLjk2LCJ5MiI6MC44OCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC40OCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDItYXV0aGVudGljYXRpb24tbWVudS5wbmciLCJybyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wMi1hdXRoZW50aWNhdGlvbi1tZW51LXJvLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-02-authentication-menu-ro.png" alt="DEVELOPER TOOLS → Authentication Menu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Autentificare">Switch to Developer Tools → Pagina de autentificare sub Setări.</Card>
+</CardGroup>
+
+2. Rânduri pe pagina **Noua cheie API** Faceți clic pe buton.
+3. Dă-mi cheia ta în forma pop-up (de exemplu, `Zonely`).
+4. **Expiră la** pentru a păstra cheia activă în câmpul **Nu cheltui niciodată** Selectaţi opţiunea.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-03-new-api-key-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDMtbmV3LWFwaS1rZXktcm8ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDMtbmV3LWFwaS1rZXktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTnVtZSAoWm9uZWx5KSwgZXhwaXLEgyBsYSAoTmV2ZXIgRXhwaXJlcykiLCJsb2NhbGUiOiJybyIsImxheW91dCI6eyJ3aWR0aCI6NjQzLCJoZWlnaHQiOjM5MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NTk1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjA4LCJ4MiI6MC45NiwieTIiOjAuMzIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuMDgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuNzQsIngyIjowLjk2LCJ5MiI6MC45NSwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC43NCwidGV4dCI6IjIiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDMtbmV3LWFwaS1rZXkucG5nIiwicm8iOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDMtbmV3LWFwaS1rZXktcm8ucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-03-new-api-key-ro.png" alt="Name (Zonely), Expires at (Never Expires)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Numele cheie">Dă-ţi numele cheie. Zonely.</Card>
+  <Card title="2. Niciodată cheltuieli">Select Nu expiră niciodată pentru valabilitatea dvs. fără timp.</Card>
+</CardGroup>
+
+5. **Etichete** în secțiunea **Toate** Găsiți grupul. Pentru a face site-ul dvs. pentru a începe plata și verifica comenzile **Citiţi mai mult** și **AaUppercase** Verificați atât permisiunile și salvați comutatorul.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-04-permissions-all-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDQtcGVybWlzc2lvbnMtYWxsLXJvLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA0LXBlcm1pc3Npb25zLWFsbC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJQZXJtaXNpdW5pICh0b8WjaSksIEF1dG9yaSAoQ2l0ZcWfdGUgxZ9pIHNjcmllKSIsImxvY2FsZSI6InJvIiwibGF5b3V0Ijp7IndpZHRoIjo2MjgsImhlaWdodCI6MTQ4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1ODAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDIsInkiOjAuMzUsIngyIjowLjI4LCJ5MiI6MC44NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yOCwieSI6MC4zNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJyZWN0IiwieCI6MC42NCwieSI6MC4zNSwieDIiOjAuOTgsInkyIjowLjg1LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4LCJ5IjowLjM1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wNC1wZXJtaXNzaW9ucy1hbGwucG5nIiwicm8iOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDQtcGVybWlzc2lvbnMtYWxsLXJvLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-04-permissions-all-ro.png" alt="Permissions (All), Authors (Read and write)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Grup de autorizare: Toate">Select toate liniile de autorizare.</Card>
+  <Card title="2. Citiți și scrieți">Read și de a salva două dintre boxele de scris prin marcare.</Card>
+</CardGroup>
+
+6. Live API cheie de la fereastră la afișare (`pdl_live_apikey_...`) Copiați și copiați-l în panoul de management Zonely **Cheie API** Lipește-l în domeniu.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-05-copy-api-key-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDUtY29weS1hcGkta2V5LXJvLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA1LWNvcHktYXBpLWtleS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJDb3BpZXJlIExpdmUgQVBJIEtleSAocGRsIGxpdmUgYXBpa2V5IC4uLikiLCJsb2NhbGUiOiJybyIsImxheW91dCI6eyJ3aWR0aCI6MTA0MiwiaGVpZ2h0IjoxNzgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjk5NCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMSwieSI6MC4yNSwieDIiOjAuOTksInkyIjowLjg1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk5LCJ5IjowLjI1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wNS1jb3B5LWFwaS1rZXkucG5nIiwicm8iOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDUtY29weS1hcGkta2V5LXJvLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-05-copy-api-key-ro.png" alt="Copy Live API Key (pdl_live_apikey_...)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. API cheie copie">`pdl_live_apikey_` Lipește panoul prin copierea cheii începând cu.</Card>
+</CardGroup>
+
+7. **Imprimantă** pagina din filele de top **Alte instrumente de capitaluri proprii** Faceți clic pe fila.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-06-client-side-token-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDYtY2xpZW50LXNpZGUtdG9rZW4tcm8ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDYtY2xpZW50LXNpZGUtdG9rZW4tc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiRmlsYSBqZXRvYW5lbG9yIHBlbnRydSBjbGllbsibaSIsImxvY2FsZSI6InJvIiwibGF5b3V0Ijp7IndpZHRoIjozNjgsImhlaWdodCI6MTI4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjozMjAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMzgsInkiOjAuMzgsIngyIjowLjgyLCJ5MiI6MC44MiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44MiwieSI6MC4zOCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDYtY2xpZW50LXNpZGUtdG9rZW4ucG5nIiwicm8iOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDYtY2xpZW50LXNpZGUtdG9rZW4tcm8ucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-06-client-side-token-ro.png" alt="Client-side tokens Tab" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Jetoane de client-side">De la filele superioare la zona jetoane client-side.</Card>
+</CardGroup>
+
+8. Trei puncte în dreapta jetonului activ din listă (`...`) deschis şi deschis meniu **Copiază jetonul** Faceţi clic pe buton. Copiaţi `live_` Începeţi browser cheie cu Zonely în panoul de management **Token pentru client** Lipeşte-l în domeniu.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-06b-copy-token-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDZiLWNvcHktdG9rZW4tcm8ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDYtY2xpZW50LXNpZGUtdG9rZW4tc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQ29waWF6xIMgamV0b251bCDDrm4gZGlyZWN0IGN1IG9wyJtpdW5lYSBkZSBjb3BpZXJlIGEgamV0b251bHVpIiwibG9jYWxlIjoicm8iLCJsYXlvdXQiOnsid2lkdGgiOjI5OCwiaGVpZ2h0IjoxOTgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjI1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4yLCJ5IjowLjI3LCJ4MiI6MC44LCJ5MiI6MC45LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjgsInkiOjAuMjcsInRleHQiOiIxIiwiY29sb3IiOiIjMTBiOTgxIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA2Yi1jb3B5LXRva2VuLnBuZyIsInJvIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA2Yi1jb3B5LXRva2VuLXJvLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-06b-copy-token-ro.png" alt="Copy Live Token with Copy token Option" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Copiază jetonul">Copy jetonul live cu opțiunea jeton copie din meniu trei puncte.</Card>
+</CardGroup>
+
+## 3. Crearea de produse și de vânzare valoare de identificare a produsului
+
+Ar trebui creat un produs pentru a începe plata în infrastructura Paddle și ID-ul acestui produs (**ID-ul produsului**) ar trebui să fie luate:
+
+1. Meniu stânga **Catalog** Sub antetul **Acasã** Faceți clic pe filă.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-07-catalog-products-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDctY2F0YWxvZy1wcm9kdWN0cy1yby5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wNy1jYXRhbG9nLXByb2R1Y3RzLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkNhdGFsb2cgTWVuaXUgyJlpIHByb2R1c2UgVGFiIiwibG9jYWxlIjoicm8iLCJsYXlvdXQiOnsid2lkdGgiOjMwMSwiaGVpZ2h0IjoyMzQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjI1MywiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4xNiwieSI6MC40MiwieDIiOjAuNjksInkyIjowLjU0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjY5LCJ5IjowLjQyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wNy1jYXRhbG9nLXByb2R1Y3RzLnBuZyIsInJvIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA3LWNhdGFsb2ctcHJvZHVjdHMtcm8ucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-07-catalog-products-ro.png" alt="Catalog Menu and Products Tab" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Meniul produselor">Du-te la Catalog → Pagina Produse din meniul din stânga.</Card>
+</CardGroup>
+
+2. Chiar în colţul superior **+ Produs nou** Faceţi clic pe buton.
+3. Completați informațiile despre produs în formularul pop-up:
+   - **Denumirea produsului:** Introduceți denumirea produsului (de exemplu `Kredi`).
+   - **Categoria de impozitare:** Pentru produse digitale `Standard digital goods` Selectaţi categoria.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-08-new-product-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDgtbmV3LXByb2R1Y3Qtcm8ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDgtbmV3LXByb2R1Y3Qtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiRGVudW1pcmVhIHByb2R1c3VsdWkgKEtyZWRpKSwgY2F0ZWdvcmlhIGRlIGltcG96aXRhcmUgKGJ1bnVyaSBkaWdpdGFsZSBzdGFuZGFyZCkiLCJsb2NhbGUiOiJybyIsImxheW91dCI6eyJ3aWR0aCI6NjU4LCJoZWlnaHQiOjM2OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjEwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAyLCJ5IjowLjA5LCJ4MiI6MC45OCwieTIiOjAuMzUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTgsInkiOjAuMDksInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDIsInkiOjAuNjksIngyIjowLjk4LCJ5MiI6MC45NSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45OCwieSI6MC42OSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDgtbmV3LXByb2R1Y3QucG5nIiwicm8iOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDgtbmV3LXByb2R1Y3Qtcm8ucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-08-new-product-ro.png" alt="Product name (Kredi), Tax category (Standard digital goods)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Denumirea produsului">Numele produsului `Kredi` Introduceți-l ca</Card>
+  <Card title="2. Categoria de impozitare">`Standard digital goods` Selectează categoria.</Card>
+</CardGroup>
+
+4. **Salvează** Salvați produsul apăsând butonul.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-08b-save-product-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDhiLXNhdmUtcHJvZHVjdC1yby5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wOC1uZXctcHJvZHVjdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTYWx2ZWF6xIMgYnV0b251bCBwZW50cnUgYSBzYWx2YSBwcm9kdXN1bCIsImxvY2FsZSI6InJvIiwibGF5b3V0Ijp7IndpZHRoIjoyMzMsImhlaWdodCI6MTU4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxODUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMzIsInkiOjAuMjcsIngyIjowLjkyLCJ5MiI6MC45MSwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MiwieSI6MC4yNywidGV4dCI6IjEiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDhiLXNhdmUtcHJvZHVjdC5wbmciLCJybyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wOGItc2F2ZS1wcm9kdWN0LXJvLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-08b-save-product-ro.png" alt="Save Button to Save Your Product" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Salvează">Click butonul Salvare pentru a salva produsul.</Card>
+</CardGroup>
+
+5. Situat în pagina de detaliu a produsului creat `pro_` Start cu **ID-ul produsului** valoarea copiei și copiați valoarea în Zonely panou de management **ID-ul produsului** Paste în cutie.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-09-product-id-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDktcHJvZHVjdC1pZC1yby5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wOS1wcm9kdWN0LWlkLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IklELXVsIHByb2R1c3VsdWkgKHBybyAuLi4pIENvcGllcmUiLCJsb2NhbGUiOiJybyIsImxheW91dCI6eyJ3aWR0aCI6Mzc4LCJoZWlnaHQiOjE0MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MzMwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA3LCJ5IjowLjQyLCJ4MiI6MC44NywieTIiOjAuODQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuODcsInkiOjAuNDIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA5LXByb2R1Y3QtaWQucG5nIiwicm8iOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDktcHJvZHVjdC1pZC1yby5wbmcifX0= */}
+<img src="/images/panel/paddle-20261028/paddle-09-product-id-ro.png" alt="Product ID (pro_...) Copy" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Copie de identificare produs">`pro_` Copiați ID-ul produsului începând cu.</Card>
+</CardGroup>
+
+## 4. Configurați notificări Webhook
+
+Deschideți înregistrarea webhook pe panoul Paddle pentru a transfera imediat plăți pe site-ul dumneavoastră:
+
+1. Situat în meniul din stânga a padelei **Noutăţi** Sub antetul **Noutăţi** Faceți clic pe filă.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-10-notifications-menu-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTAtbm90aWZpY2F0aW9ucy1tZW51LXJvLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTEwLW5vdGlmaWNhdGlvbnMtbWVudS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJGaWxhIGRlIG1lbml1cmkgZXZlbmltZW50ZSDImWkgbm90aWZpY8SDcmkiLCJsb2NhbGUiOiJybyIsImxheW91dCI6eyJ3aWR0aCI6Mjg5LCJoZWlnaHQiOjIyMywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjQxLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjE1LCJ5IjowLjQyLCJ4MiI6MC43OSwieTIiOjAuNTUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzksInkiOjAuNDIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTEwLW5vdGlmaWNhdGlvbnMtbWVudS5wbmciLCJybyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMC1ub3RpZmljYXRpb25zLW1lbnUtcm8ucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-10-notifications-menu-ro.png" alt="Events Menu and Notifications Tab" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Notificări">OPEN Notifications tab din meniul Evenimente.</Card>
+</CardGroup>
+
+2. Pe pagina care deschide **Destinaţie nouă** Faceți clic pe buton.
+3. Completaţi setările de notificare:
+   - **Tipul notificării:** **webhookComment** Verificați opțiunea.
+   - **URL:** Introduceți adresa site-ului dvs. de notificare:
+     ```txt
+     https://siteniz.com/process/paddle
+     ```
+   - **Descriere:** Scrie o descriere pentru acest gol (ex.... `Server`).
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-11-new-destination-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTEtbmV3LWRlc3RpbmF0aW9uLXJvLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTExLW5ldy1kZXN0aW5hdGlvbi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUaXB1bCBub3RpZmljxINyaWkgKFdlYmhvb2spLCBwdW5jdHVsIGZpbmFsIFVSTCAoaHR0cHM6Ly9zaXRlbml6LmNvbS9wcm9jZXNzL3BhZGRsZSksIERlc2NyaWVyZSIsImxvY2FsZSI6InJvIiwibGF5b3V0Ijp7IndpZHRoIjo2MzMsImhlaWdodCI6NDg4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1ODUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDMsInkiOjAuMDgsIngyIjowLjk1LCJ5MiI6MC4xOSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NSwieSI6MC4wOCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMywieSI6MC41NywieDIiOjAuOTUsInkyIjowLjY5LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1LCJ5IjowLjU3LCJ0ZXh0IjoiMiIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzLCJ5IjowLjgyLCJ4MiI6MC45NSwieTIiOjAuOTQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTUsInkiOjAuODIsInRleHQiOiIzIiwiY29sb3IiOiIjYTc4YmZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTExLW5ldy1kZXN0aW5hdGlvbi5wbmciLCJybyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMS1uZXctZGVzdGluYXRpb24tcm8ucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-11-new-destination-ro.png" alt="Notification type (Webhook), Endpoint URL (https://siteniz.com/process/paddle), Description" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={3}>
+  <Card title="1. Tip notificare">Vers Opţiunea Webhook.</Card>
+  <Card title="2. URL- ul punct final">`https://siteniz.com/process/paddle` tip adresa.</Card>
+  <Card title="3. Descriere">ENTTER o descriere pentru serverul tau.</Card>
+</CardGroup>
+
+4. **Tipul de utilizare** meniu **platforma** Select.
+5. **Noutăţi** Pentru a vă asigura că site-ul dvs. este completat și captura complet mișcările contului **Toate** Verificați caseta și salvați golul.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-12-events-all-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTItZXZlbnRzLWFsbC1yby5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMi1ldmVudHMtYWxsLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlRpcHVsIGRlIHV0aWxpemFyZSAoUGxhdGZvcm0pLCBFdmVuaW1lbnRlIChUb2F0ZSkiLCJsb2NhbGUiOiJybyIsImxheW91dCI6eyJ3aWR0aCI6NjI4LCJoZWlnaHQiOjI2OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NTgwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjE2LCJ4MiI6MC45NSwieTIiOjAuMzgsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTUsInkiOjAuMTYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuNywieDIiOjAuOTYsInkyIjowLjkyLCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjcsInRleHQiOiIyIiwiY29sb3IiOiIjMTBiOTgxIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTEyLWV2ZW50cy1hbGwucG5nIiwicm8iOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTItZXZlbnRzLWFsbC1yby5wbmcifX0= */}
+<img src="/images/panel/paddle-20261028/paddle-12-events-all-ro.png" alt="Usage type (Platform), Events (All)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Tipul de utilizare">Opțiunea Platforma Select.</Card>
+  <Card title="2. Toate">Verificați toată caseta pentru a obține toate evenimentele de notificare.</Card>
+</CardGroup>
+
+6. Faceți clic pe webhook țintă creat **Noutăţi** Introduceți opțiunea.
+7. În fereastra care deschide `pdl_ntfset_` Începe cu **Cheie secretă** copie valoare şi copiaţi valoarea în Zonely panou de management **Secretul webhook** Paste în cutie.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-13-secret-key-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTMtc2VjcmV0LWtleS1yby5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMy1zZWNyZXQta2V5LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkNoZWllIHNlY3JldMSDIChwZGwgbnRmc2V0IC4uLikiLCJsb2NhbGUiOiJybyIsImxheW91dCI6eyJ3aWR0aCI6NjM4LCJoZWlnaHQiOjEyMywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NTkwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzLCJ5IjowLjI5LCJ4MiI6MC45NywieTIiOjAuNzcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcsInkiOjAuMjksInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTEzLXNlY3JldC1rZXkucG5nIiwicm8iOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTMtc2VjcmV0LWtleS1yby5wbmcifX0= */}
+<img src="/images/panel/paddle-20261028/paddle-13-secret-key-ro.png" alt="Secret key (pdl_ntfset_...)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Cheia secretă">`pdl_ntfset_` Lipește câmpul secret Webhook prin copierea cheii începând cu.</Card>
+</CardGroup>
+
+## Conectați anunțul de plată
+
+Recordul de plată **Editare** cu deschis și **Apelare URL** Copiați toată adresa. Actualizați zona URL a linkului de notificare creat în Paddle cu această adresă completă. Link **Cheie secretă** valoare în Zonely **Secretul webhook** trebuie să fie înregistrată în domeniu.
+
+<Tip>
+**Cheie API** cu **Token pentru client** diferit. Nu scrieți server API cheie pentru câmpul cheie browser. Panou de management **Conexiune de încercare** Butonul verifică produsul și API acces.
+</Tip>
+
+Acest link este pentru o singura colectare. Suma de plata este pregatita conform comenzii si taxei incluse. Plăti finalizate **Depozitare → Plăți** Urmați secțiunea.
+
+[Payments](/ro/guides/payments)

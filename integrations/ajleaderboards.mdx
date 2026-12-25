@@ -1,0 +1,100 @@
+---
+title: "ajLeaderboards"
+description: "Minecraft ajLeaderboards veritabanını bağlayın; sezon sıralamalarını ve isteğe bağlı Sezon Biletini yapılandırın."
+icon: "/images/doc-icons/baglantilar--ajleaderboards.svg"
+---
+
+ajLeaderboards, Minecraft sunucunuzdaki PlaceholderAPI verilerini (öldürme, bakiye, ada seviyesi veya özel etkinlik puanları) toplayıp MySQL veritabanına kaydeden bir sıralama eklentisidir.
+
+Bu rehberde ajLeaderboards veritabanının Zonely paneline nasıl bağlanacağını, canlı sezon sıralamalarının nasıl oluşturulacağını ve isteğe bağlı olarak **Sezon Bileti** ilerlemesine nasıl dönüştürüleceğini bulabilirsiniz.
+
+## Eklentiyi kurun ve sıralama ekleyin
+
+Sunucunuza [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) ve [ajLeaderboards](https://www.spigotmc.org/resources/ajleaderboards.85548/) eklentilerini kurun.
+
+Sıralamaya dahil etmek istediğiniz istatistiği belirleyin ve oyun içinden veya sunucu konsolundan sıralamayı ekleyin:
+
+<div className="zn-developer-code">
+
+```bash title="Sunucu konsolu"
+# Oyuncu öldürme sıralaması ekleme örneği:
+ajlb add kills %statistic_player_kills%
+
+# Bakiye veya özel puan sıralaması ekleme örneği:
+ajlb add points %playerpoints_points%
+```
+
+</div>
+
+Sıralama eklendikten sonra eklenti verileri toplamaya başlar.
+
+## MySQL ayarlarını yapılandırın
+
+Web panelinin sıralamaları okuyabilmesi için ajLeaderboards verilerini MySQL'e kaydetmelidir. Sunucuyu durdurun ve **plugins/ajLeaderboards/config.yml** dosyasını açın.
+
+Zonely panelinde **Ayarlar → Veritabanı** bölümünden veritabanı bağlantı bilgilerinizi alarak yapılandırmayı güncelleyin:
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/ajLeaderboards/config.yml"
+mysql:
+  enabled: true
+  host: 'VERITABANI_ADRESI'
+  port: 3306
+  database: 'VERITABANI_ADI'
+  username: 'VERITABANI_KULLANICISI'
+  password: 'VERITABANI_SIFRESI'
+  table_prefix: 'ajlb_'
+  update_interval: 60
+```
+
+</div>
+
+**table_prefix**, tabloların karışmaması için `ajlb_` olarak belirlenir. **update_interval** ise verilerin kaç saniyede bir veritabanına aktarılacağını belirler (önerilen: 60 saniye). Dosyayı kaydedin ve sunucuyu yeniden başlatın.
+
+## Sezon veri bağlantısını kurun
+
+Yönetim panelinde **Çeşitli → Sezonlar** bölümünü açın. Yeni sezon oluşturmak için **Sezon Ekle** düğmesine basın veya mevcut bir sezonu düzenleyin.
+
+**Veri Bağlantısı** sekmesinde ajLeaderboards MySQL tablosunu ve gerekli sütunları eşleştirin:
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/s02-veri-baglantisi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDItdmVyaS1iYWdsYW50aXNpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvczAyLXZlcmktYmFnbGFudGlzaS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNeVNRTCBUYWJsb3N1LCBLdWxsYW7EsWPEsSB2ZSBzxLFyYWxhbWEiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6ODc3LCJoZWlnaHQiOjQ5NywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6ODI5LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0NTYxMDAzNDIwNzUyNTY2LCJ5IjowLjM3MDIyMTMyNzk2NzgwNjgsIngyIjowLjk1NDM4OTk2NTc5MjQ3NDQsInkyIjowLjUyNTE1MDkwNTQzMjU5NTYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY2OTMyNzI1MTk5NTQzOSwieSI6MC4zNzAyMjEzMjc5Njc4MDY4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzE5MjcwMjM5NDUyNjc5NiwieSI6MC41NzM0NDA2NDM4NjMxNzkxLCJ4MiI6MC45NjgwNzI5NzYwNTQ3MzIxLCJ5MiI6MC43MjgzNzAyMjEzMjc5Njc4LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4MDYxNTczNTQ2MTgwMTYsInkiOjAuNTczNDQwNjQzODYzMTc5MSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/participation-seasons-guide-20261025/s02-veri-baglantisi.png" alt="MySQL Tablosu, Kullanıcı ve sıralama" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. MySQL Tablosu">ajLeaderboards tarafından oluşturulan sıralama tablosunu seçin.</Card>
+  <Card title="2. Kullanıcı ve sıralama">Kullanıcı adı sütununu ve sıralama puanını eşleştirin.</Card>
+</CardGroup>
+
+| Panel Alanı | Karşılığı |
+| --- | --- |
+| MySQL Tablosu | ajLeaderboards tablosu (örneğin `ajlb_data` veya `ajlb_kills`). |
+| Kullanıcı Adı Sütunu | Oyuncunun adını tutan sütun (`player` veya `player_name`). |
+| Sıralama Sütunu | Sıralamayı belirleyen sayısal puan sütunu (`value` veya `score`). |
+| Tarih Sütunu | Eklenti anlık toplam tutuyorsa `Kullanılmasın` seçin. |
+
+Kullanıcı adlarının sitedeki kullanıcı hesaplarıyla eşleştiğinden emin olun.
+
+## İsteğe bağlı: Sezon Bileti yapılandırması
+
+Sezon Bileti (Season Pass), oyuncuların ajLeaderboards üzerinden kazandığı puanlarla seviye atlayıp ödül alabildiği isteğe bağlı bir özelliktir. Yalnızca sıralama listesi göstermek istiyorsanız bu adımı atlayabilirsiniz.
+
+Sezon Bileti'ni etkinleştirmek için:
+
+1. Sezon düzenleme ekranında **Sezon Bileti** sekmesini açın.
+2. **Sezon Biletini Etkinleştir** seçeneğini açık konuma getirin.
+3. **İlerleme İstatistiği** olarak ajLeaderboards'tan bağladığınız sıralama sütununu seçin.
+4. **Seviye Ekle** düğmesiyle puan hedeflerini (örneğin 50, 100, 250 puan) ve kazanılacak ödülleri (kredi, kasa anahtarı veya sunucu teslimat komutları) tanımlayın.
+
+Oyuncular Minecraft'ta ajLeaderboards tarafından takip edilen eylemleri gerçekleştirdikçe puanları artar, sitedeki Sezon Bileti çubukları dolar ve hak ettikleri ödülleri kullanıcı profilinden teslim alabilirler.
+
+## Kontrol ve sorun giderme
+
+- **Puanlar güncellenmiyor:** `config.yml` içindeki `update_interval` süresini ve MySQL bağlantı durumunu kontrol edin. Eklentinin veritabanına yazma yetkisi olmalıdır.
+- **Kullanıcı bulunamadı:** Sunucunuzda AuthMe veya nLogin kullanılıyorsa, oyundaki kullanıcı adı ile sitedeki hesap adının birebir eşleştiğinden emin olun.
+- **Sıralama boş görünüyor:** `ajlb_` tablolarında veri olup olmadığını kontrol edin; oyuncular sunucuya girip istatistik oluşturana kadar tablo boş kalabilir.
+
+[Sezon rehberi](/guides/seasons) · [Sezon Bileti ayarları](/guides/season-tickets) · [Veritabanı yönetimi](/guides/database) · [Bağlantılar ve araçlar](/integrations/overview)

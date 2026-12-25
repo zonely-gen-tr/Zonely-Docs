@@ -1,0 +1,219 @@
+---
+title: "Cloudflare"
+description: "Connect Cloudflare cont; utilizaţi numele de domeniu, Turnstile, DNS, cache şi instrumente de securitate."
+icon: "/images/doc-icons/rehberler--cloudflare.svg"
+---
+
+**Configurări → Cloudflare** deschide ecranul. Odată ce ați susținut contul dvs., puteți utiliza rezumatul traficului și instrumentele de management din file pe același ecran.
+
+## Match Account
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-01-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAxLXJvLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJDdSBDbG91ZGZsYXJlLCBjb25lY3RhyJtpIHBhyJlpaSIsImxvY2FsZSI6InJvIiwibGF5b3V0Ijp7IndpZHRoIjoxMDk4LCJoZWlnaHQiOjMxMCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTA1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4zNjMzODc5NzgxNDIwNzY1LCJ5IjowLjU3NzQxOTM1NDgzODcwOTcsIngyIjowLjUwNjM3NTIyNzY4NjcwMywieTIiOjAuNywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC41MTU0ODI2OTU4MTA1NjQ2LCJ5IjowLjU3NzQxOTM1NDgzODcwOTcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjUxNTQ4MjY5NTgxMDU2NDYsInkiOjAuNTc3NDE5MzU0ODM4NzA5NywieDIiOjAuNjM2NjEyMDIxODU3OTIzNSwieTIiOjAuNywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC42NDU3MTk0ODk5ODE3ODUxLCJ5IjowLjU3NzQxOTM1NDgzODcwOTcsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDEucG5nIiwicm8iOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAxLXJvLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-01-ro.png" alt="With Cloudflare, connect steps" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Potrivire cu Cloudflare">Cloudflare deschide fereastra de creare a codului de autorizare.</Card>
+  <Card title="2. Etapele conexiunii">Cum se creează și se introduce panoul.</Card>
+</CardGroup>
+
+**Pereche cu Cloudflare** Apăsați butonul. În fereastra pop-up Cloudflare, logați-vă în contul dvs. și finalizați pașii de creare a jetoanelor. Butonul **Cum să se conecteze?** deschide expresia de instalare scurt pe panou.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-02-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAyLXJvLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJQZXJtaXNpdW5pIGNvbXBsZXRlIiwibG9jYWxlIjoicm8iLCJsYXlvdXQiOnsid2lkdGgiOjEwNDgsImhlaWdodCI6Mzc0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0Mzg5MzEyOTc3MDk5MjM2LCJ5IjowLjE4NzE2NTc3NTQwMTA2OTUyLCJ4MiI6MC45NTYxMDY4NzAyMjkwMDc2LCJ5MiI6MC43NzI3MjcyNzI3MjcyNzI3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2NTY0ODg1NDk2MTgzMjEsInkiOjAuMTg3MTY1Nzc1NDAxMDY5NTIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDIucG5nIiwicm8iOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAyLXJvLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-02-ro.png" alt="Complete permissions" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Permisiuni complete">Create cod pe Cloudflare, apoi introduce codul de link Zonely.</Card>
+</CardGroup>
+
+Verificați permisiunile și accesul jetoanelor în Cloudflare. Copiați codul creat și reveniți la Zonely. După ce vă conectați la contul dvs., trebuie să introduceți panoul de cod.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-03-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAzLXJvLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJDb2QgY29uZXhpdW5lLCBDb21wbGV0YcibaSBtZWNpdWwiLCJsb2NhbGUiOiJybyIsImxheW91dCI6eyJ3aWR0aCI6OTQ4LCJoZWlnaHQiOjI0MSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6OTAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0ODUyMzIwNjc1MTA1NDg1LCJ5IjowLjQwMjQ4OTYyNjU1NjAxNjYsIngyIjowLjg3MjM2Mjg2OTE5ODMxMjIsInkyIjowLjU4NTA2MjI0MDY2MzkwMDQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuODgyOTExMzkyNDA1MDYzMywieSI6MC40MDI0ODk2MjY1NTYwMTY2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC44OTEzNTAyMTA5NzA0NjQyLCJ5IjowLjU4NTA2MjI0MDY2MzkwMDQsIngyIjowLjk1MTQ3Njc5MzI0ODk0NTIsInkyIjowLjc0MjczODU4OTIxMTYxODMsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYyMDI1MzE2NDU1Njk2MiwieSI6MC41ODUwNjIyNDA2NjM5MDA0LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAzLnBuZyIsInJvIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMy1yby5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-03-ro.png" alt="Connection code, Complete the Match" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Cod conexiune">Paste jetonul API creat în Cloudflare.</Card>
+  <Card title="2. Completați meciul">Numele de domeniu atunci când codul este verificat deschide zona de lucru.</Card>
+</CardGroup>
+
+API token **Cod conexiune** lipici și lipiți-l în câmpul **Potrivire** Apăsați butonul. Cod este afișat ascuns; puteți verifica cu butonul de afișare. Verificați dacă numele domeniului corect este deschis pe partea de sus a completării conexiunii. Dacă nu ați găsit domeniul, verificați starea accesului jetonului și contul legat al numelui domeniului site-ului.
+
+## Citeste imaginea de ansamblu
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-04-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA0LXJvLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUYWJ1cmksIHJlenVtYXQgYWwgdHJhZmljdWx1aSIsImxvY2FsZSI6InJvIiwibGF5b3V0Ijp7IndpZHRoIjoxMjk4LCJoZWlnaHQiOjgzMCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTI1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzU0MzkxMzcxMzQwNTIzOSwieSI6MC4xNDA5NjM4NTU0MjE2ODY3NCwieDIiOjAuOTY0NTYwODYyODY1OTQ3NywieTIiOjAuMTkwMzYxNDQ1NzgzMTMyNTIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcyMjY1MDIzMTEyNDgwOCwieSI6MC4xNDA5NjM4NTU0MjE2ODY3NCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM1NDM5MTM3MTM0MDUyMzksInkiOjAuNTkwMzYxNDQ1NzgzMTMyNSwieDIiOjAuOTY0NTYwODYyODY1OTQ3NywieTIiOjAuODMxMzI1MzAxMjA0ODE5MywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzIyNjUwMjMxMTI0ODA4LCJ5IjowLjU5MDM2MTQ0NTc4MzEzMjUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDQucG5nIiwicm8iOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA0LXJvLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-04-ro.png" alt="Tabs, Traffic summary" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Taburi">Sumary, Turnstile, Games, DNS, cache și instrumente de securitate aici.</Card>
+  <Card title="2. Sinteza traficului">Read the user, bot, request, blocking and data transfer together.</Card>
+</CardGroup>
+
+**Generalități** Pe fila există un scor de sănătate, distribuția utilizatorilor/botului, scorul de securitate, cereri, blocare și transfer de date. **Reîmprospătează** Recurge datele contului legat. Estimarea numărului de utilizatori în mod individual, cu cerere totală.
+
+Informaţiile de aşteptare pe cardul de analiză pot indica faptul că nu sunt încă primite date. Subsecţiunea **server de nume** indică numele de domeniu atribuit serverelor; trebuie să vă schimbaţi numele de domeniu în compania dumneavoastră.
+
+## Enter turntile switchs
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-05-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA1LXJvLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJDaGVpZSBzaXRlLXVsLCBjaGVpZSBzZWNyZXTEgyIsImxvY2FsZSI6InJvIiwibGF5b3V0Ijp7IndpZHRoIjoxMTk4LCJoZWlnaHQiOjQzMiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTE1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNTA5MTgxOTY5OTQ5OTE2NSwieSI6MC41NDM5ODE0ODE0ODE0ODE0LCJ4MiI6MC40OTQ5OTE2NTI3NTQ1OTEsInkyIjowLjYzMTk0NDQ0NDQ0NDQ0NDQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNTAzMzM4ODk4MTYzNjA2LCJ5IjowLjU0Mzk4MTQ4MTQ4MTQ4MTQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjUwNTAwODM0NzI0NTQwOSwieSI6MC41NDM5ODE0ODE0ODE0ODE0LCJ4MiI6MC45NDkwODE4MDMwMDUwMDgzLCJ5MiI6MC42MzE5NDQ0NDQ0NDQ0NDQ0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1NzQyOTA0ODQxNDAyMzMsInkiOjAuNTQzOTgxNDgxNDgxNDgxNCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNS5wbmciLCJybyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDUtcm8ucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-05-ro.png" alt="Site Key, Secret Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Cheia site-ului">ENTTER cheia site-ului dvs. Cloudflare Aplicație turnstile Turnstile.</Card>
+  <Card title="2. Cheia secretă">ENTER cheia ascunsă a aceleiași aplicații și activează statusul.</Card>
+</CardGroup>
+
+**turntilă** Du-te la fila **Deschide în Cloudflare** Deschide ecranul de management cu butonul. Verificați numele domeniului aplicației pe care o creați pentru site-ul dvs. Aceeași aplicație **Cheie site-ul** și **Cheie secretă** Introduceți valorile în panou, status **Activ** și selectați **Salvează** Apăsați butonul.
+
+Nu poate fi umplut înapoi direct la zona de cheie ascunsă salvată anterior. Puteți lăsa gol în timp ce menținerea cheii ascunse existente; actualiza două chei împreună dacă sunteți de gând să noua aplicație.
+
+## Play DNS proiect
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-06-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA2LXJvLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTZWxlY3RhxaNpIGpvY3VsLCBhIHNlIHZlZGVhIEROUyB0YXNsYSIsImxvY2FsZSI6InJvIiwibGF5b3V0Ijp7IndpZHRoIjoxMjQ4LCJoZWlnaHQiOjY5MCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTIwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzY4NTg5NzQzNTg5NzQzNiwieSI6MC4yMjg5ODU1MDcyNDYzNzY4LCJ4MiI6MC4yMzcxNzk0ODcxNzk0ODcxNywieTIiOjAuOTMzMzMzMzMzMzMzMzMzMywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNDUxOTIzMDc2OTIzMDc2OCwieSI6MC4yMjg5ODU1MDcyNDYzNzY4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNTg4MTQxMDI1NjQxMDI2LCJ5IjowLjQ5NzEwMTQ0OTI3NTM2MjMsIngyIjowLjk1MTEyMTc5NDg3MTc5NDgsInkyIjowLjgzMDQzNDc4MjYwODY5NTYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU5MTM0NjE1Mzg0NjE1NCwieSI6MC40OTcxMDE0NDkyNzUzNjIzLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA2LnBuZyIsInJvIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNi1yby5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-06-ro.png" alt="Select your game, see DNS tasla" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Selectaţi jocul">Opţiunea gata completează numele de serviciu, protocolul şi portul implicit.</Card>
+  <Card title="2. A se vedea DNS de rezervă">As ținta serverului și intrarea în port, proiectul A și SRV este actualizat.</Card>
+</CardGroup>
+
+**Server joc** Selectaţi jocul din stânga pe fila. Alegere gata aduce serviciu, protocol şi portul implicit. **Subdomenii**, **Server IP** şi **Port** Completaţi câmpurile în funcţie de propriul server. Verificaţi proiectul pe dreapta.
+
+**Creare înregistrare DNS** Butonul creează înregistrările pregătite după confirmare. Comparați portul gata cu portul real al serverului. Instalarea CNAME dacă utilizați Zonely protecție joc [Firewall & WAF](/ro/guides/firewall-waf) Urmăriți ghidul.
+
+## Gestionați jurnalele DNS
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-07-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA3LXJvLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJOb3UgcmVjb3JkIEROUywgw65ucmVnaXN0csSDcmlsZSBETlMgZXhpc3RlbnRlIiwibG9jYWxlIjoicm8iLCJsYXlvdXQiOnsid2lkdGgiOjEyOTgsImhlaWdodCI6NzUwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjg5MjkxMjE3MjU3MzE4OTYsInkiOjAuMjMwNjY2NjY2NjY2NjY2NjYsIngyIjowLjk1MzAwNDYyMjQ5NjE0NzksInkyIjowLjI3MTk5OTk5OTk5OTk5OTk2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2MDcwODc4Mjc0MjY4MSwieSI6MC4yMzA2NjY2NjY2NjY2NjY2NiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ3NzY1NzkzNTI4NTA1Mzg2LCJ5IjowLjM5MDY2NjY2NjY2NjY2NjY2LCJ4MiI6MC45NTIyMzQyMDY0NzE0OTQ2LCJ5MiI6MC44MTMzMzMzMzMzMzMzMzM0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1OTkzODM2NjcxODAyNzcsInkiOjAuMzkwNjY2NjY2NjY2NjY2NjYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDcucG5nIiwicm8iOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA3LXJvLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-07-ro.png" alt="New DNS record, existing DNS records" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Noua înregistrare DNS">OPENS fereastra, acolo unde sunt disponibile zone adecvate.</Card>
+  <Card title="2. Înregistrările DNS actuale">Manage tipul, numele, ținta, TTL și statutul proxy în acest tabel.</Card>
+</CardGroup>
+
+**DNS** Citește tipul, numele, destinația, TTL și statutul proxy pe filă. **Editare** Înscrierea forma sarcini; **Șterge** confirmarea cererii. **Înregistrare nouă DNS** Deschideți formularul nou cu butonul.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-08-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA4LXJvLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wOC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUaXAgZGUgw65ucmVnaXN0cmFyZSwgYWxlZ2VyZSBQcm94eSIsImxvY2FsZSI6InJvIiwibGF5b3V0Ijp7IndpZHRoIjoxMDQ4LCJoZWlnaHQiOjM5MSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTAwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDM4OTMxMjk3NzA5OTIzMTUsInkiOjAuMjQ4MDgxODQxNDMyMjI1MDYsIngyIjowLjI2MzM1ODc3ODYyNTk1NDIsInkyIjowLjM2MDYxMzgxMDc0MTY4Nzk3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI3MjkwMDc2MzM1ODc3ODYsInkiOjAuMjQ4MDgxODQxNDMyMjI1MDYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjI3NDgwOTE2MDMwNTM0MzUsInkiOjAuMzkxMzA0MzQ3ODI2MDg3LCJ4MiI6MC40OTQyNzQ4MDkxNjAzMDUzNiwieTIiOjAuNTcyODkwMDI1NTc1NDQ3NywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC41MDM4MTY3OTM4OTMxMjk3LCJ5IjowLjM5MTMwNDM0NzgyNjA4NywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wOC5wbmciLCJybyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDgtcm8ucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-08-ro.png" alt="Registration type, Proxy choice" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Tipul de înregistrare">Select A,AAA,CNAME,MX,TXT,SRV sau CAA.</Card>
+  <Card title="2. Alegerea Proxy">Nevoia de proxy de jurnale de web și jocuri este diferită.</Card>
+</CardGroup>
+
+| Registration Type | Target to enter |
+| --- | --- |
+| A | IPv4 address. |
+| AAAA | IPv6 address. |
+| CNAME | Target domain name. Do not add file path to the protocol or end per. |
+| MX | Email server and priority. |
+| TXT | Verification or text value provided by the provider. |
+| SRV | Service, protocol, port, priority, weight and target. |
+| CAA | Flag, label and related value. |
+
+Pentru zona de rădăcină **@**For subfield `www` sau `play` introduceți numele ca. **TTL** și tipurile disponibile **Prox** Selectați preferințele. Comparați furnizorul cu tipul și destinația pe care doriți înainte de a vă înregistra.
+
+### SRV fields
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-09-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA5LXJvLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wOS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTZXJ2aWNlIMiZaSBwcm90b2NvbCwgcG9ydCDIm2ludMSDIiwibG9jYWxlIjoicm8iLCJsYXlvdXQiOnsid2lkdGgiOjEwOTgsImhlaWdodCI6NDc0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjUwNTQ2NDQ4MDg3NDMxNzEsInkiOjAuMzIyNzg0ODEwMTI2NTgyMywieDIiOjAuNzI2Nzc1OTU2Mjg0MTUzLCJ5MiI6MC40NzI1NzM4Mzk2NjI0NDcyNiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43MzU4ODM0MjQ0MDgwMTQ2LCJ5IjowLjMyMjc4NDgxMDEyNjU4MjMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjI3NDEzNDc5MDUyODIzMzE0LCJ5IjowLjQ5NTc4MDU5MDcxNzI5OTYsIngyIjowLjQ5NTQ0NjI2NTkzODA2OTIzLCJ5MiI6MC42NDU1Njk2MjAyNTMxNjQ2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjUwNDU1MzczNDA2MTkzMDgsInkiOjAuNDk1NzgwNTkwNzE3Mjk5NiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wOS5wbmciLCJybyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDktcm8ucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-09-ro.png" alt="Service and protocol, Target port" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Serviciu și protocol">Use  minecraft și TCP câmpurile pentru Minecraft.</Card>
+  <Card title="2. Portul țintă">ENTTER portul real al jocului cu prioritate și greutate.</Card>
+</CardGroup>
+
+Tipul **SRV** apar zone suplimentare. Minecraft serviciu de exemplu `_minecraft`, protocol **TCP**, țintă `play.zonely.example`. Obțineți portul de pe propriul server de jocuri; introduceți prioritatea și greutatea în funcție de instalarea dumneavoastră. **Salvează** Această informație trimite la Cloudflare.
+
+## Gestionați cache
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-10-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEwLXJvLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJDdXJhdGFyZSBTaW5nbGUgVVJMLCBjb21wb3J0YW1lbnQgQ2FjaGUiLCJsb2NhbGUiOiJybyIsImxheW91dCI6eyJ3aWR0aCI6MTI0OCwiaGVpZ2h0Ijo0ODAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ4ODc4MjA1MTI4MjA1MTMsInkiOjAuNDg5NTgzMzMzMzMzMzMzMywieDIiOjAuNDk1MTkyMzA3NjkyMzA3NywieTIiOjAuNTY4NzUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNTAzMjA1MTI4MjA1MTI4MiwieSI6MC40ODk1ODMzMzMzMzMzMzMzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDg4NzgyMDUxMjgyMDUxMywieSI6MC43OTM3NSwieDIiOjAuMjY3NjI4MjA1MTI4MjA1MSwieTIiOjAuODcyOTE2NjY2NjY2NjY2NywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNzU2NDEwMjU2NDEwMjU2NiwieSI6MC43OTM3NSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMC5wbmciLCJybyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMTAtcm8ucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-10-ro.png" alt="Single URL cleaning, Cache behavior" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Curățare URL-ul unic">Write adresa completă a fișierului actualizat și ștergeți acest URL.</Card>
+  <Card title="2. Comportamentul cache">Set mod de dezvoltare, nivel cache și timp de navigare.</Card>
+</CardGroup>
+
+**cache** Adresa completă pentru un singur fișier pe fila **Curățare URL** apăsați butonul de curățare corespunzător. **Curățați toate cache** solicită aprobarea pentru întreaga zonă.
+
+Din secțiunea de jos **Mod de dezvoltare**, **Nivelul cache-ului** și **Cache browser** Selectează preferințele. Aceste opțiuni sunt trimise separat atunci când se schimbă; nu așteptați un buton suplimentar de înregistrare a lotului. Procesele de curățare funcționează cu butoanele lor.
+
+## Selectaţi preferinţele de securitate
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-11-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTExLXJvLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJQcm90ZWPFo2llIMOubXBvdHJpdmEgYXRhY3VsdWksIHByZWZlcmluxaNlbGUgSFRUUFMiLCJsb2NhbGUiOiJybyIsImxheW91dCI6eyJ3aWR0aCI6MTE5OCwiaGVpZ2h0Ijo0MjEsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExNTAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM4Mzk3MzI4ODgxNDY5MTE0LCJ5IjowLjM3NTI5NjkxMjExNDAxNDIsIngyIjowLjk2MTYwMjY3MTExODUzMDksInkyIjowLjU0ODY5MzU4NjY5ODMzNzMsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY5OTQ5OTE2NTI3NTQ1OSwieSI6MC4zNzUyOTY5MTIxMTQwMTQyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC41MDUwMDgzNDcyNDU0MDksInkiOjAuNzYyNDcwMzA4Nzg4NTk4NiwieDIiOjAuNzIyMDM2NzI3ODc5Nzk5NywieTIiOjAuODUyNzMxNTkxNDQ4OTMxMSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43MzAzODM5NzMyODg4MTQ3LCJ5IjowLjc2MjQ3MDMwODc4ODU5ODYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMTEucG5nIiwicm8iOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTExLXJvLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-11-ro.png" alt="Attack protection, HTTPS preferences" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Protecţia atacului">Manage sub statutul de atac cu acest buton.</Card>
+  <Card title="2. Preferințe HTTPS">Set HTTPS redirecționare și corecție automată URL separat.</Card>
+</CardGroup>
+
+**Securitatea** pe fila **Protecția împotriva atacurilor** Gestionează butonul Sub preferinţa atacului. Nivelul de securitate panou atunci când este închis cu acest buton **mediu** are valoare.
+
+Subsecţiunea **Nivelul de securitate**, **Control browser**, **Întotdeauna HTTPS** şi **Corecție automată HTTPS** sunt disponibile opţiuni. Se aplică la fiecare modificare a selecţiei. Verificaţi preferinţele HTTPS cu certificatul şi instalaţia de rutare existente.
+
+## Pregăteşte regulile GuardBan
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-12-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEyLXJvLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJQcmFndXJpIGRlIGRldGVjdGFyZSwgbGlzdGEgdHJhbnphY8ibaWlsb3IgSVAiLCJsb2NhbGUiOiJybyIsImxheW91dCI6eyJ3aWR0aCI6MTI5OCwiaGVpZ2h0Ijo5ODgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyNTAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ2OTk1Mzc3NTAzODUyMDgsInkiOjAuMjk2NTU4NzA0NDUzNDQxMywieDIiOjAuMjY2NTYzOTQ0NTMwMDQ2MiwieTIiOjAuMzM1MDIwMjQyOTE0OTc5OCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNzQyNjgxMDQ3NzY1NzkzNywieSI6MC4yOTY1NTg3MDQ0NTM0NDEzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDc3NjU3OTM1Mjg1MDUzOSwieSI6MC42ODkyNzEyNTUwNjA3Mjg3LCJ4MiI6MC45NTIyMzQyMDY0NzE0OTQ2LCJ5MiI6MC44NTgyOTk1OTUxNDE3MDA0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1OTkzODM2NjcxODAyNzcsInkiOjAuNjg5MjcxMjU1MDYwNzI4NywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMi5wbmciLCJybyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMTItcm8ucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-12-ro.png" alt="Detection thresholds, IP transaction list" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Praguri de detectare">Set intrare neîmpărtășită, formă, API și prag de risc împreună.</Card>
+  <Card title="2. Lista de tranzacţionare IP">De ce, urmăriți ora de puncte, tranzacționare aplicată și finisaj.</Card>
+</CardGroup>
+
+**GuardBan** Pe tab-ul **Pasiv, Sugerez** sau **automată** Selectaţi formatul de lucru. Setaţi intrările neîmpărtăşite, transmiterea informaţiilor, API şi pragurile de risc. **IP de încredere** şi **Nu blocați niciodată** Tastaţi liniile de adrese către liste.
+
+Harta și lista modificările **Salvează** Trimite cu. butoanele de mod, de asemenea, trimite valorile acelui moment, împreună cu modul selectat. Monitor IP, puncte, cauza, proces aplicat și timpul de sosire din tabelul de jos; **Elimină** elimină aplicația relevantă.
+
+### Manual IP operation
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-13-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEzLXJvLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJPcmEgyJlpIGRlc2NyaWVyZWEsIFByb2Nlc3VsIGNhcmUgdXJtZWF6xIMgc8SDIGZpZSBhcGxpY2F0IiwibG9jYWxlIjoicm8iLCJsYXlvdXQiOnsid2lkdGgiOjEwNDgsImhlaWdodCI6MzIzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjczNjY0MTIyMTM3NDA0NTYsInkiOjAuMzAwMzA5NTk3NTIzMjE5ODQsIngyIjowLjk1NjEwNjg3MDIyOTAwNzYsInkyIjowLjQzNjUzMjUwNzczOTkzODA3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2NTY0ODg1NDk2MTgzMjEsInkiOjAuMzAwMzA5NTk3NTIzMjE5ODQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjUwNTcyNTE5MDgzOTY5NDcsInkiOjAuNTU0MTc5NTY2NTYzNDY3NSwieDIiOjAuOTU2MTA2ODcwMjI5MDA3NiwieTIiOjAuNjkwNDAyNDc2NzgwMTg1NywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjU2NDg4NTQ5NjE4MzIxLCJ5IjowLjU1NDE3OTU2NjU2MzQ2NzUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMTMucG5nIiwicm8iOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEzLXJvLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-13-ro.png" alt="Time and description, Process to be applied" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Timp și descriere">Specify why IP is procesed and time.</Card>
+  <Card title="2. Procesul care trebuie aplicat">Select una dintre opțiunile IP de ceas, verificare, blocare sau încredere.</Card>
+</CardGroup>
+
+**Manual** Apăsați butonul. Completați adresa IP, scorul de risc, descriere și timp. **Doar ceas, Managed Challenge, Challenge, Temporary Block, Permanent Block** sau **IP de încredere** Selectați ce este potrivit pentru operațiunile **Aplică** Trimite cu.
+
+Opţiunile de timp sunt 5 minute, 15 minute, 1 oră, 6 ore, 24 ore şi Manual. Gestionaţi înregistrarea pe listă pentru a elimina obstacolele persistente; nu vă bazaţi pe alegerea timpului temporar.

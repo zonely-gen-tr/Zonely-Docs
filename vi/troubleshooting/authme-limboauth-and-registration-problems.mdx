@@ -1,0 +1,88 @@
+---
+title: "Vấn đề về u linh giới và đăng ký"
+description: "Những người chơi đăng ký trên trang web không được phép chơi, mật khẩu fum256 đã tuân thủ và lỗi kết nối UriAuth MyQL."
+icon: "/images/doc-icons/ui-key-round.svg"
+---
+
+Tài khoản đồng bộ giữa hai người Minecraft máy phục vụ và Zonely Trang web; bổ sung ngữ pháp hay u linh giới phụ thuộc vào kết nối cơ sở dữ liệu và sự tuân thủ thuật toán mã hóa.
+
+---
+
+## Nhiều người thường xuyên hỏi về các vấn đề và giải pháp
+
+<AccordionGroup>
+  <Accordion title="Một người chơi đăng ký trên trang web nhận lỗi mật khẩu sai trong trò chơi">
+    Yêu cầu hỗ trợ được thông báo là lỗi đăng ký.
+
+    * **Tại sao Gốc:** Zonely Name **SHA256** Tóm tắt với thuật toán hath và lưu cơ sở dữ liệu. Mặc định AuthMe trên bổ sung của bạn Minecraft máy phục vụ `BCRYPT`, `ARGON2` Nếu một thuật toán khác được để lại để sử dụng, AuthMe không thể xác minh mật khẩu với cùng một thuật toán và mật khẩu cung cấp cảnh báo sai.
+    * **Giải pháp:**
+      1. Từ bộ quản lý tập tin của máy chủ trò chơi `plugins/AuthMe/config.yml` Mở tập tin ra.
+      2. `settings.security.passwordHash` Tìm đường thẳng và giá trị là cần thiết **`SHA256`** điều chỉnh là:
+         ```yaml title="plugins/AuthMe/config.yml"
+         settings:
+           security:
+             passwordHash: 'SHA256'
+         ```
+      3. Để khớp với những vùng như là nghĩa vụ thư điện tử khi đăng ký người chơi `userslist` Nhớ dùng bàn.
+      4. Bàn giao tiếp 4 `/authme reload` Chỉ huy.
+  </Accordion>
+
+  <Accordion title="U Linh Giới hoặc AuthMe không thể kết nối với cơ sở dữ liệu của MySQL từ xa">
+    *"Thỉnh thoảng thất bại"*, *"Sự kết hợp bị từ chối"* hay *"Host 'x.x.x' không được phép kết nối với điều này MySQL máy chủ"* lỗi.
+
+    * **1. MariaDB / MySQL Bind Address Configuration:**
+      Máy phục vụ cơ sở dữ liệu của bạn chỉ kết nối cục bộ (`127.0.0.1`) Nếu cấu hình để lắng nghe, trò chơi từ bên ngoài trực tiếp từ chối yêu cầu của máy phục vụ.
+      * Máy chủ `/etc/mysql/my.cnf` (hoặc `mariadb.conf.d/50-server.cnf`Tập tin:
+        ```ini title="Cấu hình & m2"
+        bind-address = 0.0.0.0
+        ```
+        Đặt nó như là khởi động lại MySQL Phục vụ.
+
+    * **2. Tường lửa ( Cổng 3306) Cho phép:**
+      TCP trên mạng của bạn đang tổ chức hay VDS Tường lửa của nhà cung cấp `3306` Đảm bảo cổng mở ra cho lối vào bên ngoài.
+
+    * **3. Người dùng từ xa Authorization (`GRANT`):**
+      Chỉ người dùng cơ sở dữ liệu của bạn `localhost` Máy chủ trò chơi của bạn có IP bên ngoài hoặc tất cả IP trên MySQL bàn điều khiển (`%`Quyền hạn:
+      ```sql title="Lệnh thẩm quyền của thư mục MSQL"
+      GRANT ALL PRIVILEGES ON zonely_db.* TO 'veritabani_kullanici'@'%' IDENTIFIED BY 'guclu_sifreniz';
+      FLUSH PRIVILEGES;
+      ```
+  </Accordion>
+
+  <Accordion title="Phần bổ sung AuthMe với các chồng chéo vùng">
+    Phần bổ sung định dạng phần cứng bao gồm một hệ thống thẩm tra nội bộ/ xác thực nội bộ.
+
+    * **Tại sao Gốc:** Khi bạn đã được kích hoạt AuthMe nạp lại hay u linh giới trong máy phục vụ của bạn, Khu vực này cũng gửi nhiều tin nhắn đăng nhập khi mô- đun xác thực nhập vào trò chơi hoặc khoá phiên chạy.
+    * **Giải pháp:**
+      1. `plugins/ZonelyCore/config.yml` Mở tập tin ra.
+      2. `auth.enabled` tham số `false` Thay đổi dạng:
+         ```yaml title="plugins/ZonelyCore/config.yml"
+         auth:
+           enabled: false
+         ```
+      3. 3 theo cách này, quá trình xác thực được quản lý hoàn toàn bởi AuthMe, Khu vực chỉ chạy cửa hàng và GUI móc chân.
+  </Accordion>
+
+  <Accordion title="Làm sao U Linh Giới có thể mã hóa và cấu trúc bàn?">
+    Các hành lang nhanh / U Linh Giới được cài đặt `settings.conf` Dùng các tham số sau để khớp thiết lập cơ sở dữ liệu trong tập tin với Zonely:
+
+    ```hocon title="LimboAuth settings.conf"
+    database {
+      type = "MYSQL"
+      host = "veritabani_host_adresiniz"
+      port = 3306
+      database = "zonely_veritabani_adi"
+      username = "veritabani_kullanici"
+      password = "veritabani_sifresi"
+      table = "userslist"
+      columns {
+        username = "username"
+        password = "password"
+      }
+    }
+    crypto {
+      hash = "SHA256"
+    }
+    ```
+  </Accordion>
+</AccordionGroup>

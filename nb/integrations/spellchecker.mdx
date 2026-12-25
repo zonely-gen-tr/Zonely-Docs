@@ -1,0 +1,41 @@
+---
+title: "Skrive revisjon"
+description: "Administrer tyrkisk revisjon på Minecraft chat på spillerbasis."
+icon: "/images/doc-icons/baglantilar--yazim-denetimi.svg"
+---
+
+Zonely SteelChecker sjekker spillerens valgte chattekster med tyrkisk skrivetjeneste. Revisjonen åpnes på spillerbasis; i det første tilfellet er stengt.
+
+## Installer plugin
+
+[Fra offisielle publikasjoner](https://github.com/zonely-gen-tr/ZonelySpellChecker/releases/latest) Hent JAR fil. Server **plugs/** Sett den i mappen og start den på nytt. Tilleggsprogrammet må få tilgang til skrivetjeneste via HTTPS.
+
+## Åpen revisjon
+
+Spilleren kan velge modus i spillet:
+
+<div className="zn-developer-code">
+
+```text title="Spillerkommandoer"
+/spellchecker fast
+/spellchecker full
+/spellchecker status
+/spellchecker off
+```
+
+</div>
+
+**Rask** stave, tyrkiske tegn, peker og sjekker den store bokstav layout. **full**Inkluderer språkinformasjonskontroll på tjenestesiden. **status** angi personlig status; **off** Lukker kontrollen.
+
+## Rediger oppsett
+
+**Plugins/ZonelySpellChecker/config.yml** angir tidsgrenser, cache og forespørselsgrenser gjennom den. Spillervalg **data.yml** lagret i UUID. Admin konfigurasjon **/spellchecker reload** med reload.
+
+De valgte meldingene sendes til den eksterne skrivetjenesten mens du sjekker er åpen. Den opprinnelige meldingen i tjenestefeil kjører i normal chattstrøm. Plugins som bruker en helt privat chat-pakke kan hoppe over standard Bukkit chat-hending.
+
+[Kommandoer og innstillinger](https://github.com/zonely-gen-tr/ZonelySpellChecker) · [Tilkoblinger og verktøy](/nb/integrations/overview)
+
+
+<Note>
+Stavekontrollen støtter bare tyrkisk tekst. Dokumentasjonsspråket endrer ikke språkstøtten i verktøyet.
+</Note>

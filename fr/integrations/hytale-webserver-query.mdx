@@ -1,0 +1,49 @@
+---
+title: "Hytale WebServer et requête"
+description: "Rendre les informations du serveur Hytale consultables via WebServer."
+icon: "/images/doc-icons/baglantilar--hytale-webserver-query.svg"
+---
+
+WebServer ouvre le service web dans Hytale; Query offre le nom du serveur, la version et les informations de lecteur de ce service. Deux plugins pour Query devraient également être installés.
+
+## Installer des modules complémentaires
+
+[Nitrado WebServer](https://github.com/nitrado/hytale-plugin-webserver/releases) et [Nitrado Query](https://github.com/nitrado/hytale-plugin-query/releases) fichiers **mods/** Placez-le dans le dossier. Vérifiez que les deux plugins sont installés sur les enregistrements de démarrage.
+
+## Préparer le port web
+
+Le port web par défaut est trois de plus du port de jeu. Par exemple, le port de jeu **5520** port web **5523** . Paramètres personnalisés **mods/Nitrado_WebServer/config.json** est dans le fichier.
+
+<div className="zn-developer-code">
+
+```json title="Exemple limité à un proxy inversé sur la même machine"
+{
+  "BindHost": "127.0.0.1",
+  "BindPort": 5523
+}
+```
+
+</div>
+
+Cet exemple utilise l'adresse d'écoute locale pour le proxy inverse dans la même machine. Préparez la mise en page externe d'accès et le port TCP en fonction de votre propre hébergement. WebServer utilise TLS; la confiance client=s sera certifiée ou inversée [guide administratif](https://github.com/nitrado/hytale-plugin-webserver/blob/main/docs/admin/admin-guide.md) Configurer selon.
+
+## Préparer la demande de requête
+
+<div className="zn-developer-code">
+
+```http title="Format de requête de l'API"
+GET /Nitrado/Query HTTP/1.1
+Accept: application/x.hytale.nitrado.query+json;version=1
+```
+
+</div>
+
+Accueil **/Nitrado/Query** en forme. Utilisez l'en-tête JSON Accepter publié sur le client API. Le navigateur peut afficher la vue HTML à la même adresse.
+
+## Sélectionnez les informations à afficher
+
+**permissions.json** intérieur **Groupes.ANONYMOUS** pour l'apparence de base **nitrado.query.web.read.basic** La permission peut être ajoutée. Le lecteur a des permissions séparées du plugin et d'autres détails; ouvrez les informations que vous offrirez seul.
+
+Vérifiez les autorisations dans la réponse de 401/403, l'en-tête Accepter en 406, TLS et TCP accès en cas de panne de connexion.
+
+[API de requête](https://github.com/nitrado/hytale-plugin-query#api-endpoints) · [Connexion de commande](/fr/integrations/hytale) · [Connexions et outils](/fr/integrations/overview)

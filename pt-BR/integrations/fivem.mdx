@@ -1,0 +1,61 @@
+---
+title: "ZonelyCoreFiveM"
+description: "Preparar código FiveM e conexão HTTP."
+icon: "/images/doc-icons/baglantilar--fivem.svg"
+---
+
+ZonelyCoreFiveM funciona na fonte FiveM de comandos enviados através do site. Endereço do servidor, HTTP porta e API chave comum é usado na gravação do painel.
+
+## Coloque a fonte
+
+[Arquivos do projeto](https://github.com/zonely-gen-tr/ZonelyCoreFiveM) **resources/zonelycorefivem/** Coloque na pasta **FXMANIFEST. LUA**, **Server.js** e **config.json** devem estar diretamente nesta pasta.
+
+<div className="zn-developer-code">
+
+```text title="servidor.cfg · startup de recursos"
+ensure zonelycorefivem
+```
+
+</div>
+
+## Edite as chaves e permissões
+
+<div className="zn-developer-code">
+
+```json title="config.Json · campos relevantes"
+{
+  "apiKey": "KENDI_UZUN_BENZERSIZ_ANAHTARIN",
+  "allowedOrigins": ["https://siteadresin.example"],
+  "ipWhitelist": ["203.0.113.10"],
+  "whitelist": ["say", "add_principal", "remove_principal"],
+  "logCommands": true
+}
+```
+
+</div>
+
+**apiKey** Combine o valor com o API Área chave no painel. Endereços do site **Não se pode deixar de lado.**, endereço IP **ipWhitelist** do servidor web, **whitelist** determina os comandos permitidos. Use as informações IP de seu próprio servidor em vez do IP de amostra.
+
+## Adicione HTTP link
+
+Painel de administração **Loja → Servidores** Adicione um novo servidor ou edite o registro correspondente. **ZonelyCoreFiveM** Selecione. TCP/HTTP Portão acessado de fora. **SetHttpHandler** uses; porto FiveM na configuração inicial **endpoint_add_tcp** e é determinado por redirecionamento de hospedagem.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-fivem-pt-BR.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1maXZlbS1wdC1CUi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLWZpdmVtLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkVuZGVyZcOnbyBJUCBkbyBzZXJ2aWRvciwgcG9ydGEgYWRpY2lvbmFsLCBjaGF2ZSBBUEkiLCJsb2NhbGUiOiJwdC1CUiIsImxheW91dCI6eyJ3aWR0aCI6NzczLCJoZWlnaHQiOjQ5MSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC41OTA2MzEzNjQ1NjIxMTgyLCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNjc2MTcxMDc5NDI5NzM1MiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjU5MDYzMTM2NDU2MjExODIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC43MDA2MTA5OTc5NjMzNDAxLCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNzg2MTUwNzEyODMwOTU3MywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjcwMDYxMDk5Nzk2MzM0MDEsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC44MTA1OTA2MzEzNjQ1NjIxLCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuOTQyMzA1MjQ0Mzk5MTg1MywiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjgxMDU5MDYzMTM2NDU2MjEsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLWZpdmVtLnBuZyIsInB0LUJSIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tZml2ZW0tcHQtQlIucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-fivem-pt-BR.png" alt="Server IP Address, Add-on Port, API Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Endereço IP do servidor">Entrar a contrariedade em sua configuração do servidor.</Card>
+  <Card title="2o Porto Adicionado">Entrar a contrariedade em sua configuração do servidor.</Card>
+  <Card title="3. API Key">Entrar a contrariedade em sua configuração do servidor.</Card>
+</CardGroup>
+
+Reinicie a fonte e conecte o produto ao registro correspondente do servidor.
+
+## Tome erros
+
+Cheque. API Chave e relógio do servidor em resposta 401, IP, origem e permissões de comando em resposta 403. TCP Acesso ao longo do tempo.
+
+[Configuração da solda](https://github.com/zonely-gen-tr/ZonelyCoreFiveM/blob/main/config.json) · [Servidores](/pt-BR/guides/servers#zonelycorefivem) · [Conexões e ferramentas](/pt-BR/integrations/overview)

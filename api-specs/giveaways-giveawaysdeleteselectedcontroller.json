@@ -1,0 +1,91 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Seçili kayıtları sil",
+    "version": "1.0",
+    "description": "Seçili kayıtları sil işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Giveaways_GiveawaysDeleteSelectedController_POST",
+        "summary": "Seçili kayıtları sil",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Giveaways"
+              ],
+              "default": "Giveaways"
+            },
+            "example": "Giveaways"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "GiveawaysDeleteSelectedController"
+              ],
+              "default": "GiveawaysDeleteSelectedController"
+            },
+            "example": "GiveawaysDeleteSelectedController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ids": {
+                    "type": "string",
+                    "description": "İşlem yapılacak kayıt kimlikleri."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Giveaways&container=GiveawaysDeleteSelectedController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --header \"Content-Type: application/x-www-form-urlencoded\" \\\n  --data-urlencode 'ids=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

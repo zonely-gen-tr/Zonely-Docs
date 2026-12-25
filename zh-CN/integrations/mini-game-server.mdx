@@ -1,0 +1,65 @@
+---
+title: "迷你游戏服务器"
+description: "将游戏进程与JSON的管理面板连接."
+icon: "/images/doc-icons/baglantilar--mini-oyun-sunucusu.svg"
+---
+
+## 房间连接和服务器代理
+
+首先连接网关,这样浏览器玩家就可以共享一个房间。下面的服务器代理是用于管理您自己的机器上的游戏进程。
+
+**相关指南**
+
+[迷你游戏工作室](/zh-CN/guides/minigame-studio)
+
+迷你游戏服务器工具将您自己的机器中的游戏进程连接到 Zonely Minigame Gateway. 可以从面板,进程输出和系统测量中监测连接状态.
+
+## 准备连接记录
+
+**管理 → 小型游戏** 为区域中相应的游戏创建服务器连接。 获取连接 JSON 。此数据包含特定的身份,以访问网站和服务器。
+
+## 启动工具
+
+[正式软件包](https://github.com/zonely-gen-tr/zonely-minigame-server) 下载和保存文件在同一文件夹中 。 **Node.js 20岁或以上** 运行您的系统的启动器 :
+
+<Tabs>
+<Tab title="Windows">
+<div className="zn-developer-code">
+
+```bat title="Windows" icon="/images/doc-icons/ui-monitor.svg"
+Zonely-Minigame-Server.bat
+```
+
+</div>
+</Tab>
+<Tab title="Linux">
+<div className="zn-developer-code">
+
+```bash title="Linux" icon="/images/doc-icons/ui-terminal.svg" lines
+chmod +x zonely-minigame-server.sh
+./zonely-minigame-server.sh
+```
+
+</div>
+</Tab>
+</Tabs>
+
+第一次组建 **config.json** 输入完整 JSON 。从面板到文件。
+
+## 选择游戏进程
+
+| 区域 | Function |
+| --- | --- |
+| process.command | Application to start the game process. |
+| process.args | Start parameters. |
+| process.cwd | Work folder of the process. |
+| process.env | Timely to be given environment values. |
+| auto_start | Automatic start when the connection is installed. |
+
+根据您的应用程序完成进程区域并重新启动工具 。 **connection_key** 并保护其他的连接ID,其形式为所出面板.
+
+## 从面板上看
+
+打开连接状态并日志输出。 如果连接到此工具, 则检查进程命令、 参数和工作文件夹 。
+
+[迷你游戏管理](/zh-CN/guides/minigame-studio) · [连接和工具](/zh-CN/integrations/overview)

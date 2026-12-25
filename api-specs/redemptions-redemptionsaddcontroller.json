@@ -1,0 +1,119 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kayıt oluştur",
+    "version": "1.0",
+    "description": "Kayıt oluştur işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Redemptions_RedemptionsAddController_POST",
+        "summary": "Kayıt oluştur",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Redemptions"
+              ],
+              "default": "Redemptions"
+            },
+            "example": "Redemptions"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "RedemptionsAddController"
+              ],
+              "default": "RedemptionsAddController"
+            },
+            "example": "RedemptionsAddController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "duration_status": {
+                    "type": "string",
+                    "description": "Durum değeri."
+                  },
+                  "duration": {
+                    "type": "string",
+                    "description": "Süre."
+                  },
+                  "stock_type": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "stock": {
+                    "type": "string",
+                    "description": "Stok adedi; -1 sınırsız stok."
+                  },
+                  "reward_type": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "credit": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "product_id": {
+                    "type": "string",
+                    "description": "İlgili kaydın kimliği."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Redemptions&container=RedemptionsAddController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --form 'code=ALAN_DEGERI' \\\n  --form 'duration_status=ALAN_DEGERI' \\\n  --form 'duration=ALAN_DEGERI' \\\n  --form 'stock_type=ALAN_DEGERI' \\\n  --form 'stock=ALAN_DEGERI' \\\n  --form 'reward_type=ALAN_DEGERI' \\\n  --form 'credit=ALAN_DEGERI' \\\n  --form 'product_id=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

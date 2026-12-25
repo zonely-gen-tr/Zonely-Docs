@@ -1,0 +1,77 @@
+---
+title: "PayPal"
+description: "Prepare the Client ID, Secret and webhook link of the REST app."
+icon: "/images/doc-icons/odemeler--paypal.png"
+---
+
+<img src="/images/doc-icons/odemeler--paypal.png" alt="PayPal logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Prepare the Client ID, Secret and webhook link of the REST app.
+
+## Get Provider information
+
+PayPal Developer Dashboard **Apps & Credentials** open the part. Select or create a REST app in your environment where you use. Application **Client ID** and **Secret** Get values.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-paypal-0-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5cGFsLTAtZW4ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5cGFsLTAtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQXBwcyAmIENyZWRlbnRpYWxzIE1lbnUiLCJsb2NhbGUiOiJlbiIsImxheW91dCI6eyJ3aWR0aCI6MTE0OCwiaGVpZ2h0IjoxODgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMzU3ODY0MjIwMzgzMjc1MjYsInkiOjAuMTM1NjM4Mjk3ODcyMzQwNCwieDIiOjAuNDc3ODI4Mjg4MzI3NTI2MSwieTIiOjAuNDg2NzAyMTI3NjU5NTc0NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC40ODY1MzkwODk3MjEyNTQzNywieSI6MC4xMzU2MzgyOTc4NzIzNDA0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5cGFsLTAucG5nIiwiZW4iOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5cGFsLTAtZW4ucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-paypal-0-en.png" alt="Apps &amp; Credentials Menu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Apps &amp; Credentials Menu">Open Apps &amp; Credentials tab from top menu on PayPal Developer panel.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-paypal-1-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5cGFsLTEtZW4ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5cGFsLTEtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiUGF5UGFsIENsaWVudCBJRCwgU2VjcmV0IEtleSAoQ3VzdG9tIEtleSkiLCJsb2NhbGUiOiJlbiIsImxheW91dCI6eyJ3aWR0aCI6MTU0OCwiaGVpZ2h0IjozMjYsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjE1MDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQwNjk3Njc0NDE4NjA0NjU0LCJ5IjowLjQzODY1MDMwNjc0ODQ2NjMsIngyIjowLjk1OTMwMjMyNTU4MTM5NTQsInkyIjowLjU2MTM0OTY5MzI1MTUzMzcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY1NzYyMjczOTAxODA4OCwieSI6MC40Mzg2NTAzMDY3NDg0NjYzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDA2OTc2NzQ0MTg2MDQ2NTQsInkiOjAuNjk2MzE5MDE4NDA0OTA4LCJ4MiI6MC45NTkzMDIzMjU1ODEzOTU0LCJ5MiI6MC44MTkwMTg0MDQ5MDc5NzU1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2NTc2MjI3MzkwMTgwODgsInkiOjAuNjk2MzE5MDE4NDA0OTA4LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5cGFsLTEucG5nIiwiZW4iOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5cGFsLTEtZW4ucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-paypal-1-en.png" alt="PayPal Client ID, Secret Key (Custom Key)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. PayPal Client ID">Copy the General Client ID key to your PayPal REST app.</Card>
+  <Card title="2. Secret Key (Custom Key)">Open and copy your hidden key by clicking the Reveal secret button.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-paypal-2-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5cGFsLTItZW4ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5cGFsLTItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiV2ViaG9vayBVUkwgKENhbGxiYWNrIEFkZHJlc3MpLCBUcmlnZ2VyIEV2ZW50cyAoRXZlbnRzKSIsImxvY2FsZSI6ImVuIiwibGF5b3V0Ijp7IndpZHRoIjoxNTQ4LCJoZWlnaHQiOjMzMCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTUwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNTQyNjM1NjU4OTE0NzI4NywieSI6MC40NjA2MDYwNjA2MDYwNjA2MywieDIiOjAuOTQ1NzM2NDM0MTA4NTI3MSwieTIiOjAuNTgxODE4MTgxODE4MTgxOCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTIxOTYzODI0Mjg5NDA2LCJ5IjowLjQ2MDYwNjA2MDYwNjA2MDYzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC41MDUxNjc5NTg2NTYzMzA4LCJ5IjowLjYyNDI0MjQyNDI0MjQyNDMsIngyIjowLjk0NTczNjQzNDEwODUyNzEsInkyIjowLjc2OTY5Njk2OTY5Njk2OTcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTUyMTk2MzgyNDI4OTQwNiwieSI6MC42MjQyNDI0MjQyNDI0MjQzLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5cGFsLTIucG5nIiwiZW4iOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5cGFsLTItZW4ucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-paypal-2-en.png" alt="Webhook URL (Callback Address), Trigger Events (Events)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Webhook URL (Callback Address)">Enter Callback URL address from Zonely panel.</Card>
+  <Card title="2. Triggered Events (Events)">Add Credits.CAPTURE.COMPLETED and CHECKOUT.ORDER.APPROVED events for payment approval.</Card>
+</CardGroup>
+
+## Prepare Zonely record
+
+Management panel **Store → Payment Methods** open the part. **Add Payment Method** prepare new registration with; **Title** type the name to show the user to the field. From the infrastructure list **PayPal Checkout** Select.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **PayPal Client ID** | Client ID value of the selected REST application. |
+| **PayPal Custom Key** | Secret value of the same application. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-paypal-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheXBhbC1lbi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGF5cGFsLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlBheVBhbCBDbGllbnQgSUQsIFBheVBhbCBDdXN0b20gS2V5IiwibG9jYWxlIjoiZW4iLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjoxNTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4xODgzMTE2ODgzMTE2ODgzMiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNDYxMDM4OTYxMDM4OTYxLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMTg4MzExNjg4MzExNjg4MzIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjUzODk2MTAzODk2MTAzOSwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuODExNjg4MzExNjg4MzExNywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjUzODk2MTAzODk2MTAzOSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1wYXlwYWwucG5nIiwiZW4iOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheXBhbC1lbi5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-paypal-en.png" alt="PayPal Client ID, PayPal Custom Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. PayPal Client ID">Enter the PayPal Client ID information on the same provider account.</Card>
+  <Card title="2. PayPal Custom Key">Enter the PayPal Private Key information on the same provider account.</Card>
+</CardGroup>
+
+## Connect the notification address
+
+After you have logged in **Edit** Reopen with. **Callback URL** Get full address of this slip with the copy button on the line. Transfer this address, including the notification field in the provider, query parameters.
+
+Create notification target in the Webhooks section of the same application. Select the payment events in accordance with the PayPal stream you link; do not use the webhook record of another app.
+
+## Follow the process
+
+Payment **Store → Payments** Open from the section. Compare the provider’s transaction number, amount and payment status with the corresponding registration. The product is monitored from separate records with the balance loading.
+
+[PayPal source](https://developer.paypal.com/api/get-started/) · [Payment records and history](/en/guides/payment-gateways) · [Payment methods](/en/payments/overview)

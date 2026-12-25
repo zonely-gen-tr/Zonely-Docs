@@ -1,0 +1,64 @@
+---
+title: "API v1 referansı"
+description: "Bu sürüm salt okunur. Yanıt alanları aşağıdaki sözleşmeyle sınırlıdır."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+Bu sürüm salt okunur. Yanıt alanları aşağıdaki sözleşmeyle sınırlıdır.
+
+[API hızlı başlangıç](/developers/overview)
+
+## Sürüm durumu
+
+Bu rotalar yerel geliştirme sürümünde doğrulandı. Kendi kurulumunuzda API v1 güncellemesi bulunmalıdır.
+
+## Kimlik doğrulama
+
+Sitenizin adresini kullanın. Yönetim panelinde API’yi etkinleştirin ve anahtarı yalnızca sunucunuzda saklayın.
+
+`X-API-Key` · `Authorization: Bearer <token>`
+
+## Sayfalama
+
+Listelerde sonraki isteğin offset değeri olarak next_offset alanını kullanın. null, son sayfaya ulaştığınızı gösterir.
+
+- `limit` (1–100, 20)
+- `offset` (0–1,000,000, 0)
+
+Bir kaydı getirmek için liste adresine `/{id}` ekleyin.
+
+Fiyatlar ve bakiyeler ondalık dizge olarak gelir. Ürün fiyatı ve stoğu kayıtlı değerlerdir; ödeme anındaki tutarı veya varyant stoklarını hesaplamaz.
+
+HTML alanlarını başka bir uygulamada görüntülemeden önce temizleyin.
+
+## Yanıtlar ve hatalar
+
+| HTTP | JSON |
+| --- | --- |
+| 400 | `invalid_pagination` |
+| 401 | `api_key_required` / `status: error` |
+| 404 | `not_found` |
+| 405 | `method_not_allowed` |
+| 429 | `Retry-After` |
+| 503 | `unavailable` / `status: error` |
+
+[Site ayarları](/developers/api-v1/site) · `GET /api/v1/site`
+
+[Ürün kategorileri](/developers/api-v1/categories) · `GET /api/v1/categories` · `GET /api/v1/categories/{id}`
+
+[Ürünler](/developers/api-v1/products) · `GET /api/v1/products` · `GET /api/v1/products/{id}`
+
+[Duyurular](/developers/api-v1/announcements) · `GET /api/v1/announcements` · `GET /api/v1/announcements/{id}`
+
+[Slider’lar](/developers/api-v1/sliders) · `GET /api/v1/sliders` · `GET /api/v1/sliders/{id}`
+
+[Özel sayfalar](/developers/api-v1/pages) · `GET /api/v1/pages` · `GET /api/v1/pages/{id}`
+
+[Para birimleri](/developers/api-v1/currencies) · `GET /api/v1/currencies` · `GET /api/v1/currencies/{id}`
+
+[Kullanıcılar](/developers/api-v1/users) · `GET /api/v1/users` · `GET /api/v1/users/{id}`
+
+[Siparişler](/developers/api-v1/orders) · `GET /api/v1/orders` · `GET /api/v1/orders/{id}`
+
+[Destek talepleri](/developers/api-v1/support-tickets) · `GET /api/v1/support-tickets` · `GET /api/v1/support-tickets/{id}`

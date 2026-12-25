@@ -1,0 +1,219 @@
+---
+title: "Wolkenflöte"
+description: "Verbinden Sie Cloudflare-Konto; Verwenden Sie Domainname, Turnstile, DNS, Cache und Sicherheitstools."
+icon: "/images/doc-icons/rehberler--cloudflare.svg"
+---
+
+**Einstellungen → Cloudflare** öffnet den Bildschirm. Sobald Sie Ihr Konto gesichert haben, können Sie die Traffic-Zusammenfassung und die Management-Tools von Registerkarten auf demselben Bildschirm verwenden.
+
+## Match Account
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-01-de.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAxLWRlLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNaXQgQ2xvdWRmbGFyZSB2ZXJiaW5kZW4gU2llIFNjaHJpdHRlIiwibG9jYWxlIjoiZGUiLCJsYXlvdXQiOnsid2lkdGgiOjEwOTgsImhlaWdodCI6MzEwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjM2MzM4Nzk3ODE0MjA3NjUsInkiOjAuNTc3NDE5MzU0ODM4NzA5NywieDIiOjAuNTA2Mzc1MjI3Njg2NzAzLCJ5MiI6MC43LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjUxNTQ4MjY5NTgxMDU2NDYsInkiOjAuNTc3NDE5MzU0ODM4NzA5NywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNTE1NDgyNjk1ODEwNTY0NiwieSI6MC41Nzc0MTkzNTQ4Mzg3MDk3LCJ4MiI6MC42MzY2MTIwMjE4NTc5MjM1LCJ5MiI6MC43LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjY0NTcxOTQ4OTk4MTc4NTEsInkiOjAuNTc3NDE5MzU0ODM4NzA5NywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMS5wbmciLCJkZSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDEtZGUucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-01-de.png" alt="With Cloudflare, connect steps" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Match mit Cloudflare">Cloudflare öffnet das Autorisierungscode-Erstellungsfenster.</Card>
+  <Card title="2. Verbindungsschritte">Wie man das Panel erstellt und eingibt.</Card>
+</CardGroup>
+
+**Paar mit Cloudflare** Drücken Sie die Schaltfläche. Im Pop-up-Fenster Cloudflare melden Sie sich bei Ihrem Konto an und schließen Sie die Schritte zum Erstellen von Token ab. Die Schaltfläche **Wie kann man sich verbinden?** öffnet den kurzen Installationsausdruck auf dem Panel.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-02-de.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAyLWRlLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJWb2xsc3TDpG5kaWdlIEdlbmVobWlndW5nZW4iLCJsb2NhbGUiOiJkZSIsImxheW91dCI6eyJ3aWR0aCI6MTA0OCwiaGVpZ2h0IjozNzQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzODkzMTI5NzcwOTkyMzYsInkiOjAuMTg3MTY1Nzc1NDAxMDY5NTIsIngyIjowLjk1NjEwNjg3MDIyOTAwNzYsInkyIjowLjc3MjcyNzI3MjcyNzI3MjcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY1NjQ4ODU0OTYxODMyMSwieSI6MC4xODcxNjU3NzU0MDEwNjk1MiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMi5wbmciLCJkZSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDItZGUucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-02-de.png" alt="Complete permissions" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Vollständige Erlaubnisse">Code auf Cloudflare erstellen und dann den Linkcode Zonely. eingeben</Card>
+</CardGroup>
+
+Überprüfen Sie die Berechtigungen und den Zugriff auf Token in Cloudflare. Kopieren Sie den erstellten Code und kehren Sie zu Zonely zurück. Nachdem Sie sich in Ihr Konto eingeloggt haben, müssen Sie das Codefeld betreten.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-03-de.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAzLWRlLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJWZXJiaW5kdW5nc2NvZGUsIFNjaGxpZcOfZW4gU2llIGRhcyBNYXRjaCBhYiIsImxvY2FsZSI6ImRlIiwibGF5b3V0Ijp7IndpZHRoIjo5NDgsImhlaWdodCI6MjQxLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo5MDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ4NTIzMjA2NzUxMDU0ODUsInkiOjAuNDAyNDg5NjI2NTU2MDE2NiwieDIiOjAuODcyMzYyODY5MTk4MzEyMiwieTIiOjAuNTg1MDYyMjQwNjYzOTAwNCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44ODI5MTEzOTI0MDUwNjMzLCJ5IjowLjQwMjQ4OTYyNjU1NjAxNjYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjg5MTM1MDIxMDk3MDQ2NDIsInkiOjAuNTg1MDYyMjQwNjYzOTAwNCwieDIiOjAuOTUxNDc2NzkzMjQ4OTQ1MiwieTIiOjAuNzQyNzM4NTg5MjExNjE4MywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjIwMjUzMTY0NTU2OTYyLCJ5IjowLjU4NTA2MjI0MDY2MzkwMDQsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDMucG5nIiwiZGUiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAzLWRlLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-03-de.png" alt="Connection code, Complete the Match" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Anschlusscode">Paste den API-Token, den Sie in Cloudflare erstellt haben.</Card>
+  <Card title="2. Das Spiel abschließen">Der Domainname, wenn der Code verifiziert wird, öffnet den Arbeitsbereich.</Card>
+</CardGroup>
+
+API-Token **Anschlusscode** kleben und fügen Sie es in das Feld **Spiel** ein Drücken Sie die Schaltfläche. Code wird versteckt angezeigt; Sie können mit der Anzeigeschaltfläche nachsehen. Überprüfen Sie, ob der richtige Domainname oben auf der Verbindungsabwicklung geöffnet ist. Wenn die Domain nicht gefunden wurde, überprüfen Sie den Status des Tokenzugriffs und das verknüpfte Konto des Site-Domainnamens.
+
+## Lesen Sie die Übersicht
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-04-de.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA0LWRlLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUYWJzLCBWZXJrZWhyc3p1c2FtbWVuZmFzc3VuZyIsImxvY2FsZSI6ImRlIiwibGF5b3V0Ijp7IndpZHRoIjoxMjk4LCJoZWlnaHQiOjgzMCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTI1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzU0MzkxMzcxMzQwNTIzOSwieSI6MC4xNDA5NjM4NTU0MjE2ODY3NCwieDIiOjAuOTY0NTYwODYyODY1OTQ3NywieTIiOjAuMTkwMzYxNDQ1NzgzMTMyNTIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcyMjY1MDIzMTEyNDgwOCwieSI6MC4xNDA5NjM4NTU0MjE2ODY3NCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM1NDM5MTM3MTM0MDUyMzksInkiOjAuNTkwMzYxNDQ1NzgzMTMyNSwieDIiOjAuOTY0NTYwODYyODY1OTQ3NywieTIiOjAuODMxMzI1MzAxMjA0ODE5MywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzIyNjUwMjMxMTI0ODA4LCJ5IjowLjU5MDM2MTQ0NTc4MzEzMjUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDQucG5nIiwiZGUiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA0LWRlLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-04-de.png" alt="Tabs, Traffic summary" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Tabs">Summary, Turnstile, Spiele, DNS, Cache und Sicherheitstools hier.</Card>
+  <Card title="2. Verkehrszusammenfassung">Lesen Sie den Benutzer, Bot, Anfrage, Blockierung und Datentransfer zusammen.</Card>
+</CardGroup>
+
+**Generalgeneral** Auf der Registerkarte gibt es einen Gesundheits-Score, eine Benutzer- / Bot-Verteilung, einen Sicherheits-Score, Anfragen, Blockierung und Datenübertragung. **Erfrischend** Gibt die Daten des verknüpften Kontos wieder. Schätzen Sie die Anzahl der Benutzer einzeln mit der Gesamtanforderung.
+
+Die Warteinformationen auf der Analysekarte können darauf hinweisen, dass noch keine Daten empfangen wurden. Unterabschnitt **Nameserver** zeigt Domain-Namensserver an; Sie müssen Ihren Domainnamen in Ihrem Unternehmen ändern.
+
+## T: Einschalten von Drehkreuzschaltern
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-05-de.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA1LWRlLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTaXRlIEtleSwgZ2VoZWltZXIgU2NobMO8c3NlbCIsImxvY2FsZSI6ImRlIiwibGF5b3V0Ijp7IndpZHRoIjoxMTk4LCJoZWlnaHQiOjQzMiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTE1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNTA5MTgxOTY5OTQ5OTE2NSwieSI6MC41NDM5ODE0ODE0ODE0ODE0LCJ4MiI6MC40OTQ5OTE2NTI3NTQ1OTEsInkyIjowLjYzMTk0NDQ0NDQ0NDQ0NDQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNTAzMzM4ODk4MTYzNjA2LCJ5IjowLjU0Mzk4MTQ4MTQ4MTQ4MTQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjUwNTAwODM0NzI0NTQwOSwieSI6MC41NDM5ODE0ODE0ODE0ODE0LCJ4MiI6MC45NDkwODE4MDMwMDUwMDgzLCJ5MiI6MC42MzE5NDQ0NDQ0NDQ0NDQ0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1NzQyOTA0ODQxNDAyMzMsInkiOjAuNTQzOTgxNDgxNDgxNDgxNCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNS5wbmciLCJkZSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDUtZGUucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-05-de.png" alt="Site Key, Secret Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Site Key">Enter den Site-Schlüssel Ihrer Cloudflare Turnstile App.</Card>
+  <Card title="2. Geheimschlüssel">Enter den versteckten Schlüssel der gleichen Anwendung und aktivieren Sie den Status.</Card>
+</CardGroup>
+
+**Drehkreuz** Gehe zum Tab **Geöffnet in Cloudflare** Öffnen Sie den Verwaltungsbildschirm mit der Schaltfläche. Überprüfen Sie den Domainnamen der App, die Sie für Ihre Website erstellen. **Site Key** und **Geheimschlüssel** Geben Sie die Werte im Panel, Status ein **Aktiv** und wählen **Sparen** Drücken Sie den Knopf.
+
+Sie können leer lassen, während Sie den vorhandenen versteckten Schlüssel beibehalten; aktualisieren Sie zwei Tasten zusammen, wenn Sie zur neuen App gehen.
+
+## Spielen DNS Entwurf
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-06-de.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA2LWRlLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJXw6RobGVuIFNpZSBJaHIgU3BpZWwsIHNpZWhlIEROUyB0YXNsYSIsImxvY2FsZSI6ImRlIiwibGF5b3V0Ijp7IndpZHRoIjoxMjQ4LCJoZWlnaHQiOjY5MCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTIwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzY4NTg5NzQzNTg5NzQzNiwieSI6MC4yMjg5ODU1MDcyNDYzNzY4LCJ4MiI6MC4yMzcxNzk0ODcxNzk0ODcxNywieTIiOjAuOTMzMzMzMzMzMzMzMzMzMywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNDUxOTIzMDc2OTIzMDc2OCwieSI6MC4yMjg5ODU1MDcyNDYzNzY4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNTg4MTQxMDI1NjQxMDI2LCJ5IjowLjQ5NzEwMTQ0OTI3NTM2MjMsIngyIjowLjk1MTEyMTc5NDg3MTc5NDgsInkyIjowLjgzMDQzNDc4MjYwODY5NTYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU5MTM0NjE1Mzg0NjE1NCwieSI6MC40OTcxMDE0NDkyNzUzNjIzLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA2LnBuZyIsImRlIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNi1kZS5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-06-de.png" alt="Select your game, see DNS tasla" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Wählen Sie Ihr Spiel">Die ready-Option füllt den Dienstnamen, das Protokoll und den Standardport.</Card>
+  <Card title="2. Siehe DNS Backup">Als Server-Ziel und Port-Eingabe wird der A- und SRV-Entwurf aktualisiert.</Card>
+</CardGroup>
+
+**Game Server** Wählen Sie das Spiel von links auf der Registerkarte. Ready choice bringt Service, Protokoll und Standard-Port. **Subdomains**, **Server IP** und **Hafen** Füllen Sie die Felder nach Ihrem eigenen Server. Überprüfen Sie den Entwurf auf der rechten Seite.
+
+**DNS Registrierung erstellen** Die Schaltfläche erstellt die Datensätze, die nach der Bestätigung vorbereitet wurden. Vergleichen Sie den bereiten Port mit dem echten Server-Port. Die Installation des CNAME, wenn Sie Zonely Spielschutz [Firewall & WAF](/de/guides/firewall-waf) verwenden Folgen Sie dem Leitfaden.
+
+## Verwalten Sie DNS-Logs
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-07-de.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA3LWRlLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJOZXVlciBETlMtRGF0ZW5zYXR6LCBiZXN0ZWhlbmRlIEROUy1EYXRlbnPDpHR6ZSIsImxvY2FsZSI6ImRlIiwibGF5b3V0Ijp7IndpZHRoIjoxMjk4LCJoZWlnaHQiOjc1MCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTI1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC44OTI5MTIxNzI1NzMxODk2LCJ5IjowLjIzMDY2NjY2NjY2NjY2NjY2LCJ4MiI6MC45NTMwMDQ2MjI0OTYxNDc5LCJ5MiI6MC4yNzE5OTk5OTk5OTk5OTk5NiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjA3MDg3ODI3NDI2ODEsInkiOjAuMjMwNjY2NjY2NjY2NjY2NjYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0Nzc2NTc5MzUyODUwNTM4NiwieSI6MC4zOTA2NjY2NjY2NjY2NjY2NiwieDIiOjAuOTUyMjM0MjA2NDcxNDk0NiwieTIiOjAuODEzMzMzMzMzMzMzMzMzNCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTk5MzgzNjY3MTgwMjc3LCJ5IjowLjM5MDY2NjY2NjY2NjY2NjY2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA3LnBuZyIsImRlIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNy1kZS5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-07-de.png" alt="New DNS record, existing DNS records" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Neuer DNS-Datensatz">Öffnet das Fenster, in dem entsprechende Bereiche verfügbar sind.</Card>
+  <Card title="2. Aktuelle DNS-Daten">Verwalten Sie den Typ, den Namen, das Ziel, TTL und den Proxy-Status in dieser Tabelle.</Card>
+</CardGroup>
+
+**DNS** Lesen Sie den Typ, den Namen, das Ziel, TTL und den Proxy-Status auf der Registerkarte. **Edit** Registrierung forma lädt; **Löschung** Anforderungsbestätigung. **Neue DNS Registrierung** Öffnen Sie ein neues Formular mit der Schaltfläche.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-08-de.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA4LWRlLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wOC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJSZWdpc3RyaWVydW5nc2FydCwgUHJveHktV2FobCIsImxvY2FsZSI6ImRlIiwibGF5b3V0Ijp7IndpZHRoIjoxMDQ4LCJoZWlnaHQiOjM5MSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTAwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDM4OTMxMjk3NzA5OTIzMTUsInkiOjAuMjQ4MDgxODQxNDMyMjI1MDYsIngyIjowLjI2MzM1ODc3ODYyNTk1NDIsInkyIjowLjM2MDYxMzgxMDc0MTY4Nzk3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI3MjkwMDc2MzM1ODc3ODYsInkiOjAuMjQ4MDgxODQxNDMyMjI1MDYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjI3NDgwOTE2MDMwNTM0MzUsInkiOjAuMzkxMzA0MzQ3ODI2MDg3LCJ4MiI6MC40OTQyNzQ4MDkxNjAzMDUzNiwieTIiOjAuNTcyODkwMDI1NTc1NDQ3NywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC41MDM4MTY3OTM4OTMxMjk3LCJ5IjowLjM5MTMwNDM0NzgyNjA4NywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wOC5wbmciLCJkZSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDgtZGUucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-08-de.png" alt="Registration type, Proxy choice" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Registrierungsart">Auswählen A,AAA,CNAME, MX, TXT, SRV oder CAA.</Card>
+  <Card title="2. Wahl des Bevollmächtigten">Die Notwendigkeit für Proxy von Web- und Spielprotokollen ist unterschiedlich.</Card>
+</CardGroup>
+
+| Registrierungstyp | Ziel für den Eintritt |
+| --- | --- |
+| A | IPv4-Adresse. |
+| AAAA | IPv6-Adresse. |
+| CNAME | Zieldomänenname. Fügen Sie keinen Dateipfad zum Protokoll hinzu oder enden Sie per. |
+| MX | E-Mail-Server und Priorität. |
+| TXT | Verifizierung oder Textwert vom Anbieter bereitgestellt. |
+| SRV | Service, Protokoll, Port, Priorität, Gewicht und Ziel. |
+| CAA | Flag, Label und verwandter Wert. |
+
+Für den Stammbereich **@**Für das Unterfeld `www` oder `play` geben Sie den Namen ein wie. **TTL** und die verfügbaren Typen **Prox** Wählen Sie Ihre Präferenz. Vergleichen Sie Ihren Provider mit dem Typ und dem Ziel, das Sie möchten, bevor Sie sich registrieren.
+
+### SRV Felder
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-09-de.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA5LWRlLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wOS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTZXJ2aWNlIHVuZCBQcm90b2tvbGwsIFppZWxwb3J0IiwibG9jYWxlIjoiZGUiLCJsYXlvdXQiOnsid2lkdGgiOjEwOTgsImhlaWdodCI6NDc0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjUwNTQ2NDQ4MDg3NDMxNzEsInkiOjAuMzIyNzg0ODEwMTI2NTgyMywieDIiOjAuNzI2Nzc1OTU2Mjg0MTUzLCJ5MiI6MC40NzI1NzM4Mzk2NjI0NDcyNiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43MzU4ODM0MjQ0MDgwMTQ2LCJ5IjowLjMyMjc4NDgxMDEyNjU4MjMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjI3NDEzNDc5MDUyODIzMzE0LCJ5IjowLjQ5NTc4MDU5MDcxNzI5OTYsIngyIjowLjQ5NTQ0NjI2NTkzODA2OTIzLCJ5MiI6MC42NDU1Njk2MjAyNTMxNjQ2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjUwNDU1MzczNDA2MTkzMDgsInkiOjAuNDk1NzgwNTkwNzE3Mjk5NiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wOS5wbmciLCJkZSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDktZGUucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-09-de.png" alt="Service and protocol, Target port" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Dienst und Protokoll">USe die Felder  minecraft und TCP für Minecraft.</Card>
+  <Card title="2. Zielhafen">Enter der eigentliche Port des Spiels mit Priorität und Gewicht.</Card>
+</CardGroup>
+
+**SRV** zusätzliche Bereiche erscheinen. Minecraft Dienst z. B. `_minecraft`, Protokoll **TCP**, Ziel `play.zonely.example`. Holen Sie sich Port von Ihrem eigenen Gaming-Server; geben Sie die Priorität und Gewicht entsprechend Ihrer Installation. **Sparen** Diese Informationen werden an Cloudflare gesendet.
+
+## Verwalten des Cache
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-10-de.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEwLWRlLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJFaW56ZWxuZSBSZWluaWd1bmcgdm9uIFVSTCwgQ2FjaGUtVmVyaGFsdGVuIiwibG9jYWxlIjoiZGUiLCJsYXlvdXQiOnsid2lkdGgiOjEyNDgsImhlaWdodCI6NDgwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0ODg3ODIwNTEyODIwNTEzLCJ5IjowLjQ4OTU4MzMzMzMzMzMzMzMsIngyIjowLjQ5NTE5MjMwNzY5MjMwNzcsInkyIjowLjU2ODc1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjUwMzIwNTEyODIwNTEyODIsInkiOjAuNDg5NTgzMzMzMzMzMzMzMywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ4ODc4MjA1MTI4MjA1MTMsInkiOjAuNzkzNzUsIngyIjowLjI2NzYyODIwNTEyODIwNTEsInkyIjowLjg3MjkxNjY2NjY2NjY2NjcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMjc1NjQxMDI1NjQxMDI1NjYsInkiOjAuNzkzNzUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMTAucG5nIiwiZGUiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEwLWRlLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-10-de.png" alt="Single URL cleaning, Cache behavior" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Einzelne URL-Reinigung">Schreiben Sie die vollständige Adresse der aktualisierten Datei und löschen Sie diese URL.</Card>
+  <Card title="2. Cacheverhalten">Set Entwicklungsmodus, Cache-Level und Browserzeit.</Card>
+</CardGroup>
+
+**Cache** Vollständige Adresse für einzelne Dateien auf der Registerkarte **URL Reinigung** drücken Sie die entsprechende Reinigungstaste. **Alle Cache löschen** bittet um die Genehmigung für den gesamten Bereich.
+
+Aus dem unteren Bereich **Entwicklungsmodus**, **Cache Level** und **Browser-Cache** Wählen Sie Präferenzen. Diese Auswahlmöglichkeiten werden separat gesendet, wenn sie sich ändern; warten Sie nicht auf eine zusätzliche Batch-Record-Taste.
+
+## Wählen Sie Sicherheitspräferenzen
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-11-de.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTExLWRlLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBbmdyaWZmc3NjaHV0eiwgSFRUUFMgUHLDpGZlcmVuemVuIiwibG9jYWxlIjoiZGUiLCJsYXlvdXQiOnsid2lkdGgiOjExOTgsImhlaWdodCI6NDIxLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzODM5NzMyODg4MTQ2OTExNCwieSI6MC4zNzUyOTY5MTIxMTQwMTQyLCJ4MiI6MC45NjE2MDI2NzExMTg1MzA5LCJ5MiI6MC41NDg2OTM1ODY2OTgzMzczLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2OTk0OTkxNjUyNzU0NTksInkiOjAuMzc1Mjk2OTEyMTE0MDE0MiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNTA1MDA4MzQ3MjQ1NDA5LCJ5IjowLjc2MjQ3MDMwODc4ODU5ODYsIngyIjowLjcyMjAzNjcyNzg3OTc5OTcsInkyIjowLjg1MjczMTU5MTQ0ODkzMTEsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzMwMzgzOTczMjg4ODE0NywieSI6MC43NjI0NzAzMDg3ODg1OTg2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTExLnBuZyIsImRlIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMS1kZS5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-11-de.png" alt="Attack protection, HTTPS preferences" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Angriffsschutz">Verwalten Sie den Status unter Angriff mit diesem Button.</Card>
+  <Card title="2. HTTPS-Präferenzen">Set HTTPS Redirect und automatische URL Korrektur separat.</Card>
+</CardGroup>
+
+**Sicherheit** auf der Registerkarte **Angriffsschutz** Verwaltet die Schaltfläche Unter Angriff Präferenz. Panel-Sicherheitsstufe, wenn mit dieser Schaltfläche **Medium** geschlossen wird, nimmt Wert an.
+
+Die Optionen **Sicherheitsniveau**, **Browsersteuerung**, **Immer HTTPS** und **Automatische HTTPS Korrektur** stehen zur Verfügung. Es wird angewendet, wenn sich jede Auswahl ändert. Überprüfen Sie die HTTPS-Einstellungen mit Ihrer vorhandenen Zertifikats- und Routing-Installation.
+
+## GuardBan Regeln vorbereiten
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-12-de.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEyLWRlLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJFcmtlbm51bmdzc2Nod2VsbGVuLCBJUC1UcmFuc2FrdGlvbnNsaXN0ZSIsImxvY2FsZSI6ImRlIiwibGF5b3V0Ijp7IndpZHRoIjoxMjk4LCJoZWlnaHQiOjk4OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTI1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDY5OTUzNzc1MDM4NTIwOCwieSI6MC4yOTY1NTg3MDQ0NTM0NDEzLCJ4MiI6MC4yNjY1NjM5NDQ1MzAwNDYyLCJ5MiI6MC4zMzUwMjAyNDI5MTQ5Nzk4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI3NDI2ODEwNDc3NjU3OTM3LCJ5IjowLjI5NjU1ODcwNDQ1MzQ0MTMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0Nzc2NTc5MzUyODUwNTM5LCJ5IjowLjY4OTI3MTI1NTA2MDcyODcsIngyIjowLjk1MjIzNDIwNjQ3MTQ5NDYsInkyIjowLjg1ODI5OTU5NTE0MTcwMDQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU5OTM4MzY2NzE4MDI3NywieSI6MC42ODkyNzEyNTUwNjA3Mjg3LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEyLnBuZyIsImRlIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMi1kZS5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-12-de.png" alt="Detection thresholds, IP transaction list" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Nachweisschwellen">Set unerwiderte Eingabe, Formular, API und Risikoschwelle zusammen.</Card>
+  <Card title="2. IP-Handelsliste">Warum, verfolgen Sie die Zeit der Punkte, angewandten Handel und finish.</Card>
+</CardGroup>
+
+**GuardBan** Auf der Registerkarte **Passiv, Suggestion** oder **Automatisch** Wählen Sie das Arbeitsformat. Setzen Sie unerwiderte Eingabe, Informationsübermittlung, API und Risikoschwellenwerte. **Vertrauenswürdiges IP** und **Niemals blockieren** Geben Sie die Adressenzeilen in Listen ein.
+
+Karten- und Listenänderungen **Sparen** Senden mit. Modus-Tasten senden auch die Werte dieses Moments zusammen mit dem ausgewählten Modus. IP, Punkte, Ursache, angewandter Prozess und Endzeit aus der unteren Tabelle überwachen; **Abziehen** entfernt die entsprechende Anwendung.
+
+### Manueller IP-Betrieb
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-13-de.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEzLWRlLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJaZWl0IHVuZCBCZXNjaHJlaWJ1bmcsIGFuenV3ZW5kZW5kZXIgUHJvemVzcyIsImxvY2FsZSI6ImRlIiwibGF5b3V0Ijp7IndpZHRoIjoxMDQ4LCJoZWlnaHQiOjMyMywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTAwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC43MzY2NDEyMjEzNzQwNDU2LCJ5IjowLjMwMDMwOTU5NzUyMzIxOTg0LCJ4MiI6MC45NTYxMDY4NzAyMjkwMDc2LCJ5MiI6MC40MzY1MzI1MDc3Mzk5MzgwNywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjU2NDg4NTQ5NjE4MzIxLCJ5IjowLjMwMDMwOTU5NzUyMzIxOTg0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC41MDU3MjUxOTA4Mzk2OTQ3LCJ5IjowLjU1NDE3OTU2NjU2MzQ2NzUsIngyIjowLjk1NjEwNjg3MDIyOTAwNzYsInkyIjowLjY5MDQwMjQ3Njc4MDE4NTcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY1NjQ4ODU0OTYxODMyMSwieSI6MC41NTQxNzk1NjY1NjM0Njc1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEzLnBuZyIsImRlIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMy1kZS5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-13-de.png" alt="Time and description, Process to be applied" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Zeit und Beschreibung">Spezifizieren Sie, warum IP verarbeitet wird und time.</Card>
+  <Card title="2. Anwendbares Verfahren">Wählen Sie eine der Uhren, Verifizierung, Blockierung oder zuverlässige IP-Optionen.</Card>
+</CardGroup>
+
+**Manuell** Drücken Sie die Schaltfläche. Füllen Sie die IP-Adresse, Risiko-Score, Beschreibung und Zeit. **Nur zuschauen, Managed Challenge, Challenge, Temporary Block, Permanent Block** oder **Vertrauenswürdiges IP** Wählen Sie, was für Operationen **Beantragen** Senden mit geeignet ist.
+
+Die Zeitoptionen sind 5 Minuten, 15 Minuten, 1 Stunde, 6 Stunden, 24 Stunden und manuell. Verwalten Sie die Aufzeichnung auf der Liste, um anhaltende Hindernisse zu beseitigen; verlassen Sie sich nicht auf die Wahl der vorübergehenden Zeit.

@@ -1,0 +1,64 @@
+---
+title: "API-v1-Referenz"
+description: "Diese Version bietet Lesezugriff. Die Antwort enthält die unten aufgeführten Felder."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+Diese Version bietet Lesezugriff. Die Antwort enthält die unten aufgeführten Felder.
+
+[API-Schnellstart](/de/developers/overview)
+
+## Versionsstatus
+
+Die Routen wurden in der lokalen Entwicklungsversion geprüft. Ihre Installation benötigt das API-v1-Update.
+
+## Authentifizierung
+
+Verwenden Sie die Adresse Ihrer Zonely-Website. Aktivieren Sie die API im Adminbereich und bewahren Sie den Schlüssel auf Ihrem Server auf.
+
+`X-API-Key` · `Authorization: Bearer <token>`
+
+## Seitennavigation
+
+Übergeben Sie next_offset bei der nächsten Listenanfrage als offset. null kennzeichnet die letzte Seite.
+
+- `limit` (1–100, 20)
+- `offset` (0–1,000,000, 0)
+
+Rufen Sie einen Eintrag über die Listenadresse mit `/{id}` auf.
+
+Preise und Guthaben sind Dezimalzeichenfolgen. Produktpreis und Bestand sind gespeicherte Werte; Kassenbeträge und Variantenbestände werden nicht berechnet.
+
+Bereinigen Sie HTML-Felder vor der Darstellung in einer anderen Anwendung.
+
+## Antworten und Fehler
+
+| HTTP | JSON |
+| --- | --- |
+| 400 | `invalid_pagination` |
+| 401 | `api_key_required` / `status: error` |
+| 404 | `not_found` |
+| 405 | `method_not_allowed` |
+| 429 | `Retry-After` |
+| 503 | `unavailable` / `status: error` |
+
+[Website-Einstellungen](/de/developers/api-v1/site) · `GET /api/v1/site`
+
+[Produktkategorien](/de/developers/api-v1/categories) · `GET /api/v1/categories` · `GET /api/v1/categories/{id}`
+
+[Produkte](/de/developers/api-v1/products) · `GET /api/v1/products` · `GET /api/v1/products/{id}`
+
+[Ankündigungen](/de/developers/api-v1/announcements) · `GET /api/v1/announcements` · `GET /api/v1/announcements/{id}`
+
+[Slider](/de/developers/api-v1/sliders) · `GET /api/v1/sliders` · `GET /api/v1/sliders/{id}`
+
+[Eigene Seiten](/de/developers/api-v1/pages) · `GET /api/v1/pages` · `GET /api/v1/pages/{id}`
+
+[Währungen](/de/developers/api-v1/currencies) · `GET /api/v1/currencies` · `GET /api/v1/currencies/{id}`
+
+[Benutzer](/de/developers/api-v1/users) · `GET /api/v1/users` · `GET /api/v1/users/{id}`
+
+[Bestellungen](/de/developers/api-v1/orders) · `GET /api/v1/orders` · `GET /api/v1/orders/{id}`
+
+[Supportanfragen](/de/developers/api-v1/support-tickets) · `GET /api/v1/support-tickets` · `GET /api/v1/support-tickets/{id}`

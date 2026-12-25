@@ -1,0 +1,29 @@
+---
+title: "请求样本"
+description: "用您的 API 密钥向现有的交易地址发送请求 。"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+## GET · 清单类别
+
+```bash
+curl "https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Products&container=CategoriesListController&start=0&length=20" \
+  --header "X-API-Key: $ZONELY_API_KEY"
+```
+
+## GET THIS WEBSITE
+
+从您服务器上的运行中的应用程序中 :
+
+```javascript
+const response = await fetch(
+  "https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Products&container=ProductsListController&start=0&length=10",
+  { headers: { "X-API-Key": process.env.ZONELY_API_KEY } }
+);
+const result = await response.json();
+console.log(result);
+```
+
+## 文件邮报
+
+以形式体发送文件,例如产品视觉. [例如,产品创造](/zh-CN/developers/overview) 字段和文件提交信息一起显示。 JSON 接受的业务活动 `Content-Type: application/json` 使用。

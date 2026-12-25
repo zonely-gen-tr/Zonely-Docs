@@ -1,0 +1,81 @@
+---
+title: "ZonelyWebSender"
+description: "Instale conexão de porta ou sem porta para entrega de scripts Minecraft."
+icon: "/images/doc-icons/baglantilar--websender.svg"
+---
+
+ZonelyWebSender está com o console dos comandos do servidor Minecraft do site. O site se conecta ao plugin em conexão com o porto; o plugin na conexão sem porta funciona a partir do site.
+
+## Instale o plugin
+
+[Das publicações oficiais](https://github.com/zonely-gen-tr/ZonelyWebSender/releases) Baixe JAR Arquivo. **plugs/** Coloque na pasta e se formou no primeiro começo. **Plugins/ZonelyWebSender/config.yml** Abra o arquivo.
+
+## Selecione o tipo de conexão
+
+<Tabs>
+<Tab title="com porto">
+<div className="zn-developer-code">
+
+```yaml title="Com um porto · config.yml" icon="/images/doc-icons/ui-file-code.svg" lines highlight={1-3}
+connection-mode: port
+socketPort: 9876
+socketPassword: 'YOUR_LONG_UNIQUE_PASSWORD'
+relay-url: ''
+```
+
+</div>
+
+**soquetePort**TCP Porta que separa sua hospedagem para WebSender. **SUBVENÇÃO DE PASSAGEM**A senha comum que você usará no painel.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-web-port-pt-BR.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydC1wdC1CUi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXdlYi1wb3J0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Ik1vZG8gZGUgY29uZXjDo28sIGVuZGVyZcOnbyBJUCBkbyBzZXJ2aWRvciwgcG9ydGEgZG8gcGx1Zy1pbiwgc2VuaGEgZG8gcGx1Zy1pbiIsImxvY2FsZSI6InB0LUJSIiwibGF5b3V0Ijp7IndpZHRoIjo3NzMsImhlaWdodCI6MzkzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo3MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjIxMTE5NTkyODc1MzE4MDY2LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuMzE4MDY2MTU3NzYwODE0MjYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC4yMTExOTU5Mjg3NTMxODA2NiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjU0NDUyOTI2MjA4NjUxNCwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjY1MTM5OTQ5MTA5NDE0NzYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC41NDQ1MjkyNjIwODY1MTQsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC42ODE5MzM4NDIyMzkxODU3LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNzg4ODA0MDcxMjQ2ODE5NCwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjY4MTkzMzg0MjIzOTE4NTcsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC44MTkzMzg0MjIzOTE4NTc1LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuOTI2MjA4NjUxMzk5NDkxLCJjb2xvciI6IiNmYmJmMjQiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuODE5MzM4NDIyMzkxODU3NSwidGV4dCI6IjQiLCJjb2xvciI6IiNmYmJmMjQiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4td2ViLXBvcnQucG5nIiwicHQtQlIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydC1wdC1CUi5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-web-port-pt-BR.png" alt="Connection mode, Server IP Address, Plugin Port, Plugin Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="Modo de conexão 1.">Match com porta ou seleção sem porta no plugin.</Card>
+  <Card title="2. Endereço IP do servidor">Entrar a contrariedade em sua configuração do servidor.</Card>
+  <Card title="3o Porto Adicionado">Entrar a contrariedade em sua configuração do servidor.</Card>
+  <Card title="Senha do Plugin 4.">Entrar a contrariedade em sua configuração do servidor.</Card>
+</CardGroup>
+</Tab>
+<Tab title="sem porto">
+<div className="zn-developer-code">
+
+```yaml title="Sem um porto · config.yml" icon="/images/doc-icons/ui-file-code.svg" lines highlight={1-3}
+connection-mode: portless
+relay-url: 'https://example.com'
+socketPassword: 'YOUR_LONG_UNIQUE_PASSWORD'
+poll-ticks: 20
+```
+
+</div>
+
+**Retransmissão-url** Digite o endereço de raiz HTTPS do seu site no campo. **SUBVENÇÃO DE PASSAGEM** o painel deve ser o mesmo. Neste modo, o plugin se conecta ao site para fora.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-web-portless-pt-BR.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydGxlc3MtcHQtQlIucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydGxlc3Mtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTW9kbyBkZSBjb25leMOjbywgZW5kZXJlw6dvIElQIGRvIHNlcnZpZG9yLCBzZW5oYSBkbyBwbHVnLWluIiwibG9jYWxlIjoicHQtQlIiLCJsYXlvdXQiOnsid2lkdGgiOjc3MywiaGVpZ2h0IjozMzksImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjcyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuMjQ0ODM3NzU4MTEyMDk0NCwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjM2ODczMTU2MzQyMTgyODksImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC4yNDQ4Mzc3NTgxMTIwOTQ0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNjMxMjY4NDM2NTc4MTcxMSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjc1NTE2MjI0MTg4NzkwNTYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC42MzEyNjg0MzY1NzgxNzExLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNzkwNTYwNDcxOTc2NDAxMiwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjkxNDQ1NDI3NzI4NjEzNTcsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC43OTA1NjA0NzE5NzY0MDEyLCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydGxlc3MucG5nIiwicHQtQlIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydGxlc3MtcHQtQlIucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-web-portless-pt-BR.png" alt="Connection mode, Server IP Address, Plugin Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="Modo de conexão 1.">Match com porta ou seleção sem porta no plugin.</Card>
+  <Card title="2. Endereço IP do servidor">Entrar a contrariedade em sua configuração do servidor.</Card>
+  <Card title="Senha do Plugin">Entrar a contrariedade em sua configuração do servidor.</Card>
+</CardGroup>
+</Tab>
+</Tabs>
+
+## Crie um registro de painel
+
+Painel de gerenciamento **Loja → Servidores** abra a parte. Adicione um novo servidor ou edite o registro correspondente. Como um veículo **Websender**Selecione o modo que você usa no plugin como um link. Endereço de correspondência, porta TCP e senha no modo porta. Use a mesma senha comum no modo sem porta.
+
+Salve o arquivo e reinicie o servidor de jogos.
+
+## Veja o link
+
+Se houver tempo limite na conexão de porta, você pode comparar TCP acesso e porta; endereço do site, acesso HTTPS e senha comum no modo sem portless. Se a conexão estiver instalada, mas se o produto não entregar, verifique a seleção do servidor e o comando de console.
+
+[Projeto e configuração](https://github.com/zonely-gen-tr/ZonelyWebSender) · [Servidores](/pt-BR/guides/servers) · [Conexões e ferramentas](/pt-BR/integrations/overview)

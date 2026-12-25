@@ -1,0 +1,54 @@
+---
+title: "Dịch vụ trực tuyến, hệ thống RCON và vấn đề giao hàng"
+description: "Các sản phẩm nhận được từ trang web không được gửi trong trò chơi, WebSender 8000 cổng và các tập lệnh bàn điều khiển."
+icon: "/images/doc-icons/ui-terminal.svg"
+---
+
+Khi mua một sản phẩm hoặc cân bằng từ bạn Zonely cửa hàng, lệnh truyền tới máy chủ trò chơi tương ứng được thực hiện qua WebSender hoặc RCON Thủ tục.
+
+---
+
+## Nhiều người thường xuyên hỏi về các vấn đề và giải pháp
+
+<AccordionGroup>
+  <Accordion title="Kết nối">
+    Bạn có lỗi này khi trang web của bạn không truy cập được bổ sung WebSender trên TCP trên máy chủ game.
+
+    * **1. Bức tường an toàn ( Cổng 82000) Quy tắc:**
+      Mặc định WebSender **TCP 8000** Nghe theo cổng. Nếu máy chủ trò chơi đóng cửa vào máy (Gravers Firewall hay Linux?) Zonely Không thể đặt kết nối máy phục vụ.
+      * **Linux (UFW):**
+        ```bash title="Thiết bị cuối máy phục vụ"
+        sudo ufw allow 8000/tcp
+        sudo ufw reload
+        ```
+      * **Máy phục vụ Windows:** Tường lửa bảo vệ Windows -> *Theo quy tắc mặc định (luật lệ hạn chế ->)* Điều luật mới -> * Port * TCP 8000 -> * Cho phép Link *.
+      * **Bảng điều khiển máy:** Xác nhận rằng cổng WebSender được mở trên thẻ « Quản lý Cổng hoặc « Cửa sổ » trên các bảng máy chủ trò chơi như Keyubu, Batimat hay Rabisu.
+
+    * **2. Cloudflare Lỗi mây cam:**
+      Cho địa chỉ WebSender của bạn `websender.alanadiniz.com` Nếu bạn đang sử dụng một subdomain, đăng ký này được bật Cloudflare **Mây cam (đã phơi bày)** không nhất thiết **Mây xám (DNS Chỉ)** Chắc vậy.
+  </Accordion>
+
+  <Accordion title="WebSender có vẻ có kết nối nhưng lệnh rơi vào bàn chơi game">
+    Nếu kiểm tra kết nối không hoạt động sau khi mua xong,
+
+    * **Mật khẩu và HÌNH Algrithm Dispute:**
+      Zonely trong bảng quản lý **Máy phục vụ  BAR sửa đổi mật khẩu   Mạng cho người tàn tật** với máy chủ trò chơi của bạn `plugins/WebSender/config.yml` trong tập tin `password` Hãy đảm bảo khu vực này giống như lá thư.`ş`, `ı`, `ğ`) hoặc không sử dụng không gian.
+    * **Định dạng trục - Y trong lệnh:**
+      Tên người chơi trong mẫu lệnh `%player%`Cho pcs `%amount%` Dùng Zonely Biến chuẩn như. Biến số giả (v. d. `{player}` hay `%username%`) dẫn tới lỗi cú pháp trên máy phục vụ.
+  </Accordion>
+
+  <Accordion title="Người chơi không thể cung cấp hoặc biến mất khi nó không có trong trò chơi">
+    Một số Minecraft lệnh (eg `/give %player% ...` hay `/eco give %player% ...`) Cần phải tích cực ghi lưu người chơi vào máy phục vụ.
+
+    * **Tại sao Gốc:** Nếu máy chơi không có trong trò chơi khi mua sắm trên trang web, lệnh trình phục vụ chạy *"Đã tìm thấy ghi chú người chơi"* (Không tìm thấy người chơi nào) lỗi và mục này có thể biến mất mà không rơi xuống đất.
+    * **Giải pháp:**
+      1. Zonely Bảng quản lý -> **Lưu sản phẩm** Đến khu vực.
+      2. Sửa và **"Sự giải thoát khi ở trong trò chơi" (Trên mạng yêu cầu)** Bật tùy chọn.
+      3. Khi tùy chọn này được mở, Zonely đưa sản phẩm vào lượng tử; người chơi tự động kích hoạt lệnh WebSender hoặc ZonelyCore khi nó đăng nhập vào máy chủ.
+  </Accordion>
+
+  <Accordion title="Có gì khác nhau giữa RCON và WebSender, tôi nên chọn cái nào?">
+    * **Trình duyệt Mạng (RRequired):** Minecraft Nó dùng bộ mã hóa để xác thực, trọng lượng ánh sáng và hoạt động ổn định trên máy chủ lớn.
+    * **RCON:** Minecraft máy phục vụ `server.properties` là giao thức nằm trong tập tin. Bổ sung thêm không cần thiết, mà còn cần thiết về mật mã và bảo mật cổng. `rcon.password` Rất mạnh mẽ lưu giữ khu vực và `rcon.port` Phải an toàn để mở cửa ra ngoài.
+  </Accordion>
+</AccordionGroup>

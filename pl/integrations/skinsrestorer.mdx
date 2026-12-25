@@ -1,0 +1,56 @@
+---
+title: "Odnowiacz skinsorerName"
+description: "Przygotuj wspólny sklep MySQL i niestandardowe skóry dla wyświetlania graczy."
+icon: "/images/doc-icons/baglantilar--skinsrestorer.svg"
+---
+
+SkinsRestorer zarządza widokami graczy. Podłącz te same informacje MySQL i przedrostek tabeli do korzystania ze wspólnego sklepu na wielu serwerach.
+
+<Note>
+Schemat bazy danych **Zgodność z Bazą Zonely:** SkinsRestorer jest dostosowany specjalnie do Zonely; dzięki dodatkowym kolumnom dodanym do programu, system działa znacznie bardziej zoptymalizowany i wydajniejszy. Mecze UUID są tworzone automatycznie za pośrednictwem zarejestrowanego konta użytkownika na stronie.
+</Note>
+
+## Instaluj pakiet platformy
+
+[Odnowiacz skinsPosterunek](https://github.com/SkinsRestorer/SkinsRestorer/releases) Pobierz pakiet, który pasuje do Twojej platformy. JAR w instalacji papieru / spigot **plugs/** umieścić w folderze. Proxy sieć [resmoll etapy instalacji](https://skinsrestorer.net/docs/installation) Zastosuj oba proxy do układu backend.
+
+## Wybierz wspólną bazę danych
+
+Zonely panel **Ustawienia → Baza danych** otwórz część. Zdobądź adres, port, nazwę i informacje dostępu do własnej bazy danych. **Integracja Builder → Odnowiacz skinsName** otwórz część. **15.12.6** Typ zapisu w konfiguracji **datage.type** wybrany przez pole.
+
+<div className="zn-developer-code">
+
+```yaml title="Odnowiciel skóry 15.12.6 · odpowiednia sekcja"
+database:
+  type: MYSQL
+  host: 'db.example.com'
+  port: 3306
+  database: 'zonely'
+  username: 'zonely_game'
+  password: 'DATABASE_PASSWORD'
+  tablePrefix: 'zonely_'
+```
+
+</div>
+
+**TablePrefix: zonely _** Dopasuj wartość ze wspólnym połączeniem. Na podstawie nazw domen w pliku, który tworzy, jeśli używasz innej wersji. Restart i restart; również nosić istniejące rekordy skórne na przejściu do różnych rodzajów przechowywania.
+
+## Dodaj niestandardowe spojrzenie
+
+Można stworzyć skórę, która jest bezpośrednio nazwana z własnym adresem wizualnym, który oferuje PNG:
+
+<div className="zn-developer-code">
+
+```text title="Przykład autoryzowanego serwera lub konsoli proxy"
+sr createcustom lobi "https://siteadresin.example/skins/lobi.png" classic
+```
+
+</div>
+
+Zmień adres w próbce za pomocą własnego łącza PNG. Aktor **/skin set lobi** z zarejestrowanym widokiem, który możesz wybrać. Dokonaj procesu w instalacji sieciowej za pomocą pośrednika, który zarządza sklepem ze skórą.
+
+## If the appear does not change
+
+Sprawdź najpierw pakiet platformy i połączenie pamięci. Porównaj nazwę skóry, bezpośredni adres PNG i wspólny przedrostek tabeli. Zauważ, że rejestracja MySQL może być inna niż przechowywanie pliku.
+
+[Ustawienia przechowywania](https://skinsrestorer.net/docs/configuration/database) · [Skóry specjalne](https://skinsrestorer.net/docs/features/custom-skins) · [Połączenia i narzędzia](/pl/integrations/overview)

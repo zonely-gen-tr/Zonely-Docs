@@ -1,0 +1,207 @@
+---
+title: "Tebex Store"
+description: "Tebex स्टोर की स्थापना: परियोजना खोलने, ऑफ़लाइन मंच चयन, एपीआई स्विच, वेबहुक और पैकेज निर्माण।"
+sidebarTitle: "Tebex Store"
+icon: "/images/doc-icons/odemeler--tebex-store.png"
+---
+
+<img src="/images/doc-icons/odemeler--tebex-store.png" alt="Tebex Store logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+यह पृष्ठ एक सरल तरीके से Tebex स्टोर के माध्यम से क्रेडिट बेचने के लिए आवश्यक चरणों को बताता है। Tebex स्टोर प्लगइन आपकी साइट पर स्थानीय क्रेडिट लोडिंग स्क्रीन को बदलकर सीधे Tebex इंफ्रास्ट्रक्चर को उत्पाद और संतुलन की बिक्री को जोड़ता है।
+
+<Note>
+**महत्वपूर्ण:** जब Tebex स्टोर मॉड्यूल सक्रिय हो जाता है, तो प्रबंधन पैनल पर क्लासिक क्रेडिट पैकेज अक्षम रहते हैं और Tebex स्टोर को प्रतिस्थापित करते हैं। क्रेडिट उत्पाद अब Tebex के किनारे पैकेज से प्रबंधित किए जाते हैं, स्थानीय पैकेज से नहीं।
+</Note>
+
+## क्रेडिट की गणना कैसे करें?
+
+हमारे सिस्टम क्रेडिट मात्रा **पैकेज की संख्या** लेता है:
+
+* **100 क्रेडिट** पैकेज = **100 क्रेडिट**
+* **250 क्रेडिट**, **500 क्रेडिट** पैकेज नामों में क्रेडिट की राशि स्पष्ट रूप से संकेतित की जानी चाहिए।
+* यदि कोई संख्या नाम का पैकेज नहीं है तो उत्पाद की बिक्री की कीमत बैकअप के रूप में इस्तेमाल की जा सकती है। सबसे गारंटी तरीका पैकेज नाम पर स्पष्ट संख्या लिखना है।
+
+---
+
+## 1. Zonely में Tebex स्टोर मॉड्यूल को सक्रिय करें
+
+प्रबंधन पैनल से:
+**Settings → Addons → Puzzle Store**
+
+Tebex स्टोर मॉड्यूल को सक्रिय करें और सेटिंग्स स्क्रीन पर स्विच करें।
+
+---
+
+## 2. Tebex.io पर परियोजनाओं का निर्माण
+
+1. [Tebex निर्माता पैनल](https://creator.tebex.io)लॉग इन करें **एक परियोजना बनाएँ** प्रारंभ (नया परियोजना)
+2. **परियोजना का नाम** क्षेत्र में अपना सर्वर नाम टाइप करें।
+3. डोमेन से **मुद्रा** डिफ़ॉल्ट मुद्रा (उदाहरण के लिए चुनें USD)।
+4. **आपकी परियोजना** से **मैं एक गेम सर्वर चला गया** विकल्प की जाँच करें।
+5. उपयोगकर्ता अनुबंध की पुष्टि करके जारी रखें।
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-01-create-project-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAxLWNyZWF0ZS1wcm9qZWN0LWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMS1jcmVhdGUtcHJvamVjdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLgpKrgpLDgpL/gpK/gpYvgpJzgpKjgpL4g4KSV4KS+IOCkqOCkvuCkriwg4KSu4KWB4KSm4KWN4KSw4KS+LCDgpIbgpKrgpJXgpL4g4KSq4KWN4KSw4KWL4KSc4KWH4KSV4KWN4KSfICjgpK7gpYjgpIIg4KSX4KWH4KSuIOCkuOCksOCljeCkteCksCDgpJXgpL4g4KS44KSC4KSa4KS+4KSy4KSoIOCkleCksOCkpOCkviDgpLngpYLgpIIpIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjg2OCwiaGVpZ2h0Ijo4NjMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjgyMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4xMjQ0MjM5NjMxMzM2NDA1NiwieSI6MC4yODczNjk2NDA3ODc5NDksIngyIjowLjg3NTU3NjAzNjg2NjM1OTQsInkyIjowLjMzNjAzNzA3OTk1MzY1MDA2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjg4NzA5Njc3NDE5MzU0ODQsInkiOjAuMjg3MzY5NjQwNzg3OTQ5LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4xMjQ0MjM5NjMxMzM2NDA1NiwieSI6MC40NTE5MTE5MzUxMTAwODExLCJ4MiI6MC44NzU1NzYwMzY4NjYzNTk0LCJ5MiI6MC41MDI4OTY4NzEzNzg5MTA4LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjg4NzA5Njc3NDE5MzU0ODQsInkiOjAuNDUxOTExOTM1MTEwMDgxMSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMTI1NTc2MDM2ODY2MzU5NDYsInkiOjAuNTkzMjc5MjU4NDAwOTI3LCJ4MiI6MC40MzA4NzU1NzYwMzY4NjY0LCJ5MiI6MC42Njc0MzkxNjU3MDEwNDI5LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjQ0MjM5NjMxMzM2NDA1NTMsInkiOjAuNTkzMjc5MjU4NDAwOTI3LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAxLWNyZWF0ZS1wcm9qZWN0LnBuZyIsImhpIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMS1jcmVhdGUtcHJvamVjdC1oaS5wbmcifX0= */}
+<img src="/images/panel/tebex-store-20261028/tebex-01-create-project-hi.png" alt="Project Name, Currency, Your Project (I operate a game server)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={3}>
+  <Card title="1. परियोजना का नाम">अपने सर्वर नाम टाइप करें।</Card>
+  <Card title="2. मुद्रा">रिपोर्टर और बिक्री मुद्रा का चयन करें।</Card>
+  <Card title="3. आपकी परियोजना">चेक 'मैं एक गेम सर्वर संचालित करता हूं' विकल्प।</Card>
+</CardGroup>
+
+---
+
+## 3. गेम और प्लेटफॉर्म चयन (वैकल्पिक: ऑफलाइन मोड)
+
+गेम सूची से **Minecraft** चयन '।
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-02-server-selection-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAyLXNlcnZlci1zZWxlY3Rpb24taGkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAyLXNlcnZlci1zZWxlY3Rpb24tc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTWluZWNyYWZ0IOCkmuCkr+CkqCIsImxvY2FsZSI6ImhpIiwibGF5b3V0Ijp7IndpZHRoIjo4MzMsImhlaWdodCI6ODQwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo3ODUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMjYxNzA0NjgxODcyNzQ5MSwieSI6MC4xODgwOTUyMzgwOTUyMzgxLCJ4MiI6MC40MzIxNzI4NjkxNDc2NTkwNywieTIiOjAuMzcxNDI4NTcxNDI4NTcxNDQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNDQ0MTc3NjcxMDY4NDI3MzcsInkiOjAuMTg4MDk1MjM4MDk1MjM4MSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMi1zZXJ2ZXItc2VsZWN0aW9uLnBuZyIsImhpIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMi1zZXJ2ZXItc2VsZWN0aW9uLWhpLnBuZyJ9fQ== */}
+<img src="/images/panel/tebex-store-20261028/tebex-02-server-selection-hi.png" alt="Minecraft Selection" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Minecraft चयन">Click on Minecraft box from the game server list.</Card>
+</CardGroup>
+
+### मंच चयन: Minecraft ऑफलाइन
+
+<Warning>
+**क्रिटिकल स्टेप:** सर्वर प्लेटफॉर्म स्क्रीन पर आवश्यक रूप से **Minecraft** चयन किया जाना चाहिए!
+यदि मानक "Minecraft: जावा संस्करण" का चयन किया जाता है, तो Tebex का उपयोगकर्ता नाम मोजांग / माइक्रोसॉफ्ट में खरीदी गई मूल प्रतिलिपि के माध्यम से उपयोगकर्ता नाम को सत्यापित करने की कोशिश करता है। यदि आपके खिलाड़ियों के पास गेम में एक अलग नाम के साथ साइट पर कोई प्रीमियम खाता दायित्व नहीं है या पंजीकरण नहीं है, तो Tebex उपयोगकर्ता नाम को सत्यापित नहीं करेगा और भुगतान विफल हो जाएगा।
+**Minecraft** मूल प्रतिलिपि सत्यापन तब हटा दिया जाता है जब चयनित किया जाता है; उपयोगकर्ता नामों और क्रॉस प्लेटफॉर्म (Bedrock/Geyser) प्रविष्टियों के सभी प्रकार को आसानी से माना जाता है।
+</Warning>
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-03-minecraft-offline-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAzLW1pbmVjcmFmdC1vZmZsaW5lLWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMy1taW5lY3JhZnQtb2ZmbGluZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNaW5lY3JhZnQg4KSR4KSr4KS84KSy4KS+4KSH4KSoIOCkquCljeCksuClh+Ckn+Ckq+CkvuCksOCljeCkriwg4KSc4KS+4KSw4KWAIOCksOCkluClh+CkgiDgpKzgpJ/gpKgiLCJsb2NhbGUiOiJoaSIsImxheW91dCI6eyJ3aWR0aCI6OTAzLCJoZWlnaHQiOjcwNCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6ODU1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjQ5MTY5NDM1MjE1OTQ2ODQ0LCJ5IjowLjQzMTgxODE4MTgxODE4MTgsIngyIjowLjY2NjY2NjY2NjY2NjY2NjYsInkyIjowLjY3NjEzNjM2MzYzNjM2MzYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNjc3NzQwODYzNzg3Mzc1NCwieSI6MC40MzE4MTgxODE4MTgxODE4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC44MTA2MzEyMjkyMzU4ODA0LCJ5IjowLjg1OTM3NSwieDIiOjAuOTEyNTEzODQyNzQ2NDAwOSwieTIiOjAuOTA2MjUsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTIzNTg4MDM5ODY3MTA5NywieSI6MC44NTkzNzUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDMtbWluZWNyYWZ0LW9mZmxpbmUucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAzLW1pbmVjcmFmdC1vZmZsaW5lLWhpLnBuZyJ9fQ== */}
+<img src="/images/panel/tebex-store-20261028/tebex-03-minecraft-offline-hi.png" alt="Minecraft Offline Platform, Continue Button" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Minecraft ऑफ़लाइन प्लेटफार्म">चेक Minecraft प्लेटफार्म सूची से ऑफलाइन विकल्प।</Card>
+  <Card title="2. जारी रखें बटन">Click निरंतर बटन को क्लिक करने के लिए चयन की पुष्टि करने और अगले चरण में जाने के लिए।</Card>
+</CardGroup>
+
+---
+
+## 4. सार्वजनिक टोकन, गुप्त कुंजी और वेबहुक यूआरएल
+
+Tebex निर्माता पैनल बायीं मेनू से **एकीकरण** खुला टैब।
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-04-integrations-menu-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA0LWludGVncmF0aW9ucy1tZW51LWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNC1pbnRlZ3JhdGlvbnMtbWVudS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBUEkg4KSV4KWB4KSC4KSc4KWAIOCkruClh+CkqOClgiwgV2ViaG9va3Mg4KSu4KWH4KSo4KWCIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjM0NCwiaGVpZ2h0IjozNTcsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjI5NiwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4xMTA0NjUxMTYyNzkwNjk3NywieSI6MC40NzYxOTA0NzYxOTA0NzYxNiwieDIiOjAuODg5NTM0ODgzNzIwOTMwMywieTIiOjAuNTc3MDMwODEyMzI0OTI5OSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MTg2MDQ2NTExNjI3OTA3LCJ5IjowLjQ3NjE5MDQ3NjE5MDQ3NjE2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4xMTA0NjUxMTYyNzkwNjk3NywieSI6MC41OTY2Mzg2NTU0NjIxODQ5LCJ4MiI6MC44ODk1MzQ4ODM3MjA5MzAzLCJ5MiI6MC42OTc0Nzg5OTE1OTY2Mzg2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkxODYwNDY1MTE2Mjc5MDcsInkiOjAuNTk2NjM4NjU1NDYyMTg0OSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNC1pbnRlZ3JhdGlvbnMtbWVudS5wbmciLCJoaSI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDQtaW50ZWdyYXRpb25zLW1lbnUtaGkucG5nIn19 */}
+<img src="/images/panel/tebex-store-20261028/tebex-04-integrations-menu-hi.png" alt="API Keys Menu, Webhooks Menu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. एपीआई कुंजी मेनू">खुला API स्विच अनुभाग।</Card>
+  <Card title="2. Webhooks मेनू">प्रबंधन आदेश अधिसूचना अंक।</Card>
+</CardGroup>
+
+### एपीआई कुंजी कॉपी करें
+
+1. **एकीकरण → API कुंजी** अनुभाग में प्रवेश करें।
+2. **सार्वजनिक टोकन** प्रतिलिपि मान और Zonely प्रबंधन पैनल **सार्वजनिक टोकन** में मान की प्रतिलिपि इसे क्षेत्र में पेस्ट करें।
+3. यदि निजी कुंजी क्षेत्र में कोई कुंजी नहीं है तो **कंपनी** बटन दबाकर और Zonely **TEBEX गुप्त कुंजी** में इसे फ़ील्ड में पेस्ट करें।
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-05-api-keys-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA1LWFwaS1rZXlzLWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNS1hcGkta2V5cy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLgpKjgpL/gpJzgpYAg4KSV4KWB4KSC4KSc4KWAIOCkieCkpOCljeCkquCkvuCkpuCkqCAoR2VuZXJhdGUpLCDgpLjgpL7gpLDgpY3gpLXgpJzgpKjgpL/gpJUg4KSf4KWL4KSV4KSoIOCkruClguCksuCljeCkryIsImxvY2FsZSI6ImhpIiwibGF5b3V0Ijp7IndpZHRoIjoxMDcyLCJoZWlnaHQiOjQ4NSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTAyNCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC44MzM5NTUyMjM4ODA1OTcxLCJ5IjowLjQzNzExMzQwMjA2MTg1NTY3LCJ4MiI6MC44OTczODgwNTk3MDE0OTI1LCJ5MiI6MC40OTQ4NDUzNjA4MjQ3NDIzLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkwNjcxNjQxNzkxMDQ0NzgsInkiOjAuNDM3MTEzNDAyMDYxODU1NjcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjYwNTQxMDQ0Nzc2MTE5NCwieSI6MC42NDMyOTg5NjkwNzIxNjUsIngyIjowLjk0MTIzMTM0MzI4MzU4MiwieTIiOjAuNzIxNjQ5NDg0NTM2MDgyNSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTA1NTk3MDE0OTI1MzczLCJ5IjowLjY0MzI5ODk2OTA3MjE2NSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNS1hcGkta2V5cy5wbmciLCJoaSI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDUtYXBpLWtleXMtaGkucG5nIn19 */}
+<img src="/images/panel/tebex-store-20261028/tebex-05-api-keys-hi.png" alt="Private Key Production (Generate), Public Token Value" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. निजी कुंजी उत्पादन (Generate)">क्लिक करके नई कुंजी उत्पन्न करें जनरेट बटन और दर्ज करें Zonely TEBEX गुप्त कुंजी क्षेत्र।</Card>
+  <Card title="2. सार्वजनिक टोकन मूल्य">Copy सार्वजनिक टोकन मूल्य और इसे Zonely पब्लिक टोकन फ़ील्ड में पेस्ट करें।</Card>
+</CardGroup>
+
+### वेबहुक यूआरएल परिभाषा
+
+1. मिडेक्स **एकीकरण → Webhooks → समापन बिंदु → जोड़ें समापन बिंदु** के पैनल में बटन पर क्लिक करें।
+2. सभी घटनाओं का चयन करें।
+3. **Endpoint URL** अनुभाग में निम्नलिखित सूचना पते टाइप करें:
+
+```
+https://siteniz.com/process/tebex_store
+```
+
+4. रजिस्टर करें, एकीकरण फिट की जांच के लिए वेबहुक अनुभाग दर्ज करें सही है।
+
+> [!]WARNING]
+> **महत्वपूर्ण:** Webhook को सत्यापित किए बिना कोई आदेश अधिसूचना नहीं है। Tebex पहले टेस्ट वेबहुक भेजकर अपनी साइट की प्रतिक्रिया की पुष्टि करता है।
+
+---
+
+## 5. क्रेडिट पैक बनाएं
+
+1. मध्यx **पैकेज** के पैनल में अनुभाग दर्ज करें।
+2. **नया जोड़ें → पैकेज** विकल्प पर क्लिक करें।
+3. क्रेडिट मात्रा के साथ पैकेज का नाम टाइप करें:
+   * `100 Kredi`
+   * `250 Kredi`
+   * `500 Kredi`
+4. मूल्य, विवरण, श्रेणी और दृश्य जानकारी भरें।
+5. **एक बनाना** साथ सहेजें।
+
+> [!]TIP]
+> आपको पैकेज नाम (`100 Kredi` जैसे) पर एक स्पष्ट संख्या में क्रेडिट की राशि लिखना होगा। सिस्टम स्वचालित रूप से इस संख्या को पढ़ता है और इसे उपयोगकर्ता खाता क्रेडिट में जोड़ता है।
+
+---
+
+## 6. यदि आप प्रसव योग्य त्रुटि प्राप्त करते हैं
+
+कभी-कभी पैकेज बनाते समय **घर** चेतावनी दे सकता है। यह चेतावनी बताती है कि शीर्ष पर वेबहुक URL अभी तक सत्यापित नहीं है।
+
+यदि आपको ऐसी चेतावनी मिलती है:
+1. पहला **API कुंजी** और **वेबहुक** पूरा कदम।
+2. Webhook सत्यापन सफल होने के बाद पैकेज को फिर से सहेजें।
+3. क्रेडिट लोडिंग पैकेज के लिए, आपको Tebex पक्ष पर इन-गेम स्क्रिप्ट (डिलिवरेबल) जोड़ने की आवश्यकता नहीं है; सिस्टम स्वचालित रूप से वेबहुक के माध्यम से क्रेडिट अपलोड करता है।
+
+---
+
+## 7. लाइव (लाइव) संक्रमण बिक्री के लिए और Tebex अनुमोदन कदम
+
+आपके द्वारा अपनी परियोजना बनाने के बाद, एक ऑनबोर्डिंग अलर्ट नोटिफिकेशन प्रबंधन पैनल के शीर्ष पर स्थित है:
+
+![Tebex Onboarding Notice](/images/panel/tebex-store-20261028/tebex-06-onboarding-banner-hi.png)
+
+> **जारी रखें:** * आप केवल भुगतान विधियों का उपयोग कर सकते हैं क्योंकि आपकी परियोजना सेटअप है और हमारी सामग्री और सुरक्षा टीम द्वारा अनुमोदित है। *
+> केवल परीक्षण विधियां सक्रिय हैं जब तक कि आपके स्टोर की जांच नहीं की जाती है और Tebex सामग्री और सुरक्षा टीम द्वारा अनुमोदित नहीं की जाती है। वास्तविक खिलाड़ी भुगतान प्राप्त करने के लिए (जीवित मोड में जाने के लिए) **जीने से पहले** कदम पूरा किया जाना चाहिए।
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-07-before-you-can-go-live-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA3LWJlZm9yZS15b3UtY2FuLWdvLWxpdmUtaGkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA3LWJlZm9yZS15b3UtY2FuLWdvLWxpdmUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi4KSJ4KSk4KWN4KSq4KS+4KSmIOCkteCkv+CkpOCksOCkoyAoV2ViaG9vayAtIENvbXBsZXRlZCkg4KSV4KWLIOCkleClieCkqOCljeCkq+CkvOCkv+Ckl+CksCDgpJXgpLDgpYfgpIIsIOCkj+CklSDgpKrgpYjgpJXgpYfgpJwg4KSs4KSo4KS+4KSP4KSCICjgpJXgpY3gpLDgpYfgpKHgpYAg4KSq4KWI4KSV4KWH4KScIC0g4KSq4KWC4KSw4KWN4KSjKSwg4KSX4KWN4KSw4KS+4KS54KSVIOCkuOCkruCksOCljeCkpeCkqCDgpLjgpILgpKrgpLDgpY3gpJUgKOCkuOCkquCli+CksOCljeCknyDgpIjgpK7gpYfgpLIpLCDgpLLgpL/gpILgpJUg4KS14KWJ4KSy4KWH4KSfICjgpLXgpYngpLLgpYfgpJ8gLyDgpKrgpILgpJzgpYDgpJXgpLDgpKMg4KSW4KS+4KSk4KS+KSDgpJXgpYAg4KSq4KWB4KS34KWN4KSf4KS/IOCkleCksOClh+Ckgiwg4KSF4KSq4KSo4KS+IOCkuOCljeCkn+Cli+CksOCkq+CljeCksOCkguCknyDgpKzgpKjgpL7gpI/gpIIgKOCkruCkvuCkieCkguCknyDgpLbgpYvgpJXgpYfgpLgpIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjEwNzIsImhlaWdodCI6NDk3LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDI0LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzOTE3OTEwNDQ3NzYxMTk0LCJ5IjowLjE5MzE1ODk1MzcyMjMzNCwieDIiOjAuMjU0NjY0MTc5MTA0NDc3NjQsInkyIjowLjU0MTI0NzQ4NDkwOTQ1NjcsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMjYzOTkyNTM3MzEzNDMyODYsInkiOjAuMTkzMTU4OTUzNzIyMzM0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzMzMjA4OTU1MjIzODgxLCJ5IjowLjE5MzE1ODk1MzcyMjMzNCwieDIiOjAuNDg5NzM4ODA1OTcwMTQ5MjQsInkyIjowLjU0MTI0NzQ4NDkwOTQ1NjcsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNDk5MDY3MTY0MTc5MTA0NDYsInkiOjAuMTkzMTU4OTUzNzIyMzM0LCJ0ZXh0IjoiMiIsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC41MDgzOTU1MjIzODgwNTk3LCJ5IjowLjE5MzE1ODk1MzcyMjMzNCwieDIiOjAuNzI0ODEzNDMyODM1ODIwOSwieTIiOjAuNTQxMjQ3NDg0OTA5NDU2NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43MzQxNDE3OTEwNDQ3NzYyLCJ5IjowLjE5MzE1ODk1MzcyMjMzNCwidGV4dCI6IjMiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNzQzNDcwMTQ5MjUzNzMxMywieSI6MC4xOTMxNTg5NTM3MjIzMzQsIngyIjowLjk1OTg4ODA1OTcwMTQ5MjUsInkyIjowLjU0MTI0NzQ4NDkwOTQ1NjcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY5MjE2NDE3OTEwNDQ3OCwieSI6MC4xOTMxNTg5NTM3MjIzMzQsInRleHQiOiI0IiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzOTE3OTEwNDQ3NzYxMTk0LCJ5IjowLjU4MTQ4ODkzMzYwMTYwOTcsIngyIjowLjI1NDY2NDE3OTEwNDQ3NzY0LCJ5MiI6MC44OTczODQzMDU4MzUwMSwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNjM5OTI1MzczMTM0MzI4NiwieSI6MC41ODE0ODg5MzM2MDE2MDk3LCJ0ZXh0IjoiNSIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA3LWJlZm9yZS15b3UtY2FuLWdvLWxpdmUucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA3LWJlZm9yZS15b3UtY2FuLWdvLWxpdmUtaGkucG5nIn19 */}
+<img src="/images/panel/tebex-store-20261028/tebex-07-before-you-can-go-live-hi.png" alt="Configure product delivery (Webhook - Completed), Create a package (Credi Package - Completed), Confirm customer support contact (Support Email), Link Wallet (Wallet/Registration Account), Create your storefront (Mount Showcase)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. प्रसव को कॉन्फ़िगर करें (पूर्ण)">
+    **पहले से ही किया:** 4. कदम `https://siteniz.com/process/tebex_store` में वेबहुक कनेक्शन जोड़ा जाता है और वितरण समायोजन पूरा हो जाता है।
+  </Card>
+  <Card title="2. पैकेज (Complete) बनाएं">
+    **पहले से ही किया:** 5. क्रेडिट पैकेज आपके साइट के साथ चरण (`100 Kredi` आदि) में संगत है।
+  </Card>
+  <Card title="3. समर्थन संपर्क (सामग्री)">
+    **चेकआउट सेटिंग्स पर जाएं** लिंक पर क्लिक करें और अपने आधिकारिक समर्थन ईमेल पते को सत्यापित करें कि आपका खिलाड़ी आपके लिए एक्सेस कर सकता है।
+  </Card>
+  <Card title="4. लिंक वॉलेट (वारिंग)">
+    **लिंक वॉलेट** बटन दबाकर अपनी बिक्री राजस्व को स्थानांतरित करने के लिए अपने बैंक या भुगतान वॉलेट विधि को कनेक्ट करें।
+  </Card>
+  <Card title="5. स्टोरफ्रंट बनाएं (द्वारा)">
+    **स्टोरफ्रंट पर जाएं** अपने स्टोर डिस्प्ले को प्रारंभ या सहेजना।
+  </Card>
+</CardGroup>
+
+<Note>
+**अनुमोदन प्रक्रिया:** जब आप ईमेल, वॉलेट और डिस्प्ले चरणों को पूरा करते हैं, तो आपकी परियोजना को पुष्टिकरण कतार में प्राप्त किया जाएगा। Tebex जब समीक्षा को मंजूरी दी जाती है, तो शीर्ष पर परीक्षण मोड चेतावनी हटा दी जाती है और परीक्षण मोड चेतावनी दी जाती है। Tebex स्टोर सीधे वास्तविक भुगतान के साथ लाइव (लाइव) के रूप में काम करना शुरू कर देता है।
+</Note>
+
+स्थापना पूरी हो गई है। अब आप Tebex स्टोर के साथ क्रेडिट बिक्री कर सकते हैं और यह सुनिश्चित कर सकते हैं कि ऑर्डर स्वचालित रूप से पूरा हो गया है।
+
+[चेकआउट](/hi/payments/tebex-checkout)· [भुगतान विधि अवलोकन](/hi/payments/overview)· [आदेश](/hi/guides/orders)

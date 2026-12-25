@@ -1,0 +1,112 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Role bağlı kullanıcıları getir",
+    "version": "1.0",
+    "description": "Role bağlı kullanıcıları getir işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "get": {
+        "operationId": "Perms_PermsRoleUsersController_GET",
+        "summary": "Role bağlı kullanıcıları getir",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Perms"
+              ],
+              "default": "Perms"
+            },
+            "example": "Perms"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "PermsRoleUsersController"
+              ],
+              "default": "PermsRoleUsersController"
+            },
+            "example": "PermsRoleUsersController"
+          },
+          {
+            "name": "username",
+            "in": "query",
+            "required": false,
+            "description": "İşlem alanı.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "İşlem alanı.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Sayfa numarası.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "description": "İşlem alanı.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request GET \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Perms&container=PermsRoleUsersController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\""
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

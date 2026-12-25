@@ -1,0 +1,41 @@
+---
+title: "Audit schrijven"
+description: "Beheer Turkse audit op Minecraft chat op basis van de speler."
+icon: "/images/doc-icons/baglantilar--yazim-denetimi.svg"
+---
+
+ZonelySpellChecker controleert de geselecteerde chatteksten van de speler met Turkse typeservice. De audit wordt geopend op basis van de speler; in het eerste geval is gesloten.
+
+## Installeer de plugin
+
+[Uit officiële publikaties](https://github.com/zonely-gen-tr/ZonelySpellChecker/releases/latest) Get JAR bestand. Server **plugs/** Zet het in de map en herstart het. De plugin moet toegang tot de typeservice via HTTPS.
+
+## Open Audit
+
+Speler kan de modus in spel kiezen:
+
+<div className="zn-developer-code">
+
+```text title="Opdrachten van de speler"
+/spellchecker fast
+/spellchecker full
+/spellchecker status
+/spellchecker off
+```
+
+</div>
+
+**Snel** spelling, Turkse karakters, wijzen en controleren van de grote letter lay-out. **full** omvat taal informatie controle aan de service kant. **status** geeft persoonlijke status; **off** sluit controle.
+
+## Configuratie bewerken
+
+**Plugins/ZonelySpellChecker/config.yml** stelt de timeout, cache en aanvraaglimieten door. Spelerkeuze **data.yml** opgeslagen in UUID. Admin configuratie **/spellchecker reload** met herladen.
+
+De geselecteerde berichten worden naar de externe typeservice verzonden terwijl de controle is geopend. Het oorspronkelijke bericht in dienstfout draait in de normale chatstroom. Plugins die een volledig privé chatpakket gebruiken kunnen de standaard Bukkit-chatgebeurtenis overslaan.
+
+[Commando's en instellingen](https://github.com/zonely-gen-tr/ZonelySpellChecker) · [Verbindingen en gereedschappen](/nl/integrations/overview)
+
+
+<Note>
+De spellingcontrole ondersteunt alleen Turkse tekst. De taal van de documentatie verandert de taalondersteuning van deze tool niet.
+</Note>

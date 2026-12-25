@@ -1,0 +1,36 @@
+---
+title: "Zonely API"
+description: "Gebruik GET en POST operaties beschikbaar met uw API-sleutel op het paneel."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+Totaal op deze referentie **507 API-bewerking** Beschikbaar: **137 GET**, **370 POST**.
+
+
+## Post · Maak een product aan
+
+```bash
+curl --request POST \
+  "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsAddController" \
+  --header "X-API-Key: $ZONELY_API_KEY" \
+  --form "name=Startpakket" \
+  --form "categoryIDs=1" \
+  --form "details=Pakketbeschrijving" \
+  --form "price=149" \
+  --form "image=@product.png"
+```
+
+`example.com` Typ uw site adres in plaats daarvan. `ZONELY_API_KEY`De API switch van het managementpaneel. Productgebieden [Producten maken](/nl/developers/operations/create-products) plaats.
+
+## GET · Lijst producten
+
+```bash
+curl "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsListController&start=0&length=10" \
+  --header "X-API-Key: $ZONELY_API_KEY"
+```
+
+## Verzoek verzenden
+
+Uw API sleutel op het paneel is geldig in de bestaande trading adressen. Vraag header `X-API-Key` toe; op het adres `main` en `container` Krijg de waarden van de referentie. Stuur de body in JSON of vormformaat dat het toont.
+
+[API-schakelaar](/nl/developers/api-switch) · [Alle transacties](/nl/developers/api-operations) · [Monsters aanvragen](/nl/developers/request-samples)

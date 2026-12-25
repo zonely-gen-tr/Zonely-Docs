@@ -1,0 +1,45 @@
+---
+title: "Cryptomus"
+description: "Conecta el Merchant UUID y la clave de aceptación de pagos."
+icon: "/images/doc-icons/odemeler--cryptomus.png"
+---
+
+<img src="/images/doc-icons/odemeler--cryptomus.png" alt="Cryptomus logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Conecta el Merchant UUID y la clave de aceptación de pago.
+
+## Prepare account details
+
+Cryptomus cuenta **Negocios → Merchants** Abra su suscripción desde la sección. Información completa del sitio y verificación del nombre de dominio; **Merchant ID** y **Pago API clave** Obtenga valores.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-cryptomus-3-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItY3J5cHRvbXVzLTMtZXMucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItY3J5cHRvbXVzLTMtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiSUQgZGUgTWVyY2hhbnQsIFBhZ28gQVBJIGNsYXZlIiwibG9jYWxlIjoiZXMiLCJsYXlvdXQiOnsid2lkdGgiOjExMTMsImhlaWdodCI6MzIxLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDY1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAyNjA1NTcwNTMwMDk4ODMyLCJ5IjowLjA5MDM0MjY3OTEyNzcyNTg3LCJ4MiI6MC45Njk0NTE5MzE3MTYwODI3LCJ5MiI6MC40NTQ4Mjg2NjA0MzYxMzcwNywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Nzg0MzY2NTc2ODE5NDA3LCJ5IjowLjA5MDM0MjY3OTEyNzcyNTg3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMjYwNTU3MDUzMDA5ODgzMiwieSI6MC41MTA5MDM0MjY3OTEyNzcyLCJ4MiI6MC45Njk0NTE5MzE3MTYwODI3LCJ5MiI6MC44NzUzODk0MDgwOTk2ODg1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3ODQzNjY1NzY4MTk0MDcsInkiOjAuNTEwOTAzNDI2NzkxMjc3MiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLWNyeXB0b211cy0zLnBuZyIsImVzIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLWNyeXB0b211cy0zLWVzLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-cryptomus-3-es.png" alt="Merchant ID, Payment API key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. ID de Mercante">Esto se introduce en UUID, Zonely Merchant UUID.</Card>
+  <Card title="2. clave de la API de pago">onely Payment API es para el campo clave; el interruptor de pago no se utiliza.</Card>
+</CardGroup>
+
+## Crear un registro de pago
+
+Panel de gestión **Tienda → Métodos de pago** abre la parte. **Agregar método de pago** prepara un nuevo registro con; **Título** escribe el nombre para mostrar al usuario al campo. Desde la lista de infraestructuras **Cryptomus** Seleccione y complete la siguiente información.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Merchant UUID** | Merchant ID / UUID. |
+| **Payment API Key** | Payment API key value of same merchant registration. |
+
+## Notificación y configuración del medio ambiente
+
+Pago por aceptación **Pago API clave** Uso; Payout API clave es para operaciones de envío de dinero. Registro de la tienda. Callback URL es esencial para su propio registro para el aviso de pago.
+
+Después de haber iniciado sesión en **Editar** Reabrir con. **Retroalimentación URL** Obtener la dirección completa de este deslizamiento con el botón de copia en la línea. Transferir esta dirección, incluyendo el campo de notificación en el proveedor, parámetros de consulta.
+
+## Payment tracking
+
+Número de transacción, cantidad y estado de pago **Tienda → Pagos** Siga la sección. El registro Zonely debe mostrar la misma operación con el registro del proveedor.
+
+[Cryptomus document](https://doc.cryptomus.com/merchant-api/getting-api-keys) · [Registros de pagos e historia](/es/guides/payment-gateways) · [Métodos de pago](/es/payments/overview)

@@ -1,0 +1,29 @@
+---
+title: "サンプルを要求して下さい"
+description: "既存の取引アドレスにAPIキーで送信してください。"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+## GET · リストカテゴリ
+
+```bash
+curl "https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Products&container=CategoriesListController&start=0&length=20" \
+  --header "X-API-Key: $ZONELY_API_KEY"
+```
+
+## GET THIS WEBSITE
+
+サーバ上で実行中のアプリから:
+
+```javascript
+const response = await fetch(
+  "https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Products&container=ProductsListController&start=0&length=10",
+  { headers: { "X-API-Key": process.env.ZONELY_API_KEY } }
+);
+const result = await response.json();
+console.log(result);
+```
+
+## ファイル投稿
+
+製品ビジュアルなどのフォームボディにファイルを送信。 [製品の制作例](/ja/developers/overview) フィールドとファイル送信が一緒に表示されます。 JSON 受け入れられた操作で `Content-Type: application/json` を使用します。

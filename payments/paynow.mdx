@@ -1,0 +1,26 @@
+---
+title: "PayNow"
+description: "PayNow ile kredi yükleme"
+icon: "/images/payments/paynow.png"
+---
+
+<img src="/images/payments/paynow.png" alt="PayNow" width="56" height="56" />
+
+Oyuncu yüklemek istediği tutarı girer. Ödeme sırasında bu tutara özel bir ürün otomatik olarak oluşturulur. Her tutar için ayrı bir kredi paketi tanımlamanız gerekmez.
+
+## PayNow ile kredi yükleme
+
+1. Mağaza → Ödeme Yöntemleri → Ödeme Yöntemi Ekle bölümünde PayNow’u seçin.
+2. **Store ID** alanına PayNow mağaza kimliğinizi yazın. [PayNow panelinden](https://dashboard.paynow.gg/api-keys) oluşturduğunuz anahtarı **API Key** alanına yapıştırın.
+3. Paneldeki bildirim adresini varsa sonundaki `?method=…` bölümüyle birlikte kopyalayın. PayNow’da bu adres için bir webhook oluşturun ve `ON_ORDER_COMPLETED` olayını seçin.
+4. PayNow’un verdiği imzalama anahtarını **Webhook Secret** alanına yapıştırın. **Bağlantıyı Test Et** ile mağaza erişimini kontrol edip kaydedin.
+
+## Ödemeyi kontrol etme
+
+**Mağaza → Para Birimleri** bölümünde PayNow mağazasının para birimini etkinleştirin ve kurunu kontrol edin. Müşteriye komisyon yansıtıyorsanız komisyon dahil toplam tutar bu kurla çevrilir. Oyuncunun bakiyesine yalnızca yüklemek istediği tutar eklenir.
+
+Bağlantı testi ödeme oluşturmaz. Tahsilat için PayNow mağazası canlı modda olmalıdır. Oyuncunun siteye geri dönmesi tek başına kredi yüklemez. İmzalı bildirim geldiğinde sipariş PayNow üzerinden doğrulanır.
+
+Ödeme tamamlandığı hâlde bakiye güncellenmediyse PayNow’daki bildirim adresini, seçilen olayı ve imzalama anahtarını kontrol edin. Aynı sipariş için yeniden tahsilat başlatmayın.
+
+[PayNow Dashboard](https://dashboard.paynow.gg/) · [PayNow Webhooks](https://docs.paynow.gg/webhooks/events/on-order-completed/)

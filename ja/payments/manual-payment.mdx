@@ -1,0 +1,56 @@
+---
+title: "マニュアル決済"
+description: "気象情報の準備、支払い説明を公開し、着信操作に従う。"
+icon: "/images/doc-icons/odemeler--manuel-odeme.svg"
+---
+
+<img src="/images/doc-icons/odemeler--manuel-odeme.svg" alt="Manual payment logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+マニュアル決済は、銀行送金などのフォローする収集ルートの情報を記載しています。この方法に関しては、プロバイダAPIキーは入力されません。
+
+## 決済方法の準備
+
+管理パネル **ストア → 支払い方法** は、その部分を開きます。 **支払い方法を追加** は、新規登録の準備をします。 **タイトル** は、ユーザーにフィールドに表示する名前を入力します。 インフラストラクチャリストから **マニュアル** 選択。 例えば、**銀行送金** できます。
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-common-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNvbW1vbi1qYS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktY29tbW9uLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuOCv+OCpOODiOODq+OAgeaxuua4iOOCpOODs+ODleODqSIsImxvY2FsZSI6ImphIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6MTU0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMTg4MzExNjg4MzExNjg4MzIsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjQ2MTAzODk2MTAzODk2MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjE4ODMxMTY4ODMxMTY4ODMyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC41Mzg5NjEwMzg5NjEwMzksIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjgxMTY4ODMxMTY4ODMxMTcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC41Mzg5NjEwMzg5NjEwMzksInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktY29tbW9uLnBuZyIsImphIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jb21tb24tamEucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-common-ja.png" alt="Title, Payment infrastructure" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. タイトル">ユーザーが支払いオプションで表示される名前を入力します。</Card>
+  <Card title="2. 決済インフラ">接続したいプロバイダを選択します。</Card>
+</CardGroup>
+
+## アカウントと説明情報を書く
+
+**コンテンツ**は、銀行名、口座所有者、IBAN情報をフィールドに追加します。ユーザーが空気の説明に書き込まれるものと、支払い後に到達する方法を指定します。
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-manual-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LW1hbnVhbC1qYS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktbWFudWFsLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuaDheWgseODmOODg+ODgOODvOOAgeaUr+aJleiomOi/sCIsImxvY2FsZSI6ImphIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6NzA4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMzE5NDY1MDgxNzIzNjI1NTMsInkiOjAuMjA2MjE0Njg5MjY1NTM2NywieDIiOjAuOTM5MDc4NzUxODU3MzU1MSwieTIiOjAuMjY1NTM2NzIzMTYzODQxOCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTM5Mzc1OTI4Njc3NTY0LCJ5IjowLjIwNjIxNDY4OTI2NTUzNjcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjM0NDcyNTExMTQ0MTMwNzYsInkiOjAuMzAzNjcyMzE2Mzg0MTgwOCwieDIiOjAuOTEzODE4NzIyMTM5NjczMSwieTIiOjAuNjczMDIyNTk4ODcwMDU2NCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Mjg2Nzc1NjMxNTAwNzQzLCJ5IjowLjMwMzY3MjMxNjM4NDE4MDgsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktbWFudWFsLnBuZyIsImphIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1tYW51YWwtamEucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-manual-ja.png" alt="Information header, Payment description" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 情報ヘッダー">支払い説明のヘッダーを入力します。</Card>
+  <Card title="2. 支払記述">アカウント情報、説明欄に書き込むための情報と追跡チャネルを指定します。</Card>
+</CardGroup>
+
+簡単な説明には、次のものが含まれる場合があります。
+
+- **銀行および受信機:**銀行および支払のための記述のホールダー。
+- **IBAN:** ユーザーはアカウントを転送します。
+- ユーザとプロセスに一致させるために必要となる **空気の記述:** 情報。
+- **支払の追跡:** サポートのリクエストで共有される日付、金額、トランザクション番号。
+
+情報を保存します。 クレジットロード中にこのメソッドを選択したときに、ユーザーが準備した説明が表示されます。
+
+## 完全な着信の支払い
+
+ユーザ、金額、トランザクション番号でアカウントの動きでコレクションを一致させます。その後、管理パネルから対応するユーザーのクレジットプロセスを完了します。マニュアルの説明の表示は自動残高をロードしません。
+
+リクエストでユーザの支払い状況を送ることができます。クレジットの動きのために [ユーザ名](/ja/guides/users)For 交渉 [サポートリクエスト](/ja/guides/live-support) ガイドを使用します。
+
+[支払い記録と履歴](/ja/guides/payment-gateways)・[支払い方法](/ja/payments/overview)

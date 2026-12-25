@@ -1,0 +1,103 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Shopier OSB ayarlarını güncelle",
+    "version": "1.0",
+    "description": "Shopier OSB ayarlarını güncelle işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Addons_ShopierAddonsUpdateController_POST",
+        "summary": "Shopier OSB ayarlarını güncelle",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Addons"
+              ],
+              "default": "Addons"
+            },
+            "example": "Addons"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ShopierAddonsUpdateController"
+              ],
+              "default": "ShopierAddonsUpdateController"
+            },
+            "example": "ShopierAddonsUpdateController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "shopierUserName": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "shopierPassword": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "shopierShopUrl": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "shopierApiToken": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Addons&container=ShopierAddonsUpdateController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --form 'shopierUserName=ALAN_DEGERI' \\\n  --form 'shopierPassword=ALAN_DEGERI' \\\n  --form 'shopierShopUrl=ALAN_DEGERI' \\\n  --form 'shopierApiToken=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

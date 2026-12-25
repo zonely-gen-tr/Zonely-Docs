@@ -1,0 +1,49 @@
+---
+title: "Hytale WebServer and Query"
+description: "वेबसर्वर के माध्यम से हाइटेल सर्वर जानकारी को क्वेरी करने योग्य बनाएं।"
+icon: "/images/doc-icons/baglantilar--hytale-webserver-query.svg"
+---
+
+वेबसर्वर ने हौटेली में वेब सेवा को खोला; Query इस सेवा से सर्वर नाम, संस्करण और खिलाड़ी की जानकारी प्रदान करता है। Query के लिए दो प्लगइन्स भी स्थापित किए जाने चाहिए।
+
+## ऐड-ऑन स्थापित करें
+
+[Nitrado WebServer](https://github.com/nitrado/hytale-plugin-webserver/releases) और [Nitrado Query](https://github.com/nitrado/hytale-plugin-query/releases) फ़ाइलों को **mods/** इसे फ़ोल्डर में रखें। दो प्लगइन्स को स्टार्ट रिकॉर्ड पर स्थापित किया गया है।
+
+## वेब पोर्ट तैयार करना
+
+डिफ़ॉल्ट वेब पोर्ट तीन अधिक गेम पोर्ट है। उदाहरण के लिए गेम पोर्ट **5520** वेब पोर्ट **5523**। कस्टम सेटिंग्स **mods/Nitrado_WebServer/config.json** फाइल में है।
+
+<div className="zn-developer-code">
+
+```json title="उदाहरण एक ही मशीन पर एक रिवर्स प्रॉक्सी तक सीमित"
+{
+  "BindHost": "127.0.0.1",
+  "BindPort": 5523
+}
+```
+
+</div>
+
+यह उदाहरण उसी मशीन में रिवर्स प्रॉक्सी के लिए स्थानीय श्रवण पते का उपयोग करता है। अपनी होस्टिंग के अनुसार बाहरी एक्सेस लेआउट और TCP पोर्ट तैयार करें। वेबसर्वर TLS का उपयोग करता है; ग्राहक का विश्वास प्रमाणित या उलटा जाएगा [व्यवस्थापक गाइड](https://github.com/nitrado/hytale-plugin-webserver/blob/main/docs/admin/admin-guide.md) के अनुसार कॉन्फ़िगर करें।
+
+## Query अनुरोध तैयार करना
+
+<div className="zn-developer-code">
+
+```http title="एपीआई अनुरोध प्रारूप"
+GET /Nitrado/Query HTTP/1.1
+Accept: application/x.hytale.nitrado.query+json;version=1
+```
+
+</div>
+
+घर **/Nitrado/Query** आकार में। JSON हेडर को जारी करने के लिए API ग्राहक। ब्राउज़र प्रदर्शित कर सकता है HTML उसी पते पर देखें।
+
+## देखने के लिए जानकारी का चयन
+
+**permissions.json** के अंदर **समूह.ANONYMOUS** मूलभूत उपस्थिति **nitrado.query.web.read.basic** के लिए अनुमति जोड़ा जा सकता है। खिलाड़ी के पास प्लगइन और अन्य विवरणों की अलग-अलग अनुमतियां हैं; वह जानकारी खोलें जो आप अकेले ही प्रदान करेंगे।
+
+401/403 की प्रतिक्रिया में अनुमतियों की जांच करें, कनेक्शन विफलता में 406, TLS और TCP पहुँच में स्वीकार्य है।
+
+[क्वेरी एपीआई](https://github.com/nitrado/hytale-plugin-query#api-endpoints)· [कमांड कनेक्शन](/hi/integrations/hytale)· [कनेक्शन और उपकरण](/hi/integrations/overview)

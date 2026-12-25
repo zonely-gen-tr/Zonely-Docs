@@ -1,0 +1,47 @@
+---
+title: "PayU India"
+description: "Merchant Key, Salt v1 ve ortam bilgisini eşleştirin."
+icon: "/images/doc-icons/odemeler--payu.png"
+---
+
+<img src="/images/doc-icons/odemeler--payu.png" alt="PayU India logosu" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Merchant Key, Salt v1 ve ortam bilgisini eşleştirin.
+
+## Hesap bilgilerini hazırlayın
+
+PayU India merchant panelinde **Developer → API Details** bölümünü açın. Seçtiğiniz ortamın **Key** ve **Salt v1** değerlerini alın.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-payu-2.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dS0yLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXBheXUtMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBUEkgS2V5cywga2V5IC8gQ29weSBLZXksIFNhbHQgLyBDb3B5IFNhbHQiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6MTU1OSwiaGVpZ2h0IjozNjcsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjE1MTEsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDE2MDM1OTIwNDYxODM0NTEsInkiOjAuMDc5MDE5MDczNTY5NDgyMjksIngyIjowLjA4ODUxODI4MDk0OTMyNjUsInkyIjowLjE4MjU2MTMwNzkwMTkwNzM2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjA5NDkzMjY0OTEzNDA2MDMsInkiOjAuMDc5MDE5MDczNTY5NDgyMjksInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAxODYwMTY2NzczNTcyODAzLCJ5IjowLjU3NDkzMTg4MDEwODk5MTksIngyIjowLjk3NDk4Mzk2NDA3OTUzOCwieTIiOjAuNzMwMjQ1MjMxNjA3NjI5NCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45ODEzOTgzMzIyNjQyNzE5LCJ5IjowLjU3NDkzMTg4MDEwODk5MTksInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAxODYwMTY2NzczNTcyODAzLCJ5IjowLjczODQxOTYxODUyODYxMDQsIngyIjowLjk3NDk4Mzk2NDA3OTUzOCwieTIiOjAuOTEyODA2NTM5NTA5NTM2OCwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45ODEzOTgzMzIyNjQyNzE5LCJ5IjowLjczODQxOTYxODUyODYxMDQsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-payu-2.png" alt="API Keys, key / Copy Key, Salt / Copy Salt" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. API Keys">Üst sekmeden API Keys bölümünü seçin.</Card>
+  <Card title="2. key / Copy Key">Bu satır Zonely Merchant Key alanının karşılığıdır.</Card>
+  <Card title="3. Salt / Copy Salt">Zonely Merchant Salt (v1) alanında aynı ortamın v1 salt değerini kullanın.</Card>
+</CardGroup>
+
+## Ödeme kaydını oluşturun
+
+Yönetim panelinde **Mağaza → Ödeme Yöntemleri** bölümünü açın. **Ödeme Yöntemi Ekle** ile yeni kayıt hazırlayın; **Başlık** alanına kullanıcıya gösterilecek adı yazın. Altyapı listesinden **PayU India** seçin ve aşağıdaki bilgileri doldurun.
+
+| Zonely alanı | Girilecek bilgi |
+| --- | --- |
+| **Merchant Key** | Seçili ortamın Key değeri. |
+| **Merchant Salt (v1)** | Aynı hesabın Salt v1 değeri. |
+| **Environment** | Test veya Live; anahtarların ait olduğu ortamı seçin. |
+
+## Bildirim ve ortam ayarları
+
+Bu bağlantı **PayU India** içindir. Merchant Key ile Salt v1 aynı ortama ait olmalıdır. Kaydı saklayıp kendi Callback URL değerinizi kullanın; başka bir PayU bölgesinin API bilgilerini bu alanlara taşımayın.
+
+Kaydı sakladıktan sonra **Düzenle** ile yeniden açın. **Callback URL** satırındaki kopyalama düğmesiyle bu kayda ait tam adresi alın. Sağlayıcıdaki bildirim alanına, sorgu parametreleri dahil, bu adresi aktarın.
+
+## Ödeme takibi
+
+İşlem numarası, tutar ve ödeme durumunu **Mağaza → Ödemeler** bölümünden takip edin. Sağlayıcı kaydıyla Zonely kaydı aynı işlemi göstermelidir. Ürün teslimini ilgili siparişten inceleyin.
+
+[PayU India dokümanı](https://docs.payu.in/docs/generate-merchant-key-and-salt-on-payu-dashboard) · [Ödeme kayıtları ve geçmiş](/guides/payment-gateways) · [Ödeme yöntemleri](/payments/overview)

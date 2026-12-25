@@ -1,0 +1,78 @@
+---
+title: "ZonelyCore"
+description: "Podłącz konto Minecraft, przechowywać i kryminalne moduły do strony."
+icon: "/images/doc-icons/baglantilar--zonelycore.svg"
+---
+
+ZonelyCore pozwala serwerowi Minecraft na korzystanie z konta, przechowywania i modułów przestępczych za pomocą Zonely. Otwórz moduły w pliku konfiguracyjnym, którego potrzebujesz.
+
+## Instaluj wtyczkę i zależność
+
+[ZonelyCore z przewodnika instalacyjnego](https://github.com/zonely-gen-tr/ZonelyCore/blob/main/docs/KURULUM.md) Pobierz odpowiedni pakiet na serwerze wersji. Wymagany **Aktualności** i **PlaceholderAPI** zainstalować wersje. JAR pliki **plugs/** Tworzenie set plików do folderu.
+
+## Połącz się z bazą danych witryny
+
+Zonely panel **Ustawienia → Baza danych** otwórz część. Pobierz adres, port, nazwę i informacje o dostępie do własnej bazy danych. **plug-ins/ZonelyCore/config.yml** dostępne w pliku **database** Edytuj część.
+
+<div className="zn-developer-code">
+
+```yaml title="plugins / ZonelyCore / config.yml - baza danych"
+database:
+  type: "MySQL"
+  require-mysql: true
+  fail-open: false
+  mysql:
+    hikari: true
+    mariadb: false
+    host: "DATABASE_HOST"
+    port: "3306"
+    name: "DATABASE_NAME"
+    username: "DATABASE_USER"
+    password: "DATABASE_PASSWORD"
+```
+
+</div>
+
+**host**, **name**, **username** i **password** Wypełnij pola własnym połączeniem. Wybierz MySQL lub MariaDB według bazy danych, z której korzystasz.
+
+<a id="ceza-sistemi"></a>
+
+## Przygotuj moduł kary
+
+<div className="zn-developer-code">
+
+```yaml title="plugins / ZonelyCore / config.yml - kary"
+punishments:
+  enabled: true
+  allow:
+    ban: true
+    mute: true
+    warning: true
+  history:
+    page-size: 10
+  default-reason: "Nie podano powodu"
+```
+
+</div>
+
+Panel **Add- ons → Przeładowane → Konfiguracja karna → Edycja** Z **System** Wybierz dostawcę. Zakaz, susturma i dzienniki alarmowe [Sankcje](/pl/guides/blocked-users) Postępuj zgodnie z sekcją.
+
+## Connect store server
+
+Panel zarządzający **Przechowywanie → Serwery** otwiera część. Dodaj nowy serwer lub edytuj odpowiedni rekord. **ZonelyCore** Wybierz link. Wartość symboliczna tego serwera jest w ustawieniu sklepu plugin **token web-** mecz z. Inne opcje modułu sklepu [przewodnik po sklepie](https://github.com/zonely-gen-tr/ZonelyCore/blob/main/docs/MAGAZA.md) Complete zgodnie z.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-core-pl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1jb3JlLXBsLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tY29yZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBZHJlcyBJUCBzZXJ3ZXJhLCBBZGQtIG9uIFBvcnQsIFRva2VuIiwibG9jYWxlIjoicGwiLCJsYXlvdXQiOnsid2lkdGgiOjc3MywiaGVpZ2h0Ijo1MTIsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjcyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNjA3NDIxODc1LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNjg5NDUzMTI1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNjA3NDIxODc1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNzEyODkwNjI1LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNzk0OTIxODc1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNzEyODkwNjI1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuODE4MzU5Mzc1LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuOTQ0NjcxNjMwODU5Mzc1LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuODE4MzU5Mzc1LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1jb3JlLnBuZyIsInBsIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tY29yZS1wbC5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-core-pl.png" alt="Server IP Address, Add-on Port, Token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Adres IP serwera">Enter kontrastowość w konfiguracji serwera.</Card>
+  <Card title="2. Dodawanie portu">Enter kontrastowość w konfiguracji serwera.</Card>
+  <Card title="3. Token">Enter kontrastowość w konfiguracji serwera.</Card>
+</CardGroup>
+
+Wybierz tę rejestrację jako cel dostawy produktu. Po ponownym uruchomieniu serwera, przejrzyj link SQL i rekordy początkowe modułu, którego użyjesz.
+
+[Podmioty świadczące usługi kryminalne](/pl/guides/addons/penalty-configuration) · [Serwery](/pl/guides/servers) · [Połączenia i narzędzia](/pl/integrations/overview)

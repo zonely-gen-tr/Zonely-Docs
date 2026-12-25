@@ -1,0 +1,65 @@
+---
+title: "Mini oyun sunucusu"
+description: "Oyun sürecini bağlantı JSON’u ile yönetim paneline bağlayın."
+icon: "/images/doc-icons/baglantilar--mini-oyun-sunucusu.svg"
+---
+
+## Oda bağlantısı ve sunucu uygulaması
+
+Tarayıcıdaki oyuncuların aynı odayı paylaşması için önce ağ geçidini bağlayın. Aşağıdaki sunucu uygulaması, ayrıca kendi makinenizde bir oyun sürecini yönetmek istediğinizde kullanılır.
+
+**İlgili rehberler**
+
+[Minigame Stüdyosu](/guides/minigame-studio)
+
+Mini oyun sunucusu aracı, kendi makinenizdeki oyun sürecini Zonely Minigame Gateway’e bağlar. Panelden bağlantı durumu, süreç çıktısı ve sistem ölçümleri izlenebilir.
+
+## Bağlantı kaydını hazırlayın
+
+**Yönetim → Mini Oyunlar** bölümünde ilgili oyun için sunucu bağlantısı oluşturun. Panelin ürettiği bağlantı JSON’unu alın. Bu veri site ve sunucuya özgü kimlikleri içerir.
+
+## Aracı başlatın
+
+[Resmî paketi](https://github.com/zonely-gen-tr/zonely-minigame-server) indirin ve dosyaları aynı klasörde tutun. **Node.js 20 veya üzeri** gereklidir. Sisteminize ait başlatıcıyı çalıştırın:
+
+<Tabs>
+<Tab title="Windows">
+<div className="zn-developer-code">
+
+```bat title="Windows" icon="/images/doc-icons/ui-monitor.svg"
+Zonely-Minigame-Server.bat
+```
+
+</div>
+</Tab>
+<Tab title="Linux">
+<div className="zn-developer-code">
+
+```bash title="Linux" icon="/images/doc-icons/ui-terminal.svg" lines
+chmod +x zonely-minigame-server.sh
+./zonely-minigame-server.sh
+```
+
+</div>
+</Tab>
+</Tabs>
+
+İlk başlangıçta oluşan **config.json** dosyasına panelden aldığınız tam JSON’u yazın.
+
+## Oyun sürecini belirleyin
+
+| Alan | İşlev |
+| --- | --- |
+| process.command | Oyun sürecini başlatacak uygulama. |
+| process.args | Başlatma parametreleri. |
+| process.cwd | Sürecin çalışma klasörü. |
+| process.env | Sürece verilecek ortam değerleri. |
+| auto_start | Bağlantı kurulduğunda süreci otomatik başlatma. |
+
+Kendi uygulamanıza göre süreç alanlarını tamamlayıp aracı yeniden başlatın. **connection_key** ve diğer bağlantı kimliklerini panelin ürettiği biçimde koruyun.
+
+## Panelden izleyin
+
+Bağlantı durumunu ve günlük çıktısını açın. Araç bağlı olup oyun başlamıyorsa süreç komutunu, parametreleri ve çalışma klasörünü inceleyin.
+
+[Mini oyun yönetimi](/guides/minigame-studio) · [Bağlantılar ve araçlar](/integrations/overview)

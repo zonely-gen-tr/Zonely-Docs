@@ -1,0 +1,78 @@
+---
+title: "Stripe"
+description: "Passer til publiserbar nøkkel, hemmelig nøkkel og signere hemmelige områder."
+icon: "/images/doc-icons/odemeler--stripe.png"
+---
+
+<img src="/images/doc-icons/odemeler--stripe.png" alt="Stripe logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Passer til publiserbar nøkkel, hemmelig nøkkel og signere hemmelige områder.
+
+## Få informasjon om leverandøren
+
+Stripe Dashboard **API-nøkler** Åpne delen. Miljøet ditt **Publiserbar nøkkel** og **Hemmelig nøkkel** Få verdier. For Webhook opprettes også et mål; nøkkelen er forskjellig fra API brytere.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-stripe-7-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTctbmIucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTctc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiUHVibGlzZXJiYXIgbsO4a2tlbCIsImxvY2FsZSI6Im5iIiwibGF5b3V0Ijp7IndpZHRoIjo2MjgsImhlaWdodCI6MTEzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1ODAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDU4OTE3MTk3NDUyMjI5MywieSI6MC4yODMxODU4NDA3MDc5NjQ2LCJ4MiI6MC42NzY3NTE1OTIzNTY2ODc5LCJ5MiI6MC42MzcxNjgxNDE1OTI5MjAzLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjY5MjY3NTE1OTIzNTY2ODgsInkiOjAuMjgzMTg1ODQwNzA3OTY0NiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXN0cmlwZS03LnBuZyIsIm5iIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXN0cmlwZS03LW5iLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-stripe-7-nb.png" alt="Publishable key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Publiserbar nøkkel">Copy nøkkelen øverst på API Switches side. Stripe API Switch er angitt i Zonely.ZXZZ</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-stripe-12-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTEyLW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXN0cmlwZS0xMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJPcHByZXR0IG3DpWwiLCJsb2NhbGUiOiJuYiIsImxheW91dCI6eyJ3aWR0aCI6Njk4LCJoZWlnaHQiOjc3MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA1MDE0MzI2NjQ3NTY0NDY5NiwieSI6MC40MzA3ODkxMzMyNDcwODkzLCJ4MiI6MC45MzI2NjQ3NTY0NDY5OTE0LCJ5MiI6MC40NzA4OTI2MjYxMzE5NTM0MywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDY5OTE0MDQwMTE0NjEzLCJ5IjowLjQzMDc4OTEzMzI0NzA4OTMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjc1MjE0ODk5NzEzNDY3MDUsInkiOjAuOTE3MjA1NjkyMTA4NjY3NSwieDIiOjAuOTM0MDk3NDIxMjAzNDM4NCwieTIiOjAuOTU2MDE1NTIzOTMyNzI5NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDg0MjQwNjg3Njc5MDgzLCJ5IjowLjkxNzIwNTY5MjEwODY2NzUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zdHJpcGUtMTIucG5nIiwibmIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTEyLW5iLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-stripe-12-nb.png" alt="Create destination" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Endepunkt URL">Kopier tilbakemelding URL Adresse i Zonely Betalingslogg.</Card>
+  <Card title="2. Opprette destinasjon">Spara måltypen etter å ha valgt Webhook-endepunkt og angi adressen.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-stripe-13-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTEzLW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXN0cmlwZS0xMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJVbmRlcnNrcml2ZXIgaGVtbWVsaWdoZXQiLCJsb2NhbGUiOiJuYiIsImxheW91dCI6eyJ3aWR0aCI6NjU4LCJoZWlnaHQiOjMzMCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjEwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA1OTI3MDUxNjcxNzMyNTIzLCJ5IjowLjc3NTc1NzU3NTc1NzU3NTgsIngyIjowLjkzNzY4OTk2OTYwNDg2MzIsInkyIjowLjg4NDg0ODQ4NDg0ODQ4NDksImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTUyODg3NTM3OTkzOTIxLCJ5IjowLjc3NTc1NzU3NTc1NzU3NTgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zdHJpcGUtMTMucG5nIiwibmIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTEzLW5iLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-stripe-13-nb.png" alt="Signing secret" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Signering hemmelighet">Kopier denne nøkkelen i Oversiktsdelen. Stripe Webhook Switch er innført Zonely.</Card>
+</CardGroup>
+
+## Forbered Zonely-rekord
+
+Ledelsespanelet **Betalingsmetoder** åpner delen. **Legg til betalingsmetode** forbereder ny registrering med; **Title** skriver navnet for å vise brukeren til feltet. Fra infrastrukturlisten **Stripe** Select.
+
+| Zonely Area | Informasjon å skrive inn |
+| --- | --- |
+| **API Nøkkel** | Publiserbar nøkkel: verdi som starter med pk . |
+| **Hemmelig nøkkel** | Secret key: verdi som starter med sk . |
+| **Webhook Key** | Signing secret value of the Webhook goal: starts with whsec_. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-stripe-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXN0cmlwZS1uYi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktc3RyaXBlLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkFQSSBOw7hra2VsLCBza2p1bHQgbsO4a2tlbCwgV2ViaG9vayBOw7hra2VsIiwibG9jYWxlIjoibmIiLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjoyMDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4xMzk0MjMwNzY5MjMwNzY5MywieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuMzQxMzQ2MTUzODQ2MTUzODUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4xMzk0MjMwNzY5MjMwNzY5MywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMzk5MDM4NDYxNTM4NDYxNTYsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjYwMDk2MTUzODQ2MTUzODQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4zOTkwMzg0NjE1Mzg0NjE1NiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNjU4NjUzODQ2MTUzODQ2MSwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuODYwNTc2OTIzMDc2OTIzMSwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjY1ODY1Mzg0NjE1Mzg0NjEsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktc3RyaXBlLnBuZyIsIm5iIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1zdHJpcGUtbmIucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-stripe-nb.png" alt="API Key, Hidden Key, Webhook Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. API-bryter">Skriv inn API Nøkkelinformasjon på samme leverandørkonto.</Card>
+  <Card title="2. Skjult nøkkel">Skriv inn Hidden Key-informasjonen på samme leverandørkonto.</Card>
+  <Card title="3. Webhook Key">Skriv inn Webhook Key-informasjon på samme leverandørkonto.</Card>
+</CardGroup>
+
+## Koble til varslingsadressen
+
+Etter at du har logget deg på **Rediger** Åpne med. **Tilbaketrekk URL** Få full adresse på denne slipen med kopiknappen på linjen. Overfør denne adressen, inkludert varslingsfeltet i leverandøren, spørringsparametre.
+
+Stripe **Nettbutikker → Opprett reisemål** Følg trinnene. Velg arrangementsformatet der din egen konto er forventet og integrasjonen er forventet. **Endepunkt URL** Skriv inn adressen du kopierte fra domenet. Etter at du har opprettet målet **Underskriver hemmelighet** Legg til verdi i Webhook Key felt i Zonely.
+
+## Følg prosessen
+
+Betaling **Kjøp → Betalinger** Åpne fra delen. Sammenlign leverandørens transaksjonsnummer, beløp og betalingsstatus med tilsvarende registrering. Produktet overvåkes fra separate poster med balanselasting.
+
+[Stripe kilde](https://docs.stripe.com/webhooks) · [Betalingsposter og historie](/nb/guides/payment-gateways) · [Betalingsformer](/nb/payments/overview)

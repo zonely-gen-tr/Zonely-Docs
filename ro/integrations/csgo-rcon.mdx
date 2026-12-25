@@ -1,0 +1,53 @@
+---
+title: "CS:GO RCON"
+description: "Se potrivesc setările de la distanță cu înregistrarea serverului."
+icon: "/images/doc-icons/baglantilar--csgo-rcon.svg"
+---
+
+Cu CS:GO RCON conexiune, puteți trimite comenzile magazinului la consola serverului de joc. Înainte de server, consola de la distanță, apoi pregătiți înregistrarea pe panou.
+
+## Editează fișierul serverului
+
+Opriți și opriți serverul **CSGOServer.cfg** deschideți fișierul. Utilizați următoarele setări în secțiunea relevantă disponibilă:
+
+<div className="zn-developer-code">
+
+```text title="csgo/cfg/server.cfg"
+rcon_password "YOUR_LONG_UNIQUE_RCON_PASSWORD"
+```
+
+</div>
+
+CS:GO suport RCON în setările inițiale și, dacă este necesar, **-usercon** Opțiune de utilizare. Reporniți serverul. Editați panoul de găzduire din panoul de setare permanentă dacă acesta recrea fișierul.
+
+## Adăugați înregistrare panou
+
+Panou de management **Stochează → Servere** deschide partea. Adăugați server nou sau editați înregistrarea corespunzătoare. Înregistrați-vă jocul **RCON** Selectați link-ul.
+
+| Panel area | Their |
+| --- | --- |
+| Server address | The game server address accessed from the web server. |
+| RCON Port | External TCP port of RCON service. |
+| RCON Password | rcon_password value. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-rcon-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1yY29uLXJvLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcmNvbi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBZHJlc2EgSVAgc2VydmVyLCBwb3J0dWwgUkNPTiwgUGFyb2xhIFJDT04iLCJsb2NhbGUiOiJybyIsImxheW91dCI6eyJ3aWR0aCI6NzczLCJoZWlnaHQiOjI2MiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC4zMTY3OTM4OTMxMjk3NzA5NiwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjQ3NzA5OTIzNjY0MTIyMTQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC4zMTY3OTM4OTMxMjk3NzA5NiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjUyMjkwMDc2MzM1ODc3ODcsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC42ODMyMDYxMDY4NzAyMjksImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC41MjI5MDA3NjMzNTg3Nzg3LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNzI5MDA3NjMzNTg3Nzg2MywieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjg4OTMxMjk3NzA5OTIzNjYsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC43MjkwMDc2MzM1ODc3ODYzLCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1yY29uLnBuZyIsInJvIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcmNvbi1yby5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-rcon-ro.png" alt="Server IP Address, RCON Port, RCON Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Adresa IP a serverului">ENTTER contrast în configurarea serverului.</Card>
+  <Card title="2. Portul RCON">ENTTER contrast în configurarea serverului.</Card>
+  <Card title="3. Parola RCON">ENTTER contrast în configurarea serverului.</Card>
+</CardGroup>
+
+Pregătiţi RCON TCP acces cu UDP port de conexiune joc. 27515 este un exemplu de port utilizat în mod obișnuit; introduceţi portul extern al serverului propriu.
+
+## Conectați produsul la server
+
+Selectaţi acest server de livrare în înregistrarea produsului. Tastaţi comanda în funcţie de sintaxa consolei de joc. Mod / pluginuri care oferă ID-ul jucătorului şi comanda ar trebui să fie, de asemenea, corecte.
+
+Verificați parola consolei active în adresa de timeout și accesul TCP; eroare de verificare. Verificați comanda produsului dacă conexiunea nu funcționează și nu este livrată.
+
+[Sursă server](https://developer.valvesoftware.com/wiki/Source_RCON_Protocol) · [Câmpuri comune RCON](/ro/guides/servers#rcon) · [Conexiuni și unelte](/ro/integrations/overview)

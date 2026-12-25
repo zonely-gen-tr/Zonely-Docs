@@ -1,0 +1,58 @@
+---
+title: "Shopier PAT"
+description: "ショップキーをペイメントレコードに接続します。"
+icon: "/images/doc-icons/odemeler--shopier-pat.png"
+---
+
+<img src="/images/doc-icons/odemeler--shopier-pat.png" alt="Shopier PAT logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Shopier PAT (個人アクセス スイッチ)はShopierによって自動的に支払うことができる方法です。それは支払の間にShopierプロダクト システムによって自動的に作成されますプロダクトを作成しなくても。
+
+## PATを取得する方法?
+
+1. Shopierアカウントにログインします。
+2. あなたのアカウント**2ステップ検証**は、機能を有効にします。
+3. メニュー **口座管理 → パーソナルアクセススイッチ** セクションを入力します。
+4. 新しい個人アクセススイッチを作成し、安全な場所に保存します。
+
+<Note>
+個人的なアクセススイッチは作成時にのみ表示されます。キーを失うと、古いを削除し、新しいものを作成する必要があります。 自分のアカウントの開発者モードを開く必要はありません。
+</Note>
+
+## 決済システムが機能するのは?
+
+ユーザーが決済方法を選択すると、システムはShopierで支払い製品を自動生成し、ユーザーがShopierの支払いページにリダイレクトします。 支払いが完了したときにトランザクションが自動的に検証され、購入したクレジットがユーザーのアカウントに即座に追加されます。
+
+## Zonelyレコードを用意する
+
+管理パネル **ストア → 支払い方法** は、その部分を開きます。 **支払い方法を追加** は、新規登録の準備をします。 **タイトル** は、ユーザーにフィールドに表示する名前を入力します。 インフラストラクチャリストから **Shopier PAT** 選択します。
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Shopier PAT** | Shopierアカウントから作成される個人アクセスキー |
+| **店の短い名前** | Shopier店舗の接続でご確認いただけます。 |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-shopier-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpZXItamEucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpZXItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU2hvcGllciBQQVTjga7lupfjga7nn63jgYTlkI3liY0iLCJsb2NhbGUiOiJqYSIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjIxNiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjEzNDI1OTI1OTI1OTI1OTI3LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC40MzM2NjYwODc5NjI5NjI5NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjEzNDI1OTI1OTI1OTI1OTI3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC40ODkyMjE2NDM1MTg1MTg1NSwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuODY1ODEzMDc4NzAzNzAzNywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjQ4OTIyMTY0MzUxODUxODU1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpZXIucG5nIiwiamEiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpZXItamEucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-shopier-ja.png" alt="Shopier PAT, Store Short Name" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. ショニエパット">あなたのShopierのパネルからのあなたの個人的なアクセス スイッチを、エンターテインメントして下さい</Card>
+  <Card title="2. 店の短い名前">あなたのShopier店の接続(任意)の短い名前を進水して下さい。</Card>
+</CardGroup>
+
+## 知っておくべきこと
+
+* ※旧注文通知やOSBの設定は不要です。
+* ※システムにより通知リンクが自動的に作成されます。
+* PATキーを誰とでも共有しないでください。サポートリクエスト、Discordチャンネル、スクリーンショットは追加しないでください。
+* ※Shopierは、お客様のアカウントを販売するために、適切かつ有効である必要があります。
+* ※決済ページに戻ると残高をアップロードするだけでは十分ではありません。決済はShopierで確認されます。
+
+## プロセスをフォローする
+
+決済**ストア → お支払い** セクションから開きます。 プロバイダーのトランザクション番号、金額、および支払い状況を該当する登録と比較します。 製品は、残高のロードで別のレコードから監視されます。
+
+[支払い記録と履歴](/ja/guides/payment-gateways)・[支払い方法](/ja/payments/overview)

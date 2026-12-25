@@ -1,0 +1,123 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kullanıcı oluştur",
+    "version": "1.0",
+    "description": "Kullanıcı oluştur işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Supports_SupportsUserAddController_POST",
+        "summary": "Kullanıcı oluştur",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Supports"
+              ],
+              "default": "Supports"
+            },
+            "example": "Supports"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SupportsUserAddController"
+              ],
+              "default": "SupportsUserAddController"
+            },
+            "example": "SupportsUserAddController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "description": "Başlık."
+                  },
+                  "categoryID": {
+                    "type": "string",
+                    "description": "Kategori kimliği."
+                  },
+                  "message": {
+                    "type": "string",
+                    "description": "Mesaj metni."
+                  },
+                  "discord_user_id": {
+                    "type": "string",
+                    "description": "İlgili kaydın kimliği."
+                  },
+                  "discord_name": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "discord_avatar": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "discord_guild_id": {
+                    "type": "string",
+                    "description": "İlgili kaydın kimliği."
+                  },
+                  "discord_channel_id": {
+                    "type": "string",
+                    "description": "İlgili kaydın kimliği."
+                  },
+                  "discord_webhook_url": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Supports&container=SupportsUserAddController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --header \"Content-Type: application/x-www-form-urlencoded\" \\\n  --data-urlencode 'title=ALAN_DEGERI' \\\n  --data-urlencode 'categoryID=ALAN_DEGERI' \\\n  --data-urlencode 'message=ALAN_DEGERI' \\\n  --data-urlencode 'discord_user_id=ALAN_DEGERI' \\\n  --data-urlencode 'discord_name=ALAN_DEGERI' \\\n  --data-urlencode 'discord_avatar=ALAN_DEGERI' \\\n  --data-urlencode 'discord_guild_id=ALAN_DEGERI' \\\n  --data-urlencode 'discord_channel_id=ALAN_DEGERI' \\\n  --data-urlencode 'discord_webhook_url=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+---
+title: "Brandvägg och trafik"
+description: "Konfigurera det inbyggda webbskyddet och ansluta den valfria webb- och spelgatewayen."
+icon: "/images/doc-icons/rehberler--guvenlik-duvari.svg"
+---
+
+Inbyggt skydd kontrollerar förfrågningar som når PHP-applikationen. Välj ett tidsintervall i trafikfliken för att granska trender. Land detaljer visas när platsdata är tillgänglig.
+
+<a className="zn-doc-figure" href="/images/guide-202612/sv/security.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9zdi9zZWN1cml0eS5wbmciLCAib3JpZ2luYWxTcmMiOiAiL2ltYWdlcy9ndWlkZS0yMDI2MTIvc3Yvc2VjdXJpdHktc291cmNlLnBuZyIsICJhbHQiOiAiSVAtc2t5ZGQgb2NoIGV4dGVybmEgYnJhbmR2w6RnZ3NmbGlrYXIiLCAiaHRtbEltYWdlIjogdHJ1ZSwgImxvY2FsZSI6ICJzdiIsICJsYXlvdXQiOiB7IndpZHRoIjogMTIzMCwgImhlaWdodCI6IDE1NywgImltYWdlWCI6IDAsICJpbWFnZVkiOiAwLCAiaW1hZ2VXaWR0aCI6IDEyMzAsICJiYWNrZ3JvdW5kIjogIiMwYjExMWIiLCAidHJhbnNwYXJlbnQiOiBmYWxzZX0sICJzaGFwZXMiOiBbeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuMTA1NjQ2NjMwMjM2Nzk0MTcsICJ5IjogMC40ODU3MTQyODU3MTQyODU3LCAieDIiOiAwLjE5Mzk4OTA3MTAzODI1MTM2LCAieTIiOiAwLjgyMTQyODU3MTQyODU3MTQsICJjb2xvciI6ICIjNjBhNWZhIiwgIndpZHRoIjogMi41LCAidW5pdCI6IDEsICJmaWxsIjogZmFsc2UsICJ0aGVtZSI6ICJjdXN0b20ifSwgeyJ0eXBlIjogIm51bWJlciIsICJ4IjogMC4wMTU0ODI2OTU4MTA1NjQ2NjMsICJ5IjogMC42NTcxNDI4NTcxNDI4NTcxLCAiY29sb3IiOiAiIzYwYTVmYSIsICJ0ZXh0IjogIjEiLCAid2lkdGgiOiAyLCAidW5pdCI6IDF9LCB7InR5cGUiOiAicmVjdCIsICJ4IjogMC4zOTk4MTc4NTA2Mzc1MjI4LCAieSI6IDAuNDg1NzE0Mjg1NzE0Mjg1NywgIngyIjogMC41MTI3NTA0NTUzNzM0MDYyLCAieTIiOiAwLjgyMTQyODU3MTQyODU3MTQsICJjb2xvciI6ICIjYjE5NmZmIiwgIndpZHRoIjogMi41LCAidW5pdCI6IDEsICJmaWxsIjogZmFsc2UsICJ0aGVtZSI6ICJjdXN0b20ifSwgeyJ0eXBlIjogIm51bWJlciIsICJ4IjogMC41MzAwNTQ2NDQ4MDg3NDMyLCAieSI6IDAuNjU3MTQyODU3MTQyODU3MSwgImNvbG9yIjogIiNiMTk2ZmYiLCAidGV4dCI6ICIyIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfV19 */}
+<img src="/images/guide-202612/sv/security.png" alt="IP-skydd och externa brandväggsflikar" />
+{/* ze:END */}
+</a>
+
+1. Granska tröskelvärden för misslyckade inloggningar, felaktiga verifieringskoder och regelbrott i IP-skyddet. Ställ in observationsperioden och blockera varaktighet separat.
+2. Använd den externa skyddsfliken för att dirigera trafiken genom din egen proxy. Inbyggda regler fungerar utan ett separat paket.
+
+## Externt webb- och spelskydd
+
+**WAF** · [Windows](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Windows.zip) · [Linux](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Linux.zip) · [SHA256](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest)
+
+[Läs serviceinstallationsguiden](/sv/guides/service-installation)
+
+Kontrollera att ursprungswebbservern fungerar över HTTPS innan installationen. Ställ in sin offentliga IPv4-adress i konfigurationen. För spelgateway specificerar du också spelserveradressen och porten.
+
+`setup.json → site` · `origin` · `game_origin` · `game_port`
+
+<a className="zn-doc-figure" href="/images/guide-202612/sv/edge.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9zdi9lZGdlLnBuZyIsICJvcmlnaW5hbFNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9zdi9lZGdlLXNvdXJjZS5wbmciLCAiYWx0IjogIkV4dGVybiBicmFuZHbDpGdnc2Fuc2x1dG5pbmciLCAiaHRtbEltYWdlIjogdHJ1ZSwgImxvY2FsZSI6ICJzdiIsICJsYXlvdXQiOiB7IndpZHRoIjogNjkyLCAiaGVpZ2h0IjogNDczLCAiaW1hZ2VYIjogMCwgImltYWdlWSI6IDAsICJpbWFnZVdpZHRoIjogNjkyLCAiYmFja2dyb3VuZCI6ICIjMGIxMTFiIiwgInRyYW5zcGFyZW50IjogZmFsc2V9LCAic2hhcGVzIjogW3sidHlwZSI6ICJyZWN0IiwgIngiOiAwLjA3NDQzMzY1Njk1NzkyODgsICJ5IjogMC40NzYzMDMzMTc1MzU1NDUsICJ4MiI6IDAuOTI1NTY2MzQzMDQyMDcxMiwgInkyIjogMC41OTAwNDczOTMzNjQ5MjksICJjb2xvciI6ICIjNjBhNWZhIiwgIndpZHRoIjogMi41LCAidW5pdCI6IDEsICJmaWxsIjogZmFsc2UsICJ0aGVtZSI6ICJjdXN0b20ifSwgeyJ0eXBlIjogIm51bWJlciIsICJ4IjogMC4wNDM2ODkzMjAzODgzNDk1MTYsICJ5IjogMC41MzMxNzUzNTU0NTAyMzcsICJjb2xvciI6ICIjNjBhNWZhIiwgInRleHQiOiAiMSIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX0sIHsidHlwZSI6ICJyZWN0IiwgIngiOiAwLjA3NDQzMzY1Njk1NzkyODgsICJ5IjogMC42NjU4NzY3NzcyNTExODQ5LCAieDIiOiAwLjkyNTU2NjM0MzA0MjA3MTIsICJ5MiI6IDAuNzc5NjIwODUzMDgwNTY4NywgImNvbG9yIjogIiNiMTk2ZmYiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjA0MzY4OTMyMDM4ODM0OTUxNiwgInkiOiAwLjcyMjc0ODgxNTE2NTg3NjcsICJjb2xvciI6ICIjYjE5NmZmIiwgInRleHQiOiAiMiIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX0sIHsidHlwZSI6ICJyZWN0IiwgIngiOiAwLjU1OTg3MDU1MDE2MTgxMjMsICJ5IjogMC44MTc1MzU1NDUwMjM2OTY2LCAieDIiOiAwLjgxMDY3OTYxMTY1MDQ4NTQsICJ5MiI6IDAuOTE5NDMxMjc5NjIwODUzLCAiY29sb3IiOiAiIzU4ZGJjMSIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuNTI5MTI2MjEzNTkyMjMzLCAieSI6IDAuODY5NjY4MjQ2NDQ1NDk3NywgImNvbG9yIjogIiM1OGRiYzEiLCAidGV4dCI6ICIzIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfV19 */}
+<img src="/images/guide-202612/sv/edge.png" alt="Extern brandväggsanslutning" />
+{/* ze:END */}
+</a>
+
+1. Ange hanteringsadressen. Detta är separat från ursprungsserver adressen.
+2. Ange ledningsnyckeln som genererats under installationen.
+3. Testa anslutningen och spara det framgångsrika resultatet. Efter att ha ändrat DNS, ladda webbplatsen och kontrollera trafikloggen.
+
+   `panel.json → waf` · `waf_key`
+
+Om du aktiverade spelgateway, börja med en testspelare. Följ de medföljande instruktionerna för vidarebefordran spelare adresser. Trust endast din egen gateway.
+
+`real-ip/SETUP.txt`

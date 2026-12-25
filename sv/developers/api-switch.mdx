@@ -1,0 +1,21 @@
+---
+title: "API Switch"
+description: "Få tillgång till befintliga API-transaktioner med nyckel i ledningspanelen."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+Ledningspanelen **API Key** Öppna sidan. Aktivera API status och kopiera din nyckel.
+
+Lägg till följande rubrik när du skickar förfrågningar till befintliga GET- och POST-adresser:
+
+```http
+X-API-Key: ANAHTARINIZ
+```
+
+Partnerkontrollanten `Authorization: Bearer ANAHTARINIZ` kan också användas. Förfrågningsadresser och transaktionsparametrar visas på referenssidorna. För nyckelförfrågningar behöver du inte skicka webbläsarsession eller formulärverifiering.
+
+API-nyckeln behandlar din webbplats förvaltningsmyndighet. Förvara din nyckel på din server. Uppdatera dina länkar med nytt värde om du förnyar.
+
+## Begär gräns
+
+De genomsnittliga 2 förfrågningarna per sekund per nyckel är 30 förfrågningar i kortvarig densitet. `429` som svar `Retry-After` vänta tills de angivna sekunderna.

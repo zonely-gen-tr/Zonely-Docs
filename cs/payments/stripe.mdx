@@ -1,0 +1,78 @@
+---
+title: "Stripe"
+description: "Zápas Publicable klíč, Tajný klíč a podepisování tajné oblasti."
+icon: "/images/doc-icons/odemeler--stripe.png"
+---
+
+<img src="/images/doc-icons/odemeler--stripe.png" alt="Stripe logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Zápas Publicable klíč, Tajný klíč a podepisování tajné oblasti.
+
+## Get Provider information
+
+Stripe Dashboard **API klíče** otevře část. Vaše prostředí **Zveřejnitelný klíč** a **Tajný klíč** Získat hodnoty. Pro Webhook je také vytvořen cíl, jeho klíč je odlišný od API přepínače.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-stripe-7-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTctY3MucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTctc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiWnZlxZllam5pdGVsbsO9IGtsw63EjSIsImxvY2FsZSI6ImNzIiwibGF5b3V0Ijp7IndpZHRoIjo2MjgsImhlaWdodCI6MTEzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1ODAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDU4OTE3MTk3NDUyMjI5MywieSI6MC4yODMxODU4NDA3MDc5NjQ2LCJ4MiI6MC42NzY3NTE1OTIzNTY2ODc5LCJ5MiI6MC42MzcxNjgxNDE1OTI5MjAzLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjY5MjY3NTE1OTIzNTY2ODgsInkiOjAuMjgzMTg1ODQwNzA3OTY0NiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXN0cmlwZS03LnBuZyIsImNzIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXN0cmlwZS03LWNzLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-stripe-7-cs.png" alt="Publishable key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Zveřejnitelný klíč">Kopírovat klíč na pravé horní straně API Přepínač stránky. Stripe API Spínač je zadán Zonely.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-stripe-12-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTEyLWNzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXN0cmlwZS0xMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJWeXR2b8WZaXQgY8OtbCIsImxvY2FsZSI6ImNzIiwibGF5b3V0Ijp7IndpZHRoIjo2OTgsImhlaWdodCI6NzczLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2NTAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDUwMTQzMjY2NDc1NjQ0Njk2LCJ5IjowLjQzMDc4OTEzMzI0NzA4OTMsIngyIjowLjkzMjY2NDc1NjQ0Njk5MTQsInkyIjowLjQ3MDg5MjYyNjEzMTk1MzQzLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0Njk5MTQwNDAxMTQ2MTMsInkiOjAuNDMwNzg5MTMzMjQ3MDg5MywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNzUyMTQ4OTk3MTM0NjcwNSwieSI6MC45MTcyMDU2OTIxMDg2Njc1LCJ4MiI6MC45MzQwOTc0MjEyMDM0Mzg0LCJ5MiI6MC45NTYwMTU1MjM5MzI3Mjk2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0ODQyNDA2ODc2NzkwODMsInkiOjAuOTE3MjA1NjkyMTA4NjY3NSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXN0cmlwZS0xMi5wbmciLCJjcyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zdHJpcGUtMTItY3MucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-stripe-12-cs.png" alt="Create destination" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Konečná URL">Copy Callback URL adresa v Zonely platbě log.</Card>
+  <Card title="2. Vytvořit cíl">Up cílový typ po výběru koncového bodu Webhooku a zadání adresátů.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-stripe-13-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTEzLWNzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXN0cmlwZS0xMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJQb2RlcGlzb3bDoW7DrSB0YWplbXN0dsOtIiwibG9jYWxlIjoiY3MiLCJsYXlvdXQiOnsid2lkdGgiOjY1OCwiaGVpZ2h0IjozMzAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYxMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNTkyNzA1MTY3MTczMjUyMywieSI6MC43NzU3NTc1NzU3NTc1NzU4LCJ4MiI6MC45Mzc2ODk5Njk2MDQ4NjMyLCJ5MiI6MC44ODQ4NDg0ODQ4NDg0ODQ5LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1Mjg4NzUzNzk5MzkyMSwieSI6MC43NzU3NTc1NzU3NTc1NzU4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTEzLnBuZyIsImNzIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXN0cmlwZS0xMy1jcy5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-stripe-13-cs.png" alt="Signing secret" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Podepisování tajemství">Kopírujte tento klíč v sekci Přehled. Stripe Webhook Switch je zadán Zonely.</Card>
+</CardGroup>
+
+## Preparovat Zonely záznam
+
+Řídící panel **Store → Platební metody** otevře část. **Přidat platební metodu** připraví novou registraci s; **Název** typ názvu ukázat uživatele do pole. Ze seznamu infrastruktury **Stripe** Select.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **API Key** | Publishable key: value starting with pk_. |
+| **Secret Key** | Secret key: value starting with sk_. |
+| **Webhook Key** | Signing secret value of the Webhook goal: starts with whsec_. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-stripe-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXN0cmlwZS1jcy5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktc3RyaXBlLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkFQSSBrbMOtxI0sIHNrcnl0w70ga2zDrcSNLCBXZWJob29rIGtsw63EjSIsImxvY2FsZSI6ImNzIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6MjA4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMTM5NDIzMDc2OTIzMDc2OTMsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjM0MTM0NjE1Mzg0NjE1Mzg1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMTM5NDIzMDc2OTIzMDc2OTMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjM5OTAzODQ2MTUzODQ2MTU2LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC42MDA5NjE1Mzg0NjE1Mzg0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMzk5MDM4NDYxNTM4NDYxNTYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjY1ODY1Mzg0NjE1Mzg0NjEsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjg2MDU3NjkyMzA3NjkyMzEsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC42NTg2NTM4NDYxNTM4NDYxLCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXN0cmlwZS5wbmciLCJjcyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktc3RyaXBlLWNzLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-stripe-cs.png" alt="API Key, Hidden Key, Webhook Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. API přepínač">Enter the API Key information on the same provider account.</Card>
+  <Card title="2. Skrytý klíč">Zadejte informace o skrytém klíči na stejném účtu poskytovatele.</Card>
+  <Card title="3. Webhook klíč">Zadejte informace o Webhooku Klíč na stejném účtu poskytovatele.</Card>
+</CardGroup>
+
+## Connect the notification address
+
+Po přihlášení **Upravit** Reopen. **Callback URL** Získejte plnou adresu tohoto slipu s tlačítkem kopírování na řádku. Přeneste tuto adresu, včetně pole oznámení v poskytovateli, parametry dotazu.
+
+Stripe **Pracovní stůl → Webháky → Vytvořit cíl** Postupujte podle kroků. Vyberte formát události, ve kterém se očekává váš vlastní účet a očekává se integrace. **Konečný bod URL** typ adresy, kterou jste zkopírovali z domény. Poté, co jste vytvořili cíl **Podepisování tajemství** Přidat hodnotu do pole Webhook Key v Zonely.
+
+## Follow the process
+
+Platba **Skladujte → Platby** Otevřeno z sekce. Porovnejte číslo transakce, částku a platební stav poskytovatele s příslušnou registrací. Produkt je monitorován ze samostatných záznamů s načtením zůstatku.
+
+[Zdroj proužků](https://docs.stripe.com/webhooks) · [Záznamy o platbách a historie](/cs/guides/payment-gateways) · [Platební metody](/cs/payments/overview)

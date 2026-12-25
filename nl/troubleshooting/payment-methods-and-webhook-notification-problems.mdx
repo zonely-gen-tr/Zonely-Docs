@@ -1,0 +1,21 @@
+---
+title: "Betaalmethoden en Webhook-kennisgevingsproblemen"
+description: "Vergelijk het bestelnummer, het bedrag en de valuta met de gegevens van de aanbieder. Controleer het meldingsadres en de handtekening. Lever elke bestelling slechts één keer."
+icon: "/images/doc-icons/ui-credit-card.svg"
+---
+
+## Betalingsmeldingen controleren
+
+Vergelijk het bestelnummer, het bedrag en de valuta met de gegevens van de aanbieder. Controleer het meldingsadres en de handtekening. Lever elke bestelling slechts één keer.
+
+[Betaaldienstverleners](/nl/payments/overview)
+
+<AccordionGroup>
+  <Accordion title="Wat is het verschil tussen API Switch en Client-side Token?">
+    Het mengen van deze twee waarden in met name Paddle integratie is een veel voorkomende fout:
+
+    * **Live API Key (`pdl_live_apikey_...`):** Uw server biedt beveiligde spraak op de achtergrond met Paddle API's. *API Switch*box moet worden ingevoerd in het managementpaneel.
+    * **Klantzijde Token (`live_...`):** De browser van de gebruiker is de algemene sleutel die het pop-up betaling venster (Paddle Afrekenen) initieert. *Client-side Token* moet in het vakje worden ingevoerd.
+    * Wanneer deze twee sleutellocaties veranderen zal het betaalvenster niet worden geopend of de aankoop kan niet worden goedgekeurd.
+  </Accordion>
+</AccordionGroup>

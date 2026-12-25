@@ -1,0 +1,126 @@
+---
+title: "Coinbase"
+description: "Pagamenti di criptovaluta con Coinbase Commerce: chiave API, URL webhook e passaggi di installazione segreti condivisi."
+icon: "/images/doc-icons/odemeler--coinbase.png"
+---
+
+<img src="/images/doc-icons/odemeler--coinbase.png" alt="Coinbase logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Metodo di pagamento Coinbase, **Trading di Coinbase** Utilizzando la sua infrastruttura, consente di caricare l'equilibrio automatico con le monete popolari crittografiche come Bitcoin, Ethereum, Litecoin e USDT sul tuo sito web.
+
+Registrazione di pagamento tramite Coinbase **Chiave segreta** e **Chiave di Webhook** Le aree appartengono alla connessione di Commercio. Coinbase Business e CDP utilizzano forme diverse di API e autenticazione.
+
+## Aree di registrazione
+
+| Zonely Area | Informazioni per l'inserimento |
+| --- | --- |
+| **Chiave segreta** | API chiave generata dal pannello di commercio della base di moneta (`Settings → Security`). |
+| **Webhook Key** | Shared secret key used to verify notification signatures (`Webhook Shared Secret`). |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-coinbase-it.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNvaW5iYXNlLWl0LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jb2luYmFzZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJDaGlhdmUgbmFzY29zdGEsIGNoaWF2ZSBXZWJob29rIiwibG9jYWxlIjoiaXQiLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjoxNTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4xODgzMTE2ODgzMTE2ODgzMiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNDYxMDM4OTYxMDM4OTYxLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMTg4MzExNjg4MzExNjg4MzIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjUzODk2MTAzODk2MTAzOSwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuODExNjg4MzExNjg4MzExNywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjUzODk2MTAzODk2MTAzOSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jb2luYmFzZS5wbmciLCJpdCI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktY29pbmJhc2UtaXQucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-coinbase-it.png" alt="Hidden Key, Webhook Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Chiave nascosta">Enter la chiave API che hai creato sul pannello di commercio della base di moneta.</Card>
+  <Card title="2. Webhook Key">Enter la chiave segreta condivisa che ricevi per le notifiche tramite Coinbase.</Card>
+</CardGroup>
+
+## 1. Creazione di API Key (chiave di Gizli)
+
+Accedi al pannello di commercio di Coinbase e crea il tuo tasto API:
+
+1. Apri **Settings** dal menu laterale o dalla barra superiore.
+2. Le schede superiori **Notizie** Cliccare sulla scheda.
+3. **API tasti** situato a destra della scheda **Nuova chiave API** Clicca sul pulsante.
+4. Copiare la chiave API generata in una posizione sicura e copiarla nel pannello di gestione Zonely **Chiave segreta** Paste nella casella.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-01-create-api-key-it.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAxLWNyZWF0ZS1hcGkta2V5LWl0LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMS1jcmVhdGUtYXBpLWtleS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJOdW92YSBjaGlhdmUgQVBJIChDcmVhIGxhIG51b3ZhIGNoaWF2ZSBBUEkpIiwibG9jYWxlIjoiaXQiLCJsYXlvdXQiOnsid2lkdGgiOjIzNTIsImhlaWdodCI6NTQ1LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyMzA0LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjgxNDYyNTg1MDM0MDEzNiwieSI6MC42NTUwNDU4NzE1NTk2MzMsIngyIjowLjkyOTg0NjkzODc3NTUxMDIsInkyIjowLjc3NjE0Njc4ODk5MDgyNTcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTM0MDk4NjM5NDU1NzgyMywieSI6MC42NTUwNDU4NzE1NTk2MzMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDEtY3JlYXRlLWFwaS1rZXkucG5nIiwiaXQiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAxLWNyZWF0ZS1hcGkta2V5LWl0LnBuZyJ9fQ== */}
+<img src="/images/panel/coinbase-20261028/coinbase-01-create-api-key-it.png" alt="New API Key (Create New API Key)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Nuova chiave API">Clicca il pulsante per la produzione di una nuova chiave commerciale API.</Card>
+</CardGroup>
+
+## 2. Aggiungi Webhook Endpoint
+
+Un endpoint webhook dovrebbe essere definito per ottenere l'accesso immediato al tuo sito web:
+
+1. In **Settings**, fai clic sulla scheda **Notifications**.
+2. In basso della pagina **Abbonamenti Webhook** situato nella sezione **Aggiungi un punto finale** Clicca sul pulsante.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-02-add-endpoint-it.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAyLWFkZC1lbmRwb2ludC1pdC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDItYWRkLWVuZHBvaW50LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkFnZ2l1bmdpIHVuIGVuZHBvaW50IChBZGQgRW5kcG9pbnQpIiwibG9jYWxlIjoiaXQiLCJsYXlvdXQiOnsid2lkdGgiOjIzNTIsImhlaWdodCI6MTE0MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjMwNCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC43OTI1MTcwMDY4MDI3MjExLCJ5IjowLjc4NTY1MTc5MzUyNTgwOTMsIngyIjowLjkzMjgyMzEyOTI1MTcwMDYsInkyIjowLjg0NDI2OTQ2NjMxNjcxMDQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTM3MDc0ODI5OTMxOTcyOCwieSI6MC43ODU2NTE3OTM1MjU4MDkzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAyLWFkZC1lbmRwb2ludC5wbmciLCJpdCI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDItYWRkLWVuZHBvaW50LWl0LnBuZyJ9fQ== */}
+<img src="/images/panel/coinbase-20261028/coinbase-02-add-endpoint-it.png" alt="Add an endpoint (Add Endpoint)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Aggiungere un punto finale">Click per aprire la nuova finestra di inserimento indirizzo di notifica.</Card>
+</CardGroup>
+
+## 3. Webhook Indirizzo di notifica
+
+Chiudi finestra modale **Nuovo Webhook Abbonamento**:
+
+1. Inserisci il tuo sito percorso di pagamento Coinbase nel campo di notifica URL:
+   ```txt
+   https://siteniz.com/process/coinbase
+   ```
+2. **Salva** Confermare l'indirizzo premendo il pulsante.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-03-webhook-url-it.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAzLXdlYmhvb2stdXJsLWl0LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMy13ZWJob29rLXVybC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJJbmRpcml6em8gZGkgbm90aWZpY2EgV2ViaG9vayAoaHR0cHM6Ly9zaXRlbml6LmNvbS9wcm9jZXNzL2NvaW5iYXNlKSwgU2FsdmEgKFNhbHZhKSIsImxvY2FsZSI6Iml0IiwibGF5b3V0Ijp7IndpZHRoIjoxMTQ4LCJoZWlnaHQiOjQzMCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTEwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNjAxMDQ1Mjk2MTY3MjQ3NCwieSI6MC40NTM0ODgzNzIwOTMwMjMyMywieDIiOjAuOTQyNTA4NzEwODAxMzkzOCwieTIiOjAuNjE4NjA0NjUxMTYyNzkwNywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTEyMTk1MTIxOTUxMjE5LCJ5IjowLjQ1MzQ4ODM3MjA5MzAyMzIzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNjAxMDQ1Mjk2MTY3MjQ3NCwieSI6MC42ODgzNzIwOTMwMjMyNTU5LCJ4MiI6MC45NDI1MDg3MTA4MDEzOTM4LCJ5MiI6MC44NTM0ODgzNzIwOTMwMjMzLCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1MTIxOTUxMjE5NTEyMTksInkiOjAuNjg4MzcyMDkzMDIzMjU1OSwidGV4dCI6IjIiLCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMy13ZWJob29rLXVybC5wbmciLCJpdCI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDMtd2ViaG9vay11cmwtaXQucG5nIn19 */}
+<img src="/images/panel/coinbase-20261028/coinbase-03-webhook-url-it.png" alt="Webhook Notification Address (https://siteniz.com/process/coinbase), Save (Save)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Indirizzo di notifica">`https://siteniz.com/process/coinbase` Digitare il percorso.</Card>
+  <Card title="2. Salva">Click per completare la registrazione Webhook.</Card>
+</CardGroup>
+
+## 4. Ricevere Webhook Hidden Key (Segreto di Sinistro)
+
+1. Webhook endpoint appare nella lista dopo aver aggiunto correttamente.
+2. A destra superiore della carta di abbonamenti Webhook **Mostra segreto condiviso** Clicca sul pulsante.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-04-show-shared-secret-it.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA0LXNob3ctc2hhcmVkLXNlY3JldC1pdC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDQtc2hvdy1zaGFyZWQtc2VjcmV0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Ik1vc3RyYSBzZWdyZXRvIGNvbmRpdmlzbyAoTW9zdHJhIGxhIGNoaWF2ZSBuYXNjb3N0YSBjaGUgZXNzZXJlIHBhZ2F0bykiLCJsb2NhbGUiOiJpdCIsImxheW91dCI6eyJ3aWR0aCI6MjIyOCwiaGVpZ2h0IjozNjAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjIxODAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuNjM0NjQ5OTEwMjMzMzkzMiwieSI6MC4xOTQ0NDQ0NDQ0NDQ0NDQ0NSwieDIiOjAuODEwNTkyNDU5NjA1MDI2OSwieTIiOjAuMzkxNjY2NjY2NjY2NjY2NjYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuODE1MDgwNzg5OTQ2MTQwMSwieSI6MC4xOTQ0NDQ0NDQ0NDQ0NDQ0NSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wNC1zaG93LXNoYXJlZC1zZWNyZXQucG5nIiwiaXQiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA0LXNob3ctc2hhcmVkLXNlY3JldC1pdC5wbmcifX0= */}
+<img src="/images/panel/coinbase-20261028/coinbase-04-show-shared-secret-it.png" alt="Show shared secret (Show The Hidden Key That Be Paid)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Mostra segreto condiviso">Click per visualizzare la chiave di firma nascosta webhook.</Card>
+</CardGroup>
+
+3. Chiudi **Webhook Segreto condiviso** Cliccare sul pulsante di copia accanto alla chiave nascosta nella finestra.
+4. Il valore che hai copiato nel tuo pannello di gestione Zonely **Chiave di Webhook** Incollalo nel campo e salva il metodo di pagamento.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-05-copy-shared-secret-it.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA1LWNvcHktc2hhcmVkLXNlY3JldC1pdC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDUtY29weS1zaGFyZWQtc2VjcmV0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkNvcGlhIChjaGlhdmUgc2VncmV0YSBkZWwgZHJhZ28pIiwibG9jYWxlIjoiaXQiLCJsYXlvdXQiOnsid2lkdGgiOjExNDIsImhlaWdodCI6NDQ4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDk0LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjg4NzA0MDI4MDIxMDE1NzYsInkiOjAuNDYyMDUzNTcxNDI4NTcxNDUsIngyIjowLjk0OTIxMTkwODkzMTY5ODgsInkyIjowLjYyMDUzNTcxNDI4NTcxNDMsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU3OTY4NDc2MzU3MjY4LCJ5IjowLjQ2MjA1MzU3MTQyODU3MTQ1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA1LWNvcHktc2hhcmVkLXNlY3JldC5wbmciLCJpdCI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDUtY29weS1zaGFyZWQtc2VjcmV0LWl0LnBuZyJ9fQ== */}
+<img src="/images/panel/coinbase-20261028/coinbase-05-copy-shared-secret-it.png" alt="Copy (Shared Secret Key)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Copia">Click per copiare la chiave segreta condivisa per il clipboard.</Card>
+</CardGroup>
+
+## Differenza commerciale e commerciale
+
+Il database di trading viene eseguito come integrazione separata per Business. CDP API key ID non converte il link per incollare la chiave JWT o Business webhook abbonamento ID nelle aree. Con API che il tuo account utilizza, è necessario avere lo stesso prodotto sul link di pagamento del sito.
+
+[Commercio di Coinbase → Descrizione della migrazione aziendale](https://help.coinbase.com/it/transitioning-from-coinbase-commerce-to-coinbase-business)tells i passi attuali circa la cronologia dell'account e delle transazioni.
+
+## Storia della transazione
+
+Le transazioni precedenti **Negozio → Pagamenti** Controllare il numero di transazione, l'importo e lo stato della sezione.
+
+[Registrazioni di pagamento e storia](/it/guides/payment-gateways) · [Modalità di pagamento](/it/payments/overview)

@@ -1,0 +1,153 @@
+---
+title: "Seasons"
+description: "Connect game statistics to season; prepare weekly rankings, rewards and profile cards."
+icon: "/images/doc-icons/rehberler--sezonlar.svg"
+---
+
+**Various → Seasons** On screen **Add Season** Press the button. Connect game statistics to a season; prepare the information to be shown in ranking, rewards and profile.
+
+## Set the name and duration of the season
+
+**General** Type the name and short description of the season on the tab. Right **Season Visual** Upload the cover from the area or select from the library. The same cover is used in the season card and profile card.
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/s01-sezon-bilgileri-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDEtc2V6b24tYmlsZ2lsZXJpLWVuLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvczAxLXNlem9uLWJpbGdpbGVyaS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTZWFzb24gbmFtZSwgU2Vhc29uIFZpc3VhbCIsImxvY2FsZSI6ImVuIiwibGF5b3V0Ijp7IndpZHRoIjoxMTUxLCJoZWlnaHQiOjQ3NSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTEwMywiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMjQzMjY2NzI0NTg3MzE1NCwieSI6MC4wNTg5NDczNjg0MjEwNTI2MywieDIiOjAuNzE2NzY4MDI3ODAxOTExNCwieTIiOjAuMjIxMDUyNjMxNTc4OTQ3MzYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzI2MzI0OTM0ODM5MjcwMiwieSI6MC4wNTg5NDczNjg0MjEwNTI2MywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNzQxMDk0NzAwMjYwNjQzLCJ5IjowLjA1ODk0NzM2ODQyMTA1MjYzLCJ4MiI6MC45NzU2NzMzMjc1NDEyNjg1LCJ5MiI6MC41NzE3NzYzMTU3ODk0NzM2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4NTIzMDIzNDU3ODYyNzIsInkiOjAuMDU4OTQ3MzY4NDIxMDUyNjMsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L3MwMS1zZXpvbi1iaWxnaWxlcmkucG5nIiwiZW4iOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDEtc2V6b24tYmlsZ2lsZXJpLWVuLnBuZyJ9fQ== */}
+<img src="/images/panel/participation-seasons-guide-20261025/s01-sezon-bilgileri-en.png" alt="Season name, Season Visual" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Season name">Set the season title that users will see.</Card>
+  <Card title="Season Visual">Select or upload a visual from your Minecraft server.</Card>
+</CardGroup>
+
+Select the start and finish in the season that will work on specific dates. For continuous sorting **Is the Season Continuous? → Continuous** Use. Keep the active setting of the season to show on the user side.
+
+## Connect statistics source
+
+Minecraft server **ajLeaderboards** If you are using the statistics to the season ranking. For plugin installation, MySQL connection and column matchings [ajLeaderboards guide](/en/integrations/ajleaderboards) Follow. You can also find the optional Season Ticket link in the same guide.
+
+**Data Connection** database and **MySQL Table** prepare the space. The table is available columns are installed when selected.
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/s02-veri-baglantisi-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDItdmVyaS1iYWdsYW50aXNpLWVuLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvczAyLXZlcmktYmFnbGFudGlzaS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNeVNRTCBUYWJsZSwgVXNlciBhbmQgcmFua2luZyIsImxvY2FsZSI6ImVuIiwibGF5b3V0Ijp7IndpZHRoIjo4NzcsImhlaWdodCI6NDk3LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo4MjksImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ1NjEwMDM0MjA3NTI1NjYsInkiOjAuMzcwMjIxMzI3OTY3ODA2OCwieDIiOjAuOTU0Mzg5OTY1NzkyNDc0NCwieTIiOjAuNTI1MTUwOTA1NDMyNTk1NiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjY5MzI3MjUxOTk1NDM5LCJ5IjowLjM3MDIyMTMyNzk2NzgwNjgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzMTkyNzAyMzk0NTI2Nzk2LCJ5IjowLjU3MzQ0MDY0Mzg2MzE3OTEsIngyIjowLjk2ODA3Mjk3NjA1NDczMjEsInkyIjowLjcyODM3MDIyMTMyNzk2NzgsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTgwNjE1NzM1NDYxODAxNiwieSI6MC41NzM0NDA2NDM4NjMxNzkxLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDItdmVyaS1iYWdsYW50aXNpLnBuZyIsImVuIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvczAyLXZlcmktYmFnbGFudGlzaS1lbi5wbmcifX0= */}
+<img src="/images/panel/participation-seasons-guide-20261025/s02-veri-baglantisi-en.png" alt="MySQL Table, User and ranking" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. MySQL Table">Select the table with server statistics.</Card>
+  <Card title="2. User and ranking">Match the score that will determine the account name and ranking.</Card>
+</CardGroup>
+
+| Area | Selected information |
+| --- | --- |
+| User Name Column | Column that holds the user name in the game registration. |
+| Rank Column | Score or statistics to compare in ranking. |
+| History Column | Registration date to be used in the weekly filter. |
+
+Sample **community_demo_stats** for user name on the table **name**For sorting **kills** selected. Use tables and columns of your own statistics plugin. The source user name should match the site account.
+
+You can search on lists. If you have added a new table or column **Refresh List** Use the button. Review other column selections when you change the source table.
+
+## Prepare weekly view
+
+**History Column** weeks can be listed on the season page when selected. There are historical records of the period related to the source table to calculate the weekly results.
+
+In a source that keeps only total value per user **Date Column → You Are Not Using** Select. Change season dates do not reset points on the source database.
+
+## Add visible statistics
+
+**Statistics** Set the header and data column of each line on the tab. For example **Kill → kills**, **Death → deaths** You can use the matches.
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/s03-istatistikler-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDMtaXN0YXRpc3Rpa2xlci1lbi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L3MwMy1pc3RhdGlzdGlrbGVyLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlNlZW4gc3RhdGlzdGljcyIsImxvY2FsZSI6ImVuIiwibGF5b3V0Ijp7IndpZHRoIjo4NTMsImhlaWdodCI6MjIxLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo4MDUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDMyODI1MzIyMzkxNTU5MjA2LCJ5IjowLjEyNjY5NjgzMjU3OTE4NTUxLCJ4MiI6MC45NjcxNzQ2Nzc2MDg0NDA4LCJ5MiI6MC44NzQxNTE1ODM3MTA0MDcyLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4MDA3MDMzOTk3NjU1MzQsInkiOjAuMTI2Njk2ODMyNTc5MTg1NTEsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L3MwMy1pc3RhdGlzdGlrbGVyLnBuZyIsImVuIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvczAzLWlzdGF0aXN0aWtsZXItZW4ucG5nIn19 */}
+<img src="/images/panel/participation-seasons-guide-20261025/s03-istatistikler-en.png" alt="Seen statistics" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Seen statistics">Match the header of each insthe data table with column.</Card>
+</CardGroup>
+
+Titles appear in the season ranking and profile cards. Check all columns you add belong to the selected source table.
+
+## Get ready and save prizes
+
+**Season Awards → Season End Awards** Select the target server in the field; write commands and reward descriptions to separate lines. Add new server space for sending to another server. This selection is the destination of delivery of the prize; the statistical source **Data Connection** You can set it from the tab.
+
+For rewards to be received as soon as possible to meet the level goals **Season Ticket** Go to the tab. Detailed installation [Season Ticket](/en/guides/season-tickets) is in the guide. Save the season when the settings are ready. List of available registration **three points → Edit** open the process.
+
+## View the general ranking
+
+User **Seasons** from the card on the page **See ranking** print the button.
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/s04-sezon-karti-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDQtc2V6b24ta2FydGktZW4ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDQtc2V6b24ta2FydGktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU2Vhc29uIGNhcmQiLCJsb2NhbGUiOiJlbiIsImxheW91dCI6eyJ3aWR0aCI6NDE2LCJoZWlnaHQiOjI5NiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MzY4LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA2NzMwNzY5MjMwNzY5MjMsInkiOjAuMDk0NTk0NTk0NTk0NTk0NiwieDIiOjAuOTMyNjkyMzA3NjkyMzA3NywieTIiOjAuOTA1NDA1NDA1NDA1NDA1NCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTkxMzQ2MTUzODQ2MTU0LCJ5IjowLjA5NDU5NDU5NDU5NDU5NDYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L3MwNC1zZXpvbi1rYXJ0aS5wbmciLCJlbiI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L3MwNC1zZXpvbi1rYXJ0aS1lbi5wbmcifX0= */}
+<img src="/images/panel/participation-seasons-guide-20261025/s04-sezon-karti-en.png" alt="Season card" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Season card">Introduce the season with Minecraft server visual; Open the ranking with See.</Card>
+</CardGroup>
+
+The week is selected if season and use from the top area. The highest rated three users are shown in the podium; the ranking table at the bottom **4. Home** continues. Search area filters the records on this table.
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/s05-sezon-siralamasi-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDUtc2V6b24tc2lyYWxhbWFzaS1lbi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L3MwNS1zZXpvbi1zaXJhbGFtYXNpLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkZpcnN0IHRocmVlIHVzZXJzLCBSYW5raW5nIHRhYmxlIiwibG9jYWxlIjoiZW4iLCJsYXlvdXQiOnsid2lkdGgiOjE0MTYsImhlaWdodCI6MTE4MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTM2OCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4xOTk4NTg3NTcwNjIxNDY5LCJ5IjowLjEzMTg2ODEzMTg2ODEzMTg3LCJ4MiI6MC44MDAxNDEyNDI5Mzc4NTMyLCJ5MiI6MC40NzIwOTE2MTAzMTI3NjQxNCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44MDc5MDk2MDQ1MTk3NzQsInkiOjAuMTMxODY4MTMxODY4MTMxODcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MDI1NDIzNzI4ODEzNTU5LCJ5IjowLjU2Njc2NjE2NjUyNTc4MTksIngyIjowLjk1OTc0NTc2MjcxMTg2NDQsInkyIjowLjgwMDA3MTMyMjkwNzg2MTMsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY3NTE0MTI0MjkzNzg1NCwieSI6MC41NjY3NjYxNjY1MjU3ODE5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDUtc2V6b24tc2lyYWxhbWFzaS5wbmciLCJlbiI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L3MwNS1zZXpvbi1zaXJhbGFtYXNpLWVuLnBuZyJ9fQ== */}
+<img src="/images/panel/participation-seasons-guide-20261025/s05-sezon-siralamasi-en.png" alt="First three users, Ranking table" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. First three users">See three users with highest scores in podium.</Card>
+  <Card title="2. Ranking table">Check users and statistics from the fourth ordinary.</Card>
+</CardGroup>
+
+<a id="profilde-sezonlar"></a>
+
+## Seasons in the profile
+
+User own **Profile → Seasons** Sees the queue and personal statistics on the tab. From the visual picture of the card, the season can pass to the general ranking.
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/s06-profil-sezonlari-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDYtcHJvZmlsLXNlem9ubGFyaS1lbi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L3MwNi1wcm9maWwtc2V6b25sYXJpLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlNlYXNvbnMgaW4gdGhlIHByb2ZpbGUiLCJsb2NhbGUiOiJlbiIsImxheW91dCI6eyJ3aWR0aCI6NTcxLCJoZWlnaHQiOjM1NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NTIzLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0OTAzNjc3NzU4MzE4NzM5LCJ5IjowLjA3OTA5NjA0NTE5Nzc0MDEyLCJ4MiI6MC45NTA5NjMyMjI0MTY4MTI2LCJ5MiI6MC45MjIzMTYzODQxODA3OTEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcwMjI3NjcwNzUzMDY0OCwieSI6MC4wNzkwOTYwNDUxOTc3NDAxMiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvczA2LXByb2ZpbC1zZXpvbmxhcmkucG5nIiwiZW4iOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDYtcHJvZmlsLXNlem9ubGFyaS1lbi5wbmcifX0= */}
+<img src="/images/panel/participation-seasons-guide-20261025/s06-profil-sezonlari-en.png" alt="Seasons in the profile" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Seasons in the profile">Show the player’s queue and personal statistics on the same card.</Card>
+</CardGroup>
+
+When there is no season, the corresponding profile tab and cards are invisible. Check the match of the site account by the resource user name if it does not have personal data.
+
+To their profile if you have an active season ticket **Season Ticket** The tab is also added. The user selects the season here and follows the progress and rewards.
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/s07-profil-sekmeleri-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDctcHJvZmlsLXNla21lbGVyaS1lbi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L3MwNy1wcm9maWwtc2VrbWVsZXJpLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlNlYXNvbnMsIFNlYXNvbiBUaWNrZXQiLCJsb2NhbGUiOiJlbiIsImxheW91dCI6eyJ3aWR0aCI6MTExMCwiaGVpZ2h0IjoxMDEsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwNjIsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDI1MjI1MjI1MjI1MjI1MjI0LCJ5IjowLjI3NzIyNzcyMjc3MjI3NzI1LCJ4MiI6MC4wNzYxMTIwNDk1NDk1NDk1NSwieTIiOjAuNzE3ODIxNzgyMTc4MjE3OCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4wODYwMjE5NTk0NTk0NTk0NywieSI6MC4yNzcyMjc3MjI3NzIyNzcyNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDk1OTMxODY5MzY5MzY5MzcsInkiOjAuMjc3MjI3NzIyNzcyMjc3MjUsIngyIjowLjE2MzE3NTY3NTY3NTY3NTY3LCJ5MiI6MC43MTc4MjE3ODIxNzgyMTc4LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjE3MzA4NTU4NTU4NTU4NTYsInkiOjAuMjc3MjI3NzIyNzcyMjc3MjUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L3MwNy1wcm9maWwtc2VrbWVsZXJpLnBuZyIsImVuIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvczA3LXByb2ZpbC1zZWttZWxlcmktZW4ucG5nIn19 */}
+<img src="/images/panel/participation-seasons-guide-20261025/s07-profil-sekmeleri-en.png" alt="Seasons, Season Ticket" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="Season 1">Open season cards on your own profile.</Card>
+  <Card title="2. Season Ticket">If you have an active season ticket, follow the progress and rewards from this tab.</Card>
+</CardGroup>
+
+In the profile of another user **Seasons** The tab shows the sequence and statistics of that person. Profile information remains on top; the partition in the bottom varies according to the selected tab.
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/s08-oyuncu-profili-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDgtb3l1bmN1LXByb2ZpbGktZW4ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDgtb3l1bmN1LXByb2ZpbGktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiUGxheWVyJ3Mgc2Vhc29uIGNhcmQiLCJsb2NhbGUiOiJlbiIsImxheW91dCI6eyJ3aWR0aCI6NzA0LCJoZWlnaHQiOjM1NSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjU2LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzOTc3MjcyNzI3MjcyNzI3LCJ5IjowLjA3ODg3MzIzOTQzNjYxOTcyLCJ4MiI6MC45NjAyMjcyNzI3MjcyNzI3LCJ5MiI6MC45MjMzNzE0Nzg4NzMyMzk0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTg1MjI3MjcyNzI3MjcsInkiOjAuMDc4ODczMjM5NDM2NjE5NzIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L3MwOC1veXVuY3UtcHJvZmlsaS5wbmciLCJlbiI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L3MwOC1veXVuY3UtcHJvZmlsaS1lbi5wbmcifX0= */}
+<img src="/images/panel/participation-seasons-guide-20261025/s08-oyuncu-profili-en.png" alt="Player's season card" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Player's season card">View queue and statistics from another user’s profile.</Card>
+</CardGroup>
+
+Personal **Season Ticket** The tab is not shown in the profile of the other user.
+
+<Card title="Season Ticket" href="/en/guides/season-tickets">Prepare progress istach, score goals and level rewards.</Card>

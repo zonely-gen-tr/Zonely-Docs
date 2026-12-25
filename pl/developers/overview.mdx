@@ -1,0 +1,36 @@
+---
+title: "Zonely API"
+description: "Użyj operacji GET i POST dostępnych z kluczykiem API na panelu."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+Ogółem na tym polu odniesienia **507 Operacja API** Dostępne: **137 GET**, **370 POST**.
+
+
+## Post · Tworzenie produktu
+
+```bash
+curl --request POST \
+  "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsAddController" \
+  --header "X-API-Key: $ZONELY_API_KEY" \
+  --form "name=Pakiet startowy" \
+  --form "categoryIDs=1" \
+  --form "details=Opis pakietu" \
+  --form "price=149" \
+  --form "image=@product.png"
+```
+
+`example.com` Wpisz swój adres witryny zamiast. `ZONELY_API_KEY`The API przełączać z panelu zarządzania. Obszary produktów [Tworzenie produktów](/pl/developers/operations/create-products) miejsce.
+
+## GET · Lista produktów
+
+```bash
+curl "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsListController&start=0&length=10" \
+  --header "X-API-Key: $ZONELY_API_KEY"
+```
+
+## Wyślij prośbę
+
+Twój API klucz na panelu jest ważny w istniejących adresach handlowych. `X-API-Key` dodaj; na adres `main` oraz `container` Pobierz wartości z referencji. Wyślij ciało w JSON lub format, który pokazuje.
+
+[Przełącznik API](/pl/developers/api-switch) · [Wszystkie transakcje](/pl/developers/api-operations) · [Próbki, które należy złożyć](/pl/developers/request-samples)

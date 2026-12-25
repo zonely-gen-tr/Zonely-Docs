@@ -1,0 +1,50 @@
+---
+title: "林博奥特"
+description: "在 Velocity 上使用 Zonely 账户配置登录。"
+icon: "/images/doc-icons/baglantilar--limboauth.svg"
+---
+
+LimboAuth 提供对高速代理服务器的站点账户的访问。 用户名映射 *** 尼克 * * . .** 使用字段。
+
+## 安装高速包
+
+[从 LimboAuth 安装页面](https://github.com/zonely-gen-tr/zonely-limboauth/blob/main/docs/KURULUM.md) 适合您使用的高速版本 **userslist.nick** 财务报告和已审计财务报表 **林博阿派** 拿到分配,两个 JAR 文件为高速 **plugs/** 把它放入文件夹。 Java 版本的代理服务器应该与您选择的软件包兼容 。
+
+## 连接数据库
+
+Zonely 面板 **设置 ~ 数据库** 打开该部分。获取您数据库的地址、端口、名称和访问信息。第一个已形成 **plug-ins/limboauth/config.yml** 编辑文件中已有的数据库部分 。
+
+<div className="zn-developer-code">
+
+```yaml title="LimboAuth 数据库部分"
+database:
+  storage-type: MYSQL
+  hostname: 'db.example.com:3306'
+  user: 'zonely_game'
+  password: 'DATABASE_PASSWORD'
+  database: 'zonely'
+```
+
+</div>
+
+**hostname** 值包括地址和端口。账户名称 **nick**密码 **password** 读取从一栏。用于 AuthMe **subname** 不将地图带入此链接 。
+
+## 编辑账户选项
+
+<div className="zn-developer-code">
+
+```yaml title="相关主要备选方案"
+main:
+  protect-website-accounts: true
+  password-change-check-millis: 5000
+```
+
+</div>
+
+**保护网站账户**管理保护网站账户不被从游戏中删除。 **密码更改检查- millis**密码更改的反射范围为打开会话。 保护您现有的密码格式; bcrypt 和旧 AuthMe SHA 附加文件中对记录作了解释。
+
+## 转告大厅#
+
+速度 **速度.toml 变速器** 在文件中识别您的大厅服务器。 在重新启动代理服务器后, 请检查插件安装和 SQL 链接。如果登录不成功,请检查代理服务器地址。
+
+[正式安装](https://github.com/zonely-gen-tr/zonely-limboauth) · [自动调用( A)](/zh-CN/integrations/authme) · [连接和工具](/zh-CN/integrations/overview)

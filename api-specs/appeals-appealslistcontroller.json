@@ -1,0 +1,178 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Müracaatlar",
+    "version": "2026-10-27",
+    "description": "Müracaatlar işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://example.com",
+      "description": "Örnek alan adı — kendi Zonely kurulumunuzla değiştirin"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "get": {
+        "operationId": "Appeals_AppealsListController",
+        "summary": "Müracaatlar",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Appeals"
+              ],
+              "default": "Appeals"
+            },
+            "example": "Appeals",
+            "description": "Bu işlemin modülü."
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "AppealsListController"
+              ],
+              "default": "AppealsListController"
+            },
+            "example": "AppealsListController",
+            "description": "Modülle birlikte gönderilecek işlem adı."
+          },
+          {
+            "name": "draw",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "İsteğe bağlı sorgu parametresi."
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "İsteğe bağlı sorgu parametresi."
+          },
+          {
+            "name": "length",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "İsteğe bağlı sorgu parametresi."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Yanıt alanları.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "draw": {
+                      "type": "number"
+                    },
+                    "recordsTotal": {
+                      "type": "number"
+                    },
+                    "recordsFiltered": {
+                      "type": "number"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "userid": {
+                            "type": "number"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "allow_reapply": {
+                            "type": "number"
+                          },
+                          "row_order": {
+                            "type": "null"
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "avatar": {
+                            "type": "string"
+                          },
+                          "frameExecutor": {
+                            "type": "string"
+                          },
+                          "profile_link": {
+                            "type": "string"
+                          },
+                          "applicant_count": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request GET \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Appeals&container=AppealsListController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\""
+          }
+        ],
+        "security": [
+          {},
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    }
+  },
+  "x-zonely-evidence": {
+    "verification": "historical-response",
+    "historicalDate": "2026-10-16",
+    "sourceCheckedAt": "2026-10-27",
+    "liveExecuted": false,
+    "sources": [
+      {
+        "file": "Files/Src/MVC/Admin/TemplateRuntime/ScriptSources/Pages/main.appeals.php",
+        "line": 7
+      }
+    ]
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

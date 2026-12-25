@@ -1,0 +1,36 @@
+---
+title: "Zonely API"
+description: "Použijte GET a POST operace k dispozici s vaším API klíčem na panelu."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+Celkem na tento odkaz **507 API provoz** K dispozici: **137 GET**, **370 POST**.
+
+
+## Post · Vytvořit produkt
+
+```bash
+curl --request POST \
+  "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsAddController" \
+  --header "X-API-Key: $ZONELY_API_KEY" \
+  --form "name=Startovací balíček" \
+  --form "categoryIDs=1" \
+  --form "details=Popis balíčku" \
+  --form "price=149" \
+  --form "image=@product.png"
+```
+
+`example.com` Napište místo toho adresu stránky. `ZONELY_API_KEY`V API přepínač z panelu managementu. [Vytvořit produkty](/cs/developers/operations/create-products) Místo.
+
+## GET · Seznam produktů
+
+```bash
+curl "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsListController&start=0&length=10" \
+  --header "X-API-Key: $ZONELY_API_KEY"
+```
+
+## Odeslat žádost
+
+Váš API klíč na panelu je platný v existujících obchodních adres. Žádost hlavička `X-API-Key` přidat; na adrese `main` a `container` Získejte hodnoty z reference. Poslat tělo v JSON nebo formát, který zobrazuje.
+
+[API přepínač](/cs/developers/api-switch) · [Všechny transakce](/cs/developers/api-operations) · [Požadovat vzorky](/cs/developers/request-samples)

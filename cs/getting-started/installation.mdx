@@ -1,0 +1,38 @@
+---
+title: "Instalace Zonely"
+icon: "/images/doc-icons/baslangic--kurulum.svg"
+---
+
+Nainstalujte Zonely na vlastní doménu a server. Instalátor doménu ověří automaticky. Účet Zonely nemusíte vytvářet ani propojovat.
+
+## Před nahráním
+
+- Namiřte doménu na svůj webový server. Otevřete adresu v prohlížeči a zkontrolujte, zda HTTPS certifikát pokrývá toto jméno.
+- V PHP 8.2 zkontrolujte tato rozšíření. **PDO MySQL, Sodium, cURL, OpenSSL, mbstring, fileinfo, GD, ZIP**.
+- Pro kódovanou verzi povolte **ionCube Loader** odpovídající verzi PHP na webu. Ověřte, že server používá pravidla přepisu z `.htaccess`.
+- Vytvořte prázdnou databázi MySQL. Dejte instalátoru uživatele, který může vytvářet tabulky, změnit je a zapisovat záznamy pouze v této databázi.
+
+Použít prázdný adresář. Zálohovat soubory a databáze společně před nahrazením pracovní stránky.
+
+## Připravte kořen dokumentu
+
+Nahrajte soubory stránek do kořene dokumentu pro doménu. Níže uvedené položky patří na stejné úrovni. Zkontrolujte, zda skryté soubory byly zkopírovány také.
+
+`index.php` · `.htaccess` · `Files/`
+
+Udržet soukromé nastavení a zálohování mimo veřejný adresář. PHP potřebuje napsat přístup do soukromého adresáře. Udržet servisní instalátory mimo webovou složku.
+
+## Automatická aktivace
+
+1. Otevřete svůj web na vlastní doméně přes HTTPS a vyberte jazyk instalace.
+2. Klikněte na **Další**. Instalátor ověří doménu automaticky. Nemusíte zakládat účet Zonely ani zadávat doménu nebo licenční klíč.
+
+<a className="zn-doc-figure" href="/images/guide-202612/cs/activation.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9jcy9hY3RpdmF0aW9uLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9ndWlkZS0yMDI2MTIvY3MvYWN0aXZhdGlvbi1zb3VyY2UucG5nIiwiYWx0IjoiSmF6eWt5IMK3IERhbMWhw60iLCJodG1sSW1hZ2UiOnRydWUsImxvY2FsZSI6ImNzIiwibGF5b3V0Ijp7IndpZHRoIjoxNTYwLCJoZWlnaHQiOjgxMCwiaW1hZ2VYIjowLCJpbWFnZVkiOjAsImltYWdlV2lkdGgiOjE1NjAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQwMTQ0MjMwNzY5MjMwNzcsInkiOjAuNDgxNDgxNDgxNDgxNDgxNDUsIngyIjowLjc0MDE0NDIzMDc2OTIzMDcsInkyIjowLjYyOTYyOTYyOTYyOTYyOTcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMDIxODc1LCJ5IjowLjU1NTU1NTU1NTU1NTU1NTYsImNvbG9yIjoiIzYwYTVmYSIsInRleHQiOiIxIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjc5Mjg0ODU1NzY5MjMwNzcsInkiOjAuODUxODUxODUxODUxODUxOSwieDIiOjAuOTY3ODQ4NTU3NjkyMzA3NywieTIiOjAuOTg1MTg1MTg1MTg1MTg1MiwiY29sb3IiOiIjYjE5NmZmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44ODAzNDg1NTc2OTIzMDc3LCJ5IjowLjgxNjY2NjY2NjY2NjY2NjcsImNvbG9yIjoiI2IxOTZmZiIsInRleHQiOiIyIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/guide-202612/cs/activation.png" alt="Jazyky · Další" />
+{/* ze:END */}
+</a>
+
+**Související pokyny**
+
+[Nastavení prvního místa](/cs/getting-started/initial-site-setup) · [Doména a licence Zonely](/cs/getting-started/licenses) · [Doména a DNS](/cs/getting-started/domain-and-dns)

@@ -1,0 +1,41 @@
+---
+title: "Schreiben von Audits"
+description: "Verwalten Sie türkisches Audit im Minecraft-Chat auf Spielerbasis."
+icon: "/images/doc-icons/baglantilar--yazim-denetimi.svg"
+---
+
+ZonelySpellChecker überprüft die ausgewählten Chat-Texte des Spielers mit dem türkischen Tippservice. Das Audit wird auf Spielerbasis geöffnet; im ersten Fall wird es geschlossen.
+
+## Installieren Sie das Plugin
+
+[Aus offiziellen Publikationen](https://github.com/zonely-gen-tr/ZonelySpellChecker/releases/latest) JAR Datei erhalten. Server **plugs/** Legen Sie es in den Ordner und starten Sie es neu. Das Plugin muss über HTTPS auf den Tippdienst zugreifen.
+
+## Offenes Audit
+
+Der Spieler kann den Modus im Spiel wählen:
+
+<div className="zn-developer-code">
+
+```text title="Spielerbefehle"
+/spellchecker fast
+/spellchecker full
+/spellchecker status
+/spellchecker off
+```
+
+</div>
+
+**Schnell** Zauber, türkische Schriftzeichen, Zeigen und Überprüfen des großen Buchstabenlayouts. **full**die Sprachinformationskontrolle auf der Dienstseite umfasst. **status** den persönlichen Status angibt; **off** schließt die Kontrolle.
+
+## Konfiguration bearbeiten
+
+**Plugins/ZonelySpellChecker/config.yml** setzt die Zeitüberschreitung, den Cache und die Anforderungslimits durch sie. Spielerwahl **data.yml** gespeichert in UUID. Admin-Konfiguration **/spellchecker reload** mit Reload.
+
+Die ausgewählten Nachrichten werden an den externen Tippdienst gesendet, während die Überprüfung geöffnet ist. Der Fehler der ursprünglichen Nachricht im Dienst läuft im normalen Chat-Stream. Plugins, die ein vollständig privates Chat-Paket verwenden, können das Standard-Bukkit-Chat-Ereignis überspringen.
+
+[Befehle und Einstellungen](https://github.com/zonely-gen-tr/ZonelySpellChecker) · [Verbindungen und Werkzeuge](/de/integrations/overview)
+
+
+<Note>
+Die Rechtschreibprüfung unterstützt ausschließlich türkische Texte. Die Sprache der Dokumentation ändert diese Unterstützung nicht.
+</Note>

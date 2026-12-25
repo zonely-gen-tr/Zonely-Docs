@@ -1,0 +1,64 @@
+---
+title: "Dokumentacja API v1"
+description: "Ta wersja zapewnia odczyt. Odpowiedzi zawierają pola opisane poniżej."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+Ta wersja zapewnia odczyt. Odpowiedzi zawierają pola opisane poniżej.
+
+[Szybki start z API](/pl/developers/overview)
+
+## Stan wydania
+
+Trasy sprawdzono w lokalnej wersji deweloperskiej. Twoja instalacja wymaga aktualizacji API v1.
+
+## Uwierzytelnianie
+
+Użyj adresu własnej witryny Zonely. Włącz API w panelu administracyjnym i przechowuj klucz na serwerze.
+
+`X-API-Key` · `Authorization: Bearer <token>`
+
+## Stronicowanie
+
+Dla list przekaż next_offset jako offset następnego żądania. null oznacza ostatnią stronę.
+
+- `limit` (1–100, 20)
+- `offset` (0–1,000,000, 0)
+
+Aby pobrać jeden rekord, dodaj `/{id}` do adresu listy.
+
+Ceny i salda są ciągami dziesiętnymi. Zapisane wartości nie wyliczają sum przy kasie ani zapasów wariantów.
+
+Oczyść pola HTML przed wyświetleniem w innej aplikacji.
+
+## Odpowiedzi i błędy
+
+| HTTP | JSON |
+| --- | --- |
+| 400 | `invalid_pagination` |
+| 401 | `api_key_required` / `status: error` |
+| 404 | `not_found` |
+| 405 | `method_not_allowed` |
+| 429 | `Retry-After` |
+| 503 | `unavailable` / `status: error` |
+
+[Ustawienia witryny](/pl/developers/api-v1/site) · `GET /api/v1/site`
+
+[Kategorie produktów](/pl/developers/api-v1/categories) · `GET /api/v1/categories` · `GET /api/v1/categories/{id}`
+
+[Produkty](/pl/developers/api-v1/products) · `GET /api/v1/products` · `GET /api/v1/products/{id}`
+
+[Ogłoszenia](/pl/developers/api-v1/announcements) · `GET /api/v1/announcements` · `GET /api/v1/announcements/{id}`
+
+[Slajdery](/pl/developers/api-v1/sliders) · `GET /api/v1/sliders` · `GET /api/v1/sliders/{id}`
+
+[Strony niestandardowe](/pl/developers/api-v1/pages) · `GET /api/v1/pages` · `GET /api/v1/pages/{id}`
+
+[Waluty](/pl/developers/api-v1/currencies) · `GET /api/v1/currencies` · `GET /api/v1/currencies/{id}`
+
+[Użytkownicy](/pl/developers/api-v1/users) · `GET /api/v1/users` · `GET /api/v1/users/{id}`
+
+[Zamówienia](/pl/developers/api-v1/orders) · `GET /api/v1/orders` · `GET /api/v1/orders/{id}`
+
+[Zgłoszenia wsparcia](/pl/developers/api-v1/support-tickets) · `GET /api/v1/support-tickets` · `GET /api/v1/support-tickets/{id}`

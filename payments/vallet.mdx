@@ -1,0 +1,51 @@
+---
+title: "Vallet"
+description: "Kullanıcı, şifre, mağaza kodu ve hash alanlarını eşleştirin."
+icon: "/images/doc-icons/odemeler--vallet.svg"
+---
+
+<img src="/images/doc-icons/odemeler--vallet.svg" alt="Vallet logosu" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Kullanıcı, şifre, mağaza kodu ve hash alanlarını eşleştirin.
+
+## Sağlayıcı bilgilerini alın
+
+Vallet üye işyeri hesabınızdaki entegrasyon bilgilerini açın. API kullanıcı bilgilerini, mağaza kodunu ve kriptografik anahtarı alın.
+
+
+
+## Zonely kaydını hazırlayın
+
+Yönetim panelinde **Mağaza → Ödeme Yöntemleri** bölümünü açın. **Ödeme Yöntemi Ekle** ile yeni kayıt hazırlayın; **Başlık** alanına kullanıcıya gösterilecek adı yazın. Altyapı listesinden **Vallet** seçin.
+
+| Zonely alanı | Girilecek bilgi |
+| --- | --- |
+| **Vallet Kullanıcı** | API kullanıcı bilgisi. |
+| **Vallet Şifresi** | API erişim şifresi. |
+| **Vallet Mağaza Kodu** | Shop Code / mağaza kodu. |
+| **Vallet Kriptografik Şifreleme** | Hash / entegrasyon şifreleme anahtarı. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-vallet.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXZhbGxldC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktdmFsbGV0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlZhbGxldCBLdWxsYW7EsWPEsSwgVmFsbGV0IMWeaWZyZXNpLCBWYWxsZXQgTWHEn2F6YSBLb2R1LCBWYWxsZXQgS3JpcHRvZ3JhZmlrIMWeaWZyZWxlbWUiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjI2MiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjExMDY4NzAyMjkwMDc2MzM2LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC4yNzA5OTIzNjY0MTIyMTM3NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjExMDY4NzAyMjkwMDc2MzM2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4zMTY3OTM4OTMxMjk3NzA5NiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNDc3MDk5MjM2NjQxMjIxNCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjMxNjc5Mzg5MzEyOTc3MDk2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC41MjI5MDA3NjMzNTg3Nzg3LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC42ODMyMDYxMDY4NzAyMjksImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC41MjI5MDA3NjMzNTg3Nzg3LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC43MjkwMDc2MzM1ODc3ODYzLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC44ODkzMTI5NzcwOTkyMzY2LCJjb2xvciI6IiNmYmJmMjQiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNzI5MDA3NjMzNTg3Nzg2MywidGV4dCI6IjQiLCJjb2xvciI6IiNmYmJmMjQiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-vallet.png" alt="Vallet Kullanıcı, Vallet Şifresi, Vallet Mağaza Kodu, Vallet Kriptografik Şifreleme" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Vallet Kullanıcı">Aynı sağlayıcı hesabındaki Vallet Kullanıcı bilgisini girin.</Card>
+  <Card title="2. Vallet Şifresi">Aynı sağlayıcı hesabındaki Vallet Şifresi bilgisini girin.</Card>
+  <Card title="3. Vallet Mağaza Kodu">Aynı sağlayıcı hesabındaki Vallet Mağaza Kodu bilgisini girin.</Card>
+  <Card title="4. Vallet Kriptografik Şifreleme">Aynı sağlayıcı hesabındaki Vallet Kriptografik Şifreleme bilgisini girin.</Card>
+</CardGroup>
+
+## Bildirim adresini bağlayın
+
+Kaydı sakladıktan sonra **Düzenle** ile yeniden açın. **Callback URL** satırındaki kopyalama düğmesiyle bu kayda ait tam adresi alın. Sağlayıcıdaki bildirim alanına, sorgu parametreleri dahil, bu adresi aktarın.
+
+Vallet bildirim adresini bu kaydın Callback URL değeriyle eşleştirin. Mağaza kodu ve hash değerinin aynı üye işyeri kaydına ait olmasına dikkat edin.
+
+## İşlemi takip edin
+
+Ödemeyi **Mağaza → Ödemeler** bölümünden açın. Sağlayıcının işlem numarasını, tutarı ve ödeme durumunu ilgili kayıtla karşılaştırın. Bakiye yüklenmesi ile ürün teslimi ayrı kayıtlardan izlenir.
+
+[Vallet kaynağı](https://www.vallet.com.tr/) · [Ödeme kayıtları ve geçmiş](/guides/payment-gateways) · [Ödeme yöntemleri](/payments/overview)

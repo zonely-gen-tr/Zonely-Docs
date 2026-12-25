@@ -1,0 +1,53 @@
+---
+title: "Garry’s Mod RCON"
+description: "Match Remote-Einstellungen mit Server-Registrierung."
+icon: "/images/doc-icons/baglantilar--garrysmod-rcon.svg"
+---
+
+Sie können Shop-Befehle an die Konsole des Spielservers mit Garrys Mod RCON-Verbindung senden.
+
+## Bearbeiten der Serverdatei
+
+Stoppen und Stoppen des Servers **g/server.cfg/server.cfg** Öffnen der Datei. Verwenden Sie die folgenden Einstellungen im entsprechenden Abschnitt verfügbar:
+
+<div className="zn-developer-code">
+
+```text title="garrysmod/cfg/server.cfg"
+rcon_password "YOUR_LONG_UNIQUE_RCON_PASSWORD"
+```
+
+</div>
+
+Bereiten Sie die Befehle für Add-ons wie den Spielmodus oder ULX mit dem Konsolenformat des Plugins vor. Starten Sie den Server neu. Bearbeiten Sie Ihr Hosting-Panel über das permanente Einstellungsfeld, wenn es die Datei neu erstellt.
+
+## Panel-Datensatz hinzufügen
+
+Management-Panel **Speichern → Server** öffnen Sie das Teil. Fügen Sie einen neuen Server hinzu oder bearbeiten Sie den entsprechenden Datensatz. Registrieren Sie Ihr Spiel **RCON** Wählen Sie den Link.
+
+| Panelbereich | Ihre |
+| --- | --- |
+| Serveradresse | Die Serveradresse des Spiels, auf die vom Webserver zugegriffen wird. |
+| RCON Port | Externer TCP Port des RCON Service. |
+| RCON Passwort | rcon_password Wert. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-rcon-de.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1yY29uLWRlLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcmNvbi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTZXJ2ZXIgSVAtQWRyZXNzZSwgUkNPTiBQb3J0LCBSQ09OIFBhc3N3b3J0IiwibG9jYWxlIjoiZGUiLCJsYXlvdXQiOnsid2lkdGgiOjc3MywiaGVpZ2h0IjoyNjIsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjcyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuMzE2NzkzODkzMTI5NzcwOTYsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC40NzcwOTkyMzY2NDEyMjE0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuMzE2NzkzODkzMTI5NzcwOTYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC41MjI5MDA3NjMzNTg3Nzg3LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNjgzMjA2MTA2ODcwMjI5LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNTIyOTAwNzYzMzU4Nzc4NywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjcyOTAwNzYzMzU4Nzc4NjMsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC44ODkzMTI5NzcwOTkyMzY2LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNzI5MDA3NjMzNTg3Nzg2MywidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcmNvbi5wbmciLCJkZSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXJjb24tZGUucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-rcon-de.png" alt="Server IP Address, RCON Port, RCON Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Server-IP-Adresse">Enter die Gegensätzlichkeit in Ihrer Server-Konfiguration.</Card>
+  <Card title="2. RCON-Hafen">Enter die Gegensätzlichkeit in Ihrer Server-Konfiguration.</Card>
+  <Card title="3. RCON-Passwort">Enter die Gegensätzlichkeit in Ihrer Server-Konfiguration.</Card>
+</CardGroup>
+
+RCON TCP-Zugang mit UDP-Port der Spielverbindung vorbereiten. 27015 ist ein häufig verwendetes Port-Beispiel; geben Sie den externen Port Ihres eigenen Servers ein.
+
+## Verbinden Sie das Produkt mit dem Server
+
+Wählen Sie diesen Lieferserver in der Produktregistrierung. Geben Sie den Befehl entsprechend der Konsolensyntax des Spiels ein. Modus/Plugins, die Spieler-ID und -Befehl enthalten, sollten ebenfalls korrekt sein.
+
+Überprüfen Sie das aktive Konsolenkennwort in der Timeout-Adresse und den TCP-Zugang; Verifizierungsfehler. Überprüfen Sie den Befehl des Produkts, wenn die Verbindung nicht funktioniert und geliefert wird.
+
+[Serverquelle](https://wiki.facepunch.com/gmod/ConVars_In_Garrysmod) · [Gemeinsame RCON-Felder](/de/guides/servers#rcon) · [Verbindungen und Werkzeuge](/de/integrations/overview)

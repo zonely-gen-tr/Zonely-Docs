@@ -1,0 +1,95 @@
+---
+title: "टेम्पलेट्स"
+description: "थीम, प्रबंधन पैनल और भाषा फ़ाइलों का पता लगाएं; इसे कोड संपादक में संपादित करें और खुली फ़ाइल को सहेज लें।"
+icon: "/images/doc-icons/rehberler--sablonlar.svg"
+---
+
+## अपनी टीम को फ़ाइल एक्सेस दें
+
+आप पैनल में टेम्प्लेट संपादित कर सकते हैं। यदि टीम के सदस्यों को एक SFTP क्लाइंट की आवश्यकता होती है, तो साइट का मालिक टेम्पलेट्स पेज पर SFTPGo खोलता है।
+
+**SFTPGo** · [Windows](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Windows.zip) · [Linux](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Linux.zip) · [SHA256](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest)
+
+[सेवा स्थापना गाइड पढ़ें](/hi/guides/service-installation)
+
+PHP और SFTPGo को उसी कार्यक्षेत्र तक पहुंच की आवश्यकता होती है। निजी भंडारण के तहत sftp फ़ोल्डर का पूरा पथ दर्ज करें। केवल इस फ़ोल्डर को साझा करें। अलग-अलग मशीनों को एक साझा फ़ाइलसिस्टम और एक निजी प्रबंधन कनेक्शन की आवश्यकता है।
+
+<a className="zn-doc-figure" href="/images/guide-202612/hi/sftp.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9oaS9zZnRwLnBuZyIsICJvcmlnaW5hbFNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9oaS9zZnRwLXNvdXJjZS5wbmciLCAiYWx0IjogIuCkn+Clh+CkruCljeCkquCksuClh+CknyDgpKrgpLngpYHgpIHgpJog4KSU4KSwIOCkleCkqOClh+CkleCljeCktuCkqCDgpKrgpLDgpYDgpJXgpY3gpLfgpKMiLCAiaHRtbEltYWdlIjogdHJ1ZSwgImxvY2FsZSI6ICJoaSIsICJsYXlvdXQiOiB7IndpZHRoIjogNjkyLCAiaGVpZ2h0IjogNDE0LCAiaW1hZ2VYIjogMCwgImltYWdlWSI6IDAsICJpbWFnZVdpZHRoIjogNjkyLCAiYmFja2dyb3VuZCI6ICIjMGIxMTFiIiwgInRyYW5zcGFyZW50IjogZmFsc2V9LCAic2hhcGVzIjogW3sidHlwZSI6ICJyZWN0IiwgIngiOiAwLjA3NDQzMzY1Njk1NzkyODgsICJ5IjogMC42MTg5MTg5MTg5MTg5MTg5LCAieDIiOiAwLjkyNTU2NjM0MzA0MjA3MTIsICJ5MiI6IDAuNzQ4NjQ4NjQ4NjQ4NjQ4NywgImNvbG9yIjogIiM2MGE1ZmEiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjA0MzY4OTMyMDM4ODM0OTUxNiwgInkiOiAwLjY4Mzc4Mzc4Mzc4Mzc4MzgsICJjb2xvciI6ICIjNjBhNWZhIiwgInRleHQiOiAiMSIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX0sIHsidHlwZSI6ICJyZWN0IiwgIngiOiAwLjY0NzI0OTE5MDkzODUxMTMsICJ5IjogMC43OTE4OTE4OTE4OTE4OTE5LCAieDIiOiAwLjgyMzYyNDU5NTQ2OTI1NTcsICJ5MiI6IDAuOTA4MTA4MTA4MTA4MTA4MiwgImNvbG9yIjogIiNiMTk2ZmYiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjYxNjUwNDg1NDM2ODkzMiwgInkiOiAwLjg1MTM1MTM1MTM1MTM1MTMsICJjb2xvciI6ICIjYjE5NmZmIiwgInRleHQiOiAiMiIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX1dfQ== */}
+<img src="/images/guide-202612/hi/sftp.png" alt="टेम्पलेट पहुँच और कनेक्शन परीक्षण" />
+{/* ze:END */}
+</a>
+
+1. सेटअप के दौरान उत्पन्न कुंजी दर्ज करें। प्रत्येक टीम सदस्य को व्यक्तिगत एक्सेस दें।
+2. परीक्षण और कनेक्शन को बचाने के लिए। यह पुष्टि करने के लिए एक परीक्षण खाते का उपयोग करें कि केवल निर्दिष्ट कार्यक्षेत्र दिखाई दे रहा है।
+
+   `connection/sftpgo.json → api_key` · `SFTP 2022`
+
+**टेम्पलेट्स**is फ़ाइल और कोड संपादन उपकरण पैनल के। आप यहाँ थीम पेज, प्रबंधन पैनल व्यू फ़ाइलों और अनुवाद फ़ाइलों को खोल सकते हैं। तैयार लोगो, रंग और मेनू सेटिंग्स के लिए [पेज बिल्डर](/hi/guides/page-builder) भाग का उपयोग करें।
+
+## कार्य क्षेत्र चुनें
+
+फ़ाइल प्रबंधक **httpdocs** में खुलता है। बीच में दिख रहे फ़ोल्डरों में से वह फ़ोल्डर चुनें जिसे संपादित करना है। ऊपर की पट्टी में मौजूदा पथ दिखता है।
+
+<a className="zn-doc-figure" href="/images/panel/content-appearance-20261026/tasarim-araclari-black/09-sablon-kokleri-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzA5LXNhYmxvbi1rb2tsZXJpLWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8wOS1zYWJsb24ta29rbGVyaS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLgpKjgpL/gpLDgpY3gpKbgpYfgpLbgpL/gpJXgpL4g4KSH4KSk4KS/4KS54KS+4KS4LCDgpJbgpYvgpJwg4KSU4KSwIOCkqOCkv+CksOCljeCkr+CkvuCkpCwg4KSV4KS+4KSw4KWN4KSvIOCkleCljeCkt+Clh+CkpOCljeCksCIsImxvY2FsZSI6ImhpIiwibGF5b3V0Ijp7IndpZHRoIjoxMzMwLCJoZWlnaHQiOjcwOCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTI4MiwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzM4MzQ1ODY0NjYxNjU0MSwieSI6MC4wNjM1NTkzMjIwMzM4OTgzLCJ4MiI6MC4yMjU1NjM5MDk3NzQ0MzYwOCwieTIiOjAuMTM3MDA1NjQ5NzE3NTE0MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yMzM4MzQ1ODY0NjYxNjU0MiwieSI6MC4wNjM1NTkzMjIwMzM4OTgzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC42ODg4ODYyNzgxOTU0ODg4LCJ5IjowLjA2NDk3MTc1MTQxMjQyOTM4LCJ4MiI6MC45NjU0MTM1MzM4MzQ1ODY1LCJ5MiI6MC4xMjcxMTg2NDQwNjc3OTY2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MzY4NDIxMDUyNjMxNTgsInkiOjAuMDY0OTcxNzUxNDEyNDI5MzgsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjIzNzU5Mzk4NDk2MjQwNjAyLCJ5IjowLjIwNjkyMDkwMzk1NDgwMjI1LCJ4MiI6MC45Nzc0NDM2MDkwMjI1NTYzLCJ5MiI6MC45NTc2MjcxMTg2NDQwNjc4LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4NTcxNDI4NTcxNDI4NTgsInkiOjAuMjA2OTIwOTAzOTU0ODAyMjUsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY29udGVudC1hcHBlYXJhbmNlLTIwMjYxMDI2L3Rhc2FyaW0tYXJhY2xhcmktYmxhY2svMDktc2FibG9uLWtva2xlcmkucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzA5LXNhYmxvbi1rb2tsZXJpLWhpLnBuZyJ9fQ== */}
+<img src="/images/panel/content-appearance-20261026/tasarim-araclari-black/09-sablon-kokleri-hi.png" alt="Directory history, Search and export, Working areas" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. निर्देशिका इतिहास">back, httpdocs के साथ, बाईं ओर और फ़ोल्डर नामों पर आप खुला है।</Card>
+  <Card title="2. खोज और निर्यात">वर्तमान निर्देशिका पर खोज; खुला ZIP या SFTP उपकरण यदि यह सर्वर पर उपलब्ध है।</Card>
+  <Card title="3. कार्य क्षेत्र">यहाँ सक्रिय थीम, थीम्स, व्यवस्थापक और भाषा फ़ोल्डर खोलें।</Card>
+</CardGroup>
+
+फ़ोल्डर में इस्तेमाल किया गया विषय, जो सक्रिय विषय के नाम से दिखाई देता है, **टैग** सुलभ थीम संसाधन, **समाचार** प्रबंधन पैनल फ़ाइलों के लिए, **घर** भाषा फ़ाइलों को लेते हैं। फ़ाइल खोलने से पहले फ़ोल्डर पथ की जाँच करें।
+
+## फ़ाइल का पता लगाएं
+
+फ़ोल्डर में प्रवेश करें और संबंधित उप-निर्देशिका खोलें। **खोज** क्षेत्र में फ़ाइल नाम का एक हिस्सा टाइप करें। खोज वर्तमान निर्देशिका में नामों में असमर्थ है; सभी सबफ़ोल्डर्स में टेक्स्ट खोज नहीं करता है।
+
+<a className="zn-doc-figure" href="/images/panel/content-appearance-20261026/tasarim-araclari-black/10-sablon-dosyalar-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzEwLXNhYmxvbi1kb3N5YWxhci1oaS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29udGVudC1hcHBlYXJhbmNlLTIwMjYxMDI2L3Rhc2FyaW0tYXJhY2xhcmktYmxhY2svMTAtc2FibG9uLWRvc3lhbGFyLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuCkq+CkvOCkvuCkh+CksiDgpJXgpL4g4KS44KWN4KSl4KS+4KSoLCDgpLXgpLDgpY3gpKTgpK7gpL7gpKgg4KSo4KS/4KSw4KWN4KSm4KWH4KS24KS/4KSV4KS+IOCkquCksCDgpJbgpYvgpJwsIOCkq+CkvOCkvuCkh+CksiDgpJbgpYvgpLLgpYfgpIIiLCJsb2NhbGUiOiJoaSIsImxheW91dCI6eyJ3aWR0aCI6MTMzMCwiaGVpZ2h0Ijo3MDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyODIsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMjQ5NjI0MDYwMTUwMzc1OTQsInkiOjAuMDc3NjgzNjE1ODE5MjA5MDUsIngyIjowLjQ5MTA0NzkzMjMzMDgyNzA1LCJ5MiI6MC4xMTQ0MDY3Nzk2NjEwMTY5NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC40OTkzMTg2MDkwMjI1NTYzNywieSI6MC4wNzc2ODM2MTU4MTkyMDkwNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNzU3NjgzMjcwNjc2NjkxNywieSI6MC4wNzc2ODM2MTU4MTkyMDkwNSwieDIiOjAuODk5MDM2NjU0MTM1MzM4NCwieTIiOjAuMTE0NDA2Nzc5NjYxMDE2OTUsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTA3MzA3MzMwODI3MDY3NywieSI6MC4wNzc2ODM2MTU4MTkyMDkwNSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjM3NTkzOTg0OTYyNDA2MDIsInkiOjAuMjA2OTIwOTAzOTU0ODAyMjUsIngyIjowLjk3NzQ0MzYwOTAyMjU1NjMsInkyIjowLjMwMTU1MzY3MjMxNjM4NDIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTg1NzE0Mjg1NzE0Mjg1OCwieSI6MC4yMDY5MjA5MDM5NTQ4MDIyNSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8xMC1zYWJsb24tZG9zeWFsYXIucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzEwLXNhYmxvbi1kb3N5YWxhci1oaS5wbmcifX0= */}
+<img src="/images/panel/content-appearance-20261026/tasarim-araclari-black/10-sablon-dosyalar-hi.png" alt="The location of the file, search on the current directory, open the file" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. फ़ाइल का स्थान">ऊपरी सड़क बार दिखाता है जो फ़ोल्डर में है।</Card>
+  <Card title="2. वर्तमान निर्देशिका में खोजें">Type फ़ाइल नाम का एक हिस्सा है। यह खोज सबफ़ोल्डर्स को स्कैन नहीं करती है।</Card>
+  <Card title="3. फ़ाइल खोलें">फ़ाइल नाम पर प्रिंट; तीन बिंदु मेनू में खुला और ZIP विकल्प है।</Card>
+</CardGroup>
+
+फ़ाइल के नाम पर दबाकर संपादक को खोलें। लाइन **खुला** और **डाउनलोड ZIP** टूल के प्रक्रिया मेनू में उपलब्ध है। स्थानीय व्यवस्था **बदल दिया** ज्ञान और **पुनर्स्थापना** के साथ उपयुक्त फ़ाइलों में टूल साइट पर उपलब्ध है।
+
+## कोड संपादित करें और सहेजें
+
+संपादक हैडर से खुली फ़ाइल सत्यापित करें। कोड क्षेत्र में अपना बदलाव बदलें। **प्रारूप कोड** मंदी को नियंत्रित करता है; **पूर्ण स्क्रीन** कामस्पेस को बढ़ाता है। **लाइन जानकारी**s खुली सामग्री की लाइनों की संख्या दिखाती है।
+
+<a className="zn-doc-figure" href="/images/panel/content-appearance-20261026/tasarim-araclari-black/11-sablon-editoru-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzExLXNhYmxvbi1lZGl0b3J1LWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8xMS1zYWJsb24tZWRpdG9ydS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLgpJPgpKrgpKgg4KSr4KS+4KSH4KSyLCDgpLjgpILgpKrgpL7gpKbgpJUg4KSJ4KSq4KSV4KSw4KSjLCDgpLLgpL7gpIfgpKgg4KSc4KS+4KSo4KSV4KS+4KSw4KWALCDgpLjgpYfgpLUiLCJsb2NhbGUiOiJoaSIsImxheW91dCI6eyJ3aWR0aCI6OTkzLCJoZWlnaHQiOjk5OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6OTQ1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0ODMzODM2ODU4MDA2MDQyLCJ5IjowLjA0OTU5OTE5ODM5Njc5MzU5LCJ4MiI6MC40MDIyMDYwNjc0NzIzMDYxNCwieTIiOjAuMDczNjQ3Mjk0NTg5MTc4MzYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNDEzMjgzNjEwMjcxOTAzMywieSI6MC4wNDk1OTkxOTgzOTY3OTM1OSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuODE4NzMxMTE3ODI0NzczNCwieSI6MC4wMzkwNzgxNTYzMTI2MjUyNSwieDIiOjAuOTU3NzAzOTI3NDkyNDQ3MSwieTIiOjAuMDgxMTYyMzI0NjQ5Mjk4NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Njg3ODE0NzAyOTIwNDQzLCJ5IjowLjAzOTA3ODE1NjMxMjYyNTI1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDgzMzgzNjg1ODAwNjA0MiwieSI6MC4xMDYyMTI0MjQ4NDk2OTk0LCJ4MiI6MC4wODU5NzY4Mzc4NjUwNTUzOSwieTIiOjAuMTIyNzQ1NDkwOTgxOTYzOTMsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMDk3MDU0MzgwNjY0NjUyNTYsInkiOjAuMTA2MjEyNDI0ODQ5Njk5NCwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ4MzM4MzY4NTgwMDYwNDIsInkiOjAuOTI5ODU5NzE5NDM4ODc3OCwieDIiOjAuMTExNjQwODYxMDI3MTkwMzMsInkyIjowLjk2MDkyMTg0MzY4NzM3NDgsImNvbG9yIjoiI2ZiYmYyNCIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMTIyNzE4NDAzODI2Nzg3NTIsInkiOjAuOTI5ODU5NzE5NDM4ODc3OCwidGV4dCI6IjQiLCJjb2xvciI6IiNmYmJmMjQiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8xMS1zYWJsb24tZWRpdG9ydS5wbmciLCJoaSI6Ii9pbWFnZXMvcGFuZWwvY29udGVudC1hcHBlYXJhbmNlLTIwMjYxMDI2L3Rhc2FyaW0tYXJhY2xhcmktYmxhY2svMTEtc2FibG9uLWVkaXRvcnUtaGkucG5nIn19 */}
+<img src="/images/panel/content-appearance-20261026/tasarim-araclari-black/11-sablon-editoru-hi.png" alt="Open file, Editor tools, Line information, Save" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. ओपन फाइल">संपादन शुरू करने से पहले फ़ाइल नाम सत्यापित करें।</Card>
+  <Card title="2. संपादक उपकरण">कोड को स्वरूपित किया गया है, पूरी स्क्रीन खोलें या संपादक को बंद करें।</Card>
+  <Card title="3. लाइन जानकारी">फ़ाइल में लाइनों की कुल संख्या यहां दिखाई देती है।</Card>
+  <Card title="4. सेव">It इस फ़ाइल के लिए कोड संपादन बचाता है।</Card>
+</CardGroup>
+
+**सेव**saves अकेले खुली फाइल में बदलाव। यह पूरी स्क्रीन को बंद करने या संपादक के X बटन को दबाने के लिए पंजीकरण प्रक्रिया नहीं है। पंजीकरण के बाद, साइट पृष्ठ की जांच करें कि फ़ाइल प्रभावित हुई है और परिणाम की जांच करें।
+
+केवल पठनीय फ़ाइलों को पंजीकृत नहीं किया जा सकता है। दृश्य और फ़ॉन्ट जैसी दोहरी फाइलें, कोई टेक्स्ट कोड व्यवस्थित नहीं है। स्क्रीन से PO फ़ाइल [भाषा](/hi/guides/languages) संकलन MO में अनुवाद तैयार करें और तैयार करें।
+
+## फाइल निर्यात करें
+
+शीर्ष **डाउनलोड ZIP** वर्तमान फ़ोल्डर को संग्रहित करने के लिए है। एक फ़ाइल या सबफ़ोल्डर डाउनलोड करने के लिए लाइन की ZIP प्रक्रिया का उपयोग करें। आप संपादन से पहले मौजूदा फ़ाइल की एक प्रति स्टोर कर सकते हैं।
+
+## इसे नए स्रोत के साथ बदलने या तुलना करने के लिए वापस जाएं
+
+**पुनर्स्थापना** उपयुक्त फ़ाइल के स्थानीय अनुकूलन को हटा देता है और स्रोत संस्करण में वापस आ जाता है। इससे पहले कि आपके पास कोड है, आप सुरक्षा करेंगे। [टेम्पलेट परिवर्तन](/hi/guides/template-changes) के साथ कई फ़ाइलों की समीक्षा करने के लिए भाग को खोलें।
+
+कोर अद्यतन के बाद नए स्रोत संस्करण के साथ फ़ाइलों के लिए [पुराने टेम्पलेट](/hi/guides/outdated-templates) अनुभाग में जाएं। स्थानीय परिवर्तन के साथ वापस पाने के लिए, टेम्पलेट इसे नए स्रोत संस्करण में अद्यतन करने के लिए अलग-अलग प्रक्रियाएं हैं।

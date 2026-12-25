@@ -1,0 +1,100 @@
+---
+title: "ajLeaderboards"
+description: "Kết nối Minecraft ajLeaderboards; cấu hình hạng mục mùa và chọn Season Ticket."
+icon: "/images/doc-icons/baglantilar--ajleaderboards.svg"
+---
+
+ajLeaderboards là một bổ sung xếp hạng thu thập dữ liệu PlacehholdAPI ( Bảo đảm, cân bằng, mức độ đảo hoặc điểm sự kiện đặc biệt) trên của bạn Minecraft máy phục vụ và lưu vào MySQL Cơ sở dữ liệu.
+
+Hướng dẫn này là cách kết nối cơ sở dữ liệu bảng ajLeader Zonely bảng điều khiển, làm thế nào để tạo hạng mục và tùy chọn mùa sống **Vé mùa** Bạn có thể tìm ra cách chuyển đổi nó thành tiến bộ.
+
+## Cài đặt và thêm vào hàng ngũ
+
+Máy phục vụ của bạn [Bộ giữ chỗ](https://www.spigotmc.org/resources/placeholderapi.6245/) và [ajLeaderboards](https://www.spigotmc.org/resources/ajleaderboards.85548/) Cài đặt bổ sung.
+
+Đặt bộ lọc bạn muốn bao gồm xếp hạng và thêm vào hạng từ trò chơi hay bàn giao tiếp máy chủ:
+
+<div className="zn-developer-code">
+
+```bash title="Bàn giao tiếp máy phục vụ"
+# Ví dụ: thêm bảng xếp hạng số lần hạ người chơi
+ajlb add kills %statistic_player_kills%
+
+# Ví dụ: thêm bảng xếp hạng số dư hoặc điểm tùy chỉnh
+ajlb add points %playerpoints_points%
+```
+
+</div>
+
+Sau khi thêm vào thứ hạng, bổ sung bắt đầu thu thập dữ liệu.
+
+## Cấu hình # MySQL Thiết lập
+
+Để đọc các thứ tự của bảng điều khiển web, ajLeaderboards nên lưu dữ liệu MySQLDừng máy chủ lại và **plug-in/milkerboards/config.yml** Mở tập tin ra.
+
+Zonely bảng điều khiển **Thiết lập co sở dữ liệu  GPS** Cập nhật cấu hình bằng cách lấy thông tin liên kết cơ sở dữ liệu từ phần:
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/ajLeaderboards/config.yml"
+mysql:
+  enabled: true
+  host: 'DATABASE_HOST'
+  port: 3306
+  database: 'DATABASE_NAME'
+  username: 'DATABASE_USER'
+  password: 'DATABASE_PASSWORD'
+  table_prefix: 'ajlb_'
+  update_interval: 60
+```
+
+</div>
+
+**table_prefix**không trộn bảng `ajlb_` Quyết tâm như vậy. **update_interval** xác định bao nhiêu giây dữ liệu sẽ được chuyển vào cơ sở dữ liệu (đã phân tách: 60 giây). Lưu tập tin và khởi chạy lại máy phục vụ.
+
+## Thiết lập liên kết dữ liệu mùa giải #
+
+Bảng quản lý **Nhiều mùa khác nhau** Mở ra đi, để tạo ra mùa mới **Thêm** Nhấn nút hoặc chỉnh sửa mùa hiện thời.
+
+**Kết nối Dữ liệu** Khớp bảng ajLeader MySQL bảng và những cột cần thiết trên thẻ:
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/s02-veri-baglantisi-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDItdmVyaS1iYWdsYW50aXNpLXZpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvczAyLXZlcmktYmFnbGFudGlzaS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNeVNRTCBC4bqjbmcsIG5nxrDhu51pIGTDuW5nIHbDoCB44bq/cCBo4bqhbmciLCJsb2NhbGUiOiJ2aSIsImxheW91dCI6eyJ3aWR0aCI6ODc3LCJoZWlnaHQiOjQ5NywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6ODI5LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0NTYxMDAzNDIwNzUyNTY2LCJ5IjowLjM3MDIyMTMyNzk2NzgwNjgsIngyIjowLjk1NDM4OTk2NTc5MjQ3NDQsInkyIjowLjUyNTE1MDkwNTQzMjU5NTYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY2OTMyNzI1MTk5NTQzOSwieSI6MC4zNzAyMjEzMjc5Njc4MDY4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzE5MjcwMjM5NDUyNjc5NiwieSI6MC41NzM0NDA2NDM4NjMxNzkxLCJ4MiI6MC45NjgwNzI5NzYwNTQ3MzIxLCJ5MiI6MC43MjgzNzAyMjEzMjc5Njc4LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4MDYxNTczNTQ2MTgwMTYsInkiOjAuNTczNDQwNjQzODYzMTc5MSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvczAyLXZlcmktYmFnbGFudGlzaS5wbmciLCJ2aSI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L3MwMi12ZXJpLWJhZ2xhbnRpc2ktdmkucG5nIn19 */}
+<img src="/images/panel/participation-seasons-guide-20261025/s02-veri-baglantisi-vi.png" alt="MySQL Table, User and ranking" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Bảng MIME">Chọn bảng xếp hạng được tạo bởi bảng ajLeader.</Card>
+  <Card title="2. Người dùng và xếp hạng">Khớp cột tên người dùng và điểm số.</Card>
+</CardGroup>
+
+| Panel Area | Their |
+| --- | --- |
+| Bảng & XRyx | ajLeaderboards table (eg `ajlb_data` or `ajlb_kills`). |
+| User Name Column | Column holding player’s name (`player` or `player_name`). |
+| Rank Column | Numerical score column (which determines ranking)`value` or `score`). |
+| Cột Lịch sử | If the plugin keeps instant total `Kullanılmasın` Select. |
+
+Kiểm tra tên người dùng trùng với tài khoản người dùng trên trang web đó.
+
+## Cấu hình chấm
+
+Vé phần (Season Pass) là một tính năng tùy chọn mà người chơi có thể bỏ qua các điểm có được qua bảng điều khiển và nhận giải thưởng. Nếu bạn muốn hiển thị chỉ danh sách thứ tự, bạn có thể bỏ qua bước này.
+
+Để kích hoạt Vé mùa:
+
+1. **Vé mùa** Mở thẻ ra.
+2. **Kích hoạt Vé Mùa** Mở ra đi.
+3. **Thống kê tiến hành** Hãy chọn cột thứ tự bạn liên kết từ bảng ajLeader.
+4. **Thêm mức** Xác định mục tiêu điểm (v. d. 50, 100, 250 điểm) và phần thưởng (nhận dạng, chuyển đổi ca bệnh hoặc lệnh phát hành máy phục vụ).
+
+Người chơi sẽ tăng điểm khi họ thực hiện hành động theo sau bởi ajLeaderboards trên Minecraft, thanh Ticket trên trang web có thể nhận được từ hồ sơ người dùng của phần thưởng xứng đáng.
+
+## Kiểm soát và bắn rắc rối
+
+- **Điểm chưa cập nhật:** `config.yml` bên trong `update_interval` Kiểm tra thời gian và MySQL Trạng thái kết nối. Cần phải cho phép ghi vào cơ sở dữ liệu.
+- **Không tìm thấy người dùng:** Nếu AuthMe hay nLogin được dùng trên máy phục vụ của bạn, hãy kiểm tra xem tên tài khoản trên trang đó trùng khớp với tên người dùng trong trò chơi.
+- **Sắp xếp có vẻ trống:** `ajlb_` Kiểm tra xem có dữ liệu trên bảng không; người chơi có thể lấy bảng trống cho đến khi họ nhập vào máy chủ và tạo ra thống kê.
+
+[Hướng dẫn mùa](/vi/guides/seasons) · [Thiết lập chấm mùa](/vi/guides/season-tickets) · [Quản lý co sở dữ liệu](/vi/guides/database) · [Kết nối và công cụ](/vi/integrations/overview)

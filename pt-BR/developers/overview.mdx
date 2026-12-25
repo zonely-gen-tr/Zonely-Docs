@@ -1,0 +1,36 @@
+---
+title: "API Zonely"
+description: "Use operações GET e POST disponíveis com sua chave API no painel."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+Total nesta referência **507 API operação** disponível: **137 GET**, **370 POST**.
+
+
+## Post # Crie um produto
+
+```bash
+curl --request POST \
+  "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsAddController" \
+  --header "X-API-Key: $ZONELY_API_KEY" \
+  --form "name=Pacote inicial" \
+  --form "categoryIDs=1" \
+  --form "details=Descrição do pacote" \
+  --form "price=149" \
+  --form "image=@product.png"
+```
+
+`example.com` Digite o endereço do seu site. `ZONELY_API_KEY`O API Troque de área de produtos. [Crie produtos.](/pt-BR/developers/operations/create-products) Lugar.
+
+## GET # Listar produtos
+
+```bash
+curl "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsListController&start=0&length=10" \
+  --header "X-API-Key: $ZONELY_API_KEY"
+```
+
+## Enviem um pedido
+
+Seu. API A chave no painel é válida nos endereços de negociação existentes. `X-API-Key` Adicione; no endereço `main` e `container` Pegue os valores da referência, mande o corpo entrar. JSON ou formato de forma que mostra.
+
+[Interruptor de API](/pt-BR/developers/api-switch) · [Todas as transações.](/pt-BR/developers/api-operations) · [-Pedimos amostras.](/pt-BR/developers/request-samples)

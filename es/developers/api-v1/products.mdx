@@ -1,0 +1,44 @@
+---
+title: "Productos"
+description: "GET /api/v1/products"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[Referencia de la API v1](/es/developers/api-v1)
+
+`GET /api/v1/products` · `GET /api/v1/products/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/products?limit=20&offset=0"
+```
+
+Para las listas, envía next_offset como offset en la siguiente solicitud. null indica la última página.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/products/1"
+```
+
+Los precios y saldos son cadenas decimales. Los precios y existencias guardados no calculan importes de compra ni inventario de variantes.
+
+Sanea los campos HTML antes de mostrarlos en otra aplicación.
+
+## Campos de respuesta
+
+| Campos de respuesta | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `category_id` | `integer` / `null` |
+| `name` | `string` / `null` |
+| `slug` | `string` / `null` |
+| `description_html` | `string` / `null` |
+| `type` | `string` / `null` |
+| `stored_price` | `string` / `null` |
+| `stored_discounted_price` | `string` / `null` |
+| `discount_expires_at` | `string` / `null` |
+| `stored_stock` | `integer` / `null` |
+| `image_id` | `string` / `null` |
+| `image_type` | `string` / `null` |
+| `created_at` | `string` / `null` |

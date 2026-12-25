@@ -1,0 +1,27 @@
+---
+title: "Domene og DNS"
+description: "Vis domenet til serveren din og sjekk HTTPS før installasjon."
+icon: "/images/doc-icons/baslangic--alan-adi-ve-dns.svg"
+---
+
+## Koble til domenet
+
+1. Legg til domenet i hostingpanelet. Merk dokumentrot- og serveradressen.
+2. Bruk destinasjonen som tilbys av verten din for rotdomene i DNS-panelet. Ta opp eksisterende verdier før du endrer et liveområde.
+3. Hvis du bruker www, peker det på samme nettsted. Kontroller at sertifikatet dekker adressene du bruker.
+
+## Test før installasjon
+
+Åpne HTTPS-adressen i nettleseren. Hvis du ser et annet nettsted, sjekk domenekartleggingen og dokumentroten. Løs alle sertifikatvarsel før du angir legitimasjoner.
+
+## Tilleggstjenester
+
+Pek hver tjeneste underdomene til maskinen som kjører den. Nettstedet og tjenestene kan kjøres på ulike verter.
+
+`oyun.example.com` · `rtc.example.com` · `afk.example.com` · `waf.example.com`
+
+Disse adressene er eksempler. Hvis tjenester deler en vert, bestemme hvilken applikasjon som vil lytte på porter 80 og 443 før de starter dem.
+
+**Relaterte guider**
+
+[Installer Zonely](/nb/getting-started/installation) · [Domenetilkoblingsproblemer](/nb/troubleshooting/domain-and-dns)

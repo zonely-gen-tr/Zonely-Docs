@@ -1,0 +1,81 @@
+---
+title: "ZonelyWebSender"
+description: "安装端口或无移植连接, 用于 Minecraft 脚本的发送 。"
+icon: "/images/doc-icons/baglantilar--websender.svg"
+---
+
+ZonelyWebSender与控制台 Minecraft 服务器命令。该站点在端口连接中连接插件;无端连接中的插件从站点运行。
+
+## 安装插件
+
+[官方出版物](https://github.com/zonely-gen-tr/ZonelyWebSender/releases) 下载 JAR 文档。 **plugs/** 放在文件夹里,然后在第一个开始形成 **Plugins/ZonelyWebSender/config.yml** 打开文件。
+
+## 选择连接类型
+
+<Tabs>
+<Tab title="带有端口">
+<div className="zn-developer-code">
+
+```yaml title="带有端口 ^ 配置. yml" icon="/images/doc-icons/ui-file-code.svg" lines highlight={1-3}
+connection-mode: port
+socketPort: 9876
+socketPassword: 'YOUR_LONG_UNIQUE_PASSWORD'
+relay-url: ''
+```
+
+</div>
+
+**套接字端口**TCP 用于 WebSender 的分隔主机的端口。 **套接字**您将在面板上使用的普通密码 。
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-web-port-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydC16aC1DTi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXdlYi1wb3J0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Iui/nuaOpeaooeW8j+OAgSDmnI3liqHlmaggSVAg5Zyw5Z2A44CBIOaPkuS7tuerr+WPo+OAgSDmj5Lku7blr4bnoIEiLCJsb2NhbGUiOiJ6aC1DTiIsImxheW91dCI6eyJ3aWR0aCI6NzczLCJoZWlnaHQiOjM5MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC4yMTExOTU5Mjg3NTMxODA2NiwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjMxODA2NjE1Nzc2MDgxNDI2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuMjExMTk1OTI4NzUzMTgwNjYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC41NDQ1MjkyNjIwODY1MTQsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC42NTEzOTk0OTEwOTQxNDc2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNTQ0NTI5MjYyMDg2NTE0LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNjgxOTMzODQyMjM5MTg1NywieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjc4ODgwNDA3MTI0NjgxOTQsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC42ODE5MzM4NDIyMzkxODU3LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuODE5MzM4NDIyMzkxODU3NSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjkyNjIwODY1MTM5OTQ5MSwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjgxOTMzODQyMjM5MTg1NzUsInRleHQiOiI0IiwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXdlYi1wb3J0LnBuZyIsInpoLUNOIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4td2ViLXBvcnQtemgtQ04ucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-web-port-zh-CN.png" alt="Connection mode, Server IP Address, Plugin Port, Plugin Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 连接模式">匹配插件上的端口或无端端口选择 。</Card>
+  <Card title="2. 服务器IP地址">在服务器配置中输入计数器。</Card>
+  <Card title="3. 加装入港">在服务器配置中输入计数器。</Card>
+  <Card title="4. 插件密码">在服务器配置中输入计数器。</Card>
+</CardGroup>
+</Tab>
+<Tab title="无端口">
+<div className="zn-developer-code">
+
+```yaml title="没有端口 ^ 配置. yml" icon="/images/doc-icons/ui-file-code.svg" lines highlight={1-3}
+connection-mode: portless
+relay-url: 'https://example.com'
+socketPassword: 'YOUR_LONG_UNIQUE_PASSWORD'
+poll-ticks: 20
+```
+
+</div>
+
+**中继- URL** 输入您的网站 HTTPS 字段的根地址。 **套接字** 。在此模式中,插件将连接到站台外。
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-web-portless-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydGxlc3MtemgtQ04ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydGxlc3Mtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi6L+e5o6l5qih5byP44CBIOacjeWKoeWZqCBJUCDlnLDlnYDjgIEg5o+S5Lu25a+G56CBIiwibG9jYWxlIjoiemgtQ04iLCJsYXlvdXQiOnsid2lkdGgiOjc3MywiaGVpZ2h0IjozMzksImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjcyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuMjQ0ODM3NzU4MTEyMDk0NCwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjM2ODczMTU2MzQyMTgyODksImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC4yNDQ4Mzc3NTgxMTIwOTQ0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNjMxMjY4NDM2NTc4MTcxMSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjc1NTE2MjI0MTg4NzkwNTYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC42MzEyNjg0MzY1NzgxNzExLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNzkwNTYwNDcxOTc2NDAxMiwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjkxNDQ1NDI3NzI4NjEzNTcsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC43OTA1NjA0NzE5NzY0MDEyLCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydGxlc3MucG5nIiwiemgtQ04iOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydGxlc3MtemgtQ04ucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-web-portless-zh-CN.png" alt="Connection mode, Server IP Address, Plugin Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 连接模式">匹配插件上的端口或无端端口选择 。</Card>
+  <Card title="2. 服务器IP地址">在服务器配置中输入计数器。</Card>
+  <Card title="3. 插件密码">在服务器配置中输入计数器。</Card>
+</CardGroup>
+</Tab>
+</Tabs>
+
+## 创建面板记录
+
+管理小组 **存储 ~ 服务器** 打开该部分。添加新服务器或编辑相应的记录。作为工具 **网络发报人**选择您在插件上作为链接使用的模式。匹配地址 。 TCP 端口模式下的端口和密码。在无端端口模式下使用相同的常见密码。
+
+保存文件并重新启动游戏服务器。 选择您准备的注册, 作为产品的发送服务器 。
+
+## 查看链接
+
+在面板上使用连接控制。 如果端口连接有超时, 您可以比较 TCP 访问和端口; 站点地址, HTTPS 访问和无端连接模式中的普通密码。如果连接被安装,但产品不交付,则检查服务器选择和控制台命令。
+
+[项目和配置](https://github.com/zonely-gen-tr/ZonelyWebSender) · [服务器](/zh-CN/guides/servers) · [连接和工具](/zh-CN/integrations/overview)

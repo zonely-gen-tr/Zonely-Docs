@@ -1,0 +1,98 @@
+---
+title: "LuckPerms"
+description: "Conectați rolurile site-ului pentru a juca grupuri în magazinul comun MySQL și dați autorizație fără plumb."
+icon: "/images/doc-icons/baglantilar--luckperms.svg"
+---
+
+Conexiunea LuckPerms permite rolurilor de pe site să se integreze cu grupurile permise de pe partea de joc.
+
+<Note>
+**Structura comună și întârzierea zero:** Zonely
+</Note>
+
+## Instalează LuckPerms
+
+[Din pagina de descărcare LuckPerms](https://luckperms.net/download/) Obține fișierul care se potrivește platformei serverului. Usucați plugin-ul și creați primul fișier set. Pe Bukkit **plug-ins/LuckPerms/config.yml** fișierul este utilizat.
+
+## Preparați MySQL depozitare
+
+Zonely Panou **Configurări → Baza de date** deschide partea. Obțineți adresa, portul, numele și informațiile de acces ale bazei de date proprii. **Constructor de integrare → LuckPerms** Puteți obține proiectul de conectare din secțiunea.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-03-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLXJvLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBbGVnZcibaSBtb2R1bHVsLCBwcmVjb25maWd1cmF0IiwibG9jYWxlIjoicm8iLCJsYXlvdXQiOnsid2lkdGgiOjExNDgsImhlaWdodCI6NTE0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MDA2OTY4NjQxMTE0OTgyLCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ4MiI6MC4yNTQzNTU0MDA2OTY4NjQxMywieTIiOjAuNTQwODU2MDMxMTI4NDA0NiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNjMwNjYyMDIwOTA1OTIzNCwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjc1MjYxMzI0MDQxODExODYsInkiOjAuMTM2MTg2NzcwNDI4MDE1NTUsIngyIjowLjk1OTkzMDMxMzU4ODg1MDIsInkyIjowLjgzNjU3NTg3NTQ4NjM4MTMsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY4NjQxMTE0OTgyNTc4NCwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy5wbmciLCJybyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3Zlcml0YWJhbmktMDMtcm8ucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-03-ro.png" alt="Select the plugin, Pre-configured" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Selectaţi modulul">OPEN proiectul de configurare al modulului pe care îl veți conecta.</Card>
+  <Card title="2. Gata de configurat">Copy partiția produsă de propriul link.</Card>
+</CardGroup>
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/LuckPerms/config.yml"
+storage-method: mysql
+data:
+  address: db.example.com:3306
+  database: DATABASE_NAME
+  username: DATABASE_USER
+  password: 'DATABASE_PASSWORD'
+  table-prefix: 'zonely_perms_'
+sync-minutes: 1
+```
+
+</div>
+
+**prefix de tabel** valoare **zonely permes** Potrivire **minute de sincronizare: 1** Actualizările din depozit sunt luate la intervale de un minut. Salvați fișierul și reporniți serverul de joc.
+
+---
+
+## Autorizație fără plumb și atribuirea rolului
+
+Puteți exporta direct rolul autorizațiilor în joc de la comanda consolei sau livrarea fără a aștepta.
+
+### Conectează-te la grupul de joc cu mingea
+
+Zonely în cadrul comitetului de conducere:
+**Users → Roller → Role Insert**
+
+1. Numele rolului de tip (de exemplu `VIP`).
+2. **Joc Authorization → Authorization Permisiuni** adaugă noduri de grup în domeniu (de exemplu `group.vip`). Ar trebui definită o insulă pe partea de norocPerms `vip`.
+3. Rolul permisiunilor pe site-ul **Permise** Selectaţi din filă.
+
+### 2. Setați durata rolului
+
+**Durată** Selectaţi tipul de valabilitate a autorizaţiei pe filă:
+* **Nelimitat:** Definește autorizația permanentă.
+* **Limitat:** Defineşte autorizaţia de scut automat după o anumită perioadă (de exemplu... `30d` = 30 de zile, `10m` = 10 minute).
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r11-sure-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLXJvLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUaXB1bCBkZSB0aW1wLCB0aW1wdWwgZGUgcm9sIiwibG9jYWxlIjoicm8iLCJsYXlvdXQiOnsid2lkdGgiOjkzOSwiaGVpZ2h0IjoyOTgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjg5MSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNjM4OTc3NjM1NzgyNzQ3NiwieSI6MC4yODQ4MTU0MzYyNDE2MTA3NiwieDIiOjAuOTM2MTAyMjM2NDIxNzI1MiwieTIiOjAuNDI1NzU1MDMzNTU3MDQ2OTcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ3ODE2ODI2NDExMDc1NiwieSI6MC4yODQ4MTU0MzYyNDE2MTA3NiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDYzODk3NzYzNTc4Mjc0NzYsInkiOjAuNjUyMjY1MTAwNjcxMTQxLCJ4MiI6MC45MzYxMDIyMzY0MjE3MjUyLCJ5MiI6MC43OTk5MTYxMDczODI1NTA0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0NzgxNjgyNjQxMTA3NTYsInkiOjAuNjUyMjY1MTAwNjcxMTQxLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLnBuZyIsInJvIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS1yby5wbmcifX0= */}
+<img src="/images/panel/roles-guide-20261025/r11-sure-ro.png" alt="Time Type, Role Time" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Tipul de timp">Select tip rol limitat sau nelimitat.</Card>
+  <Card title="2. Timpul de rol">ENTTER timpul de valabilitate pentru autorizarea limitată.</Card>
+</CardGroup>
+
+### 3. Conectați-vă la utilizator sau magazinul de produse
+
+<Tabs>
+<Tab title="Atribuire directă către utilizator">
+**Roller → Rol Ver** Introdu ecranul. Selectează numele de utilizator și rolul pe care îl creezi. **zonely_perms_** Când apeși butonul, autorizația este scrisă în baza de date instantaneu. Dacă jucătorul este în joc `sync-minutes` În perioada în care jocul este conectat la server este activat.
+</Tab>
+<Tab title="Programare automată cu produs magazin">
+**Stochează → Produse** Editați produsul VIP care urmează să fie vândut în secțiunea. **General → Roller care urmează să fie atribuit** Selectați rolul pe care îl pregătiți din teren și salvați produsul. Când achiziția este finalizată, rolul și autoritatea sunt definite instantaneu fără livrare.
+</Tab>
+</Tabs>
+
+### Urmăreşte timpul rămas.
+
+Când deschideți înregistrarea utilizatorului pe pagina cu role, puteți vedea timpul rămas și data încheierii pictograma ceasului lângă durata rolului de durată. Când timpul expiră, sistemul încheie automat rolul și în joc permisiunile LuckPerms.
+
+---
+
+[Sursa oficială a LuckPerms](https://github.com/LuckPerms/LuckPerms) · [Roluri](/ro/guides/permissions) · [Produse](/ro/guides/products) · [Conexiuni și unelte](/ro/integrations/overview)

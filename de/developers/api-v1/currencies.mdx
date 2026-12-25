@@ -1,0 +1,37 @@
+---
+title: "Währungen"
+description: "GET /api/v1/currencies"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[API-v1-Referenz](/de/developers/api-v1)
+
+`GET /api/v1/currencies` · `GET /api/v1/currencies/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/currencies?limit=20&offset=0"
+```
+
+Übergeben Sie next_offset bei der nächsten Listenanfrage als offset. null kennzeichnet die letzte Seite.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/currencies/1"
+```
+
+Preise und Guthaben sind Dezimalzeichenfolgen. Produktpreis und Bestand sind gespeicherte Werte; Kassenbeträge und Variantenbestände werden nicht berechnet.
+
+## Antwortfelder
+
+| Antwortfelder | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `code` | `string` / `null` |
+| `symbol` | `string` / `null` |
+| `label` | `string` / `null` |
+| `prefix` | `string` / `null` |
+| `suffix` | `string` / `null` |
+| `rate` | `string` / `null` |
+| `is_default` | `boolean` / `null` |

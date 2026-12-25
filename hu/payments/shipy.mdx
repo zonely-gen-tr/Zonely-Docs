@@ -1,0 +1,45 @@
+---
+title: "Shipy"
+description: "A fizetési rekordhoz adja hozzá a Shipy API kulcsot."
+icon: "/images/doc-icons/odemeler--shipy.svg"
+---
+
+<img src="/images/doc-icons/odemeler--shipy.svg" alt="Shipy logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Sípolás hozzáadása API a fizetési nyilvántartás kulcsa.
+
+## Szerezz Provider információt
+
+Készítse elő a API a fizetési integráció kulcsa a Shipy tagokkal foglalkozó munkacsoportban.
+
+
+
+## Készüljetek fel! Zonely rekord
+
+Irányító testület **Store → Fizetési módszerek** Nyisd ki a részt. **Fizetési mód hozzáadása** új nyilvántartásba vételt kell készíteni; **Cím** a név beírása a felhasználó mezőbe. Az infrastruktúra listából **Sipi** Válassz!
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Shipy Password** | Shipy payment API key; use integration key instead of account login password. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-shipy-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNoaXB5LWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1zaGlweS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTaGlweSBqZWxzesOzIiwibG9jYWxlIjoiaHUiLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjoxMDAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4yOSwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNzEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4yOSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1zaGlweS5wbmciLCJodSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktc2hpcHktaHUucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-shipy-hu.png" alt="Shipy Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Sipi jelszó">Enter Shipy jelszó információ ugyanazon szolgáltató számláján.</Card>
+</CardGroup>
+
+## Csatlakoztassa a bejelentőcímet
+
+Miután bejelentkezett **Szerkesztés** Újra megnyitom. **Visszahívás URL** A másoló gomb segítségével a teljes cím megadásával. Továbbítsa ezt a címet, beleértve a szolgáltató értesítési mezejét, lekérdezési paramétereket.
+
+Match Shipy értesítési terület Callback URL értéke ezt a rekordot. Frissítse a fizetési rekordot, ha megváltoztatja a kulcsot.
+
+## Kövesd a folyamatot
+
+Kifizetés **Áruház → Kifizetések** Megnyitás a szakaszból. Hasonlítsa össze a szolgáltató tranzakciós számát, összegét és fizetési státuszát a megfelelő regisztrációval. A termék nyomon követése külön nyilvántartásból történik a mérlegbetöltéssel.
+
+[Sűrűségellátás](https://www.shipy.net/) · [Fizetési nyilvántartások és történeti adatok](/hu/guides/payment-gateways) · [Fizetési módszerek](/hu/payments/overview)

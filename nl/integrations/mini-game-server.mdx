@@ -1,0 +1,65 @@
+---
+title: "Mini gameserver"
+description: "Sluit het spelproces aan op het managementpaneel met JSON."
+icon: "/images/doc-icons/baglantilar--mini-oyun-sunucusu.svg"
+---
+
+## Roomverbinding en serveragent
+
+Sluit eerst de gateway aan zodat browserspelers een ruimte kunnen delen. De serveragent hieronder is voor het beheren van een spelproces op uw eigen machine.
+
+**Gerelateerde gidsen**
+
+[Minigame Studio](/nl/guides/minigame-studio)
+
+Mini game server tool verbindt het spelproces in uw eigen machine met Zonely Minigame Gateway. Aansluitingsstatus van paneel, procesuitvoer en systeemmetingen kunnen worden gecontroleerd.
+
+## Maak verbinding record klaar
+
+**Management → Mini Games** Maak serververbinding voor het corresponderende spel in de sectie. Ontvang de verbinding JSON geproduceerd door het paneel. Deze gegevens bevatten specifieke ID's voor de site en server.
+
+## Start het gereedschap
+
+[Officieel pakket](https://github.com/zonely-gen-tr/zonely-minigame-server) Download en houd bestanden in dezelfde map. **Node.js 20 of hoger** vereist. Start de starter van uw systeem:
+
+<Tabs>
+<Tab title="Windows">
+<div className="zn-developer-code">
+
+```bat title="Windows" icon="/images/doc-icons/ui-monitor.svg"
+Zonely-Minigame-Server.bat
+```
+
+</div>
+</Tab>
+<Tab title="Linux">
+<div className="zn-developer-code">
+
+```bash title="Linux" icon="/images/doc-icons/ui-terminal.svg" lines
+chmod +x zonely-minigame-server.sh
+./zonely-minigame-server.sh
+```
+
+</div>
+</Tab>
+</Tabs>
+
+De eerste gevormde **config.json** Typ de volledige JSON die je van het paneel naar het bestand krijgt.
+
+## Selecteer het spelproces
+
+| Area | Function |
+| --- | --- |
+| process.command | Application to start the game process. |
+| process.args | Start parameters. |
+| process.cwd | Work folder of the process. |
+| process.env | Timely to be given environment values. |
+| auto_start | Automatic start when the connection is installed. |
+
+Complete procesgebieden volgens uw eigen toepassing en start het gereedschap opnieuw op. **connection_key** en bescherm andere verbindings-ID's in de vorm van paneel geproduceerd.
+
+## Bekijk vanuit het paneel
+
+Open de verbindingsstatus en log uitvoer. Controleer het proces commando, parameters en werkmap als het voertuig is aangesloten en het spel niet wordt gestart.
+
+[Mini-gamebeheer](/nl/guides/minigame-studio) · [Verbindingen en gereedschappen](/nl/integrations/overview)

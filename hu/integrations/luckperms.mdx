@@ -1,0 +1,98 @@
+---
+title: "LuckPerms"
+description: "Csatlakoztassa a webhely szerepeit, hogy a MySQL közös áruházában csoportokat játsszon, és ólommentes engedélyt adjon."
+icon: "/images/doc-icons/baglantilar--luckperms.svg"
+---
+
+LuckPerms kapcsolat lehetővé teszi a szerepek az oldalon, hogy integrálják a megengedhető csoportok a játék oldalán.
+
+<Note>
+**Közös szerkezet és Zéró Késés:** ZonelyA fő szereprendszer és a SkinsRestorer asztalok közös szerkezetűek. Ez egy sokkal optimisabb rendszer, nem kell külön asztalok vagy külső relé szerver. A játékos tükröződik a szerepben és a hatóság meghatározott a helyszínen, amikor a szerver közvetlenül a játék.
+</Note>
+
+## Install LuckPerms
+
+[A LuckPerms letöltési oldal](https://luckperms.net/download/) Szerezd meg a fájlt, amely illeszkedik a szerver platform. Szárítsd meg a plugint, és hozzon létre az első set fájlt. A Bukkit **plug-ins/LuckPerms/config.yml** a fájl használják.
+
+## Készüljetek fel! MySQL tárolás
+
+Zonely panel **Beállítások → Adatbázis** Nyissa meg a részt. Szerezze meg a címet, port, név és hozzáférési információk a saját adatbázis. **Integrációs Builder → LuckPerms** A kapcsolati vázlatot a szekcióból is megkaphatja.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-03-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJWw6FsYXNzemEga2kgYSBwbHVnaW50LCBiZcOhbGzDrXRvdHQiLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6MTE0OCwiaGVpZ2h0Ijo1MTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQwMDY5Njg2NDExMTQ5ODIsInkiOjAuMTM2MTg2NzcwNDI4MDE1NTUsIngyIjowLjI1NDM1NTQwMDY5Njg2NDEzLCJ5MiI6MC41NDA4NTYwMzExMjg0MDQ2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI2MzA2NjIwMjA5MDU5MjM0LCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzUyNjEzMjQwNDE4MTE4NiwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwieDIiOjAuOTU5OTMwMzEzNTg4ODUwMiwieTIiOjAuODM2NTc1ODc1NDg2MzgxMywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Njg2NDExMTQ5ODI1Nzg0LCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLnBuZyIsImh1IjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1odS5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-03-hu.png" alt="Select the plugin, Pre-configured" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Válassza ki a plugint">Open a konfigurációs vázlat a plugin akkor csatlakoztatni.</Card>
+  <Card title="2. Ready- to- beállítás">Cope a saját link.</Card>
+</CardGroup>
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/LuckPerms/config.yml"
+storage-method: mysql
+data:
+  address: db.example.com:3306
+  database: DATABASE_NAME
+  username: DATABASE_USER
+  password: 'DATABASE_PASSWORD'
+  table-prefix: 'zonely_perms_'
+sync-minutes: 1
+```
+
+</div>
+
+**table- prefix** érték **- Nem.** Egyezik. **Fordította:**A frissítések a raktárban készülnek egy perc időközönként. Mentse a fájlt, és indítsa újra a játék szerver.
+
+---
+
+## Vezetetlen felhatalmazás és szereposztás
+
+Közvetlenül exportálhatja az ingame engedélyek szerepét konzol parancs vagy szállítás nélkül várakozás.
+
+### 1. Csatlakozz a játék csoport a labdát
+
+Zonely a vezetőségi testület:
+**Users → Roller → Role Insert**
+
+1. Típus szerepnév (pl.. `VIP`).
+2. **Játék Authorization → Authorization Jogosultságok** A mezőhöz csoportos csomópontokat kell hozzáadni (pl.. `group.vip`). Egy sziget a LuckPerms oldalon `vip` A csoport meghatározását meg kell határozni.
+3. Az engedélyek szerepe az oldalon **Engedélyezés** Válasszon a fülből.
+
+### 2. Állítsa be a szerep időtartamát
+
+**Időtartam** Válassza ki az engedély érvényességének típusát a lapon:
+* **Korlátlan:** Meghatározza az állandó felhatalmazást.
+* **Korlátozott:** Ez határozza meg az automatikus pajzs engedélyezése után egy bizonyos idő (pl... `30d` = 30 nap, `10m` = 10 perc).
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r11-sure-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJJZMWRdMOtcHVzLCBzemVyZXBpZMWRIiwibG9jYWxlIjoiaHUiLCJsYXlvdXQiOnsid2lkdGgiOjkzOSwiaGVpZ2h0IjoyOTgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjg5MSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNjM4OTc3NjM1NzgyNzQ3NiwieSI6MC4yODQ4MTU0MzYyNDE2MTA3NiwieDIiOjAuOTM2MTAyMjM2NDIxNzI1MiwieTIiOjAuNDI1NzU1MDMzNTU3MDQ2OTcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ3ODE2ODI2NDExMDc1NiwieSI6MC4yODQ4MTU0MzYyNDE2MTA3NiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDYzODk3NzYzNTc4Mjc0NzYsInkiOjAuNjUyMjY1MTAwNjcxMTQxLCJ4MiI6MC45MzYxMDIyMzY0MjE3MjUyLCJ5MiI6MC43OTk5MTYxMDczODI1NTA0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0NzgxNjgyNjQxMTA3NTYsInkiOjAuNjUyMjY1MTAwNjcxMTQxLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLnBuZyIsImh1IjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS1odS5wbmcifX0= */}
+<img src="/images/panel/roles-guide-20261025/r11-sure-hu.png" alt="Time Type, Role Time" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Időtípus">Válassza ki a korlátozott vagy korlátlan szereptípust.</Card>
+  <Card title="2. A szerepidő">Ener a korlátozott engedélyre vonatkozó érvényességi idő.</Card>
+</CardGroup>
+
+### 3. Csatlakozás a felhasználó vagy a tárhely termék
+
+<Tabs>
+<Tab title="Közvetlen hozzárendelés a felhasználónak">
+**Roller → Role Ver** Adja meg a képernyőt. Válassza ki a felhasználó nevét és a szerepet, amit létre. **zonely_perms_** Ha megnyomja a gombot, az engedély azonnal megjelenik az adatbázisban. Ha a játékos a játékban van `sync-minutes` Abban az időszakban, a pillanat, amikor a játék csatlakozik a szerver aktiválódik.
+</Tab>
+<Tab title="Automatikus kinevezés a raktározási termékkel">
+**Áruház → Termékek** A VIP a szakaszban eladandó termék. **Általános → A hengereket kijelölik** Válassza ki a szerepkört, amit a mezőből készít elő, és mentse a terméket. A vásárlás befejeztével a szerepet és a hatóságot azonnal, szállítás nélkül határozzák meg.
+</Tab>
+</Tabs>
+
+### 4. Kövesse a fennmaradó időt
+
+Ha megnyitja a felhasználói rekordot a görgős oldalon, megtekintheti a hátralévő időt és az óra ikonra vonatkozó vége dátumát az időtartam-idő szerep mellett. Ha lejár az idő, a rendszer automatikusan megszünteti a szerepet és a játék LuckPerms engedélyek.
+
+---
+
+[LuckPerms hivatalos forrás](https://github.com/LuckPerms/LuckPerms) · [Rúd](/hu/guides/permissions) · [Termékek](/hu/guides/products) · [Kapcsolatok és eszközök](/hu/integrations/overview)

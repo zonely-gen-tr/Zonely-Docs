@@ -1,0 +1,288 @@
+---
+title: "Paddle"
+description: "Подключите свой счет Paddle Billing; подготовьте продукт, окно оплаты и настройки веб-хука."
+icon: "/images/doc-icons/odemeler--paddle.png"
+---
+
+<img src="/images/payments/merchant-providers-20261028/paddle.png" alt="Paddle logo" width="56" height="56" style={{background: "#fff", borderRadius: "12px", padding: "6px"}} />
+
+[Платёжные провайдеры](/ru/payments/overview)
+
+Проверьте сроки выплат и комиссии в панели провайдера. Отдельно уточните свои обязанности по выставлению счетов и уплате налогов.
+
+<Note>
+`transaction_checkout_not_enabled` Ошибка указывает на то, что функция Checkout в вашем компьютере Paddle Счет еще не открыт. Проверьте статус проверки счета с Paddle Панель и полные живые шаги на борту.
+</Note>
+
+[Paddle](https://www.paddle.com/help/start/account-verification/what-is-account-verification): Доступность сервиса и выплаты зависят от поддерживаемых стран и одобрения аккаунта провайдером. Перед запуском проверьте требования к верификации и условия своего аккаунта.
+
+## Регистрационные зоны
+
+| Zonely Area | Информация для входа |
+| --- | --- |
+| **API Key** | Your live account `pdl_live_apikey_` Starting with the server API key. |
+| **Идентификатор продукта** | Из продукта `pro_` Стартовый ID. Ценовой ID не используется. |
+| **Webhook Secret** | Paddle notification link `pdl_ntfset_` Secret key value starting with. |
+| **Client-side Token** | Your live account `live_` with the starting browser switch. |
+| **Environment** | For actual collection **live** Select. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-paddle-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBhZGRsZS1ydS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGFkZGxlLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkFQSSDQmtC70Y7Rhywg0LjQtNC10L3RgtC40YTQuNC60LDRgtC+0YAg0L/RgNC+0LTRg9C60YLQsCwgV2ViaG9vayBTZWNyZXQsINC60LvQuNC10L3RgtGB0LrQuNC5INGC0L7QutC10L0sINGB0YDQtdC00LAiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjMxNiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjA5MTc3MjE1MTg5ODczNDE4LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC4yMjQ2ODM1NDQzMDM3OTc0NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjA5MTc3MjE1MTg5ODczNDE4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4yNjI2NTgyMjc4NDgxMDEzLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC4zOTU1Njk2MjAyNTMxNjQ1NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjI2MjY1ODIyNzg0ODEwMTMsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjQzMzU0NDMwMzc5NzQ2ODMzLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC41NjY0NTU2OTYyMDI1MzE3LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNDMzNTQ0MzAzNzk3NDY4MzMsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjYwNDQzMDM3OTc0NjgzNTQsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjczNzM0MTc3MjE1MTg5ODgsImNvbG9yIjoiI2ZiYmYyNCIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC42MDQ0MzAzNzk3NDY4MzU0LCJ0ZXh0IjoiNCIsImNvbG9yIjoiI2ZiYmYyNCIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC43NzUzMTY0NTU2OTYyMDI2LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC45MDgyMjc4NDgxMDEyNjU4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNzc1MzE2NDU1Njk2MjAyNiwidGV4dCI6IjUiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1wYWRkbGUucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBhZGRsZS1ydS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-paddle-ru.png" alt="API Key, Product ID, Webhook Secret, Client-side Token, Environment" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. API Ключ">Введите pdl live apikey ключ из своей учетной записи.</Card>
+  <Card title="2.Идентификатор продукта">Введите идентификатор, начинающийся с pro  продукта.</Card>
+  <Card title="3.Секрет Webhook">Введите значение pdl ntfset секретного ключа ссылки уведомления paddle.</Card>
+  <Card title="4. Клиентский токен">Enter Клиентский токен, начиная с live  вашей учетной записи.</Card>
+  <Card title="5. Окружающая среда">S Select Live для реальной коллекции.</Card>
+</CardGroup>
+
+<Note>
+Продукты, адреса уведомлений и переключатели API в живых (живых) и тестовых средах на веслах полностью независимы друг от друга.Так как все этапы выполнены в живой панели управления Paddle для создания реальной коллекции и находятся в панели Zonely **жить**, убедитесь, что среда выбрана.
+</Note>
+
+## 1.Определить платежную ссылку по умолчанию (Default Payment Link)
+
+Идентифицируйте доменное имя по умолчанию, чтобы соответствовать окну оплаты Paddle с вашим сайтом:
+
+1. 1.Из левого меню весла **Проверка** откройте заголовок **Конфигурация Checkout** на страницу.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-01a-checkout-config-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDFhLWNoZWNrb3V0LWNvbmZpZy1ydS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wMS1jaGVja291dC1saW5rLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkNoZWNrb3V0IC0g0LzQtdC90Y4g0LrQvtC90YTQuNCz0YPRgNCw0YbQuNC4IENoZWNrb3V0IiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjMwOCwiaGVpZ2h0IjoyMTMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjI2MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNCwieSI6MC4xMiwieDIiOjAuOTYsInkyIjowLjg4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjEyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wMWEtY2hlY2tvdXQtY29uZmlnLnBuZyIsInJ1IjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTAxYS1jaGVja291dC1jb25maWctcnUucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-01a-checkout-config-ru.png" alt="Checkout → Checkout configuration Menu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1.Конфигурация контрольной проверки">Open Страница конфигурации Checkout слева меню.</Card>
+</CardGroup>
+
+2. **Настройки** На вкладке **Ссылка для оплаты по умолчанию** введите адрес уведомления вашего сайта **Спасти** Сохранить с:
+   ```txt
+   https://siteniz.com/process/paddle
+   ```
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-01b-default-payment-link-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDFiLWRlZmF1bHQtcGF5bWVudC1saW5rLXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTAxLWNoZWNrb3V0LWxpbmstc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi0KHRgdGL0LvQutCwINC00LvRjyDQvtC/0LvQsNGC0Ysg0L/QviDRg9C80L7Qu9GH0LDQvdC40Y4gKGh0dHBzOi8vc2l0ZW5pei5jb20vcHJvY2Vzcy9wYWRkbGUpINC4INC60L3QvtC/0LrQsCDRgdC+0YXRgNCw0L3QtdC90LjRjyIsImxvY2FsZSI6InJ1IiwibGF5b3V0Ijp7IndpZHRoIjo0ODMsImhlaWdodCI6MTQzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo0MzUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDIsInkiOjAuMTgsIngyIjowLjk4LCJ5MiI6MC44MiwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45OCwieSI6MC4xOCwidGV4dCI6IjEiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDFiLWRlZmF1bHQtcGF5bWVudC1saW5rLnBuZyIsInJ1IjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTAxYi1kZWZhdWx0LXBheW1lbnQtbGluay1ydS5wbmcifX0= */}
+<img src="/images/panel/paddle-20261028/paddle-01b-default-payment-link-ru.png" alt="Default payment link (https://siteniz.com/process/paddle) and Save Button" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Ссылка для неисполнения платежа">`https://siteniz.com/process/paddle` Сохранить адрес.</Card>
+</CardGroup>
+
+## 2. Live API Ключ и клиентский токен
+
+Подготовьте свои значения ключа и токена для связи с Paddle API вашего сайта и откройте окно оплаты:
+
+1. 1.Под левым меню весла **Настройки** открытая и открытая часть **DEVELOPER TOOLS** От **отпечаток** Нажмите на вкладку.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-02-authentication-menu-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDItYXV0aGVudGljYXRpb24tbWVudS1ydS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wMi1hdXRoZW50aWNhdGlvbi1tZW51LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkRFVkVMT1BFUiBUT09MUyAtINCc0LXQvdGOINCw0YPRgtC10L3RgtC40YTQuNC60LDRhtC40LgiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6MzEwLCJoZWlnaHQiOjE1MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjYyLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjQ4LCJ4MiI6MC45NiwieTIiOjAuODgsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuNDgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTAyLWF1dGhlbnRpY2F0aW9uLW1lbnUucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDItYXV0aGVudGljYXRpb24tbWVudS1ydS5wbmcifX0= */}
+<img src="/images/panel/paddle-20261028/paddle-02-authentication-menu-ru.png" alt="DEVELOPER TOOLS → Authentication Menu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1.Аутентификация">Switch to Developer Tools → Страница аутентификации в разделе Настройки.</Card>
+</CardGroup>
+
+2. Ряды на странице **Новый ключ API** Нажмите на кнопку.
+3. Дайте ключ в всплывающем виде (например, `Zonely`).
+4. **Исчезновение в** для сохранения ключа в поле **Никогда не тратьте** Выберите опцию.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-03-new-api-key-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDMtbmV3LWFwaS1rZXktcnUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDMtbmV3LWFwaS1rZXktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi0J3QsNC30LLQsNC90LjQtSAoWm9uZWx5KSwgRXhwaXJlcyBhdCAoTmV2ZXIgRXhwaXJlcykiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6NjQzLCJoZWlnaHQiOjM5MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NTk1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjA4LCJ4MiI6MC45NiwieTIiOjAuMzIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuMDgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuNzQsIngyIjowLjk2LCJ5MiI6MC45NSwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC43NCwidGV4dCI6IjIiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDMtbmV3LWFwaS1rZXkucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDMtbmV3LWFwaS1rZXktcnUucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-03-new-api-key-ru.png" alt="Name (Zonely), Expires at (Never Expires)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Ключевое имя">Give имя Zonely.</Card>
+  <Card title="2. Никогда не тратьте">Select Никогда не истекает для вашей вневременной действительности.</Card>
+</CardGroup>
+
+5. **Тэги** в разделе **Все** Найти группу. Для того, чтобы ваш сайт начал оплату и проверку заказов **Читать далее** и **Вечерний ящик** Проверьте оба разрешения и сохраните переключатель.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-04-permissions-all-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDQtcGVybWlzc2lvbnMtYWxsLXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA0LXBlcm1pc3Npb25zLWFsbC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQoNCw0LfRgNC10YjQtdC90LjRjyAo0LLRgdC1KSwg0JDQstGC0L7RgNGLICjQp9C40YLQsNGC0Ywg0Lgg0L/QuNGB0LDRgtGMKSIsImxvY2FsZSI6InJ1IiwibGF5b3V0Ijp7IndpZHRoIjo2MjgsImhlaWdodCI6MTQ4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1ODAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDIsInkiOjAuMzUsIngyIjowLjI4LCJ5MiI6MC44NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yOCwieSI6MC4zNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJyZWN0IiwieCI6MC42NCwieSI6MC4zNSwieDIiOjAuOTgsInkyIjowLjg1LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4LCJ5IjowLjM1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wNC1wZXJtaXNzaW9ucy1hbGwucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDQtcGVybWlzc2lvbnMtYWxsLXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-04-permissions-all-ru.png" alt="Permissions (All), Authors (Read and write)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Группа авторизации: Все">S Выберите всю авторизационную линию.</Card>
+  <Card title="2.Читать и писать">Читайте и сохраняйте два из коробок Write пометкой.</Card>
+</CardGroup>
+
+6. 6.Живой ключ API от окна до дисплея (`pdl_live_apikey_...`) Копируйте и копируйте его в панели управления Zonely **API ключ** Вставьте его в поле.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-05-copy-api-key-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDUtY29weS1hcGkta2V5LXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA1LWNvcHktYXBpLWtleS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQmtC+0L/QuNGPIExpdmUgQVBJIEtleSAocGRsIGxpdmUgYXBpa2V5IC4uLikiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6MTA0MiwiaGVpZ2h0IjoxNzgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjk5NCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMSwieSI6MC4yNSwieDIiOjAuOTksInkyIjowLjg1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk5LCJ5IjowLjI1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wNS1jb3B5LWFwaS1rZXkucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDUtY29weS1hcGkta2V5LXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-05-copy-api-key-ru.png" alt="Copy Live API Key (pdl_live_apikey_...)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. API Key Copy">`pdl_live_apikey_` Вставьте панель, скопировав ключ, начинающийся с.</Card>
+</CardGroup>
+
+7. Страница **отпечаток** с верхних вкладок **Токены на стороне клиента** Нажмите на вкладку.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-06-client-side-token-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDYtY2xpZW50LXNpZGUtdG9rZW4tcnUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDYtY2xpZW50LXNpZGUtdG9rZW4tc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi0JrQu9C40LXQvdGC0YHQutC40LUg0YLQvtC60LXQvdGLIFRhYiIsImxvY2FsZSI6InJ1IiwibGF5b3V0Ijp7IndpZHRoIjozNjgsImhlaWdodCI6MTI4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjozMjAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMzgsInkiOjAuMzgsIngyIjowLjgyLCJ5MiI6MC44MiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44MiwieSI6MC4zOCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDYtY2xpZW50LXNpZGUtdG9rZW4ucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDYtY2xpZW50LXNpZGUtdG9rZW4tcnUucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-06-client-side-token-ru.png" alt="Client-side tokens Tab" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1.Токены на стороне клиента">От верхних вкладок до области токенов на стороне клиента.</Card>
+</CardGroup>
+
+8. Три точки справа от активного токена в списке (`...`) открывают и открывают меню **Копировать маркер** Нажмите на кнопку. Копируйте ключ браузера `live_` Стартовый ключ с Zonely в панели управления **Клиентский токен** Вставьте его в поле.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-06b-copy-token-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDZiLWNvcHktdG9rZW4tcnUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDYtY2xpZW50LXNpZGUtdG9rZW4tc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQ29weSBMaXZlIFRva2VuINGBINCy0L7Qt9C80L7QttC90L7RgdGC0YzRjiDQutC+0L/QuNGA0L7QstCw0L3QuNGPIiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjI5OCwiaGVpZ2h0IjoxOTgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjI1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4yLCJ5IjowLjI3LCJ4MiI6MC44LCJ5MiI6MC45LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjgsInkiOjAuMjcsInRleHQiOiIxIiwiY29sb3IiOiIjMTBiOTgxIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA2Yi1jb3B5LXRva2VuLnBuZyIsInJ1IjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA2Yi1jb3B5LXRva2VuLXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-06b-copy-token-ru.png" alt="Copy Live Token with Copy token Option" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1.Копировать токен">Copy - живой токен с опцией Copy token из трех пунктов меню.</Card>
+</CardGroup>
+
+## 3.Создание продукта и приобретение стоимости продукта
+
+Для начала оплаты в инфраструктуре Paddle необходимо создать продукт, а также взять идентификатор этого продукта (**Идентификатор продукта**):
+
+1. Левое меню **Каталог** Под заголовком **Домой** Нажмите на вкладку.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-07-catalog-products-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDctY2F0YWxvZy1wcm9kdWN0cy1ydS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wNy1jYXRhbG9nLXByb2R1Y3RzLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6ItCc0LXQvdGOINC60LDRgtCw0LvQvtCz0LAg0Lgg0LLQutC70LDQtNC60LAg0L/RgNC+0LTRg9C60YLQvtCyIiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjMwMSwiaGVpZ2h0IjoyMzQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjI1MywiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4xNiwieSI6MC40MiwieDIiOjAuNjksInkyIjowLjU0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjY5LCJ5IjowLjQyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wNy1jYXRhbG9nLXByb2R1Y3RzLnBuZyIsInJ1IjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA3LWNhdGFsb2ctcHJvZHVjdHMtcnUucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-07-catalog-products-ru.png" alt="Catalog Menu and Products Tab" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Меню продуктов">Go в каталог → Страница продуктов из левого меню.</Card>
+</CardGroup>
+
+2. 2.Вверху в верхнем углу **+ Новый продукт** Нажмите на кнопку.
+3. Заполните информацию о продукте в всплывающем виде:
+   - **Название продукта:** Введите название продукта (например, `Kredi`).
+   - **Категория налога:** для цифровых продуктов `Standard digital goods` Выберите категорию.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-08-new-product-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDgtbmV3LXByb2R1Y3QtcnUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDgtbmV3LXByb2R1Y3Qtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi0J3QsNC30LLQsNC90LjQtSDQv9GA0L7QtNGD0LrRgtCwIChLcmVkaSksINC60LDRgtC10LPQvtGA0LjRjyDCq9Cd0LDQu9C+0LPCuyAo0YHRgtCw0L3QtNCw0YDRgtC90YvQtSDRhtC40YTRgNC+0LLRi9C1INGC0L7QstCw0YDRiykiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6NjU4LCJoZWlnaHQiOjM2OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjEwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAyLCJ5IjowLjA5LCJ4MiI6MC45OCwieTIiOjAuMzUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTgsInkiOjAuMDksInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDIsInkiOjAuNjksIngyIjowLjk4LCJ5MiI6MC45NSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45OCwieSI6MC42OSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDgtbmV3LXByb2R1Y3QucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDgtbmV3LXByb2R1Y3QtcnUucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-08-new-product-ru.png" alt="Product name (Kredi), Tax category (Standard digital goods)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Наименование продукта">Продукт `Kredi` Введите как</Card>
+  <Card title="2. категория налогов">`Standard digital goods` Выберите категорию</Card>
+</CardGroup>
+
+4. **Спасти** Сохранить продукт, нажав кнопку.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-08b-save-product-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDhiLXNhdmUtcHJvZHVjdC1ydS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wOC1uZXctcHJvZHVjdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQodC+0YXRgNCw0L3QuNGC0Ywg0LrQvdC+0L/QutGDLCDRh9GC0L7QsdGLINGB0L7RhdGA0LDQvdC40YLRjCDQstCw0Ygg0L/RgNC+0LTRg9C60YIiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6MjMzLCJoZWlnaHQiOjE1OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTg1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjMyLCJ5IjowLjI3LCJ4MiI6MC45MiwieTIiOjAuOTEsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTIsInkiOjAuMjcsInRleHQiOiIxIiwiY29sb3IiOiIjMTBiOTgxIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA4Yi1zYXZlLXByb2R1Y3QucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDhiLXNhdmUtcHJvZHVjdC1ydS5wbmcifX0= */}
+<img src="/images/panel/paddle-20261028/paddle-08b-save-product-ru.png" alt="Save Button to Save Your Product" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1.Спасибо.">Click Кнопка Сохранить для сохранения продукта.</Card>
+</CardGroup>
+
+5. 5.На странице с подробностями продукта создан `pro_` Начните с **Идентификатор продукта** значение копирования и скопируйте значение в панели управления Zonely **Идентификатор продукта** Вставка в коробке.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-09-product-id-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDktcHJvZHVjdC1pZC1ydS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wOS1wcm9kdWN0LWlkLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6ItCY0LTQtdC90YLQuNGE0LjQutCw0YLQvtGAINC/0YDQvtC00YPQutGC0LAgKHBybyAuLi4pIiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjM3OCwiaGVpZ2h0IjoxNDMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjMzMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNywieSI6MC40MiwieDIiOjAuODcsInkyIjowLjg0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjg3LCJ5IjowLjQyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wOS1wcm9kdWN0LWlkLnBuZyIsInJ1IjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA5LXByb2R1Y3QtaWQtcnUucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-09-product-id-ru.png" alt="Product ID (pro_...) Copy" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Копии с идентификатором продукта">`pro_` Копировать идентификатор продукта, начиная с.</Card>
+</CardGroup>
+
+## 4.Настройка уведомлений Webhook
+
+Открытая регистрация в сети Интернет на панели Paddle для мгновенного перевода платежей на ваш сайт:
+
+1. 1.Расположен в левом меню весла **Новости** Под заголовком **Новости** Нажмите на вкладку.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-10-notifications-menu-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTAtbm90aWZpY2F0aW9ucy1tZW51LXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTEwLW5vdGlmaWNhdGlvbnMtbWVudS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQnNC10L3RjiDRgdC+0LHRi9GC0LjQuSDQuCDRg9Cy0LXQtNC+0LzQu9C10L3QuNGPIFRhYiIsImxvY2FsZSI6InJ1IiwibGF5b3V0Ijp7IndpZHRoIjoyODksImhlaWdodCI6MjIzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyNDEsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMTUsInkiOjAuNDIsIngyIjowLjc5LCJ5MiI6MC41NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43OSwieSI6MC40MiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTAtbm90aWZpY2F0aW9ucy1tZW51LnBuZyIsInJ1IjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTEwLW5vdGlmaWNhdGlvbnMtbWVudS1ydS5wbmcifX0= */}
+<img src="/images/panel/paddle-20261028/paddle-10-notifications-menu-ru.png" alt="Events Menu and Notifications Tab" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Уведомления">Закладка Open Уведомления из меню События.</Card>
+</CardGroup>
+
+2. 2.На странице, открывающей **Новый пункт назначения** Нажмите на кнопку.
+3. Заполнить в настройках уведомления:
+   - **Тип уведомления:** **веб-хук** Проверьте опцию.
+   - **URL:** Введите адрес уведомления вашего сайта:
+     ```txt
+     https://siteniz.com/process/paddle
+     ```
+   - **Описание:** Напишите описание для этой цели (например, `Server`).
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-11-new-destination-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTEtbmV3LWRlc3RpbmF0aW9uLXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTExLW5ldy1kZXN0aW5hdGlvbi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQotC40L8g0YPQstC10LTQvtC80LvQtdC90LjRjyAoV2ViaG9vayksINC60L7QvdC10YfQvdCw0Y8g0YLQvtGH0LrQsCBVUkwgKGh0dHBzOi8vc2l0ZW5pei5jb20vcHJvY2Vzcy9wYWRkbGUpLCDQvtC/0LjRgdCw0L3QuNC1IiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjYzMywiaGVpZ2h0Ijo0ODgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjU4NSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMywieSI6MC4wOCwieDIiOjAuOTUsInkyIjowLjE5LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1LCJ5IjowLjA4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzLCJ5IjowLjU3LCJ4MiI6MC45NSwieTIiOjAuNjksImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTUsInkiOjAuNTcsInRleHQiOiIyIiwiY29sb3IiOiIjMTBiOTgxIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDMsInkiOjAuODIsIngyIjowLjk1LCJ5MiI6MC45NCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NSwieSI6MC44MiwidGV4dCI6IjMiLCJjb2xvciI6IiNhNzhiZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTEtbmV3LWRlc3RpbmF0aW9uLnBuZyIsInJ1IjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTExLW5ldy1kZXN0aW5hdGlvbi1ydS5wbmcifX0= */}
+<img src="/images/panel/paddle-20261028/paddle-11-new-destination-ru.png" alt="Notification type (Webhook), Endpoint URL (https://siteniz.com/process/paddle), Description" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={3}>
+  <Card title="1 Тип уведомления">Check Web-cook option.</Card>
+  <Card title="2.Конечный URL">`https://siteniz.com/process/paddle` тип адреса.</Card>
+  <Card title="3. Описание">Enter описание для вашего сервера.</Card>
+</CardGroup>
+
+4. меню **Тип использования** **платформа** Выберите.
+5. **Новости** Для того, чтобы ваш сайт был завершен и полностью захватывал движения учетной записи **Все** Проверьте поле и сохраните цель.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-12-events-all-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTItZXZlbnRzLWFsbC1ydS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMi1ldmVudHMtYWxsLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6ItCi0LjQvyDQuNGB0L/QvtC70YzQt9C+0LLQsNC90LjRjyAo0L/Qu9Cw0YLRhNC+0YDQvNCwKSwg0KHQvtCx0YvRgtC40Y8gKNCy0YHQtSkiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6NjI4LCJoZWlnaHQiOjI2OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NTgwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjE2LCJ4MiI6MC45NSwieTIiOjAuMzgsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTUsInkiOjAuMTYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuNywieDIiOjAuOTYsInkyIjowLjkyLCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjcsInRleHQiOiIyIiwiY29sb3IiOiIjMTBiOTgxIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTEyLWV2ZW50cy1hbGwucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTItZXZlbnRzLWFsbC1ydS5wbmcifX0= */}
+<img src="/images/panel/paddle-20261028/paddle-12-events-all-ru.png" alt="Usage type (Platform), Events (All)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Тип использования">S Select Platform option.</Card>
+  <Card title="2.Все.">Check Все поля для получения всех уведомлений события.</Card>
+</CardGroup>
+
+6. 6.Нажмите на созданный веб-хук-мишень **Новости** Введите опцию.
+7. 7.В окне, которое открывается `pdl_ntfset_` Начните с значения копии **Секретный ключ** и скопируйте значение в панели управления Zonely **Web-хук секрет** Вставка в коробке.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-13-secret-key-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTMtc2VjcmV0LWtleS1ydS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMy1zZWNyZXQta2V5LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6ItCh0LXQutGA0LXRgtC90YvQuSDQutC70Y7RhyAocGRsIG50ZnNldCAuLi4pIiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjYzOCwiaGVpZ2h0IjoxMjMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjU5MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMywieSI6MC4yOSwieDIiOjAuOTcsInkyIjowLjc3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3LCJ5IjowLjI5LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMy1zZWNyZXQta2V5LnBuZyIsInJ1IjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTEzLXNlY3JldC1rZXktcnUucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-13-secret-key-ru.png" alt="Secret key (pdl_ntfset_...)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1.Секретный ключ">`pdl_ntfset_` Вставить поле Webhook Secret, скопировав ключ, начинающийся с.</Card>
+</CardGroup>
+
+## Подключите платежное уведомление
+
+Платежная запись **Редактировать** с открытым и **Обновление URL** Копировать весь адрес. Обновить область URL ссылки уведомления, созданной вами в Paddle с этим полным адресом. Ссылка **Секретный ключ** значение в Zonely **Web-хук секрет** должно быть зарегистрировано в поле.
+
+<Tip>
+**API ключ** с **Клиентский токен** отличается. Не записывайте сервер API ключ в поле ключа браузера. Панель управления **Тестовое соединение** Кнопка проверяет продукт и доступ API.
+</Tip>
+
+Эта ссылка для разового сбора. Сумма оплаты составляется по заказу и налогу включен. Заполненные платежи **Магазин → Платежи** Следуйте разделу.
+
+[Payments](/ru/guides/payments)

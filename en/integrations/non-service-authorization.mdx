@@ -1,0 +1,51 @@
+---
+title: "Non-service authorization"
+description: "Take the LuckPerms groups in a lasting and permanently with the user or product."
+icon: "/images/doc-icons/baglantilar--luckperms.svg"
+---
+
+You can directly give a site role without waiting for console command through the role of the game authority by connecting to the LuckPerms group. This feature [LuckPerms](/en/integrations/luckperms) works via connection.
+
+<Note>
+**Joint Structure:** Zonely’s main role system and SkinsRestorer tables are in common structure, so there is an optimized system without extra table cost or a relay server. The player is reflected in the role and authority defined from the site when entering the server directly into the game.
+</Note>
+
+## Prepare common storage
+
+[LuckPerms link](/en/integrations/luckperms) complete. Database and game server database **zonely_perms_** Use table prefix.
+
+## Create VIP role
+
+**Users → Roller → Role Insert** open the way. Type role name and **Game Authorization → Authorization Permissions** field **group.vip** add. Same name on LuckPerms side **VIP** group must be. Role of in-site permissions **Permits** Select from the tab.
+
+## Select the time
+
+**Duration** For permanent authorization on the tab **Unlimited**for authorization with the end **Limited** Select. Enter the time in limited role; for example **30d** thirty days, **10m** means ten minutes. Save with the Rolu.
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r11-sure-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLWVuLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUaW1lIFR5cGUsIFJvbGUgVGltZSIsImxvY2FsZSI6ImVuIiwibGF5b3V0Ijp7IndpZHRoIjo5MzksImhlaWdodCI6Mjk4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo4OTEsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDYzODk3NzYzNTc4Mjc0NzYsInkiOjAuMjg0ODE1NDM2MjQxNjEwNzYsIngyIjowLjkzNjEwMjIzNjQyMTcyNTIsInkyIjowLjQyNTc1NTAzMzU1NzA0Njk3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0NzgxNjgyNjQxMTA3NTYsInkiOjAuMjg0ODE1NDM2MjQxNjEwNzYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA2Mzg5Nzc2MzU3ODI3NDc2LCJ5IjowLjY1MjI2NTEwMDY3MTE0MSwieDIiOjAuOTM2MTAyMjM2NDIxNzI1MiwieTIiOjAuNzk5OTE2MTA3MzgyNTUwNCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDc4MTY4MjY0MTEwNzU2LCJ5IjowLjY1MjI2NTEwMDY3MTE0MSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS5wbmciLCJlbiI6Ii9pbWFnZXMvcGFuZWwvcm9sZXMtZ3VpZGUtMjAyNjEwMjUvcjExLXN1cmUtZW4ucG5nIn19 */}
+<img src="/images/panel/roles-guide-20261025/r11-sure-en.png" alt="Time Type, Role Time" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Time type">Select limited or unlimited roles.</Card>
+  <Card title="2. Role time">Enter the time for limited authorization.</Card>
+</CardGroup>
+
+## Connect to the user or the product
+
+<Tabs>
+<Tab title="User appointment">
+**Roller → Role Ver** Select the user and the role you prepare on the screen. **Give** Complete the assignment with the button.
+</Tab>
+<Tab title="Sort by product">
+Edit the relevant product. **General → Roller to be assigned** Select the role in the field and save the product. Duration, role **Duration** It is defined on the tab.
+</Tab>
+</Tabs>
+
+## See the remaining time
+
+Find user record on the roller page. You can see the date and remaining time of finish by coming on the clock icon next to the periodical role. No time counter in permanent role.
+
+[LuckPerms guide](/en/integrations/luckperms) · [Products](/en/guides/products) · [Role settings](/en/guides/permissions) · [Connections and tools](/en/integrations/overview)

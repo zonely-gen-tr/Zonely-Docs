@@ -1,0 +1,78 @@
+---
+title: "ZonelyCore"
+description: "Conectar la cuenta Minecraft, la tienda y los módulos criminales al sitio."
+icon: "/images/doc-icons/baglantilar--zonelycore.svg"
+---
+
+ZonelyCore permite que el servidor Minecraft utilice la cuenta, la tienda y los módulos criminales con Zonely. Módulos abiertos en el archivo de configuración que necesites.
+
+## Instalar el plugin y la dependencia
+
+[ZonelyCore de la guía de instalación](https://github.com/zonely-gen-tr/ZonelyCore/blob/main/docs/KURULUM.md) Obtener el paquete apropiado en su versión del servidor. Requerido **Noticias** y **Titular de posiciónAPI** instalar las versiones. Archivos JAR **plugs/** Crear archivos de configuración en la carpeta.
+
+## Conectar a la base de datos del sitio
+
+Panel Zonely **Ajustes → Base de datos** abre la parte. Obtener la dirección, puerto, nombre y acceso información de su propia base de datos. **plug-ins/ZonelyCore/config.yml** disponible en el archivo **database** Editar la parte.
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/ZonelyCore/config.yml — base de datos"
+database:
+  type: "MySQL"
+  require-mysql: true
+  fail-open: false
+  mysql:
+    hikari: true
+    mariadb: false
+    host: "DATABASE_HOST"
+    port: "3306"
+    name: "DATABASE_NAME"
+    username: "DATABASE_USER"
+    password: "DATABASE_PASSWORD"
+```
+
+</div>
+
+**host**, **name**, **username** y **password** Rellene los campos con su propia conexión. Seleccione MySQL o MariaDB preferencia de la unidad de acuerdo con la base de datos que utilice.
+
+<a id="ceza-sistemi"></a>
+
+## Prepare the punishment module
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/ZonelyCore/config.yml — castigos"
+punishments:
+  enabled: true
+  allow:
+    ban: true
+    mute: true
+    warning: true
+  history:
+    page-size: 10
+  default-reason: "No se indicó un motivo"
+```
+
+</div>
+
+Panel **Add-ons → Subido → Configuración Penal → Editar** Desde **Sistema** Seleccione el proveedor. Prohibir, susturma y registros de alerta [Penalidades](/es/guides/blocked-users) Siga la sección.
+
+## Connect store server
+
+Panel de administración **Tienda → Servidores** abre la parte. Añadir nuevo servidor o editar el registro correspondiente. **ZonelyCore** Seleccione el enlace. El valor de ficha de este servidor está en la configuración de la tienda del plugin **web-token** match with. Otras opciones del módulo de la tienda [guía de tienda](https://github.com/zonely-gen-tr/ZonelyCore/blob/main/docs/MAGAZA.md) Complete según.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-core-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1jb3JlLWVzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tY29yZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJEaXJlY2Npw7NuIElQIGRlbCBzZXJ2aWRvciwgcHVlcnRvIGFkaWNpb25hbCwgVG9rZW4iLCJsb2NhbGUiOiJlcyIsImxheW91dCI6eyJ3aWR0aCI6NzczLCJoZWlnaHQiOjUxMiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC42MDc0MjE4NzUsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC42ODk0NTMxMjUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC42MDc0MjE4NzUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC43MTI4OTA2MjUsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC43OTQ5MjE4NzUsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC43MTI4OTA2MjUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC44MTgzNTkzNzUsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC45NDQ2NzE2MzA4NTkzNzUsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC44MTgzNTkzNzUsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLWNvcmUucG5nIiwiZXMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1jb3JlLWVzLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-core-es.png" alt="Server IP Address, Add-on Port, Token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Dirección IP del servidor">Enter la contrapesca en la configuración del servidor.</Card>
+  <Card title="2. Puerto adicional">Enter la contrapesca en la configuración del servidor.</Card>
+  <Card title="3. Token">Enter la contrapesca en la configuración del servidor.</Card>
+</CardGroup>
+
+Seleccione este registro como objetivo de entrega del producto. Después de reiniciar el servidor, revise el enlace SQL y los registros de inicio del módulo que utilizará.
+
+[Proveedores de delitos](/es/guides/addons/penalty-configuration) · [Servidores](/es/guides/servers) · [Conexiones y herramientas](/es/integrations/overview)

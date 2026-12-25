@@ -1,0 +1,45 @@
+---
+title: "Cryptomus"
+description: "Connect the Merchant UUID and payment acceptance key."
+icon: "/images/doc-icons/odemeler--cryptomus.png"
+---
+
+<img src="/images/doc-icons/odemeler--cryptomus.png" alt="Cryptomus logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Connect the Merchant UUID and payment acceptance key.
+
+## Prepare account details
+
+Cryptomus account **Business → Merchants** Open your subscription from the section. Complete site information and domain name verification; **Merchant ID** and **Payment API Key** Get values.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-cryptomus-3-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItY3J5cHRvbXVzLTMtZW4ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItY3J5cHRvbXVzLTMtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTWVyY2hhbnQgSUQsIFBheW1lbnQgQVBJIGtleSIsImxvY2FsZSI6ImVuIiwibGF5b3V0Ijp7IndpZHRoIjoxMTEzLCJoZWlnaHQiOjMyMSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTA2NSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMjYwNTU3MDUzMDA5ODgzMiwieSI6MC4wOTAzNDI2NzkxMjc3MjU4NywieDIiOjAuOTY5NDUxOTMxNzE2MDgyNywieTIiOjAuNDU0ODI4NjYwNDM2MTM3MDcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc4NDM2NjU3NjgxOTQwNywieSI6MC4wOTAzNDI2NzkxMjc3MjU4NywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDI2MDU1NzA1MzAwOTg4MzIsInkiOjAuNTEwOTAzNDI2NzkxMjc3MiwieDIiOjAuOTY5NDUxOTMxNzE2MDgyNywieTIiOjAuODc1Mzg5NDA4MDk5Njg4NSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Nzg0MzY2NTc2ODE5NDA3LCJ5IjowLjUxMDkwMzQyNjc5MTI3NzIsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1jcnlwdG9tdXMtMy5wbmciLCJlbiI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1jcnlwdG9tdXMtMy1lbi5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-cryptomus-3-en.png" alt="Merchant ID, Payment API key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Merchant ID">This is entered into UUID, Zonely Merchant UUID.</Card>
+  <Card title="2. Payment API key">Zonely Payment API is for Key field; Payout switch is not used.</Card>
+</CardGroup>
+
+## Create a payment record
+
+Management panel **Store → Payment Methods** open the part. **Add Payment Method** prepare new registration with; **Title** type the name to show the user to the field. From the infrastructure list **Cryptomus** Select and fill in the following information.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Merchant UUID** | Merchant ID / UUID. |
+| **Payment API Key** | Payment API key value of same merchant registration. |
+
+## Notification and environment settings
+
+Payment for acceptance **Payment API Key** Use; Payout API key is for money sending operations. Store registration. Callback URL is essential for your own registration for the payment notice.
+
+After you have logged in **Edit** Reopen with. **Callback URL** Get full address of this slip with the copy button on the line. Transfer this address, including the notification field in the provider, query parameters.
+
+## Payment tracking
+
+Transaction number, amount and payment status **Store → Payments** Follow the section. Zonely registration should show the same operation with the provider registration. Check the product delivery from the order.
+
+[Cryptomus document](https://doc.cryptomus.com/merchant-api/getting-api-keys) · [Payment records and history](/en/guides/payment-gateways) · [Payment methods](/en/payments/overview)

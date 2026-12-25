@@ -1,0 +1,37 @@
+---
+title: "Kategorie produktów"
+description: "GET /api/v1/categories"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[Dokumentacja API v1](/pl/developers/api-v1)
+
+`GET /api/v1/categories` · `GET /api/v1/categories/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/categories?limit=20&offset=0"
+```
+
+Dla list przekaż next_offset jako offset następnego żądania. null oznacza ostatnią stronę.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/categories/1"
+```
+
+Oczyść pola HTML przed wyświetleniem w innej aplikacji.
+
+## Pola odpowiedzi
+
+| Pola odpowiedzi | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `parent_id` | `integer` / `null` |
+| `name` | `string` / `null` |
+| `description_html` | `string` / `null` |
+| `slug` | `string` / `null` |
+| `image_id` | `string` / `null` |
+| `image_type` | `string` / `null` |
+| `created_at` | `string` / `null` |

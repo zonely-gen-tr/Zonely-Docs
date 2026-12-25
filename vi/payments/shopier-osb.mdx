@@ -1,0 +1,146 @@
+---
+title: "Shopier OSB"
+description: "Thứ tự lệnh tự động thông báo và cài đặt thẻ bằng cách tạo sản phẩm từ cửa hàng Shopier."
+icon: "/images/doc-icons/odemeler--shopier-osb.png"
+---
+
+<img src="/images/doc-icons/odemeler--shopier-osb.png" alt="Shopier OSB logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Các bước cơ bản cài đặt và thông báo tự động để làm cho việc bán tín dụng thông qua Shopier được miêu tả bên dưới.
+
+Shopier OSB là sự kết hợp thứ tự thông báo được sử dụng bằng cách tạo ra các sản phẩm trực tiếp trong bạn Shopier ở đâu? [Bộ điều khiển cửa hàng](/vi/payments/shopier-pat) Các sản phẩm khác nhau từ phương pháp được mở ra trong bạn Shopier Cửa hàng.
+
+<Note>
+**Quan trọng:** Khi Shopier Mô- đun được kích hoạt, các sản phẩm tín dụng được quản lý bây giờ không phải từ các gói tín dụng địa phương trên bảng điều khiển, mà trực tiếp từ các sản phẩm trên Shopier Trong trường hợp này, các gói tín dụng cổ điển vẫn còn bị tắt.
+</Note>
+
+## Làm thế nào để tính toán tín dụng?
+
+Số lượng tín dụng hệ thống lấy từ số lượng sản phẩm mang tên:
+
+* **100 sách** 100 thẻ tín dụng được tải lên cho người dùng nếu bạn mua sản phẩm này.
+* **250 sách báo**, **500 sách báo** Số lượng tín dụng nên được viết rõ ràng bằng tên của sản phẩm.
+* Nếu không có, sản phẩm có thể được dùng làm số lượng hoặc giá cả, và cách bảo đảm nhất là viết số lượng tín dụng nhân danh sản phẩm.
+
+## Kích hoạt Shopier module
+
+Từ bảng quản lý:
+**Settings → Addons → Shopier**
+
+Kích hoạt Shopier Mô- đun và đăng nhập vào thiết lập.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-3-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMy12aS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0zLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Ikxpw6puIGvhur90IGPhu61hIGjDoG5nLCBjaHV54buDbiDEkeG7lWkgcXV54buBbiB0cnV5IGPhuq1wIGPDoSBuaMOiblBBVCksIE9TQiBUw6puIG5nxrDhu51pIGTDuW5nIHbDoCBt4bqtdCBraOG6qXUiLCJsb2NhbGUiOiJ2aSIsImxheW91dCI6eyJ3aWR0aCI6MTI0MCwiaGVpZ2h0Ijo0ODAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExOTIsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMjc3MDE2MTI5MDMyMjU4MSwieSI6MC4yNTYyNSwieDIiOjAuOTUyNDE5MzU0ODM4NzA5NywieTIiOjAuMzQ3OTE2NjY2NjY2NjY2NjUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYwNDgzODcwOTY3NzQxOSwieSI6MC4yNTYyNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjc3MDE2MTI5MDMyMjU4MSwieSI6MC4zODMzMzMzMzMzMzMzMzMzNiwieDIiOjAuOTUyNDE5MzU0ODM4NzA5NywieTIiOjAuNDc1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2MDQ4Mzg3MDk2Nzc0MTksInkiOjAuMzgzMzMzMzMzMzMzMzMzMzYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjI3NzAxNjEyOTAzMjI1ODEsInkiOjAuNTEwNDE2NjY2NjY2NjY2NiwieDIiOjAuOTUyNDE5MzU0ODM4NzA5NywieTIiOjAuNjAyMDgzMzMzMzMzMzMzMywiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjA0ODM4NzA5Njc3NDE5LCJ5IjowLjUxMDQxNjY2NjY2NjY2NjYsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0zLnBuZyIsInZpIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNob3BpZXItb3NiLTMtdmkucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-3-vi.png" alt="Shop Linki, Personal Access Switch (PAT), OSB User Name & Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Liên kết cửa hàng">Nhập liên kết đầy đủ của bạn Shopier ở đâu?</Card>
+  <Card title="2. Bộ xử lý truy cập cá nhân (PAT)">Nhập phím được tạo trên Shopier bảng điều khiển.</Card>
+  <Card title="3. Comment">Nhập tên người dùng và mật khẩu vào trường thông báo thứ tự.</Card>
+</CardGroup>
+
+## Lấy đi. Shopier Liên kết cửa hàng
+
+1. đăng nhập vào Shopier tài khoản.
+2. Chép đường dây liên lạc của anh.
+3. Thanh công cụ quản lý 3. **Liên kết cửa hàng** Dán nó trên cánh đồng.
+
+Dạng thức mẫu:
+`www.shopier.com/magazaadi`
+
+> [!NOTE]
+> Nó chỉ có thể làm việc nếu bạn viết tên cửa hàng, nhưng phương pháp lành mạnh nhất là nhập liên kết cửa hàng đầy đủ.
+
+## Tạo chìa khóa truy cập cá nhân
+
+1. Kích hoạt 2 bước xác thực trên của bạn Shopier tài khoản.
+2. Trình đơn **Quản lý tài khoản  Gỡ bỏ** Vào khu vực.
+3. Tạo một khoá truy cập cá nhân mới.
+4. 4 copy chìa khóa bạn tạo ra.
+5. Bảng quản lý 5 **Phím Truy cập cá nhân** Dán nó trên cánh đồng.
+
+> [!NOTE]
+> Nếu bạn đang kết hợp cho riêng mình Shopier Không cần mở chế độ phát triển, chỉ cần bật công tắc cá nhân là đủ.
+
+## 4. OSB Tên người dùng và OSB Mật khẩu
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-0-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMC12aS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0wLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlRyw6xuaCDEkcahbiBI4bujcCBuaOG6pXQsIFRow7RuZyBiw6FvIHRy4bqtdCB04buxIHThu7EgxJHhu5luZyAoT1NCKSIsImxvY2FsZSI6InZpIiwibGF5b3V0Ijp7IndpZHRoIjozODgsImhlaWdodCI6NjQ4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjozNDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDkyNzgzNTA1MTU0NjM5MTgsInkiOjAuNDk1MzcwMzcwMzcwMzcwMzUsIngyIjowLjc1LCJ5MiI6MC41NTQwMTIzNDU2NzkwMTI0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjc3NTc3MzE5NTg3NjI4ODcsInkiOjAuNDk1MzcwMzcwMzcwMzcwMzUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjE3NTI1NzczMTk1ODc2Mjg3LCJ5IjowLjYwOTU2NzkwMTIzNDU2NzksIngyIjowLjc1LCJ5MiI6MC42ODY3MjgzOTUwNjE3Mjg0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjc3NTc3MzE5NTg3NjI4ODcsInkiOjAuNjA5NTY3OTAxMjM0NTY3OSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNob3BpZXItb3NiLTAucG5nIiwidmkiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMC12aS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-0-vi.png" alt="Integrations Menu, Automatic Order Notice (OSB)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Trình đơn Hợp nhất">Nhấn vào thẻ Hợp nhất từ Shopier thực đơn bên trái.</Card>
+  <Card title="Thông báo tự động lệnh 2. (OSB)">Lấy thông tin tên người dùng và mật khẩu bằng cách mở OSB Thực đơn phụ.</Card>
+</CardGroup>
+
+1. Shopier tài khoản **Thông báo đặc điểm thêm** Vào khu vực.
+2. Nhà 2. **Tên người dùng OSB** và **OSB Mật khẩu** Lấy thông tin.
+3. Thanh công cụ quản lý 3. **Tên người dùng OSB** và **OSB Mật khẩu** Dán các cánh đồng.
+
+> [!IMPORTANT]
+> **Quan trọng:** OSB là một tính năng cũ của Thứ tự động chú thích. Hệ thống mạng thay thế hiện thời. Một lần nữa, khuyên bạn điền vào OSB Thông tin về các khu vực này có sẵn trên bảng điều khiển của bạn.
+
+## Nhập vào Thông báo URL
+
+Nếu bạn có miền muốn kết nối, thông báo hoặc yêu cầu thông báo URL trên Shopier bên này, hãy nhập địa chỉ sau:
+
+```
+https://siteniz.com/process/shopier
+```
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-1-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMS12aS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0xLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlRy4bqhbmcgdGjDoWkgdGjDtG5nIGLDoW8gKEFjaXR2KSwgVGjDtG5nIGLDoW8gVVJMIChn4buNaSBuZ8aw4bujYyBs4bqhaSkiLCJsb2NhbGUiOiJ2aSIsImxheW91dCI6eyJ3aWR0aCI6MTI4NCwiaGVpZ2h0Ijo0NTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyMzYsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuODY5MjMxODkyNTIzMzY0NSwieSI6MC4xMDY4MjgxOTM4MzI1OTkxMiwieDIiOjAuOTU3MTY1MTA5MDM0MjY3OSwieTIiOjAuMTYxODk0MjczMTI3NzUzMywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjQ5NTMyNzEwMjgwMzc0LCJ5IjowLjEwNjgyODE5MzgzMjU5OTEyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDI4MzQ4OTA5NjU3MzIwODUsInkiOjAuMjk2MjU1NTA2NjA3OTI5NTQsIngyIjowLjgwOTA1NjE3MjExODM4MDEsInkyIjowLjM4NDM2MTIzMzQ4MDE3NjIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuODE2ODQ0MzM0MTEyMTQ5NSwieSI6MC4yOTYyNTU1MDY2MDc5Mjk1NCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNob3BpZXItb3NiLTEucG5nIiwidmkiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMS12aS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-1-vi.png" alt="Notification Status (Activ), Notification URL (Callback)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Trạng thái thông báo (hình ảnh)">Kiểm tra xem dịch vụ thông báo tự động đã được kích hoạt.</Card>
+  <Card title="2. Thông báo URL (gọi lại)">https://siteniz.com/process/shopier Adam girin.</Card>
+</CardGroup>
+
+Địa chỉ này cho phép thông tin thứ tự sắp xếp tự động đến nơi Mạng của bạn khi thanh toán xong.
+
+## 6. Tạo ra một sản phẩm cho vay
+
+Hãy nhập phần theo đây trên phần Shopier bảng điều khiển:
+**Products → Product Listing**
+
+1. **Sản phẩm mới** Tạo ra.
+2. Gõ tên sản phẩm với số lượng tín dụng.
+   * `100 Kredi`
+   * `250 Kredi`
+   * `500 Kredi`
+3. Điền giá, mô tả, hình ảnh và các thông tin cơ bản khác.
+4. Tiết kiệm và liệt kê sản phẩm.
+
+> [!NOTE]
+> Mô tả sản phẩm không bắt buộc. Cho phép tải tín dụng hệ thống **Sắp xếp tập tin** không cần thiết để lấp chỗ.
+
+## Email khớp thế nào?
+
+Hệ thống nhận địa chỉ email của khách hàng nhập vào Shopier thanh toán màn hình và khớp với tài khoản người dùng trên trang web.
+
+Vì vậy, khách hàng:
+* Địa chỉ thư dùng Shopier Màn hình thanh toán
+* địa chỉ thư trên tài khoản nơi Mạng
+
+**should be the same.**
+
+> [!WARNING]
+> **Quan trọng:** Nếu khách hàng trả bằng địa chỉ thư khác, hệ thống không thể tìm người dùng và tín dụng tự động không tải.
+
+## Làm gì để kiểm tra?
+
+1. tạo ra một sản phẩm thử nghiệm ít nhất quán trong bạn Shopier cửa hàng:
+   * `1 Kredi` hay `10 Kredi`
+2. Kiểm tra trang web của bạn bằng cách thực hiện một khoản tiền thực sự với địa chỉ email của bạn được đăng ký.
+3. Kiểm tra rằng công trạng được thêm tự động sau khi thanh toán xong.
+
+Cài đặt đã hoàn tất. Bây giờ bạn có thể bán tín dụng qua Shopier và cung cấp tự động nạp tín dụng sau khi thanh toán.
+
+[Thứ tự](/vi/guides/orders)* [Tổng quát phương pháp thanh toán](/vi/payments/overview)* [Bộ điều khiển cửa hàng](/vi/payments/shopier-pat)

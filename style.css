@@ -1,0 +1,84 @@
+/* Mintlify owns the Aspen layout, navigation, cards and table of contents. */
+/* Preserve existing documentation figures and the local-only search dialog. */
+:root{--zn-accent:#1a1919;--zn-text:#172033;--zn-muted:#586579;--zn-surface:#f6f6f8;--zn-soft:#ededf0;--zn-line:#dce4ef}
+.dark{--zn-accent:#f6f6f8;--zn-text:#e5edf8;--zn-muted:#a2b1c6;--zn-surface:#1a1919;--zn-soft:#242323;--zn-line:#292929}
+.zn-intro-kicker{margin:8px 0 20px;color:var(--zn-accent);font-size:11px;font-weight:600;letter-spacing:.1em}
+.zn-lead{margin-bottom:28px;color:var(--zn-muted);font-size:18px;line-height:1.7}
+.zn-video{width:100%;aspect-ratio:16/9;margin:18px 0 28px;border:0;border-radius:8px}
+.zn-doc-figure{display:block;margin:28px 0;overflow:hidden;border:1px solid var(--zn-line);border-radius:8px;text-decoration:none!important}
+.zn-doc-figure img{display:block;width:100%;max-width:100%;height:auto;margin:0!important}
+.zn-doc-figure:focus-visible{outline:2px solid var(--zn-accent);outline-offset:4px}
+.zn-product-example img{height:160px;padding:14px;object-fit:contain}
+/* Plugin config examples use light syntax colors on Mintlify's dark code surface. */
+.zn-plugin-config{--mint-token-keyword:#93c5fd;--mint-token-constant:#fbbf24;--mint-token-string-expression:#a7f3d0}
+#zn-search-dialog{box-sizing:border-box;width:min(720px,calc(100vw - 28px));max-height:88vh;margin:9vh auto 0;padding:24px;overflow:auto;border:1px solid var(--zn-line);border-radius:12px;background:var(--zn-surface);color:var(--zn-text);box-shadow:0 24px 80px #0003}
+#zn-search-dialog::backdrop{background:#0f172a88}
+.zn-search-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;font-size:16px;font-weight:600}
+.zn-search-head button{padding:4px 8px;border:1px solid var(--zn-line);border-radius:6px;color:var(--zn-muted);font-size:11px;cursor:pointer}
+#zn-search-query{box-sizing:border-box;width:100%;padding:14px 16px;border:1px solid var(--zn-accent);border-radius:8px;background:var(--zn-soft);color:var(--zn-text);font:inherit;font-size:16px}
+#zn-search-count{margin:14px 0;color:var(--zn-muted);font-size:12px}
+#zn-search-results{display:grid;gap:6px}
+#zn-search-results a{padding:13px;border:1px solid transparent;border-radius:8px;color:inherit;text-decoration:none}
+#zn-search-results a:hover,#zn-search-results a.is-selected{border-color:var(--zn-line);background:var(--zn-soft)}
+#zn-search-results strong{display:block;margin-bottom:5px;font-size:14px}
+#zn-search-results span{display:block;color:var(--zn-muted);font-size:12px;line-height:1.65}
+
+/* Zonely developer API code examples */
+.zn-developer-code{--mint-background:#0b1020;--mint-foreground:#e5e7eb;--mint-token-keyword:#c4b5fd;--mint-token-function:#93c5fd;--mint-token-string:#86efac;--mint-token-string-expression:#86efac;--mint-token-constant:#fbbf24;--mint-token-comment:#94a3b8;--mint-token-punctuation:#cbd5e1;--mint-token-parameter:#f9a8d4}
+.zn-developer-code .code-block-background{background-color:#0b1020!important;border:1px solid #263448}
+html.dark,html.dark body{background-color:#1a1919!important}
+.dark #navbar,.dark #sidebar,.dark #sidebar-content,.dark #content-container{background-color:#1a1919!important}
+.dark .zn-developer-code{--mint-background:#1a1919}
+.dark .zn-developer-code .code-block-background{background-color:#1a1919!important;border-color:#292929}
+
+/* Documentation intentionally has no site footer. */
+footer,#footer{display:none!important}
+
+/* Zonely documentation palette, including logo and theme/language selection menus. */
+html:not(.dark),html:not(.dark) body{background-color:#f6f6f8!important}
+html:not(.dark) :is(#navbar,#sidebar,#sidebar-content,#content-container){background-color:#f6f6f8!important}
+img[src*="zonely-wordmark.png"]{filter:brightness(0);opacity:1!important}
+.dark img[src*="zonely-wordmark.png"]{filter:brightness(0) invert(1)}
+.dark img[src*="/doc-icons/"]:not([src*="/odemeler--"]){filter:grayscale(1) brightness(0) invert(1)}
+html:not(.dark) img[src*="/doc-icons/"]:not([src*="/odemeler--"]){filter:grayscale(1) brightness(0)}
+.dark :is([role="menu"],[role="listbox"],[data-radix-popper-content-wrapper]>div){background-color:#1a1919!important;color:#f6f6f8}
+html:not(.dark) :is([role="menu"],[role="listbox"]){background-color:#f6f6f8!important;color:#1a1919}
+.dark #sidebar [aria-current="page"]{background-color:rgba(246,246,248,.09)!important;color:#f6f6f8!important}
+.dark #sidebar [aria-current="page"] *{color:inherit!important}
+
+/* Payment brands retain their source colours in both appearances. */
+html img[src*="/doc-icons/odemeler--"],html img[src*="/images/payments/"]{filter:none!important;opacity:1!important}
+
+/* Keep the Zonely symbol blue while the wordmark follows the current appearance. */
+:root {
+  --zn-doc-brand-blue: #0674fe;
+  --zn-doc-glow: rgb(6 116 254 / 0.13);
+}
+.dark {
+  --zn-doc-glow: rgb(6 116 254 / 0.21);
+}
+
+@supports (mask-image: linear-gradient(black, black)) or (-webkit-mask-image: linear-gradient(black, black)) {
+  a:has(> img.nav-logo[src*="/images/zonely-wordmark.png"]) {
+    position: relative;
+  }
+
+  img.nav-logo[src*="/images/zonely-wordmark.png"] {
+    clip-path: inset(0 0 0 33%);
+  }
+
+  a:has(> img.nav-logo[src*="/images/zonely-wordmark.png"])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--zn-doc-brand-blue);
+    -webkit-mask: url("/images/zonely-wordmark.png") left center / contain no-repeat;
+    mask: url("/images/zonely-wordmark.png") left center / contain no-repeat;
+    clip-path: inset(0 67% 0 0);
+    pointer-events: none;
+  }
+}
+
+#body-content > span.pointer-events-none[style*="radial-gradient"] {
+  background-image: radial-gradient(49.63% 57.02% at 58.99% -7.2%, var(--zn-doc-glow) 39.4%, transparent 100%) !important;
+}

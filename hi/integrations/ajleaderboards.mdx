@@ -1,0 +1,100 @@
+---
+title: "AjLeaderboard"
+description: "Minecraft ajLeaderboard डेटाबेस कनेक्ट; मौसम रैंकिंग और वैकल्पिक मौसम टिकट को कॉन्फ़िगर करें।"
+icon: "/images/doc-icons/baglantilar--ajleaderboards.svg"
+---
+
+ajLeaderboard एक रैंकिंग प्लगइन है जो अपने Minecraft सर्वर पर प्लेसहोल्डरAPI डेटा (माप, संतुलन, द्वीप स्तर या विशेष घटना बिंदु) एकत्र करता है और MySQL डेटाबेस पर बचाता है।
+
+यह गाइड कैसे कनेक्ट करने के लिए ajLeaderboard डेटाबेस को Zonely पैनल, कैसे लाइव सीजन रैंकिंग और वैकल्पिक बनाने के लिए **मौसम टिकट** आप इसे प्रगति के लिए कैसे परिवर्तित कर सकते हैं।
+
+## स्थापित करें और रैंकिंग जोड़ें
+
+आपका सर्वर [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) और [AjLeaderboard](https://www.spigotmc.org/resources/ajleaderboards.85548/) इंस्टाल प्लगइन्स।
+
+उस ऐपेटाइज़र को सेट करें जिसमें रैंकिंग शामिल है और गेम या सर्वर कंसोल से रैंकिंग जोड़ती है:
+
+<div className="zn-developer-code">
+
+```bash title="सर्वर कंसोल"
+# Oyuncu öldürme sıralaması ekleme örnegali:
+ajlb add kills %statistic_player_kills%
+
+# Bakiye veya özel puan sıralaması ekleme örnegali:
+ajlb add points %playerpoints_points%
+```
+
+</div>
+
+रैंकिंग जोड़ने के बाद, प्लगइन डेटा एकत्र करना शुरू कर देता है।
+
+## MySQL सेटिंग्स को कॉन्फ़िगर करें
+
+वेब पैनल की रैंकिंग पढ़ने के लिए, ajLeaderboard को डेटा को MySQL पर सहेजना चाहिए। सर्वर को बंद करें और **plug-in/milkerboards/config.yml** फाइल को खोलें।
+
+Zonely पैनल **सेटिंग्स → डेटाबेस** अनुभाग से अपनी डेटाबेस लिंक जानकारी लेने के द्वारा कॉन्फ़िगरेशन अद्यतन:
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/ajLeaderboards/config.yml"
+mysql:
+  enabled: true
+  host: 'DATABASE_HOST'
+  port: 3306
+  database: 'DATABASE_NAME'
+  username: 'DATABASE_USER'
+  password: 'DATABASE_PASSWORD'
+  table_prefix: 'ajlb_'
+  update_interval: 60
+```
+
+</div>
+
+**table_prefix**to तालिकाओं को नहीं मिला `ajlb_` निर्धारित के रूप में निर्धारित किया गया है। **update_interval** निर्धारित करता है कि डेटा का कितने सेकंड को डेटाबेस में स्थानांतरित किया जाएगा (अनुरोधित: 60 सेकंड)। फ़ाइल को सहेजें और सर्वर को पुनः आरंभ करें।
+
+## मौसम डेटा लिंक सेट करें
+
+प्रबंधन पैनल **विभिन्न → मौसम** भाग को खुला। नए सत्र **मौसम जोड़ें** बटन दबाकर या वर्तमान सत्र को संपादित करने के लिए।
+
+**डेटा कनेक्शन** मैच ajLeaderboards MySQL तालिका और टैब पर आवश्यक कॉलम:
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/s02-veri-baglantisi-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDItdmVyaS1iYWdsYW50aXNpLWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvczAyLXZlcmktYmFnbGFudGlzaS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNeVNRTCDgpKTgpL7gpLLgpL/gpJXgpL4sIOCkieCkquCkr+Cli+Ckl+CkleCksOCljeCkpOCkviDgpJTgpLAg4KSw4KWI4KSC4KSV4KS/4KSC4KSXIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjg3NywiaGVpZ2h0Ijo0OTcsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjgyOSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDU2MTAwMzQyMDc1MjU2NiwieSI6MC4zNzAyMjEzMjc5Njc4MDY4LCJ4MiI6MC45NTQzODk5NjU3OTI0NzQ0LCJ5MiI6MC41MjUxNTA5MDU0MzI1OTU2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2NjkzMjcyNTE5OTU0MzksInkiOjAuMzcwMjIxMzI3OTY3ODA2OCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDMxOTI3MDIzOTQ1MjY3OTYsInkiOjAuNTczNDQwNjQzODYzMTc5MSwieDIiOjAuOTY4MDcyOTc2MDU0NzMyMSwieTIiOjAuNzI4MzcwMjIxMzI3OTY3OCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45ODA2MTU3MzU0NjE4MDE2LCJ5IjowLjU3MzQ0MDY0Mzg2MzE3OTEsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L3MwMi12ZXJpLWJhZ2xhbnRpc2kucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDItdmVyaS1iYWdsYW50aXNpLWhpLnBuZyJ9fQ== */}
+<img src="/images/panel/participation-seasons-guide-20261025/s02-veri-baglantisi-hi.png" alt="MySQL Table, User and ranking" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. MySQL तालिका">AjLeaderboards. द्वारा बनाई गई रैंकिंग तालिका का चयन करें</Card>
+  <Card title="2. उपयोगकर्ता और रैंकिंग">Match उपयोगकर्ता नाम कॉलम और रैंकिंग स्कोर.</Card>
+</CardGroup>
+
+| Panel Area | Their |
+| --- | --- |
+| MySQL तालिका | ajLeaderboards table (eg `ajlb_data` or `ajlb_kills`). |
+| User Name Column | Column holding player’s name (`player` or `player_name`). |
+| Rank Column | Numerical score column (which determines ranking)`value` or `score`). |
+| इतिहास स्तंभ | If the plugin keeps instant total `Kullanılmasın` Select. |
+
+सुनिश्चित करें कि उपयोगकर्ता नाम साइट पर उपयोगकर्ता खातों से मेल खाते हैं।
+
+## वैकल्पिक: मौसम टिकट विन्यास
+
+सीजन टिकट (सीज़न पास) एक वैकल्पिक विशेषता है कि खिलाड़ी अज्लियाडरबोर्ड के माध्यम से अर्जित अंकों के साथ स्तर छोड़ सकते हैं और पुरस्कार प्राप्त कर सकते हैं। यदि आप केवल रैंकिंग सूची दिखाना चाहते हैं, तो आप इस कदम को छोड़ सकते हैं।
+
+सीजन टिकट सक्रिय करने के लिए:
+
+1. सीजन संपादन स्क्रीन **मौसम टिकट** टैब खोलें।
+2. **मौसम टिकट सक्रिय करें** विकल्प को ओपन करें।
+3. **प्रगति सांख्यिकी** उस रैंकिंग कॉलम का चयन करें जिसे आप ajLeaderboard से लिंक करते हैं।
+4. **स्तर जोड़ें** स्कोर लक्ष्य (जैसे 50, 100, 250 अंक) और पुरस्कार (क्रेडिट, केस स्विच या सर्वर डिलीवरी कमांड) की पहचान करता है।
+
+खिलाड़ी पॉइंट बढ़ाते हैं क्योंकि वे Minecraft पर AjLeaderboard के बाद किए गए कार्यों को करते हैं, साइट पर सीजन टिकट बार उनके पास होने वाले इनामों के उपयोगकर्ता प्रोफ़ाइल से प्राप्त कर सकते हैं।
+
+## नियंत्रण और समस्या निवारण
+
+- **अंक अद्यतन नहीं कर रहे हैं:** `config.yml` के अंदर `update_interval` चेक समय और MySQL कनेक्शन स्थिति। प्लगइन डेटाबेस को लिखने के लिए अधिकृत होना चाहिए।
+- **उपयोगकर्ता नहीं मिला।** यदि सर्वर पर AuthMe या nLogin का उपयोग करते हैं, तो खेल के नाम और वेबसाइट के खाते का नाम मिलाएँ।
+- **सॉर्ट खाली लगता है:** `ajlb_` चेक करें कि क्या टेबल पर डेटा है; जब तक वे सर्वर में प्रवेश करते हैं और आंकड़े बनाते हैं तब तक खिलाड़ी खाली टेबल प्राप्त कर सकते हैं।
+
+[मौसम गाइड](/hi/guides/seasons) · [मौसम टिकट सेटिंग्स](/hi/guides/season-tickets) · [डेटाबेस प्रबंधन](/hi/guides/database) · [कनेक्शन और उपकरण](/hi/integrations/overview)

@@ -1,0 +1,57 @@
+---
+title: "WAF en Laden Screen (Preloader)"
+description: "De regel van niet te sluiten het laadscherm op de site, problemen ervaren bij privé Zonely WAF browser verificatie en sluiten."
+icon: "/images/doc-icons/ui-shield-half.svg"
+---
+
+Zonely is geïnstalleerd bij de eerste opening van uw site (voorlader/dom scherm), het is geen gewone visuele animatie of esthetische standby effect. Dit scherm, **Privé Zonely WAF (Web Application Firewall)** De motor is een kritische beveiligingsschild dat de achtergrond milliseconden browser verificatie (browser uitdaging) en Layer 7 bot bescherming draait.
+
+<Warning>
+  **Nauwkeurige veiligheidsregel:** Van het beheerpaneel, thema-editor of aangepaste CSS/JS-codes (`display: none`load scherm met septic blokkeren etc. **mag niet strikt worden gesloten**. Het sluiten van dit scherm leidt tot het vergrendelen van uw site en het blokkeren van legitieme bezoekers.
+</Warning>
+
+---
+
+## Wat doet het laden scherm op de achtergrond?
+
+De volgende processen worden op de achtergrond genomen wanneer de bezoeker uw site binnenkomt:
+
+1. **Verificatie van de browser (JavaScript Challenge):** Als de bezoeker een echte mens/ziener of een automatische aanvalbot, schraper of SQL Injectiebrowser is, scant hij in 0,2 tot 0,5 seconden.
+2. **Productie van sessions switches:** Een speciale gecodeerde CSRF en WAF sessie token (token) wordt toegewezen aan de sessie van de bezoeker.
+3. **De levering van paginabeveiliging:** Verificatie is succesvol, het moment wordt geladen op het scherm zelf verdwijnt en de bezoeker direct inlogt op de site.
+
+---
+
+## Wat gebeurt er als het geüploade scherm gesloten is?
+
+Wanneer het laadscherm wordt verborgen met speciale CSS of uitgeschakeld, ontstaan deze kritieke problemen in het systeem:
+
+<AccordionGroup>
+  <Accordion title="1. 403 Verboden en oneindige toevoegcyclus (uitdaging lus)" defaultOpen>
+    * **Probleem:** WAF browser verificatie probeert pagina DOM te openen zonder voltooiing.
+    * **Conclusie:** De beveiligingsmotor detecteert het verzoek van de binnenkomende als niet beïnvloed verdacht bootverkeer. Bezoekers `HTTP 403 Forbidden` fout wordt gegeven of de pagina komt eindeloos loop door voortdurend opnieuw te laden.
+  </Accordion>
+
+  <Accordion title="2. Token Verlies op Store aankopen en invoerformulieren" defaultOpen>
+    * **Probleem:** Logs en CSRF beveiligingstekens die tijdens het laden moeten worden geproduceerd, kunnen niet worden geproduceerd.
+    * **Conclusie:** Wanneer gebruikers producten ontvangen uit de winkel, het saldo uploaden of het registratie-/invoerformulier invullen *"Beveiligingscontrole mislukt"* of *"Vereist verzoek"* fout; betaling en orderstroom worden onderbroken.
+  </Accordion>
+
+  <Accordion title="3. Definiviteit tegen laag 7 aanvallen en Bot Blitz" defaultOpen>
+    * **Probleem:** Elke ruwe aanvraag van de server wordt rechtstreeks naar de database gestuurd en PHP kern als botfilter wordt overgeslagen.
+    * **Conclusie:** Uw server is volledig kwetsbaar voor HTTP overstroming, brute-force account trials en geautomatiseerde spam bots; vertraagt of crasht van site over-source verbruik.
+  </Accordion>
+
+  <Accordion title="4. Witte pagina en thema-interface Klemmen">
+    * **Probleem:** De stijl en script activa van het thema zijn gestructureerd om te werken synchroniseren met security verificatie.
+    * **Conclusie:** Wanneer het scherm wordt gedwongen, de browser cache is haakwerk met WAF; een blanco wit scherm (Witte Scherm) kan worden gezien tegen bezoekers.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Nauwkeurig gebruik en oplossing
+
+* **Als weergave neerzetten:** Zonely WAF is geladen scherm wordt voltooid zodra een van de tientallen seconden voor legitieme gebruikers en heeft geen negatieve invloed op de gebruikerservaring.
+* **Aangepaste CSS toevoegen:** Managementpaneel -> Themainstellingen -> Aangepast CSS veld `.preloader { display: none; }` of niet toevoegen zoals verbergen codes. Als u deze codes niet onmiddellijk hebt toegevoegd verwijderen.
+* **Cache-opruiming:** Van toetsenbord naar uw gebruikers die in sieraden leven op het laadscherm `Ctrl + F5` (Voor Mac `Cmd + Shift + R`) Aanbevelen browser cache reiniging.

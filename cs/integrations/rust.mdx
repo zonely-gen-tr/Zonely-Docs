@@ -1,0 +1,51 @@
+---
+title: "ZonelyCoreRust"
+description: "Připojte Rust skript s adresou stránky, API klíčem a symbolem serveru."
+icon: "/images/doc-icons/baglantilar--rust.svg"
+---
+
+ZonelyCoreRust provádí příkazy obchodu na serveru Rust, který je tahá z webu. Každý herní server vlastní **Token serveru** oddělené hodnotou.
+
+## Nainstalujte plugin
+
+[ZonelyCoreRust.cs](https://github.com/zonely-gen-tr/ZonelyCoreRust) soubor uMod / Oxide na vašem serveru **Pipe/plugins/** Dejte ho do složky. První nahrávání **oxy/config/ZonelyCoreRust.json** se skládá z.
+
+## Match site and switch
+
+<div className="zn-developer-code">
+
+```json title="ZonelyCoreRust.json · relevantní pole"
+{
+  "Website URL (e.g. https://example.com)": "https://example.com",
+  "API Key (shared with website)": "YOUR_RUST_API_KEY",
+  "Server Token (unique per Rust server)": "UNIQUE_SERVER_TOKEN"
+}
+```
+
+</div>
+
+**Webová stránka URL** Vaše stránky jsou kořenovou adresou HTTPS. **API klíč**Místo je společná hodnota s konfigurací API. **Token serveru**This je symbolem serveru Rust. Chraňte dlouhá doména názvy ve vytvořeném souboru.
+
+## Připravte desku
+
+Management panel **Skladování → Servery** otevřít část. Přidat nový server nebo upravit odpovídající záznam. **ZonelyCoreRust** Vybrat. **Token serveru** Zadejte symbol serveru na plugin. Dejte každý jeden samostatný token, pokud používáte více serverů rez.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-rust-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1ydXN0LWNzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcnVzdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUb2tlbiBzZXJ2ZXJ1IiwibG9jYWxlIjoiY3MiLCJsYXlvdXQiOnsid2lkdGgiOjc3MywiaGVpZ2h0IjozODMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjcyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNzU3MTgwMTU2NjU3OTYzNSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjkyNjAzNjIyNzE1NDA0NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjc1NzE4MDE1NjY1Nzk2MzUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXJ1c3QucG5nIiwiY3MiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1ydXN0LWNzLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-rust-cs.png" alt="Server Token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Server Token">Zadejte protihodnotu v konfiguraci serveru.</Card>
+</CardGroup>
+
+Připojte produkty na tento server. API Key je odlišný od Server Token; nezapisujte API klíč k tokenovému poli obrazu.
+
+## Follow the tail
+
+Modul, stránka **/api/zcr/pull** aplikace a registrované záznamy **/api/zcr/ack** reports. Tato cesta API musí být přístupná na straně webu. Připojení je nastaveno přímo ze serveru Rust na web.
+
+Pokud fronta není k dispozici, zkontrolujte adresu stránky, HTTPS přístup a API klíč; token match, pokud je zpracován na nesprávném serveru. Pokud příkaz nefunguje a dát očekávaný výsledek, zkontrolujte skript formátu vašeho plugin Rust.
+
+[Reálné konfigurační oblasti](https://github.com/zonely-gen-tr/ZonelyCoreRust/blob/main/ZonelyCoreRust.cs) · [Servery](/cs/guides/servers#zonelycorerust) · [Spojovací a nástrojové nástroje](/cs/integrations/overview)

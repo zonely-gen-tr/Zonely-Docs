@@ -1,0 +1,53 @@
+---
+title: "Advanced Ban"
+description: "Выберите базу штрафных санкций AdvancedBan и выберите поставщика панелей."
+icon: "/images/doc-icons/baglantilar--advancedban.svg"
+---
+
+Дополнение и сайт должны иметь доступ к одной и той же базе данных штрафов, чтобы использовать игровые штрафы, записанные с помощью AdvancedBan на панели.
+
+## Установите плагин
+
+[Источник установки AdvancedBan](https://github.com/DevLeoko/AdvancedBan) Получить файл, который подходит для вашей серверной платформы. Установить плагин и создать первую конфигурацию. Когда сервер закрыт **Plugins/AdvancedBan/config.yml** откройте файл.
+
+## Настройка настроек MySQL
+
+Панель Zonely **Настройки → База данных** открывает деталь. Получите адрес, порт, имя и информацию доступа собственной базы данных. Редактируйте соответствующую часть существующей конфигурации:
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/AdvancedBan/config.yml"
+UseMySQL: true
+MySQL:
+  IP: DATABASE_HOST
+  DB-Name: DATABASE_NAME
+  Username: DATABASE_USER
+  Password: 'DATABASE_PASSWORD'
+  Port: 3306
+```
+
+</div>
+
+**UseMySQL: правда** Открытое хранилище SQL с. **MySQL** Матч IP, порт, имя базы данных и информация доступа внизу. Сохранить файл и перезапустить игровой сервер.
+
+## Выберите поставщика в панели
+
+**Добавления → Загруженные → Конфигурация штрафа → Варианты → Редактировать** откройте путь. **Advanced Ban** Активируйте опцию. Этот экран определяет провайдера, который будет использоваться в криминальных записях.
+
+<a className="zn-doc-figure" href="/images/panel/community-guides-20261025/p01-ceza-saglayicisi-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2ktcnUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2ktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi0KHQuNGB0YLQtdC80L3Ri9C1INGC0YDQtdCx0L7QstCw0L3QuNGPIEFkdmFuY2VkQmFuLCBMaXRlQmFucyIsImxvY2FsZSI6InJ1IiwibGF5b3V0Ijp7IndpZHRoIjo1NTYsImhlaWdodCI6NDc1LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1MDgsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMTE1MTA3OTEzNjY5MDY0NzUsInkiOjAuMzQ4NDIxMDUyNjMxNTc4OTYsIngyIjowLjg4NDg5MjA4NjMzMDkzNTMsInkyIjowLjQ3MDUyNjMxNTc4OTQ3MzcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTA0Njc2MjU4OTkyODA1OCwieSI6MC4zNDg0MjEwNTI2MzE1Nzg5NiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMTE1MTA3OTEzNjY5MDY0NzUsInkiOjAuNDcwNTI2MzE1Nzg5NDczNywieDIiOjAuODg0ODkyMDg2MzMwOTM1MywieTIiOjAuNTkyNjMxNTc4OTQ3MzY4NCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MDQ2NzYyNTg5OTI4MDU4LCJ5IjowLjQ3MDUyNjMxNTc4OTQ3MzcsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjExNTEwNzkxMzY2OTA2NDc1LCJ5IjowLjU5MjYzMTU3ODk0NzM2ODQsIngyIjowLjg4NDg5MjA4NjMzMDkzNTMsInkyIjowLjcxNDczNjg0MjEwNTI2MzEsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTA0Njc2MjU4OTkyODA1OCwieSI6MC41OTI2MzE1Nzg5NDczNjg0LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2kucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2ktcnUucG5nIn19 */}
+<img src="/images/panel/community-guides-20261025/p01-ceza-saglayicisi-ru.png" alt="System, AdvancedBan, LiteBans" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Система">US ZonelyCore штрафные рекорды.</Card>
+  <Card title="2.Продвинутый залив">S Выберите штрафной магазин AdvancedBan.</Card>
+  <Card title="3. LiteBans">S Выберите штрафной магазин LiteBans.</Card>
+</CardGroup>
+
+## Смотреть штрафные рекорды
+
+**Назначение членов - штрафы** Выберите вид наказания из раздела. Поиск по имени пользователя и открытой регистрационной детали. Если регистрация не появится, проверьте, пишет ли плагин в правильную базу данных и выбран ли тот же провайдер на панели.
+
+[Конфигурация наказания](/ru/guides/addons/penalty-configuration) · [Штрафы](/ru/guides/blocked-users) · [Соединения и инструменты](/ru/integrations/overview)

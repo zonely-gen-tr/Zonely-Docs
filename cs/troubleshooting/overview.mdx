@@ -1,0 +1,97 @@
+---
+title: "Řešení problémů a často kladené otázky"
+description: "Rychlý diagnostický průvodce založený na skutečných požadavcích na podporu platformy Zonely, kategoricky založených problémových řešení a podpůrných kroků."
+icon: "/images/doc-icons/ui-life-buoy.svg"
+---
+
+Je nutné zjistit správnou složku před řešením problému, kterému čelíte na Zonely. Webové stránky běží nezávisle na doménové jméno přesměrování, herní server plugin (ZonelyCore / WebSender), databáze nebo platební metody; nemá přímý vliv na ostatní narušení v jednom.
+
+<Accordion title="Další krok zůstane vypnut.">
+
+Ověřte, že doména směřuje na správný server a instalace se otevře přes HTTPS bez přesměrování.
+
+[Automatická aktivace](/cs/getting-started/licenses) · [Instalace Zonely](/cs/getting-started/installation)
+
+</Accordion>
+
+---
+
+## Quick Diagnostic Panel
+
+Zaměřte se na příslušné pole pro zjištění zdroje problému, který se vyskytuje ve vašem systému přímo:
+
+<CardGroup cols={2}>
+  <Card title="WAF & Nahrávání obrazovky" icon="/images/doc-icons/ui-shield-half.svg" href="/cs/troubleshooting/waf-and-loading-screen-preloader">
+    WAF prohlížeč výzva ověření **nezavírat obrazovku zatížení přísně** Problémy s pravidlem a zavíráním.
+  </Card>
+  <Card title="WebSender / RCON" icon="/images/doc-icons/ui-terminal.svg" href="/cs/troubleshooting/websender-rcon-and-command-delivery-problems">
+    Pokud se příkazy nepřenášejí na herní server **TCP 8000** ovládání portu a firewall oprávnění.
+  </Card>
+  <Card title="Cloudflail & SSL" icon="/images/doc-icons/ui-earth.svg" href="/cs/troubleshooting/domain-and-dns">
+    Porovnejte záznamy DNS s cílem od poskytovatele hostingu. Ověřte, že certifikát HTTPS platí pro vaši doménu.
+  </Card>
+  <Card title="AuthMe & šifrování" icon="/images/doc-icons/ui-key-round.svg" href="/cs/troubleshooting/authme-limboauth-and-registration-problems">
+    Pro hesla vyhovění hráčům, kteří se zaregistrují z webu **SHA256** Hash a LimboAuth MySQL připojení.
+  </Card>
+  <Card title="Email & SMTP" icon="/images/doc-icons/ui-mail.svg" href="/cs/troubleshooting/email-smtp-and-discord-bot-problems">
+    Pokud aktivační e-maily nedorazí, zkontrolujte nastavení SMTP a záznamy SPF a DKIM.
+  </Card>
+</CardGroup>
+
+---
+
+## Problémy s řešením stránky podle témat
+
+Níže můžete kontaktovat podrobné pokyny, které jsou sestaveny z 800 aktuálních požadavků na podporu zákazníků a historie vstupenek:
+
+<CardGroup cols={2}>
+  <Card title="WAF a nabíjecí obrazovka" icon="/images/doc-icons/ui-shield-half.svg" href="/cs/troubleshooting/waf-and-loading-screen-preloader">
+    Soukromé ověření prohlížeče Zonely WAF (výzva), pravidlo zavření obrazovky zatížení a 403 / cyklus.
+  </Card>
+  <Card title="Název domény, DNS a Cloudflail" icon="/images/doc-icons/ui-earth.svg" href="/cs/troubleshooting/domain-and-dns">
+    Pokud se otevře jiný web nebo vznikne smyčka, zkontrolujte cíl DNS, kořenový adresář webu a přesměrování HTTPS.
+  </Card>
+  <Card title="Server Connection and Login Address" icon="/images/doc-icons/ui-server.svg" href="/cs/troubleshooting/server-connection-login-address-and-player-status-problems">
+    Game server `play/oyna` Address vázání, SRV nahrávání pro soukromé porty, počet živých hráčů (Query) a BungeeCord IP přesměrování.
+  </Card>
+  <Card title="AuthMe, LimboAuth a registrace" icon="/images/doc-icons/ui-key-round.svg" href="/cs/troubleshooting/authme-limboauth-and-registration-problems">
+    'Užijte si heslo' chyba v položce hry, `SHA256` šifrování odpovídající a vzdálená MySQL (Port 3306) oprávnění.
+  </Card>
+  <Card title="WebSender a Příkazové doručení" icon="/images/doc-icons/ui-terminal.svg" href="/cs/troubleshooting/websender-rcon-and-command-delivery-problems">
+    Připojení načasované chyby, Port 8000 přístup a zabránit příkazům, aby se ztratil, když je hráč online.
+  </Card>
+  <Card title="ZonelyCore a licence" icon="/images/doc-icons/ui-puzzle.svg" href="/cs/troubleshooting/zonelycore-plugin-and-license-problems">
+    Požadavek na server Spigot / Paper, háky na případy GUI a externí ověření licence IP adres.
+  </Card>
+  <Card title="Platební metody a Webhook" icon="/images/doc-icons/ui-credit-card.svg" href="/cs/troubleshooting/payment-methods-and-webhook-notification-problems">
+    Kontrola oznámení o platbě.
+  </Card>
+  <Card title="Design, téma a logo" icon="/images/doc-icons/ui-palette.svg" href="/cs/troubleshooting/design-theme-and-logo-problems">
+    Žádná změna loga Uploadnul, 90-100 KB omezení velikosti a `Ctrl + F5` prohlížeč catch kroky.
+  </Card>
+  <Card title="Bedrock a mobilní hráči" icon="/images/doc-icons/ui-smartphone.svg" href="/cs/troubleshooting/bedrock-floodgate-and-mobile-player-problems">
+    Uživatelské jméno regex pravidlo (pro registraci jelenů / Floodgate hráčů) `^\.?[a-zA-Z0-9_]{3,16}$`).
+  </Card>
+  <Card title="E-mail, SMTP a Discord" icon="/images/doc-icons/ui-mail.svg" href="/cs/troubleshooting/email-smtp-and-discord-bot-problems">
+    Port 587 (TLS) / 465 (SSL) separation, SPF records and Discord bot Privileged Gateway Intents configuration.
+  </Card>
+</CardGroup>
+
+---
+
+## Informace potřebují poskytnout žádost o podporu, když chcete
+
+Pokud váš problém stále pokračuje, kontaktujte prosím náš technický tým, aby vyřešil váš problém v jedné odpovědi, vyplňte prosím následující informace ve své žádosti o podporu:
+
+```text title="Šablona žádosti o podporu"
+1. Doména: play.example.com nebo example.com
+2. Problém a přesné znění chyby: zpráva na obrazovce nebo v konzoli
+3. Snímek obrazovky / protokol konzole: obrázek nebo odkaz na protokol
+4. Serverový software a verze: Paper 1.20.4, Purpur 1.21 apod.
+5. Poslední změna: DNS, aktualizace pluginu apod.
+6. Dotčená stránka nebo URL: /process/... nebo /login
+```
+
+<Note>
+  Nesdílejte své heslo, heslo databáze nebo skryté klíče API (Tajný klíč) ve vašich žádostech o podporu. Náš technický tým vás o heslo nikdy nepožádá.
+</Note>

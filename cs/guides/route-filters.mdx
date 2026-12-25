@@ -1,0 +1,72 @@
+---
+title: "Traťové filtry"
+description: "Upravit adresy stránky, chránit parametry a vytvořit vlastní přesměrování."
+icon: "/images/doc-icons/rehberler--rota-filtreleri.svg"
+---
+
+**Traťové filtry** otevřete obrazovku. Adresy používané na webu můžete změnit nebo nastavit nebo se připravit na přesměrování na jiný odkaz lokálním způsobem, který nastavíte.
+
+## Find page
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/rota-filtreleri-01-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9yb3RhLWZpbHRyZWxlcmktMDEtY3MucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9yb3RhLWZpbHRyZWxlcmktMDEtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiVHJhc2Egc2t1cGluYSwgSGxlZGF0LCBQxZlpZGF0IFRyYXNhIiwibG9jYWxlIjoiY3MiLCJsYXlvdXQiOnsid2lkdGgiOjEwNjQsImhlaWdodCI6MTI0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDE2LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjE2NjMyNDAxMzE1Nzg5NDc1LCJ5IjowLjMzODcwOTY3NzQxOTM1NDgsIngyIjowLjMzNTQ5Njk0NTQ4ODcyMTgzLCJ5MiI6MC42NjEyOTAzMjI1ODA2NDUxLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjM0NDg5NTQ0MTcyOTMyMzMsInkiOjAuMzM4NzA5Njc3NDE5MzU0OCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNTcyNDEyNDc2NTAzNzU5NCwieSI6MC4zMzA2NDUxNjEyOTAzMjI1NiwieDIiOjAuODI5MjM4MjAzMjM1MTM4NiwieTIiOjAuNjY5MzU0ODM4NzA5Njc3NCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44Mzg2MzY2OTk0NzU3NDAyLCJ5IjowLjMzMDY0NTE2MTI5MDMyMjU2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC44NDczNjI1NDY5OTI0ODEzLCJ5IjowLjM0Njc3NDE5MzU0ODM4NzEsIngyIjowLjk1NzcwNjc2NjkxNzI5MzMsInkyIjowLjY1MzIyNTgwNjQ1MTYxMjksImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY3MTA1MjYzMTU3ODk0NywieSI6MC4zNDY3NzQxOTM1NDgzODcxLCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9yb3RhLWZpbHRyZWxlcmktMDEucG5nIiwiY3MiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9yb3RhLWZpbHRyZWxlcmktMDEtY3MucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/rota-filtreleri-01-cs.png" alt="Route group, Search, Add Route" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Traťová skupina">Vyberte seznam témat nebo manažerských cest.</Card>
+  <Card title="2. Hledat">Popište seznam pomocí zapsání názvu stránky nebo trasy.</Card>
+  <Card title="3. Přidat cestu">Připravte speciální doporučení na jiný odkaz.</Card>
+</CardGroup>
+
+**Téma Trasy** stránky, **Management Routes** seznamy stránek panelu. Zadejte název nebo cestu vyhledávací stránky. **Současná cesta** první adresa, **Použitá cesta** označuje aktuální adresu.
+
+Line **Transakce → Upravit** Otevřít volbu. **Název trasy** jméno budete vědět v poli, **Nová cesta** pole `/` Typ způsob, jak začíná s. **Uložit** Po aplikaci s, zkontrolujte odkaz.
+
+## Chraňte parametry
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/rota-filtreleri-02-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9yb3RhLWZpbHRyZWxlcmktMDItY3MucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9yb3RhLWZpbHRyZWxlcmktMDItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTsOhemV2IHRyYXN5LCBub3bDoSB0cmFzYSwgaW5mb3JtYWNlIG8gcGFyYW1ldHJ1IiwibG9jYWxlIjoiY3MiLCJsYXlvdXQiOnsid2lkdGgiOjg1NCwiaGVpZ2h0Ijo1MTgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjgwNiwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNzM3NzA0OTE4MDMyNzg2OSwieSI6MC4zMDQwNTQwNTQwNTQwNTQwNiwieDIiOjAuOTI2MjI5NTA4MTk2NzIxMywieTIiOjAuMzg4OTk2MTM4OTk2MTM5LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkzNzkzOTExMDA3MDI1NzcsInkiOjAuMzA0MDU0MDU0MDU0MDU0MDYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA3Mzc3MDQ5MTgwMzI3ODY5LCJ5IjowLjUzNDc0OTAzNDc0OTAzNDgsIngyIjowLjkyNjIyOTUwODE5NjcyMTMsInkyIjowLjYxOTY5MTExOTY5MTExOTcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTM3OTM5MTEwMDcwMjU3NywieSI6MC41MzQ3NDkwMzQ3NDkwMzQ4LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNzM3NzA0OTE4MDMyNzg2OSwieSI6MC42NjQwOTI2NjQwOTI2NjQxLCJ4MiI6MC45MjYyMjk1MDgxOTY3MjEzLCJ5MiI6MC43MTA0MjQ3MTA0MjQ3MTA0LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkzNzkzOTExMDA3MDI1NzcsInkiOjAuNjY0MDkyNjY0MDkyNjY0MSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvcm90YS1maWx0cmVsZXJpLTAyLnBuZyIsImNzIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvcm90YS1maWx0cmVsZXJpLTAyLWNzLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/rota-filtreleri-02-cs.png" alt="Route Name, New Route, Parameter info" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Název trasy">Napište název, který vám bude oznámen v seznamu stránky.</Card>
+  <Card title="2. Nová trasa">Protect id nebo slimák parametru stránky na nových adresách.</Card>
+  <Card title="3. Informace o parametrech">Přečtěte si oblasti, které mají být chráněny na této stránce.</Card>
+</CardGroup>
+
+Některé adresy mají parametr pro informace o uživateli nebo produktu. Chraňte značky uvedené ve upozornění pod formulářem na nové adrese. Například:
+
+```text
+Mevcut rota: /view/profile/{id}
+Yeni rota:   /hesap/{id}
+```
+
+Totožnost uživatele v souvislosti je nahrazena odpovídajícím znaménkem. Stejně jako `slug` nebo pokud existují jiné parametry, přesuňte je ve formě uvedené ve formuláři. Samotné připravené stránky nelze ze seznamu odstranit; použitou adresu lze editovat.
+
+## Add custom redirect
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/rota-filtreleri-03-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9yb3RhLWZpbHRyZWxlcmktMDMtY3MucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9yb3RhLWZpbHRyZWxlcmktMDMtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiVHJhc2EsIFRyYXNhIE7DoXpldiwgU23Em3JvdsOhbsOtIGPDrWwiLCJsb2NhbGUiOiJjcyIsImxheW91dCI6eyJ3aWR0aCI6ODU0LCJoZWlnaHQiOjU5NywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6ODA2LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA3Mzc3MDQ5MTgwMzI3ODY5LCJ5IjowLjI2MzgxOTA5NTQ3NzM4NjksIngyIjowLjkyNjIyOTUwODE5NjcyMTMsInkyIjowLjMzNzUyMDkzODAyMzQ1MDU3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkzNzkzOTExMDA3MDI1NzcsInkiOjAuMjYzODE5MDk1NDc3Mzg2OSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDczNzcwNDkxODAzMjc4NjksInkiOjAuNDYzOTg2NTk5NjY0OTkxNiwieDIiOjAuOTI2MjI5NTA4MTk2NzIxMywieTIiOjAuNTM3Njg4NDQyMjExMDU1MywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Mzc5MzkxMTAwNzAyNTc3LCJ5IjowLjQ2Mzk4NjU5OTY2NDk5MTYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA3Mzc3MDQ5MTgwMzI3ODY5LCJ5IjowLjY2NDE1NDEwMzg1MjU5NjMsIngyIjowLjkyNjIyOTUwODE5NjcyMTMsInkyIjowLjczNzg1NTk0NjM5ODY1OTksImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTM3OTM5MTEwMDcwMjU3NywieSI6MC42NjQxNTQxMDM4NTI1OTYzLCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9yb3RhLWZpbHRyZWxlcmktMDMucG5nIiwiY3MiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9yb3RhLWZpbHRyZWxlcmktMDMtY3MucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/rota-filtreleri-03-cs.png" alt="Route, Route Name, Routing goal" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Trasa">Zadejte místní způsob, jakým návštěvník otevře na vašich stránkách.</Card>
+  <Card title="2. Název trasy">Napište název, který budete zaneseni do seznamu postoupení.</Card>
+  <Card title="3. Cíl pro směrování">Type plná HTTPS adresa pro Private Route.</Card>
+</CardGroup>
+
+**Téma Trasy** Při výběru **Přidat cestu** Zmáčkni to tlačítko. **Cesta** způsob, jak otevřít návštěvníka na vašich stránkách, **Název trasy** název a název zápisu v poli **Instrukce pro připojení** zadejte přesnou cílovou adresu v poli.
+
+Vzorek `/topluluk` Way `https://example.com/topluluk` jde do cíle. Napište si vlastní připojení **Uložit** Stiskněte tlačítko. Z odpovídajícího řádku odstranit soukromou registraci **Transakce → Smazat** Použití volby.
+
+## Použít výběr stránek v menu
+
+Menu, footer a ukládat přesměrovat **Typ stránky** Když zvolíte stránku připravenou ze seznamu, odkaz následuje po úpravě trasy stránky. Vyplňte pop-up prostor, pokud je požadována další informace, jako je uživatelské ID.
+
+Menu kroky pro [Navbar a Footer](/cs/guides/page-builder/navbar-and-footer)pro otevření obchodu [Nastavení úložiště](/cs/guides/store-settings) Jdi za průvodcem.

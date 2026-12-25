@@ -1,0 +1,56 @@
+---
+title: "Thư điện tử, SBNP và vấn đề dự phòng"
+description: "Giao hàng thư điện tử, SBN, SPF/DKIM và vai trò hoặc hỗ trợ các vấn đề liên quan đến kết nối Vùng."
+icon: "/images/doc-icons/ui-mail.svg"
+---
+
+Kiểm tra thiết lập SBS để xem tài khoản có xác thực và mật khẩu đặt lại không. Vai trò và hỗ trợ tách rời sử dụng robot trung tâm; bạn không cần phải tạo ra một robot riêng biệt hoặc nhập một vật tượng trưng cho robot.
+
+---
+
+## Nhiều người thường xuyên hỏi về các vấn đề và giải pháp
+
+<AccordionGroup>
+  <Accordion title="Không sẵn sàng kích hoạt tài khoản hoặc đặt lại thư điện tử cho người dùng">
+    SMTP và vấn đề giao hàng thường gặp trong yêu cầu hỗ trợ:
+
+    * **1. Port and Encryption (TLS/ SSL) Dispute:**
+      * **Cổng 587:** Name **TLS** hay **STARTTLS** Đã chọn.
+      * **Cổng 455:** Name **SSL** Đã chọn.
+      * Giao thức mã hóa với cổng được kết nối thời gian chờ khi khớp với nhau (`SMTP connect() failed`).
+
+    * **2. Phòng thủ SPF và DKIM DNS Mục ghi:**
+      Mặc dù email đã được gửi, SPF Việc đăng ký khu vực của bạn bị mất nếu những người nhận trực tiếp rơi vào hộp thư rác/Gerek-free hoặc hoàn toàn bị chặn bởi Gmail/ Outlook.
+      * Thêm cái này SPF ghi trong TXT Kiểu Cloudflare DNS & Quản lý:
+        ```text title="Trình ghi âm SPF TXT Ví dụ"
+        v=spf1 include:_spf.mail-provider.example ~all
+        ```
+
+    * **3 Xác định với thư thử:**
+      Zonely Bảng quản lý -> **Thiết lập thư điện tử** *" Gởi email của bạn"* Nút ở phần, xác nhận rằng máy phục vụ có thể bỏ email ra ngoài.
+  </Accordion>
+
+  <Accordion title="Mô phỏng tháo rời được kết nối đến máy phục vụ nhưng không cho vai trò hoặc bỏ mở kênh hỗ trợ">
+
+    **Sử dụng bot Zonely trung tâm**
+
+    Không tạo một ứng dụng trong Cổng Nhà phát triển Discord cho kết nối này. Không yêu cầu bạn cấu hình thẻ robot hay các mục nhập kiểu Gateway. Kiểm tra kết nối trong khu vực Dycord của bảng điều khiển khu vực.
+
+    **Kiểm tra kết nối tài khoản và máy chủ**
+
+    Hãy kiểm tra xem tài khoản và máy chủ đã kết nối đúng. Hoàn thành bất kỳ bước chọn vai trò hay xác thực nào đang chờ, sau đó thử lại.
+
+    **Kiểm tra quyền hạn của vai trò và kênh**
+
+    Nếu bạn quản lý máy chủ, hãy đặt vai trò của robot vùng trên vai trò mà nó phải được gán. Kiểm tra xem có quyền xem kênh không, gửi tin nhắn và quản lý các kênh hỗ trợ cần thiết. Không cung cấp truy cập không cần thiết cho quản trị.
+
+    **Mở yêu cầu hỗ trợ nếu vấn đề tiếp tục**
+
+    Gửi thông điệp lỗi, máy phục vụ và chi tiết kênh cần hỗ trợ. Không chia sẻ mật khẩu, không có thẻ tín dụng hay những bí mật khác.
+  </Accordion>
+
+  <Accordion title="Thông báo tháo rời Webok không hoạt động">
+    * **Trình chọn & màu URL:** Đang sao chép địa chỉ Webkok `https://discord.com/api/webhooks/...` Hãy chắc chắn địa chỉ đã hoàn tất và không còn chỗ ở đầu/end.
+    * **Quyền truy cập kênh:** Bat hay trên Discord Kênh văn bản kết nối bởi Webok `@everyone` *"Gửi tin nhắn"* và *"Hãy xác nhận rằng liên kết đã được mở (Nốt kết)* Quyền hạn.
+  </Accordion>
+</AccordionGroup>

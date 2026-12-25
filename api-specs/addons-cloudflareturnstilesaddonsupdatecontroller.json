@@ -1,0 +1,95 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Cloudflare Turnstile ayarlarını güncelle",
+    "version": "1.0",
+    "description": "Cloudflare Turnstile ayarlarını güncelle işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Addons_CloudflareTurnstilesAddonsUpdateController_POST",
+        "summary": "Cloudflare Turnstile ayarlarını güncelle",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Addons"
+              ],
+              "default": "Addons"
+            },
+            "example": "Addons"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "CloudflareTurnstilesAddonsUpdateController"
+              ],
+              "default": "CloudflareTurnstilesAddonsUpdateController"
+            },
+            "example": "CloudflareTurnstilesAddonsUpdateController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "recaptchaPublicKey": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "recaptchaPrivateKey": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Addons&container=CloudflareTurnstilesAddonsUpdateController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --form 'recaptchaPublicKey=ALAN_DEGERI' \\\n  --form 'recaptchaPrivateKey=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+---
+title: "Produkty"
+description: "GET /api/v1/products"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[Referenční příručka API v1](/cs/developers/api-v1)
+
+`GET /api/v1/products` · `GET /api/v1/products/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/products?limit=20&offset=0"
+```
+
+U seznamů předejte next_offset jako offset dalšího požadavku. Hodnota null označuje poslední stránku.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/products/1"
+```
+
+Ceny a zůstatky jsou desetinné řetězce. Cena a sklad produktu jsou uložené hodnoty bez výpočtu pokladny a variant.
+
+Před zobrazením v jiné aplikaci očistěte pole HTML.
+
+## Pole odpovědi
+
+| Pole odpovědi | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `category_id` | `integer` / `null` |
+| `name` | `string` / `null` |
+| `slug` | `string` / `null` |
+| `description_html` | `string` / `null` |
+| `type` | `string` / `null` |
+| `stored_price` | `string` / `null` |
+| `stored_discounted_price` | `string` / `null` |
+| `discount_expires_at` | `string` / `null` |
+| `stored_stock` | `integer` / `null` |
+| `image_id` | `string` / `null` |
+| `image_type` | `string` / `null` |
+| `created_at` | `string` / `null` |

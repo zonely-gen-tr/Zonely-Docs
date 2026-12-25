@@ -1,0 +1,50 @@
+---
+title: "LimboAuth"
+description: "Inleiding configuratie met Zonely accounts over Velocity."
+icon: "/images/doc-icons/baglantilar--limboauth.svg"
+---
+
+LimboAuth biedt toegang tot siteaccounts op Velocity proxy. Gebruikersnaam mapping **userslist.nick** maakt gebruik van het veld.
+
+## Installeer Velocity pakketten
+
+[Van LimboAuth installatiepagina](https://github.com/zonely-gen-tr/zonely-limboauth/blob/main/docs/KURULUM.md) Geschikt voor de Velocity versie die u gebruikt **LimboAuth** en **LimboAPI** Ontvang distributies. Twee JAR bestanden zijn Velocity **plugs/** Zet het in de map. De Java versie van Proxy moet compatibel zijn met de pakketten die u kiest.
+
+## Database verbinden
+
+Zonely-paneel **Instellingen → Database** opent het onderdeel. Krijg het adres, de poort, de naam en de toegang van uw eigen database. De eerste vorm **plug-ins/limboauth/config.yml** Bewerk de bestaande database sectie in het bestand.
+
+<div className="zn-developer-code">
+
+```yaml title="LimboAuth · database sectie"
+database:
+  storage-type: MYSQL
+  hostname: 'db.example.com:3306'
+  user: 'zonely_game'
+  password: 'DATABASE_PASSWORD'
+  database: 'zonely'
+```
+
+</div>
+
+**hostname** De waarde omvat het adres en de poort samen. Accountnaam **nick**, wachtwoord **password** gelezen uit kolom. Gebruikt voor AuthMe **subname** De kaart niet naar deze link dragen.
+
+## Accountopties bewerken
+
+<div className="zn-developer-code">
+
+```yaml title="Relevante belangrijkste opties"
+main:
+  protect-website-accounts: true
+  password-change-check-millis: 5000
+```
+
+</div>
+
+**bescherm-website-accounts**manages om siteaccounts te beschermen tegen het uit het spel worden verwijderd. **wachtwoord-verandering-check-millis**Het reflectiebereik van wachtwoordverandering om sessie te openen. Bescherm uw bestaande wachtwoordformaat; bcrypt en oude AuthMe SHA records worden uitgelegd in de add-on documenten.
+
+## Kijk in de lobby
+
+Velocity **snelheid.toml** Identificeer uw eigen lobbyserver in het bestand. Na het herstarten van proxy, controleer de installatie van de plugin en de SQL-link. Controleer proxyserveradressen als de login niet succesvol is.
+
+[Officiële installatie](https://github.com/zonely-gen-tr/zonely-limboauth) · [AuthMe](/nl/integrations/authme) · [Verbindingen en gereedschappen](/nl/integrations/overview)

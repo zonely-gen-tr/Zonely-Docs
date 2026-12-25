@@ -1,0 +1,207 @@
+---
+title: "Tebex Store"
+description: "Preinstalarea Tebex Store: deschiderea proiectului, selectarea platformei offline, switch-uri API, webhook și crearea pachetelor."
+sidebarTitle: "Tebex Store"
+icon: "/images/doc-icons/odemeler--tebex-store.png"
+---
+
+<img src="/images/doc-icons/odemeler--tebex-store.png" alt="Tebex Store logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Această pagină explică pașii necesari pentru a vinde credit prin intermediul Tebex Magazin într-un mod simplu. Modulul Tebex Magazin conectează vânzările de produse și de echilibru direct la infrastructura Tebex prin înlocuirea ecranului local de încărcare de credit de pe site-ul dumneavoastră.
+
+<Note>
+**Important:** Când modulul Tebex Magazinul este activat, pachetele clasice de credit de pe panoul de management rămân dezactivate și înlocuiesc Magazinul Tebex. Produsele de credit sunt acum gestionate din pachete de pe partea Tebex, nu din pachetele locale.
+</Note>
+
+## Cum să calculezi creditul?
+
+Cantitatea de credit a sistemului nostru **Numărul de pachete** ia:
+
+* **100 Credite** Pachet = **100 credite**
+* **250 Credite**, **500 Credite** Suma creditului în numele pachetelor trebuie indicată în mod clar.
+* Dacă nu există nici un număr de nume pachet, prețul de vânzare al produsului poate fi utilizat ca rezervă. Cea mai bună modalitate de garantare este de a scrie un număr clar pe numele pachetului.
+
+---
+
+## 1. Activați modulul Tebex Magazin în Zonely
+
+Din partea comisiei de gestionare:
+**Settings → Addons → Puzzle Store**
+
+Activați modulul Tebex Stocare și treceți la ecranul setărilor.
+
+---
+
+## 2. Creați proiecte pe Tebex.io
+
+1. [Panou de Creator Tebex](https://creator.tebex.io)Login to ' și login la ' **Creează un proiect** Start (Proiect nou)
+2. **Denumire proiect** Tastați numele serverului în domeniu.
+3. **Moneda** moneda implicită din domeniu (de exemplu, Selectați USD.
+4. **Proiectul dumneavoastră** Din **Joc un server de jocuri** Verificați opțiunea.
+5. Continuați prin confirmarea contractului de utilizator.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-01-create-project-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAxLWNyZWF0ZS1wcm9qZWN0LXJvLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMS1jcmVhdGUtcHJvamVjdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJOdW1lbGUgcHJvaWVjdHVsdWksIG1vbmVkYSwgcHJvaWVjdHVsIGR2cy4gKE9wZXJleiB1biBzZXJ2ZXIgZGUgam9jKSIsImxvY2FsZSI6InJvIiwibGF5b3V0Ijp7IndpZHRoIjo4NjgsImhlaWdodCI6ODYzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo4MjAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMTI0NDIzOTYzMTMzNjQwNTYsInkiOjAuMjg3MzY5NjQwNzg3OTQ5LCJ4MiI6MC44NzU1NzYwMzY4NjYzNTk0LCJ5MiI6MC4zMzYwMzcwNzk5NTM2NTAwNiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44ODcwOTY3NzQxOTM1NDg0LCJ5IjowLjI4NzM2OTY0MDc4Nzk0OSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMTI0NDIzOTYzMTMzNjQwNTYsInkiOjAuNDUxOTExOTM1MTEwMDgxMSwieDIiOjAuODc1NTc2MDM2ODY2MzU5NCwieTIiOjAuNTAyODk2ODcxMzc4OTEwOCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44ODcwOTY3NzQxOTM1NDg0LCJ5IjowLjQ1MTkxMTkzNTExMDA4MTEsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjEyNTU3NjAzNjg2NjM1OTQ2LCJ5IjowLjU5MzI3OTI1ODQwMDkyNywieDIiOjAuNDMwODc1NTc2MDM2ODY2NCwieTIiOjAuNjY3NDM5MTY1NzAxMDQyOSwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC40NDIzOTYzMTMzNjQwNTUzLCJ5IjowLjU5MzI3OTI1ODQwMDkyNywidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMS1jcmVhdGUtcHJvamVjdC5wbmciLCJybyI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDEtY3JlYXRlLXByb2plY3Qtcm8ucG5nIn19 */}
+<img src="/images/panel/tebex-store-20261028/tebex-01-create-project-ro.png" alt="Project Name, Currency, Your Project (I operate a game server)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={3}>
+  <Card title="1. Numele proiectului">Type numele serverului.</Card>
+  <Card title="2. Moneda">Selectați reporterul și moneda de vânzare.</Card>
+  <Card title="3. Proiectul dumneavoastră">Verificați opțiunea "Operez un server de jocuri."</Card>
+</CardGroup>
+
+---
+
+## 3. Game and Platform Selection (Optional: Offline Mode)
+
+Din lista de jocuri **Minecraft**Select ."
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-02-server-selection-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAyLXNlcnZlci1zZWxlY3Rpb24tcm8ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAyLXNlcnZlci1zZWxlY3Rpb24tc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU2VsZWPFo2llIE1pbmVjcmFmdCIsImxvY2FsZSI6InJvIiwibGF5b3V0Ijp7IndpZHRoIjo4MzMsImhlaWdodCI6ODQwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo3ODUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMjYxNzA0NjgxODcyNzQ5MSwieSI6MC4xODgwOTUyMzgwOTUyMzgxLCJ4MiI6MC40MzIxNzI4NjkxNDc2NTkwNywieTIiOjAuMzcxNDI4NTcxNDI4NTcxNDQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNDQ0MTc3NjcxMDY4NDI3MzcsInkiOjAuMTg4MDk1MjM4MDk1MjM4MSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMi1zZXJ2ZXItc2VsZWN0aW9uLnBuZyIsInJvIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMi1zZXJ2ZXItc2VsZWN0aW9uLXJvLnBuZyJ9fQ== */}
+<img src="/images/panel/tebex-store-20261028/tebex-02-server-selection-ro.png" alt="Minecraft Selection" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Selecţia minecraft">Click pe caseta Minecraft din lista serverelor de joc.</Card>
+</CardGroup>
+
+### Selecţia platformei: Minecraft Offline
+
+<Warning>
+**Pas critic:** Necesar pe ecranul platformei serverului **Minecraft** trebuie selectat!
+Dacă este selectat standardul "Minecraft: Java Edition," numele de utilizator al Tebex încearcă să verifice numele de utilizator prin intermediul copiei originale achiziționate în Mojang/Microsoft. Dacă jucătorii nu au nicio obligație de cont premium sau se înregistrează pe site cu un nume diferit în joc, Tebex nu va verifica numele de utilizator și plata va fi eșuată.
+**Minecraft** Verificarea copiei originale este eliminată la selectarea; toate tipurile de nume de utilizator și de intrări de platforme încrucișate (Bedrock/Geyser) sunt considerate fără probleme.
+</Warning>
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-03-minecraft-offline-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAzLW1pbmVjcmFmdC1vZmZsaW5lLXJvLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMy1taW5lY3JhZnQtb2ZmbGluZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNaW5lY3JhZnQgUGxhdGZvcm1hIG9mZmxpbmUsIENvbnRpbnVhyJtpIGJ1dG9udWwiLCJsb2NhbGUiOiJybyIsImxheW91dCI6eyJ3aWR0aCI6OTAzLCJoZWlnaHQiOjcwNCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6ODU1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjQ5MTY5NDM1MjE1OTQ2ODQ0LCJ5IjowLjQzMTgxODE4MTgxODE4MTgsIngyIjowLjY2NjY2NjY2NjY2NjY2NjYsInkyIjowLjY3NjEzNjM2MzYzNjM2MzYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNjc3NzQwODYzNzg3Mzc1NCwieSI6MC40MzE4MTgxODE4MTgxODE4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC44MTA2MzEyMjkyMzU4ODA0LCJ5IjowLjg1OTM3NSwieDIiOjAuOTEyNTEzODQyNzQ2NDAwOSwieTIiOjAuOTA2MjUsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTIzNTg4MDM5ODY3MTA5NywieSI6MC44NTkzNzUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDMtbWluZWNyYWZ0LW9mZmxpbmUucG5nIiwicm8iOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAzLW1pbmVjcmFmdC1vZmZsaW5lLXJvLnBuZyJ9fQ== */}
+<img src="/images/panel/tebex-store-20261028/tebex-03-minecraft-offline-ro.png" alt="Minecraft Offline Platform, Continue Button" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Platforma offline Minecraft 1.">Check Minecraft Opţiune offline din lista de platforme.</Card>
+  <Card title="2. Continuați butonul">Click Continue buton pentru a confirma selecția și trece la pasul următor.</Card>
+</CardGroup>
+
+---
+
+## 4. Public Token, Secret Key and Webhook URL
+
+Tebex Creator Panou din meniul din stânga **Integrații** Deschide fila.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-04-integrations-menu-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA0LWludGVncmF0aW9ucy1tZW51LXJvLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNC1pbnRlZ3JhdGlvbnMtbWVudS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBUEkgS2V5cyBNZW5pdSwgV2ViaG9va3MgTWVudSIsImxvY2FsZSI6InJvIiwibGF5b3V0Ijp7IndpZHRoIjozNDQsImhlaWdodCI6MzU3LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyOTYsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMTEwNDY1MTE2Mjc5MDY5NzcsInkiOjAuNDc2MTkwNDc2MTkwNDc2MTYsIngyIjowLjg4OTUzNDg4MzcyMDkzMDMsInkyIjowLjU3NzAzMDgxMjMyNDkyOTksImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTE4NjA0NjUxMTYyNzkwNywieSI6MC40NzYxOTA0NzYxOTA0NzYxNiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMTEwNDY1MTE2Mjc5MDY5NzcsInkiOjAuNTk2NjM4NjU1NDYyMTg0OSwieDIiOjAuODg5NTM0ODgzNzIwOTMwMywieTIiOjAuNjk3NDc4OTkxNTk2NjM4NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MTg2MDQ2NTExNjI3OTA3LCJ5IjowLjU5NjYzODY1NTQ2MjE4NDksInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDQtaW50ZWdyYXRpb25zLW1lbnUucG5nIiwicm8iOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA0LWludGVncmF0aW9ucy1tZW51LXJvLnBuZyJ9fQ== */}
+<img src="/images/panel/tebex-store-20261028/tebex-04-integrations-menu-ro.png" alt="API Keys Menu, Webhooks Menu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Meniul API Keys">OPEN API comutatoare secțiune.</Card>
+  <Card title="2. Meniul Webhooks">Manage puncte de notificare ordine.</Card>
+</CardGroup>
+
+### Copy API taste
+
+1. **Integrari → Chei API** Introduceți secțiunea.
+2. **Token public** copie valoare și copiați valoarea în Zonely panou de management **Token public** Lipește-l în domeniu.
+3. Dacă nu există nici o cheie în Câmpul Cheie Private **Societatea** Genera o cheie nouă prin apăsarea butonului și în Zonely **Cheie secretă TEBEX** Lipește-l în domeniu.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-05-api-keys-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA1LWFwaS1rZXlzLXJvLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNS1hcGkta2V5cy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJQcm9kdWPFo2lhIHByaXZhdMSDIGRlIGNoZWkgKEdlbmVyYXRlKSwgdmFsb2FyZWEgamV0b2FuZWxvciBwdWJsaWNlIiwibG9jYWxlIjoicm8iLCJsYXlvdXQiOnsid2lkdGgiOjEwNzIsImhlaWdodCI6NDg1LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDI0LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjgzMzk1NTIyMzg4MDU5NzEsInkiOjAuNDM3MTEzNDAyMDYxODU1NjcsIngyIjowLjg5NzM4ODA1OTcwMTQ5MjUsInkyIjowLjQ5NDg0NTM2MDgyNDc0MjMsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTA2NzE2NDE3OTEwNDQ3OCwieSI6MC40MzcxMTM0MDIwNjE4NTU2NywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNjA1NDEwNDQ3NzYxMTk0LCJ5IjowLjY0MzI5ODk2OTA3MjE2NSwieDIiOjAuOTQxMjMxMzQzMjgzNTgyLCJ5MiI6MC43MjE2NDk0ODQ1MzYwODI1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1MDU1OTcwMTQ5MjUzNzMsInkiOjAuNjQzMjk4OTY5MDcyMTY1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA1LWFwaS1rZXlzLnBuZyIsInJvIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNS1hcGkta2V5cy1yby5wbmcifX0= */}
+<img src="/images/panel/tebex-store-20261028/tebex-05-api-keys-ro.png" alt="Private Key Production (Generate), Public Token Value" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Producţie privată cheie (Generat)">Generează o nouă cheie făcând clic pe butonul Generează și introduce Zonely TEBEX Câmpul Secret Key.</Card>
+  <Card title="2. Valoarea jetoanelor publice">Copy valoarea jetonului public și lipi-l în Zonely câmp public jeton.</Card>
+</CardGroup>
+
+### Webhook URL definiție
+
+1. În panoul de midx **Integrari → Cârlige web → Puncte finale → Adăugați punctul final** Faceți clic pe buton.
+2. Selectaţi toate evenimentele.
+3. **Punct final URL** Tip următoarea adresă de notificare în secțiunea:
+
+```
+https://siteniz.com/process/tebex_store
+```
+
+4. Înregistrați-vă. Introduceți secțiunea webhook pentru a verifica potrivirea de integrare este corectă.
+
+> [!WARNING]
+> **Important:** Webhook nu are o notificare de comandă fără a verifica. Tebex confirmă răspunsul site-ului dumneavoastră de .
+
+---
+
+## 5. Creați pachet de credit
+
+1. În panoul de midx **Ambalaje** Introduceți secțiunea.
+2. **Adaugă nou → Pachet** Faceți clic pe opțiunea.
+3. Tastaţi numele pachetului cu cantitatea de credit:
+   * `100 Kredi`
+   * `250 Kredi`
+   * `500 Kredi`
+4. Completați prețul, descrierea, categoria și informațiile vizuale.
+5. **Creează o** Salvați cu.
+
+> [!TIP]
+> Trebuie să scrieţi suma creditului într-un număr clar pe numele pachetului (`100 Kredi`). Sistemul citeşte automat acest număr şi îl adaugă la creditul contului de utilizator.
+
+---
+
+## 6. Dacă primiți o eroare de livrare
+
+Uneori, atunci când se creează un pachet **Acasã** poate da alertă. Această alertă arată că webhook URL pe partea de sus nu este încă verificat.
+
+Dacă primiţi un astfel de avertisment:
+1. Primul **Chei API** și **WebhookComment** Pașii complet.
+2. Salvează pachetul din nou după verificarea Webhook este de succes.
+3. Pentru pachetele de încărcare credit, nu trebuie să adăugați în-la-joc script (livrabil) pe partea Tebex; sistemul încarcă automat credit prin intermediul webhooks.
+
+---
+
+## 7. Trecere live (în direct) la vânzare și pașii de aprobare Tebex
+
+După ce ați creat proiectul, o notificare de alertă la bord este situată în partea de sus a panoului de management:
+
+![Tebex Onboarding Notice](/images/panel/tebex-store-20261028/tebex-06-onboarding-banner-ro.png)
+
+> **Continuaţi la bord:** *Puteți utiliza doar metodele de plată, deoarece proiectul dumneavoastră este configurat și aprobat de echipa noastră Content and Safety.*
+> Numai metodele de testare sunt active până când magazinul dumneavoastră este examinat şi aprobat de echipa Tebex Content şi Safety. Pentru a obţine plăţi reale ale jucătorilor (pentru a merge în modul live) paşii **Înainte de a trăi** trebuie completaţi.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-07-before-you-can-go-live-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA3LWJlZm9yZS15b3UtY2FuLWdvLWxpdmUtcm8ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA3LWJlZm9yZS15b3UtY2FuLWdvLWxpdmUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQ29uZmlndXJlYXrEgyBsaXZyYXJlYSBwcm9kdXN1bHVpIChXZWJob29rIC0gQ29tcGxldGVkKSwgQ3JlZWF6xIMgdW4gcGFjaGV0IChDcmVkaSBQYWNrYWdlIC0gQ29tcGxldGVkKSwgQ29uZmlybcSDIGNvbnRhY3R1bCBjdSBjbGllbsibaWkgKFN1cG9ydCBFbWFpbCksIExpbmsgV2FsbGV0IChXYWxsZXQvQ29udCBkZSByZWN0aWZpY2FyZSksIENyZWVhesSDLcibaSBtYWdhemludWwgKE1vdW50IFNob3djYXNlKSIsImxvY2FsZSI6InJvIiwibGF5b3V0Ijp7IndpZHRoIjoxMDcyLCJoZWlnaHQiOjQ5NywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTAyNCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzkxNzkxMDQ0Nzc2MTE5NCwieSI6MC4xOTMxNTg5NTM3MjIzMzQsIngyIjowLjI1NDY2NDE3OTEwNDQ3NzY0LCJ5MiI6MC41NDEyNDc0ODQ5MDk0NTY3LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI2Mzk5MjUzNzMxMzQzMjg2LCJ5IjowLjE5MzE1ODk1MzcyMjMzNCwidGV4dCI6IjEiLCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjczMzIwODk1NTIyMzg4MSwieSI6MC4xOTMxNTg5NTM3MjIzMzQsIngyIjowLjQ4OTczODgwNTk3MDE0OTI0LCJ5MiI6MC41NDEyNDc0ODQ5MDk0NTY3LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjQ5OTA2NzE2NDE3OTEwNDQ2LCJ5IjowLjE5MzE1ODk1MzcyMjMzNCwidGV4dCI6IjIiLCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNTA4Mzk1NTIyMzg4MDU5NywieSI6MC4xOTMxNTg5NTM3MjIzMzQsIngyIjowLjcyNDgxMzQzMjgzNTgyMDksInkyIjowLjU0MTI0NzQ4NDkwOTQ1NjcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzM0MTQxNzkxMDQ0Nzc2MiwieSI6MC4xOTMxNTg5NTM3MjIzMzQsInRleHQiOiIzIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjc0MzQ3MDE0OTI1MzczMTMsInkiOjAuMTkzMTU4OTUzNzIyMzM0LCJ4MiI6MC45NTk4ODgwNTk3MDE0OTI1LCJ5MiI6MC41NDEyNDc0ODQ5MDk0NTY3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2OTIxNjQxNzkxMDQ0NzgsInkiOjAuMTkzMTU4OTUzNzIyMzM0LCJ0ZXh0IjoiNCIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzkxNzkxMDQ0Nzc2MTE5NCwieSI6MC41ODE0ODg5MzM2MDE2MDk3LCJ4MiI6MC4yNTQ2NjQxNzkxMDQ0Nzc2NCwieTIiOjAuODk3Mzg0MzA1ODM1MDEsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMjYzOTkyNTM3MzEzNDMyODYsInkiOjAuNTgxNDg4OTMzNjAxNjA5NywidGV4dCI6IjUiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNy1iZWZvcmUteW91LWNhbi1nby1saXZlLnBuZyIsInJvIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNy1iZWZvcmUteW91LWNhbi1nby1saXZlLXJvLnBuZyJ9fQ== */}
+<img src="/images/panel/tebex-store-20261028/tebex-07-before-you-can-go-live-ro.png" alt="Configure product delivery (Webhook - Completed), Create a package (Credi Package - Completed), Confirm customer support contact (Support Email), Link Wallet (Wallet/Registration Account), Create your storefront (Mount Showcase)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Configurați livrarea (completă)">
+    **Deja am făcut-o:** 4. pas în pas `https://siteniz.com/process/tebex_store` Conexiunea webhook este adăugată și ajustarea de livrare este finalizată.
+  </Card>
+  <Card title="2. Creați pachetul (complet)">
+    **Deja am făcut-o:** 5. pachete de credit compatibile cu site-ul dvs. în pas (`100 Kredi` etc.) create.
+  </Card>
+  <Card title="3. Contact de suport (Content)">
+    **Configurările de control** Faceți clic pe link-ul și verificați adresa oficială de e-mail de sprijin pe care jucătorii pot accesa la tine.
+  </Card>
+  <Card title="4. Portofelul de legătură (Waring)">
+    **Portofelul de legătură** Conectați metoda dvs. de bancar sau portofel de plată pentru a transfera veniturile dvs. de vânzări prin apăsarea butonului.
+  </Card>
+  <Card title="5. Creați un front de stocare (de)">
+    **Du-te la magazin** Start sau salvați ecranul magazinului cu.
+  </Card>
+</CardGroup>
+
+<Note>
+**Procesul de omologare:** Când completați e-mailul de suport, portofelul și pașii de afișare, proiectul dumneavoastră va fi primit la coada de confirmare a echipei Tebex Content și siguranță. Când revizuirea este aprobată, alerta modul de testare de pe partea de sus este eliminat și Tebex Magazinul începe să funcționeze ca viu (Live) direct cu plățile reale.
+</Note>
+
+Instalarea este completă. Acum puteți face vânzarea de credit cu Magazinul Tebex și asigurați-vă că comenzile sunt completate automat.
+
+[Checkout](/ro/payments/tebex-checkout) · [Prezentare generală a metodelor de plată](/ro/payments/overview) · [Ordine](/ro/guides/orders)

@@ -1,0 +1,41 @@
+---
+title: "監査書の作成"
+description: "プレイヤーベースでMinecraftチャットでトルコの監査を管理します。"
+icon: "/images/doc-icons/baglantilar--yazim-denetimi.svg"
+---
+
+ZonelySpellChecker は、プレイヤーの選択したチャットテキストをトルコ語タイピングサービスでチェックします。監査はプレーヤーベースで開かれます。最初のケースは閉鎖されます。
+
+## プラグインをインストールします。
+
+[公正な出版物から](https://github.com/zonely-gen-tr/ZonelySpellChecker/releases/latest)はJARファイルを取得します。 サーバー**plugs/**フォルダに置き、それを再起動します。 プラグインは、HTTPSを介してタイピングサービスにアクセスする必要があります。
+
+## 公開監査
+
+プレイヤーはゲームでモードを選ぶことができます:
+
+<div className="zn-developer-code">
+
+```text title="プレーヤーのコマンド"
+/spellchecker fast
+/spellchecker full
+/spellchecker status
+/spellchecker off
+```
+
+</div>
+
+**速い** のスペル、トルコ文字、ポインティング、チェックの大きい文字レイアウト。 **full**は、サービス側で言語情報制御が含まれています。 **status**は、個人的な状態を示します。 **off**は、制御を閉じます。
+
+## 編集構成
+
+**Plugins/ZonelySpellChecker/config.yml**は、タイムアウト、キャッシュ、リクエストの制限を設定します。UUIDに保存されているプレーヤーの選択**data.yml**。 管理者構成**/spellchecker reload**をリロードします。
+
+選択したメッセージは、チェックが開いている間に外部のタイピングサービスに送信されます。 サービスエラーの元のメッセージは、通常のチャットストリームで実行されます。 完全にプライベートチャットパッケージを使用してプラグインは、標準のBukkitチャットイベントをスキップできます。
+
+[コマンドと設定](https://github.com/zonely-gen-tr/ZonelySpellChecker)・[接続とツール](/ja/integrations/overview)
+
+
+<Note>
+スペルチェックはトルコ語の文章のみ対応しています。ドキュメントの表示言語を変更しても、このツールの対応言語は変わりません。
+</Note>

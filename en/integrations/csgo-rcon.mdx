@@ -1,0 +1,53 @@
+---
+title: "CS:GO RCON"
+description: "Match remote settings with server registration."
+icon: "/images/doc-icons/baglantilar--csgo-rcon.svg"
+---
+
+With CS:GO RCON connection, you can send the store commands to the console of the game server. Before the server, the remote console, then prepare the registration on the panel.
+
+## Edit the server file
+
+Stop and stop the server **CSGOServer.cfg** open the file. Use the following settings in the relevant section available:
+
+<div className="zn-developer-code">
+
+```text title="csgo/cfg/server.cfg"
+rcon_password "YOUR_LONG_UNIQUE_RCON_PASSWORD"
+```
+
+</div>
+
+CS:GO support RCON in initial settings and if necessary **-usercon** Use option. Reboot the server. Edit your hosting panel from the permanent setting panel if it recreates the file.
+
+## Add panel record
+
+Management panel **Store → Servers** open the part. Add new server or edit the corresponding record. Register your game **RCON** Select the link.
+
+| Panel area | Their |
+| --- | --- |
+| Server address | The game server address accessed from the web server. |
+| RCON Port | External TCP port of RCON service. |
+| RCON Password | rcon_password value. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-rcon-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1yY29uLWVuLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcmNvbi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTZXJ2ZXIgSVAgQWRkcmVzcywgUkNPTiBQb3J0LCBSQ09OIFBhc3N3b3JkIiwibG9jYWxlIjoiZW4iLCJsYXlvdXQiOnsid2lkdGgiOjc3MywiaGVpZ2h0IjoyNjIsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjcyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuMzE2NzkzODkzMTI5NzcwOTYsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC40NzcwOTkyMzY2NDEyMjE0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuMzE2NzkzODkzMTI5NzcwOTYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC41MjI5MDA3NjMzNTg3Nzg3LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNjgzMjA2MTA2ODcwMjI5LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNTIyOTAwNzYzMzU4Nzc4NywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjcyOTAwNzYzMzU4Nzc4NjMsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC44ODkzMTI5NzcwOTkyMzY2LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNzI5MDA3NjMzNTg3Nzg2MywidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcmNvbi5wbmciLCJlbiI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXJjb24tZW4ucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-rcon-en.png" alt="Server IP Address, RCON Port, RCON Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Server IP Address">Enter the counterness in your server configuration.</Card>
+  <Card title="2. RCON Port">Enter the counterness in your server configuration.</Card>
+  <Card title="3. RCON Password">Enter the counterness in your server configuration.</Card>
+</CardGroup>
+
+Prepare RCON TCP access with UDP port of the game connection. 27015 is a commonly used port example; enter the external port of your own server.
+
+## Connect the product to the server
+
+Select this delivery server in product registration. Type the command according to the console syntax of the game. Mode/plugins that provide player ID and command should also be correct.
+
+Check the active console password in the timeout address and TCP access; verification error. Check the command of the product if the connection is not working and delivered.
+
+[Server source](https://developer.valvesoftware.com/wiki/Source_RCON_Protocol) · [Common RCON fields](/en/guides/servers#rcon) · [Connections and tools](/en/integrations/overview)

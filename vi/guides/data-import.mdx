@@ -1,0 +1,114 @@
+---
+title: "Chuyển đổi"
+description: "Chuyển dữ liệu của bạn từ nguồn được hỗ trợ; chuẩn bị kết nối tài nguyên và chuyển hướng."
+icon: "/images/doc-icons/rehberler--veri-tasima.svg"
+---
+
+## Trước khi di chuyển nơi Mạng đã có
+
+Hỗ trợ cả nguồn lẫn đích. Kiểm tra nhập khẩu trên cơ sở dữ liệu rỗng. So sánh tài khoản, sản phẩm và thứ tự tính. Hãy kiểm tra sản phẩm, phân loại và các mối quan hệ tài khoản trong hồ sơ mẫu.
+
+Dùng hồ sơ mẫu để thử và chụp màn hình. Giữ các xuất khẩu cơ sở dữ liệu và tập tin nhập tạm thời bên ngoài thư mục công.
+
+## Lưu bản chuyển đổi và nhập thành viên
+
+Chọn một luồng công việc trên mỗi nguồn. Để di chuyển tài khoản một mình, hãy theo phần của các thành viên trong gói. Nó loại bỏ sản phẩm, yêu cầu, mật khẩu và quyền hạn. Việc truyền tín dụng bị tắt theo mặc định.
+
+Để truyền, hãy lấy kho lưu trong thư mục riêng. Hãy theo lệnh xuất khẩu và chuẩn bị cho nguồn của bạn trong hướng dẫn gói. Xem lại ảnh còn thiếu, bỏ qua hồ sơ và bản đồ sản phẩm.
+
+`zonely-migration.zip` · `README.txt` · `bundle/manifest.json`
+
+Kiểm tra đích trước. Lệnh này báo cáo kết quả mà không chèn hàng cơ sở dữ liệu và tạo một điểm kiểm tra cục bộ. Hãy lặp lại kiểm tra sau khi thay đổi bản đồ.
+
+`php zonely.php check-site`
+
+Kiểm tra bản sao lưu và đặt đích vào chế độ bảo trì. Xác nhận nguồn, đích, trước khi chạy nhập khẩu. Xem lại thiết lập phân phối và sản phẩm. Kế hoạch đặt lại mật khẩu cho tài khoản đã nhập.
+
+`php zonely.php import-site`
+
+**Thiết lập  Gỡ bỏ** từ màn hình **dữ liệu trong tài nguyên hỗ trợ** Bạn có thể chuyển sang Zonely. sự kết nối cơ sở dữ liệu hoặc truyền tập tin được dùng tùy theo kiểu nguồn. Trước khi bắt đầu, lấy dữ liệu nguồn và các dữ liệu đã có. Zonely cài đặt bản sao lưu.
+
+## Chọn nguồn và chuyển hướng #
+
+**Kiểu phần mềm** Chọn nguồn được hỗ trợ trong danh sách. Điền đầy vào máy, cổng, người dùng, mật khẩu và tên cơ sở dữ liệu trong cơ sở dữ liệu. Hãy chuẩn bị tập tin mà bạn đã chọn trong việc truyền tập tin hỗ trợ.
+
+Liên kết gốc là thông tin về cài đặt cũ cần nhận dữ liệu. Hãy kiểm tra xem nguồn gốc phải của bạn có thể truy cập được hay không.
+
+## Bắt đầu truyền
+
+Sau khi hoàn tất thông tin **Bắt đầu chuyển tiếp** Bật tùy chọn này. Hãy kiểm tra thông báo kết quả và các hồ sơ đã được truyền. Chọn tập tin hoặc điền vào mẫu không bắt đầu tự phát hiện.
+
+## hỗ trợ tài nguyên và các bước chi tiết
+
+<Accordion title="Phần mềm web hỗ trợ">
+
+## Nhập vào leadOS
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-01-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMS12aS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAxLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlR14buzIGNo4buNbiAmIHPhu61hIiwibG9jYWxlIjoidmkiLCJsYXlvdXQiOnsid2lkdGgiOjExNDgsImhlaWdodCI6NzU0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA4MzYyMzY5MzM3OTc5MDk1LCJ5IjowLjI2NjU3ODI0OTMzNjg3LCJ4MiI6MC45MTYzNzYzMDY2MjAyMDkxLCJ5MiI6MC4zMjQ5MzM2ODcwMDI2NTI1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkyNTA4NzEwODAxMzkzNzIsInkiOjAuMjY2NTc4MjQ5MzM2ODcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA2MzU4ODg1MDE3NDIxNjAzLCJ5IjowLjM4NzI2NzkwNDUwOTI4MzgzLCJ4MiI6MC45MzY0MTExNDk4MjU3ODQsInkyIjowLjc5NDQyOTcwODIyMjgxMTcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ1MTIxOTUxMjE5NTEyMSwieSI6MC4zODcyNjc5MDQ1MDkyODM4MywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaS10YXNpbWEtMDEucG5nIiwidmkiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMS12aS5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-01-vi.png" alt="Welding software, Welding connection" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. hàn phần mềm">Chọn  MOS hay Minexon; kết nối được thực hiện trên cơ sở dữ liệu của phần mềm cũ.</Card>
+  <Card title="2. hàn kết nối">Nhập tên máy, cổng, người dùng, mật khẩu và cơ sở dữ liệu.</Card>
+</CardGroup>
+
+**Kiểu phần mềm** trên chiến trường **Lãnh đạo** Chọn. Điền đầy Máy, cổng, người dùng, mật khẩu và tên cơ sở dữ liệu với thông tin liên kết của phần mềm cũ. Những cái này là liên kết mã nguồn đến dữ liệu cần nhận. Hãy kiểm tra xem máy và cổng có thể truy cập được từ máy phục vụ này.
+
+Sau khi xác minh nguồn gốc **Bắt đầu chuyển tiếp** Dùng cái nút. Đọc kết quả quay; nó không cho thấy sự chuyển đổi đã hoàn tất, chỉ có mẫu này thôi.
+
+## Nhập mã Morxon
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-02-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMi12aS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAyLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Ik1peHhvbiDEkcaw4bujYyB0cnV54buBbiIsImxvY2FsZSI6InZpIiwibGF5b3V0Ijp7IndpZHRoIjoxMTQ4LCJoZWlnaHQiOjc1NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTEwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wODM2MjM2OTMzNzk3OTA5NSwieSI6MC4yNjY1NzgyNDkzMzY4NywieDIiOjAuOTE2Mzc2MzA2NjIwMjA5MSwieTIiOjAuMzI0OTMzNjg3MDAyNjUyNSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MjUwODcxMDgwMTM5MzcyLCJ5IjowLjI2NjU3ODI0OTMzNjg3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMi5wbmciLCJ2aSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAyLXZpLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-02-vi.png" alt="Minexon transfer" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1.">Điền vào cùng khu vực kết nối cho cơ sở dữ liệu Minexon.</Card>
+</CardGroup>
+
+**M muộn** Các vùng kết nối tương tự được dùng cho việc hàn khi bạn chọn. Hãy gõ thông tin của cơ sở dữ liệu cũ; kiểm tra lại phần mềm đúng và cơ sở dữ liệu đúng đã được chọn trước khi tiến trình tiến hành.
+
+</Accordion>
+
+<Accordion title="Các tập tin tài khoản đã hỗ trợ và chuyển hướng">
+
+## Nhập khẩu AuthMe file
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-03-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMy12aS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAzLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlThuq1wIHRpbiBBdXRoTWUgbGl4aXRlLCBjaHV54buDbiB2w6BvIG5ow6AgYuG6r3QgxJHhuqd1IiwibG9jYWxlIjoidmkiLCJsYXlvdXQiOnsid2lkdGgiOjExNDgsImhlaWdodCI6NTkwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA4MzYyMzY5MzM3OTc5MDk1LCJ5IjowLjU4MzA1MDg0NzQ1NzYyNzEsIngyIjowLjkxNjM3NjMwNjYyMDIwOTEsInkyIjowLjY1NzYyNzExODY0NDA2NzgsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTI1MDg3MTA4MDEzOTM3MiwieSI6MC41ODMwNTA4NDc0NTc2MjcxLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC44MDU3NDkxMjg5MTk4NjA2LCJ5IjowLjc4ODEzNTU5MzIyMDMzOSwieDIiOjAuOTM2NDExMTQ5ODI1Nzg0LCJ5MiI6MC44NTI1NDIzNzI4ODEzNTU4LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0NTEyMTk1MTIxOTUxMjEsInkiOjAuNzg4MTM1NTkzMjIwMzM5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMy5wbmciLCJ2aSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAzLXZpLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-03-vi.png" alt="AuthMe SQLite file, In-house transfer start" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Tập tin InthMe lixite">Chọn tập tin AuthMe .db sẵn sàng; MySQL miền là gần trong chế độ này.</Card>
+  <Card title="2. Bắt đầu chuyển sang nhà">Transfer trong việc chọn tập tin là bước riêng.</Card>
+</CardGroup>
+
+**AuthMe .db (Import)** Mở ra đi. MySQL Vùng đóng và chọn tập tin. Chọn tập tin AuthM LIS; mở rộng hỗ trợ **.db, .sqlite, .sqlite3** và **.db3** đang trong hình. Đừng cài đặt SQL Có tin nhắn dự phòng trên sân này.
+
+**Chọn tập tin** Đang chuẩn bị chỉ tập tin. **Bắt đầu chuyển tiếp** Bắt đầu với cái nút và kiểm tra thông báo kết quả.
+
+## Tập tin EuthMe
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-04-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wNC12aS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTA0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlThuqFvIEF1dGhNZSAuZGIsIHRo4bq/IGjhu4cgdOG6rXAgdGluIiwibG9jYWxlIjoidmkiLCJsYXlvdXQiOnsid2lkdGgiOjEwOTgsImhlaWdodCI6NDIzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA4NzQzMTY5Mzk4OTA3MTA0LCJ5IjowLjQ3NTE3NzMwNDk2NDUzOSwieDIiOjAuOTEyNTY4MzA2MDEwOTI5LCJ5MiI6MC41NzkxOTYyMTc0OTQwODk4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkyMTY3NTc3NDEzNDc5MDUsInkiOjAuNDc1MTc3MzA0OTY0NTM5LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC43OTY5MDM0NjA4Mzc4ODcxLCJ5IjowLjcwNDQ5MTcyNTc2ODMyMTUsIngyIjowLjkzMzUxNTQ4MjY5NTgxMDUsInkyIjowLjc5NDMyNjI0MTEzNDc1MTgsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQyNjIyOTUwODE5NjcyMiwieSI6MC43MDQ0OTE3MjU3NjgzMjE1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wNC5wbmciLCJ2aSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTA0LXZpLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-04-vi.png" alt="Create AuthMe .db, File generation" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Tạo AuthMe .db">Chọn hướng của thế hệ tập tin cho InthMe từ Zonely.</Card>
+  <Card title="2. Thế hệ tập tin">Khu vực tải về mở cửa khi quá trình thành công.</Card>
+</CardGroup>
+
+**Tạo AuthMe.db (racport)** Mở và mở tùy chọn **Bắt đầu chuyển tiếp** Nhấn nút. Hãy lấy tập tin từ vùng tải về thành công trong một kết quả thành công; kiểm tra thông tin đăng ký đã được truyền.
+
+Đặt tập tin được tạo ra ở vị trí tương ứng trong cài đặt AuthMe của bạn. Để kết nối và vẽ bản đồ miền [AuthMe](/vi/integrations/authme)để sao lưu [Cơ sở dữ liệu](/vi/guides/database#yedekleme-ve-geri-yukleme) Dùng người dẫn đường.
+
+</Accordion>

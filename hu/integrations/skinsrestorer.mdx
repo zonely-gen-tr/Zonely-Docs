@@ -1,0 +1,56 @@
+---
+title: "SkinsRestorer"
+description: "Készítsünk közös MySQL üzlet és egyedi bőr a játékos nézeteit."
+icon: "/images/doc-icons/baglantilar--skinsrestorer.svg"
+---
+
+A SkinsRestorer kezeli a játékosok nézeteit. Csatlakoztassa ugyanazt a MySQL információk és táblázat előtag használata közös bőrtároló több szerveren.
+
+<Note>
+**Zonely Adatbázis-megfelelés:** SkinsRestorer adatbázis diagram specifikusan a Zonely; a rendszer a rendszerhez hozzáadott további oszlopoknak köszönhetően sokkal optimálisabb és hatékonyabb. UUID a gyufák automatikusan létrejönnek a weboldalon található regisztrált felhasználói fiókon keresztül.
+</Note>
+
+## Telepítse a platform csomagot
+
+[SkinsRestorer a posztokról](https://github.com/SkinsRestorer/SkinsRestorer/releases) Szerezd meg a csomagot, ami megfelel a saját platformodnak. JAR a papír / spigot installációban **plugs/** a mappába helyezve. Proxy hálózat [a telepítési lépések újraindítása](https://skinsrestorer.net/docs/installation) Mindkét proxy a háttérelrendezéshez.
+
+## Válassza ki a közös adatbázist
+
+Zonely panel **Beállítások → Adatbázis** nyissa meg a részt. Szerezze meg a címet, portot, nevet és hozzáférést az adatbázishoz. **Integrációs Builder → SkinsRestorer** nyissa meg a részt. **15.12.6** tároló típus konfiguráció **Adatgyűjtés.type** által kiválasztott mezőben.
+
+<div className="zn-developer-code">
+
+```yaml title="SkinsRestorer 15,6 · vonatkozó rész"
+database:
+  type: MYSQL
+  host: 'db.example.com'
+  port: 3306
+  database: 'zonely'
+  username: 'zonely_game'
+  password: 'DATABASE_PASSWORD'
+  tablePrefix: 'zonely_'
+```
+
+</div>
+
+**TablePrefit: zonely _** Egyezik az érték a közös kapcsolat. Alapján domain nevek a fájl, hogy létrehoz, ha egy másik verziót. Újraindítás és újraindítás; is hordozza a meglévő bőrfeljegyzéseket az átmenet különböző típusú tárolás.
+
+## Add egyéni megjelenés
+
+Létrehozhat egy bőrt, amely közvetlenül a saját vizuális címét, amely kínál PNG:
+
+<div className="zn-developer-code">
+
+```text title="Példa engedélyezett kiszolgálóra vagy proxy konzolra"
+sr createcustom lobi "https://siteadresin.example/skins/lobi.png" classic
+```
+
+</div>
+
+A minta címének módosítása a saját PNG kapcsolat. **/skin set lobi** a regisztrált nézet választhat. Készítse el a folyamatot a hálózati telepítés keresztül proxy, amely kezeli a bőrtároló.
+
+## Ha a megjelenés nem változik
+
+Először ellenőrizze a platform csomagját és a tárolási kapcsolatot. Hasonlítsa össze a bőr nevét, közvetlen PNG cím és közös táblázat előtag. MySQL a regisztráció az akták tárolásával változhat.
+
+[Tárolási beállítások](https://skinsrestorer.net/docs/configuration/database) · [Különleges bőr](https://skinsrestorer.net/docs/features/custom-skins) · [Kapcsolatok és eszközök](/hu/integrations/overview)

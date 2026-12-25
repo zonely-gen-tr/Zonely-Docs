@@ -1,0 +1,50 @@
+---
+title: "LimboAuth"
+description: "Bevezetés konfiguráció Zonely számlák Velocity."
+icon: "/images/doc-icons/baglantilar--limboauth.svg"
+---
+
+A LimboAuth hozzáférést biztosít a webes számlákhoz Velocity proxy-n. Felhasználónév-feltérképezés **userslist.nick** használja a mezőt.
+
+## Telepítsd a Sebességcsomagot
+
+[A LimboAuth telepítési oldaláról](https://github.com/zonely-gen-tr/zonely-limboauth/blob/main/docs/KURULUM.md) Alkalmas a Velocity verzióhoz, amit a **LimboAuth** és a **LimboAPI** Get disztribúciók. Két JAR fájl Velocity **plugs/**. A Java verziója Proxy kell kompatibilis a csomagokkal, amit választott.
+
+## Csatlakozás adatbázis
+
+Zonely panel **Beállítások → Adatbázis** Megnyitja a részt. Szerezze meg a címet, port, név és hozzáférési információk a saját adatbázis. Az első létrehozott **plug-ins/limboauth/config.yml** A fájl jelenlegi adatbázisának szerkesztése.
+
+<div className="zn-developer-code">
+
+```yaml title="LimboAuth · adatbázis szakasz"
+database:
+  storage-type: MYSQL
+  hostname: 'db.example.com:3306'
+  user: 'zonely_game'
+  password: 'DATABASE_PASSWORD'
+  database: 'zonely'
+```
+
+</div>
+
+**hostname** Az érték tartalmazza a címet és a port együtt. Számlanév **nick**, jelszó **password** olvasott az oszlopból. Használt AuthMe **subname** Ne vigye a térképet ehhez a linkhez.
+
+## Számlabeállítások szerkesztése
+
+<div className="zn-developer-code">
+
+```yaml title="A vonatkozó főbb lehetőségek"
+main:
+  protect-website-accounts: true
+  password-change-check-millis: 5000
+```
+
+</div>
+
+**protect- website- accounts**gondoskodik arról, hogy a webes fiókokat ne töröljék a játékból. **jelszó-váltás-ellenőrzés-millis**A jelszó megváltoztatásának tükörtartománya a megnyitás érdekében. Védje a jelszó formátumát; bcrypt és régi AuthMe SHA a dokumentumok mellékletei magyarázzák.
+
+## * * Utalj a hallra *
+
+Sebesség **velocity.toml** Azonosítsa a saját lobby szerver a fájlban. Miután újraindítja proxy, ellenőrizze a plugin telepítés és SQL kapcsolat. Ellenőrizze proxy szerver címek, ha a bejelentkezés nem sikeres.
+
+[Hivatalos létesítmény](https://github.com/zonely-gen-tr/zonely-limboauth) · [AuthMe](/hu/integrations/authme) · [Kapcsolatok és eszközök](/hu/integrations/overview)

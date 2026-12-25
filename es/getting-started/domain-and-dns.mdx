@@ -1,0 +1,27 @@
+---
+title: "Dominio y DNS"
+description: "Indique el dominio a su servidor y compruebe HTTPS antes de la instalación."
+icon: "/images/doc-icons/baslangic--alan-adi-ve-dns.svg"
+---
+
+## Conectar el dominio
+
+1. Agregue el dominio a su panel de alojamiento. Tenga en cuenta la raíz del documento y la dirección del servidor.
+2. Utilice el destino suministrado por su anfitrión para el dominio raíz en su panel DNS. Recordar los valores existentes antes de cambiar un sitio en vivo.
+3. Si utiliza www, indíquelo al mismo sitio. Verifique que el certificado cubre las direcciones que utilice.
+
+## Prueba antes de la configuración
+
+Abra su dirección HTTPS en el navegador. Si ve otro sitio, compruebe la asignación de dominios y la raíz del documento. Resolver cualquier advertencia de certificado antes de introducir credenciales.
+
+## Servicios adicionales
+
+Ponga cada subdominio de servicio a la máquina que lo ejecuta. El sitio y sus servicios pueden funcionar en diferentes anfitriones.
+
+`oyun.example.com` · `rtc.example.com` · `afk.example.com` · `waf.example.com`
+
+Estas direcciones son ejemplos. Si los servicios comparten un host, decida qué aplicación escuchará en los puertos 80 y 443 antes de iniciarlos.
+
+**Guías relacionadas**
+
+[Instalar Zonely](/es/getting-started/installation) · [Problemas de conexión de dominio](/es/troubleshooting/domain-and-dns)

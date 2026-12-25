@@ -1,0 +1,45 @@
+---
+title: "Mercado Pago"
+description: "Mercado Pago uygulamanızın erişim ve bildirim bilgilerini bağlayın."
+icon: "/images/doc-icons/odemeler--mercado-pago.png"
+---
+
+<img src="/images/doc-icons/odemeler--mercado-pago.png" alt="Mercado Pago logosu" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Mercado Pago uygulamanızın erişim ve bildirim bilgilerini bağlayın.
+
+## Hesap bilgilerini hazırlayın
+
+Mercado Pago Developers hesabında **Your integrations** bölümünden uygulamanızı açın. Kullanacağınız ortamın Credentials sayfasındaki **Access Token** değerini alın.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-mercado-pago-1.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoiw5xyZXRpbSBBY2Nlc3MgdG9rZW4iLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6OTcxLCJoZWlnaHQiOjEwNiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6OTIzLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA1NDU4MjkwNDIyMjQ1MTA4LCJ5IjowLjI2NDE1MDk0MzM5NjIyNjQsIngyIjowLjkzMDk5ODk3MDEzMzg4MjYsInkyIjowLjY0MTUwOTQzMzk2MjI2NDEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQxMjk3NjMxMzA3OTMsInkiOjAuMjY0MTUwOTQzMzk2MjI2NCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-mercado-pago-1.png" alt="Üretim Access token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Üretim Access token">Üretim ortamına ait Access token değerini kopyalayın.</Card>
+</CardGroup>
+
+## Ödeme kaydını oluşturun
+
+Yönetim panelinde **Mağaza → Ödeme Yöntemleri** bölümünü açın. **Ödeme Yöntemi Ekle** ile yeni kayıt hazırlayın; **Başlık** alanına kullanıcıya gösterilecek adı yazın. Altyapı listesinden **Mercado Pago** seçin ve aşağıdaki bilgileri doldurun.
+
+| Zonely alanı | Girilecek bilgi |
+| --- | --- |
+| **Access Token** | Uygulamanın özel Access Token değeri. |
+| **Country** | Mercado Pago hesabınızın bağlı olduğu ülke. |
+| **Webhook Secret** | Aynı uygulamanın Webhooks bölümünde verilen imza anahtarı. |
+
+## Bildirim ve ortam ayarları
+
+Uygulamanın Webhooks bölümünde ödeme bildirimi hedefini tanımlayın. Kayıttaki Callback URL değerini ve aynı uygulamaya ait Webhook Secret bilgisini kullanın. Ülke seçimi, uygulama hesabı ve tahsilat para birimiyle eşleşmelidir.
+
+Kaydı sakladıktan sonra **Düzenle** ile yeniden açın. **Callback URL** satırındaki kopyalama düğmesiyle bu kayda ait tam adresi alın. Sağlayıcıdaki bildirim alanına, sorgu parametreleri dahil, bu adresi aktarın.
+
+## Ödeme takibi
+
+İşlem numarası, tutar ve ödeme durumunu **Mağaza → Ödemeler** bölümünden takip edin. Sağlayıcı kaydıyla Zonely kaydı aynı işlemi göstermelidir. Ürün teslimini ilgili siparişten inceleyin.
+
+[Mercado Pago dokümanı](https://www.mercadopago.com.br/developers/en/docs/your-integrations/credentials) · [Ödeme kayıtları ve geçmiş](/guides/payment-gateways) · [Ödeme yöntemleri](/payments/overview)

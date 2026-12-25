@@ -1,0 +1,40 @@
+---
+title: "Szolgáltatások telepítése saját szerveren"
+icon: "/images/doc-icons/ui-server.svg"
+description: "Töltse le a Windows vagy Linux csomagokat, futtassa a beállítást és tesztelje a kapcsolatot a megfelelő admin oldalon."
+---
+
+Töltse le csak a szükséges szolgáltatást. A fő honlap egymástól függetlenül működik. A Discord bot és Zonely MCP munka nélkül egy helyi szolgáltatás telepítés.
+
+## Válasszon ki egy csomagot
+
+| Letöltések | Windows | Linux | SHA256 |
+| --- | --- | --- | --- |
+| LiveKit | [Windows](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest/download/Zonely-LiveKit-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest/download/Zonely-LiveKit-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest) |
+| Minigame | [Windows](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest) |
+| AFK | [Windows](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest/download/Zonely-AFK-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest/download/Zonely-AFK-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest) |
+| SFTPGo | [Windows](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest) |
+| WAF | [Windows](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest) |
+
+## Windows vagy Linux
+
+1. Töltse le az operációs rendszer ZIP-jét. Hasonlítsa össze az ellenőrző összeget az azonos kiadásban lévő fájllal. Távolítsa el az archívumot egy külön könyvtárba az internetes gyökéren kívül.
+
+   `SHA256SUMS.txt`
+2. Adja meg domain-jét a konfigurációs fájl mezőjében. Hagyja ki a protokollt, az útvonalat és a www előtagot. Készítse elő a DNS rekordot a szolgáltatáshoz.
+
+   `setup.json → site → example.com`
+3. A Windows 10-en vagy 11-en válassza a Linux konténereket a Docker Asztalon. A Windows Server számára kövesse a Linux lépéseket egy Linux virtuális gépben.
+
+   `Setup-Windows.cmd`
+4. Használja a Docker Engine-t és állítsa be a v2-t Linux-on. Futtassa ezt a parancsot a kivont könyvtárból.
+
+   `bash setup-linux.sh`
+
+## A kapcsolat ellenőrzése
+
+Indítás után nyissa meg a beállításokat a szolgáltatás. Tesztelje le a kapcsolatot mentés előtt. Tartsa kapcsolat fájlok, környezeti változók és kulcsok ki a nyilvános könyvtár, adattárak és támogató üzenetek.
+
+**Kapcsolódó útmutatók**
+
+[Találkozó](/hu/guides/meeting) · [Minigame Studio](/hu/guides/minigame-studio) · [Minecraft AFK Bot](/hu/guides/minecraft-afk-bot) · [Sablon](/hu/guides/templates) · [Tűzfal és közlekedés](/hu/guides/firewall-waf)

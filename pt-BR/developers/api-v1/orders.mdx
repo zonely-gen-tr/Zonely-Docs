@@ -1,0 +1,35 @@
+---
+title: "Pedidos"
+description: "GET /api/v1/orders"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[Referência da API v1](/pt-BR/developers/api-v1)
+
+`GET /api/v1/orders` · `GET /api/v1/orders/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/orders?limit=20&offset=0"
+```
+
+Para listas, passe next_offset como offset na próxima solicitação. null indica a última página.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/orders/1"
+```
+
+Preços e saldos são strings decimais. Os valores armazenados não calculam totais de checkout ou estoque de variantes.
+
+## Campos de resposta
+
+| Campos de resposta | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `user_id` | `integer` / `null` |
+| `subtotal` | `string` / `null` |
+| `discount` | `string` / `null` |
+| `total` | `string` / `null` |
+| `created_at` | `string` / `null` |

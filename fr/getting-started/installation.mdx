@@ -1,0 +1,38 @@
+---
+title: "Installer Zonely"
+icon: "/images/doc-icons/baslangic--kurulum.svg"
+---
+
+Installez Zonely sur votre serveur avec votre propre nom de domaine. Le domaine est vérifié automatiquement. Vous n’avez pas besoin de créer ni d’associer un compte Zonely.
+
+## Avant de télécharger
+
+- Pointez le domaine sur votre serveur web. Ouvrez l'adresse dans un navigateur et vérifiez que le certificat HTTPS couvre ce nom.
+- Vérifiez que ces extensions sont activées pour PHP 8.2. **PDO MySQL, Sodium, cURL, OpenSSL, mbstring, fileinfo, GD, ZIP**.
+- Pour le paquet encodé, activez **ionCube Loader** pour la version de PHP de votre site. Vérifiez que le serveur applique les règles de réécriture du fichier `.htaccess`.
+- Créez une base de données MySQL vide. Donnez à l'installateur un utilisateur qui peut créer des tables, les modifier et écrire des enregistrements uniquement dans cette base de données.
+
+Utilisez un répertoire vide. Sauvegardez les fichiers et la base de données ensemble avant de remplacer un site de travail.
+
+## Préparer la racine du document
+
+Télécharger les fichiers du site vers la racine du document pour le domaine. Les entrées ci-dessous appartiennent au même niveau. Vérifiez que les fichiers cachés ont également été copiés.
+
+`index.php` · `.htaccess` · `Files/`
+
+Gardez les paramètres privés et sauvegardes en dehors du répertoire public. PHP a besoin d'un accès écrit au répertoire privé. Gardez les installateurs de service en dehors du dossier du site.
+
+## Activation automatique
+
+1. Ouvrez votre site en HTTPS sur son propre domaine et choisissez la langue d’installation.
+2. Cliquez sur **Suivant**. Le programme vérifie automatiquement le domaine. Vous n’avez pas besoin de créer un compte Zonely ni de saisir le domaine ou une clé de licence.
+
+<a className="zn-doc-figure" href="/images/guide-202612/fr/activation.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9mci9hY3RpdmF0aW9uLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9ndWlkZS0yMDI2MTIvZnIvYWN0aXZhdGlvbi1zb3VyY2UucG5nIiwiYWx0IjoiTGFuZ3VlcyDCtyBTdWl2YW50IiwiaHRtbEltYWdlIjp0cnVlLCJsb2NhbGUiOiJmciIsImxheW91dCI6eyJ3aWR0aCI6MTU2MCwiaGVpZ2h0Ijo4MTAsImltYWdlWCI6MCwiaW1hZ2VZIjowLCJpbWFnZVdpZHRoIjoxNTYwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MDE0NDIzMDc2OTIzMDc3LCJ5IjowLjQ4MTQ4MTQ4MTQ4MTQ4MTQ1LCJ4MiI6MC43NDAxNDQyMzA3NjkyMzA3LCJ5MiI6MC42Mjk2Mjk2Mjk2Mjk2Mjk3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjAyMTg3NSwieSI6MC41NTU1NTU1NTU1NTU1NTU2LCJjb2xvciI6IiM2MGE1ZmEiLCJ0ZXh0IjoiMSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC43OTI4NDg1NTc2OTIzMDc3LCJ5IjowLjg1MTg1MTg1MTg1MTg1MTksIngyIjowLjk2Nzg0ODU1NzY5MjMwNzcsInkyIjowLjk4NTE4NTE4NTE4NTE4NTIsImNvbG9yIjoiI2IxOTZmZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuODgwMzQ4NTU3NjkyMzA3NywieSI6MC44MTY2NjY2NjY2NjY2NjY3LCJjb2xvciI6IiNiMTk2ZmYiLCJ0ZXh0IjoiMiIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/guide-202612/fr/activation.png" alt="Langues · Suivant" />
+{/* ze:END */}
+</a>
+
+**Guides connexes**
+
+[Première configuration du site](/fr/getting-started/initial-site-setup) · [Domaine et licence Zonely](/fr/getting-started/licenses) · [Domaine et DNS](/fr/getting-started/domain-and-dns)

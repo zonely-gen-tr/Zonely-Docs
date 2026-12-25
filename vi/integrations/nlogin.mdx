@@ -1,0 +1,86 @@
+---
+title: "NLogin"
+description: "Khớp cột tài khoản và định dạng mật khẩu với nLogin."
+icon: "/images/doc-icons/baglantilar--nlogin.svg"
+---
+
+Tên người dùng, mật khẩu và vùng tài khoản phụ trợ được đặt tùy theo cấu trúc bảng giống nhau trong kết nối nLogin. Zonely **Danh sách tin tức** Chuẩn bị cột mà nLogin cần khi dùng bàn.
+
+## Cài đặt phân phối
+
+[Thu nhỏ từ hướng dẫn cài đặt](https://docs.nickuc.com/nlogin/) Chọn gói vừa với máy phục vụ hay cấu trúc ủy nhiệm của bạn. Dừng máy phục vụ sau khi bạn tạo tập tin thiết lập. Trên một máy chủ **plug-in/nLogin/config.yml** Tập tin có thể sửa; cho bố trí ủy nhiệm [Cài đặt ủy nhiệm](https://docs.nickuc.com/nlogin/proxy/setup/) Theo tôi.
+
+## Kết nối bảng tài khoản
+
+Zonely bảng điều khiển **Thiết lập co sở dữ liệu  GPS** Mở phần đó ra. Hãy lấy địa chỉ, cổng, tên và thông tin truy cập của cơ sở dữ liệu riêng. **database** Khớp các cột và liên kết trong phần:
+
+<div className="zn-developer-code">
+
+```yaml title="Trình cấu hình cấu hình tiềm năng của máy ảnh"
+database:
+  type: MySQL
+  remote:
+    hostname: 'DATABASE_HOST:3306'
+    database: 'DATABASE_NAME'
+    username: 'DATABASE_USER'
+    password: 'DATABASE_PASSWORD'
+    properties:
+      useUnicode: true
+      characterEncoding: 'utf8'
+  pool-settings:
+    maximum-pool-size: 10
+    minimum-idle: 10
+    maximum-lifetime: 1800000
+    connection-timeout: 5000
+  table:
+    account:
+      table-name: 'userslist'
+      columns:
+        ai: 'ai'
+        last-name: 'nick'
+        unique-id: 'unique_id'
+        mojang-id: 'mojang_id'
+        bedrock-id: 'bedrock_id'
+        password: 'password'
+        premium: 'premium'
+        last-ip: 'last_ip'
+        last-seen: 'last_seen'
+        creation-date: 'creation_date'
+        email: 'email'
+        discord: 'discord'
+        settings: 'settings'
+    data:
+      table-name: 'nlogin_data'
+      columns:
+        id: 'id'
+        key: 'key'
+        value: 'value'
+```
+
+</div>
+
+Tên bộ phát **nick**Mật khẩu **password** đọc từ chiến trường. **ai**Hạt UUID và cột phụ nên nằm trong kiểu bổ sung mong đợi trên bảng. Nếu cấu trúc bảng khác, hãy chuẩn bị cột theo giản đồ hiện có; đừng tạo biểu đồ thứ hai cùng tên.
+
+## Đặt mật khẩu
+
+BCRYPT sản xuất mật mã chuẩn trên trang dùng **M2A** Dùng tùy chọn trong cấu hình phiên bản nLogin riêng của bạn.
+
+<div className="zn-developer-code">
+
+```yaml title="Name"
+passwords:
+  hashing:
+    algorithm: 'BCRYPT2A'
+    bcrypt:
+      rounds: 10
+```
+
+</div>
+
+Hạt SHA256 kết xuất của một bổ sung khác với AuthMe cũ SHA Có lẽ không phải cùng một kiểu. Khớp định dạng mật khẩu theo tài khoản đã có. Lưu cấu hình và khởi chạy lại máy phục vụ.
+
+## Xem tài khoản chảy
+
+Bảng **Nick** Chọn thiết lập hath nếu bản đồ không được chấp nhận. Hãy dùng đăng nhập, và thay đổi mật khẩu trong cùng bố trí tài khoản.
+
+[Cấu hình nLogin](https://docs.nickuc.com/nlogin/config/template/)* [Cơ sở dữ liệu](/vi/guides/database)* [Kết nối và công cụ](/vi/integrations/overview)

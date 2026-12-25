@@ -1,0 +1,51 @@
+---
+title: "ZonelyCoreRust"
+description: "Koble til Rust-skriptet med nettstedets adresse, API-nøkkel og serversymbol."
+icon: "/images/doc-icons/baglantilar--rust.svg"
+---
+
+SonelyCoreRust kjører lagerkommandoene på Rust-serveren som trekker dem fra nettstedet. Hver spillserver eier **Server Token** skilt etter verdi.
+
+## Installer plugin
+
+[ZonelyCoreRust.cs](https://github.com/zonely-gen-tr/ZonelyCoreRust) fil uMod/Oxide på din server **Pipe/plugins/** Sett den i mappen. Første lasting **oxy/config/ZonelyCoreRust.json** består av.
+
+## Match nettsted og brytere
+
+<div className="zn-developer-code">
+
+```json title="ZonelyCoreRust.json · relevante felt"
+{
+  "Website URL (e.g. https://example.com)": "https://example.com",
+  "API Key (shared with website)": "YOUR_RUST_API_KEY",
+  "Server Token (unique per Rust server)": "UNIQUE_SERVER_TOKEN"
+}
+```
+
+</div>
+
+**Nettsted URL** Nettstedet ditt er HTTPS rotadresse. **API Nøkkel**Nettstedet er felles verdi med Rust API konfigurasjon. **Server Token**Dette er symbolet på Rust-serveren. Beskytt lange domenenavn i den opprettede filen.
+
+## Forbered panelrekord
+
+Ledelsespanelet **Lagre → Servere** åpner delen. Legg til ny server eller rediger den tilsvarende posten. **SonelyCoreRust** Velg. **Server Token** Skriv inn serversymbolet på plugin. Gi hver enkelt polong hvis du bruker flere Rust-servere.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-rust-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1ydXN0LW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcnVzdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTZXJ2ZXIgVG9rZW4iLCJsb2NhbGUiOiJuYiIsImxheW91dCI6eyJ3aWR0aCI6NzczLCJoZWlnaHQiOjM4MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC43NTcxODAxNTY2NTc5NjM1LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuOTI2MDM2MjI3MTU0MDQ3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNzU3MTgwMTU2NjU3OTYzNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcnVzdC5wbmciLCJuYiI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXJ1c3QtbmIucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-rust-nb.png" alt="Server Token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Server Token">Skriv inn motstanden i serverkonfigurasjonen.</Card>
+</CardGroup>
+
+Koble til produkter til denne serveren. API Nøkkelen er forskjellig fra Server Token; ikke skriv API nøkkelen til poliket feltet i panelet.
+
+## Følg halen
+
+Plugin, nettstedet **/api/zcr/pull**-programmet og registrerte poster **/api/zcr/ack** rapporterer. Denne API- banen må være tilgjengelig på siden. Tilkoblingen er satt rett fra Rust-serveren til nettstedet.
+
+Hvis køen ikke er tilgjengelig, sjekk nettstedets adresse, HTTPS tilgang og API-nøkkel; symbolet matcher hvis den behandles på feil server. Hvis kommandoen ikke fungerer og gir det forventede resultatet, sjekk skriptformatet på Rust-pluginet.
+
+[Ekte konfigurasjonsområder](https://github.com/zonely-gen-tr/ZonelyCoreRust/blob/main/ZonelyCoreRust.cs) · [Servere](/nb/guides/servers#zonelycorerust) · [Tilkoblinger og verktøy](/nb/integrations/overview)

@@ -1,0 +1,50 @@
+---
+title: "LimboAuth"
+description: "Konfiguracja wprowadzająca z kontami Zonely na Velocity."
+icon: "/images/doc-icons/baglantilar--limboauth.svg"
+---
+
+LimboAuth zapewnia dostęp do kont na stronie proxy Velocity. Nazwa użytkownika mapowanie **userslist.nick** wykorzystuje pole.
+
+## Instaluj pakiety Velocity
+
+[Ze strony instalacji LimboAuth](https://github.com/zonely-gen-tr/zonely-limboauth/blob/main/docs/KURULUM.md) Nadaje się do wersji Velocity używasz **LimboAuth** i **LimboAPI** Pobierz dystrybucje. Dwa pliki JAR to Velocity **plugs/** Umieść go w folderze. Java wersja Proxy powinna być kompatybilna z wybranymi pakietami.
+
+## Połącz bazę danych
+
+Zonely panel **Ustawienia → Baza danych** otworzyć część. Pobierz adres, port, nazwę i informacje dostępu do własnej bazy danych. Pierwszy utworzony **plug-ins/limboauth/config.yml** Edycja istniejącej sekcji bazy danych w pliku.
+
+<div className="zn-developer-code">
+
+```yaml title="Sekcja bazy danych LimboAuth ·"
+database:
+  storage-type: MYSQL
+  hostname: 'db.example.com:3306'
+  user: 'zonely_game'
+  password: 'DATABASE_PASSWORD'
+  database: 'zonely'
+```
+
+</div>
+
+**hostname** Wartość zawiera adres i port razem. Nazwa konta **nick**, haslo **password** czytaj z kolumny. Używany dla AuthMe **subname** Nie należy nosić mapy na tym linku.
+
+## Edytuj opcje konta
+
+<div className="zn-developer-code">
+
+```yaml title="Odpowiednie główne warianty"
+main:
+  protect-website-accounts: true
+  password-change-check-millis: 5000
+```
+
+</div>
+
+**provid- website- accounts**zarządza ochroną konta witryny przed usunięciem z gry. **password- change- check- millis**Zakres refleksji hasła zmienia się na sesję otwarcia. Chroń istniejący format hasła; bcrypt i stary AuthMe SHA zapisy są wyjaśnione w add- na dokumentach.
+
+## Refer to the lobby
+
+Velocity **velocity.toml** Identyfikacja własnego serwera lobby w pliku. Po ponownym uruchomieniu proxy, sprawdź instalację wtyczki i link SQL. Sprawdź adresy serwera proxy, jeśli logowanie nie jest skuteczne.
+
+[Oficjalna instalacja](https://github.com/zonely-gen-tr/zonely-limboauth) · [AuthMe](/pl/integrations/authme) · [Połączenia i narzędzia](/pl/integrations/overview)

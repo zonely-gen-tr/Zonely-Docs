@@ -1,0 +1,118 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Görsel yükle",
+    "version": "1.0",
+    "description": "Görsel yükle işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "AI_upload_POST",
+        "summary": "Görsel yükle",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "AI"
+              ],
+              "default": "AI"
+            },
+            "example": "AI"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "upload"
+              ],
+              "default": "upload"
+            },
+            "example": "upload"
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "required": false,
+            "description": "Yapılacak işlem.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "description": "İşlem alanı.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "domain": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "İşlem alanı."
+                  },
+                  "action": {
+                    "type": "string",
+                    "description": "Yapılacak işlem."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=AI&container=upload\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --form 'domain=ALAN_DEGERI' \\\n  --form 'file=@DOSYA_YOLU' \\\n  --form 'action=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

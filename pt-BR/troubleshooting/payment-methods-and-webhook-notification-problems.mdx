@@ -1,0 +1,21 @@
+---
+title: "Métodos de pagamento e problemas de notificação do Webhook"
+description: "Compare o número do pedido, o valor e a moeda com os registros do provedor. Confira o endereço de notificação e a validação da assinatura. Entregue cada pedido apenas uma vez."
+icon: "/images/doc-icons/ui-credit-card.svg"
+---
+
+## Verificar notificações de pagamento
+
+Compare o número do pedido, o valor e a moeda com os registros do provedor. Confira o endereço de notificação e a validação da assinatura. Entregue cada pedido apenas uma vez.
+
+[Provedores de pagamento](/pt-BR/payments/overview)
+
+<AccordionGroup>
+  <Accordion title="Qual é a diferença entre API Switch e Client-side Token?">
+    Misturar esses dois valores em especial na integração Paddle é um erro comum:
+
+    * **API chave ao vivo (`pdl_live_apikey_...`):** Seu servidor fornece uma fala segura no fundo com Paddle APIs.API A caixa de troca deve ser inserida no painel de gerenciamento.
+    * **Token do lado do cliente (`live_...`):** O navegador do usuário é a chave geral que ativa a janela de pagamento pop-up (Paddle Checkout). * Token do lado do cliente* deve ser inserido na caixa.
+    * Quando esses dois locais chave mudarem a janela de pagamento não será aberta ou a compra não pode ser aprovada.
+  </Accordion>
+</AccordionGroup>

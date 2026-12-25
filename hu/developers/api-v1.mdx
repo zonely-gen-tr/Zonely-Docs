@@ -1,0 +1,64 @@
+---
+title: "API v1 referencia"
+description: "Ez a verzió olvasásra használható. A válaszok az alábbi mezőket tartalmazzák."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+Ez a verzió olvasásra használható. A válaszok az alábbi mezőket tartalmazzák.
+
+[API gyors kezdés](/hu/developers/overview)
+
+## Kiadási állapot
+
+Az útvonalakat helyi fejlesztői verzión ellenőriztük. A telepítéshez API v1 frissítés szükséges.
+
+## Hitelesítés
+
+Használja saját Zonely-webhelye címét. Kapcsolja be az API-t az adminfelületen, és tárolja a kulcsot a szerverén.
+
+`X-API-Key` · `Authorization: Bearer <token>`
+
+## Lapozás
+
+Listáknál a következő kérés offset értéke legyen next_offset. A null az utolsó oldalt jelzi.
+
+- `limit` (1–100, 20)
+- `offset` (0–1,000,000, 0)
+
+Egy rekord lekéréséhez fűzze a lista URL-jéhez a `/{id}` részt.
+
+Az árak és egyenlegek decimális karakterláncok. A tárolt értékek nem számolják ki a fizetési összeget vagy a változatok készletét.
+
+Más alkalmazásban megjelenítés előtt tisztítsa meg a HTML-mezőket.
+
+## Válaszok és hibák
+
+| HTTP | JSON |
+| --- | --- |
+| 400 | `invalid_pagination` |
+| 401 | `api_key_required` / `status: error` |
+| 404 | `not_found` |
+| 405 | `method_not_allowed` |
+| 429 | `Retry-After` |
+| 503 | `unavailable` / `status: error` |
+
+[Webhelybeállítások](/hu/developers/api-v1/site) · `GET /api/v1/site`
+
+[Termékkategóriák](/hu/developers/api-v1/categories) · `GET /api/v1/categories` · `GET /api/v1/categories/{id}`
+
+[Termékek](/hu/developers/api-v1/products) · `GET /api/v1/products` · `GET /api/v1/products/{id}`
+
+[Közlemények](/hu/developers/api-v1/announcements) · `GET /api/v1/announcements` · `GET /api/v1/announcements/{id}`
+
+[Diavetítések](/hu/developers/api-v1/sliders) · `GET /api/v1/sliders` · `GET /api/v1/sliders/{id}`
+
+[Egyéni oldalak](/hu/developers/api-v1/pages) · `GET /api/v1/pages` · `GET /api/v1/pages/{id}`
+
+[Pénznemek](/hu/developers/api-v1/currencies) · `GET /api/v1/currencies` · `GET /api/v1/currencies/{id}`
+
+[Felhasználók](/hu/developers/api-v1/users) · `GET /api/v1/users` · `GET /api/v1/users/{id}`
+
+[Rendelések](/hu/developers/api-v1/orders) · `GET /api/v1/orders` · `GET /api/v1/orders/{id}`
+
+[Támogatási kérelmek](/hu/developers/api-v1/support-tickets) · `GET /api/v1/support-tickets` · `GET /api/v1/support-tickets/{id}`

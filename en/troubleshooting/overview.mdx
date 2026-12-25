@@ -1,0 +1,97 @@
+---
+title: "Problem Solution and Frequently Asked Questions"
+description: "Quick diagnostic guide based on actual support demands on Zonely platform, category-based problem solutions and support steps."
+icon: "/images/doc-icons/ui-life-buoy.svg"
+---
+
+It is necessary to detect the correct component before solving a problem you face on Zonely. The website runs independently of domain name redirects, game server plugin (ZonelyCore/WebSender), database or payment methods; does not directly affect the other of the disruption in one.
+
+<Accordion title="The next step stays disabled">
+
+Check that the domain points to the right server and that the setup URL opens over HTTPS without a redirect.
+
+[Automatic activation](/en/getting-started/licenses) · [Install Zonely](/en/getting-started/installation)
+
+</Accordion>
+
+---
+
+## Quick Diagnostic Panel
+
+Focus on the relevant field to detect the source of the problem that occurs in your system directly:
+
+<CardGroup cols={2}>
+  <Card title="WAF & Loading Screen" icon="/images/doc-icons/ui-shield-half.svg" href="/en/troubleshooting/waf-and-loading-screen-preloader">
+    WAF browser challenge verification **not to close the load screen strictly** Problems with the rule and closing.
+  </Card>
+  <Card title="WebSender / RCON" icon="/images/doc-icons/ui-terminal.svg" href="/en/troubleshooting/websender-rcon-and-command-delivery-problems">
+    If the commands are not transmitted to the game server **TCP 8000** control of port and firewall permissions.
+  </Card>
+  <Card title="Cloudflare & SSL" icon="/images/doc-icons/ui-earth.svg" href="/en/troubleshooting/domain-and-dns">
+    Compare your DNS records with the target supplied by your host. Check that the HTTPS certificate covers your domain.
+  </Card>
+  <Card title="AuthMe & Encryption" icon="/images/doc-icons/ui-key-round.svg" href="/en/troubleshooting/authme-limboauth-and-registration-problems">
+    For password compliance of players who register from the site **SHA256** Hash and LimboAuth MySQL connection.
+  </Card>
+  <Card title="Email & SMTP" icon="/images/doc-icons/ui-mail.svg" href="/en/troubleshooting/email-smtp-and-discord-bot-problems">
+    If activation emails don’t arrive, check the SMTP settings and the SPF and DKIM records.
+  </Card>
+</CardGroup>
+
+---
+
+## Problems Solution Pages by Topics
+
+You can contact below to detailed guides, which are compiled from 800 actual customer support requests and ticket history:
+
+<CardGroup cols={2}>
+  <Card title="WAF and Loading Screen" icon="/images/doc-icons/ui-shield-half.svg" href="/en/troubleshooting/waf-and-loading-screen-preloader">
+    Private Zonely WAF browser verification (challenge), the rule of closing the load screen and 403/cycle issues.
+  </Card>
+  <Card title="Domain Name, DNS and Cloudflare" icon="/images/doc-icons/ui-earth.svg" href="/en/troubleshooting/domain-and-dns">
+    If the wrong site opens or redirects loop, check the DNS target, document root and HTTPS redirects.
+  </Card>
+  <Card title="Server Connection and Login Address" icon="/images/doc-icons/ui-server.svg" href="/en/troubleshooting/server-connection-login-address-and-player-status-problems">
+    Game server `play/oyna` Address binding, SRV recording for private ports, number of live players (Query) and BungeeCord IP redirect.
+  </Card>
+  <Card title="AuthMe, LimboAuth and Registration" icon="/images/doc-icons/ui-key-round.svg" href="/en/troubleshooting/authme-limboauth-and-registration-problems">
+    'Enjoy Password' error in the game entry, `SHA256` encryption matching and remote MySQL (Port 3306) permissions.
+  </Card>
+  <Card title="WebSender and Command Delivery" icon="/images/doc-icons/ui-terminal.svg" href="/en/troubleshooting/websender-rcon-and-command-delivery-problems">
+    Connection timed out errors, Port 8000 access and prevent commands from being lost when the player is online.
+  </Card>
+  <Card title="ZonelyCore and License" icon="/images/doc-icons/ui-puzzle.svg" href="/en/troubleshooting/zonelycore-plugin-and-license-problems">
+    Spigot/Paper server requirement, GUI case menu hooks and external IP address license verification.
+  </Card>
+  <Card title="Payment Methods and Webhook" icon="/images/doc-icons/ui-credit-card.svg" href="/en/troubleshooting/payment-methods-and-webhook-notification-problems">
+    Check payment notifications.
+  </Card>
+  <Card title="Design, Theme and Logo" icon="/images/doc-icons/ui-palette.svg" href="/en/troubleshooting/design-theme-and-logo-problems">
+    No change of Uploaded logo, 90-100 KB size limits and `Ctrl + F5` browser caching cleaning steps.
+  </Card>
+  <Card title="Bedrock and Mobile Players" icon="/images/doc-icons/ui-smartphone.svg" href="/en/troubleshooting/bedrock-floodgate-and-mobile-player-problems">
+    User name regex rule (for the registration of deer/Floodgate players)`^\.?[a-zA-Z0-9_]{3,16}$`).
+  </Card>
+  <Card title="Email, SMTP and Discord" icon="/images/doc-icons/ui-mail.svg" href="/en/troubleshooting/email-smtp-and-discord-bot-problems">
+    Port 587 (TLS)/465 (SSL) separation, SPF records and Discord bot Privileged Gateway Intents configuration.
+  </Card>
+</CardGroup>
+
+---
+
+## Information Need to Provide Support Request When You Want
+
+If your problem is still continuing, please contact our technical team to solve your problem in one response, please complete the following information in your support request:
+
+```text title="Support Request Template"
+1. Domain: play.example.com or example.com
+2. Issue and exact error: the message shown on screen or in the console
+3. Screenshot / console log: an image or log link
+4. Server software and version: Paper 1.20.4, Purpur 1.21, etc.
+5. Latest change: DNS, plugin update, etc.
+6. Affected page or URL: /process/... or /login
+```
+
+<Note>
+  Do not share your password, database password or API hidden keys (Secret Key) in your support requests. Our technical team will never ask you for your password.
+</Note>

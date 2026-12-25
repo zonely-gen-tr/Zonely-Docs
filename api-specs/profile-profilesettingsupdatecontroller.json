@@ -1,0 +1,126 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kayıt güncelle",
+    "version": "1.0",
+    "description": "Kayıt güncelle işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Profile_ProfileSettingsUpdateController_POST",
+        "summary": "Kayıt güncelle",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Profile"
+              ],
+              "default": "Profile"
+            },
+            "example": "Profile"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ProfileSettingsUpdateController"
+              ],
+              "default": "ProfileSettingsUpdateController"
+            },
+            "example": "ProfileSettingsUpdateController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "tfa_status": {
+                    "type": "string",
+                    "description": "Durum değeri."
+                  },
+                  "skype": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "E-posta adresi."
+                  },
+                  "password": {
+                    "type": "string",
+                    "description": "Parola."
+                  },
+                  "image3": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "İşlem alanı."
+                  },
+                  "image2": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "İşlem alanı."
+                  },
+                  "image": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Görsel."
+                  },
+                  "adin": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "soyadin": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Profile&container=ProfileSettingsUpdateController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --form 'tfa_status=ALAN_DEGERI' \\\n  --form 'skype=ALAN_DEGERI' \\\n  --form 'email=ALAN_DEGERI' \\\n  --form 'password=ALAN_DEGERI' \\\n  --form 'image3=@DOSYA_YOLU' \\\n  --form 'image2=@DOSYA_YOLU' \\\n  --form 'image=@DOSYA_YOLU' \\\n  --form 'adin=ALAN_DEGERI' \\\n  --form 'soyadin=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

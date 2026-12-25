@@ -1,0 +1,65 @@
+---
+title: "Server mini joc"
+description: "Conectați procesul de joc la panoul de management cu JSON."
+icon: "/images/doc-icons/baglantilar--mini-oyun-sunucusu.svg"
+---
+
+## Conexiune cameră și agent server
+
+Conectați poarta mai întâi astfel încât jucătorii de browser pot partaja o cameră. Agentul server de mai jos este pentru gestionarea unui proces de joc pe propria mașină.
+
+**Ghiduri conexe**
+
+[Studioul Minigame](/ro/guides/minigame-studio)
+
+Mini server de joc instrument conectează procesul de joc în propria mașină la Zonely Minigame Gateway. Starea conexiunii de la panou, ieșire proces și măsurători de sistem pot fi monitorizate.
+
+## Prepararea conectorilor record
+
+**Management → Mini Jocuri** Creați conexiune server pentru jocul corespunzător în secțiunea. Obțineți conexiunea JSON produsă de panou. Aceste date conțin ID-uri specifice site-ului și serverului.
+
+## Start the tool
+
+[Pachetul oficial](https://github.com/zonely-gen-tr/zonely-minigame-server) Descărcați și țineți fișierele în același dosar. **Node.js 20 sau mai sus** este necesar. Rulați lansatorul sistemului:
+
+<Tabs>
+<Tab title="Windows">
+<div className="zn-developer-code">
+
+```bat title="Windows" icon="/images/doc-icons/ui-monitor.svg"
+Zonely-Minigame-Server.bat
+```
+
+</div>
+</Tab>
+<Tab title="Linux">
+<div className="zn-developer-code">
+
+```bash title="Linux" icon="/images/doc-icons/ui-terminal.svg" lines
+chmod +x zonely-minigame-server.sh
+./zonely-minigame-server.sh
+```
+
+</div>
+</Tab>
+</Tabs>
+
+Primul format **config.json** Tip complet JSON veți obține de la panoul la fișier.
+
+## Select game process
+
+| Area | Function |
+| --- | --- |
+| process.command | Application to start the game process. |
+| process.args | Start parameters. |
+| process.cwd | Work folder of the process. |
+| process.env | Timely to be given environment values. |
+| auto_start | Automatic start when the connection is installed. |
+
+Completați zonele de proces în funcție de propria aplicație și reporniți instrumentul. **connection_key** și protejați alte ID-uri de conectare sub forma de panou produs.
+
+## Watch from the panel
+
+Deschide starea conexiunii și log de ieșire. Verificați comanda de proces, parametrii și dosarul de lucru dacă vehiculul este conectat și jocul nu este pornit.
+
+[Mini management al jocurilor](/ro/guides/minigame-studio) · [Conexiuni și unelte](/ro/integrations/overview)

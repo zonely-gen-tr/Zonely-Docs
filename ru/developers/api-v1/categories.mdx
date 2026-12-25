@@ -1,0 +1,37 @@
+---
+title: "Категории товаров"
+description: "GET /api/v1/categories"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[Справочник API v1](/ru/developers/api-v1)
+
+`GET /api/v1/categories` · `GET /api/v1/categories/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/categories?limit=20&offset=0"
+```
+
+Для списков передайте next_offset как offset в следующем запросе. null обозначает последнюю страницу.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/categories/1"
+```
+
+Очищайте поля HTML перед отображением в другом приложении.
+
+## Поля ответа
+
+| Поля ответа | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `parent_id` | `integer` / `null` |
+| `name` | `string` / `null` |
+| `description_html` | `string` / `null` |
+| `slug` | `string` / `null` |
+| `image_id` | `string` / `null` |
+| `image_type` | `string` / `null` |
+| `created_at` | `string` / `null` |

@@ -1,0 +1,76 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Yol haritası etkinliklerini getir",
+    "version": "1.0",
+    "description": "Yol haritası etkinliklerini getir işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "get": {
+        "operationId": "RoadMaps_RoadMapsEventsController_GET",
+        "summary": "Yol haritası etkinliklerini getir",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "RoadMaps"
+              ],
+              "default": "RoadMaps"
+            },
+            "example": "RoadMaps"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "RoadMapsEventsController"
+              ],
+              "default": "RoadMapsEventsController"
+            },
+            "example": "RoadMapsEventsController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request GET \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=RoadMaps&container=RoadMapsEventsController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\""
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

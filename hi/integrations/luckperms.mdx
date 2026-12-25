@@ -1,0 +1,98 @@
+---
+title: "LuckPerms"
+description: "साइट की भूमिकाओं को आम MySQL स्टोर में समूहों को खेलने के लिए कनेक्ट करें और अगुवाई हुई प्राधिकरण देना।"
+icon: "/images/doc-icons/baglantilar--luckperms.svg"
+---
+
+LuckPerms कनेक्शन साइट पर भूमिकाओं को गेम साइड पर अनुमति समूहों के साथ एकीकृत करने की अनुमति देता है।
+
+<Note>
+**संयुक्त संरचना और शून्य विलंब:** Zonely की मुख्य भूमिका प्रणाली और स्किन्सरिस्टोररर टेबल सामान्य संरचना में हैं। यह अतिरिक्त तालिका लागत या बाहरी रिले सर्वर के बिना एक बहुत अधिक अनुकूलित प्रणाली है। खिलाड़ी को साइट से सीधे गेम में सर्वर में प्रवेश करते समय भूमिका और अधिकार में परिलक्षित किया जाता है।
+</Note>
+
+## LuckPerms स्थापित करें
+
+[LuckPerms डाउनलोड पृष्ठ से](https://luckperms.net/download/) उस फ़ाइल को प्राप्त करें जो आपके सर्वर प्लेटफॉर्म को फिट बैठता है। प्लगइन को सूखा और पहला सेट फ़ाइल बनाता है। Bukkit **plug-ins/LuckPerms/config.yml** पर फ़ाइल का उपयोग किया जाता है।
+
+## MySQL भंडारण की तैयारी
+
+Zonely पैनल **सेटिंग्स → डेटाबेस** भाग को खुला। अपने स्वयं के डेटाबेस का पता, बंदरगाह, नाम और एक्सेस जानकारी प्राप्त करें। **एकीकरण बिल्डर → लकपर्म** आप अनुभाग से कनेक्शन ड्राफ्ट प्राप्त कर सकते हैं।
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-03-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLgpKrgpY3gpLLgpJfgpIfgpKgg4KSV4KS+IOCkmuCkr+CkqCDgpJXgpLDgpYfgpIIsIOCkquClguCksOCljeCktS1jb25maWd1cmVkIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjExNDgsImhlaWdodCI6NTE0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MDA2OTY4NjQxMTE0OTgyLCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ4MiI6MC4yNTQzNTU0MDA2OTY4NjQxMywieTIiOjAuNTQwODU2MDMxMTI4NDA0NiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNjMwNjYyMDIwOTA1OTIzNCwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjc1MjYxMzI0MDQxODExODYsInkiOjAuMTM2MTg2NzcwNDI4MDE1NTUsIngyIjowLjk1OTkzMDMxMzU4ODg1MDIsInkyIjowLjgzNjU3NTg3NTQ4NjM4MTMsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY4NjQxMTE0OTgyNTc4NCwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy5wbmciLCJoaSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3Zlcml0YWJhbmktMDMtaGkucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-03-hi.png" alt="Select the plugin, Pre-configured" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. प्लगइन का चयन करें">A प्लगइन का विन्यास ड्राफ्ट खोलें जिसे आप कनेक्ट करेंगे।</Card>
+  <Card title="2. रेडी-टू-कॉन्फ़िगरेशन">Copy विभाजन अपने स्वयं के लिंक द्वारा उत्पादित।</Card>
+</CardGroup>
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/LuckPerms/config.yml"
+storage-method: mysql
+data:
+  address: db.example.com:3306
+  database: DATABASE_NAME
+  username: DATABASE_USER
+  password: 'DATABASE_PASSWORD'
+  table-prefix: 'zonely_perms_'
+sync-minutes: 1
+```
+
+</div>
+
+**टेबल-प्रीफिक्स** मान **A shy.** मिलान के रूप में। **सिंक-मिनट: 1** गोदाम में अद्यतन एक मिनट अंतराल पर लिया जाता है। फ़ाइल को सहेजें और गेम सर्वर को पुनः आरंभ करें।
+
+---
+
+## Unleaded प्राधिकरण और भूमिका असाइनमेंट
+
+आप सीधे कंसोल कमांड या डिलीवरी के बिना इन-गेम प्राधिकरणों की भूमिका को निर्यात कर सकते हैं।
+
+### 1. गेंद के साथ खेल समूह से कनेक्ट
+
+प्रबंधन पैनल में Zonely:
+**Users → Roller → Role Insert**
+
+1. प्रकार भूमिका नाम (जैसे `VIP`)।
+2. **खेल Authorization → Authorization अनुमतियाँ** क्षेत्र में समूह नोड्स जोड़ते हैं (जैसे `group.vip`)। LuckPerms पक्ष `vip` समूह पर एक ही द्वीप को परिभाषित किया जाना चाहिए।
+3. साइट पर अनुमतियों की भूमिका **परमिट** टैब से चुनें।
+
+### 2. भूमिका की अवधि निर्धारित करें
+
+**अवधि** टैब पर प्राधिकरण की वैधता के प्रकार का चयन करें:
+* **असीमित:** स्थायी प्राधिकरण को परिभाषित करता है।
+* **सीमित:** यह एक निश्चित समय के बाद स्वत: ढाल प्राधिकरण को परिभाषित करता है (जैसे... `30d` = 30 दिन, `10m` = 10 मिनट)।
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r11-sure-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLgpLjgpK7gpK8g4KSV4KS+IOCkquCljeCksOCkleCkvuCksCwg4KSw4KWL4KSyIOCkn+CkvuCkh+CkriIsImxvY2FsZSI6ImhpIiwibGF5b3V0Ijp7IndpZHRoIjo5MzksImhlaWdodCI6Mjk4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo4OTEsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDYzODk3NzYzNTc4Mjc0NzYsInkiOjAuMjg0ODE1NDM2MjQxNjEwNzYsIngyIjowLjkzNjEwMjIzNjQyMTcyNTIsInkyIjowLjQyNTc1NTAzMzU1NzA0Njk3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0NzgxNjgyNjQxMTA3NTYsInkiOjAuMjg0ODE1NDM2MjQxNjEwNzYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA2Mzg5Nzc2MzU3ODI3NDc2LCJ5IjowLjY1MjI2NTEwMDY3MTE0MSwieDIiOjAuOTM2MTAyMjM2NDIxNzI1MiwieTIiOjAuNzk5OTE2MTA3MzgyNTUwNCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDc4MTY4MjY0MTEwNzU2LCJ5IjowLjY1MjI2NTEwMDY3MTE0MSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS5wbmciLCJoaSI6Ii9pbWFnZXMvcGFuZWwvcm9sZXMtZ3VpZGUtMjAyNjEwMjUvcjExLXN1cmUtaGkucG5nIn19 */}
+<img src="/images/panel/roles-guide-20261025/r11-sure-hi.png" alt="Time Type, Role Time" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. समय प्रकार">CXZCXQX</Card>
+  <Card title="2. रोल टाइम">Enter सीमित प्राधिकरण के लिए वैधता समय।</Card>
+</CardGroup>
+
+### 3. उपयोगकर्ता या स्टोर उत्पाद से कनेक्ट करें
+
+<Tabs>
+<Tab title="उपयोगकर्ता को प्रत्यक्ष असाइनमेंट">
+**रोलर → रोल वेर** स्क्रीन में प्रवेश करें। उपयोगकर्ता नाम और भूमिका का चयन करें। **zonely_perms_** जब आप बटन दबाते हैं, तो प्राधिकरण तुरंत डेटाबेस में लिखा जाता है। यदि खिलाड़ी गेम में है तो `sync-minutes` उस समय जब गेम सर्वर से जुड़ा हुआ है, तब उस समय सक्रिय होता है।
+</Tab>
+<Tab title="दुकान उत्पाद के साथ स्वचालित नियुक्ति">
+**स्टोर → उत्पाद** संपादित करें VIP उत्पाद को अनुभाग में बेचा जाने वाला। **सामान्य → रोलर को सौंपा जाना** उस भूमिका का चयन करें जिसे आप क्षेत्र से तैयार करते हैं और उत्पाद को बचाते हैं। जब खरीद पूरी हो जाती है, तो भूमिका और अधिकार को तुरंत वितरण के बिना परिभाषित किया जाता है।
+</Tab>
+</Tabs>
+
+### 4. शेष समय का पालन करें
+
+जब आप रोलर पेज पर उपयोगकर्ता रिकॉर्ड खोलते हैं, तो आप शेष समय और अवधि की भूमिका के बाद घड़ी आइकन के अंत की तारीख देख सकते हैं। जब समय समाप्त हो जाता है, तो सिस्टम स्वचालित रूप से भूमिका को समाप्त कर देता है और इन-गेम लकपर्म अनुमतियों को समाप्त कर देता है।
+
+---
+
+[LuckPerms आधिकारिक स्रोत](https://github.com/LuckPerms/LuckPerms) · [भूमिका](/hi/guides/permissions) · [उत्पाद](/hi/guides/products) · [कनेक्शन और उपकरण](/hi/integrations/overview)

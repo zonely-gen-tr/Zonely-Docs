@@ -1,0 +1,45 @@
+---
+title: "Shipy"
+description: "Legg til Shipy API-nøkkel til betalingspost."
+icon: "/images/doc-icons/odemeler--shipy.svg"
+---
+
+<img src="/images/doc-icons/odemeler--shipy.svg" alt="Shipy logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Legg Shipy API nøkkelen til betalingsposten.
+
+## Få informasjon om leverandøren
+
+Forbered API nøkkelen til betalingsintegrasjon i Shipy-medlems arbeidsbordspanel.
+
+
+
+## Forbered Zonely-rekord
+
+Ledelsespanelet **Betalingsmetoder** åpner delen. **Legg til betalingsmetode** forbereder ny registrering med; **Title** skriver navnet for å vise brukeren til feltet. Fra infrastrukturlisten **Skip** Select.
+
+| Zonely Area | Informasjon å skrive inn |
+| --- | --- |
+| **Shipy Password** | Shipy payment API key; use integration key instead of account login password. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-shipy-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNoaXB5LW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1zaGlweS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTaGlweSBwYXNzb3JkIiwibG9jYWxlIjoibmIiLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjoxMDAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4yOSwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNzEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4yOSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1zaGlweS5wbmciLCJuYiI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktc2hpcHktbmIucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-shipy-nb.png" alt="Shipy Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Shipy passord">Enter Shipy passordinformasjon på samme leverandørkonto.</Card>
+</CardGroup>
+
+## Koble til varslingsadressen
+
+Etter at du har logget deg på **Rediger** Åpne med. **Tilbaketrekk URL** Få full adresse på denne slipen med kopiknappen på linjen. Overfør denne adressen, inkludert varslingsfeltet i leverandøren, spørringsparametre.
+
+Match Shipy varslingsområde med tilbaketrekking URL-verdi av denne rekorden. Oppdater betalingsposten når du endrer nøkkelen.
+
+## Følg prosessen
+
+Betaling **Kjøp → Betalinger** Åpne fra delen. Sammenlign leverandørens transaksjonsnummer, beløp og betalingsstatus med tilsvarende registrering. Produktet overvåkes fra separate poster med balanselasting.
+
+[Shipy forsyning](https://www.shipy.net/) · [Betalingsposter og historie](/nb/guides/payment-gateways) · [Betalingsformer](/nb/payments/overview)

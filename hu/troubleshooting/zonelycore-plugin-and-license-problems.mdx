@@ -1,0 +1,33 @@
+---
+title: "ZonelyCore: telepítési és kapcsolódási problémák"
+description: "A ZonelyCore összekapcsolja a Minecraft-szerver fiókjait, áruházát és más bekapcsolt moduljait a Zonely webes paneljével."
+icon: "/images/doc-icons/ui-puzzle.svg"
+---
+
+A ZonelyCore összekapcsolja a Minecraft-szerver fiókjait, áruházát és más bekapcsolt moduljait a Zonely webes paneljével.
+
+---
+
+## A leggyakrabban feltett problémák és megoldások
+
+<AccordionGroup>
+  <Accordion title="ZonelyCore BungeeCord vagy Velocity proxy szerver nem működik">
+
+A ZonelyCore JAR-fájlt a Spigot/Paper játékszerver `plugins/` mappájába telepítse, ne a BungeeCord vagy Velocity proxyra. Indítsa újra a játékszervert, és ellenőrizze az indulási naplót.
+
+  </Accordion>
+
+  <Accordion title="A ZonelyCore nem kapcsolódik a panel adatbázisához">
+
+Ellenőrizze a `database.mysql` adatokat a `plugins/ZonelyCore/config.yml` fájlban és az adatbázis elérhetőségét. Az áruház használatakor a `web-token` egyezzen a panelen az adott játékszerverhez létrehozott tokennel. Az általános telepítéshez nem szükséges `web-token`.
+
+  </Accordion>
+
+  <Accordion title="A játékon belüli menük nem nyílnak meg">
+
+Az áruházhoz a `/store`, a profilhoz a `/webprofile`, a kezelési súgóhoz a `/zc` parancsot használja. Telepítse a ProtocolLib és PlaceholderAPI bővítményeket, és kapcsolja be a szükséges modult a `config.yml` fájlban. Indítsa újra a szervert, és ellenőrizze a betöltési hibákat a konzolon.
+
+  </Accordion>
+</AccordionGroup>
+
+[ZonelyCore · SpigotMC](https://www.spigotmc.org/resources/core-zonely-eklentisi-web-paneli-ma%C4%9Faza-hesap-g%C3%BCvenli%C4%9Fi-ve-turnuva-sistemleri.129652/)

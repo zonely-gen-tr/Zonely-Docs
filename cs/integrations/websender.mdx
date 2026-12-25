@@ -1,0 +1,81 @@
+---
+title: "ZonelyWebSender"
+description: "Nainstalujte připojení portu nebo bez portu pro dodání skriptu Minecraft."
+icon: "/images/doc-icons/baglantilar--websender.svg"
+---
+
+ZonelyWebSender je s konzolou na Minecraft serverových příkazů z webu. Stránka se připojí k plugin v portu připojení; plugin v bezportní připojení funguje z webu.
+
+## Nainstalujte plugin
+
+[Z oficiálních publikací](https://github.com/zonely-gen-tr/ZonelyWebSender/releases) Stáhnout JAR soubor. **plugs/** Dejte ho do složky a vytvořený v prvním začátku **Plugins/ZonelyWebSender/config.yml** otevřít soubor.
+
+## Vyberte typ připojení
+
+<Tabs>
+<Tab title="s portem">
+<div className="zn-developer-code">
+
+```yaml title="S portem · config.yml" icon="/images/doc-icons/ui-file-code.svg" lines highlight={1-3}
+connection-mode: port
+socketPort: 9876
+socketPassword: 'YOUR_LONG_UNIQUE_PASSWORD'
+relay-url: ''
+```
+
+</div>
+
+**socketPort**TCP port, který odděluje váš hosting pro WebSender. **socketHeslo**Společné heslo, které budete používat na panelu.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-web-port-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydC1jcy5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXdlYi1wb3J0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlJlxb5pbSBwxZlpcG9qZW7DrSwgSVAgYWRyZXNhIHNlcnZlcnUsIHBvcnQgUGx1Z2luLCBoZXNsbyBQbHVnaW4iLCJsb2NhbGUiOiJjcyIsImxheW91dCI6eyJ3aWR0aCI6NzczLCJoZWlnaHQiOjM5MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC4yMTExOTU5Mjg3NTMxODA2NiwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjMxODA2NjE1Nzc2MDgxNDI2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuMjExMTk1OTI4NzUzMTgwNjYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC41NDQ1MjkyNjIwODY1MTQsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC42NTEzOTk0OTEwOTQxNDc2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNTQ0NTI5MjYyMDg2NTE0LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNjgxOTMzODQyMjM5MTg1NywieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjc4ODgwNDA3MTI0NjgxOTQsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC42ODE5MzM4NDIyMzkxODU3LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuODE5MzM4NDIyMzkxODU3NSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjkyNjIwODY1MTM5OTQ5MSwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjgxOTMzODQyMjM5MTg1NzUsInRleHQiOiI0IiwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXdlYi1wb3J0LnBuZyIsImNzIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4td2ViLXBvcnQtY3MucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-web-port-cs.png" alt="Connection mode, Server IP Address, Plugin Port, Plugin Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Režim připojení">Zápas s portem nebo bezportový výběr na plugin.</Card>
+  <Card title="2. Adresa IP serveru">Zadejte protihodnotu v konfiguraci serveru.</Card>
+  <Card title="3. Přidání do přístavu">Zadejte protihodnotu v konfiguraci serveru.</Card>
+  <Card title="4. Heslo modulu">Zadejte protihodnotu v konfiguraci serveru.</Card>
+</CardGroup>
+</Tab>
+<Tab title="bez přístavu">
+<div className="zn-developer-code">
+
+```yaml title="Bez portu · config.yml" icon="/images/doc-icons/ui-file-code.svg" lines highlight={1-3}
+connection-mode: portless
+relay-url: 'https://example.com'
+socketPassword: 'YOUR_LONG_UNIQUE_PASSWORD'
+poll-ticks: 20
+```
+
+</div>
+
+**Relay- url** Typ vaší stránky je HTTPS root adresa v poli. **socketHeslo** panel by měl být stejný. V tomto režimu, plugin se připojí k webu ven.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-web-portless-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydGxlc3MtY3MucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydGxlc3Mtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiUmXFvmltIHDFmWlwb2plbsOtLCBJUCBhZHJlc2Egc2VydmVydSwgaGVzbG8gbW9kdWx1IiwibG9jYWxlIjoiY3MiLCJsYXlvdXQiOnsid2lkdGgiOjc3MywiaGVpZ2h0IjozMzksImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjcyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuMjQ0ODM3NzU4MTEyMDk0NCwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjM2ODczMTU2MzQyMTgyODksImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC4yNDQ4Mzc3NTgxMTIwOTQ0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNjMxMjY4NDM2NTc4MTcxMSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjc1NTE2MjI0MTg4NzkwNTYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC42MzEyNjg0MzY1NzgxNzExLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNzkwNTYwNDcxOTc2NDAxMiwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjkxNDQ1NDI3NzI4NjEzNTcsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC43OTA1NjA0NzE5NzY0MDEyLCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydGxlc3MucG5nIiwiY3MiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydGxlc3MtY3MucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-web-portless-cs.png" alt="Connection mode, Server IP Address, Plugin Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Režim připojení">Zápas s portem nebo bezportový výběr na plugin.</Card>
+  <Card title="2. Adresa IP serveru">Zadejte protihodnotu v konfiguraci serveru.</Card>
+  <Card title="3. Heslo modulu">Zadejte protihodnotu v konfiguraci serveru.</Card>
+</CardGroup>
+</Tab>
+</Tabs>
+
+## Vytvořit záznam obrazu
+
+Management panel **Skladování → Servery** otevřít část. Přidat nový server nebo upravit odpovídající záznam. Jako vozidlo **websender**Select režim, který používáte na plugin jako odkaz. Shoda adresa, TCP port a heslo v režimu port. Použijte stejné společné heslo v režimu portless.
+
+Uložit soubor a restartovat herní server. Vyberte registraci, kterou připravíte jako doručovací server produktu.
+
+## View link
+
+Použijte ovládání připojení na panelu. Pokud je na připojení k portu timeout, můžete porovnat přístup a port TCP; adresu stránky, přístup k HTTPS a společné heslo v režimu portless. Pokud je připojení nainstalováno, ale produkt není dodáván, zkontrolujte výběr serveru a příkaz konzole.
+
+[Projekt a konfigurace](https://github.com/zonely-gen-tr/ZonelyWebSender) · [Servery](/cs/guides/servers) · [Spojovací a nástrojové nástroje](/cs/integrations/overview)

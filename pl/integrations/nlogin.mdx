@@ -1,0 +1,86 @@
+---
+title: "NLogin"
+description: "Dopasuj kolumny konta i format hasła z nLogin."
+icon: "/images/doc-icons/baglantilar--nlogin.svg"
+---
+
+Nazwa użytkownika, hasło i pomocnicze obszary konta są ustawione zgodnie z tą samą strukturą tabeli w podłączeniu nLogin. Zonely **Lista dyskusyjna** Przygotuj kolumny, których nLogin potrzebuje przy użyciu tabeli.
+
+## Instaluj dystrybucję
+
+[nLogin z przewodnika instalacyjnego](https://docs.nickuc.com/nlogin/) Wybierz pakiet, który pasuje do serwera lub struktury proxy. Zatrzymaj serwer po utworzeniu plików ustawień. Na jednym serwerze plik **plug-in/nLogin/config.yml** jest edytowalny; dla układu proxy [Instalacja pośrednicząca](https://docs.nickuc.com/nlogin/proxy/setup/) Follow.
+
+## Połącz tabelę konta
+
+Zonely panel **Ustawienia → Baza danych** otworzyć część. Pobierz adres, port, nazwę i informacje dostępu do własnej bazy danych. Dostępne **database** Dopasuj link i kolumny tabeli w sekcji:
+
+<div className="zn-developer-code">
+
+```yaml title="nLogin config.yml · baza danych i mapowanie pola"
+database:
+  type: MySQL
+  remote:
+    hostname: 'DATABASE_HOST:3306'
+    database: 'DATABASE_NAME'
+    username: 'DATABASE_USER'
+    password: 'DATABASE_PASSWORD'
+    properties:
+      useUnicode: true
+      characterEncoding: 'utf8'
+  pool-settings:
+    maximum-pool-size: 10
+    minimum-idle: 10
+    maximum-lifetime: 1800000
+    connection-timeout: 5000
+  table:
+    account:
+      table-name: 'userslist'
+      columns:
+        ai: 'ai'
+        last-name: 'nick'
+        unique-id: 'unique_id'
+        mojang-id: 'mojang_id'
+        bedrock-id: 'bedrock_id'
+        password: 'password'
+        premium: 'premium'
+        last-ip: 'last_ip'
+        last-seen: 'last_seen'
+        creation-date: 'creation_date'
+        email: 'email'
+        discord: 'discord'
+        settings: 'settings'
+    data:
+      table-name: 'nlogin_data'
+      columns:
+        id: 'id'
+        key: 'key'
+        value: 'value'
+```
+
+</div>
+
+Nazwa gracza **nick**, hasło **password** odczytywane z pola. Próbka **ai**The UUID i nLogin kolumny pomocnicze powinny być z typów plugin oczekiwanych w tabeli. Jeśli struktura tabeli jest inna, przygotować kolumny zgodnie z istniejącym schematem; nie tworzyć drugiego wykresu w tej samej nazwie.
+
+## Make haslo setting
+
+BCRYPT produkuje standardowy bcrypt na stronie używając **M2A** Użyj opcji w strukturze konfiguracji własnej wersji nLogin.
+
+<div className="zn-developer-code">
+
+```yaml title="Ustawienie wersji z sekcją haseł root"
+passwords:
+  hashing:
+    algorithm: 'BCRYPT2A'
+    bcrypt:
+      rounds: 10
+```
+
+</div>
+
+W SHA256 wyjście innego plugin ze starszym AuthMe SHA Zapisy strony mogą nie być takie same. Dopasowanie formatu hasła do istniejących kont. Zapisz konfigurację i ponownie uruchom serwer.
+
+## Widok przepływu konta
+
+Tabela i **nick** sprawdzają ustawienia haszu, jeśli mapa nie jest przyjęta. Użyj rejestracji, logowania i zmiany hasła w tym samym układzie konta.
+
+[Konfiguracja nLogin](https://docs.nickuc.com/nlogin/config/template/) · [Baza danych](/pl/guides/database) · [Połączenia i narzędzia](/pl/integrations/overview)

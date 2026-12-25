@@ -1,0 +1,86 @@
+---
+title: "NILogin"
+description: "Match kontokolonner og passordformat med NILogin."
+icon: "/images/doc-icons/baglantilar--nlogin.svg"
+---
+
+Brukernavn, passord og hjelpekontoområder er satt i henhold til samme tabellstruktur i nLogin-tilkoblingen. Zonely **Nyhetsliste** Forbered kolonnene som nLogin trenger når du bruker tabellen.
+
+## Installer distribusjon
+
+[nLogin fra installasjonsguiden](https://docs.nickuc.com/nlogin/) Velg pakken som passer til serveren eller proxystrukturen. Stopp serveren etter at du oppretter innstillingsfilene. På én server er **plug-in/nLogin/config.yml**-filen redigerbar; for proxy layout [installasjon av proxy](https://docs.nickuc.com/nlogin/proxy/setup/) Følg.
+
+## Koble kontotabellen
+
+Zonely panel **Innstillinger → Database** åpne delen. Få adressen, porten, navnet og tilgangsinformasjonen i din egen database. Tilgjengelig **database** Passer til lenke- og tabellkolonnene i avsnittet:
+
+<div className="zn-developer-code">
+
+```yaml title="nLogin-oppsett.yml · database og feltkartlegging"
+database:
+  type: MySQL
+  remote:
+    hostname: 'DATABASE_HOST:3306'
+    database: 'DATABASE_NAME'
+    username: 'DATABASE_USER'
+    password: 'DATABASE_PASSWORD'
+    properties:
+      useUnicode: true
+      characterEncoding: 'utf8'
+  pool-settings:
+    maximum-pool-size: 10
+    minimum-idle: 10
+    maximum-lifetime: 1800000
+    connection-timeout: 5000
+  table:
+    account:
+      table-name: 'userslist'
+      columns:
+        ai: 'ai'
+        last-name: 'nick'
+        unique-id: 'unique_id'
+        mojang-id: 'mojang_id'
+        bedrock-id: 'bedrock_id'
+        password: 'password'
+        premium: 'premium'
+        last-ip: 'last_ip'
+        last-seen: 'last_seen'
+        creation-date: 'creation_date'
+        email: 'email'
+        discord: 'discord'
+        settings: 'settings'
+    data:
+      table-name: 'nlogin_data'
+      columns:
+        id: 'id'
+        key: 'key'
+        value: 'value'
+```
+
+</div>
+
+Spillernavn **nick**, passord **password** Les fra feltet. Prøve **ai**Den UUID og NILogin- hjelpekolonner bør være med de typer plugin som forventes i tabellen din. Hvis tabellstrukturen er annerledes, må du forberede kolonnene i henhold til eksisterende skjema; ikke opprette et andre diagram i samme navn.
+
+## Gjør passordinnstilling
+
+BCRYPT produserer standard bcrypt på nettstedet ved hjelp av **M2A** Bruk alternativet i konfigurasjonsstrukturen til din egen NILogin-versjon.
+
+<div className="zn-developer-code">
+
+```yaml title="Innstilling av versjoner med en rotpassordseksjon"
+passwords:
+  hashing:
+    algorithm: 'BCRYPT2A'
+    bcrypt:
+      rounds: 10
+```
+
+</div>
+
+Den SHA256 utgang av et annet plugin med eldre AuthMe SHA poster på nettstedet kan ikke være på samme måte. Pass passordformatet i henhold til eksisterende kontoer. Lagre konfigurasjonen og start serveren på nytt.
+
+## Vis kontoflyt
+
+Tabell og **nick** sjekk hash-innstillingen dersom kartet ikke er akseptert. Bruk registrering, innlogging og passordendring i samme kontooppsett.
+
+[nLogin- oppsett](https://docs.nickuc.com/nlogin/config/template/) · [Database](/nb/guides/database) · [Tilkoblinger og verktøy](/nb/integrations/overview)

@@ -1,0 +1,143 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kayıt güncelle",
+    "version": "1.0",
+    "description": "Kayıt güncelle işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Menus_MenusUpdateController_POST",
+        "summary": "Kayıt güncelle",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Menus"
+              ],
+              "default": "Menus"
+            },
+            "example": "Menus"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "MenusUpdateController"
+              ],
+              "default": "MenusUpdateController"
+            },
+            "example": "MenusUpdateController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Kayıt kimliği."
+                  },
+                  "icon2": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "menu_type2": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "modal_type2": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "modal_text": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "link": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "target": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "Açıklama."
+                  },
+                  "parent_id": {
+                    "type": "string",
+                    "description": "İlgili kaydın kimliği."
+                  },
+                  "title": {
+                    "type": "string",
+                    "description": "Başlık."
+                  },
+                  "button_title": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "button_url": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "button_color": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "rgb": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Menus&container=MenusUpdateController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --form 'id=ALAN_DEGERI' \\\n  --form 'icon2=ALAN_DEGERI' \\\n  --form 'menu_type2=ALAN_DEGERI' \\\n  --form 'modal_type2=ALAN_DEGERI' \\\n  --form 'modal_text=ALAN_DEGERI' \\\n  --form 'link=ALAN_DEGERI' \\\n  --form 'target=ALAN_DEGERI' \\\n  --form 'description=ALAN_DEGERI' \\\n  --form 'parent_id=ALAN_DEGERI' \\\n  --form 'title=ALAN_DEGERI' \\\n  --form 'button_title=ALAN_DEGERI' \\\n  --form 'button_url=ALAN_DEGERI' \\\n  --form 'button_color=ALAN_DEGERI' \\\n  --form 'rgb=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

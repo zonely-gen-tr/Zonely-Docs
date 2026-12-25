@@ -1,0 +1,29 @@
+---
+title: "Domän och Zonely-licens"
+icon: "/images/doc-icons/baslangic--lisans-islemleri.svg"
+---
+
+Den kostnadsfria licensen är knuten till domänen. En ominstallation använder den befintliga licensen. Avstängda och återkallade licenser återaktiveras inte.
+
+Webbplatsen och databasen körs på din server. Zonely kontrollerar licensen centralt. Discord-boten och Zonely AI är valfria centrala tjänster.
+
+[Discord](/sv/guides/discord-bot) · [Zonely AI](/sv/guides/zonely-ai) · [LICENSE.md](https://github.com/zonely-gen-tr/Zonely/blob/main/LICENSE.md)
+
+## Hur verifiering fungerar
+
+För aktivering sparar Zonely domän, serverns IP-adress, operativsystem, arkitektur samt versioner av PHP och programvaran. Webbplatsen sparar den signerade licensen i en privat katalog på servern. Zonely registrerar också tidpunkterna för den första och sista kontakten.
+
+Webbplatsen kontrollerar signaturen lokalt. Det normalt cachar en aktiv status i 15 minuter. Den första begäran efter det intervallet utlöser en annan kontroll.
+
+Under ett tillfälligt avbrott kan den sista signerade statusen användas tills den löper ut, i högst 24 timmar från den senaste kontrollen. Den ursprungliga installationen kräver en anslutning.
+
+## Nästa steg förblir funktionshindrade
+
+- Kontrollera att domänen pekar på rätt server och att installationssidan öppnas via HTTPS utan omdirigering.
+- När du flyttar domäner, verifiera licensen för den nya adressen först. Kopiera webbplatsfiler ändrar inte den licensierade domänen.
+
+Licenser för produkter som säljs i din butik hanteras separat.
+
+**Relaterade guider**
+
+[Installera Zonely](/sv/getting-started/installation) · [Licensierade produkter](/sv/guides/licensed-products) · [Första webbplatsen setup](/sv/getting-started/initial-site-setup)

@@ -1,0 +1,20 @@
+---
+title: "PayNow"
+description: "Fyll på saldo med PayNow"
+icon: "/images/payments/paynow.png"
+---
+
+<img src="/images/payments/paynow.png" alt="PayNow" width="56" height="56" />
+
+Spelaren anger beloppet och systemet skapar varan vid betalning.
+
+## Fyll på saldo med PayNow
+
+1. Välj PayNow under butikens betalningsmetoder.
+2. Ange butiks-ID och API-nyckel. **Store ID** · [API Key](https://dashboard.paynow.gg/api-keys)
+3. Kopiera aviseringsadressen till PayNow och välj den här händelsen. `ON_ORDER_COMPLETED`
+4. Ange signeringsnyckeln i **Webhook Secret** och spara.
+
+Kontrollera att butiken är i produktionsläge och att växelkursen stämmer. Saldot uppdateras när beställningen har verifierats.
+
+[PayNow Dashboard](https://dashboard.paynow.gg/) · [PayNow Webhooks](https://docs.paynow.gg/webhooks/events/on-order-completed/)

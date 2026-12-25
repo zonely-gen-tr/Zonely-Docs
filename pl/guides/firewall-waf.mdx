@@ -1,0 +1,42 @@
+---
+title: "Zapora i ruch"
+description: "Konfiguracja built- w ochronie stron internetowych i połączyć opcjonalną bramkę WWW i gry."
+icon: "/images/doc-icons/rehberler--guvenlik-duvari.svg"
+---
+
+Built- in checks requests that reaching the PHP application. Wybierz przedział czasowy w zakładce ruchu, aby przejrzeć trendy. Szczegóły kraju pojawiają się, gdy dane lokalizacyjne są dostępne.
+
+<a className="zn-doc-figure" href="/images/guide-202612/pl/security.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9wbC9zZWN1cml0eS5wbmciLCAib3JpZ2luYWxTcmMiOiAiL2ltYWdlcy9ndWlkZS0yMDI2MTIvcGwvc2VjdXJpdHktc291cmNlLnBuZyIsICJhbHQiOiAiT2Nocm9uYSBJUCBpIHpld27EmXRyem5lIGZpcmV3YWxsZSIsICJodG1sSW1hZ2UiOiB0cnVlLCAibG9jYWxlIjogInBsIiwgImxheW91dCI6IHsid2lkdGgiOiAxMjMwLCAiaGVpZ2h0IjogMTU3LCAiaW1hZ2VYIjogMCwgImltYWdlWSI6IDAsICJpbWFnZVdpZHRoIjogMTIzMCwgImJhY2tncm91bmQiOiAiIzBiMTExYiIsICJ0cmFuc3BhcmVudCI6IGZhbHNlfSwgInNoYXBlcyI6IFt7InR5cGUiOiAicmVjdCIsICJ4IjogMC4xMDIwMDM2NDI5ODcyNDk1NSwgInkiOiAwLjQ4NTcxNDI4NTcxNDI4NTcsICJ4MiI6IDAuMjA0MDA3Mjg1OTc0NDk5MSwgInkyIjogMC44MjE0Mjg1NzE0Mjg1NzE0LCAiY29sb3IiOiAiIzYwYTVmYSIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuMDE1NDgyNjk1ODEwNTY0NjYzLCAieSI6IDAuNjU3MTQyODU3MTQyODU3MSwgImNvbG9yIjogIiM2MGE1ZmEiLCAidGV4dCI6ICIxIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfSwgeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuNTA5MTA3NDY4MTIzODYxNSwgInkiOiAwLjQ4NTcxNDI4NTcxNDI4NTcsICJ4MiI6IDAuNjQ2NjMwMjM2Nzk0MTcxMiwgInkyIjogMC44MjE0Mjg1NzE0Mjg1NzE0LCAiY29sb3IiOiAiI2IxOTZmZiIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuNjYzOTM0NDI2MjI5NTA4MiwgInkiOiAwLjY1NzE0Mjg1NzE0Mjg1NzEsICJjb2xvciI6ICIjYjE5NmZmIiwgInRleHQiOiAiMiIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX1dfQ== */}
+<img src="/images/guide-202612/pl/security.png" alt="Ochrona IP i zewnętrzne firewalle" />
+{/* ze:END */}
+</a>
+
+1. Przegląd progów nieudanego logowania, błędne kody weryfikacji i naruszenia przepisów w zakresie ochrony IP. Ustalić okres obserwacji i czas trwania bloku oddzielnie.
+2. Użyj zewnętrznej zakładki ochrony, aby przekierować ruch przez własny proxy. Built- in zasady działają bez oddzielnego pakietu.
+
+## Zewnętrzna ochrona stron internetowych i gier
+
+**WAF** · [Windows](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Windows.zip) · [Linux](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Linux.zip) · [SHA256](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest)
+
+[Przeczytaj przewodnik instalacji serwisowej](/pl/guides/service-installation)
+
+Sprawdź, czy początkowy serwer WWW działa przez HTTPS przed instalacją. Ustaw jego publiczny adres IPv4 w konfiguracji. Dla bramy gry, również określić adres serwera gier i port.
+
+`setup.json → site` · `origin` · `game_origin` · `game_port`
+
+<a className="zn-doc-figure" href="/images/guide-202612/pl/edge.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9wbC9lZGdlLnBuZyIsICJvcmlnaW5hbFNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9wbC9lZGdlLXNvdXJjZS5wbmciLCAiYWx0IjogIlpld27EmXRyem5lIHBvZMWCxIVjemVuaWUgZmlyZXdhbGxhIiwgImh0bWxJbWFnZSI6IHRydWUsICJsb2NhbGUiOiAicGwiLCAibGF5b3V0IjogeyJ3aWR0aCI6IDY5MiwgImhlaWdodCI6IDQ3MywgImltYWdlWCI6IDAsICJpbWFnZVkiOiAwLCAiaW1hZ2VXaWR0aCI6IDY5MiwgImJhY2tncm91bmQiOiAiIzBiMTExYiIsICJ0cmFuc3BhcmVudCI6IGZhbHNlfSwgInNoYXBlcyI6IFt7InR5cGUiOiAicmVjdCIsICJ4IjogMC4wNzQ0MzM2NTY5NTc5Mjg4LCAieSI6IDAuNDc2MzAzMzE3NTM1NTQ1LCAieDIiOiAwLjkyNTU2NjM0MzA0MjA3MTIsICJ5MiI6IDAuNTkwMDQ3MzkzMzY0OTI5LCAiY29sb3IiOiAiIzYwYTVmYSIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuMDQzNjg5MzIwMzg4MzQ5NTE2LCAieSI6IDAuNTMzMTc1MzU1NDUwMjM3LCAiY29sb3IiOiAiIzYwYTVmYSIsICJ0ZXh0IjogIjEiLCAid2lkdGgiOiAyLCAidW5pdCI6IDF9LCB7InR5cGUiOiAicmVjdCIsICJ4IjogMC4wNzQ0MzM2NTY5NTc5Mjg4LCAieSI6IDAuNjY1ODc2Nzc3MjUxMTg0OSwgIngyIjogMC45MjU1NjYzNDMwNDIwNzEyLCAieTIiOiAwLjc3OTYyMDg1MzA4MDU2ODcsICJjb2xvciI6ICIjYjE5NmZmIiwgIndpZHRoIjogMi41LCAidW5pdCI6IDEsICJmaWxsIjogZmFsc2UsICJ0aGVtZSI6ICJjdXN0b20ifSwgeyJ0eXBlIjogIm51bWJlciIsICJ4IjogMC4wNDM2ODkzMjAzODgzNDk1MTYsICJ5IjogMC43MjI3NDg4MTUxNjU4NzY3LCAiY29sb3IiOiAiI2IxOTZmZiIsICJ0ZXh0IjogIjIiLCAid2lkdGgiOiAyLCAidW5pdCI6IDF9LCB7InR5cGUiOiAicmVjdCIsICJ4IjogMC41NDIwNzExOTc0MTEwMDMzLCAieSI6IDAuODE3NTM1NTQ1MDIzNjk2NiwgIngyIjogMC44MDI1ODg5OTY3NjM3NTQxLCAieTIiOiAwLjkxOTQzMTI3OTYyMDg1MywgImNvbG9yIjogIiM1OGRiYzEiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjUxMTMyNjg2MDg0MTQyNCwgInkiOiAwLjg2OTY2ODI0NjQ0NTQ5NzcsICJjb2xvciI6ICIjNThkYmMxIiwgInRleHQiOiAiMyIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX1dfQ== */}
+<img src="/images/guide-202612/pl/edge.png" alt="Zewnętrzne podłączenie firewalla" />
+{/* ze:END */}
+</a>
+
+1. Wprowadź adres zarządzania. Jest on oddzielony od adresu serwera źródłowego.
+2. Wprowadź klucz zarządzania wygenerowany podczas konfiguracji.
+3. Sprawdź połączenie i zapisać udany wynik. Po zmianie DNS, załadować stronę i sprawdzić dziennik ruchu.
+
+   `panel.json → waf` · `waf_key`
+
+Jeśli włączyłeś bramkę do gry, zacznij od jednego gracza testowego. Postępuj zgodnie z dołączonymi instrukcjami dotyczącymi adresów graczy. Zaufaj tylko swojej własnej bramie.
+
+`real-ip/SETUP.txt`

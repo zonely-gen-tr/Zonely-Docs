@@ -1,0 +1,146 @@
+---
+title: "Shopier OSB"
+description: "Automatisk ordermeddelande och kreditförsäljning installation genom att skapa produkter från Shopier butik."
+icon: "/images/doc-icons/odemeler--shopier-osb.png"
+---
+
+<img src="/images/doc-icons/odemeler--shopier-osb.png" alt="Shopier OSB logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+De grundläggande installations- och automatiska ordermeddelandestegen som krävs för att göra kreditförsäljning via Shopier beskrivs nedan.
+
+Shopier OSB är den ordermeddelande integration som används genom att skapa produkter direkt i din Shopier butik. [Shopier PAT](/sv/payments/shopier-pat) Olika produkter från metoden öppnas i din Shopier butik.
+
+<Note>
+**Viktigt:** När Shopier-modulen aktiveras hanteras kreditprodukterna nu inte från de lokala kreditpaketen på panelen, utan direkt från produkterna på Shopier-sidan. I det här fallet är klassiska kreditpaket fortfarande handikappade.
+</Note>
+
+## Hur beräknar man kredit?
+
+Systemkreditbeloppet tar från antalet produkter i namnet:
+
+* **100 Credits** 100 kredit laddas upp till användaren om produkten köps.
+* **250 krediter**, **500 krediter** Beloppet av krediter ska skrivas tydligt i produktnamn.
+* Produkten kan användas som nummer eller prisbackup om det inte finns något. Den mest garantimetoden är att skriva kreditbeloppet i produktens namn tydligt.
+
+## 1. Aktivera Shopier-modul
+
+Från ledningspanelen:
+**Settings → Addons → Shopier**
+
+Aktivera Shopier-modulen och logga in på inställningarna.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-3-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMy1zdi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0zLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlNob3AgTGlua2ksIFBlcnNvbmFsIEFjY2VzcyBTd2l0Y2ggKFBBVCksIE9TQiBBbnbDpG5kYXJuYW1uICYgTMO2c2Vub3JkIiwibG9jYWxlIjoic3YiLCJsYXlvdXQiOnsid2lkdGgiOjEyNDAsImhlaWdodCI6NDgwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTkyLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjI3NzAxNjEyOTAzMjI1ODEsInkiOjAuMjU2MjUsIngyIjowLjk1MjQxOTM1NDgzODcwOTcsInkyIjowLjM0NzkxNjY2NjY2NjY2NjY1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2MDQ4Mzg3MDk2Nzc0MTksInkiOjAuMjU2MjUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjI3NzAxNjEyOTAzMjI1ODEsInkiOjAuMzgzMzMzMzMzMzMzMzMzMzYsIngyIjowLjk1MjQxOTM1NDgzODcwOTcsInkyIjowLjQ3NSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjA0ODM4NzA5Njc3NDE5LCJ5IjowLjM4MzMzMzMzMzMzMzMzMzM2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzcwMTYxMjkwMzIyNTgxLCJ5IjowLjUxMDQxNjY2NjY2NjY2NjYsIngyIjowLjk1MjQxOTM1NDgzODcwOTcsInkyIjowLjYwMjA4MzMzMzMzMzMzMzMsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYwNDgzODcwOTY3NzQxOSwieSI6MC41MTA0MTY2NjY2NjY2NjY2LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMy5wbmciLCJzdiI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0zLXN2LnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-3-sv.png" alt="Shop Linki, Personal Access Switch (PAT), OSB User Name & Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Shop Link">Enter hela länken till din Shopier store.</Card>
+  <Card title="2. Personal Access Switch (PAT)">Enter nyckeln som skapats på Shopier panel.</Card>
+  <Card title="OSB Användarnamn & Lösenord">Ange användarnamn och lösenord i ordermeddelandefältet.</Card>
+</CardGroup>
+
+## 2. Få Shopier butikslänk
+
+1. Logga in på ditt Shopier-konto.
+2. Kopiera din butikslänk.
+3. Ledningspanel **Shop Link** Paste det i fältet.
+
+Provformat:
+`www.shopier.com/magazaadi`
+
+> [!NOTE]
+> Det kan bara fungera om du skriver butiksnamnet, men den mest hälsosamma metoden är att ange hela butikslänken.
+
+## 3. Skapa personlig åtkomstnyckel
+
+1. aktivera tvåstegsverifiering på ditt Shopier-konto.
+2. Meny **Kontohantering → Personlig åtkomst Switch** Ange avsnittet.
+3. Skapa en ny personlig åtkomstnyckel.
+4. Kopiera nyckeln du skapar.
+5. Ledningspanel **Personlig åtkomst Key** Paste it in the field.
+
+> [!NOTE]
+> Om du integrerar för ditt eget Shopier-konto behöver du inte öppna utvecklarläget. Personlig åtkomstbrytare är tillräckligt.
+
+## 4. OSB användarnamn och OSB lösenord
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-0-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMC1zdi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0wLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkludGVncmF0aW9uc21lbnksIGF1dG9tYXRpc2sgb3JkZXJtZWRkZWxhbmRlIChPU0IpIiwibG9jYWxlIjoic3YiLCJsYXlvdXQiOnsid2lkdGgiOjM4OCwiaGVpZ2h0Ijo2NDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjM0MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wOTI3ODM1MDUxNTQ2MzkxOCwieSI6MC40OTUzNzAzNzAzNzAzNzAzNSwieDIiOjAuNzUsInkyIjowLjU1NDAxMjM0NTY3OTAxMjQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzc1NzczMTk1ODc2Mjg4NywieSI6MC40OTUzNzAzNzAzNzAzNzAzNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMTc1MjU3NzMxOTU4NzYyODcsInkiOjAuNjA5NTY3OTAxMjM0NTY3OSwieDIiOjAuNzUsInkyIjowLjY4NjcyODM5NTA2MTcyODQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzc1NzczMTk1ODc2Mjg4NywieSI6MC42MDk1Njc5MDEyMzQ1Njc5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMC5wbmciLCJzdiI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0wLXN2LnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-0-sv.png" alt="Integrations Menu, Automatic Order Notice (OSB)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="Integrationsmeny">Click på fliken Integrations från Shopier-panelen vänstermeny.</Card>
+  <Card title="2. Automatisk ordermeddelande (OSB)">Get användarnamn och lösenordsinformation genom att öppna OSB-undermenyn.</Card>
+</CardGroup>
+
+1. Shopier konto **Ytterligare funktioner → Ordermeddelande** Ange avsnittet.
+2. Hem **OSB användarnamn** och **OSB lösenord** Få information.
+3. Management panel **OSB Användarnamn** och **OSB lösenord** Paste fälten.
+
+> [!IMPORTANT]
+> **Viktigt:** OSB är en gammal generations funktion i Automatic Order Notice. Det nuvarande alternativa webhook-systemet. Återigen rekommenderas att fylla OSB-information eftersom dessa områden finns tillgängliga på din panel.
+
+## 5. Ange meddelande URL
+
+Om du har en domän som vill webhook, notera eller beställa meddelande URL på Shopier sidan, ange följande adress:
+
+```
+https://siteniz.com/process/shopier
+```
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-1-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMS1zdi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0xLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkFubcOkbGFuIFN0YXR1cyAoQWt0aXYpLCBOb3RpZmllcmluZyBVUkwgKENhbGxiYWNrKSIsImxvY2FsZSI6InN2IiwibGF5b3V0Ijp7IndpZHRoIjoxMjg0LCJoZWlnaHQiOjQ1NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTIzNiwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC44NjkyMzE4OTI1MjMzNjQ1LCJ5IjowLjEwNjgyODE5MzgzMjU5OTEyLCJ4MiI6MC45NTcxNjUxMDkwMzQyNjc5LCJ5MiI6MC4xNjE4OTQyNzMxMjc3NTMzLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2NDk1MzI3MTAyODAzNzQsInkiOjAuMTA2ODI4MTkzODMyNTk5MTIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MjgzNDg5MDk2NTczMjA4NSwieSI6MC4yOTYyNTU1MDY2MDc5Mjk1NCwieDIiOjAuODA5MDU2MTcyMTE4MzgwMSwieTIiOjAuMzg0MzYxMjMzNDgwMTc2MiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44MTY4NDQzMzQxMTIxNDk1LCJ5IjowLjI5NjI1NTUwNjYwNzkyOTU0LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMS5wbmciLCJzdiI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0xLXN2LnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-1-sv.png" alt="Notification Status (Activ), Notification URL (Callback)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. anmälningsstatus (Aktiv)">Verify att den automatiska ordermeddelandetjänsten är aktiv.</Card>
+  <Card title="2. anmäla URL (Callback)">https://siteniz.com/process/shopier adresini girin.</Card>
+</CardGroup>
+
+Denna adress gör det möjligt för orderinformationen att automatiskt komma fram till din webbplats när betalningen är klar.
+
+## 6. Skapa en låneprodukt
+
+Ange följande avsnitt på Shopier-panelen:
+**Products → Product Listing**
+
+1. **Ny produkt** Skapa.
+2. Skriv produktnamnet med kreditkvantitet.
+   * `100 Kredi`
+   * `250 Kredi`
+   * `500 Kredi`
+3. Fyll i pris, beskrivning, visuell och annan grundläggande information.
+4. Spara och lista produkten.
+
+> [!NOTE]
+> Produktbeskrivning är inte obligatorisk. För kreditbelastningssystem behöver **Order Anpassningsanmärkning** inte fylla utrymmet.
+
+## 7 Hur fungerar e-post match?
+
+Systemet tar emot kundens e-postadress som anges på betalningsskärmen Shopier och matchar användarkontot på webbplatsen.
+
+Så kund:
+* E-postadress som använder på Shopier betalningsskärm
+* E-postadress på webbplatsens konto
+
+**should be the same.**
+
+> [!WARNING]
+> **Viktigt:** Om kunden betalar med en annan e-postadress kan systemet inte hitta användaren och krediten laddas inte automatiskt.
+
+## 8 Vad ska man göra för testning?
+
+1. Skapa en låg konsekvent testkreditprodukt i din Shopier-butik:
+   * `1 Kredi` eller `10 Kredi`
+2. Testa din webbplats genom att göra en riktig betalning med din e-postadress du är registrerad.
+3. Kontrollera att krediten automatiskt läggs till efter att betalningen är klar.
+
+Installationen är klar. Nu kan du sälja kredit via Shopier och ge automatisk laddning av kredit efter betalningar.
+
+[Order](/sv/guides/orders) · [Betalningsmetoder översikt](/sv/payments/overview) · [Shopier PAT](/sv/payments/shopier-pat)

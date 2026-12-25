@@ -1,0 +1,146 @@
+---
+title: "Shopier OSB"
+description: "通过从Shoppier商店创建出产品,自动发出订单通知并安装信用销售."
+icon: "/images/doc-icons/odemeler--shopier-osb.png"
+---
+
+<img src="/images/doc-icons/odemeler--shopier-osb.png" alt="Shopier OSB logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+基本安装和自动订单通知步骤,通过下列方式进行信贷销售: Shopier 现将情况说明如下。
+
+Shopier OSB 直接在您中创建产品时使用的指令通知集成 Shopier 商店。 [肖皮尔 PAT](/zh-CN/payments/shopier-pat) 您的操作中打开了不同产品 。 Shopier 商店,我们去买
+
+<Note>
+**重要内容 :** 当 Shopier 模块启动后,信用产品现在不是从面板上的当地信用包管理,而是直接从面板上的产品管理。 Shopier 。在这种情况下,传统的信贷包仍然被禁用。
+</Note>
+
+## 如何计算信用?
+
+系统信用金额取自名称中的产品数量:
+
+* **100 个信用** 100分信用如果购买了产品,则上传给用户.
+* **250 信贷**, **500份信贷** 信用金额应当用产品名称明确写出.
+* *如果没有,产品可以用作数字或价格备份,最有担保的方法就是以产品的名义明确记入信用金额.
+
+## 1. 启动 Shopier 模块
+
+管理小组:
+**Settings → Addons → Shopier**
+
+激活该 Shopier 模块和登录到设置。
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-3-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMy16aC1DTi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0zLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuS4quS6uuiuv+mXruW8gOWFs+WVhuW6l+ael+WFiyhTaG9wIExpbmtpKVBBVCksIE9TQiDnlKjmiLflkI3lr4bnoIEoIFApIiwibG9jYWxlIjoiemgtQ04iLCJsYXlvdXQiOnsid2lkdGgiOjEyNDAsImhlaWdodCI6NDgwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTkyLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjI3NzAxNjEyOTAzMjI1ODEsInkiOjAuMjU2MjUsIngyIjowLjk1MjQxOTM1NDgzODcwOTcsInkyIjowLjM0NzkxNjY2NjY2NjY2NjY1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2MDQ4Mzg3MDk2Nzc0MTksInkiOjAuMjU2MjUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjI3NzAxNjEyOTAzMjI1ODEsInkiOjAuMzgzMzMzMzMzMzMzMzMzMzYsIngyIjowLjk1MjQxOTM1NDgzODcwOTcsInkyIjowLjQ3NSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjA0ODM4NzA5Njc3NDE5LCJ5IjowLjM4MzMzMzMzMzMzMzMzMzM2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzcwMTYxMjkwMzIyNTgxLCJ5IjowLjUxMDQxNjY2NjY2NjY2NjYsIngyIjowLjk1MjQxOTM1NDgzODcwOTcsInkyIjowLjYwMjA4MzMzMzMzMzMzMzMsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYwNDgzODcwOTY3NzQxOSwieSI6MC41MTA0MTY2NjY2NjY2NjY2LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMy5wbmciLCJ6aC1DTiI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0zLXpoLUNOLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-3-zh-CN.png" alt="Shop Linki, Personal Access Switch (PAT), OSB User Name & Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 商店链接">输入您的全部链接 Shopier 商店。</Card>
+  <Card title="2. 个人接入开关(PAT)">输入在 Shopier 面板。 。</Card>
+  <Card title="3. OSB 用户名和密码">在命令通知字段中输入用户名和密码。</Card>
+</CardGroup>
+
+## 2. 获取 Shopier 商店链接
+
+1. 登录到您 Shopier 账户。
+2. 2.复制你的商店链接。
+3. 管理小组 **商店链接** 贴入地中.
+
+样本格式 :
+`www.shopier.com/magazaadi`
+
+> [!NOTE]
+> 只有在写出店名时才能工作,但最健康的方法是进入商店的全链接.
+
+## 3. 创建个人访问密钥
+
+1. 对您启动两步核查 Shopier 账户。
+2. 菜单 **账户管理 – 个人访问开关** 入于一节.
+3. 创建新的个人访问密钥。
+4. 复制您创建的密钥。
+5. 管理小组 **个人访问密钥** 贴入地中.
+
+> [!NOTE]
+> 如果您正在为自己整合 Shopier 账户,您不需要打开开发者模式。个人访问开关就够了。
+
+## 4. OSB 用户名和 OSB 密码
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-0-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMC16aC1DTi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0wLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IumbhuaIkOiPnOWNlSwg6Ieq5Yqo6aG65bqP6YCa55+lKCBFKU9TQikiLCJsb2NhbGUiOiJ6aC1DTiIsImxheW91dCI6eyJ3aWR0aCI6Mzg4LCJoZWlnaHQiOjY0OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MzQwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA5Mjc4MzUwNTE1NDYzOTE4LCJ5IjowLjQ5NTM3MDM3MDM3MDM3MDM1LCJ4MiI6MC43NSwieTIiOjAuNTU0MDEyMzQ1Njc5MDEyNCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43NzU3NzMxOTU4NzYyODg3LCJ5IjowLjQ5NTM3MDM3MDM3MDM3MDM1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4xNzUyNTc3MzE5NTg3NjI4NywieSI6MC42MDk1Njc5MDEyMzQ1Njc5LCJ4MiI6MC43NSwieTIiOjAuNjg2NzI4Mzk1MDYxNzI4NCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43NzU3NzMxOTU4NzYyODg3LCJ5IjowLjYwOTU2NzkwMTIzNDU2NzksInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0wLnBuZyIsInpoLUNOIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNob3BpZXItb3NiLTAtemgtQ04ucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-0-zh-CN.png" alt="Integrations Menu, Automatic Order Notice (OSB)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 整合菜单">单击从中选择的集成标签 Shopier 面板左菜单。</Card>
+  <Card title="2. 自动订购通知(OSB)">打开密码获取用户名和密码信息 OSB 子菜单。</Card>
+</CardGroup>
+
+1. Shopier 账户 **附加特征 + 命令通知** 入于一节.
+2. 内容 **OSB 用户名** 财务报告和已审计财务报表 **OSB 密码** 获取信息。
+3. 管理小组 **OSB 用户名** 财务报告和已审计财务报表 **OSB 密码** 贴地取地.
+
+> [!IMPORTANT]
+> **重要内容 :** OSB 是自动顺序通知的旧的世代特性。当前替代的webhook系统。再次建议填入 OSB 这些信息可以提供给您的面板。
+
+## 5. 输入通知 URL
+
+如果您拥有一个要浏览、通知或命令通知的域名 URL 自动调试 Shopier 边,输入以下地址:
+
+```
+https://siteniz.com/process/shopier
+```
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-1-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMS16aC1DTi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0xLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IumAmuefpeeKtuWGtSjmtLvliqgpLOmAmuefpSBVUkwgKOWbnueUtSkiLCJsb2NhbGUiOiJ6aC1DTiIsImxheW91dCI6eyJ3aWR0aCI6MTI4NCwiaGVpZ2h0Ijo0NTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyMzYsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuODY5MjMxODkyNTIzMzY0NSwieSI6MC4xMDY4MjgxOTM4MzI1OTkxMiwieDIiOjAuOTU3MTY1MTA5MDM0MjY3OSwieTIiOjAuMTYxODk0MjczMTI3NzUzMywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjQ5NTMyNzEwMjgwMzc0LCJ5IjowLjEwNjgyODE5MzgzMjU5OTEyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDI4MzQ4OTA5NjU3MzIwODUsInkiOjAuMjk2MjU1NTA2NjA3OTI5NTQsIngyIjowLjgwOTA1NjE3MjExODM4MDEsInkyIjowLjM4NDM2MTIzMzQ4MDE3NjIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuODE2ODQ0MzM0MTEyMTQ5NSwieSI6MC4yOTYyNTU1MDY2MDc5Mjk1NCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNob3BpZXItb3NiLTEucG5nIiwiemgtQ04iOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMS16aC1DTi5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-1-zh-CN.png" alt="Notification Status (Activ), Notification URL (Callback)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 通知状况(活动四)">验证自动订单通知服务是否有效 。</Card>
+  <Card title="2. 通知 URL(回调)">https://siteniz.com/process/shopier 肾上腺素基林。</Card>
+</CardGroup>
+
+此地址允许命令信息在支付完成后自动到达您的网站。
+
+## 6. 创建出借产品
+
+输入下面关于 Shopier 面板 :
+**Products → Product Listing**
+
+1. **新产品** 创造.
+2. 以信用数量键入产品名称.
+   * `100 Kredi`
+   * `250 Kredi`
+   * `500 Kredi`
+3. 填写价格、说明、视觉和其他基本信息。
+4. 保存并列出产品。
+
+> [!NOTE]
+> 产品描述不是强制性的。对于信用加载系统 **顺序自定义注释** 不需要填充空格。
+
+## 7. 电子邮件如何匹配工作?
+
+系统接收输入在 Shopier 支付屏幕并匹配网站的用户账户.
+
+所以顾客:
+* 使用在下列设备上的电子邮件地址: Shopier 支付屏幕
+* 网站账户上的电子邮件地址
+
+**should be the same.**
+
+> [!WARNING]
+> **重要内容 :** 如果客户用不同的电子邮件地址付款,系统无法找到用户,信用不会自动加载.
+
+## 八. 测试时该做什么?
+
+1. 在您创建低水平的、一致的试取信用产品 Shopier 存储 :
+   * `1 Kredi` 或 或 双 `10 Kredi`
+2. 使用您注册的电子邮件地址进行真实付款,测试您的网站。
+3. 核实在付款后自动加收信贷。
+
+安装完成,现在可以通过 Shopier 并在付款后自动加收信贷。
+
+[命令](/zh-CN/guides/orders) · [付款方法概述](/zh-CN/payments/overview) · [肖皮尔 PAT](/zh-CN/payments/shopier-pat)

@@ -1,0 +1,33 @@
+---
+title: "Användare"
+description: "GET /api/v1/users"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[Referens för API v1](/sv/developers/api-v1)
+
+`GET /api/v1/users` · `GET /api/v1/users/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/users?limit=20&offset=0"
+```
+
+Använd next_offset som offset i nästa listförfrågan. null anger sista sidan.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/users/1"
+```
+
+Priser och saldon är decimalsträngar. Sparade värden beräknar inte kassabelopp eller lagersaldo för varianter.
+
+## Svarsfält
+
+| Svarsfält | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `username` | `string` / `null` |
+| `credit` | `string` / `null` |
+| `created_at` | `string` / `null` |

@@ -1,0 +1,148 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Arkadaşlar",
+    "version": "2026-10-27",
+    "description": "Arkadaşlar işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://example.com",
+      "description": "Örnek alan adı — kendi Zonely kurulumunuzla değiştirin"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "get": {
+        "operationId": "Friends_FriendsListController",
+        "summary": "Arkadaşlar",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Friends"
+              ],
+              "default": "Friends"
+            },
+            "example": "Friends",
+            "description": "Bu işlemin modülü."
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "FriendsListController"
+              ],
+              "default": "FriendsListController"
+            },
+            "example": "FriendsListController",
+            "description": "Modülle birlikte gönderilecek işlem adı."
+          },
+          {
+            "name": "draw",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "İsteğe bağlı sorgu parametresi."
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "İsteğe bağlı sorgu parametresi."
+          },
+          {
+            "name": "length",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "İsteğe bağlı sorgu parametresi."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Yanıt alanları.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "array"
+                    },
+                    "summary": {
+                      "type": "object",
+                      "properties": {
+                        "total": {
+                          "type": "number"
+                        },
+                        "online": {
+                          "type": "number"
+                        },
+                        "pending": {
+                          "type": "number"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request GET \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Friends&container=FriendsListController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\""
+          }
+        ],
+        "security": [
+          {},
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    }
+  },
+  "x-zonely-evidence": {
+    "verification": "historical-response",
+    "historicalDate": "2026-10-16",
+    "sourceCheckedAt": "2026-10-27",
+    "liveExecuted": false,
+    "sources": [
+      {
+        "file": "Files/Src/MVC/Drawers/TemplateRuntime/ScriptSources/Friends/friends_view.php",
+        "line": 7
+      }
+    ]
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

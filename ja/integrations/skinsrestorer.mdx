@@ -1,0 +1,56 @@
+---
+title: "スキン復元剤"
+description: "一般的なMySQLストアとプレーヤービューのためのカスタムスキンを用意します。"
+icon: "/images/doc-icons/baglantilar--skinsrestorer.svg"
+---
+
+SkinsRestorerはプレーヤーのビューを管理します。同じMySQL情報とテーブルのプレフィックスを接続して、複数のサーバーで一般的なスキンストアを使用する。
+
+<Note>
+**Zonely データベースのコンプライアンス:** SkinsRestorerのデータベースチャートは、Zonelyで特別に調整されています。スキームに追加された追加の列のおかげで、システムははるかに最適化され、パフォーマンスが向上します。 UUIDのマッチは、サイトに登録したユーザーアカウントを介して自動的に作成されます。
+</Note>
+
+## プラットフォームパッケージをインストール
+
+[投稿からスキン復元](https://github.com/SkinsRestorer/SkinsRestorer/releases) 独自のプラットフォームに合ったパッケージを入手してください。 JAR ペーパー/スピゴットインストール **plugs/** フォルダに入れます。 プロキシネットワーク [インストール手順を返信](https://skinsrestorer.net/docs/installation) バックエンドのレイアウトにプロキシを適用します。
+
+## 共通データベースを選択
+
+Zonely パーパス **設定 → データベース** パートを開きます。 自分のデータベースのアドレス、ポート、名前、アクセス情報を取得します。 **統合ビルダー → スキン復元** パーツを開いたら、 **15.12.6** 構成の貯蔵のタイプ **データベースタイプ** フィールドで選択します。
+
+<div className="zn-developer-code">
+
+```yaml title="SkinsRestorer 15.12.6 · 関連するセクション"
+database:
+  type: MYSQL
+  host: 'db.example.com'
+  port: 3306
+  database: 'zonely'
+  username: 'zonely_game'
+  password: 'DATABASE_PASSWORD'
+  tablePrefix: 'zonely_'
+```
+
+</div>
+
+**表プレフィックス: ゾーンリー** は、共通の接続で値にマッチします。別のバージョンを使用している場合は、作成するファイル内のドメイン名に基づいてください。再起動と再起動。また、さまざまな種類のストレージへの移行に既存の皮膚の記録を運びます。
+
+## カスタムルックを追加する
+
+PNG を提供する独自のビジュアルアドレスで直接名前付けされたスキンを作成できます。
+
+<div className="zn-developer-code">
+
+```text title="認可されたサーバーまたはプロキシコンソールの例"
+sr createcustom lobi "https://siteadresin.example/skins/lobi.png" classic
+```
+
+</div>
+
+自分のPNGリンクでサンプル内のアドレスを変更します。 あなたが選ぶことができる登録ビューで俳優**/skin set lobi**。 皮膚ストアを管理するプロキシを介してネットワークのインストールのプロセスを作る。
+
+## 外観が変化しない場合
+
+プラットフォームパッケージとストレージ接続を最初にチェックします。スキン名、直接PNGアドレス、一般的なテーブルプレフィックスを比較します。MySQL登録は、ファイルストレージと異なる場合があります。
+
+[ストレージ設定](https://skinsrestorer.net/docs/configuration/database) · [特別な皮](https://skinsrestorer.net/docs/features/custom-skins) · [接続とツール](/ja/integrations/overview)

@@ -1,0 +1,42 @@
+---
+title: "Firewall y tráfico"
+description: "Configure la protección web incorporada y conecte el portal web y juego opcional."
+icon: "/images/doc-icons/rehberler--guvenlik-duvari.svg"
+---
+
+Consultas de protección incorporadas que llegan a la aplicación PHP. Seleccione un intervalo de tiempo en la pestaña de tráfico para revisar las tendencias. Los datos del país aparecen cuando se dispone de datos de ubicación.
+
+<a className="zn-doc-figure" href="/images/guide-202612/es/security.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9lcy9zZWN1cml0eS5wbmciLCAib3JpZ2luYWxTcmMiOiAiL2ltYWdlcy9ndWlkZS0yMDI2MTIvZXMvc2VjdXJpdHktc291cmNlLnBuZyIsICJhbHQiOiAiUHJvdGVjY2nDs24gSVAgeSBwZXN0YcOxYXMgZXh0ZXJuYXMgZGUgY29ydGFmdWVnb3MiLCAiaHRtbEltYWdlIjogdHJ1ZSwgImxvY2FsZSI6ICJlcyIsICJsYXlvdXQiOiB7IndpZHRoIjogMTIzMCwgImhlaWdodCI6IDE1NywgImltYWdlWCI6IDAsICJpbWFnZVkiOiAwLCAiaW1hZ2VXaWR0aCI6IDEyMzAsICJiYWNrZ3JvdW5kIjogIiMwYjExMWIiLCAidHJhbnNwYXJlbnQiOiBmYWxzZX0sICJzaGFwZXMiOiBbeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuMTEyOTMyNjA0NzM1ODgzNDMsICJ5IjogMC40ODU3MTQyODU3MTQyODU3LCAieDIiOiAwLjIyNjc3NTk1NjI4NDE1MywgInkyIjogMC44MjE0Mjg1NzE0Mjg1NzE0LCAiY29sb3IiOiAiIzYwYTVmYSIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuMDE1NDgyNjk1ODEwNTY0NjYzLCAieSI6IDAuNjU3MTQyODU3MTQyODU3MSwgImNvbG9yIjogIiM2MGE1ZmEiLCAidGV4dCI6ICIxIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfSwgeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuNTA2Mzc1MjI3Njg2NzAzMSwgInkiOiAwLjQ4NTcxNDI4NTcxNDI4NTcsICJ4MiI6IDAuNjE4Mzk3MDg1NjEwMjAwMywgInkyIjogMC44MjE0Mjg1NzE0Mjg1NzE0LCAiY29sb3IiOiAiI2IxOTZmZiIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuNjM1NzAxMjc1MDQ1NTM3MywgInkiOiAwLjY1NzE0Mjg1NzE0Mjg1NzEsICJjb2xvciI6ICIjYjE5NmZmIiwgInRleHQiOiAiMiIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX1dfQ== */}
+<img src="/images/guide-202612/es/security.png" alt="Protección IP y pestañas externas de cortafuegos" />
+{/* ze:END */}
+</a>
+
+1. Los umbrales de revisión para los accesos fallidos, códigos de verificación incorrectos y violaciones de reglas en la protección IP. Establecer el período de observación y bloquear la duración por separado.
+2. Utilice la pestaña de protección externa para trazar el tráfico a través de su propio proxy. Las reglas incorporadas funcionan sin un paquete separado.
+
+## Protección web externa y juego
+
+**WAF** · [Windows](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Windows.zip) · [Linux](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Linux.zip) · [SHA256](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest)
+
+[Lea la guía de instalación del servicio](/es/guides/service-installation)
+
+Compruebe que el servidor web de origen funciona sobre HTTPS antes de la instalación. Establecer su dirección IPv4 pública en la configuración. Para la puerta de entrada del juego, también especificar la dirección del servidor del juego y el puerto.
+
+`setup.json → site` · `origin` · `game_origin` · `game_port`
+
+<a className="zn-doc-figure" href="/images/guide-202612/es/edge.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9lcy9lZGdlLnBuZyIsICJvcmlnaW5hbFNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9lcy9lZGdlLXNvdXJjZS5wbmciLCAiYWx0IjogIkNvbmV4acOzbiBleHRlcm5hIGRlbCBjb3J0YWZ1ZWdvcyIsICJodG1sSW1hZ2UiOiB0cnVlLCAibG9jYWxlIjogImVzIiwgImxheW91dCI6IHsid2lkdGgiOiA2OTIsICJoZWlnaHQiOiA0NzMsICJpbWFnZVgiOiAwLCAiaW1hZ2VZIjogMCwgImltYWdlV2lkdGgiOiA2OTIsICJiYWNrZ3JvdW5kIjogIiMwYjExMWIiLCAidHJhbnNwYXJlbnQiOiBmYWxzZX0sICJzaGFwZXMiOiBbeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuMDc0NDMzNjU2OTU3OTI4OCwgInkiOiAwLjQ3NjMwMzMxNzUzNTU0NSwgIngyIjogMC45MjU1NjYzNDMwNDIwNzEyLCAieTIiOiAwLjU5MDA0NzM5MzM2NDkyOSwgImNvbG9yIjogIiM2MGE1ZmEiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjA0MzY4OTMyMDM4ODM0OTUxNiwgInkiOiAwLjUzMzE3NTM1NTQ1MDIzNywgImNvbG9yIjogIiM2MGE1ZmEiLCAidGV4dCI6ICIxIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfSwgeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuMDc0NDMzNjU2OTU3OTI4OCwgInkiOiAwLjY2NTg3Njc3NzI1MTE4NDksICJ4MiI6IDAuOTI1NTY2MzQzMDQyMDcxMiwgInkyIjogMC43Nzk2MjA4NTMwODA1Njg3LCAiY29sb3IiOiAiI2IxOTZmZiIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuMDQzNjg5MzIwMzg4MzQ5NTE2LCAieSI6IDAuNzIyNzQ4ODE1MTY1ODc2NywgImNvbG9yIjogIiNiMTk2ZmYiLCAidGV4dCI6ICIyIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfSwgeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuNTY0NzI0OTE5MDkzODUxMSwgInkiOiAwLjgxNzUzNTU0NTAyMzY5NjYsICJ4MiI6IDAuNzg2NDA3NzY2OTkwMjkxMiwgInkyIjogMC45MTk0MzEyNzk2MjA4NTMsICJjb2xvciI6ICIjNThkYmMxIiwgIndpZHRoIjogMi41LCAidW5pdCI6IDEsICJmaWxsIjogZmFsc2UsICJ0aGVtZSI6ICJjdXN0b20ifSwgeyJ0eXBlIjogIm51bWJlciIsICJ4IjogMC41MzM5ODA1ODI1MjQyNzE4LCAieSI6IDAuODY5NjY4MjQ2NDQ1NDk3NywgImNvbG9yIjogIiM1OGRiYzEiLCAidGV4dCI6ICIzIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfV19 */}
+<img src="/images/guide-202612/es/edge.png" alt="Conexión externa del cortafuegos" />
+{/* ze:END */}
+</a>
+
+1. Ingrese la dirección de gestión. Esto está separado de la dirección del servidor de origen.
+2. Ingrese la clave de gestión generada durante la configuración.
+3. Pruebe la conexión y ahorre el resultado exitoso. Después de cambiar DNS, cargue el sitio y compruebe el registro de tráfico.
+
+   `panel.json → waf` · `waf_key`
+
+Si ha habilitado la puerta de entrada del juego, comience con un jugador de prueba. Siga las instrucciones incluidas para las direcciones del reproductor de reenvío. Confíe sólo en su propia puerta de entrada.
+
+`real-ip/SETUP.txt`

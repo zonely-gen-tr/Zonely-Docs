@@ -1,0 +1,50 @@
+---
+title: "LimboAuth"
+description: "Configuração de introdução com contas Zonely na Velocidade."
+icon: "/images/doc-icons/baglantilar--limboauth.svg"
+---
+
+LimboAuth fornece acesso às contas do site no Proxy de Velocidade. **userslist.nick** usa o campo.
+
+## Instale pacotes de velocidade
+
+[Da página de instalação do LimboAuth](https://github.com/zonely-gen-tr/zonely-limboauth/blob/main/docs/KURULUM.md) Adequado para a versão Velocidade você usa **LimboAuth** e **LimboAPI** Obter distribuições. Dois arquivos JAR são Velocidade **plugs/** Coloque na pasta. A versão Java do Proxy deve ser compatível com os pacotes que você escolher.
+
+## Conectar banco de dados
+
+Zonely Painel **Configurações → Banco de Dados** Pegue o endereço, porta, nome e acesso do seu próprio banco de dados. **plug-ins/limboauth/config.yml** Edite a seção de banco de dados existente no arquivo.
+
+<div className="zn-developer-code">
+
+```yaml title="LimboAuth · seção de banco de dados"
+database:
+  storage-type: MYSQL
+  hostname: 'db.example.com:3306'
+  user: 'zonely_game'
+  password: 'DATABASE_PASSWORD'
+  database: 'zonely'
+```
+
+</div>
+
+**hostname** O valor inclui o endereço e porta juntos. Nome da conta **nick**, senha **password** lido da coluna. Usado para AuthMe **subname** Não leve o mapa para este link.
+
+## Editar opções de conta
+
+<div className="zn-developer-code">
+
+```yaml title="Principais opções relevantes."
+main:
+  protect-website-accounts: true
+  password-change-check-millis: 5000
+```
+
+</div>
+
+**Proteger-contas de sites**consegue proteger as contas do site de serem deletadas do jogo. **senha-milhares-milhares-milhares**A faixa de reflexão da senha muda para abrir a sessão. SHA Os registros estão explicados nos documentos adicionais.
+
+## Consulte o lobby
+
+Velocidade **velocidade. Toml** Identificar seu próprio servidor de lobby no arquivo. Depois de reiniciar o proxy, verifique a instalação do plugin e o link SQL. Verifique endereços do servidor de proxy se o login não for bem sucedido.
+
+[Instalação oficial.](https://github.com/zonely-gen-tr/zonely-limboauth) · [AuthMe](/pt-BR/integrations/authme) · [Conexões e ferramentas](/pt-BR/integrations/overview)

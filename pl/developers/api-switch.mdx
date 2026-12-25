@@ -1,0 +1,21 @@
+---
+title: "Przełącznik API"
+description: "Dostęp do istniejących transakcji API za pomocą klucza w panelu zarządzającym."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+Panel zarządzający **API** Otwórz stronę. Uruchom status API i skopiuj swój klucz.
+
+Dodać następujący nagłówek wysyłając żądania do istniejących adresów GET i POST:
+
+```http
+X-API-Key: ANAHTARINIZ
+```
+
+Kontroler partnerski `Authorization: Bearer ANAHTARINIZ` może być również użyty. Adresy żądań i parametry transakcji są wyświetlane na stronach referencyjnych. W przypadku kluczowych żądań nie trzeba wysyłać sesji przeglądarki ani weryfikacji formularza.
+
+Klucz API przetwarza uprawnienia zarządzania witryną. Zapisz swój klucz na serwerze. Aktualizuj linki z nową wartością, jeśli odnowisz.
+
+## Limit prośby
+
+Średnio 2 wnioski na sekundę na klucz to 30 wniosków w gęstości krótkoterminowej. `429` w odpowiedzi `Retry-After` czekać do określonych sekund.

@@ -1,0 +1,98 @@
+---
+title: "LuckPerms"
+description: "Koble til nettstedets roller for å spille grupper i felles MySQL-butikk og gi ubeledet autorisasjon."
+icon: "/images/doc-icons/baglantilar--luckperms.svg"
+---
+
+LuckPerms-tilkobling tillater rollene på nettstedet å integrere med de tillatte gruppene på spillet siden.
+
+<Note>
+**Felles struktur og null forsinkelse:** Zonelys hovedrollesystem og hudgjenopprettingstabeller er i felles struktur. Dette er et mye mer optimalisert system uten ekstra tabellkostnad eller en ekstern reléserver. Spilleren gjenspeiles i rollen og autoriteten definert fra nettstedet når du går inn i serveren direkte i spillet.
+</Note>
+
+## Installere LuckPerms
+
+[Fra LuckPerms last ned side](https://luckperms.net/download/) Få filen som passer til serverplattformen din. Tørk programtillegget og lag den første innstillingsfilen. På Bukkit **plug-ins/LuckPerms/config.yml** brukes filen.
+
+## Forbered MySQL lagring
+
+Zonely-panelet **Innstillinger → Database** åpner delen. Få adresse, port, navn og tilgangsinformasjon i din egen database. **Integrasjonsbygger → LuckPerms** Du kan få tilkoblingsutkast fra delen.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-03-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJWZWxnIHByb2dyYW10aWxsZWdnZXQsIGZvcmjDpW5kc2tvbmZpZ3VyZXJ0IiwibG9jYWxlIjoibmIiLCJsYXlvdXQiOnsid2lkdGgiOjExNDgsImhlaWdodCI6NTE0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MDA2OTY4NjQxMTE0OTgyLCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ4MiI6MC4yNTQzNTU0MDA2OTY4NjQxMywieTIiOjAuNTQwODU2MDMxMTI4NDA0NiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNjMwNjYyMDIwOTA1OTIzNCwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjc1MjYxMzI0MDQxODExODYsInkiOjAuMTM2MTg2NzcwNDI4MDE1NTUsIngyIjowLjk1OTkzMDMxMzU4ODg1MDIsInkyIjowLjgzNjU3NTg3NTQ4NjM4MTMsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY4NjQxMTE0OTgyNTc4NCwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy5wbmciLCJuYiI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3Zlcml0YWJhbmktMDMtbmIucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-03-nb.png" alt="Select the plugin, Pre-configured" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Velg plugin">Åpn konfigurasjonsutkastet til pluginen du vil koble til.</Card>
+  <Card title="2. Klar til å konfigurere">Copy partisjonen produsert av din egen link.</Card>
+</CardGroup>
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/LuckPerms/config.yml"
+storage-method: mysql
+data:
+  address: db.example.com:3306
+  database: DATABASE_NAME
+  username: DATABASE_USER
+  password: 'DATABASE_PASSWORD'
+  table-prefix: 'zonely_perms_'
+sync-minutes: 1
+```
+
+</div>
+
+**tabell-presentasjon** verdi **zonely perms** - Passer som. **Sync-minuter: 1**Oppdateringene i lageret tas med et minutts mellomrom. Lagre filen og start spillet server på nytt.
+
+---
+
+## Utelatt autorisasjon og rolleoppdrag
+
+Du kan direkte eksportere rollen som in-game-autorisasjoner fra konsollkommando eller levering uten å vente.
+
+### 1. Koble til spillet gruppe med ballen
+
+Zonely i styringspanelet:
+**Users → Roller → Role Insert**
+
+1. Type rollenavn (f.eks. `VIP`).
+2. **Spill Authorization → Authorization-tillatelser** legger gruppeknuter til feltet (f.eks. `group.vip`). En samme øy på LuckPerms-siden `vip`-gruppen bør defineres.
+3. Rolle av tillatelser på nettstedet **Permits** Velg fra fanen.
+
+### 2. Sett varigheten av rollen
+
+**Varighet** Velg type gyldighet av autorisasjonen på fanen:
+* **Ubegrenset:** definerer permanent autorisasjon.
+* **Begrenset:** Den definerer automatisk skjold autorisasjon etter en viss tid (f.eks. `30d` = 30 dager, `10m` = 10 minutter).
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r11-sure-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUaWRzdHlwZSwgUm9sbGV0aWQiLCJsb2NhbGUiOiJuYiIsImxheW91dCI6eyJ3aWR0aCI6OTM5LCJoZWlnaHQiOjI5OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6ODkxLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA2Mzg5Nzc2MzU3ODI3NDc2LCJ5IjowLjI4NDgxNTQzNjI0MTYxMDc2LCJ4MiI6MC45MzYxMDIyMzY0MjE3MjUyLCJ5MiI6MC40MjU3NTUwMzM1NTcwNDY5NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDc4MTY4MjY0MTEwNzU2LCJ5IjowLjI4NDgxNTQzNjI0MTYxMDc2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNjM4OTc3NjM1NzgyNzQ3NiwieSI6MC42NTIyNjUxMDA2NzExNDEsIngyIjowLjkzNjEwMjIzNjQyMTcyNTIsInkyIjowLjc5OTkxNjEwNzM4MjU1MDQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ3ODE2ODI2NDExMDc1NiwieSI6MC42NTIyNjUxMDA2NzExNDEsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcm9sZXMtZ3VpZGUtMjAyNjEwMjUvcjExLXN1cmUucG5nIiwibmIiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLW5iLnBuZyJ9fQ== */}
+<img src="/images/panel/roles-guide-20261025/r11-sure-nb.png" alt="Time Type, Role Time" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Tidstype">Velg begrenset eller ubegrenset rolletype.Z</Card>
+  <Card title="2. Rolletid">Skriv inn gyldighetstiden for begrenset autorisasjon.</Card>
+</CardGroup>
+
+### 3. Koble til brukeren eller lagre produktet
+
+<Tabs>
+<Tab title="Direkte tildeling til brukeren">
+**Roller → Roller Ver** Skriv inn skjermen. Velg brukernavnet og rollen du oppretter. **zonely_perms_** Når du trykker på knappen, er autorisasjonen skrevet i databasen umiddelbart. Hvis spilleren er i spillet `sync-minutes` I perioden, det øyeblikket når spillet er koblet til serveren aktiveres.
+</Tab>
+<Tab title="Automatisk avtale med lagerprodukt">
+**Butikk → Produkter** Redigere VIP Produkt som skal selges i seksjonen. **General → Roller som skal tildeles** Velg den rollen du forbereder deg på feltet og lagre produktet. Når kjøpet er fullført, defineres rollen og autoriteten umiddelbart uten levering.
+</Tab>
+</Tabs>
+
+### 4. Følg resten av tiden
+
+Når du åpner brukerpost på rullesiden, kan du se den gjenværende tiden og datoen for slutten av klokkeikonet ved siden av varigheten av varighetens rolle. Når tiden utløper, avslutter systemet automatisk rollen og LuckPerms-tillatelsene.
+
+---
+
+[LuckPerms offisiell kilde](https://github.com/LuckPerms/LuckPerms) · [Roller](/nb/guides/permissions) · [Produkter](/nb/guides/products) · [Tilkoblinger og verktøy](/nb/integrations/overview)

@@ -1,0 +1,37 @@
+---
+title: "货币"
+description: "GET /api/v1/currencies"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[API v1 参考](/zh-CN/developers/api-v1)
+
+`GET /api/v1/currencies` · `GET /api/v1/currencies/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/currencies?limit=20&offset=0"
+```
+
+对于列表，将 next_offset 作为下一次请求的 offset。null 表示最后一页。
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/currencies/1"
+```
+
+价格和余额以十进制字符串返回。存储的价格和库存不会计算结账金额或商品变体库存。
+
+## 响应字段
+
+| 响应字段 | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `code` | `string` / `null` |
+| `symbol` | `string` / `null` |
+| `label` | `string` / `null` |
+| `prefix` | `string` / `null` |
+| `suffix` | `string` / `null` |
+| `rate` | `string` / `null` |
+| `is_default` | `boolean` / `null` |

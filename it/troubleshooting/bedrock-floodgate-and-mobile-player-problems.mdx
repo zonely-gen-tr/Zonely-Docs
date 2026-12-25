@@ -1,0 +1,31 @@
+---
+title: "Problemi di gioco di piroscafo, inondazione e mobile player"
+description: "I giocatori Bedrock (mobile/consol) non possono registrarsi sul sito web, le impostazioni del nome utente di Floodgate regex e l'accoppiamento UUID."
+icon: "/images/doc-icons/ui-smartphone.svg"
+---
+
+Grazie ai suoi plugin deserMC e Floodgate, Minecraft Java può connettersi al server con i giocatori mobile (Bedrock). Tuttavia, se i filtri del nome utente del sito web non accettano caratteri speciali dei giocatori mobili, non ci sono errori di registrazione.
+
+---
+
+## La maggior parte dei problemi e delle soluzioni richieste
+
+<AccordionGroup>
+  <Accordion title="I giocatori Bedrock ricevono un errore Invalid Username e non possono registrarsi">
+    Una frequente incompatibilità nelle richieste di supporto.
+
+    * **Causa radice:** Floodgate aggiunge automaticamente un prefisso ai nomi utente per distinguere i giocatori Bedrock dai giocatori Java (il prefisso predefinito è un punto: `.PlayerName`, o un sottofondo: `_PlayerName`). Se lo standard Zonely il filtro di registrazione consente solo lettere e cifre (`[a-zA-Z0-9]`), il punto principale o il punto di riferimento causa la forma da mostrare *"Username contiene caratteri non validi"*.
+    * **Soluzione:**
+      1. Pannello di gestione Zonely -> **Impostazioni → Impostazioni di registrazione** Vai alla scheda.
+      2. **Nome utente Regex (Espressione eliminata)** Aggiornare la regola con la seguente dichiarazione:
+         ```regex title="Regex compatibile con le pinne"
+         ^\.?[a-zA-Z0-9_]{3,16}$
+         ```
+      3. Questa regola; un punto opzionale all'inizio del nome utente (`.`), poi lettere lunghe da 3 a 16 caratteri, cifre e linea inferiore (`_`) Consente di essere trovato.
+  </Accordion>
+
+  <Accordion title="Il giocatore di Bedrock non consegna al gioco quando viene dal negozio">
+    * **Separazione della lega di inondazione UUID:** Il Floodgate crea uno speciale formato UUID per non contrastare con i giocatori Java di Bedrock.
+    * **Soluzione:** Come variabile di nome del giocatore quando si utilizza WebSender o ZonelyCore nella consegna di comando del negozio `%player%` Utilizzare il parametro. `Floodgate-Spigot.jar` Assicurarsi che il plugin sia aggiornato e circuito.
+  </Accordion>
+</AccordionGroup>

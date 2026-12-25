@@ -1,0 +1,49 @@
+---
+title: "Himuel WebServer és lekérdezés"
+description: "A Hytale szerver információit a WebServer segítségével lekérdezhetővé teszi."
+icon: "/images/doc-icons/baglantilar--hytale-webserver-query.svg"
+---
+
+WebServer nyit webes szolgáltatást Hytale; Query kínál szerver nevét, verzióját és a játékos információkat a szolgáltatás. Két bővítmény a Query is telepíteni kell.
+
+## Install Add- ons
+
+[Nitrado WebServer](https://github.com/nitrado/hytale-plugin-webserver/releases) és [Nitrado lekérdezés](https://github.com/nitrado/hytale-plugin-query/releases) fájlok **mods/** Helyezze a mappába. Ellenőrizze, hogy a két bővítmény a start rekordokon van-e telepítve.
+
+## Készítsd elő a webportot
+
+Az alapértelmezett webport a játék port három további. Például a játék port **5520** webbort **5523**. Egyéni beállítások **mods/Nitrado_WebServer/config.json** van a fájlban.
+
+<div className="zn-developer-code">
+
+```json title="Példa: ugyanazon a gépen fordított proxyra korlátozva"
+{
+  "BindHost": "127.0.0.1",
+  "BindPort": 5523
+}
+```
+
+</div>
+
+Ez a példa a fordított proxy helyi lehallgatási címét használja ugyanabban a gépben. Készítse elő a külső hozzáférés elrendezését és TCP port szerint a saját hosting. WebServer használ TLS; az ügyfél vagyonkezelői státusát tanúsítják vagy visszafordítják [admin útmutató](https://github.com/nitrado/hytale-plugin-webserver/blob/main/docs/admin/admin-guide.md) Beállítás a szerint.
+
+## Készítsd elő a kérvényt.
+
+<div className="zn-developer-code">
+
+```http title="API kérésformátum"
+GET /Nitrado/Query HTTP/1.1
+Accept: application/x.hytale.nitrado.query+json;version=1
+```
+
+</div>
+
+Otthon **/Nitrado/Query** formában. Használja a JSON Accept fejléc megjelent a API kliens. A böngésző megjelenítheti HTML nézet ugyanazon a címen.
+
+## Válassza ki az információt megtekinteni
+
+**permissions.json** belül **Csoportok.ANONYMOUS** alapmegjelenésre **nitrado.query.web.read.basic** Az engedély hozzáadható. A játékos külön jogosultságai a plugin és egyéb részleteket; nyissa meg az információt, amit kínál egyedül.
+
+Ellenőrizze a jogosultságokat a 401 / 403, az Accept fejléc válaszát a 406, TLS és TCP hozzáférés a kapcsolat meghibásodásában.
+
+[Kérdések](https://github.com/nitrado/hytale-plugin-query#api-endpoints) · [Parancsi kapcsolat](/hu/integrations/hytale) · [Kapcsolatok és eszközök](/hu/integrations/overview)

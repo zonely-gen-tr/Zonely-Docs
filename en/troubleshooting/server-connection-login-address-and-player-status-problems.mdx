@@ -1,0 +1,100 @@
+---
+title: "Server Connection, Login Address and Player Status Problems"
+description: "Linking the play/oyna address to the Minecraft server, SRV recording for private ports, display the number of active players on the site and BungeeCord IP redirect."
+icon: "/images/doc-icons/ui-server.svg"
+---
+
+With a address that easily remembered by players of your Minecraft server (`oyna.alanadiniz.com`) Opening depends on the display of the number of live players on your website and the correct server of store commands; DNS records and compliance of server configuration.
+
+---
+
+## 1. How to Connect the Subfield Name of Game Entry Address (play / play)?
+
+A Cloudflare on a to ensure that your players are connected to your server with your domain name instead of numerical IP address **A Registration** you need to open.
+
+### Step A Registration Setup
+
+1. [Cloudflare Dashboard](https://dash.cloudflare.com/)Login to ' and select your domain name.
+2. From left menu **DNS → Records** Go to the tab and **Add** Click on the button.
+3. Fill in the fields as follows:
+
+| Area | Value | Description |
+| :--- | :--- | :--- |
+| **Type (Cur)** | `A` | IPv4 address redirect. |
+| **Name (Ad)** | `oyna` *(or `play`)* | `oyna.alanadiniz.com` forms the address. |
+| **IPv4 address** | `Sunucu_Sayisal_IP` | Your gaming server's VDS/Dedicated IP address (e.g.: `185.198.x.x`). |
+| **Proxy status** | **DNS Only (Gri Cloud)** | **Very Important:** Never Orange Cloud should be done! |
+| **TTL** | `Auto` | Automatic cache time. |
+
+4. **Save** Complete the registration by pressing the button.
+
+<Warning>
+  **Why Should Orange Cloud (Proxy) Be Close in Game Records?**
+  Cloudflare’s free proxy layer supports only web protocols (HTTP/ HTTPS); Minecraft gaming traffic uses TCP 25565 port. If you make a game record Orange Cloud, players connect to the game *"Can't resolve hostname"*, *"The main computer that does not be called"* or *" the connection has been over time"* errors. Therefore `oyna` and `play` Registration **All rights reserved. © Copyright © 2018 - All Rights Reserved.** must.
+</Warning>
+
+---
+
+## 2. Portless Entry (SRV Registration Setup) on Dedicated Port Servers
+
+Your server provider (Batihost, Keyubu, Rabisu, Nitrado etc.) you standard `25565` if you have given a special port instead (for example, `25577`, `25585`, `30120` etc.), players `oyna.alanadiniz.com:25577` remembering like a hard port without writing directly `oyna.alanadiniz.com` to enter the game by typing **SRV Registration** should be defined.
+
+### How to Open SRV Registration on Cloudflare?
+
+1. Cloudflare DNS tab **Add** and type **`SRV`** Select.
+2. Configure the areas in the form that opens:
+
+| Parameter | Value | Description |
+| :--- | :--- | :--- |
+| **Service (Service)** | `_minecraft` | Minecraft gaming protocol. |
+| **Protocol (Protocol)** | `TCP` | Transmission protocol. |
+| **Name (Ad)** | `oyna` *(or `play`)* | Sub-domain name to be connected without port. |
+| **Priority ( Priority)** | `0` | Primary priority. |
+| **Weight (Weight)** | `5` | Load distribution weight. |
+| **Port** | `25577` *(your own port)* | Private port number of your provider. |
+| **Target (Hedef)** | `oyna.alanadiniz.com` | Gray Cloud A record you open in advance. |
+| **TTL** | `Auto` | Automatic renewing. |
+
+3. When you save Cloudflare this record automatically `_minecraft._tcp.oyna` will combine in the format. Now players can join the game directly without entering the port.
+
+---
+
+## 3. Live Player Number and MOTD Views on Website
+
+In order to work on the website’s homepage or header (Header) *"142/500 Player Online"* counter, you need to send queries (Query) to the gaming server of your web host.
+
+<AccordionGroup>
+  <Accordion title="The server always appears Offline or shows 0 Players on the site">
+    * **1. server.properties Settings:**
+      In the main directory of your gaming server `server.properties` open the file with a text editor and check the following lines:
+      ```properties title="server.properties"
+      enable-query=true
+      query.port=25565
+      ```
+      `enable-query` Parameter `false` If your website does not read the status of the server. Make sure your port is the same as your game port.
+    * **2. UDP Port Permit (Security Wall):**
+      Minecraft Query queries **UDP protocol** works through. VDS server on firewall or hosting panel `25565/UDP` confirm that the port is open to the traffic from.
+    * **3. Zonely Server Registration:**
+      Zonely Management Panel -> **Store → Servers** Check your server’s IP and Query Port information entered correctly.
+  </Accordion>
+
+  <Accordion title="The Copy Server IP button copies the wrong address">
+    The text shown in the "Edit IP" box where players click on on your website is managed from Zonely general settings.
+
+    * **Solution:**
+      1. Zonely Management Panel -> **Settings → General Settings** Go to the section.
+      2. **Server IP Address / Login Address** address where players want to connect to the field (for example, `oyna.alanadiniz.com`) Type.
+      3. When you save the page and renew your browser, the copy button will directly copy this address to the clipboard.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## 4. Critical Configurations in BungeeCord and Velocity Networks
+
+If you manage a network (Network) consisting of multiple servers:
+
+* **Real Player IP Routing (IP Forwarding):**
+  (Lobi, Survival etc.) in subservers `spigot.yml` file `bungeecord: true` or if you are using Velocity `paper-global.yml` file `velocity-support` If you don’t open the configuration, all players entering the server are IP address `127.0.0.1` visible. This situation leads to the locking of AuthMe single IP and the disabling of store security controls.
+* **Choosing the Right Delivery Server:**
+  Select the right server installed on the delivery tool (WebSender/ZonelyCore) while adding products in Zonely store. The main lobby or authorization server for global authorizations (VIP etc.) should be selected for the game-specific items (Casa switch, coin etc.) if the corresponding sub-game server is used.

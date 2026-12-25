@@ -1,0 +1,61 @@
+---
+title: "ZonelyCoreFiveM"
+description: "Forbered FiveM-kilde og HTTP-scripttilkobling."
+icon: "/images/doc-icons/baglantilar--fivem.svg"
+---
+
+SonelyCoreFiveM fungerer på FiveM-kommandokilden som sendes gjennom nettstedet. Serveradresse, HTTP port og felles API Nøkkelen brukes i panelopptak.
+
+## Plasser kilden
+
+[Prosjektfiler](https://github.com/zonely-gen-tr/ZonelyCoreFiveM) **resources/zonelycorefivem/** Sett den i mappen. **fxmanifest.lua**, **Server.js** og **config.json** bør være direkte i denne mappa. Legg til kilde for å starte filen:
+
+<div className="zn-developer-code">
+
+```text title="server.cfg · ressurs oppstart"
+ensure zonelycorefivem
+```
+
+</div>
+
+## Rediger nøkler og tillatelser
+
+<div className="zn-developer-code">
+
+```json title="config.json · relevante felt"
+{
+  "apiKey": "KENDI_UZUN_BENZERSIZ_ANAHTARIN",
+  "allowedOrigins": ["https://siteadresin.example"],
+  "ipWhitelist": ["203.0.113.10"],
+  "whitelist": ["say", "add_principal", "remove_principal"],
+  "logCommands": true
+}
+```
+
+</div>
+
+**apiKey** Finn verdien med API Nøkkelområde på panelet. **Usubmittent** nettstedsadresser, **ipWhitelist** IP-adresse til webserveren, **whitelist** bestemme de tillatte kommandoene. Bruk IP-informasjonen til din egen server i stedet for prøve-IP.
+
+## Legg til HTTP-lenke
+
+Ledelsespanel **Lagre → Servere** Åpne delen. Legg til ny server eller rediger den tilsvarende posten. **ZonelyCoreFiveM** Velg. Skriv inn femms TCP/HTTP havn som er tilkoblet fra utsiden. Kilde **SetHttpHandler** bruk; port FiveM i den opprinnelige innstillingen **endpoint_add_tcp** og bestemmes ved å være verts for omdirigering.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-fivem-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1maXZlbS1uYi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLWZpdmVtLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlNlcnZlciBJUC1hZHJlc3NlLCB0aWxsZWdnc3BvcnQsIEFQSSBOw7hra2VsIiwibG9jYWxlIjoibmIiLCJsYXlvdXQiOnsid2lkdGgiOjc3MywiaGVpZ2h0Ijo0OTEsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjcyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNTkwNjMxMzY0NTYyMTE4MiwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjY3NjE3MTA3OTQyOTczNTIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC41OTA2MzEzNjQ1NjIxMTgyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNzAwNjEwOTk3OTYzMzQwMSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjc4NjE1MDcxMjgzMDk1NzMsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC43MDA2MTA5OTc5NjMzNDAxLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuODEwNTkwNjMxMzY0NTYyMSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjk0MjMwNTI0NDM5OTE4NTMsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC44MTA1OTA2MzEzNjQ1NjIxLCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1maXZlbS5wbmciLCJuYiI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLWZpdmVtLW5iLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-fivem-nb.png" alt="Server IP Address, Add-on Port, API Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Server IP-adresse">Skriv inn motstanden i serverkonfigurasjonen.</Card>
+  <Card title="2. Add-on Port">Skriv inn motstanden i serverkonfigurasjonen.</Card>
+  <Card title="3. API-nøkkel">Skriv inn motstanden i serverkonfigurasjonen.</Card>
+</CardGroup>
+
+Start om kilden og koble produktet til den tilsvarende serverposten. Det første ordet i produktkommandoen bør være blant kommandoene som er tillatt i kilden.
+
+## Ta feil
+
+Sjekk API Nøkkel- og serverklokke i 401 respons; IP, opprinnelses- og kommandobegrensninger i 403 respons. Sjekk kildemappenavn og kildekilde starter i 404 respons. Se ekstern TCP Tilgang over tid.
+
+[Svejsekonfigurasjon](https://github.com/zonely-gen-tr/ZonelyCoreFiveM/blob/main/config.json) · [Servere](/nb/guides/servers#zonelycorefivem) · [Tilkoblinger og verktøy](/nb/integrations/overview)

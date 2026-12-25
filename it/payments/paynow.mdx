@@ -1,0 +1,20 @@
+---
+title: "PayNow"
+description: "Ricariche con PayNow"
+icon: "/images/payments/paynow.png"
+---
+
+<img src="/images/payments/paynow.png" alt="PayNow" width="56" height="56" />
+
+Il giocatore inserisce la cifra e il sistema crea un articolo al momento del pagamento.
+
+## Ricariche con PayNow
+
+1. Seleziona PayNow tra i metodi di pagamento del negozio.
+2. Inserisci ID del negozio e chiave API. **Store ID** · [API Key](https://dashboard.paynow.gg/api-keys)
+3. Copia l’URL di notifica in PayNow e seleziona questo evento. `ON_ORDER_COMPLETED`
+4. Inserisci la chiave di firma in **Webhook Secret** e salva.
+
+Verifica la modalità di produzione e il tasso di cambio. Il saldo viene accreditato dopo la verifica dell’ordine.
+
+[PayNow Dashboard](https://dashboard.paynow.gg/) · [PayNow Webhooks](https://docs.paynow.gg/webhooks/events/on-order-completed/)

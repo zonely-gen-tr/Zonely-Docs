@@ -1,0 +1,25 @@
+---
+title: "Yanıtlar ve hata kodları"
+description: "İşlem yanıtlarını ve hata mesajlarını okuyun."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+| HTTP | Açıklama |
+| --- | --- |
+| `200` | İşlem yanıtı döndü. Sonuç alanları işlemin referansında gösterilir. |
+| `401` | Anahtar geçersiz veya API kapalı. |
+| `403` | İşlem ya da kayıt erişimi reddedildi. |
+| `404` | Kaynak bulunamadı. |
+| `405` | İstek yöntemi desteklenmiyor. |
+| `413` | İstek gövdesi sınırı aşıldı. |
+| `422` | İstek alanları veya JSON gövdesi geçersiz. |
+| `429` | İstek sınırı aşıldı. Varsa `Retry-After` süresi kadar bekleyin. |
+| `503` | İşlem geçici olarak tamamlanamadı. |
+
+İşlemin sonucunu dönen `status`, `success` ve `message` alanlarından okuyun. Örneğin:
+
+```json
+{"status":"success","message":"Ürün başarıyla eklendi."}
+```
+
+Kayıt oluşturan bir istek zaman aşımına uğrarsa tekrar göndermeden önce ilgili listeyi kontrol edin.

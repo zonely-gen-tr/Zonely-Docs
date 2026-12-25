@@ -1,0 +1,64 @@
+---
+title: "Referenční příručka API v1"
+description: "Tato verze nabízí čtení. Odpovědi obsahují pole uvedená níže."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+Tato verze nabízí čtení. Odpovědi obsahují pole uvedená níže.
+
+[Rychlý start API](/cs/developers/overview)
+
+## Stav vydání
+
+Trasy byly ověřeny v místní vývojové verzi. Vaše instalace vyžaduje aktualizaci API v1.
+
+## Ověření
+
+Použijte adresu svého webu Zonely. Zapněte API v administraci a klíč uložte na serveru.
+
+`X-API-Key` · `Authorization: Bearer <token>`
+
+## Stránkování
+
+U seznamů předejte next_offset jako offset dalšího požadavku. Hodnota null označuje poslední stránku.
+
+- `limit` (1–100, 20)
+- `offset` (0–1,000,000, 0)
+
+Jednu položku načtete přidáním `/{id}` k adrese seznamu.
+
+Ceny a zůstatky jsou desetinné řetězce. Cena a sklad produktu jsou uložené hodnoty bez výpočtu pokladny a variant.
+
+Před zobrazením v jiné aplikaci očistěte pole HTML.
+
+## Odpovědi a chyby
+
+| HTTP | JSON |
+| --- | --- |
+| 400 | `invalid_pagination` |
+| 401 | `api_key_required` / `status: error` |
+| 404 | `not_found` |
+| 405 | `method_not_allowed` |
+| 429 | `Retry-After` |
+| 503 | `unavailable` / `status: error` |
+
+[Nastavení webu](/cs/developers/api-v1/site) · `GET /api/v1/site`
+
+[Kategorie produktů](/cs/developers/api-v1/categories) · `GET /api/v1/categories` · `GET /api/v1/categories/{id}`
+
+[Produkty](/cs/developers/api-v1/products) · `GET /api/v1/products` · `GET /api/v1/products/{id}`
+
+[Oznámení](/cs/developers/api-v1/announcements) · `GET /api/v1/announcements` · `GET /api/v1/announcements/{id}`
+
+[Slidery](/cs/developers/api-v1/sliders) · `GET /api/v1/sliders` · `GET /api/v1/sliders/{id}`
+
+[Vlastní stránky](/cs/developers/api-v1/pages) · `GET /api/v1/pages` · `GET /api/v1/pages/{id}`
+
+[Měny](/cs/developers/api-v1/currencies) · `GET /api/v1/currencies` · `GET /api/v1/currencies/{id}`
+
+[Uživatelé](/cs/developers/api-v1/users) · `GET /api/v1/users` · `GET /api/v1/users/{id}`
+
+[Objednávky](/cs/developers/api-v1/orders) · `GET /api/v1/orders` · `GET /api/v1/orders/{id}`
+
+[Požadavky podpory](/cs/developers/api-v1/support-tickets) · `GET /api/v1/support-tickets` · `GET /api/v1/support-tickets/{id}`

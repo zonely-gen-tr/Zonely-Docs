@@ -1,0 +1,47 @@
+---
+title: "Paymes"
+description: "Conectar Información de clave pública y secreto clave para el registro de pagos."
+icon: "/images/doc-icons/odemeler--paymes.png"
+---
+
+<img src="/images/doc-icons/odemeler--paymes.png" alt="Paymes logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Conectar Información de clave pública y secreto clave para el registro de pagos.
+
+## Obtener información del proveedor
+
+Preparar los valores claves públicas y secretos en la sección de integración de tu cuenta de Paymes.
+
+
+
+## Prepare Zonely record
+
+Panel de administración **Tienda → Métodos de pago** abre la parte. **Agregar método de pago** prepara nuevo registro con; **Título** escribe el nombre para mostrar al usuario al campo. Desde la lista de infraestructuras **Etiquetas** Select.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Paymes Public Key** | Public Key. |
+| **Paymes Private Key** | Secret Key. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-paymes-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheW1lcy1lcy5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGF5bWVzLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlBheW1lcyBHZW5lcmFsIEtleSwgUGF5bWVzIEhpZGRlbiBLZXkiLCJsb2NhbGUiOiJlcyIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjE1NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjE4ODMxMTY4ODMxMTY4ODMyLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC40NjEwMzg5NjEwMzg5NjEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4xODgzMTE2ODgzMTE2ODgzMiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNTM4OTYxMDM4OTYxMDM5LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC44MTE2ODgzMTE2ODgzMTE3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNTM4OTYxMDM4OTYxMDM5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheW1lcy5wbmciLCJlcyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGF5bWVzLWVzLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-paymes-es.png" alt="Paymes General Key, Paymes Hidden Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Paymes General Key">Enter la información general clave de los Paymes en la misma cuenta de proveedor.</Card>
+  <Card title="2. Paymes Hidden Key">Enter la información de clave oculta en los Paymes en la misma cuenta del proveedor.</Card>
+</CardGroup>
+
+## Conecta la dirección de notificación
+
+Después de haber iniciado sesión en **Editar** Reabrir con. **Retroalimentación URL** Obtener la dirección completa de este deslizamiento con el botón de copia en la línea. Transferir esta dirección, incluyendo el campo de notificación en el proveedor, parámetros de consulta.
+
+Utilice el valor completo Callback URL para notificaciones de pago. Para registro de pago móvil [Móvil](/es/payments/paymes-mobile) Vaya a la guía.
+
+## Follow the process
+
+Pago **Tienda → Pagos** Abierto desde la sección. Compare el número de transacción, cantidad y estado de pago del proveedor con el registro correspondiente. El producto se monitoriza desde registros separados con la carga de saldo.
+
+[Fuente de Sharemes](https://paymes.com/) · [Registros de pagos e historia](/es/guides/payment-gateways) · [Métodos de pago](/es/payments/overview)

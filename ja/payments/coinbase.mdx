@@ -1,0 +1,126 @@
+---
+title: "Coinbase"
+description: "Coinbase Commerce で暗号化された決済: API キー、webhook URL および共有された秘密のインストール手順。"
+icon: "/images/doc-icons/odemeler--coinbase.png"
+---
+
+<img src="/images/doc-icons/odemeler--coinbase.png" alt="Coinbase logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Coinbase の支払い方法, **Coinbase 取引** インフラストラクチャを使用して, それは、あなたのウェブサイト上でBitcoin、Ethereum、Litecoin、USDTなどの一般的な暗号コインで自動残高をロードすることができます.
+
+Coinbase の支払い登録 **秘密鍵** と **Webhookキー** 地域は商取引接続に属しています。 Coinbase ビジネスと CDP は、API と認証の異なる形態を使用します。
+
+## 参加登録エリア
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **秘密鍵** | コインベース・コマース・パネル(`Settings → Security`)から生成されるAPIキー |
+| **Webhookキー** | 通知署名(`Webhook Shared Secret`)の認証に使用される秘密鍵の共有 |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-coinbase-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNvaW5iYXNlLWphLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jb2luYmFzZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLpmqDjgZXjgozjgZ/jgq3jg7zjgIFXZWJob29r44Gu44Kt44O8IiwibG9jYWxlIjoiamEiLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjoxNTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4xODgzMTE2ODgzMTE2ODgzMiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNDYxMDM4OTYxMDM4OTYxLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMTg4MzExNjg4MzExNjg4MzIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjUzODk2MTAzODk2MTAzOSwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuODExNjg4MzExNjg4MzExNywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjUzODk2MTAzODk2MTAzOSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jb2luYmFzZS5wbmciLCJqYSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktY29pbmJhc2UtamEucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-coinbase-ja.png" alt="Hidden Key, Webhook Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 隠されたキー">コインベースコマースパネルで作成したAPIキーを入力します。</Card>
+  <Card title="2. Webhookのキー">コインベース通知を受信した共有シークレットキーを入力します。</Card>
+</CardGroup>
+
+## 1. APIキーの作成(Gizliキー)
+
+Coinbase Commerce パネルにログインし、API キーを作成します。
+
+1. 左メニューから、**設定** を上から下へ。
+2. トップタブの**新着情報**をクリックします。 タブをクリックします。
+3. **APIのキー** カードの右側にある **新しいAPIのキー** ボタンをクリック
+4. 生成されたAPIキーを安全な場所にコピーし、Zonely管理パネルにコピーします。**秘密鍵**は箱のりを貼り付けます。
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-01-create-api-key-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAxLWNyZWF0ZS1hcGkta2V5LWphLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMS1jcmVhdGUtYXBpLWtleS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLmlrDjgZfjgYRBUEnjgq3jg7wo5paw44GX44GEQVBJ44Gu44Kt44O844KS5L2c5oiQ44GX44Gm5LiL44GV44GEKSIsImxvY2FsZSI6ImphIiwibGF5b3V0Ijp7IndpZHRoIjoyMzUyLCJoZWlnaHQiOjU0NSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjMwNCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC44MTQ2MjU4NTAzNDAxMzYsInkiOjAuNjU1MDQ1ODcxNTU5NjMzLCJ4MiI6MC45Mjk4NDY5Mzg3NzU1MTAyLCJ5MiI6MC43NzYxNDY3ODg5OTA4MjU3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkzNDA5ODYzOTQ1NTc4MjMsInkiOjAuNjU1MDQ1ODcxNTU5NjMzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAxLWNyZWF0ZS1hcGkta2V5LnBuZyIsImphIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMS1jcmVhdGUtYXBpLWtleS1qYS5wbmcifX0= */}
+<img src="/images/panel/coinbase-20261028/coinbase-01-create-api-key-ja.png" alt="New API Key (Create New API Key)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 新しい API のキー">ボタンをクリックすると、新しい商取引APIキーが生成されます。</Card>
+</CardGroup>
+
+## 2. Webhookエンドポイントを追加する
+
+Webhookエンドポイントは、Webサイトへの即時アクセスを取得するように定義する必要があります。
+
+1. **設定** メニュー **新着情報** タブをクリックします。
+2. セクション**エンドポイントを追加する**にあるページの下部の**Webhook サブスクリプション** ボタンをクリック.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-02-add-endpoint-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAyLWFkZC1lbmRwb2ludC1qYS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDItYWRkLWVuZHBvaW50LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuOCqOODs+ODieODneOCpOODs+ODiOOCkui/veWKoCjjgqjjg7Pjg4njg53jgqTjg7Pjg4jjgpLov73liqApIiwibG9jYWxlIjoiamEiLCJsYXlvdXQiOnsid2lkdGgiOjIzNTIsImhlaWdodCI6MTE0MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjMwNCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC43OTI1MTcwMDY4MDI3MjExLCJ5IjowLjc4NTY1MTc5MzUyNTgwOTMsIngyIjowLjkzMjgyMzEyOTI1MTcwMDYsInkyIjowLjg0NDI2OTQ2NjMxNjcxMDQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTM3MDc0ODI5OTMxOTcyOCwieSI6MC43ODU2NTE3OTM1MjU4MDkzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAyLWFkZC1lbmRwb2ludC5wbmciLCJqYSI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDItYWRkLWVuZHBvaW50LWphLnBuZyJ9fQ== */}
+<img src="/images/panel/coinbase-20261028/coinbase-02-add-endpoint-ja.png" alt="Add an endpoint (Add Endpoint)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. エンドポイントを追加">Click は、新しい通知アドレス インサート window. を開く</Card>
+</CardGroup>
+
+## 3. Webhook 通知アドレスの定義
+
+**新規Webhookサブスクリプション** のモジュール窓を閉めて下さい:
+
+1. 通知URLの分野のあなたの場所のコインベースの支払ルートを書き入れて下さい:
+   ```txt
+   https://siteniz.com/process/coinbase
+   ```
+2. **保存する** ボタンを押してアドレスを確認します。
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-03-webhook-url-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAzLXdlYmhvb2stdXJsLWphLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMy13ZWJob29rLXVybC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJXZWJob29rIOmAmuefpeOCouODieODrOOCuSAoaHR0cHM6Ly9zaXRlbml6LmNvbS9wcm9jZXNzL2NvaW5iYXNlKSwg5L+d5a2YICjkv53lrZgpIiwibG9jYWxlIjoiamEiLCJsYXlvdXQiOnsid2lkdGgiOjExNDgsImhlaWdodCI6NDMwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA2MDEwNDUyOTYxNjcyNDc0LCJ5IjowLjQ1MzQ4ODM3MjA5MzAyMzIzLCJ4MiI6MC45NDI1MDg3MTA4MDEzOTM4LCJ5MiI6MC42MTg2MDQ2NTExNjI3OTA3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1MTIxOTUxMjE5NTEyMTksInkiOjAuNDUzNDg4MzcyMDkzMDIzMjMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA2MDEwNDUyOTYxNjcyNDc0LCJ5IjowLjY4ODM3MjA5MzAyMzI1NTksIngyIjowLjk0MjUwODcxMDgwMTM5MzgsInkyIjowLjg1MzQ4ODM3MjA5MzAyMzMsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTUxMjE5NTEyMTk1MTIxOSwieSI6MC42ODgzNzIwOTMwMjMyNTU5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAzLXdlYmhvb2stdXJsLnBuZyIsImphIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMy13ZWJob29rLXVybC1qYS5wbmcifX0= */}
+<img src="/images/panel/coinbase-20261028/coinbase-03-webhook-url-ja.png" alt="Webhook Notification Address (https://siteniz.com/process/coinbase), Save (Save)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 通知のアドレス">`https://siteniz.com/process/coinbase` は route. をタイプします</Card>
+  <Card title="2. 保存">Click で Webhook の登録を完了します。</Card>
+</CardGroup>
+
+## 4. Webhook隠しキーを受け取る(共有秘密)
+
+1. 正常に追加した後、Webhookエンドポイントがリストに表示されます。
+2. Webhookサブスクリプションカードの右上 **共有秘密を表示** ボタンをクリック.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-04-show-shared-secret-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA0LXNob3ctc2hhcmVkLXNlY3JldC1qYS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDQtc2hvdy1zaGFyZWQtc2VjcmV0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuWFseacieenmOWvhuOCkuihqOekuiAo5pyJ5paZ44Gn44GC44KL44GT44Go44GM6Zqg44GV44KM44Gm44GE44KL44Kt44O844KS6KGo56S644GZ44KLKSIsImxvY2FsZSI6ImphIiwibGF5b3V0Ijp7IndpZHRoIjoyMjI4LCJoZWlnaHQiOjM2MCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjE4MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC42MzQ2NDk5MTAyMzMzOTMyLCJ5IjowLjE5NDQ0NDQ0NDQ0NDQ0NDQ1LCJ4MiI6MC44MTA1OTI0NTk2MDUwMjY5LCJ5MiI6MC4zOTE2NjY2NjY2NjY2NjY2NiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44MTUwODA3ODk5NDYxNDAxLCJ5IjowLjE5NDQ0NDQ0NDQ0NDQ0NDQ1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA0LXNob3ctc2hhcmVkLXNlY3JldC5wbmciLCJqYSI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDQtc2hvdy1zaGFyZWQtc2VjcmV0LWphLnBuZyJ9fQ== */}
+<img src="/images/panel/coinbase-20261028/coinbase-04-show-shared-secret-ja.png" alt="Show shared secret (Show The Hidden Key That Be Paid)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 共有秘密を表示">Click は、隠されている Webhook 署名キーを表示します。</Card>
+</CardGroup>
+
+3. 閉じる **Webhook 共有シークレット** ウィンドウの隠しキーの横にあるコピーボタンをクリックします。
+4. Zonely管理パネルでコピーした値 **Webhookキー** フィールドに貼り付け、支払い方法を保存します。
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-05-copy-shared-secret-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA1LWNvcHktc2hhcmVkLXNlY3JldC1qYS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDUtY29weS1zaGFyZWQtc2VjcmV0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuOCs+ODlOODvCjnp5jlr4bpjbXlhbHmnIkpIiwibG9jYWxlIjoiamEiLCJsYXlvdXQiOnsid2lkdGgiOjExNDIsImhlaWdodCI6NDQ4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDk0LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjg4NzA0MDI4MDIxMDE1NzYsInkiOjAuNDYyMDUzNTcxNDI4NTcxNDUsIngyIjowLjk0OTIxMTkwODkzMTY5ODgsInkyIjowLjYyMDUzNTcxNDI4NTcxNDMsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU3OTY4NDc2MzU3MjY4LCJ5IjowLjQ2MjA1MzU3MTQyODU3MTQ1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA1LWNvcHktc2hhcmVkLXNlY3JldC5wbmciLCJqYSI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDUtY29weS1zaGFyZWQtc2VjcmV0LWphLnBuZyJ9fQ== */}
+<img src="/images/panel/coinbase-20261028/coinbase-05-copy-shared-secret-ja.png" alt="Copy (Shared Secret Key)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. コピー">Click は共有秘密鍵をクリップボードにコピーします。</Card>
+</CardGroup>
+
+## 取引とビジネスの違い
+
+Coinbase は、取引サービスを別の統合としてビジネスに実行します。 CDP API キー ID は、リンクを変換して、JWT キーまたはビジネス Webhook サブスクリプション ID をエリアに貼り付けることはありません。 アカウントが使用している API では、サイトの決済リンクに同じ製品が必要です。
+
+[Coinbaseの商取引 → ビジネス移行の説明](https://help.coinbase.com/ja/transitioning-from-coinbase-commerce-to-coinbase-business)tellsは、アカウントとトランザクション履歴に関する現在の手順を策定します。
+
+## 取引履歴
+
+前のトランザクション **ストア → お支払い** トランザクション番号、トランザクション数、ステータスをセクションでチェックします。 プロバイダー側のトランザクションレコードを同じ番号で一致させます。
+
+[支払い記録と履歴](/ja/guides/payment-gateways)・[支払い方法](/ja/payments/overview)

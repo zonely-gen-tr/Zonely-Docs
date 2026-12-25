@@ -1,0 +1,21 @@
+---
+title: "Méthodes de paiement et problèmes de notification sur le Web"
+description: "Comparez le numéro de commande, le montant et la devise avec les données du prestataire. Vérifiez l’adresse de notification et la signature. Ne livrez chaque commande qu’une fois."
+icon: "/images/doc-icons/ui-credit-card.svg"
+---
+
+## Vérifier les notifications de paiement
+
+Comparez le numéro de commande, le montant et la devise avec les données du prestataire. Vérifiez l’adresse de notification et la signature. Ne livrez chaque commande qu’une fois.
+
+[Prestataires de paiement](/fr/payments/overview)
+
+<AccordionGroup>
+  <Accordion title="Quelle est la différence entre le commutateur API et le jeton côté client ?">
+    Le mélange de ces deux valeurs dans l'intégration Paddle en particulier est une erreur courante :
+
+    * **Clé API en direct (`pdl_live_apikey_...`):** Votre serveur fournit une parole sécurisée en arrière-plan avec les API Paddle. *API Switch*box doit être entré dans le panneau de gestion.
+    * **Jeton côté client (`live_...`):** Le navigateur user user , est la clé générale qui déclenche la fenêtre de paiement pop-up (Paddle Checkout). *Token côté client* doit être entré dans la case.
+    * Lorsque ces deux points clés changent la fenêtre de paiement ne sera pas ouverte ou l'achat ne peut pas être approuvé.
+  </Accordion>
+</AccordionGroup>

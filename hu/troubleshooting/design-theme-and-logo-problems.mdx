@@ -1,0 +1,39 @@
+---
+title: "Design, Téma és Logo problémák"
+description: "Nincs változás a Feltöltött logó, 90- 100 KB vizuális mérethatárok, Ctrl + F5 gyorsítótár tisztítás és téma színbeállítások."
+icon: "/images/doc-icons/ui-palette.svg"
+---
+
+Amikor vizuális és stílus testreszabások Zonely témák, akkor fordulhat elő, ha a változások nem tükröződnek azonnal miatt böngésző gyorsítótár és fájlméret korlátozások.
+
+---
+
+## A leggyakrabban feltett problémák és megoldások
+
+<AccordionGroup>
+  <Accordion title="Logomu Younetim panelinden yükledim fakat sitede hala eski logo / 'Zonely' görünüyor">
+    A support ticket az egyik leggyakoribb téma (* "Nem tudom hozzáadni a logóm vagy írni Zonely"*).
+
+    * **1. Browser és CDN A gyorsítótár (A leggyakoribb ok):**
+      Modern böngészők és Cloudflare tartsa logó, favicon és CSS fájlok helyi memóriában, hogy javítsa a sebességet a weboldalak. Még ha a fájl módosítása, a böngésző továbbra is mutatja a régi logo.
+      * **Oldatos injekció:** A billentyűzetedből **+ F5** (Mac esetében) `Cmd + Shift + R`) Teljesen tiszta böngésző gyorsítótár megnyomásával kulcsok és frissítse az oldalt erőltetett. Akkor is ellenőrizze egy másik böngésző vagy rejtett fülről.
+
+    * **2. Fájl mérete és formája korlátozások:**
+      * A logó fájl **90- 100 KB** Ha a méret véget ér, vagy ha ez egy hatalmas nyers fájl nagyon nagy felbontású, a rendszer leállhat telepítés miatt biztonsági és sebesség optimalizáció.
+      * Your Logo [TinyPNG](https://tinypng.com/) optimalizációs eszközzel és átlátható háttérrel tömörítve **Psy** vagy **SVG** újra telepíteni a formátumot.
+
+    * **3. Pontos logó terület:**
+      Vannak külön logó területek mind az asztali és mobil megjelenés Zonely téma: Bizonyosodjon meg arról, hogy mindkét területet frissítették.
+  </Accordion>
+
+  <Accordion title="Megváltoztattam a téma színkódjait, de a gombok vagy menük elromlottak.">
+    * **HEX Formátum hiba:** Azt mondjuk, az elején, amikor a színkód (`#`) Emlékezés a jel (például `#2563eb` ahelyett, hogy `2563eb` írásban) vezet a szànű a böngészõ és a felület, hogy kapcsolja be az alapértelmezett vagy átlátszó szànű.
+    * **Egyedi CSS konfliktusok:** * Különleges CSS* a menedzsment panel egy díszített fogszabályzó, hogy nem zárták be a kódot hozzá a mezőben (`}`) vagy bármely CSS a köröm jelölése után érvényes szabályok érvénytelenek lehetnek. A szintaxis érvényességének ellenőrzése a rendelés hozzáadásakor CSS.
+  </Accordion>
+
+  <Accordion title="A Favicon-t telepítettem, de nem változtam a böngésző fülén.">
+    A kedvenc fájlok a böngészők által leginkább elzárt eszközök.
+
+    * **Oldatos injekció:** A kedvenced `32x32` vagy `64x64` pixel méret `.ico` vagy `.png` A böngésző előzményei és gyorsítótárai tiszták; a változás a böngészőtől függően 12- órán belül teljesen el fog ülni.
+  </Accordion>
+</AccordionGroup>

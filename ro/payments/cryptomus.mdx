@@ -1,0 +1,45 @@
+---
+title: "Cryptomus"
+description: "Conectați UUID Merchant și cheia de acceptare a plății."
+icon: "/images/doc-icons/odemeler--cryptomus.png"
+---
+
+<img src="/images/doc-icons/odemeler--cryptomus.png" alt="Cryptomus logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Conectați Merchant UUID și cheia de acceptare a plăților.
+
+## Prepara detalii despre cont
+
+Cryptomus cont **Afaceri → Comercianţi** Deschideți abonamentul de la secțiunea. Informații complete despre site și verificarea numelui de domeniu; **ID-ul comerciantului** și **Plata API cheie** Obțineți valori.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-cryptomus-3-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItY3J5cHRvbXVzLTMtcm8ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItY3J5cHRvbXVzLTMtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiSUQgZGUgc2NoaW1iLCB0YXN0YSBkZSBwbGF0xIMgQVBJIiwibG9jYWxlIjoicm8iLCJsYXlvdXQiOnsid2lkdGgiOjExMTMsImhlaWdodCI6MzIxLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDY1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAyNjA1NTcwNTMwMDk4ODMyLCJ5IjowLjA5MDM0MjY3OTEyNzcyNTg3LCJ4MiI6MC45Njk0NTE5MzE3MTYwODI3LCJ5MiI6MC40NTQ4Mjg2NjA0MzYxMzcwNywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Nzg0MzY2NTc2ODE5NDA3LCJ5IjowLjA5MDM0MjY3OTEyNzcyNTg3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMjYwNTU3MDUzMDA5ODgzMiwieSI6MC41MTA5MDM0MjY3OTEyNzcyLCJ4MiI6MC45Njk0NTE5MzE3MTYwODI3LCJ5MiI6MC44NzUzODk0MDgwOTk2ODg1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3ODQzNjY1NzY4MTk0MDcsInkiOjAuNTEwOTAzNDI2NzkxMjc3MiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLWNyeXB0b211cy0zLnBuZyIsInJvIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLWNyeXB0b211cy0zLXJvLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-cryptomus-3-ro.png" alt="Merchant ID, Payment API key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. ID-ul comerciantului">Aceasta este introdusă în UUID, Zonely Comercial UUID.</Card>
+  <Card title="2. Cheia API de plată">Zonely Plata API este pentru Câmpul Cheie; Comutatorul de Payout nu este utilizat.</Card>
+</CardGroup>
+
+## Creați un record de plată
+
+Panoul de management **Stocare → Metode de plată** deschide partea. **Adaugă metoda de plată** pregăteşte o nouă înregistrare cu **Titlu** tastaţi numele pentru a arăta utilizatorului la câmpul. Din lista de infrastructură **Cryptomus** Selectaţi şi completaţi următoarele informaţii.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Comerciant UUID** | Merchant ID / UUID. |
+| **Plata API cheie** | Payment API key value of same merchant registration. |
+
+## Notificare și setări de mediu
+
+Plata pentru acceptare **Plata API cheie** Utilizare; Plata API cheie este pentru operațiunile de trimitere de bani. Înregistrarea magazinului. Apelul de întoarcere URL este esențială pentru înregistrarea ta proprie pentru notificarea de plată.
+
+După ce ați înregistrat în **Editare** Redeschis cu. **Apelare URL** Obțineți adresa completă a acestei alunecare cu butonul copie pe linie. Transferați această adresă, inclusiv câmpul de notificare în furnizor, parametrii de interogare.
+
+## Payment tracking
+
+Numărul de tranzacţie, suma şi starea plăţii **Depozitare → Plăți** Urmează secţiunea. Înregistrarea Zonely trebuie să arate aceeaşi operaţiune cu înregistrarea furnizorului. Verificaţi livrarea produsului din comandă.
+
+[Document Cryptomus](https://doc.cryptomus.com/merchant-api/getting-api-keys) · [Înregistrările de plată și istoricul](/ro/guides/payment-gateways) · [Metode de plată](/ro/payments/overview)

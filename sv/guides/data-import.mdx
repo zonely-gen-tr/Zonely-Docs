@@ -1,0 +1,114 @@
+---
+title: "Konvertering"
+description: "Överföra dina data från stödda källor; förbereda resursanslutning och överföringsriktning."
+icon: "/images/doc-icons/rehberler--veri-tasima.svg"
+---
+
+## Innan du migrerar en befintlig webbplats
+
+Säkerhetskopiera både källan och destinationen. Testa importen på en tom databas. Jämför konto, produkt och order räknas. Kontrollera produkten, kategorin och kontorelationerna på ett provrekord.
+
+Använd provregister för tester och skärmdumpar. Håll databas export och tillfälliga importfiler utanför offentliga mappar.
+
+## Store transfer och medlemsimport
+
+Välj ett arbetsflöde per källa. För att flytta konton ensam, följ medlemsavsnittet i paketet. Det utesluter produkter, order, lösenord och behörigheter. Credit överföring är av som standard.
+
+För en butiksöverföring, extrahera arkivet i en privat katalog. Följ export- och förberedelsekommandon för din källa i paketguiden. Granska saknade bilder, hoppade rekord och produktkartläggningar.
+
+`zonely-migration.zip` · `README.txt` · `bundle/manifest.json`
+
+Kontrollera destinationen först. Denna kommandorapport resulterar utan att infoga databasrader och skapar en lokal checkpoint. Upprepa kontrollen efter ändrad kartläggning.
+
+`php zonely.php check-site`
+
+Kontrollera säkerhetskopiorna och sätta destinationen i underhållsläge. Bekräfta källan, destinationen och räknas innan du kör importen en gång. Granska rapporten och produktleveransinställningarna. Planera återställning av lösenord för importerade konton.
+
+`php zonely.php import-site`
+
+**Inställningar → Konvertera** från skärm **data i stödda resurser** Du kan överföra till Zonely. Databasanslutningen eller filöverföringen används enligt typen av källa. Innan du börjar, ta källdata och den befintliga Zonely installationsbackup.
+
+## Välj käll- och överföringsriktningen
+
+**Programvarutyp** Välj den stödda källan från listan. Fyll i värd, port, användare, lösenord och databasnamn i överföringen från databasen. Förbered filen som din valda metod i filöverföringsstöd.
+
+Källklänningen är informationen från den gamla installationen som ska tas emot av data. Kontrollera att din rätt källa är tillgänglig för ditt val och din anslutning.
+
+## Starta överföring
+
+Efter att ha slutfört informationen **Starta Transaktion** Använd knappen. Kontrollera resultatmeddelandet och de överförda posterna. Välja filer eller fyll i formuläret börjar inte självförklarande.
+
+## Stödda resurser och detaljerade steg
+
+<Accordion title="Stödda webbprogram">
+
+## Ange LeaderOS-källa
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-01-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMS1zdi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAxLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlN2ZXRzbmluZ3Nwcm9ncmFtdmFyYSwgc3ZldHNhbnNsdXRuaW5nIiwibG9jYWxlIjoic3YiLCJsYXlvdXQiOnsid2lkdGgiOjExNDgsImhlaWdodCI6NzU0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA4MzYyMzY5MzM3OTc5MDk1LCJ5IjowLjI2NjU3ODI0OTMzNjg3LCJ4MiI6MC45MTYzNzYzMDY2MjAyMDkxLCJ5MiI6MC4zMjQ5MzM2ODcwMDI2NTI1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkyNTA4NzEwODAxMzkzNzIsInkiOjAuMjY2NTc4MjQ5MzM2ODcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA2MzU4ODg1MDE3NDIxNjAzLCJ5IjowLjM4NzI2NzkwNDUwOTI4MzgzLCJ4MiI6MC45MzY0MTExNDk4MjU3ODQsInkyIjowLjc5NDQyOTcwODIyMjgxMTcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ1MTIxOTUxMjE5NTEyMSwieSI6MC4zODcyNjc5MDQ1MDkyODM4MywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaS10YXNpbWEtMDEucG5nIiwic3YiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMS1zdi5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-01-sv.png" alt="Welding software, Welding connection" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. svetsprogramvara">Select LeaderOS eller Minexon; anslutningen sker i databasen med gammal programvara.</Card>
+  <Card title="2. svetsanslutning">Enter Host, port, användare, lösenord och databasnamn.</Card>
+</CardGroup>
+
+**Programvarutyp** i fältet **LeaderOS** Välj. Fyll värd, port, användare, lösenord och databasnamn med länkinformationen för den gamla programvaran. Dessa är källlänken till de data som ska tas emot. Kontrollera att Värd och port är tillgängliga från denna server.
+
+Efter att ha verifierat källan **Starta Transaktion** Använd knappen. Läs roterande resultat; Det visar inte att överföringen är komplett, som är fylld med formuläret ensam.
+
+## Enter Minexon-källa
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-02-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMi1zdi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAyLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Ik1pbmV4b24gw7Z2ZXJmw7ZyaW5nIiwibG9jYWxlIjoic3YiLCJsYXlvdXQiOnsid2lkdGgiOjExNDgsImhlaWdodCI6NzU0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA4MzYyMzY5MzM3OTc5MDk1LCJ5IjowLjI2NjU3ODI0OTMzNjg3LCJ4MiI6MC45MTYzNzYzMDY2MjAyMDkxLCJ5MiI6MC4zMjQ5MzM2ODcwMDI2NTI1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkyNTA4NzEwODAxMzkzNzIsInkiOjAuMjY2NTc4MjQ5MzM2ODcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAyLnBuZyIsInN2IjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaS10YXNpbWEtMDItc3YucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-02-sv.png" alt="Minexon transfer" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="Minexon överföring">Fill samma anslutningsområden för Minexon-databas.</Card>
+</CardGroup>
+
+**Minexon** Samma anslutningsområden används för denna svetsning när du väljer. Skriv informationen i den gamla databasen; kontrollera igen rätt programvara och rätt databas har valts innan processen.
+
+</Accordion>
+
+<Accordion title="Stödda kontofiler och överföringsriktningar">
+
+## Importera AuthMe-fil
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-03-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMy1zdi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAzLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkF1dGhNZSBTUUxpdGUtZmlsLCBpbi1ob3VzZSB0cmFuc2ZlciBzdGFydCIsImxvY2FsZSI6InN2IiwibGF5b3V0Ijp7IndpZHRoIjoxMTQ4LCJoZWlnaHQiOjU5MCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTEwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wODM2MjM2OTMzNzk3OTA5NSwieSI6MC41ODMwNTA4NDc0NTc2MjcxLCJ4MiI6MC45MTYzNzYzMDY2MjAyMDkxLCJ5MiI6MC42NTc2MjcxMTg2NDQwNjc4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkyNTA4NzEwODAxMzkzNzIsInkiOjAuNTgzMDUwODQ3NDU3NjI3MSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuODA1NzQ5MTI4OTE5ODYwNiwieSI6MC43ODgxMzU1OTMyMjAzMzksIngyIjowLjkzNjQxMTE0OTgyNTc4NCwieTIiOjAuODUyNTQyMzcyODgxMzU1OCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDUxMjE5NTEyMTk1MTIxLCJ5IjowLjc4ODEzNTU5MzIyMDMzOSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaS10YXNpbWEtMDMucG5nIiwic3YiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMy1zdi5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-03-sv.png" alt="AuthMe SQLite file, In-house transfer start" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="AuthMe SQLite-fil">Select AuthMe .db fil tillgänglig; MySQL domäner är nära i detta läge.</Card>
+  <Card title="2. intern överföring start">Transfer i filvalet är separata steg.</Card>
+</CardGroup>
+
+**AuthMe .db (Import)** Öppna alternativet. MySQL-områden är stängda och filval visas. Välj AuthMe SQLite-fil tillgänglig; stödda tillägg **.db, .sqlite, .sqlite3** och **.db3** är i form. Installera inte SQL textbackup i detta fält.
+
+**Välj fil** förbereder endast fil. Överför **Starta Transaktion** Börja med knappen och kontrollera resultatet meddelande.
+
+## Export AuthMe-fil
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-04-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wNC1zdi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTA0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlNrYXBhIEF1dGhNZSAuZGIsIEZpbGUgZ2VuZXJhdGlvbiIsImxvY2FsZSI6InN2IiwibGF5b3V0Ijp7IndpZHRoIjoxMDk4LCJoZWlnaHQiOjQyMywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTA1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wODc0MzE2OTM5ODkwNzEwNCwieSI6MC40NzUxNzczMDQ5NjQ1MzksIngyIjowLjkxMjU2ODMwNjAxMDkyOSwieTIiOjAuNTc5MTk2MjE3NDk0MDg5OCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MjE2NzU3NzQxMzQ3OTA1LCJ5IjowLjQ3NTE3NzMwNDk2NDUzOSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNzk2OTAzNDYwODM3ODg3MSwieSI6MC43MDQ0OTE3MjU3NjgzMjE1LCJ4MiI6MC45MzM1MTU0ODI2OTU4MTA1LCJ5MiI6MC43OTQzMjYyNDExMzQ3NTE4LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0MjYyMjk1MDgxOTY3MjIsInkiOjAuNzA0NDkxNzI1NzY4MzIxNSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaS10YXNpbWEtMDQucG5nIiwic3YiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wNC1zdi5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-04-sv.png" alt="Create AuthMe .db, File generation" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="Skapa AuthMe .db">Select riktningen av filgenerering för AuthMe från Zonely.</Card>
+  <Card title="2. filgenerering">D nedladdningsområdet öppnas när processen är framgångsrik.</Card>
+</CardGroup>
+
+**Skapa AuthMe .db (Export)** Öppna och öppna alternativet **Starta Transaktion** Tryck på knappen. Få filen från det framgångsrika nedladdningsområdet för engångsnedladdning; kontrollera den överförda registreringsinformationen.
+
+Placera filen som genereras på motsvarande plats i din AuthMe-installation. För anslutning och domänkartläggning [AuthMe](/sv/integrations/authme)for backup [Databas](/sv/guides/database#yedekleme-ve-geri-yukleme) Använd guiden.
+
+</Accordion>

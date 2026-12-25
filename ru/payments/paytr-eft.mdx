@@ -1,0 +1,70 @@
+---
+title: "PayTR Havale / EFT"
+description: "Подключите счет PayTR Air / EFT и уведомление об окончательной оплате."
+icon: "/images/doc-icons/odemeler--paytr-eft.png"
+---
+
+<img src="/images/doc-icons/odemeler--paytr-eft.png" alt="PayTR By / EFT logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Подключите учетную запись PayTR Air / EFT и уведомление об окончательной оплате.
+
+## Получить информацию о провайдере
+
+Подготовьте сервис и информацию об интеграции в магазине PayTR Air/EFT. Хотя он имеет те же заголовки с карточным методом, он находится в панели **PayTR Transfer / EFT** Select.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-paytr-eft-2-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTItcnUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU3RvcmUgTm8sIFN0b3JlIFBhc3N3b3JkLCBTdG9yZSBIaWRkZW4gS2V5IiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjU2MiwiaGVpZ2h0Ijo0MjgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjUxNCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNjQwNTY5Mzk1MDE3NzkyNiwieSI6MC4yMjg5NzE5NjI2MTY4MjI0MywieDIiOjAuOTQxMjgxMTM4NzkwMDM1NiwieTIiOjAuNDE1ODg3ODUwNDY3Mjg5NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTkwNzQ3MzMwOTYwODU0LCJ5IjowLjIyODk3MTk2MjYxNjgyMjQzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNjQwNTY5Mzk1MDE3NzkyNiwieSI6MC40Nzg5NzE5NjI2MTY4MjI0NiwieDIiOjAuOTQxMjgxMTM4NzkwMDM1NiwieTIiOjAuNjY4MjI0Mjk5MDY1NDIwNiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTkwNzQ3MzMwOTYwODU0LCJ5IjowLjQ3ODk3MTk2MjYxNjgyMjQ2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNjQwNTY5Mzk1MDE3NzkyNiwieSI6MC43Mjg5NzE5NjI2MTY4MjI0LCJ4MiI6MC45NDEyODExMzg3OTAwMzU2LCJ5MiI6MC45MTgyMjQyOTkwNjU0MjA2LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1OTA3NDczMzA5NjA4NTQsInkiOjAuNzI4OTcxOTYyNjE2ODIyNCwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXBheXRyLWVmdC0yLnBuZyIsInJ1IjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXBheXRyLWVmdC0yLXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-paytr-eft-2-ru.png" alt="Store No, Store Password, Store Hidden Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Магазин No">Merchant_id → PayTR Store No.</Card>
+  <Card title="2.Спасательный пароль">Merchant_key PayTR Password.</Card>
+  <Card title="3.Скрытый ключ">Merchant_salt PayTR Специальный ключ</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-paytr-eft-5-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTUtcnUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi0J7QutC+0L3Rh9Cw0YLQtdC70YzQvdC+0LUg0YPQstC10LTQvtC80LvQtdC90LjQtSBVUkwsIEtBWURFVCIsImxvY2FsZSI6InJ1IiwibGF5b3V0Ijp7IndpZHRoIjoxNTQ1LCJoZWlnaHQiOjQxNiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTQ5NywiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMjI2NTM3MjE2ODI4NDc4OTgsInkiOjAuNTQzMjY5MjMwNzY5MjMwNywieDIiOjAuOTc2MDUxNzc5OTM1Mjc1LCJ5MiI6MC43MjExNTM4NDYxNTM4NDYxLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4MjUyNDI3MTg0NDY2MDIsInkiOjAuNTQzMjY5MjMwNzY5MjMwNywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDIzMzAwOTcwODczNzg2NDEsInkiOjAuODA1Mjg4NDYxNTM4NDYxNiwieDIiOjAuMTYzNzU0MDQ1MzA3NDQzMzQsInkyIjowLjkxNTg2NTM4NDYxNTM4NDYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMTcwMjI2NTM3MjE2ODI4NDgsInkiOjAuODA1Mjg4NDYxNTM4NDYxNiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXBheXRyLWVmdC01LnBuZyIsInJ1IjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXBheXRyLWVmdC01LXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-paytr-eft-5-ru.png" alt="Ultimate Notification URL, KAYDET" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Окончательное уведомление URL">Введите адрес Callback URL вашей регистрации в eFT.</Card>
+  <Card title="2. СУГАР">Сохранить протокол и полный адрес с помощью checking.</Card>
+</CardGroup>
+
+## Подготовить запись Zonely
+
+Панель управления **Магазин → Способы оплаты** открывает часть. **Добавить способ оплаты** готовит новую регистрацию; **Название** вводят имя, чтобы показать пользователю поле. Из списка инфраструктуры **ShareTR (EFT)** Выберите.
+
+| Zonely Area | Информация для входа |
+| --- | --- |
+| **ShareTR Store No** | Merchant_id/Shop No. |
+| **PayTR Password** | Merchant_key / Shop Password. |
+| **PayTR Special Key** | Merchant_salt / Store Hidden Key. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-paytr_eft-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheXRyX2VmdC1ydS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGF5dHJfZWZ0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlBheVRSIFN0b3JlIE5vLCBQYXlUUiBQYXNzd29yZCwgUGF5VFIgU3BlY2lhbCBLZXkiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjIwOCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjEzOTQyMzA3NjkyMzA3NjkzLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC4zNDEzNDYxNTM4NDYxNTM4NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjEzOTQyMzA3NjkyMzA3NjkzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4zOTkwMzg0NjE1Mzg0NjE1NiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNjAwOTYxNTM4NDYxNTM4NCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjM5OTAzODQ2MTUzODQ2MTU2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC42NTg2NTM4NDYxNTM4NDYxLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC44NjA1NzY5MjMwNzY5MjMxLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNjU4NjUzODQ2MTUzODQ2MSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1wYXl0cl9lZnQucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheXRyX2VmdC1ydS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-paytr_eft-ru.png" alt="PayTR Store No, PayTR Password, PayTR Special Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Магазин PayTR No">Введите PayTR Store Нет информации о том же аккаунте провайдера.</Card>
+  <Card title="2.PayTR Пароль">Введите пароль PayTR на той же учетной записи провайдера.</Card>
+  <Card title="3.Специальный ключ PayTR">Введите информацию о закрытом ключе PayTR на том же аккаунте провайдера.</Card>
+</CardGroup>
+
+## Подключите адрес уведомления
+
+После того, как вы вошли в **Редактировать** Reopen с. **Обновление URL** Получите полный адрес этого проскальзывания с помощью кнопки копирования на строке. Перенесите этот адрес, включая поле уведомлений в провайдере, параметры запроса.
+
+PayTR В настройках Air/EFT **Окончательное уведомление URL** Заполните область значением Callback URL этой регистрации.Уведомление о поиске URL отличается от окончательного уведомления о завершенном платеже.
+
+## Следите за процессом
+
+Оплата **Магазин → Платежи** Открыть из раздела. Сравнить номер транзакции, сумму и статус оплаты провайдера с соответствующей регистрацией. Продукция отслеживается из отдельных записей с загрузкой баланса.
+
+[PayTR Air / Источник FT](https://dev.paytr.com/havale-eft-iframe-api) · [Платежные записи и история](/ru/guides/payment-gateways) · [Методы оплаты](/ru/payments/overview)

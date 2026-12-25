@@ -1,0 +1,58 @@
+---
+title: "Shopier PAT"
+description: "Connectez votre clé d'accès personnel au dossier de paiement."
+icon: "/images/doc-icons/odemeler--shopier-pat.png"
+---
+
+<img src="/images/doc-icons/odemeler--shopier-pat.png" alt="Shopier PAT logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Shopier PAT (Personal Access Switch) est la méthode qui vous permet de payer automatiquement par Shopier. Il est créé automatiquement par le système de produits Shopier pendant le paiement sans avoir besoin de créer de produits.
+
+## Comment obtenir PAT ?
+
+1. Connectez-vous à votre compte Shopier.
+2. Votre compte **Vérification en deux étapes** Activez la fonctionnalité.
+3. Menu **Gestion de compte → Commutateur d'accès personnel** Entrez la section.
+4. Créez un nouveau commutateur d'accès personnel et enregistrez-le dans un endroit sûr.
+
+<Note>
+Le commutateur d'accès personnel n'est affiché qu'au moment de sa création. Si vous perdez la clé, vous devez supprimer l'ancien et créer le nouveau. Vous n'avez pas besoin d'ouvrir le mode développeur pour votre propre compte.
+</Note>
+
+## Comment fonctionne le système de paiement?
+
+Lorsque l'utilisateur choisit le mode de paiement, le système génère automatiquement le produit de paiement sur Shopier et redirige l'utilisateur vers la page de paiement Shopier. La transaction est automatiquement vérifiée lorsque le paiement est effectué et le crédit acheté est ajouté instantanément au compte de l'utilisateur.
+
+## Préparer l'enregistrement Zonely
+
+Panneau de gestion **Magasin → Méthodes de paiement** ouvrir la pièce. **Ajouter la méthode de paiement** préparer une nouvelle inscription avec; **Titre** tapez le nom pour afficher l'utilisateur au champ. De la liste d'infrastructure **Shopier PAT** Select.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Shopier PAT** | Your personal access key created from your Shopier account. |
+| **Store Short Name** | Short name (optional) available on your Shopier store connection. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-shopier-fr.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpZXItZnIucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpZXItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU2hvcGllciBQQVQsIG5vbSBhYnLDqWfDqSBkdSBtYWdhc2luIiwibG9jYWxlIjoiZnIiLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjoyMTYsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4xMzQyNTkyNTkyNTkyNTkyNywieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNDMzNjY2MDg3OTYyOTYyOTcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4xMzQyNTkyNTkyNTkyNTkyNywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNDg5MjIxNjQzNTE4NTE4NTUsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjg2NTgxMzA3ODcwMzcwMzcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC40ODkyMjE2NDM1MTg1MTg1NSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1zaG9waWVyLnBuZyIsImZyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1zaG9waWVyLWZyLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-shopier-fr.png" alt="Shopier PAT, Store Short Name" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. PAT de magasinier">Entrez votre commutateur d'accès personnel depuis votre panneau Shopier.</Card>
+  <Card title="2. Nom abrégé de la boutique">Entrez le nom abrégé de votre connexion de magasin Shopier (facultatif).</Card>
+</CardGroup>
+
+## Ce que vous devez savoir
+
+* Vous n'avez pas besoin de faire l'ancien avis de commande ou le réglage OSB.
+* Le lien de notification est créé automatiquement par le système.
+* Ne partagez pas votre clé PAT avec personne; n'ajoutez pas de demande de support, canal Discord ou capture d'écran.
+* Shopier doit être approprié et actif pour vendre votre compte.
+* Il ne suffit pas de télécharger le solde seulement pour revenir à la page de paiement; le paiement est vérifié via Shopier.
+
+## Suivre le processus
+
+Paiement **Magasin → Paiements** Ouvrir depuis la section. Comparer le numéro de transaction, le montant et l'état du paiement du fournisseur avec l'enregistrement correspondant. Le produit est surveillé à partir d'enregistrements séparés avec le chargement du solde.
+
+[Dossiers de paiement et historique](/fr/guides/payment-gateways) · [Modalités de paiement](/fr/payments/overview)

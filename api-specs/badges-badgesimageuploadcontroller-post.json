@@ -1,0 +1,112 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Görsel yükle",
+    "version": "1.0",
+    "description": "Görsel yükle işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Badges_BadgesImageUploadController_POST",
+        "summary": "Görsel yükle",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Badges"
+              ],
+              "default": "Badges"
+            },
+            "example": "Badges"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "BadgesImageUploadController"
+              ],
+              "default": "BadgesImageUploadController"
+            },
+            "example": "BadgesImageUploadController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "İşlem alanı."
+                  },
+                  "draw": {
+                    "type": "string",
+                    "description": "İstek sıra numarası."
+                  },
+                  "start": {
+                    "type": "string",
+                    "description": "Başlangıç konumu."
+                  },
+                  "length": {
+                    "type": "string",
+                    "description": "Getirilecek kayıt sayısı."
+                  },
+                  "search": {
+                    "type": "string",
+                    "description": "Arama metni."
+                  },
+                  "id": {
+                    "type": "string",
+                    "description": "Kayıt kimliği."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Badges&container=BadgesImageUploadController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --form 'file=@DOSYA_YOLU' \\\n  --form 'draw=ALAN_DEGERI' \\\n  --form 'start=ALAN_DEGERI' \\\n  --form 'length=ALAN_DEGERI' \\\n  --form 'search=ALAN_DEGERI' \\\n  --form 'id=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+---
+title: "Paymes"
+description: "Verbind Public Key en Secret Key informatie naar betaling record."
+icon: "/images/doc-icons/odemeler--paymes.png"
+---
+
+<img src="/images/doc-icons/odemeler--paymes.png" alt="Paymes logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Verbind Public Key en Secret Key informatie naar betaling record.
+
+## Provider-informatie opvragen
+
+Bereid publieke sleutel en geheime sleutelwaarden voor in de integratie sectie van uw Paymes-account.
+
+
+
+## Zonely record voorbereiden
+
+Beheerpaneel **Store → Betaalmethoden** opent het onderdeel. **Betaalmethode toevoegen** bereidt nieuwe registratie voor; **Titel** typt de naam om de gebruiker naar het veld te laten zien. Vanaf de infrastructuurlijst **Tags** Select.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Publieke sleutel van de betaalopdracht** | Public Key. |
+| **Paymes Private Key** | Secret Key. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-paymes-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheW1lcy1ubC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGF5bWVzLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlBheW1lcyBBbGdlbWVuZSBzbGV1dGVsLCBQYXltZXMgVmVyYm9yZ2VuIFNsZXV0ZWwiLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjE1NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjE4ODMxMTY4ODMxMTY4ODMyLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC40NjEwMzg5NjEwMzg5NjEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4xODgzMTE2ODgzMTE2ODgzMiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNTM4OTYxMDM4OTYxMDM5LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC44MTE2ODgzMTE2ODgzMTE3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNTM4OTYxMDM4OTYxMDM5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheW1lcy5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGF5bWVzLW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-paymes-nl.png" alt="Paymes General Key, Paymes Hidden Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Betalen Algemene sleutel">Enter the General Key information of Paymes in the same provider account.</Card>
+  <Card title="2. Paymes verborgen sleutel">Enter the Hidden Key information on Paymes in the same provider account.</Card>
+</CardGroup>
+
+## Verbind het meldingsadres
+
+Nadat u bent ingelogd **Bewerken** Reopen with. **Terugbellen URL** Krijg het volledige adres van deze slip met de kopieerknop op de regel. Transfer dit adres, inclusief het meldingsveld in de provider, zoekparameters.
+
+Gebruik volledige terugbelwaarde URL voor betalingsmeldingen.Voor mobiele betaling registratie [Mobiel](/nl/payments/paymes-mobile) Ga naar de gids.
+
+## Volg het proces
+
+Betaling **Store → Betalingen** Open vanuit de sectie. Vergelijk de transactienummer, bedrag en betalingsstatus van de provider met de bijbehorende registratie. Het product wordt gecontroleerd vanuit afzonderlijke records met het saldo laden.
+
+[Bron van gedeelde berichten](https://paymes.com/) · [Betalingsgegevens en -geschiedenis](/nl/guides/payment-gateways) · [Betalingsmethoden](/nl/payments/overview)

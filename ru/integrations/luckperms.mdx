@@ -1,0 +1,98 @@
+---
+title: "LuckPerms"
+description: "Подключите роли сайта, чтобы играть в группах в общем магазине MySQL и дать неэтилированную авторизацию."
+icon: "/images/doc-icons/baglantilar--luckperms.svg"
+---
+
+Подключение LuckPerms позволяет ролям на сайте интегрироваться с группами разрешений на игровой стороне.
+
+<Note>
+Основная ролевая система **Совместная структура и нулевая задержка:** Zonely и таблицы SkinsRestorer имеют общую структуру. Это гораздо более оптимизированная система без дополнительной стоимости таблицы или внешнего ретранслятора. Игрок отражается в роли и полномочиях, определенных с сайта при входе сервера непосредственно в игру.
+</Note>
+
+## Установите LuckPerms
+
+[Из LuckPerms скачать страницу](https://luckperms.net/download/) Получите файл, который подходит для вашей серверной платформы. Высушить плагин и создать первый файл. На Bukkit **plug-ins/LuckPerms/config.yml** используется файл.
+
+## Подготовить хранилище MySQL
+
+Панель Zonely **Настройки → База данных** открывает часть. Получить адрес, порт, имя и информацию доступа собственной базы данных. **Интеграция Builder - LuckPerms** Вы можете получить проект подключения из раздела.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-03-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQktGL0LHQtdGA0LjRgtC1INC/0LvQsNCz0LjQvSwg0L/RgNC10LTQstCw0YDQuNGC0LXQu9GM0L3QviDQvdCw0YHRgtGA0L7QtdC90L3Ri9C5IiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjExNDgsImhlaWdodCI6NTE0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MDA2OTY4NjQxMTE0OTgyLCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ4MiI6MC4yNTQzNTU0MDA2OTY4NjQxMywieTIiOjAuNTQwODU2MDMxMTI4NDA0NiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNjMwNjYyMDIwOTA1OTIzNCwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjc1MjYxMzI0MDQxODExODYsInkiOjAuMTM2MTg2NzcwNDI4MDE1NTUsIngyIjowLjk1OTkzMDMxMzU4ODg1MDIsInkyIjowLjgzNjU3NTg3NTQ4NjM4MTMsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY4NjQxMTE0OTgyNTc4NCwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3Zlcml0YWJhbmktMDMtcnUucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-03-ru.png" alt="Select the plugin, Pre-configured" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Выберите плагин">O Откройте проект конфигурации плагина, который вы подключите.</Card>
+  <Card title="2. Готовность к конфигурации">Копировать раздел, созданный по вашей собственной ссылке.</Card>
+</CardGroup>
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/LuckPerms/config.yml"
+storage-method: mysql
+data:
+  address: db.example.com:3306
+  database: DATABASE_NAME
+  username: DATABASE_USER
+  password: 'DATABASE_PASSWORD'
+  table-prefix: 'zonely_perms_'
+sync-minutes: 1
+```
+
+</div>
+
+**столовая префикс** значение **Zonely perms** Матч как. **Синхронные минуты: 1** Обновления на складе принимаются с минутными интервалами. Сохраните файл и перезапустите игровой сервер.
+
+---
+
+## Непредоставленное разрешение и назначение на роль
+
+Вы можете напрямую экспортировать роль внутриигровых разрешений из командной строки консоли или доставки, не дожидаясь.
+
+### 1.Подключайтесь к игровой группе с мячом
+
+Zonely в панели управления:
+**Users → Roller → Role Insert**
+
+1. Имя роли типа (например, `VIP`).
+2. **Игры Authorization → Authorization Разрешения** добавить групповые узлы в поле (например, `group.vip`). Следует определить тот же остров на стороне ЛакПермс `vip` группы.
+3. 3.Роль разрешений на сайте **Разрешения** Выберите из вкладки.
+
+### 2 Установите продолжительность роли
+
+**Продолжительность** Выберите тип действительности разрешения на вкладке:
+* **Неограниченный:** - постоянная авторизация.
+* **Ограниченный:** - Автоматическое разрешение экрана по истечении определенного времени (например, `30d` = 30 дней, `10m` = 10 минут).
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r11-sure-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQotC40L8g0LLRgNC10LzQtdC90LgsINCy0YDQtdC80Y8g0YDQvtC70LgiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6OTM5LCJoZWlnaHQiOjI5OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6ODkxLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA2Mzg5Nzc2MzU3ODI3NDc2LCJ5IjowLjI4NDgxNTQzNjI0MTYxMDc2LCJ4MiI6MC45MzYxMDIyMzY0MjE3MjUyLCJ5MiI6MC40MjU3NTUwMzM1NTcwNDY5NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDc4MTY4MjY0MTEwNzU2LCJ5IjowLjI4NDgxNTQzNjI0MTYxMDc2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNjM4OTc3NjM1NzgyNzQ3NiwieSI6MC42NTIyNjUxMDA2NzExNDEsIngyIjowLjkzNjEwMjIzNjQyMTcyNTIsInkyIjowLjc5OTkxNjEwNzM4MjU1MDQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ3ODE2ODI2NDExMDc1NiwieSI6MC42NTIyNjUxMDA2NzExNDEsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcm9sZXMtZ3VpZGUtMjAyNjEwMjUvcjExLXN1cmUucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/roles-guide-20261025/r11-sure-ru.png" alt="Time Type, Role Time" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Время.">Выберите ограниченный или неограниченный тип ролей.</Card>
+  <Card title="2.Рольное время">Введите время действия для ограниченного авторизации.</Card>
+</CardGroup>
+
+### 3.Подключитесь к пользователю или магазину
+
+<Tabs>
+<Tab title="Прямое назначение пользователю">
+**Роллеры Role Ver** Введите экран. Выберите имя пользователя и создаваемую вами роль. **zonely_perms_** При нажатии кнопки авторизация записывается в базу данных мгновенно. Если игрок находится в игре `sync-minutes` В период активируется момент подключения игры к серверу.
+</Tab>
+<Tab title="Автоматическое назначение на магазинный продукт">
+**Магазин → Продукты** Редактировать продукт VIP, который будет продаваться в разделе. **Генерал Роллер будет назначен** Выберите роль, которую вы готовите из поля и сохраните продукт. Когда покупка завершена, роль и полномочия определяются мгновенно без доставки.
+</Tab>
+</Tabs>
+
+### 4: Следуйте за оставшимся временем
+
+При открытии записи пользователя на странице ролика можно просмотреть оставшееся время и дату окончания значка часов рядом с продолжительностью роли продолжительности.Когда время истекает, система автоматически прекращает роль и внутриигровые разрешения LuckPerms.
+
+---
+
+[Официальный источник LuckPerms](https://github.com/LuckPerms/LuckPerms) · [Роли](/ru/guides/permissions) · [Продукты](/ru/guides/products) · [Соединения и инструменты](/ru/integrations/overview)

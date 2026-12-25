@@ -1,0 +1,53 @@
+---
+title: "Sản phẩm có giấy phép"
+sidebarTitle: "Dijital Pazarlama"
+description: "Chuẩn bị sản phẩm và giấy phép sản xuất điện tử; quản lý thông báo bằng lái."
+icon: "/images/doc-icons/rehberler--lisansli-urunler.svg"
+---
+
+<a id="product-license-api" />
+
+## Name
+
+Bật giấy phép sản phẩm trong phần cài đặt cửa hàng. Mỗi khóa chỉ áp dụng cho sản phẩm đã chọn.
+
+<a className="zn-doc-figure" href="/images/guide-202612/vi/products.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi92aS9wcm9kdWN0cy5wbmciLCAib3JpZ2luYWxTcmMiOiAiL2ltYWdlcy9ndWlkZS0yMDI2MTIvdmkvcHJvZHVjdHMtc291cmNlLnBuZyIsICJhbHQiOiAiQ2jGsMahbmcgdHLDrG5oIG5o4bqtbiBkaeG7h24ga+G6v3QgcXXhuqMgdsOgIHThuqFvIGtow7NhIiwgImh0bWxJbWFnZSI6IHRydWUsICJsb2NhbGUiOiAidmkiLCAibGF5b3V0IjogeyJ3aWR0aCI6IDc0MywgImhlaWdodCI6IDM0NywgImltYWdlWCI6IDAsICJpbWFnZVkiOiAwLCAiaW1hZ2VXaWR0aCI6IDc0MywgImJhY2tncm91bmQiOiAiIzBiMTExYiIsICJ0cmFuc3BhcmVudCI6IGZhbHNlfSwgInNoYXBlcyI6IFt7InR5cGUiOiAicmVjdCIsICJ4IjogMC4wNzA4ODk4OTQ0MTkzMDYxOCwgInkiOiAwLjQ4MDY0NTE2MTI5MDMyMjYsICJ4MiI6IDAuOTMyMTI2Njk2ODMyNTc5MiwgInkyIjogMC42MzU0ODM4NzA5Njc3NDIsICJjb2xvciI6ICIjNjBhNWZhIiwgIndpZHRoIjogMi41LCAidW5pdCI6IDEsICJmaWxsIjogZmFsc2UsICJ0aGVtZSI6ICJjdXN0b20ifSwgeyJ0eXBlIjogIm51bWJlciIsICJ4IjogMC4wNDIyMzIyNzc1MjYzOTUxNzYsICJ5IjogMC41NTgwNjQ1MTYxMjkwMzIzLCAiY29sb3IiOiAiIzYwYTVmYSIsICJ0ZXh0IjogIjEiLCAid2lkdGgiOiAyLCAidW5pdCI6IDF9LCB7InR5cGUiOiAicmVjdCIsICJ4IjogMC4wNzA4ODk4OTQ0MTkzMDYxOCwgInkiOiAwLjc0ODM4NzA5Njc3NDE5MzYsICJ4MiI6IDAuMzEzNzI1NDkwMTk2MDc4NCwgInkyIjogMC44ODcwOTY3NzQxOTM1NDg0LCAiY29sb3IiOiAiI2IxOTZmZiIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuMDQyMjMyMjc3NTI2Mzk1MTc2LCAieSI6IDAuODE5MzU0ODM4NzA5Njc3NCwgImNvbG9yIjogIiNiMTk2ZmYiLCAidGV4dCI6ICIyIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfV19 */}
+<img src="/images/guide-202612/vi/products.png" alt="Chương trình nhận diện kết quả và tạo khóa" />
+{/* ze:END */}
+</a>
+
+1. Dùng bộ nhận diện sản phẩm từ mục cửa hàng. Tránh vào tài khoản hay số thứ tự.
+2. Tạo chìa khóa. Renewal cần xác nhận rằng phím trước đó sẽ bị hủy bỏ. Cập nhật sự kết hợp với phím mới.
+
+   `POST /api/license/check` · `X-License-Key`
+
+Cần phải có địa chỉ ID sản phẩm và IP. Kiểm tra miền là tùy chọn. Hãy gửi yêu cầu từ máy phục vụ của bạn. Giữ phím ra ngoài tập lệnh công, ảnh chụp màn hình và bản ghi lỗi.
+
+**Công cụ bổ sung  ton** trong phần **Khu chợ kỹ thuật số** Tìm hồ sơ. **Bố trí  bắp chọn** có **Thiết lập giấy phép** Mở màn hình ra.
+
+## Market your digital products
+
+**Khu chợ kỹ thuật số**được sử dụng cho các cửa hàng bán phần mềm, chủ đề, bổ sung và tải về nội dung. [Các sản phẩm số của bạn](/vi/guides/products/digital-product) chuẩn bị; phiên bản và tập tin [Cập nhật](/vi/guides/updates) Quản lý phần. [Xác thực bằng lái sản xuất](#product-license-api) bạn cũng có thể sử dụng dòng chảy.
+
+## Chuẩn bị một danh sách thông báo
+
+<a className="zn-doc-figure" href="/images/panel/addon-settings-guide-20261027/lisansli-urunler-01-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2FkZG9uLXNldHRpbmdzLWd1aWRlLTIwMjYxMDI3L2xpc2Fuc2xpLXVydW5sZXItMDEtdmkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2FkZG9uLXNldHRpbmdzLWd1aWRlLTIwMjYxMDI3L2xpc2Fuc2xpLXVydW5sZXItMDEtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiVGjDtG5nIGLDoW8gYuG6sW5nIGzDoWkiLCJsb2NhbGUiOiJ2aSIsImxheW91dCI6eyJ3aWR0aCI6MTMyMCwiaGVpZ2h0IjozMzMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyNzIsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMjc1LCJ5IjowLjQ0NDQ0NDQ0NDQ0NDQ0NDQsIngyIjowLjc1OTA5MDkwOTA5MDkwOTEsInkyIjowLjU3NjU3NjU3NjU3NjU3NjYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzY2NjY2NjY2NjY2NjY2NywieSI6MC40NDQ0NDQ0NDQ0NDQ0NDQ0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2FkZG9uLXNldHRpbmdzLWd1aWRlLTIwMjYxMDI3L2xpc2Fuc2xpLXVydW5sZXItMDEucG5nIiwidmkiOiIvaW1hZ2VzL3BhbmVsL2FkZG9uLXNldHRpbmdzLWd1aWRlLTIwMjYxMDI3L2xpc2Fuc2xpLXVydW5sZXItMDEtdmkucG5nIn19 */}
+<img src="/images/panel/addon-settings-guide-20261027/lisansli-urunler-01-vi.png" alt="License Announcements" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Thông báo bằng lái">mỗi dòng là một thông báo riêng biệt.</Card>
+</CardGroup>
+
+**Thông báo bằng lái** Mỗi dòng trên bảng là một thông điệp riêng biệt. **Thêm** mở một dòng mới; cái nút nâng chỉ gỡ bỏ thông điệp tương ứng.
+
+Ví dụ, bạn có thể thêm thông báo hoặc hỗ trợ thông báo về cách sử dụng chứng nhận. Kiểm tra và điều khiển tin nhắn **Lưu** Nhấn nút. Thêm dòng hoặc gỡ bỏ bước đăng ký cuối không thay thế.
+
+## Other license operations
+
+Màn hình này chỉnh sửa danh sách các thông báo. Để thêm bằng lái vào sản phẩm, để chuẩn bị API bản đồ kết nối và sản phẩm/I [Xác thực bằng lái sản xuất](#product-license-api) Dùng người dẫn đường.
+
+[Kích hoạt tự động](/vi/getting-started/licenses) · [Cập nhật](/vi/guides/updates) · [Cài đặt Zonely](/vi/getting-started/installation)

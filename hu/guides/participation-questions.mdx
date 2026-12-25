@@ -1,0 +1,194 @@
+---
+title: "Részvételi kérdések"
+description: "A regisztráció után kérdéseket tesz fel játékosainak; elkészíti a válaszopciókat, a szerver szabályait és az eljegyzési díjat."
+icon: "/images/doc-icons/rehberler--katilim-sorulari.svg"
+---
+
+**Irányító panel → Tagok Beállítások → Részvételi kérdések** Regisztrálás után elkészítheti a megjelenítendő üdvözlő áramlást. Derítse ki, hol találja meg a játékos a szervert, vagy milyen játékmódokat szeret; erősítse meg a szerverre vonatkozó szabályokat ugyanazon az folyamon, és azonosítsa az eljegyzési hiteleket.
+
+## Kérdések megtekintése
+
+A lista tartalmazza a fejlécet, a kiválasztást, az opciók számát, az aktív státuszt és a frissítés dátumát. **Kérdés hozzáadása** Készítsen elő új kérdéseket.
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/k01-soru-listesi-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9rMDEtc29ydS1saXN0ZXNpLWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvazAxLXNvcnUtbGlzdGVzaS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJLw6lyZMOpc2VrLCBrw6lyZMOpc2VrIMOpcyB2w6FsYXN6dMOhc2kgdMOtcHVzIGhvenrDoWFkw6FzYSIsImxvY2FsZSI6Imh1IiwibGF5b3V0Ijp7IndpZHRoIjoxMDY4LCJoZWlnaHQiOjUzNCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTAyMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC42MzY2ODk0ODk3MDAzNzQ1LCJ5IjowLjA5MTc2MDI5OTYyNTQ2ODE3LCJ4MiI6MC43MjQ2NjA1ODA1MjQzNDQ2LCJ5MiI6MC4xNjI5MjEzNDgzMTQ2MDY3NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43MzQ5NjAyMDU5OTI1MDkzLCJ5IjowLjA5MTc2MDI5OTYyNTQ2ODE3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDIxMzQ4MzE0NjA2NzQxNTYsInkiOjAuMzIyMDk3Mzc4Mjc3MTUzNTcsIngyIjowLjk1Nzg2NTE2ODUzOTMyNTgsInkyIjowLjc3NDY5NTY5Mjg4Mzg5NTIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY4MTY0Nzk0MDA3NDkwNywieSI6MC4zMjIwOTczNzgyNzcxNTM1NywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvazAxLXNvcnUtbGlzdGVzaS5wbmciLCJodSI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L2swMS1zb3J1LWxpc3Rlc2ktaHUucG5nIn19 */}
+<img src="/images/panel/participation-seasons-guide-20261025/k01-soru-listesi-hu.png" alt="Add questions, Question and choice type" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Kérdések hozzáadása">Készítsen egy új kérdést, amit a regisztrációt követően feltehet.</Card>
+  <Card title="2. Kérdés és választás típusa">Ellenőrizze a kérdések fejléceit, mono- vagy többszörös kiválasztását és aktív állapotát.</Card>
+</CardGroup>
+
+Ebben a példában **Hol hallottad a szerverünket?** egy lehetőség, **Melyik játékmódot szereted?** a kérdés többválasztásos. A probléma aktív, lehetővé teszi az áramlás használatát a regisztráció után.
+
+## Determine the header and selection type of the problem
+
+**Kérdés hozzáadása → Q** A lapon **Kérdések címe** töltse ki a területet. **Rövid leírás** Mondja el a felhasználónak, hogyan reagáljon a felhasználónak a mezőben.
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/k02-soru-bilgileri-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9rMDItc29ydS1iaWxnaWxlcmktaHUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9rMDItc29ydS1iaWxnaWxlcmktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiS8OpcmTDqXNlayBjw61tZSwgYSBraXbDoWxhc3p0w6FzdMOtcHVzIiwibG9jYWxlIjoiaHUiLCJsYXlvdXQiOnsid2lkdGgiOjk2MywiaGVpZ2h0Ijo0NzMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjkxNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMjkwNzU4MDQ3NzY3MzkzNTcsInkiOjAuMDU5MTk2NjE3MzM2MTUyMjIsIngyIjowLjUwNjIzMDUyOTU5NTAxNTYsInkyIjowLjIwNDAxNjkxMzMxOTIzODksImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNTE3NjUzMTY3MTg1ODc3NSwieSI6MC4wNTkxOTY2MTczMzYxNTIyMiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNTA2MjMwNTI5NTk1MDE1NiwieSI6MC4wNTkxOTY2MTczMzYxNTIyMiwieDIiOjAuNzQ0ODA3ODkyMDA0MTUzNiwieTIiOjAuMjA0MDE2OTEzMzE5MjM4OSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43NTYyMzA1Mjk1OTUwMTU2LCJ5IjowLjA1OTE5NjYxNzMzNjE1MjIyLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9rMDItc29ydS1iaWxnaWxlcmkucG5nIiwiaHUiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9rMDItc29ydS1iaWxnaWxlcmktaHUucG5nIn19 */}
+<img src="/images/panel/participation-seasons-guide-20261025/k02-soru-bilgileri-hu.png" alt="Question Title, Selection Type" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Kérdés címe">Type a kérdés, hogy a felhasználó válaszol.</Card>
+  <Card title="2. Kiválasztás típusa">Use egyszeri vagy többszörös kiválasztás.</Card>
+</CardGroup>
+
+A **Kiválasztási típus → Egyszeres kiválasztás** lehetővé teszi a felhasználó számára, hogy válasszon egy válaszkártyát. Például a csatorna, amit a szerver talál **YouTube**, **Discord** vagy **Barátom.** Kérési opciók.
+
+**Többszörös kijelölés** Több válasz is szerepelhet a jelölésben. **Tartalom**, **XV** és **PvP** Az egyik ilyen játékmódtól megtanulhatod a kedvenc játékmódokat. **Feltétel → Aktív** A kérdés az áramlást kiválasztásával; **Passzív** A kérdések nem szerepelnek.
+
+## Készítsd elő a válaszkártyákat.
+
+**Opciók** Az első kártyád. **Cím** type in response to the field; for new responses **Hozzáadás** Használd a gombot.
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/k03-yanit-secenegi-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9rMDMteWFuaXQtc2VjZW5lZ2ktaHUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9rMDMteWFuaXQtc2VjZW5lZ2ktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQ8OtbSwgaWtvbiDDqXMgc3rDrW4iLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6OTUxLCJoZWlnaHQiOjgxNiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6OTAzLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA1NTczMDgwOTY3NDAyNzM0LCJ5IjowLjEzODQ4MDM5MjE1Njg2Mjc1LCJ4MiI6MC41NjM1MTg2NjQ1NjM2MTcyLCJ5MiI6MC4yMjI0MjY0NzA1ODgyMzUyOCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC41NzUwODU0MzYzODI3NTUsInkiOjAuMTM4NDgwMzkyMTU2ODYyNzUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzExMjUxMzE0NDA1ODg5LCJ5IjowLjI0MjAzNDMxMzcyNTQ5MDIsIngyIjowLjMwOTYyNDczNzExODgyMjI3LCJ5MiI6MC4zNDU1ODgyMzUyOTQxMTc2NCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4zMjExOTE1MDg5Mzc5NjAwNiwieSI6MC4yNDIwMzQzMTM3MjU0OTAyLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9rMDMteWFuaXQtc2VjZW5lZ2kucG5nIiwiaHUiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9rMDMteWFuaXQtc2VjZW5lZ2ktaHUucG5nIn19 */}
+<img src="/images/panel/participation-seasons-guide-20261025/k03-yanit-secenegi-hu.png" alt="Title, Icon and color" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Cím">Type a válasz a felhasználó választása.</Card>
+  <Card title="2. Ikon és szín">SSet az ikon és kiemelje a szín a válasz Card.</Card>
+</CardGroup>
+
+Meg lehet határozni az ikon, szín, leírás és aktív állapotát minden opció külön. Ha azt szeretné, **látási** a domain válaszkártya vizuális felvétele. **YouTube** piros kiemelés és **Láttam a szerverét egy videón.** a leírás használatos.
+
+A beállítások a kívánt sorrendben a csipet az oldalon. A válaszkártyán nem használja **Eltávolítás** Távolítsa el a gombdal. Ha a kérdések és a lehetőségek készen állnak **Mentés** Nyomja meg a gombot. A listáról a jelenlegi kérdés megváltoztatásához **három pont → Szerkesztés** Megnyitja a folyamatot.
+
+## Aktiváld a regiszteres áramlást
+
+Kérdések listája **Beállítások** gomb **A bekapcsolás áramlási beállításai** Kinyitja a képernyőt.
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/k04-akis-ayarlari-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9rMDQtYWtpcy1heWFybGFyaS1odS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L2swNC1ha2lzLWF5YXJsYXJpLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkzDqXDDqXMgQWt0w612LCBSZWFnw6Fsw6FzIHN6w7xrc8OpZ2VzLCBKdW1waW5nIGVuZ2Vkw6lseSIsImxvY2FsZSI6Imh1IiwibGF5b3V0Ijp7IndpZHRoIjo3NTUsImhlaWdodCI6MjU4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo3MDcsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3MDg2MDkyNzE1MjMxNzksInkiOjAuMTA4NTI3MTMxNzgyOTQ1NzMsIngyIjowLjk2MjkxMzkwNzI4NDc2ODIsInkyIjowLjM3MDE1NTAzODc1OTY4OTksImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc3NDgzNDQzNzA4NjA5MywieSI6MC4xMDg1MjcxMzE3ODI5NDU3MywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3MDg2MDkyNzE1MjMxNzksInkiOjAuMzcwMTU1MDM4NzU5Njg5OSwieDIiOjAuOTYyOTEzOTA3Mjg0NzY4MiwieTIiOjAuNjMxNzgyOTQ1NzM2NDM0MSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Nzc0ODM0NDM3MDg2MDkzLCJ5IjowLjM3MDE1NTAzODc1OTY4OTksInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzA4NjA5MjcxNTIzMTc5LCJ5IjowLjYzMTc4Mjk0NTczNjQzNDEsIngyIjowLjk2MjkxMzkwNzI4NDc2ODIsInkyIjowLjg5MzQxMDg1MjcxMzE3ODMsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc3NDgzNDQzNzA4NjA5MywieSI6MC42MzE3ODI5NDU3MzY0MzQxLCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9rMDQtYWtpcy1heWFybGFyaS5wbmciLCJodSI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L2swNC1ha2lzLWF5YXJsYXJpLWh1LnBuZyJ9fQ== */}
+<img src="/images/panel/participation-seasons-guide-20261025/k04-akis-ayarlari-hu.png" alt="Step Active, Response Required, Jumping Permit" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. lépés Aktív">Show post- register részvételi kérdések</Card>
+  <Card title="2. A válaszadás szükséges">To az áramlás befejezése.</Card>
+  <Card title="3. Ugrás engedélyezése">Lay a kérdés megválaszolására a választható flow.</Card>
+</CardGroup>
+
+**Lépés aktív**Megmutatja a részvétel kérdését a regisztráció után. **A válaszra szükség van**szeretné, ha a felhasználó befejezné az áramlást. Kérdések lesznek opcionális, ha ez a beállítás le van zárva, és **Engedély kihagyása** Nyissa meg az opciót, így a felhasználó átmehet a kérdésen.
+
+Aktív kérdések és a rendelkezésre álló válaszlehetőségek kell megjeleníteni az áramlás. A felhasználó, aki bejelentkezett a számlára, láthatja ezt az ablakot, amely még nem fejezte be a részvétel áramlását.
+
+## Type üdvözlet és befejező szövegek
+
+**Nyitó cím** és **Nyitó nyilatkozat**A kérdések ablak bemenetei. Például **Élvezze! Zonely Minecraft!** Ismerje meg a fejlécet, és röviden magyarázza el a kérdések célját.
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/k05-karsilama-metinleri-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9rMDUta2Fyc2lsYW1hLW1ldGlubGVyaS1odS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L2swNS1rYXJzaWxhbWEtbWV0aW5sZXJpLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Ik55aXTDsyBmZWosIE55aXTDsyBsZcOtcsOhcyIsImxvY2FsZSI6Imh1IiwibGF5b3V0Ijp7IndpZHRoIjo3NTUsImhlaWdodCI6NTMxLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo3MDcsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3MDg2MDkyNzE1MjMxNzksInkiOjAuMDUyNzMwNjk2Nzk4NDkzNDEsIngyIjowLjk2MjkxMzkwNzI4NDc2ODIsInkyIjowLjI5MDk2MDQ1MTk3NzQwMTEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc3NDgzNDQzNzA4NjA5MywieSI6MC4wNTI3MzA2OTY3OTg0OTM0MSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3MDg2MDkyNzE1MjMxNzksInkiOjAuMjkwOTYwNDUxOTc3NDAxMSwieDIiOjAuOTYyOTEzOTA3Mjg0NzY4MiwieTIiOjAuOTQ3MjY5MzAzMjAxNTA2NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Nzc0ODM0NDM3MDg2MDkzLCJ5IjowLjI5MDk2MDQ1MTk3NzQwMTEsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L2swNS1rYXJzaWxhbWEtbWV0aW5sZXJpLnBuZyIsImh1IjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvazA1LWthcnNpbGFtYS1tZXRpbmxlcmktaHUucG5nIn19 */}
+<img src="/images/panel/participation-seasons-guide-20261025/k05-karsilama-metinleri-hu.png" alt="Opening Head, Opening Description" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Nyitó cím">SSet a fejléc, hogy találkozik a játékos a szerver.</Card>
+  <Card title="2. Megnyitó Leírás">Briefly magyarázza meg, miért kérdezik a kérdéseket.</Card>
+</CardGroup>
+
+**A "Horizont 2020" kutatási és innovációs keretprogram (2014-2020) végrehajtását szolgáló egyedi program létrehozásáról és a 2006 / 971 / EK, a 2006 / 972 / EK, a 2006 / 974 / EK, a 2006 / 974 / EK, a 2006 / 974 / EK, a 2006 / 974 / EK és a 2006 / 974 / EK határozatok hatályon kívül helyezéséről szóló, 2013. december 11-i 2013 / 743 / EU tanácsi határozat (HL L 347., 2013.12.20., 965. o.).** és **A költségvetési rendelet 21. cikkének (3) bekezdése szerinti címzett bevétel becsült összege 8000000 EUR.**A válaszok akkor jelennek meg, amikor sikeresen mentették őket. Mondja meg a játékosnak, hogy töltse ki a részvételt ezeken a területeken. Háttér az ablak **Modális háttér** Választhat a helyből, vagy eltávolíthatja a meglévő vizuális.
+
+## Szerver hozzáadása szabályok
+
+**Aktív szabályok** A szabályok jóváhagyása az opció megnyitásával az utolsó lépéshez hozzáadható. **Szabályok** és **Szabálycím** A képernyő ismert területei.
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/k06-kural-onayi-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9rMDYta3VyYWwtb25heWktaHUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9rMDYta3VyYWwtb25heWktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU3phYsOhbHlvayBha3TDrXYsIFN6YWLDoWx5b2siLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6NzU1LCJoZWlnaHQiOjExOTEsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjcwNywiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzcwODYwOTI3MTUyMzE3OSwieSI6MC4wMjM1MDk2NTU3NTE0NjkzNTMsIngyIjowLjk2MjkxMzkwNzI4NDc2ODIsInkyIjowLjA4MDE4NDcxODcyMzc2MTU0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NzQ4MzQ0MzcwODYwOTMsInkiOjAuMDIzNTA5NjU1NzUxNDY5MzUzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzcwODYwOTI3MTUyMzE3OSwieSI6MC42NjU0MDcyMjA4MjI4MzgsIngyIjowLjk2MjkxMzkwNzI4NDc2ODIsInkyIjowLjk3NzE1OTQyNDg1MzA2NDYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc3NDgzNDQzNzA4NjA5MywieSI6MC42NjU0MDcyMjA4MjI4MzgsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L2swNi1rdXJhbC1vbmF5aS5wbmciLCJodSI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L2swNi1rdXJhbC1vbmF5aS1odS5wbmcifX0= */}
+<img src="/images/panel/participation-seasons-guide-20261025/k06-kural-onayi-hu.png" alt="Rules Active, Rules" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Aktív szabályok">Add a lépés a szabály jóváhagyása a végén a flow.</Card>
+  <Card title="2. Szabályok">Write egy külön szerver szabály minden vonal.</Card>
+</CardGroup>
+
+**szabályok** Írj egy külön tételt minden új sor a területen. Például, akkor adjunk szabályokat tiszteletben tartani más játékosok, nem használja a csalások és a számlainformációk. Felhasználó látja ezeket a szabályokat kérdések után; az utolsó lépésben **Mentés** a válaszokat, a szabályok elfogadásra kerülnek.
+
+## Válassza ki a részvételi hitelt
+
+**Részvételi hitel díja** Írja be a helyszínen teljesítendő jóváírás összegét. **10 Hitel** Ha nem leszel megjutalmazva, **0** Használatot.
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/k07-katilim-odulu-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9rMDcta2F0aWxpbS1vZHVsdS1odS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L2swNy1rYXRpbGltLW9kdWx1LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlLDqXN6dsOpdGVsaSBoaXRlbCBkw61qYSIsImxvY2FsZSI6Imh1IiwibGF5b3V0Ijp7IndpZHRoIjo3NTUsImhlaWdodCI6MTI0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo3MDcsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3MDg2MDkyNzE1MjMxNzksInkiOjAuMjI1ODA2NDUxNjEyOTAzMjIsIngyIjowLjk2MjkxMzkwNzI4NDc2ODIsInkyIjowLjc3ODIyNTgwNjQ1MTYxMjksImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc3NDgzNDQzNzA4NjA5MywieSI6MC4yMjU4MDY0NTE2MTI5MDMyMiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvazA3LWthdGlsaW0tb2R1bHUucG5nIiwiaHUiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9rMDcta2F0aWxpbS1vZHVsdS1odS5wbmcifX0= */}
+<img src="/images/panel/participation-seasons-guide-20261025/k07-katilim-odulu-hu.png" alt="Participation Credit Award" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Részvételi hitel díj">SSet a hitel összeg kell elszámolni, hogy teljes a flow.</Card>
+</CardGroup>
+
+A jutalom kapcsolódik a befejezéséhez az áramlás; ez nem változtat a jutalom írni egy összeget a leírás a siker. Az Ön preferenciái **Beállítások → Mentés** Ments meg.
+
+## Hogyan válaszoljak a felhasználói kérdésekre?
+
+A játékos regisztrációja után kattintson a nyitott jelenléti íven lévő válaszkártyára. **Egyablakos ügyintézés** Egy másik kérdéses kártya megváltoztatja az előző választást. Ez mutatja, hogy mennyi a lépés információk tetején.
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/k09-tekli-yanit-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9rMDktdGVrbGkteWFuaXQtaHUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9rMDktdGVrbGkteWFuaXQtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTMOpcMOpc2VrIGluZm9ybcOhY2nDs2ksIGVneWV0bGVuIHbDoWxhc3oiLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6MTIzNiwiaGVpZ2h0Ijo2MjMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExODgsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuNTk2MDg4NjkzMzY1Njk1OCwieSI6MC4wODUwNzIyMzExMzk2NDY4OCwieDIiOjAuNjY5MTY5NzAwNjQ3MjQ5MiwieTIiOjAuMTQzNjA5NTUwNTYxNzk3NzUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNjc4MDY5Mzc3MDIyNjUzNywieSI6MC4wODUwNzIyMzExMzk2NDY4OCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQwOTMzNDU0NjkyNTU2NjMsInkiOjAuNTQ3NzY0MTczNDgwMTM2NCwieDIiOjAuMzM4MzM5NDAxMjk0NDk4MzUsInkyIjowLjgwMDM5NzYwMDQ0NjQyODYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMzQ3MjM5MDc3NjY5OTAyOSwieSI6MC41NDc3NjQxNzM0ODAxMzY0LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9rMDktdGVrbGkteWFuaXQucG5nIiwiaHUiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9rMDktdGVrbGkteWFuaXQtaHUucG5nIn19 */}
+<img src="/images/panel/participation-seasons-guide-20261025/k09-tekli-yanit-hu.png" alt="Step information, Single response" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. lépés: Információ">Two kérdések és szabályok három lépést ebben a példában.</Card>
+  <Card title="2. Egyszeres válasz">Only egy kártya kiválasztása.</Card>
+</CardGroup>
+
+**Előre**A következő kérdés megválaszolásra kerül. Ha a válasz a szükséges áramlási sebesség kiválasztása nélkül kerül bevezetésre, a figyelmeztetés megjelenik.
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/k10-coklu-yanit-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9rMTAtY29rbHUteWFuaXQtaHUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9rMTAtY29rbHUteWFuaXQtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiVMO2YmJzesO2csO2cyB2w6FsYXN6LCDDoXRsw6lww6lzIGEgc3phYsOhbHlva2JhIiwibG9jYWxlIjoiaHUiLCJsYXlvdXQiOnsid2lkdGgiOjEyMzYsImhlaWdodCI6NjIzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTg4LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MDkzMzQ1NDY5MjU1NjYzLCJ5IjowLjU0ODA1Mzc3MjA3MDYyNiwieDIiOjAuOTU5MDY2NTQ1MzA3NDQzNCwieTIiOjAuODAwNjg3MTk5MDM2OTE4MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Njc5NjYyMjE2ODI4NDc4LCJ5IjowLjU0ODA1Mzc3MjA3MDYyNiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuODU4NzQyOTIwNzExOTc0MSwieSI6MC44NjAwNzcyNDcxOTEwMTEyLCJ4MiI6MC45NTkwNjY1NDUzMDc0NDM0LCJ5MiI6MC45MjE4NzUsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY3OTY2MjIxNjgyODQ3OCwieSI6MC44NjAwNzcyNDcxOTEwMTEyLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9rMTAtY29rbHUteWFuaXQucG5nIiwiaHUiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9rMTAtY29rbHUteWFuaXQtaHUucG5nIn19 */}
+<img src="/images/panel/participation-seasons-guide-20261025/k10-coklu-yanit-hu.png" alt="Multiple response, Pass to Rules" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Többszörös válasz">Survival és SkyBlock együtt választható.</Card>
+  <Card title="2. Átlépés a Szabályok">Check válaszok és nyissa meg a szabályok jóváhagyási lépt.</Card>
+</CardGroup>
+
+**Többszörös kijelölés** A kérdés, a játékos választhat több lapot. A kiválasztott kártya újbóli kattintásával eltávolítja a jelet. **Tartalom** és **XV** együtt kiválasztva. FelhasználóName **Vissza** az előző lépésben, és a válasz megváltoztatása.
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/k11-kullanici-kurallari-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9rMTEta3VsbGFuaWNpLWt1cmFsbGFyaS1odS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L2sxMS1rdWxsYW5pY2kta3VyYWxsYXJpLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkEga2lzem9sZ8OhbMOzIHN6YWLDoWx5YWksIE1lbnTDqXMiLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6MTIzNiwiaGVpZ2h0Ijo2NTgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExODgsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQwOTMzNDU0NjkyNTU2NjMsInkiOjAuNTE1ODg2MjA4MjA2Njg3LCJ4MiI6MC45NTkwNjY1NDUzMDc0NDM0LCJ5MiI6MC44MTExOTM5NTg5NjY1NjUzLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2Nzk2NjIyMTY4Mjg0NzgsInkiOjAuNTE1ODg2MjA4MjA2Njg3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC44NjE5NzkxNjY2NjY2NjY2LCJ5IjowLjg2NzQyNDk2MjAwNjA3OSwieDIiOjAuOTU5MDY2NTQ1MzA3NDQzNCwieTIiOjAuOTI1OTM1NjAwMzAzOTUxNCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Njc5NjYyMjE2ODI4NDc4LCJ5IjowLjg2NzQyNDk2MjAwNjA3OSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvazExLWt1bGxhbmljaS1rdXJhbGxhcmkucG5nIiwiaHUiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9rMTEta3VsbGFuaWNpLWt1cmFsbGFyaS1odS5wbmcifX0= */}
+<img src="/images/panel/participation-seasons-guide-20261025/k11-kullanici-kurallari-hu.png" alt="Server rules, Save" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Szolgálati szabályok">Read a szabályok az utolsó lépés.</Card>
+  <Card title="2. Mentés">SSend válaszok és szabályok elfogadás együtt.</Card>
+</CardGroup>
+
+A szabályok az utolsó lépésben kerülnek felsorolásra, ha a szabályok nyitva vannak. **Mentés** A befejező üzenet, a válaszösszefoglaló és a részvételi díj meghatározása a folyamat után jelenik meg. **Előre** A gomb nem menti meg a válaszokat egyenként.
+
+## A felhasználói válaszok megtekintése
+
+Irányítási lista **Válasz** Nyissa meg a gombot. A felhasználó nevét, a válasz összefoglalóját, adatait, teljes állapotát, jutalom összegét és dátumát együtt láthatja.
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/k08-kullanici-yanitlari-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9rMDgta3VsbGFuaWNpLXlhbml0bGFyaS1odS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L2swOC1rdWxsYW5pY2kteWFuaXRsYXJpLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlbDoWxhc3ogw7Zzc3plZm9nbGFsw7MsIEZlbGhhc3puw6Fsw7NpIHbDoWxhc3pvayIsImxvY2FsZSI6Imh1IiwibGF5b3V0Ijp7IndpZHRoIjoxMTk2LCJoZWlnaHQiOjU4MCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTE0OCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNTM1MTE3MDU2ODU2MTg3MywieSI6MC4yMjA2ODk2NTUxNzI0MTM4LCJ4MiI6MC45NDY0ODgyOTQzMTQzODEzLCJ5MiI6MC4yODQ4MDYwMzQ0ODI3NTg2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1NTY4NTYxODcyOTA5NywieSI6MC4yMjA2ODk2NTUxNzI0MTM4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNTM1MTE3MDU2ODU2MTg3MywieSI6MC41MDAzMjMyNzU4NjIwNjg5LCJ4MiI6MC45NDY0ODgyOTQzMTQzODEzLCJ5MiI6MC43NDYwMTI5MzEwMzQ0ODI3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1NTY4NTYxODcyOTA5NywieSI6MC41MDAzMjMyNzU4NjIwNjg5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9rMDgta3VsbGFuaWNpLXlhbml0bGFyaS5wbmciLCJodSI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L2swOC1rdWxsYW5pY2kteWFuaXRsYXJpLWh1LnBuZyJ9fQ== */}
+<img src="/images/panel/participation-seasons-guide-20261025/k08-kullanici-yanitlari-hu.png" alt="Reply summary, User responses" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Válasz összefoglaló">See hányszor vannak kiválasztva a lehetőségek.</Card>
+  <Card title="2. Felhasználói válaszok">Review válaszok, befejezési állapot, jutalom és dátum.</Card>
+</CardGroup>
+
+A felső opció összegzése összegyűjti a felhasználók által választott válaszokat. Például a **YouTube (42)**Ez a válasz azt mutatja, hogy 42 alkalommal van kiválasztva; nem méri a felhasználót, ahonnan a weboldal származik.
+
+<Card title="Vizsgálatok" icon="/images/doc-icons/ui-chart-bar-increasing.svg" href="/hu/guides/surveys">Regisztrálás után készítsenek felméréseket, hogy kérdéseket tegyenek fel az egész közösségnek, és szavazatok eredményeit mutassák.</Card>

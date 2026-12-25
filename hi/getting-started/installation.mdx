@@ -1,0 +1,38 @@
+---
+title: "Zonely की स्थापना"
+icon: "/images/doc-icons/baslangic--kurulum.svg"
+---
+
+अपने डोमेन और सर्वर पर Zonely इंस्टॉल करें। इंस्टॉलर डोमेन की पुष्टि अपने आप करता है। आपको Zonely खाता बनाने या जोड़ने की ज़रूरत नहीं है।
+
+## अपलोड करने से पहले
+
+- डोमेन को अपने वेब सर्वर पर इंगित करें। एक ब्राउज़र में पता खोलें और जांचें कि एचटीटीपी प्रमाणपत्र उस नाम को कवर करता है।
+- PHP 8.2 के लिए ये एक्सटेंशन चालू रखें। **PDO MySQL, Sodium, cURL, OpenSSL, mbstring, fileinfo, GD, ZIP**.
+- एन्कोड किए गए पैकेज के लिए साइट के PHP संस्करण के अनुरूप **ionCube Loader** चालू करें। जाँचें कि सर्वर `.htaccess` के रीराइट नियम लागू करता है।
+- एक खाली MySQL डेटाबेस बनाएं। इंस्टॉलर को एक उपयोगकर्ता दें जो टेबल बना सकता है, उन्हें बदल सकता है और केवल उस डेटाबेस में रिकॉर्ड लिख सकता है।
+
+एक खाली डायरेक्टरी का प्रयोग करें। कार्य स्थल को बदलने से पहले फ़ाइलों और डेटाबेस को एक साथ वापस लें।
+
+## दस्तावेज़ रूट तैयार करें
+
+साइट फ़ाइलों को डोमेन के लिए दस्तावेज़ रूट में अपलोड करें। नीचे की प्रविष्टियां समान स्तर पर हैं। जांचें कि छिपी हुई फाइलों को भी कॉपी किया गया था।
+
+`index.php` · `.htaccess` · `Files/`
+
+सार्वजनिक निर्देशिका के बाहर निजी सेटिंग्स और बैकअप रखें। PHP को निजी निर्देशिका तक पहुंच लिखने की जरूरत है। साइट फ़ोल्डर के बाहर सेवा इंस्टॉलर रखें।
+
+## अपने आप सक्रिय होने वाला लाइसेंस
+
+1. अपने डोमेन पर HTTPS से साइट खोलें और इंस्टॉलेशन की भाषा चुनें।
+2. **अगला चरण** चुनें। इंस्टॉलर डोमेन की पुष्टि अपने आप करता है। आपको Zonely खाता बनाने या डोमेन और लाइसेंस कुंजी दर्ज करने की ज़रूरत नहीं है।
+
+<a className="zn-doc-figure" href="/images/guide-202612/hi/activation.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9oaS9hY3RpdmF0aW9uLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9ndWlkZS0yMDI2MTIvaGkvYWN0aXZhdGlvbi1zb3VyY2UucG5nIiwiYWx0Ijoi4KSt4KS+4KS34KS+4KSP4KSBIMK3IOCkheCkl+CksuCkviDgpJrgpLDgpKMiLCJodG1sSW1hZ2UiOnRydWUsImxvY2FsZSI6ImhpIiwibGF5b3V0Ijp7IndpZHRoIjoxNTYwLCJoZWlnaHQiOjgxMCwiaW1hZ2VYIjowLCJpbWFnZVkiOjAsImltYWdlV2lkdGgiOjE1NjAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQwMTQ0MjMwNzY5MjMwNzcsInkiOjAuNDgxNDgxNDgxNDgxNDgxNDUsIngyIjowLjc0MDE0NDIzMDc2OTIzMDcsInkyIjowLjYyOTYyOTYyOTYyOTYyOTcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMDIxODc1LCJ5IjowLjU1NTU1NTU1NTU1NTU1NTYsImNvbG9yIjoiIzYwYTVmYSIsInRleHQiOiIxIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjc5Mjg0ODU1NzY5MjMwNzcsInkiOjAuODUxODUxODUxODUxODUxOSwieDIiOjAuOTY3ODQ4NTU3NjkyMzA3NywieTIiOjAuOTg1MTg1MTg1MTg1MTg1MiwiY29sb3IiOiIjYjE5NmZmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44ODAzNDg1NTc2OTIzMDc3LCJ5IjowLjgxNjY2NjY2NjY2NjY2NjcsImNvbG9yIjoiI2IxOTZmZiIsInRleHQiOiIyIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/guide-202612/hi/activation.png" alt="भाषाएँ · अगला चरण" />
+{/* ze:END */}
+</a>
+
+**संबंधित गाइड**
+
+[प्रथम स्थान सेटअप](/hi/getting-started/initial-site-setup) · [डोमेन और Zonely लाइसेंस](/hi/getting-started/licenses) · [डोमेन और DNS](/hi/getting-started/domain-and-dns)

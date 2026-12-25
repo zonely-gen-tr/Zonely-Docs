@@ -1,0 +1,49 @@
+---
+title: "Hytale WebServer a dotaz"
+description: "Udělat Hytale servery informace Queryable přes WebServer."
+icon: "/images/doc-icons/baglantilar--hytale-webserver-query.svg"
+---
+
+WebServer otevře webovou službu v Hytale; Query nabízí název serveru, verzi a informace o přehrávači z této služby. Měli by být nainstalováni také dva pluginy pro Query.
+
+## Install Add- ons
+
+[Nitrado WebServer](https://github.com/nitrado/hytale-plugin-webserver/releases) a [Nitrado Query](https://github.com/nitrado/hytale-plugin-query/releases) soubory **mods/** Umístěte ji do složky. Zkontrolujte, zda jsou dva pluginy nainstalovány na startovní záznamy.
+
+## Připravte webový port
+
+Výchozí port je další tři herní porty. Například herní port **5520** webový port **5523**. Vlastní nastavení **mods/Nitrado_WebServer/config.json** je v souboru.
+
+<div className="zn-developer-code">
+
+```json title="Příklad omezený na reverzní proxy na stejném stroji"
+{
+  "BindHost": "127.0.0.1",
+  "BindPort": 5523
+}
+```
+
+</div>
+
+Tento příklad používá lokální adresu pro poslech reverzní proxy ve stejném stroji. Připravte vnější nastavení přístupu a TCP port podle vlastního hostingu. WebServer používá TLS; důvěra klienta bude certifikována nebo obrácena [admin guide](https://github.com/nitrado/hytale-plugin-webserver/blob/main/docs/admin/admin-guide.md) Configure podle.
+
+## Připravte požadavek na dotaz
+
+<div className="zn-developer-code">
+
+```http title="Formát žádosti API"
+GET /Nitrado/Query HTTP/1.1
+Accept: application/x.hytale.nitrado.query+json;version=1
+```
+
+</div>
+
+Domů **/Nitrado/Query** ve tvaru. Použijte hlavičku JSON Accept uvolněnou na klientovi API. Prohlížeč může zobrazit HTML na stejné adrese.
+
+## Vyberte informace pro zobrazení
+
+**permissions.json** uvnitř **Groups.ANONYMOUS** pro základní vzhled **nitrado.query.web.read.basic** Povolení lze přidat. Hráč má samostatná oprávnění plugin a další podrobnosti; otevřete informace, které nabídnete sám.
+
+Zkontrolujte oprávnění v odpovědi 401 / 403, hlavička Accept v 406, TLS a TCP v případě selhání spojení.
+
+[Name](https://github.com/nitrado/hytale-plugin-query#api-endpoints) · [Příkazové připojení](/cs/integrations/hytale) · [Spojovací a nástrojové nástroje](/cs/integrations/overview)

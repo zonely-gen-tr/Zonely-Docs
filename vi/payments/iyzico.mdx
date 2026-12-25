@@ -1,0 +1,70 @@
+---
+title: "iyzico"
+description: "Đặt công tắc kênh kênh ATI, thử hay môi trường sống và thông báo thanh toán."
+icon: "/images/doc-icons/odemeler--iyzico.png"
+---
+
+<img src="/images/doc-icons/odemeler--iyzico.png" alt="iyzico logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Đặt API Chuyển đổi, kiểm tra hoặc môi trường sống và thanh toán thông báo.
+
+## Lấy thông tin về nhà cung cấp
+
+iyzico trong bảng phân phối **Thiết lập Công ty  BAR** Mở API Thông tin trong khu vực. **Khóa API** và **Bí mật** Lấy giá trị từ cùng một tài khoản.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-iyzico-1-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItaXl6aWNvLTEtdmkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItaXl6aWNvLTEtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQVBJIEtleSAoQVBJIEtleSwgU2VjdXJpdHkgS2V5IChTY3JldCBLZXkpIiwibG9jYWxlIjoidmkiLCJsYXlvdXQiOnsid2lkdGgiOjEzMjgsImhlaWdodCI6NDM1LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjgwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0NzQzOTc1OTAzNjE0NDYyLCJ5IjowLjMwODA0NTk3NzAxMTQ5NDMsIngyIjowLjk1MjU2MDI0MDk2Mzg1NTQsInkyIjowLjQ3MzU2MzIxODM5MDgwNDYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYwMDkwMzYxNDQ1NzgzMSwieSI6MC4zMDgwNDU5NzcwMTE0OTQzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDc0Mzk3NTkwMzYxNDQ2MiwieSI6MC41MTQ5NDI1Mjg3MzU2MzIyLCJ4MiI6MC45NTI1NjAyNDA5NjM4NTU0LCJ5MiI6MC42ODA0NTk3NzAxMTQ5NDI1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2MDA5MDM2MTQ0NTc4MzEsInkiOjAuNTE0OTQyNTI4NzM1NjMyMiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLWl5emljby0xLnBuZyIsInZpIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLWl5emljby0xLXZpLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-iyzico-1-vi.png" alt="API Key (API Key), Security Key (Secret Key)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. ARI Chuyển đổi ( Phím API)">Chép toàn bộ mã nhận diện của cửa hàng bạn iyzico.</Card>
+  <Card title="2. Khóa bảo mật ( Khóa scret)">Chuyển giao dịch tiền công và giao dịch cân bằng sang Zonely bảng bằng cách sao chép chìa khóa ẩn mà mã hóa.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-iyzico-2-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItaXl6aWNvLTItdmkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItaXl6aWNvLTItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiVGjDtG5nIGLDoW8gduG7gSBjw6FjIGPhu61hIHPhu5UsIHRow7RuZyBiw6FvIG7GoWkgbMOgbSB2aeG7h2MgVVJMLCBj4bupdSIsImxvY2FsZSI6InZpIiwibGF5b3V0Ijp7IndpZHRoIjoxMzI4LCJoZWlnaHQiOjM1NiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTI4MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDc0Mzk3NTkwMzYxNDQ1OCwieSI6MC4zNzcxMDY3NDE1NzMwMzM3LCJ4MiI6MC45NTI1NjAyNDA5NjM4NTU0LCJ5MiI6MC40NDQ1MjI0NzE5MTAxMTIzNSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjAwOTAzNjE0NDU3ODMxLCJ5IjowLjM3NzEwNjc0MTU3MzAzMzcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0NzQzOTc1OTAzNjE0NDU4LCJ5IjowLjUwMDcwMjI0NzE5MTAxMTIsIngyIjowLjk1MjU2MDI0MDk2Mzg1NTQsInkyIjowLjY4MDQ3NzUyODA4OTg4NzYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYwMDkwMzYxNDQ1NzgzMSwieSI6MC41MDA3MDIyNDcxOTEwMTEyLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDc0Mzk3NTkwMzYxNDQ1OCwieSI6MC43MzY2NTczMDMzNzA3ODY1LCJ4MiI6MC4xMTc0ODE2NDUzMzEzMjUzLCJ5MiI6MC44MzQ5NzE5MTAxMTIzNTk2LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjEyNTAxMTc2NTgxMzI1MzAyLCJ5IjowLjczNjY1NzMwMzM3MDc4NjUsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1peXppY28tMi5wbmciLCJ2aSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1peXppY28tMi12aS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-iyzico-2-vi.png" alt="Open Payment Notifications, Workplace Notifications URL, Save" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. thông báo thanh toán">Để kích hoạt thông báo cho máy phục vụ của bạn về kết quả thanh toán.</Card>
+  <Card title="2. Nơi làm việc thông báo địa chỉ Mạng">Nhập tất cả các cuộc gọi lại URL địa chỉ trong Zonely Đăng ký xe.</Card>
+  <Card title="Ba, cứu">Nhấn nút Lưu để áp dụng các thay đổi.</Card>
+</CardGroup>
+
+## Chuẩn bị Zonely thu
+
+Bảng quản lý **Lưu các phương pháp thanh toán** mở ra một phần. **Thêm phương pháp thanh toán** chuẩn bị đăng ký mới; **Tựa** gõ tên người dùng ra trường. Từ danh sách cơ sở hạ tầng **Iyzico** Chọn.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **API Key** | iyzico API Key. |
+| **Secret Key** | iyzico Secret Key / Security Key. |
+| **Base URL** | Api.iyzipay.com for live account; sandbox-api.iyzipay.com option for sandbox account. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-iyzico-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWl5emljby12aS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktaXl6aWNvLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Iktow7NhIEFQSSwgY2jDrGEga2jDs2Eg4bqpbiwgY8ahIGLhuqNuIFVSTCIsImxvY2FsZSI6InZpIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6MjA4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMTM5NDIzMDc2OTIzMDc2OTMsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjM0MTM0NjE1Mzg0NjE1Mzg1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMTM5NDIzMDc2OTIzMDc2OTMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjM5OTAzODQ2MTUzODQ2MTU2LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC42MDA5NjE1Mzg0NjE1Mzg0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMzk5MDM4NDYxNTM4NDYxNTYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjY1ODY1Mzg0NjE1Mzg0NjEsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjg2MDU3NjkyMzA3NjkyMzEsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC42NTg2NTM4NDYxNTM4NDYxLCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWl5emljby5wbmciLCJ2aSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktaXl6aWNvLXZpLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-iyzico-vi.png" alt="API Key, Hidden Key, Basic URL" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="Chuyển đổi 1. ADI">Nhập API Thông tin chủ yếu về tài khoản chung một nhà cung cấp.</Card>
+  <Card title="2. Bí mật khóa">Hãy nhập thông tin khoá ẩn trong tài khoản cùng nhà cung cấp.</Card>
+  <Card title="3. URL cơ bản">Nhập cơ bản URL thông tin về cùng tài khoản nhà cung cấp.</Card>
+</CardGroup>
+
+## Kết nối địa chỉ thông báo
+
+Sau khi anh đăng nhập **Sửa** Mở lại với. **Gọi lại URL** Hãy lấy địa chỉ đầy đủ của tờ này với cái nút sao chép trên dòng. Hãy chuyển đổi địa chỉ này, gồm cả trường thông báo trong nhà cung cấp, tham số truy vấn.
+
+Mở thông báo trả tiền vào iyzico bảng điều khiển. **Thông báo nơi làm việc URL** Cuộc gọi lại đầy đủ URL giá trị Zonely Đăng ký ở sân và tiết kiệm tiền lẻ.
+
+## Theo quy trình
+
+Trả tiền **Lưu trả tiền** Mở từ phần này. Hãy so sánh số lượng và địa điểm của nhà cung cấp với số lượng và số tiền đăng ký tương ứng.
+
+[Nguồn iyzico](https://docs.iyzico.com/)* [Thanh toán hồ sơ và lịch sử](/vi/guides/payment-gateways)* [Phương pháp thanh toán](/vi/payments/overview)

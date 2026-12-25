@@ -1,0 +1,25 @@
+---
+title: "Risposte e codici di errore"
+description: "Leggi le risposte delle transazioni e i messaggi di errore."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+| HTTP | Descrizione |
+| --- | --- |
+| `200` | The process returned to the response. The results are shown in the reference of the process. |
+| `401` | Chiave non valida o disattivata API. |
+| `403` | Transaction or registration access was rejected. |
+| `404` | Nessuna fonte. |
+| `405` | Il metodo di richiesta non è supportato. |
+| `413` | Il limite del corpo di richiesta è stato superato. |
+| `422` | Invalid request areas or JSON body. |
+| `429` | The request limit was exceeded. Assumption `Retry-After` wait until the time. |
+| `503` | The process failed to complete temporarily. |
+
+Restituisce il risultato del processo `status`, `success` e `message` Leggi le aree.
+
+```json
+{"status":"success","message":"Prodotto aggiunto correttamente."}
+```
+
+Controllare l'elenco corrispondente prima di inviarli nuovamente a una richiesta che crea la registrazione.

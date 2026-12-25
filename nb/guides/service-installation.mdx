@@ -1,0 +1,40 @@
+---
+title: "Installer tjenester på din egen server"
+icon: "/images/doc-icons/ui-server.svg"
+description: "Last ned Windows- eller Linuxpakkene, kjør oppsett og test tilkoblingen på den relevante admin siden."
+---
+
+Last ned bare tjenesten du trenger. Hovednettstedet kjører uavhengig. Discord bot og Zonely MCP fungerer uten en lokal tjeneste installasjon.
+
+## Velg en pakke
+
+| Nedlastinger | Windows | Linux | SHA256 |
+| --- | --- | --- | --- |
+| LiveKit | [Windows](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest/download/Zonely-LiveKit-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest/download/Zonely-LiveKit-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest) |
+| Minigame | [Windows](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest) |
+| AFK | [Windows](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest/download/Zonely-AFK-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest/download/Zonely-AFK-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest) |
+| SFTPGo | [Windows](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest) |
+| WAF | [Windows](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest) |
+
+## Windows eller Linux
+
+1. Last ned ZIP for operativsystemet. Sammenlign kontrollsummen med filen i samme utgivelse. Pakk arkivet til en separat katalog utenfor webroten.
+
+   `SHA256SUMS.txt`
+2. Skriv inn domenet ditt i nettstedsfeltet til konfigurasjonsfilen. Utelat protokollen, banen og www-prefikset. Forbered DNS-post for tjenesten.
+
+   `setup.json → site → example.com`
+3. På Windows 10 eller 11 velger du Linux-beholdere i Docker Desktop. For Windows Server følger du Linux-trinnene i en virtualmaskin med Linux.
+
+   `Setup-Windows.cmd`
+4. Bruk Docker Engine og Komponer v2 på Linux. Kjør denne kommandoen fra den utpakkede katalogen.
+
+   `bash setup-linux.sh`
+
+## Bekreft tilkoblingen
+
+Etter oppstart, åpne innstillingene for den tjenesten. Test tilkoblingen før du lagrer. Hold forbindelsesfiler, miljøvariabler og nøkler ut av offentlig mappe, arkiver og støttemeldinger.
+
+**Relaterte guider**
+
+[Møte](/nb/guides/meeting) · [Minigame Studio](/nb/guides/minigame-studio) · [Minecraft AFK Bot](/nb/guides/minecraft-afk-bot) · [Maler](/nb/guides/templates) · [Firewall og trafikk](/nb/guides/firewall-waf)

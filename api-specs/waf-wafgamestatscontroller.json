@@ -1,0 +1,137 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "WAF trafik istatistikleri",
+    "version": "2026-10-27",
+    "description": "WAF trafik istatistikleri işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://example.com",
+      "description": "Örnek alan adı — kendi Zonely kurulumunuzla değiştirin"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "get": {
+        "operationId": "Waf_WafGameStatsController",
+        "summary": "WAF trafik istatistikleri",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Waf"
+              ],
+              "default": "Waf"
+            },
+            "example": "Waf",
+            "description": "Bu işlemin modülü."
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "WafGameStatsController"
+              ],
+              "default": "WafGameStatsController"
+            },
+            "example": "WafGameStatsController",
+            "description": "Modülle birlikte gönderilecek işlem adı."
+          },
+          {
+            "name": "site",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "İsteğe bağlı sorgu parametresi."
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "İsteğe bağlı sorgu parametresi."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Yanıt alanları.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "current_online": {
+                      "type": "number"
+                    },
+                    "domain": {
+                      "type": "string"
+                    },
+                    "interval_seconds": {
+                      "type": "number"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "timeseries": {
+                      "type": "array"
+                    },
+                    "window_seconds": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request GET \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Waf&container=WafGameStatsController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\""
+          }
+        ],
+        "security": [
+          {},
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    }
+  },
+  "x-zonely-evidence": {
+    "verification": "historical-response",
+    "historicalDate": "2026-10-16",
+    "sourceCheckedAt": "2026-10-27",
+    "liveExecuted": false,
+    "sources": [
+      {
+        "file": "Files/Src/MVC/Admin/TemplateRuntime/SourcesReadable/Pages/main.waf.php",
+        "line": 32
+      }
+    ]
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

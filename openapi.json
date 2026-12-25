@@ -1,0 +1,581 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Zonely — GET ve POST controller referansı",
+    "version": "2026-10-27",
+    "description": "Controller işlemleri için GET ve POST istekleri."
+  },
+  "servers": [
+    {
+      "url": "https://example.com",
+      "description": "Örnek alan adı — kendi Zonely kurulumunuzla değiştirin"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Okuma",
+      "description": "Giriş gerektirmeyen ve canlıda doğrulanan çağrılar"
+    },
+    {
+      "name": "Yönetim POST",
+      "description": "Panel form kaynaklarından doğrulanan işlemler."
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "get": {
+        "tags": [
+          "Okuma"
+        ],
+        "operationId": "readController",
+        "summary": "Controller üzerinden veri oku",
+        "description": "main ve container birlikte seçilir. Geçerli eşleşmeler:\n\n- Susturma kayıtları: main=Banneds, container=MutesListController\n- Ceza kayıtları: main=Banneds, container=PunishmentsListController\n- Uyarı kayıtları: main=Banneds, container=WarningsListController\n- İstişare ana bölümleri: main=Consultations, container=ConsultationsMainSectionsListController\n- Günlük sandıklar: main=DailyChests, container=DailyChestsPublicListController\n- Herkese açık reklam alanları: main=Advertising, container=AdvertisingPublicListController\n- Hizmet durumları: main=Status, container=StatusCheckListController\n- Kasalar: main=Crates, container=CratesPublicListController\n- Kazı kazan: main=Scratchcards, container=ScratchcardsPublicListController\n- Öneriler: main=Suggestions, container=SuggestionsMainListController\n- Para birimleri: main=Currencies, container=CurrenciesJsonController\n- Sezonlar: main=Seasons, container=SeasonsListUserController\n- Ana öneri kategorileri: main=Suggestions, container=SuggestionsMainCategoriesListController\n- Ürün değerlendirmeleri: main=Reviews, container=ReviewsProductListController\n\nYanıtın şeması seçilen controller’a göre değişir.",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Banneds",
+                "Consultations",
+                "DailyChests",
+                "Advertising",
+                "Status",
+                "Crates",
+                "Scratchcards",
+                "Suggestions",
+                "Currencies",
+                "Seasons",
+                "Reviews"
+              ]
+            },
+            "description": "Birlikte kullanılan modül adı; tabloda eşleştiği container ile gönder."
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "MutesListController",
+                "PunishmentsListController",
+                "WarningsListController",
+                "ConsultationsMainSectionsListController",
+                "DailyChestsPublicListController",
+                "AdvertisingPublicListController",
+                "StatusCheckListController",
+                "CratesPublicListController",
+                "ScratchcardsPublicListController",
+                "SuggestionsMainListController",
+                "CurrenciesJsonController",
+                "SeasonsListUserController",
+                "SuggestionsMainCategoriesListController",
+                "ReviewsProductListController"
+              ]
+            },
+            "description": "Seçilen main modülüne ait controller adı."
+          },
+          {
+            "name": "draw",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "DataTables liste çağrılarında sayfa çizim sayacı."
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "description": "DataTables başlangıç satırı."
+          },
+          {
+            "name": "length",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "description": "DataTables sayfa boyutu. Her controller bu parametreleri kullanmaz."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Controller’a özgü JSON. status=false olabilir; JSON kökü dizi de olabilir.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "status": {
+                          "oneOf": [
+                            {
+                              "type": "boolean"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "data": {
+                          "oneOf": [
+                            {
+                              "type": "array",
+                              "items": {}
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": true
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "array",
+                      "items": {}
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bu kurulumda yetki veya oturum gerekiyor olabilir."
+          },
+          "403": {
+            "description": "Erişim reddedildi."
+          }
+        }
+      },
+      "post": {
+        "operationId": "submitControllerForm",
+        "tags": [
+          "Yönetim POST"
+        ],
+        "summary": "Yönetim paneli form işlemi (oturum gerektirir)",
+        "description": "main ve container birlikte gönderilir. Geçerli eşleşmeler:\n\n- Duyuru oluştur: main=broadcasts, container=broadcastsAddController, CSRF=insertbroadcasts\n- Duyuruyu güncelle: main=broadcasts, container=broadcastsUpdateController, CSRF=updatebroadcasts\n- Ürün oluştur: main=Products, container=ProductsAddController, CSRF=insertProducts\n- Kullanıcıya kredi ver: main=Credits, container=CreditsGiveController, CSRF=giveCredit\n- Kullanıcıya yaptırım uygula: main=Banneds, container=BannedsAddController, CSRF=insertBanneds\n- Manuel ürün siparişi oluştur: main=Licenses, container=LicensesAddController, CSRF=insertLicenses\n\nAynı satırdaki main ve container değerlerini birlikte seç. Oturum cookie'si ve ilgili formun CSRF gizli alanı gerekir. Canlı POST yanıtları doğrulanmamıştır; admin API token desteği henüz teyit edilmedi.",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "description": "Modül adı. Aşağıdaki eşleşme listesinden container ile birlikte seç.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Products"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "description": "Yalnızca aynı eşleşmedeki main değeriyle kullan.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "ProductsAddController"
+          }
+        ],
+        "x-zonely-controller-pairs": [
+          {
+            "main": "broadcasts",
+            "container": "broadcastsAddController",
+            "csrfField": "insertbroadcasts",
+            "operation": "Duyuru oluştur"
+          },
+          {
+            "main": "broadcasts",
+            "container": "broadcastsUpdateController",
+            "csrfField": "updatebroadcasts",
+            "operation": "Duyuruyu güncelle"
+          },
+          {
+            "main": "Products",
+            "container": "ProductsAddController",
+            "csrfField": "insertProducts",
+            "operation": "Ürün oluştur"
+          },
+          {
+            "main": "Credits",
+            "container": "CreditsGiveController",
+            "csrfField": "giveCredit",
+            "operation": "Kullanıcıya kredi ver"
+          },
+          {
+            "main": "Banneds",
+            "container": "BannedsAddController",
+            "csrfField": "insertBanneds",
+            "operation": "Kullanıcıya yaptırım uygula"
+          },
+          {
+            "main": "Licenses",
+            "container": "LicensesAddController",
+            "csrfField": "insertLicenses",
+            "operation": "Manuel ürün siparişi oluştur"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Kaynak yönetim formunun alanları ve CSRF gizli alanı; her gövde alternatifi tek controller işlemine aittir.",
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "title": "Duyuru oluştur",
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "description": "Başlık"
+                      },
+                      "content": {
+                        "type": "string",
+                        "description": "Duyuru içeriği"
+                      },
+                      "tags": {
+                        "type": "string",
+                        "description": "Etiketler"
+                      },
+                      "category_id": {
+                        "type": "string",
+                        "description": "Mevcut duyuru kategorisinin kimliği"
+                      },
+                      "commentscheck": {
+                        "type": "string",
+                        "description": "Yorumların açık olma durumu; arayüzde 1"
+                      },
+                      "date_timeout": {
+                        "type": "string",
+                        "description": "Yayından kalkma tarihi; panelin ürettiği biçimde"
+                      },
+                      "image": {
+                        "type": "string",
+                        "format": "binary",
+                        "description": "Duyuru görseli"
+                      },
+                      "insertbroadcasts": {
+                        "type": "string",
+                        "description": "Aynı yönetim formundan alınan CSRF gizli alan değeri."
+                      }
+                    },
+                    "required": [
+                      "insertbroadcasts"
+                    ],
+                    "additionalProperties": true,
+                    "examples": [
+                      {
+                        "title": "Yeni sezon duyurusu",
+                        "content": "<p>Yeni sezonumuz açıldı.</p>",
+                        "category_id": "1",
+                        "commentscheck": "1",
+                        "insertbroadcasts": "OTURUM_FORMUNUN_CSRF_DEGERI"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Duyuruyu güncelle",
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Güncellenecek duyurunun kimliği"
+                      },
+                      "title": {
+                        "type": "string",
+                        "description": "Yeni başlık"
+                      },
+                      "content": {
+                        "type": "string",
+                        "description": "Güncellenen içerik"
+                      },
+                      "tags": {
+                        "type": "string",
+                        "description": "Etiketler"
+                      },
+                      "category_id": {
+                        "type": "string",
+                        "description": "Kategori kimliği"
+                      },
+                      "commentscheck": {
+                        "type": "string",
+                        "description": "Yorum durumu"
+                      },
+                      "date_timeout": {
+                        "type": "string",
+                        "description": "Yayın sonu"
+                      },
+                      "image": {
+                        "type": "string",
+                        "format": "binary",
+                        "description": "Yeni görsel"
+                      },
+                      "updatebroadcasts": {
+                        "type": "string",
+                        "description": "Aynı yönetim formundan alınan CSRF gizli alan değeri."
+                      }
+                    },
+                    "required": [
+                      "updatebroadcasts"
+                    ],
+                    "additionalProperties": true,
+                    "examples": [
+                      {
+                        "id": "12",
+                        "title": "Yeni sezon — güncellendi",
+                        "content": "<p>Yeni bilgiler burada.</p>",
+                        "updatebroadcasts": "OTURUM_FORMUNUN_CSRF_DEGERI"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Ürün oluştur",
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "description": "Ürün adı"
+                      },
+                      "init": {
+                        "type": "string",
+                        "description": "Ürün kısa bilgisi"
+                      },
+                      "details": {
+                        "type": "string",
+                        "description": "Ürün ek açıklaması"
+                      },
+                      "categoryIDs": {
+                        "type": "string",
+                        "description": "Dijital ürün kategorisi"
+                      },
+                      "developerID": {
+                        "type": "string",
+                        "description": "Ürün geliştirici kimliği"
+                      },
+                      "contents": {
+                        "type": "string",
+                        "description": "Ürün içerik açıklaması"
+                      },
+                      "price": {
+                        "type": "string",
+                        "description": "Ücretli ürünün fiyatı"
+                      },
+                      "image": {
+                        "type": "string",
+                        "format": "binary",
+                        "description": "Ana ürün görseli"
+                      },
+                      "variantIDs": {
+                        "type": "string",
+                        "description": "Varyant kimlikleri; panel boşken []"
+                      },
+                      "productQuestions": {
+                        "type": "string",
+                        "description": "Ürünün ek soruları; panel boşken []"
+                      },
+                      "extraServices": {
+                        "type": "string",
+                        "description": "Ek hizmetler; panel boşken []"
+                      },
+                      "insertProducts": {
+                        "type": "string",
+                        "description": "Aynı yönetim formundan alınan CSRF gizli alan değeri."
+                      }
+                    },
+                    "required": [
+                      "insertProducts"
+                    ],
+                    "additionalProperties": true,
+                    "examples": [
+                      {
+                        "name": "Başlangıç Paketi",
+                        "init": "Baslangic paketi",
+                        "details": "Dijital ürün açıklaması",
+                        "categoryIDs": "1",
+                        "price": "49.90",
+                        "insertProducts": "OTURUM_FORMUNUN_CSRF_DEGERI"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Kullanıcıya kredi ver",
+                    "type": "object",
+                    "properties": {
+                      "user": {
+                        "type": "string",
+                        "description": "Kullanıcı kimliği"
+                      },
+                      "price": {
+                        "type": "string",
+                        "description": "Verilecek kredi tutarı"
+                      },
+                      "earnings": {
+                        "type": "string",
+                        "description": "Kazanç olarak işaretleme seçeneği"
+                      },
+                      "api": {
+                        "type": "string",
+                        "description": "Ödeme geçidi kimliği"
+                      },
+                      "type": {
+                        "type": "string",
+                        "description": "Arayüzde kredi kartı yöntem değeri"
+                      },
+                      "giveCredit": {
+                        "type": "string",
+                        "description": "Aynı yönetim formundan alınan CSRF gizli alan değeri."
+                      }
+                    },
+                    "required": [
+                      "giveCredit"
+                    ],
+                    "additionalProperties": true,
+                    "examples": [
+                      {
+                        "user": "23",
+                        "price": "10.00",
+                        "type": "2",
+                        "giveCredit": "OTURUM_FORMUNUN_CSRF_DEGERI"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Kullanıcıya yaptırım uygula",
+                    "type": "object",
+                    "properties": {
+                      "user": {
+                        "type": "string",
+                        "description": "Yaptırım uygulanacak kullanıcı kimliği"
+                      },
+                      "bannedReason": {
+                        "type": "string",
+                        "description": "Gerekçe"
+                      },
+                      "method": {
+                        "type": "string",
+                        "description": "Yaptırım türü; 1: normal engel, 4: normal susturma, 7: normal uyarı"
+                      },
+                      "durationStatus": {
+                        "type": "string",
+                        "description": "0: kalıcı; 1: süreli"
+                      },
+                      "duration": {
+                        "type": "string",
+                        "description": "Süreli işlem seçildiğinde örneğin 10m"
+                      },
+                      "insertBanneds": {
+                        "type": "string",
+                        "description": "Aynı yönetim formundan alınan CSRF gizli alan değeri."
+                      }
+                    },
+                    "required": [
+                      "insertBanneds"
+                    ],
+                    "additionalProperties": true,
+                    "examples": [
+                      {
+                        "user": "23",
+                        "bannedReason": "Kuralların ihlali",
+                        "method": "7",
+                        "durationStatus": "0",
+                        "insertBanneds": "OTURUM_FORMUNUN_CSRF_DEGERI"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Manuel ürün siparişi oluştur",
+                    "type": "object",
+                    "properties": {
+                      "user": {
+                        "type": "string",
+                        "description": "Siparişin bağlanacağı kullanıcı kimliği"
+                      },
+                      "order_status": {
+                        "type": "string",
+                        "description": "Sipariş durumu"
+                      },
+                      "order_total": {
+                        "type": "string",
+                        "description": "Sipariş toplamı"
+                      },
+                      "items[0][product_id]": {
+                        "type": "string",
+                        "description": "İlk satırdaki ürün kimliği"
+                      },
+                      "items[0][quantity]": {
+                        "type": "string",
+                        "description": "İlk satırdaki adet"
+                      },
+                      "items[0][unit_price]": {
+                        "type": "string",
+                        "description": "İlk satırdaki birim fiyatı"
+                      },
+                      "insertLicenses": {
+                        "type": "string",
+                        "description": "Aynı yönetim formundan alınan CSRF gizli alan değeri."
+                      }
+                    },
+                    "required": [
+                      "insertLicenses"
+                    ],
+                    "additionalProperties": true,
+                    "examples": [
+                      {
+                        "user": "23",
+                        "order_status": "success",
+                        "order_total": "49.90",
+                        "items[0][product_id]": "15",
+                        "items[0][quantity]": "1",
+                        "items[0][unit_price]": "49.90",
+                        "insertLicenses": "OTURUM_FORMUNUN_CSRF_DEGERI"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "İşlem controller'ının yanıtı.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "302": {
+            "description": "Oturum veya güvenlik katmanı yönlendirmesi olabilir."
+          },
+          "401": {
+            "description": "Oturum doğrulaması gerekli olabilir."
+          },
+          "403": {
+            "description": "Yetki/CSRF kontrolü nedeniyle erişim reddedilmiş olabilir."
+          }
+        }
+      }
+    }
+  },
+  "x-zonely-historical-response-date": "2026-10-16",
+  "x-zonely-live-executed": false
+}

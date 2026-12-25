@@ -1,0 +1,219 @@
+---
+title: "Skyflare"
+description: "Koble til Cloudflare-konto; bruk domenenavn, Turnstile, DNS, cache og sikkerhetsverktøy."
+icon: "/images/doc-icons/rehberler--cloudflare.svg"
+---
+
+**Innstillinger → Cloudflare** åpner skjermen. Når du har sikkerhetskopiert kontoen din, kan du bruke trafikkoppsummering og styringsverktøy fra faner på samme skjerm.
+
+## Match konto
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-01-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAxLW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNZWQgQ2xvdWRmbGFyZSBrb2JsZSB0aWwgdHJpbm4iLCJsb2NhbGUiOiJuYiIsImxheW91dCI6eyJ3aWR0aCI6MTA5OCwiaGVpZ2h0IjozMTAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwNTAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMzYzMzg3OTc4MTQyMDc2NSwieSI6MC41Nzc0MTkzNTQ4Mzg3MDk3LCJ4MiI6MC41MDYzNzUyMjc2ODY3MDMsInkyIjowLjcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNTE1NDgyNjk1ODEwNTY0NiwieSI6MC41Nzc0MTkzNTQ4Mzg3MDk3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC41MTU0ODI2OTU4MTA1NjQ2LCJ5IjowLjU3NzQxOTM1NDgzODcwOTcsIngyIjowLjYzNjYxMjAyMTg1NzkyMzUsInkyIjowLjcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNjQ1NzE5NDg5OTgxNzg1MSwieSI6MC41Nzc0MTkzNTQ4Mzg3MDk3LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAxLnBuZyIsIm5iIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMS1uYi5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-01-nb.png" alt="With Cloudflare, connect steps" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. match med skyflare">Cloudflare åpner autorisasjonskoden opprettelse vindu.</Card>
+  <Card title="2. Tilkoblingssteg">Hvordan opprette og gå inn i panelet.</Card>
+</CardGroup>
+
+**Par med Cloudflare** Trykk på knappen. I pop-up Cloudflare-vinduet, logg på kontoen din og fullfør trinnene i å opprette polletter. **Hvordan koble?**-knappen åpner kort installasjonsuttrykk på panelet.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-02-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAyLW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJGdWxsc3RlbmRpZ2UgdGlsbGF0ZWxzZXIiLCJsb2NhbGUiOiJuYiIsImxheW91dCI6eyJ3aWR0aCI6MTA0OCwiaGVpZ2h0IjozNzQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzODkzMTI5NzcwOTkyMzYsInkiOjAuMTg3MTY1Nzc1NDAxMDY5NTIsIngyIjowLjk1NjEwNjg3MDIyOTAwNzYsInkyIjowLjc3MjcyNzI3MjcyNzI3MjcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY1NjQ4ODU0OTYxODMyMSwieSI6MC4xODcxNjU3NzU0MDEwNjk1MiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMi5wbmciLCJuYiI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDItbmIucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-02-nb.png" alt="Complete permissions" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Fullstendige tillatelser">Opprett kode på Cloudflare, deretter angi lenkekoden Zonely.</Card>
+</CardGroup>
+
+Sjekk tillatelser og tilgang til token i Cloudflare. Kopier koden som er opprettet og returnert til Zonely. Når du logger på kontoen din, må du skrive inn kodepanelet.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-03-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAzLW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUaWxrb2JsaW5nc2tvZGUsIEZ1bGxmw7hyIG1hdGNoZW4iLCJsb2NhbGUiOiJuYiIsImxheW91dCI6eyJ3aWR0aCI6OTQ4LCJoZWlnaHQiOjI0MSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6OTAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0ODUyMzIwNjc1MTA1NDg1LCJ5IjowLjQwMjQ4OTYyNjU1NjAxNjYsIngyIjowLjg3MjM2Mjg2OTE5ODMxMjIsInkyIjowLjU4NTA2MjI0MDY2MzkwMDQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuODgyOTExMzkyNDA1MDYzMywieSI6MC40MDI0ODk2MjY1NTYwMTY2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC44OTEzNTAyMTA5NzA0NjQyLCJ5IjowLjU4NTA2MjI0MDY2MzkwMDQsIngyIjowLjk1MTQ3Njc5MzI0ODk0NTIsInkyIjowLjc0MjczODU4OTIxMTYxODMsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYyMDI1MzE2NDU1Njk2MiwieSI6MC41ODUwNjIyNDA2NjM5MDA0LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAzLnBuZyIsIm5iIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMy1uYi5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-03-nb.png" alt="Connection code, Complete the Match" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Tilkoblingskode">Lim inn API Du har skapt i Cloudflare.</Card>
+  <Card title="2. Fullfør kampen">domenenavnet når koden er verifisert åpner opp arbeidsområdet.Z</Card>
+</CardGroup>
+
+API-token **Tilkoblingskode**-lim og lim det inn i feltet **match** Trykk på knappen. Koden vises skjult; du kan sjekke med visningsknappen. Kontroller at det riktige domenenavnet åpnes øverst på tilkoblingsfullføringen. Hvis du ikke finner domenet, sjekk status for tilgangen til token og den koblede kontoen til domenenavnet på nettstedet.
+
+## Les oversikten
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-04-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA0LW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJGYW5lciwgdHJhZmlra3NhbW1lbmRyYWciLCJsb2NhbGUiOiJuYiIsImxheW91dCI6eyJ3aWR0aCI6MTI5OCwiaGVpZ2h0Ijo4MzAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyNTAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM1NDM5MTM3MTM0MDUyMzksInkiOjAuMTQwOTYzODU1NDIxNjg2NzQsIngyIjowLjk2NDU2MDg2Mjg2NTk0NzcsInkyIjowLjE5MDM2MTQ0NTc4MzEzMjUyLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MjI2NTAyMzExMjQ4MDgsInkiOjAuMTQwOTYzODU1NDIxNjg2NzQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNTQzOTEzNzEzNDA1MjM5LCJ5IjowLjU5MDM2MTQ0NTc4MzEzMjUsIngyIjowLjk2NDU2MDg2Mjg2NTk0NzcsInkyIjowLjgzMTMyNTMwMTIwNDgxOTMsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcyMjY1MDIzMTEyNDgwOCwieSI6MC41OTAzNjE0NDU3ODMxMzI1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA0LnBuZyIsIm5iIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNC1uYi5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-04-nb.png" alt="Tabs, Traffic summary" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Faner">Sumardi, Turnstile, Spill, DNS, cache og sikkerhetsverktøy her.</Card>
+  <Card title="2. trafikk sammendrag">Les brukeren, bot, forespørsel, blokkering og dataoverføring sammen.Z</Card>
+</CardGroup>
+
+**Generelt** På fanen er det en helsescore, bruker/bot distribusjon, sikkerhetsscore, forespørsler, blokkering og dataoverføring. **Oppdater** Recurs dataene til den koblede kontoen. Beregnet antall brukere individuelt med total forespørsel.
+
+Venteinformasjonen på det analytiske kortet kan indikere at det ikke er mottatt ennå data. Subsection **navneserver** indikerer domenetildelte navneservere. Du må endre domenenavnet i selskapet ditt.
+
+## Skriv inn svingebrytere
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-05-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA1LW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJOZXR0c3RlZCBOw7hra2VsLCBoZW1tZWxpZyBuw7hra2VsIiwibG9jYWxlIjoibmIiLCJsYXlvdXQiOnsid2lkdGgiOjExOTgsImhlaWdodCI6NDMyLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA1MDkxODE5Njk5NDk5MTY1LCJ5IjowLjU0Mzk4MTQ4MTQ4MTQ4MTQsIngyIjowLjQ5NDk5MTY1Mjc1NDU5MSwieTIiOjAuNjMxOTQ0NDQ0NDQ0NDQ0NCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC41MDMzMzg4OTgxNjM2MDYsInkiOjAuNTQzOTgxNDgxNDgxNDgxNCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNTA1MDA4MzQ3MjQ1NDA5LCJ5IjowLjU0Mzk4MTQ4MTQ4MTQ4MTQsIngyIjowLjk0OTA4MTgwMzAwNTAwODMsInkyIjowLjYzMTk0NDQ0NDQ0NDQ0NDQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU3NDI5MDQ4NDE0MDIzMywieSI6MC41NDM5ODE0ODE0ODE0ODE0LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA1LnBuZyIsIm5iIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNS1uYi5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-05-nb.png" alt="Site Key, Secret Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Nettsted Nøkkel">Skriv inn nettsiden nøkkelen til din Cloudflare Turnstile app.</Card>
+  <Card title="2. Hemmelig nøkkel">Skriv inn den skjulte nøkkelen til samme program og aktiver status.</Card>
+</CardGroup>
+
+**Turnstile** Gå til fanen **Åpne i Cloudflare** Åpne styringsskjermen med knappen. Kontroller domenenavnet til appen du oppretter for nettstedet ditt. Det samme programmet **Nettstedsnøkkel** og **Hemmelig nøkkel** Skriv inn verdiene i panelet, status **Aktiv** Velg **Lagre** Trykk på knappen.
+
+Den kan ikke fylles tilbake rett til det skjulte nøkkelområdet som tidligere har blitt lagret. Du kan la tom være mens du opprettholder den eksisterende skjulte nøkkelen; oppdater to nøkler sammen hvis du skal til den nye appen.
+
+## Spill DNS-utkast
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-06-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA2LW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJWZWxnIHNwaWxsZXQgZGl0dCwgc2UgRE5TIHRhc2xhIiwibG9jYWxlIjoibmIiLCJsYXlvdXQiOnsid2lkdGgiOjEyNDgsImhlaWdodCI6NjkwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzNjg1ODk3NDM1ODk3NDM2LCJ5IjowLjIyODk4NTUwNzI0NjM3NjgsIngyIjowLjIzNzE3OTQ4NzE3OTQ4NzE3LCJ5MiI6MC45MzMzMzMzMzMzMzMzMzMzLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI0NTE5MjMwNzY5MjMwNzY4LCJ5IjowLjIyODk4NTUwNzI0NjM3NjgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjI1ODgxNDEwMjU2NDEwMjYsInkiOjAuNDk3MTAxNDQ5Mjc1MzYyMywieDIiOjAuOTUxMTIxNzk0ODcxNzk0OCwieTIiOjAuODMwNDM0NzgyNjA4Njk1NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTkxMzQ2MTUzODQ2MTU0LCJ5IjowLjQ5NzEwMTQ0OTI3NTM2MjMsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDYucG5nIiwibmIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA2LW5iLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-06-nb.png" alt="Select your game, see DNS tasla" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Velg spillet ditt">Det klare alternativet fyller tjenestenavn, protokoll og standardport.Z</Card>
+  <Card title="2. Se DNS-sikkerhetskopi">As servermål og portinngang, A og SRV utkastet er oppdatert.</Card>
+</CardGroup>
+
+**Spilleserver** Velg spillet fra venstre på fanen. Klart valg bringer tjeneste, protokoll og standardport. **Underdomene**, **Server IP** og **Port** Fyll feltene i henhold til din egen server. Sjekk utkastet til høyre.
+
+**Opprett DNS Registrering** Knappen oppretter postene som er forberedt etter bekreftelse. Sammenlign den ferdige porten med den virkelige serverporten. Installasjonen av dens CNAME hvis du bruker Zonely spillbeskyttelse [Firewall & WAF](/nb/guides/firewall-waf) Følg guiden.
+
+## Administrer DNS-logger
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-07-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA3LW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJOeSBETlMtcG9zdCwgZWtzaXN0ZXJlbmRlIEROUy1wb3N0ZXIiLCJsb2NhbGUiOiJuYiIsImxheW91dCI6eyJ3aWR0aCI6MTI5OCwiaGVpZ2h0Ijo3NTAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyNTAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuODkyOTEyMTcyNTczMTg5NiwieSI6MC4yMzA2NjY2NjY2NjY2NjY2NiwieDIiOjAuOTUzMDA0NjIyNDk2MTQ3OSwieTIiOjAuMjcxOTk5OTk5OTk5OTk5OTYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYwNzA4NzgyNzQyNjgxLCJ5IjowLjIzMDY2NjY2NjY2NjY2NjY2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDc3NjU3OTM1Mjg1MDUzODYsInkiOjAuMzkwNjY2NjY2NjY2NjY2NjYsIngyIjowLjk1MjIzNDIwNjQ3MTQ5NDYsInkyIjowLjgxMzMzMzMzMzMzMzMzMzQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU5OTM4MzY2NzE4MDI3NywieSI6MC4zOTA2NjY2NjY2NjY2NjY2NiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNy5wbmciLCJuYiI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDctbmIucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-07-nb.png" alt="New DNS record, existing DNS records" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Ny DNS-plate">Åpner vinduet der det er nødvendig områder tilgjengelig.</Card>
+  <Card title="2. Nåværende DNS-poster">Manage type, navn, mål, TTL og proxy status i denne tabellen.</Card>
+</CardGroup>
+
+**DNS** Les type, navn, destinasjon, TTL og proxy-status på fanen. **Rediger** registrering av forma belastninger; **Slett** Be om bekreftelse. **Ny DNS Registrering** Åpne nytt skjema med knappen.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-08-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA4LW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wOC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJSZWdpc3RyZXJpbmdzdHlwZSwgcHJveHl2YWxnIiwibG9jYWxlIjoibmIiLCJsYXlvdXQiOnsid2lkdGgiOjEwNDgsImhlaWdodCI6MzkxLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0Mzg5MzEyOTc3MDk5MjMxNSwieSI6MC4yNDgwODE4NDE0MzIyMjUwNiwieDIiOjAuMjYzMzU4Nzc4NjI1OTU0MiwieTIiOjAuMzYwNjEzODEwNzQxNjg3OTcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMjcyOTAwNzYzMzU4Nzc4NiwieSI6MC4yNDgwODE4NDE0MzIyMjUwNiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjc0ODA5MTYwMzA1MzQzNSwieSI6MC4zOTEzMDQzNDc4MjYwODcsIngyIjowLjQ5NDI3NDgwOTE2MDMwNTM2LCJ5MiI6MC41NzI4OTAwMjU1NzU0NDc3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjUwMzgxNjc5Mzg5MzEyOTcsInkiOjAuMzkxMzA0MzQ3ODI2MDg3LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA4LnBuZyIsIm5iIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wOC1uYi5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-08-nb.png" alt="Registration type, Proxy choice" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Registreringstype">Velg A,AAA,CNAME, MX, TXT, SRV eller CAA.</Card>
+  <Card title="2. Proxy valg">Behovet for proxy av web- og spilllogger er annerledes.Z</Card>
+</CardGroup>
+
+| Registreringstype | Mål å gå inn |
+| --- | --- |
+| A | IPv4-adresse. |
+| AAAA | IPv6 address. |
+| CNAME | Target domain name. Do not add file path to the protocol or end per. |
+| MX | E-postserver og prioritet. |
+| TXT | Verification or text value provided by the provider. |
+| SRV | Service, protocol, port, priority, weight and target. |
+| CAA | Flag, label and related value. |
+
+For rotområde **@**For underfelt `www` eller `play` angi navnet som. **TTL** og typene som er tilgjengelige **Prox** Velg din preferanse. Sammenlign leverandøren med den typen og destinasjonen du vil ha før du registrerer.
+
+### SRV felt
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-09-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA5LW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wOS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUamVuZXN0ZSBvZyBwcm90b2tvbGwsIG3DpWxwb3J0IiwibG9jYWxlIjoibmIiLCJsYXlvdXQiOnsid2lkdGgiOjEwOTgsImhlaWdodCI6NDc0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjUwNTQ2NDQ4MDg3NDMxNzEsInkiOjAuMzIyNzg0ODEwMTI2NTgyMywieDIiOjAuNzI2Nzc1OTU2Mjg0MTUzLCJ5MiI6MC40NzI1NzM4Mzk2NjI0NDcyNiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43MzU4ODM0MjQ0MDgwMTQ2LCJ5IjowLjMyMjc4NDgxMDEyNjU4MjMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjI3NDEzNDc5MDUyODIzMzE0LCJ5IjowLjQ5NTc4MDU5MDcxNzI5OTYsIngyIjowLjQ5NTQ0NjI2NTkzODA2OTIzLCJ5MiI6MC42NDU1Njk2MjAyNTMxNjQ2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjUwNDU1MzczNDA2MTkzMDgsInkiOjAuNDk1NzgwNTkwNzE3Mjk5NiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wOS5wbmciLCJuYiI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDktbmIucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-09-nb.png" alt="Service and protocol, Target port" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Tjeneste og protokoll">Bruk  mineverket og TCP felt for Minecraft.</Card>
+  <Card title="2. Målport">Enter den virkelige porten til spillet med prioritet og vekt.Z</Card>
+</CardGroup>
+
+Type **SRV** Flere områder vises. Minecraft Tjenester for eksempel `_minecraft`, protokoll **TCP**, mål `play.zonely.example` . Få port fra din egen spillserver; skriv inn prioritet og vekt i henhold til installasjonen. **Lagre** Denne informasjonen sender til Cloudflare.
+
+## Administrer hurtiglager
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-10-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEwLW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTaW5nbGUgVVJMIHJlbmdqw7hyaW5nLCBDYWNoZSBhdGZlcmQiLCJsb2NhbGUiOiJuYiIsImxheW91dCI6eyJ3aWR0aCI6MTI0OCwiaGVpZ2h0Ijo0ODAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ4ODc4MjA1MTI4MjA1MTMsInkiOjAuNDg5NTgzMzMzMzMzMzMzMywieDIiOjAuNDk1MTkyMzA3NjkyMzA3NywieTIiOjAuNTY4NzUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNTAzMjA1MTI4MjA1MTI4MiwieSI6MC40ODk1ODMzMzMzMzMzMzMzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDg4NzgyMDUxMjgyMDUxMywieSI6MC43OTM3NSwieDIiOjAuMjY3NjI4MjA1MTI4MjA1MSwieTIiOjAuODcyOTE2NjY2NjY2NjY2NywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNzU2NDEwMjU2NDEwMjU2NiwieSI6MC43OTM3NSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMC5wbmciLCJuYiI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMTAtbmIucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-10-nb.png" alt="Single URL cleaning, Cache behavior" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Enkelt URL rengjøring">Skriv hele adressen til den oppdaterte filen og fjern dette URL.</Card>
+  <Card title="2. Cache oppførsel">Set utviklingsmodus, cachenivå og nettlesertid.</Card>
+</CardGroup>
+
+**mellomlager** Full adresse for enkeltfil på fanen **URL rengjøring** trykk på den tilsvarende rengjøringsknappen. **Fjern all buffer** ber om godkjenning for hele området.
+
+Fra nederste delen **Utviklingsmodus**, **Cachenivå** og **Nettleserbuffer** Velg innstillinger. Disse valgene sendes separat når de endres; ikke vent på en ekstra batchpost-knapp. Rengjøringsprosessene fungerer med knappene sine.
+
+## Velg sikkerhetsinnstillinger
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-11-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTExLW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBbmdyZXBzYmVza3l0dGVsc2UsIEhUVFBTLXByZWZlcmFuc2VyIiwibG9jYWxlIjoibmIiLCJsYXlvdXQiOnsid2lkdGgiOjExOTgsImhlaWdodCI6NDIxLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzODM5NzMyODg4MTQ2OTExNCwieSI6MC4zNzUyOTY5MTIxMTQwMTQyLCJ4MiI6MC45NjE2MDI2NzExMTg1MzA5LCJ5MiI6MC41NDg2OTM1ODY2OTgzMzczLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2OTk0OTkxNjUyNzU0NTksInkiOjAuMzc1Mjk2OTEyMTE0MDE0MiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNTA1MDA4MzQ3MjQ1NDA5LCJ5IjowLjc2MjQ3MDMwODc4ODU5ODYsIngyIjowLjcyMjAzNjcyNzg3OTc5OTcsInkyIjowLjg1MjczMTU5MTQ0ODkzMTEsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzMwMzgzOTczMjg4ODE0NywieSI6MC43NjI0NzAzMDg3ODg1OTg2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTExLnBuZyIsIm5iIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMS1uYi5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-11-nb.png" alt="Attack protection, HTTPS preferences" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Angrepsbeskyttelse">Manage Under Angrepsstatus med denne knappen.</Card>
+  <Card title="2. HTTPS-innstillinger">Set HTTPS omdirigere og automatisk URL-korreksjon separat.</Card>
+</CardGroup>
+
+**Sikkerhet** på fanen **Angrepsbeskyttelse** Administrerer knappen Under angrep-innstilling. Panelsikkerhetsnivå når den er stengt med denne knappen **middels** tar verdi.
+
+Underavsnitt **Sikkerhetsnivå**, **Nettleserkontroll**, **HTTPS** og **Automatisk HTTPS-korreksjon** alternativer er tilgjengelige. Det brukes når hvert utvalg endres. Sjekk HTTPS preferanser med eksisterende sertifikat og ruteinstallasjon.
+
+## Forbered GuardBan regler
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-12-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEyLW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJPcHBkYWdpbmdzZ3JlbnNlciwgSVAtdHJhbnNha3Nqb25zbGlzdGUiLCJsb2NhbGUiOiJuYiIsImxheW91dCI6eyJ3aWR0aCI6MTI5OCwiaGVpZ2h0Ijo5ODgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyNTAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ2OTk1Mzc3NTAzODUyMDgsInkiOjAuMjk2NTU4NzA0NDUzNDQxMywieDIiOjAuMjY2NTYzOTQ0NTMwMDQ2MiwieTIiOjAuMzM1MDIwMjQyOTE0OTc5OCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNzQyNjgxMDQ3NzY1NzkzNywieSI6MC4yOTY1NTg3MDQ0NTM0NDEzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDc3NjU3OTM1Mjg1MDUzOSwieSI6MC42ODkyNzEyNTUwNjA3Mjg3LCJ4MiI6MC45NTIyMzQyMDY0NzE0OTQ2LCJ5MiI6MC44NTgyOTk1OTUxNDE3MDA0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1OTkzODM2NjcxODAyNzcsInkiOjAuNjg5MjcxMjU1MDYwNzI4NywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMi5wbmciLCJuYiI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMTItbmIucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-12-nb.png" alt="Detection thresholds, IP transaction list" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Oppdagingstrasser">Set uavklart inngang, skjema, API og risikogrense sammen.</Card>
+  <Card title="2. IP-handelsliste">Hvorfor, spor tiden for poeng, brukt handel og ferdig.</Card>
+</CardGroup>
+
+**GuardBan** På fanen **Passiv, forslag** eller **automatisk** Velg arbeidsformatet. Sett uavlyst inndata, informasjonsinnsendelse, API og risikogrenser. **Trusted IP** og **Aldri blokkere** Skriv adresselinjene til listene.
+
+Kart og liste endrer **Lagre** Send med. Modusknapper sender også verdiene i det øyeblikket sammen med den valgte modusen. Overvåk IP, poeng, årsak, påført prosess og slutttid fra nederste tabellen; **Fjern** fjerner det relevante programmet.
+
+### Manuell IP- operasjon
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-13-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEzLW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUaWQgb2cgYmVza3JpdmVsc2UsIFByb3Nlc3Mgc29tIHNrYWwgYnJ1a2VzIiwibG9jYWxlIjoibmIiLCJsYXlvdXQiOnsid2lkdGgiOjEwNDgsImhlaWdodCI6MzIzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjczNjY0MTIyMTM3NDA0NTYsInkiOjAuMzAwMzA5NTk3NTIzMjE5ODQsIngyIjowLjk1NjEwNjg3MDIyOTAwNzYsInkyIjowLjQzNjUzMjUwNzczOTkzODA3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2NTY0ODg1NDk2MTgzMjEsInkiOjAuMzAwMzA5NTk3NTIzMjE5ODQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjUwNTcyNTE5MDgzOTY5NDcsInkiOjAuNTU0MTc5NTY2NTYzNDY3NSwieDIiOjAuOTU2MTA2ODcwMjI5MDA3NiwieTIiOjAuNjkwNDAyNDc2NzgwMTg1NywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjU2NDg4NTQ5NjE4MzIxLCJ5IjowLjU1NDE3OTU2NjU2MzQ2NzUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMTMucG5nIiwibmIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEzLW5iLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-13-nb.png" alt="Time and description, Process to be applied" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Tid og beskrivelse">Specificer hvorfor IP behandles og time.</Card>
+  <Card title="2. Prosess som skal anvendes">Velg en av klokkene, verifisering, blokkering eller pålitelige IP-alternativer.</Card>
+</CardGroup>
+
+**Manuell** Trykk på knappen. Fyll ut IP-adressen, risikoscore, beskrivelse og tid. **Bare se på, Administrert utfordring, utfordring, midlertidig blokk, permanent blokk** eller **Trusted IP** Velg hva som passer for drift **Bruk** Send med.
+
+Tidsalternativene er 5 minutter, 15 minutter, 1 time, 6 timer, 24 timer og manuell. Administrer register på listen for å fjerne vedvarende hindringer; ikke stole på valget av midlertidig tid.

@@ -1,0 +1,36 @@
+---
+title: "API de zona"
+description: "Utilice las operaciones de GET y POST disponibles con su clave API en el panel."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+Total en esta referencia **507 API operación** Disponible: **137 GET**, **370 POST**.
+
+
+## Post · Crear un producto
+
+```bash
+curl --request POST \
+  "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsAddController" \
+  --header "X-API-Key: $ZONELY_API_KEY" \
+  --form "name=Paquete inicial" \
+  --form "categoryIDs=1" \
+  --form "details=Descripción del paquete" \
+  --form "price=149" \
+  --form "image=@product.png"
+```
+
+`example.com` Introduzca su dirección del sitio en su lugar. `ZONELY_API_KEY`El API interruptor del panel de gestión. [Crear productos](/es/developers/operations/create-products) lugar.
+
+## GET · Lista de productos
+
+```bash
+curl "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsListController&start=0&length=10" \
+  --header "X-API-Key: $ZONELY_API_KEY"
+```
+
+## Enviar request
+
+Su tecla API en el panel es válida en las direcciones de trading existentes. Solicite encabezado `X-API-Key` añadir; en la dirección `main` y `container` Obtenga los valores de la referencia. Envíe el cuerpo en JSON o formato de formulario que muestra.
+
+[API Switch](/es/developers/api-switch) · [Todas las transacciones](/es/developers/api-operations) · [Solicitar muestras](/es/developers/request-samples)

@@ -1,0 +1,44 @@
+---
+title: "Ek CSS"
+description: "Temanızın görünümünü kod düzenleyicisinden ek stil kurallarıyla tamamlayın."
+icon: "/images/doc-icons/rehberler--sayfa-yaratici--ek-css.svg"
+---
+
+Sayfa Yaratıcı’da **Ek CSS** bölümünü açın. Kod düzenleyicisine kendi CSS kurallarınızı yazabilirsiniz. Satır numaraları, uzun bir dosyada düzenlediğiniz yeri bulmanıza yardımcı olur.
+
+<a className="zn-doc-figure" href="/images/panel/page-builder-guide-20261025/22-ek-css.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZ2UtYnVpbGRlci1ndWlkZS0yMDI2MTAyNS8yMi1lay1jc3MucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZ2UtYnVpbGRlci1ndWlkZS0yMDI2MTAyNS8yMi1lay1jc3Mtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQ1NTIGTDvHplbmxleWljaXNpLCBTYXTEsXIgbnVtYXJhbGFyxLEiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6MTEzNiwiaGVpZ2h0Ijo0NzcsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwODgsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDI2NDA4NDUwNzA0MjI1MzUsInkiOjAuMTgzNjM0Njk2MDE2NzcxNSwieDIiOjAuOTczNTkxNTQ5Mjk1Nzc0NiwieTIiOjAuOTM4MzUxNjc3MTQ4ODQ2OSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45ODMyNzQ2NDc4ODczMjQsInkiOjAuMTgzNjM0Njk2MDE2NzcxNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDI3Mjg4NzMyMzk0MzY2MTk2LCJ5IjowLjE4NTczMTEzMjA3NTQ3MTcsIngyIjowLjA2OTU0MjI1MzUyMTEyNjc3LCJ5MiI6MC45MzYyNTUyNDEwOTAxNDY4LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjA3OTIyNTM1MjExMjY3NjA2LCJ5IjowLjE4NTczMTEzMjA3NTQ3MTcsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/page-builder-guide-20261025/22-ek-css.png" alt="CSS düzenleyicisi, Satır numaraları" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. CSS düzenleyicisi">Stil kurallarını buraya yazın. Örnekte kart köşeleri yuvarlatılıyor.</Card>
+  <Card title="2. Satır numaraları">Uzun kurallarda değiştirdiğiniz satırı takip etmenize yardımcı olur.</Card>
+</CardGroup>
+
+## Bir stil kuralı ekleyin
+
+Önce değiştirmek istediğiniz öğenin sınıfını belirleyin. Aşağıdaki kural, Varsayılan temadaki yardım yazısı kartının köşelerini yuvarlatır:
+
+```css
+.zn-help-article-card {
+  border-radius: 18px;
+}
+```
+
+Seçici, kuralın uygulanacağı öğeyi; süslü parantez içindeki alan ise değişecek stili belirtir. Farklı bir temada çalışıyorsanız ilgili öğenin sınıfını kullanın.
+
+## Etki alanını belirleyin
+
+`.card` gibi genel bir seçici aynı sınıftaki pek çok kartı etkileyebilir. Yalnız belirli bir bölümü değiştirmek için o bölüme ait sınıfı veya kapsayıcıyı seçiciye ekleyin.
+
+Genel renk, genişlik ve yazı tipi için önce [Renkler](/guides/page-builder/colors), [Yerleşim](/guides/page-builder/layout) ve [Yazı Tipleri](/guides/page-builder/fonts) alanlarını kullanın. Ek CSS ile bu ayarları yeniden yazarsanız sonraki düzenlemelerde iki yeri de kontrol etmeniz gerekebilir.
+
+## Önizleyin ve kaydedin
+
+Kuralı yazdıktan sonra etkilenen sayfayı önizlemede açın. Örneğin yardım kartına ait bir kuralı yardım yazısında kontrol edin; ana sayfada bu öğe bulunmayabilir.
+
+Pencereyi kapatıp **Tümünü Kaydet** düğmesine basın. Kullanıcı tarafında aynı sayfayı, açık/koyu görünümü ve telefon ekranını inceleyin.
+
+Sonuç görünmüyorsa seçicinin doğru öğeyle eşleştiğini, süslü parantezlerin kapandığını ve özellik satırlarının noktalı virgülle ayrıldığını kontrol edin. Son eklediğiniz kuralı kaldırıp karşılaştırarak hangi değişikliğin görünümü etkilediğini bulabilirsiniz.

@@ -1,0 +1,42 @@
+---
+title: "Tűzfal és közlekedés"
+description: "Beállítja a web protection épitését, és csatlakoztassa az opcionális web és játék átjárót."
+icon: "/images/doc-icons/rehberler--guvenlik-duvari.svg"
+---
+
+Beépített védelmi ellenőrzések kérések, hogy elérje a PHP alkalmazás. Válassza ki az időtartomány a forgalmi lap felülvizsgálni trendek. Ország adatok jelennek meg, ha a hely adatok rendelkezésre állnak.
+
+<a className="zn-doc-figure" href="/images/guide-202612/hu/security.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9odS9zZWN1cml0eS5wbmciLCAib3JpZ2luYWxTcmMiOiAiL2ltYWdlcy9ndWlkZS0yMDI2MTIvaHUvc2VjdXJpdHktc291cmNlLnBuZyIsICJhbHQiOiAiSVAgdsOpZGVsZW0gw6lzIGvDvGxzxZEgdMWxemZhbCBmw7xsZWsiLCAiaHRtbEltYWdlIjogdHJ1ZSwgImxvY2FsZSI6ICJodSIsICJsYXlvdXQiOiB7IndpZHRoIjogMTIzMCwgImhlaWdodCI6IDE1NywgImltYWdlWCI6IDAsICJpbWFnZVkiOiAwLCAiaW1hZ2VXaWR0aCI6IDEyMzAsICJiYWNrZ3JvdW5kIjogIiMwYjExMWIiLCAidHJhbnNwYXJlbnQiOiBmYWxzZX0sICJzaGFwZXMiOiBbeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuMTI1NjgzMDYwMTA5Mjg5NjIsICJ5IjogMC40ODU3MTQyODU3MTQyODU3LCAieDIiOiAwLjIyNjc3NTk1NjI4NDE1MywgInkyIjogMC44MjE0Mjg1NzE0Mjg1NzE0LCAiY29sb3IiOiAiIzYwYTVmYSIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuMDE1NDgyNjk1ODEwNTY0NjYzLCAieSI6IDAuNjU3MTQyODU3MTQyODU3MSwgImNvbG9yIjogIiM2MGE1ZmEiLCAidGV4dCI6ICIxIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfSwgeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuNTEwMDE4MjE0OTM2MjQ3OCwgInkiOiAwLjQ4NTcxNDI4NTcxNDI4NTcsICJ4MiI6IDAuNjA5Mjg5NjE3NDg2MzM4OCwgInkyIjogMC44MjE0Mjg1NzE0Mjg1NzE0LCAiY29sb3IiOiAiI2IxOTZmZiIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuNjI2NTkzODA2OTIxNjc1OCwgInkiOiAwLjY1NzE0Mjg1NzE0Mjg1NzEsICJjb2xvciI6ICIjYjE5NmZmIiwgInRleHQiOiAiMiIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX1dfQ== */}
+<img src="/images/guide-202612/hu/security.png" alt="IP védelem és külső tűzfal fülek" />
+{/* ze:END */}
+</a>
+
+1. A sikertelen bejelentkezésekre, a hibás ellenőrzési kódokra és a szabálysértésekre vonatkozó küszöbértékek felülvizsgálata a szellemi tulajdonjogok védelme során.
+2. Használja a külső védelem lap útvonalát a forgalom a saját proxy. Beépített szabályok munka nélkül külön csomag.
+
+## Külső web és játék védelem
+
+**WAF** · [Windows](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Windows.zip) · [Linux](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Linux.zip) · [SHA256](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest)
+
+[Olvassa el a szerviz installációs útmutatót](/hu/guides/service-installation)
+
+Ellenőrizze, hogy az eredet webszerver működik HTTPS telepítés előtt. Állítsa be a nyilvános IPv4 címet a konfigurációban. A játék átjáró, is adja meg a játék szerver címét és portját.
+
+`setup.json → site` · `origin` · `game_origin` · `game_port`
+
+<a className="zn-doc-figure" href="/images/guide-202612/hu/edge.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9odS9lZGdlLnBuZyIsICJvcmlnaW5hbFNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9odS9lZGdlLXNvdXJjZS5wbmciLCAiYWx0IjogIkvDvGxzxZEgdMWxemZhbCBjc2F0bGFrb3rDoXMiLCAiaHRtbEltYWdlIjogdHJ1ZSwgImxvY2FsZSI6ICJodSIsICJsYXlvdXQiOiB7IndpZHRoIjogNjkyLCAiaGVpZ2h0IjogNDczLCAiaW1hZ2VYIjogMCwgImltYWdlWSI6IDAsICJpbWFnZVdpZHRoIjogNjkyLCAiYmFja2dyb3VuZCI6ICIjMGIxMTFiIiwgInRyYW5zcGFyZW50IjogZmFsc2V9LCAic2hhcGVzIjogW3sidHlwZSI6ICJyZWN0IiwgIngiOiAwLjA3NDQzMzY1Njk1NzkyODgsICJ5IjogMC40NzYzMDMzMTc1MzU1NDUsICJ4MiI6IDAuOTI1NTY2MzQzMDQyMDcxMiwgInkyIjogMC41OTAwNDczOTMzNjQ5MjksICJjb2xvciI6ICIjNjBhNWZhIiwgIndpZHRoIjogMi41LCAidW5pdCI6IDEsICJmaWxsIjogZmFsc2UsICJ0aGVtZSI6ICJjdXN0b20ifSwgeyJ0eXBlIjogIm51bWJlciIsICJ4IjogMC4wNDM2ODkzMjAzODgzNDk1MTYsICJ5IjogMC41MzMxNzUzNTU0NTAyMzcsICJjb2xvciI6ICIjNjBhNWZhIiwgInRleHQiOiAiMSIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX0sIHsidHlwZSI6ICJyZWN0IiwgIngiOiAwLjA3NDQzMzY1Njk1NzkyODgsICJ5IjogMC42NjU4NzY3NzcyNTExODQ5LCAieDIiOiAwLjkyNTU2NjM0MzA0MjA3MTIsICJ5MiI6IDAuNzc5NjIwODUzMDgwNTY4NywgImNvbG9yIjogIiNiMTk2ZmYiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjA0MzY4OTMyMDM4ODM0OTUxNiwgInkiOiAwLjcyMjc0ODgxNTE2NTg3NjcsICJjb2xvciI6ICIjYjE5NmZmIiwgInRleHQiOiAiMiIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX0sIHsidHlwZSI6ICJyZWN0IiwgIngiOiAwLjUyNTg4OTk2NzYzNzU0MDUsICJ5IjogMC44MTc1MzU1NDUwMjM2OTY2LCAieDIiOiAwLjc5Mjg4MDI1ODg5OTY3NjQsICJ5MiI6IDAuOTE5NDMxMjc5NjIwODUzLCAiY29sb3IiOiAiIzU4ZGJjMSIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuNDk1MTQ1NjMxMDY3OTYxMTcsICJ5IjogMC44Njk2NjgyNDY0NDU0OTc3LCAiY29sb3IiOiAiIzU4ZGJjMSIsICJ0ZXh0IjogIjMiLCAid2lkdGgiOiAyLCAidW5pdCI6IDF9XX0= */}
+<img src="/images/guide-202612/hu/edge.png" alt="Külső tűzfal csatlakozás" />
+{/* ze:END */}
+</a>
+
+1. Adja meg a management címet. Ez elkülönül a származási szerver címétől.
+2. Adja meg a beállítás során generált kezelési kulcsot.
+3. Tesztelje a kapcsolatot és mentse a sikeres eredményt. A DNS megváltoztatása után töltse be az oldalt, és ellenőrizze a forgalmi naplót.
+
+   `panel.json → waf` · `waf_key`
+
+Ha bekapcsolta a játék átjáróját, kezdje egy tesztjátékossal. Kövesse a megadott utasításokat a játékos címeinek továbbításához. Csak a saját kapujában bízzon.
+
+`real-ip/SETUP.txt`

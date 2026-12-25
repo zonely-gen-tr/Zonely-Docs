@@ -1,0 +1,100 @@
+---
+title: "ajLeadderboards"
+description: "Connect Minecraft ajLeaderboards databáze; konfigurovat pořadí sezón a volitelné Season Ticket."
+icon: "/images/doc-icons/baglantilar--ajleaderboards.svg"
+---
+
+ajLeadderboard je řadový plugin, který shromažďuje data PlaceholderaPI (měření, rovnováha, úroveň ostrova nebo speciální body události) na vašem serveru Minecraft a ukládá na databázi MySQL.
+
+Tento průvodce je jak připojit databázi ajLeadboards k panelu Zonely, jak vytvořit live sezóna žebříčků a volitelné **Sezóna Ticket** Můžete najít způsob, jak ji převést do pokroku.
+
+## Instalovat a přidat pořadí
+
+Váš server [PlaceholderaPI](https://www.spigotmc.org/resources/placeholderapi.6245/) a [ajLeadderboards](https://www.spigotmc.org/resources/ajleaderboards.85548/) nainstalovat pluginy.
+
+Nastavte předkrm, který chcete zařadit do žebříčku a přidejte pořadí ze hry nebo serverové konzole:
+
+<div className="zn-developer-code">
+
+```bash title="Serverová konzola"
+# Příklad: přidání žebříčku zabití hráčů
+ajlb add kills %statistic_player_kills%
+
+# Příklad: přidání žebříčku zůstatku nebo vlastních bodů
+ajlb add points %playerpoints_points%
+```
+
+</div>
+
+Po přidání pořadí, plugin začne sbírat data.
+
+## Nastavit nastavení MySQL
+
+Pro přečtení žebříčku webového panelu by měla být uložena data do MySQL. Zastavte server a **plug-in/milkerboards/config.yml** Otevři tu složku.
+
+Zonely panel **Nastavení → Databáze** Aktualizace konfigurace tím, že vezme informace o odkazu databáze z sekce:
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/ajLeaderboards/config.yml"
+mysql:
+  enabled: true
+  host: 'DATABASE_HOST'
+  port: 3306
+  database: 'DATABASE_NAME'
+  username: 'DATABASE_USER'
+  password: 'DATABASE_PASSWORD'
+  table_prefix: 'ajlb_'
+  update_interval: 60
+```
+
+</div>
+
+**table_prefix**to nemíchá tabulky `ajlb_` určené tak, jak bylo určeno. **update_interval** určuje, kolik sekund dat bude převedeno do databáze (přesloženo: 60 sekund). Uložit soubor a restartovat server.
+
+## Nastavit datové spojení sezóny
+
+Řídící panel **Různé → Sezóna** otevřít část. Chcete-li vytvořit novou sezónu **Přidat sezónu** Stiskněte tlačítko nebo upravte aktuální sezónu.
+
+**Datové připojení** Srovnat ajLeadderboards MySQL tabulka a potřebné sloupce na záložce:
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/s02-veri-baglantisi-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDItdmVyaS1iYWdsYW50aXNpLWNzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvczAyLXZlcmktYmFnbGFudGlzaS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNeVNRTCBUYWJ1bGthLCBVxb5pdmF0ZWwgYSBwb8WZYWTDrSIsImxvY2FsZSI6ImNzIiwibGF5b3V0Ijp7IndpZHRoIjo4NzcsImhlaWdodCI6NDk3LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo4MjksImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ1NjEwMDM0MjA3NTI1NjYsInkiOjAuMzcwMjIxMzI3OTY3ODA2OCwieDIiOjAuOTU0Mzg5OTY1NzkyNDc0NCwieTIiOjAuNTI1MTUwOTA1NDMyNTk1NiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjY5MzI3MjUxOTk1NDM5LCJ5IjowLjM3MDIyMTMyNzk2NzgwNjgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzMTkyNzAyMzk0NTI2Nzk2LCJ5IjowLjU3MzQ0MDY0Mzg2MzE3OTEsIngyIjowLjk2ODA3Mjk3NjA1NDczMjEsInkyIjowLjcyODM3MDIyMTMyNzk2NzgsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTgwNjE1NzM1NDYxODAxNiwieSI6MC41NzM0NDA2NDM4NjMxNzkxLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDItdmVyaS1iYWdsYW50aXNpLnBuZyIsImNzIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvczAyLXZlcmktYmFnbGFudGlzaS1jcy5wbmcifX0= */}
+<img src="/images/panel/participation-seasons-guide-20261025/s02-veri-baglantisi-cs.png" alt="MySQL Table, User and ranking" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. MySQL tabulka">Vyberte tabulku žebříčku vytvořenou ajLeaderboards.</Card>
+  <Card title="2. Uživatel a pořadí">Shodovat uživatelské jméno sloupce a pořadí skóre.</Card>
+</CardGroup>
+
+| Panel Area | Their |
+| --- | --- |
+| MySQL tabulka | ajLeaderboards table (eg `ajlb_data` or `ajlb_kills`). |
+| User Name Column | Column holding player’s name (`player` or `player_name`). |
+| Rank Column | Numerical score column (which determines ranking)`value` or `score`). |
+| Sloupec Historie | If the plugin keeps instant total `Kullanılmasın` Select. |
+
+Ujistěte se, že uživatelské jméno odpovídá uživatelským účtům na webu.
+
+## Volitelné: Season Ticket konfigurace
+
+Sezóna Ticket (Season Pass) je volitelná funkce, že hráči mohou přeskočit úrovně s body získané přes ajLeaderboards a získat ceny. Pokud chcete zobrazit pouze žebříčku seznamu, můžete přeskočit tento krok.
+
+Aktivovat Season Ticket:
+
+1. Editační obrazovka sezóny **Sezóna Ticket** Otevřete kartu.
+2. **Aktivovat vstupenku** Otevřít možnost.
+3. **Statistika pokroku** Vyberte pořadí sloupec, který si odkazují z ajLeaderboards.
+4. **Přidat úroveň** Identifikovat cíle skóre (např. 50, 100, 250 bodů) a odměny (úvěr, přepínač nebo příkazy k doručení serveru).
+
+Hráči zvýší body, jak provádějí akce, po nichž ajLeadderboards na Minecraft, Sezóna Ticket bary na stránkách mohou získat z uživatelského profilu odměn, které si zaslouží.
+
+## Control and troubleshooting
+
+- **Body se neaktualizují:** `config.yml` uvnitř `update_interval` Doba kontroly a MySQL stav připojení. Modul musí být oprávněn psát do databáze.
+- **Uživatel nenalezen:** Pokud jsou na vašem serveru použity AuthMe nebo nLogin, ujistěte se, že název účtu na webu odpovídá one-on- one s uživatelským jménem ve hře.
+- **Vypadá to, že nic.** `ajlb_` Zkontrolujte, zda jsou v tabulkách data; hráči mohou získat prázdné tabulky, dokud nezačnou zadávat server a vytvářet statistiky.
+
+[Průvodce sezónou](/cs/guides/seasons) · [Nastavení sezónní jízdenky](/cs/guides/season-tickets) · [Správa databáze](/cs/guides/database) · [Spojovací a nástrojové nástroje](/cs/integrations/overview)

@@ -1,0 +1,38 @@
+---
+title: "Thông báo"
+description: "GET /api/v1/announcements"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[Tham chiếu API v1](/vi/developers/api-v1)
+
+`GET /api/v1/announcements` · `GET /api/v1/announcements/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/announcements?limit=20&offset=0"
+```
+
+Với danh sách, truyền next_offset vào offset của yêu cầu kế tiếp. null biểu thị trang cuối.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/announcements/1"
+```
+
+Làm sạch trường HTML trước khi hiển thị trong ứng dụng khác.
+
+## Trường phản hồi
+
+| Trường phản hồi | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `title` | `string` / `null` |
+| `slug` | `string` / `null` |
+| `content_html` | `string` / `null` |
+| `image_id` | `string` / `null` |
+| `image_type` | `string` / `null` |
+| `views` | `integer` / `null` |
+| `created_at` | `string` / `null` |
+| `updated_at` | `string` / `null` |

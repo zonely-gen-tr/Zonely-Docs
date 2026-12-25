@@ -1,0 +1,31 @@
+---
+title: "Bedrock, Floodgate und Mobile Player Probleme"
+description: "Die Bedrock (Mobile/Consol) Spieler können sich nicht auf der Website, den Floodgate Benutzernamen Regex Einstellungen und UUID-Matching registrieren."
+icon: "/images/doc-icons/ui-smartphone.svg"
+---
+
+Aufgrund seiner deserMC und Floodgate Plugins kann Minecraft Java mit mobilen (Bedrock) Playern eine Verbindung zu Ihrem Server herstellen.
+
+---
+
+## Häufig gestellte Probleme und Lösungen
+
+<AccordionGroup>
+  <Accordion title="Bedrock-Spieler erhalten einen ungültigen Benutzernamen-Fehler und können sich nicht registrieren">
+    Eine häufige Inkompatibilität bei Supportanfragen.
+
+    * **Ursache:** Floodgate fügt automatisch ein Präfix zu Benutzernamen hinzu, um Bedrock-Player von Java-Playern zu unterscheiden (das Standardpräfix ist ein Punkt: `.PlayerName` oder ein Unterstrich: `_PlayerName`). Wenn der Standard-Zonely-Registrierungsfilter nur Buchstaben und Ziffern zulässt (`[a-zA-Z0-9]`), bewirkt der führende Punkt oder Unterstrich, dass das Formular *"Benutzername enthält ungültige Zeichen"* anzeigt.
+    * **Lösung:**
+      1. Zonely Management Panel -> **Einstellungen → Registrierungseinstellungen** Gehen Sie zum Tab.
+      2. **Benutzername Regex (Edited Expression)** Aktualisieren Sie die Regel mit der folgenden Aussage:
+         ```regex title="Empfohlene Bedrock-kompatible Regex"
+         ^\.?[a-zA-Z0-9_]{3,16}$
+         ```
+      3. Diese Regel; eine optionale Stelle am Anfang des Benutzernamens (`.`), dann 3 bis 16 Zeichen lange Buchstaben, Ziffern und untere Zeile (`_`) Ermöglicht es Ihnen, gefunden zu werden.
+  </Accordion>
+
+  <Accordion title="Der Bedrock-Spieler liefert nicht an das Spiel, wenn es aus dem Laden kommt">
+    * **Floodgate UUID Trennung:** Das Floodgate erstellt ein spezielles UUID-Format, um nicht mit Java-Spielern von Bedrock zu kollidieren.
+    * **Lösung:** Als Spielernamensvariable bei Verwendung von WebSender oder ZonelyCore im Speicherbefehl `%player%` Verwenden Sie den Parameter. Ihr Server `Floodgate-Spigot.jar` Stellen Sie sicher, dass das Plugin auf dem neuesten Stand und in der Schaltung ist.
+  </Accordion>
+</AccordionGroup>

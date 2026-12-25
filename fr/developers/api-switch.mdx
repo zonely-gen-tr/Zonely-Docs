@@ -1,0 +1,21 @@
+---
+title: "Commutateur d'API"
+description: "Accédez aux transactions API existantes avec clé dans le panneau de gestion."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+Panneau de gestion **Clé API** Ouvrez la page. Activez l'état API et copiez votre clé.
+
+Ajouter l'en-tête suivant lors de l'envoi des requêtes aux adresses GET et POST existantes :
+
+```http
+X-API-Key: ANAHTARINIZ
+```
+
+Le contrôleur partenaire `Authorization: Bearer ANAHTARINIZ` peut également être utilisé. Les adresses de requête et les paramètres de transaction sont affichés sur les pages de référence. Pour les requêtes clés, vous n'avez pas besoin d'envoyer la session du navigateur ou la vérification de formulaire.
+
+La clé API traite votre site. Conservez votre clé sur votre serveur. Mettez à jour vos liens avec une nouvelle valeur si vous renouvelez.
+
+## Limite de demande
+
+Les 2 requêtes moyennes par seconde par clé sont 30 requêtes en densité à court terme. `429` en réponse `Retry-After` attendre les secondes spécifiées.

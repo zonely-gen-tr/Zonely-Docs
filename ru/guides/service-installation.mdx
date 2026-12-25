@@ -1,0 +1,40 @@
+---
+title: "Установите сервисы на собственном сервере"
+icon: "/images/doc-icons/ui-server.svg"
+description: "Загрузите пакеты Windows или Linux, запустите настройку и протестируйте соединение на соответствующей странице администратора."
+---
+
+Скачайте только ту услугу, которая вам нужна. Основной сайт работает самостоятельно. Бот Discord и Zonely MCP работают без локальной сервисной установки.
+
+## Выберите пакет
+
+| Скачать | Windows | Linux | SHA256 |
+| --- | --- | --- | --- |
+| LiveKit | [Windows](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest/download/Zonely-LiveKit-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest/download/Zonely-LiveKit-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest) |
+| Minigame | [Windows](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest) |
+| AFK | [Windows](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest/download/Zonely-AFK-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest/download/Zonely-AFK-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest) |
+| SFTPGo | [Windows](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest) |
+| WAF | [Windows](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest) |
+
+## Windows или Linux
+
+1. Загрузите ZIP для своей операционной системы. Сравните контрольную сумму с файлом в том же выпуске. Извлеките архив в отдельный каталог за пределами веб-корня.
+
+   `SHA256SUMS.txt`
+2. Введите свой домен в поле сайта конфигурационного файла. Опустите протокол, путь и префикс www.Подготовьте запись DNS для сервиса.
+
+   `setup.json → site → example.com`
+3. В Windows 10 или 11 выберите контейнеры Linux в Docker Desktop. Для Windows Server следуйте шагам Linux на виртуальной машине Linux.
+
+   `Setup-Windows.cmd`
+4. Используйте Docker Engine и Compose v2 на Linux. Запустите эту команду из извлеченного каталога.
+
+   `bash setup-linux.sh`
+
+## Проверить соединение
+
+После запуска откройте настройки для этой службы. Проверьте соединение перед сохранением. Держите файлы соединений, переменные среды и ключи из общедоступного каталога, репозиториев и сообщений поддержки.
+
+**Связанные руководства**
+
+[Совещание](/ru/guides/meeting) · [Мини-игровая студия](/ru/guides/minigame-studio) · [Minecraft AFK Bot](/ru/guides/minecraft-afk-bot) · [Шаблоны](/ru/guides/templates) · [Брандмауэр и трафик](/ru/guides/firewall-waf)

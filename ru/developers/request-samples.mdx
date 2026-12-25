@@ -1,0 +1,29 @@
+---
+title: "Запросить образцы"
+description: "Отправьте запрос на существующие торговые адреса с помощью ключа API."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+## GET · Категории
+
+```bash
+curl "https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Products&container=CategoriesListController&start=0&length=20" \
+  --header "X-API-Key: $ZONELY_API_KEY"
+```
+
+## GET THIS WEBSITEZZXQQZZZXQQ
+
+Из запущенного приложения на вашем сервере:
+
+```javascript
+const response = await fetch(
+  "https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Products&container=ProductsListController&start=0&length=10",
+  { headers: { "X-API-Key": process.env.ZONELY_API_KEY } }
+);
+const result = await response.json();
+console.log(result);
+```
+
+## Файлы ##
+
+Отправляйте файлы в виде тела формы, такие как визуальный продукт. Поля [Создание продукта, например](/ru/developers/overview) и представление файлов показаны вместе. JSON в принятых операциях `Content-Type: application/json` Использование.

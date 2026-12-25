@@ -1,0 +1,21 @@
+---
+title: "Interruptor de API"
+description: "Acesse transações de API existentes com a chave no painel de gerenciamento."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+Painel de gestão **API Chave** Abra a página Ative o status API e copie sua chave.
+
+Adicione o cabeçalho seguinte ao enviar pedidos para os endereços existentes GET e POST:
+
+```http
+X-API-Key: ANAHTARINIZ
+```
+
+O controle de parceiros `Authorization: Bearer ANAHTARINIZ` também pode ser usado. Os endereços de solicitação e parâmetros de transação são mostrados nas páginas de referência.
+
+A chave API processa a autoridade de gerenciamento do seu site, guarda sua chave no servidor, atualiza seus links com novo valor se renovar.
+
+## Requisito limite
+
+A média de 2 pedidos por segundo por chave é de 30 pedidos em densidade de curto prazo. `429` em resposta `Retry-After` Espere até os segundos especificados.

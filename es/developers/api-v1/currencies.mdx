@@ -1,0 +1,37 @@
+---
+title: "Monedas"
+description: "GET /api/v1/currencies"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[Referencia de la API v1](/es/developers/api-v1)
+
+`GET /api/v1/currencies` · `GET /api/v1/currencies/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/currencies?limit=20&offset=0"
+```
+
+Para las listas, envía next_offset como offset en la siguiente solicitud. null indica la última página.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/currencies/1"
+```
+
+Los precios y saldos son cadenas decimales. Los precios y existencias guardados no calculan importes de compra ni inventario de variantes.
+
+## Campos de respuesta
+
+| Campos de respuesta | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `code` | `string` / `null` |
+| `symbol` | `string` / `null` |
+| `label` | `string` / `null` |
+| `prefix` | `string` / `null` |
+| `suffix` | `string` / `null` |
+| `rate` | `string` / `null` |
+| `is_default` | `boolean` / `null` |

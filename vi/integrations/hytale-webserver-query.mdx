@@ -1,0 +1,49 @@
+---
+title: "Hytale WebServer và Tra hỏi"
+description: "Cho máy phục vụ Hytale truy vấn thông tin qua WebServer."
+icon: "/images/doc-icons/baglantilar--hytale-webserver-query.svg"
+---
+
+Trình duyệt Mạng mở dịch vụ mạng bằng Hytale; Truy vấn cung cấp tên máy phục vụ, phiên bản và thông tin người chơi từ dịch vụ này. Cũng nên cài đặt hai bổ sung cho người truy vấn.
+
+## Cài đặt Thêm các số
+
+[Trình phục vụ mạng Nitrado](https://github.com/nitrado/hytale-plugin-webserver/releases) và [NitradoQuery](https://github.com/nitrado/hytale-plugin-query/releases) Tập tin **mods/** Đặt nó trong thư mục. Hãy kiểm tra hai bổ sung được cài đặt vào hồ sơ đầu.
+
+## Chuẩn bị cổng web
+
+Cổng web mặc định là ba cổng trò chơi nữa. Ví dụ cổng trò chơi **5520** Cổng Mạng **5523** Thiết lập tự chọn **mods/Nitrado_WebServer/config.json** có trong hồ sơ.
+
+<div className="zn-developer-code">
+
+```json title="Ví dụ giới hạn để một ủy nhiệm đảo ngược trên cùng một máy tính"
+{
+  "BindHost": "127.0.0.1",
+  "BindPort": 5523
+}
+```
+
+</div>
+
+Ví dụ này sử dụng địa phương địa phương địa phương cho ủy nhiệm đảo ngược trong cùng một máy tính. chuẩn bị bố trí truy cập bên ngoài và TCP Cổng theo người quản lý riêng. MạngServer sử dụng TLS; sự tin cậy của khách hàng sẽ được chứng nhận hoặc đảo ngược [hướng dẫn màu nền](https://github.com/nitrado/hytale-plugin-webserver/blob/main/docs/admin/admin-guide.md) Cấu hình theo như.
+
+## Chuẩn bị yêu cầu
+
+<div className="zn-developer-code">
+
+```http title="Định dạng yêu cầu ADI"
+GET /Nitrado/Query HTTP/1.1
+Accept: application/x.hytale.nitrado.query+json;version=1
+```
+
+</div>
+
+Nhà **/Nitrado/Query** Dùng hình JSON Chấp nhận đầu trang được phát hành trên API ứng dụng khách. Trình duyệt có thể hiển thị HTML nhìn cùng một địa chỉ.
+
+## Chọn thông tin cần xem #
+
+**permissions.json** bên trong **Các nhóm.ANONYMOUS** cho vẻ bề ngoài cơ bản **nitrado.query.web.read.basic** Có thể thêm quyền hạn. Người chơi có quyền riêng của bổ sung và các chi tiết khác; mở thông tin bạn sẽ cung cấp riêng.
+
+Kiểm tra các quyền hạn trong phản ứng của số 401/403, thủ lĩnh chấp nhận trong số 406, TLS và TCP Truy cập vào thất bại kết nối.
+
+[Truy vấn ADI](https://github.com/nitrado/hytale-plugin-query#api-endpoints)* [Kết nối lệnh](/vi/integrations/hytale)* [Kết nối và công cụ](/vi/integrations/overview)

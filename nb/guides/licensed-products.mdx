@@ -1,0 +1,53 @@
+---
+title: "Lisensierte produkter"
+sidebarTitle: "Dijital Pazarlama"
+description: "Forbered digitalt produkt og lisenssalg; administrere lisens kunngjøringer."
+icon: "/images/doc-icons/rehberler--lisansli-urunler.svg"
+---
+
+<a id="product-license-api" />
+
+## Lisensnøkler for lagerprodukter
+
+Aktiver produktlisenser i butikkinnstillingene. Hver nøkkel gjelder bare det valgte produktet.
+
+<a className="zn-doc-figure" href="/images/guide-202612/nb/products.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9uYi9wcm9kdWN0cy5wbmciLCAib3JpZ2luYWxTcmMiOiAiL2ltYWdlcy9ndWlkZS0yMDI2MTIvbmIvcHJvZHVjdHMtc291cmNlLnBuZyIsICJhbHQiOiAiUHJvZHVrdGlkZW50aWZpa2F0b3Igb2cgbsO4a2tlbG9wcHJldHRpbmciLCAiaHRtbEltYWdlIjogdHJ1ZSwgImxvY2FsZSI6ICJuYiIsICJsYXlvdXQiOiB7IndpZHRoIjogNzQzLCAiaGVpZ2h0IjogMzQ3LCAiaW1hZ2VYIjogMCwgImltYWdlWSI6IDAsICJpbWFnZVdpZHRoIjogNzQzLCAiYmFja2dyb3VuZCI6ICIjMGIxMTFiIiwgInRyYW5zcGFyZW50IjogZmFsc2V9LCAic2hhcGVzIjogW3sidHlwZSI6ICJyZWN0IiwgIngiOiAwLjA3MDg4OTg5NDQxOTMwNjE4LCAieSI6IDAuNDgwNjQ1MTYxMjkwMzIyNiwgIngyIjogMC45MzIxMjY2OTY4MzI1NzkyLCAieTIiOiAwLjYzNTQ4Mzg3MDk2Nzc0MiwgImNvbG9yIjogIiM2MGE1ZmEiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjA0MjIzMjI3NzUyNjM5NTE3NiwgInkiOiAwLjU1ODA2NDUxNjEyOTAzMjMsICJjb2xvciI6ICIjNjBhNWZhIiwgInRleHQiOiAiMSIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX0sIHsidHlwZSI6ICJyZWN0IiwgIngiOiAwLjA3MDg4OTg5NDQxOTMwNjE4LCAieSI6IDAuNzQ4Mzg3MDk2Nzc0MTkzNiwgIngyIjogMC40MDg3NDgxMTQ2MzA0Njc1NiwgInkyIjogMC44ODcwOTY3NzQxOTM1NDg0LCAiY29sb3IiOiAiI2IxOTZmZiIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuMDQyMjMyMjc3NTI2Mzk1MTc2LCAieSI6IDAuODE5MzU0ODM4NzA5Njc3NCwgImNvbG9yIjogIiNiMTk2ZmYiLCAidGV4dCI6ICIyIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfV19 */}
+<img src="/images/guide-202612/nb/products.png" alt="Produktidentifikator og nøkkeloppretting" />
+{/* ze:END */}
+</a>
+
+1. Bruk produktidentifikatoren fra lageroppføringen. Unngå å skrive inn en konto eller ordrenummer.
+2. Opprett nøkkelen. Fornyelse krever bekreftelse på at den forrige nøkkelen vil bli tilbakekalt. Oppdater integrasjonen med den nye nøkkelen.
+
+   `POST /api/license/check` · `X-License-Key`
+
+Produkt-ID og IP-adresse kreves. Domenekontrollen er valgfri. Send forespørselen fra applikasjonsserveren din. Hold nøkkelen ute av offentlige skript, skjermbilder og feillogger.
+
+**Legg til → Verktøy** i delen **Digital markedsføring** Finn rekorden. **Valg → Utforming** med **Lisensinnstillinger** åpner skjermen.
+
+## Markedsfør dine digitale produkter
+
+**Digital markedsføring**used for butikker som selger programvare, tema, tillegg og nedlastingsbart innhold. [Dine digitale produkter](/nb/guides/products/digital-product) forbereder; versjon og filer [Oppdateringer](/nb/guides/updates) Manage fra seksjonen. Lisenskontroll kreves produkter [Produktlisensbekreftelse](#product-license-api) kan du også bruke strømmen.
+
+## Forbered en liste over kunngjøringer
+
+<a className="zn-doc-figure" href="/images/panel/addon-settings-guide-20261027/lisansli-urunler-01-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2FkZG9uLXNldHRpbmdzLWd1aWRlLTIwMjYxMDI3L2xpc2Fuc2xpLXVydW5sZXItMDEtbmIucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2FkZG9uLXNldHRpbmdzLWd1aWRlLTIwMjYxMDI3L2xpc2Fuc2xpLXVydW5sZXItMDEtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTGlzZW5zbWVsZGluZ2VyIiwibG9jYWxlIjoibmIiLCJsYXlvdXQiOnsid2lkdGgiOjEzMjAsImhlaWdodCI6MzMzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjcyLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjI3NSwieSI6MC40NDQ0NDQ0NDQ0NDQ0NDQ0LCJ4MiI6MC43NTkwOTA5MDkwOTA5MDkxLCJ5MiI6MC41NzY1NzY1NzY1NzY1NzY2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjc2NjY2NjY2NjY2NjY2NjcsInkiOjAuNDQ0NDQ0NDQ0NDQ0NDQ0NCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9hZGRvbi1zZXR0aW5ncy1ndWlkZS0yMDI2MTAyNy9saXNhbnNsaS11cnVubGVyLTAxLnBuZyIsIm5iIjoiL2ltYWdlcy9wYW5lbC9hZGRvbi1zZXR0aW5ncy1ndWlkZS0yMDI2MTAyNy9saXNhbnNsaS11cnVubGVyLTAxLW5iLnBuZyJ9fQ== */}
+<img src="/images/panel/addon-settings-guide-20261027/lisansli-urunler-01-nb.png" alt="License Announcements" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Lisensmeldinger">Each-linjen er en separat kunngjøringsmelding.Z</Card>
+</CardGroup>
+
+**Lisensmeldinger** Hver linje i tabellen er en separat melding. Skriv innhold til brukeren i meldingsfeltet. **Legg til** Åpner en ny linje; løfteknappen fjerner bare den tilsvarende meldingen.
+
+Du kan for eksempel legge til et varsel eller støtte kunngjøring om lisensbruken. Kontrollere og kontrollere meldinger **Lagre** Trykk på knappen. Legg til linje eller fjern det siste registreringstrinnet erstatter ikke.
+
+## Andre lisensoperasjoner
+
+Denne skjermen redigerer listen over kunngjøringer. For å legge til lisenskontroll i produktet, å forberede API tilkobling og produkt/IP-kartlegging [Produktlisensbekreftelse](#product-license-api) Bruk guiden.
+
+[Automatisk aktivering](/nb/getting-started/licenses) · [Oppdateringer](/nb/guides/updates) · [Installer Zonely](/nb/getting-started/installation)

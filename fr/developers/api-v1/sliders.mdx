@@ -1,0 +1,35 @@
+---
+title: "Carrousels"
+description: "GET /api/v1/sliders"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[Référence de l’API v1](/fr/developers/api-v1)
+
+`GET /api/v1/sliders` · `GET /api/v1/sliders/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/sliders?limit=20&offset=0"
+```
+
+Pour une liste, transmettez next_offset comme offset à la requête suivante. La valeur null indique la dernière page.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/sliders/1"
+```
+
+Assainissez les champs HTML avant de les afficher dans une autre application.
+
+## Champs de réponse
+
+| Champs de réponse | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `name` | `string` / `null` |
+| `content_html` | `string` / `null` |
+| `image_id` | `string` / `null` |
+| `image_type` | `string` / `null` |
+| `created_at` | `string` / `null` |

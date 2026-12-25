@@ -1,0 +1,100 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kaydı kopyala",
+    "version": "1.0",
+    "description": "Kaydı kopyala işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "References_ReferencesCopyController_POST",
+        "summary": "Kaydı kopyala",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "References"
+              ],
+              "default": "References"
+            },
+            "example": "References"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ReferencesCopyController"
+              ],
+              "default": "ReferencesCopyController"
+            },
+            "example": "ReferencesCopyController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "serveradress": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "team": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "image": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Görsel."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=References&container=ReferencesCopyController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --form 'serveradress=ALAN_DEGERI' \\\n  --form 'team=ALAN_DEGERI' \\\n  --form 'image=@DOSYA_YOLU'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

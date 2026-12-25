@@ -1,0 +1,71 @@
+---
+title: "Ödeme yöntemleri"
+description: "Tahsilat, mağaza bağlantısı ve manuel ödeme için kurulum rehberleri."
+icon: "/images/doc-icons/odemeler--genel-bakis.svg"
+---
+
+Ödeme yöntemleri, kullanıcının kredi yüklerken kullanacağı tahsilat seçeneklerini belirler. Shopier OSB ve Tebex Store ise dış mağazanızı bağlayan eklentilerdir.
+
+## Nereden başlamalı?
+
+| Yapılacak işlem | Rehber |
+| --- | --- |
+| Havale bilgilerini göstermek | [Manuel ödeme](/payments/manual-payment) |
+| Kendi mağazanıza bir ödeme sağlayıcısı bağlamak | Aşağıdaki sağlayıcı rehberleri |
+| Shopier mağazasındaki ürünleri bağlamak | [Shopier OSB](/payments/shopier-osb) |
+| Shopier PAT ile ödeme almak | [Shopier PAT](/payments/shopier-pat) |
+| Tebex Checkout hesabını kullanmak | [Tebex Checkout](/payments/tebex-checkout) |
+| Diğer ödeme sağlayıcıları | [Creem](/payments/creem) · [PayNow](/payments/paynow) · [Paddle](/payments/paddle) · [Tebex Store](/payments/tebex-store) |
+
+## Ödeme sağlayıcıları
+
+Ödeme bağlantısı isteğe bağlıdır. Sağlayıcı hesabını kendi adınıza veya mağazanız adına açın. Tahsilat, iade ve kesinti koşullarını sağlayıcınızla yaptığınız sözleşmeden kontrol edin. Yazılım lisansı, ödeme hizmeti veya satış izni sağlamaz.
+
+Ödeme sırasında paylaşılan verileri ve alıcıları [aydınlatma metninde](/guides/pages) açıklayın.
+
+## Ödeme yöntemi ekleyin
+
+Yönetim panelinde **Mağaza → Ödeme Yöntemleri** bölümünü açın. **Ödeme Yöntemi Ekle** ile yeni kayıt hazırlayın; **Başlık** alanına kullanıcıya gösterilecek adı yazın. Altyapıyı seçtikten sonra sağlayıcıya ait alanlar açılır.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-common.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNvbW1vbi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktY29tbW9uLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkJhxZ9sxLFrLCDDlmRlbWUgYWx0eWFwxLFzxLEiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjE1NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjE4ODMxMTY4ODMxMTY4ODMyLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC40NjEwMzg5NjEwMzg5NjEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4xODgzMTE2ODgzMTE2ODgzMiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNTM4OTYxMDM4OTYxMDM5LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC44MTE2ODgzMTE2ODgzMTE3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNTM4OTYxMDM4OTYxMDM5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-common.png" alt="Başlık, Ödeme altyapısı" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Başlık">Kullanıcının ödeme seçeneklerinde göreceği adı yazın.</Card>
+  <Card title="2. Ödeme altyapısı">Bağlamak istediğiniz sağlayıcıyı seçin.</Card>
+</CardGroup>
+
+API bilgilerini aynı mağaza ve ortamdan alın. Başka bir hesabın anahtarını veya test ortamının değerini canlı kayıtla karıştırmayın. E-posta bildirimi ve komisyon seçeneklerini ödeme kaydındaki ihtiyacınıza göre düzenleyin.
+
+## Sağlayıcı rehberleri
+
+<CardGroup cols={2}>
+<Card title="PayTR" icon="/images/doc-icons/odemeler--paytr.png" href="/payments/paytr">Hesap bilgileri ve bildirim ayarları.</Card>
+<Card title="PayTR Havale / EFT" icon="/images/doc-icons/odemeler--paytr-eft.png" href="/payments/paytr-eft">Hesap bilgileri ve bildirim ayarları.</Card>
+<Card title="iyzico" icon="/images/doc-icons/odemeler--iyzico.png" href="/payments/iyzico">Hesap bilgileri ve bildirim ayarları.</Card>
+<Card title="PayPal" icon="/images/doc-icons/odemeler--paypal.png" href="/payments/paypal">Hesap bilgileri ve bildirim ayarları.</Card>
+<Card title="Stripe" icon="/images/doc-icons/odemeler--stripe.png" href="/payments/stripe">Hesap bilgileri ve bildirim ayarları.</Card>
+<Card title="Square" icon="/images/doc-icons/odemeler--square.png" href="/payments/square">Hesap bilgileri ve bildirim ayarları.</Card>
+<Card title="Shopinext" icon="/images/doc-icons/odemeler--shopinext.png" href="/payments/shopinext">Hesap bilgileri ve bildirim ayarları.</Card>
+<Card title="FreeKassa" icon="/images/doc-icons/odemeler--freekassa.png" href="/payments/freekassa">Hesap bilgileri ve bildirim ayarları.</Card>
+<Card title="PayWant" icon="/images/doc-icons/odemeler--paywant.png" href="/payments/paywant">Hesap bilgileri ve bildirim ayarları.</Card>
+<Card title="PayWant Mobile" icon="/images/doc-icons/odemeler--paywant-mobile.png" href="/payments/paywant-mobile">Hesap bilgileri ve bildirim ayarları.</Card>
+<Card title="Mercado Pago" icon="/images/doc-icons/odemeler--mercado-pago.png" href="/payments/mercado-pago">Hesap bilgileri ve bildirim ayarları.</Card>
+<Card title="Paymentwall" icon="/images/doc-icons/odemeler--paymentwall.png" href="/payments/paymentwall">Hesap bilgileri ve bildirim ayarları.</Card>
+<Card title="Cryptomus" icon="/images/doc-icons/odemeler--cryptomus.png" href="/payments/cryptomus">Hesap bilgileri ve bildirim ayarları.</Card>
+<Card title="Mollie" icon="/images/doc-icons/odemeler--mollie.png" href="/payments/mollie">Hesap bilgileri ve bildirim ayarları.</Card>
+<Card title="PayU India" icon="/images/doc-icons/odemeler--payu.png" href="/payments/payu">Hesap bilgileri ve bildirim ayarları.</Card>
+<Card title="Creem" icon="/images/payments/merchant-providers-20261028/creem.png" href="/payments/creem">API, ürün ve ödeme bildirimlerini bağlayın.</Card>
+<Card title="PayNow" icon="/images/payments/paynow.png" href="/payments/paynow">PayNow ile kredi yükleme</Card>
+<Card title="Paddle" icon="/images/payments/merchant-providers-20261028/paddle.png" href="/payments/paddle">Paddle Billing ve ödeme penceresini hazırlayın.</Card>
+<Card title="Tebex Store" icon="/images/doc-icons/odemeler--tebex-store.png" href="/payments/tebex-store">Tebex mağazanızı bağlayın</Card>
+</CardGroup>
+
+## Ödeme sonucunu takip edin
+
+Sağlayıcının bildirim adresini ödeme kaydının **Callback URL** alanından alın. Kullanıcının siteye geri dönmesiyle sağlayıcının ödeme sonucunu bildirmesi farklı adımlardır. İşlem takibini **Mağaza → Ödemeler** bölümünden yapın; ürün teslimini sipariş kaydıyla birlikte inceleyin.
+
+[Ödeme kayıtlarını yönetme](/guides/payment-gateways) · [Siparişler](/guides/orders) · [Kredi paketleri](/guides/products)

@@ -1,0 +1,78 @@
+---
+title: "ZonelyCore"
+description: "Connectez les modules Minecraft, magasin et criminel au site."
+icon: "/images/doc-icons/baglantilar--zonelycore.svg"
+---
+
+ZonelyCore permet au serveur Minecraft d'utiliser les modules de compte, de stockage et de criminel avec Zonely. Ouvrez les modules dans le fichier de configuration dont vous avez besoin.
+
+## Installez le plugin et la dépendance
+
+[ZonelyCore du guide d'installation](https://github.com/zonely-gen-tr/ZonelyCore/blob/main/docs/KURULUM.md) Obtenez le paquet approprié sur votre serveur. **Nouvelles** et **Titulaire de l'IPA** requis installent les versions. Fichiers JAR **plugs/** Créez des fichiers de configuration dans le dossier.
+
+## Connectez-vous à la base de données du site
+
+Zonely panneau **Paramètres → Base de données** ouvrir la partie. Obtenez l'adresse, le port, le nom et les informations d'accès de votre propre base de données. **plug-ins/ZonelyCore/config.yml** disponible dans le fichier **database** Modifier la partie.
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/ZonelyCore/config.yml — base de données"
+database:
+  type: "MySQL"
+  require-mysql: true
+  fail-open: false
+  mysql:
+    hikari: true
+    mariadb: false
+    host: "DATABASE_HOST"
+    port: "3306"
+    name: "DATABASE_NAME"
+    username: "DATABASE_USER"
+    password: "DATABASE_PASSWORD"
+```
+
+</div>
+
+**host**, **name**, **username** et **password** Remplissez les champs avec votre propre connexion. Sélectionnez la préférence de lecteur MySQL ou MariaDB selon la base de données que vous utilisez.
+
+<a id="ceza-sistemi"></a>
+
+## Prépare le module de punition
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/ZonelyCore/config.yml — punitions"
+punishments:
+  enabled: true
+  allow:
+    ban: true
+    mute: true
+    warning: true
+  history:
+    page-size: 10
+  default-reason: "Aucun motif indiqué"
+```
+
+</div>
+
+Panneau **Add-ons → Téléchargé → Configuration pénale → Modifier** De **Système** Sélectionnez le fournisseur. Interdire, sursturma et alerte [Sanctions](/fr/guides/blocked-users) Suivez la section.
+
+## Connectez le serveur de stockage
+
+Panneau de gestion **Magasiner → Serveurs** ouvrir la pièce. Ajouter un nouveau serveur ou modifier l'enregistrement correspondant. **Zone de base** Sélectionnez le lien. La valeur symbolique de ce serveur est dans le réglage du magasin du plugin **jeton web** correspondant. Autres options du module de magasin [Guide du magasin](https://github.com/zonely-gen-tr/ZonelyCore/blob/main/docs/MAGAZA.md) Complété selon.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-core-fr.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1jb3JlLWZyLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tY29yZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBZHJlc3NlIElQIGR1IHNlcnZldXIsIHBvcnQgZCdleHRlbnNpb24sIGpldG9uIiwibG9jYWxlIjoiZnIiLCJsYXlvdXQiOnsid2lkdGgiOjc3MywiaGVpZ2h0Ijo1MTIsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjcyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNjA3NDIxODc1LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNjg5NDUzMTI1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNjA3NDIxODc1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNzEyODkwNjI1LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNzk0OTIxODc1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNzEyODkwNjI1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuODE4MzU5Mzc1LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuOTQ0NjcxNjMwODU5Mzc1LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuODE4MzU5Mzc1LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1jb3JlLnBuZyIsImZyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tY29yZS1mci5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-core-fr.png" alt="Server IP Address, Add-on Port, Token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Adresse IP du serveur">Entrez la contre-efficacité dans la configuration de votre serveur.</Card>
+  <Card title="2. Port additionnel">Entrez la contre-efficacité dans la configuration de votre serveur.</Card>
+  <Card title="3. Jeton">Entrez la contre-efficacité dans la configuration de votre serveur.</Card>
+</CardGroup>
+
+Sélectionnez cet enregistrement comme objectif de livraison du produit. Après le redémarrage du serveur, consultez le lien SQL et les enregistrements de démarrage du module que vous utiliserez.
+
+[Fournisseurs de services criminels](/fr/guides/addons/penalty-configuration) · [Serveurs](/fr/guides/servers) · [Connexions et outils](/fr/integrations/overview)

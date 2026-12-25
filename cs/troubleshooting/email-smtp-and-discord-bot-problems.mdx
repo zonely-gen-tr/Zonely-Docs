@@ -1,0 +1,56 @@
+---
+title: "Email, SMTP a problémy s botem Discord"
+description: "Obtěžování emailové doručování, SMTP, SPF / DKIM a problémy s rolí nebo podporovacím kanálem s připojením Zonely Discord."
+icon: "/images/doc-icons/ui-mail.svg"
+---
+
+Zkontrolujte SMTP nastavení pro ověření účtu a heslo resetovat e-maily. Rozporné role a podpora používají centrální Zonely bot; nemusíte vytvářet samostatný bot nebo zadávat symbol bot.
+
+---
+
+## Nejčastěji kladené problémy a řešení
+
+<AccordionGroup>
+  <Accordion title="Aktivace účtu nebo resetování hesla e-mailů nejsou uživatelům k dispozici">
+    SMTP a problémy s dodáním, které se často objevují v podpůrných žádostech:
+
+    * **1. Port and Encryption (TLS/ SSL) Dispute:**
+      * **Port 587:** Encryption Type **TLS** nebo **STARTTLS** Vybraný.
+      * **Port 465:** Encryption Type **SSL** Vybraný.
+      * Šifrovací protokol s portem je připojen timeout, když se shoduje (`SMTP connect() failed`).
+
+    * **2. Obhajování SPF a DKIM DNS Records:**
+      Přestože e-maily jsou odesílány, SPF registrace vaší domény chybí, pokud přímé příjemce spadají do Spam / Gerek- free box nebo zcela zablokován Gmail / Outlook.
+      * Přidat SPF záznam v TXT zadejte na svůj Cloudflare DNS řízení:
+        ```text title="Příklad SPF TXT Record"
+        v=spf1 include:_spf.mail-provider.example ~all
+        ```
+
+    * **3. Ověření pomocí testovacího e-mailu:**
+      Zonely Management Panel - > **Nastavení → Nastavení emailu** * "Odeslat svůj e-mail" * tlačítko v sekci, ověření, že váš server může přeskočit e-mail na ven.
+  </Accordion>
+
+  <Accordion title="Discord bot je připojen k serveru, ale nedává role nebo nepen podpůrný kanál">
+
+    **Používá se centrální bot Zonely**
+
+    Nevytvořte aplikaci v Portálu pro vývoj diskrečních zařízení pro toto spojení. Nejste požádáni, abyste konfigurovali vlastní symbol robota nebo Gateway Intelents. Zkontrolujte spojení v sekci Discord na vaší palubní desce Zonely.
+
+    **Zkontrolujte účet a připojení k serveru**
+
+    Ujistěte se, že je připojen správný účet a server Discord. Dokončit všechny probíhající výběr nebo ověření úlohy krok, pak zkuste znovu.
+
+    **Zkontrolujte pořadí rolí a oprávnění kanálů**
+
+    Pokud server spravujete, umístěte roli Zonely bot nad role, které musí přiřadit. Zkontrolujte oprávnění k prohlížení kanálů, odesílání zpráv a spravovat požadované podpůrné kanály. Nepovolujte zbytečný přístup správce.
+
+    **Otevřete žádost o podporu, pokud problém pokračuje**
+
+    Poslat zprávu o chybě a příslušný server a podrobnosti kanálu na podporu. Nesdílejte hesla, bot tokeny nebo jiná tajemství.
+  </Accordion>
+
+  <Accordion title="Discord Webhook oznámení nefungují">
+    * **Neplatný Webhook URL:** Kopírování Webhook adresa `https://discord.com/api/webhooks/...` Ujistěte se, že adresa je kompletní a není tam žádný prostor na začátku / konci.
+    * **Povolení kanálu:** Bot nebo na Discord textovém kanálu připojeném Webhook `@everyone` * "Odeslat zprávu" * a * "Potvrďte, že odkaz je otevřen (Embed Links)" * oprávnění.
+  </Accordion>
+</AccordionGroup>

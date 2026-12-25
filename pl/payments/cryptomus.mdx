@@ -1,0 +1,45 @@
+---
+title: "Cryptomus"
+description: "Podłącz UUID kupca i klucz akceptacji płatności."
+icon: "/images/doc-icons/odemeler--cryptomus.png"
+---
+
+<img src="/images/doc-icons/odemeler--cryptomus.png" alt="Cryptomus logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Podłącz Merchant UUID i klucz do akceptacji płatności.
+
+## Przygotuj szczegóły konta
+
+Konto Cryptomus **Biznes → Kupcy** Otwórz subskrypcję z sekcji. Pełna weryfikacja informacji o miejscu i nazwy domeny; **Identyfikator handlowy** i **Płatność API klucz** Pobierz wartości.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-cryptomus-3-pl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItY3J5cHRvbXVzLTMtcGwucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItY3J5cHRvbXVzLTMtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiSUQga3VwY2EsIFBheW1lbnQgQVBJIGtsdWN6IiwibG9jYWxlIjoicGwiLCJsYXlvdXQiOnsid2lkdGgiOjExMTMsImhlaWdodCI6MzIxLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDY1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAyNjA1NTcwNTMwMDk4ODMyLCJ5IjowLjA5MDM0MjY3OTEyNzcyNTg3LCJ4MiI6MC45Njk0NTE5MzE3MTYwODI3LCJ5MiI6MC40NTQ4Mjg2NjA0MzYxMzcwNywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Nzg0MzY2NTc2ODE5NDA3LCJ5IjowLjA5MDM0MjY3OTEyNzcyNTg3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMjYwNTU3MDUzMDA5ODgzMiwieSI6MC41MTA5MDM0MjY3OTEyNzcyLCJ4MiI6MC45Njk0NTE5MzE3MTYwODI3LCJ5MiI6MC44NzUzODk0MDgwOTk2ODg1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3ODQzNjY1NzY4MTk0MDcsInkiOjAuNTEwOTAzNDI2NzkxMjc3MiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLWNyeXB0b211cy0zLnBuZyIsInBsIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLWNyeXB0b211cy0zLXBsLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-cryptomus-3-pl.png" alt="Merchant ID, Payment API key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Identyfikator handlowy">To jest wpisane do UUID, Zonely Kupujący UUID.</Card>
+  <Card title="2. Klucz API płatności">Zonely Payment API jest dla pola Key; przełącznik Payout nie jest używany.</Card>
+</CardGroup>
+
+## Utwórz rekord płatności
+
+Panel zarządzający **Przechowywanie → Metody płatności** otwiera część. **Dodaj metodę płatności** przygotowuje nową rejestrację; **Tytuł** wpisz nazwę, aby pokazać użytkownikowi pole. Z listy infrastrukturalnej **Cryptomus** Wybierz i wypełnij następujące informacje.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Merchant UUID** | Merchant ID / UUID. |
+| **Payment API Key** | Payment API key value of same merchant registration. |
+
+## Zawiadomienie i ustawienia środowiska
+
+Płatność za przyjęcie **Płatność API klucz** Use; Payout API klucz jest dla operacji wysyłania pieniędzy. Rejestracja sklepu. Callback URL jest niezbędna dla własnej rejestracji do ogłoszenia płatności.
+
+Po zalogowaniu się w **Edycja** Reopen z. **Callback URL** Pobierz pełny adres tego poślizgu z przyciskiem kopiowania na linii. Przenieś ten adres, w tym pole powiadomienia w dostawcy, parametry zapytania.
+
+## Śledzenie płatności
+
+Numer transakcji, kwota i status płatności **Przechowuj → Płatności** Podążaj za sekcją. Rejestracja Zonely powinna pokazywać tę samą operację z rejestracją dostawcy. Sprawdź dostawę produktu z zamówienia.
+
+[Dokument kryptomus](https://doc.cryptomus.com/merchant-api/getting-api-keys) · [Rejestry płatności i historia](/pl/guides/payment-gateways) · [Metody płatności](/pl/payments/overview)

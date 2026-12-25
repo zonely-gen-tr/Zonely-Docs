@@ -1,0 +1,49 @@
+---
+title: "Hytale WebServer ve Query"
+description: "Hytale sunucu bilgilerini WebServer üzerinden sorgulanabilir hale getirin."
+icon: "/images/doc-icons/baglantilar--hytale-webserver-query.svg"
+---
+
+WebServer, Hytale içinde web hizmetini açar; Query bu hizmetten sunucu adı, sürüm ve oyuncu bilgilerini sunar. Query için iki eklenti de kurulmalıdır.
+
+## Eklentileri kurun
+
+[Nitrado WebServer](https://github.com/nitrado/hytale-plugin-webserver/releases) ve [Nitrado Query](https://github.com/nitrado/hytale-plugin-query/releases) dosyalarını sunucunuzun **mods/** klasörüne yerleştirin. Başlangıç kayıtlarında iki eklentinin de yüklendiğini inceleyin.
+
+## Web portunu hazırlayın
+
+Varsayılan web portu oyun portunun üç fazlasıdır. Örneğin oyun portu **5520** ise web portu **5523** olur. Özel ayarlar **mods/Nitrado_WebServer/config.json** dosyasındadır.
+
+<div className="zn-developer-code">
+
+```json title="Yalnız aynı makinedeki ters vekile açılan örnek"
+{
+  "BindHost": "127.0.0.1",
+  "BindPort": 5523
+}
+```
+
+</div>
+
+Bu örnek aynı makinedeki ters vekil için yerel dinleme adresi kullanır. Dış erişim düzenini ve TCP portunu kendi hostinginize göre hazırlayın. WebServer TLS kullanır; istemcinin güveneceği sertifikayı veya ters vekili [yönetici rehberine](https://github.com/nitrado/hytale-plugin-webserver/blob/main/docs/admin/admin-guide.md) göre yapılandırın.
+
+## Query isteğini hazırlayın
+
+<div className="zn-developer-code">
+
+```http title="API isteğinin biçimi"
+GET /Nitrado/Query HTTP/1.1
+Accept: application/x.hytale.nitrado.query+json;version=1
+```
+
+</div>
+
+Yol **/Nitrado/Query** biçimindedir. API istemcisinde sürümlenmiş JSON Accept başlığını kullanın. Tarayıcı aynı adreste HTML görünümü gösterebilir.
+
+## Görünecek bilgileri seçin
+
+**permissions.json** içindeki **Groups.ANONYMOUS** listesine temel görünüm için **nitrado.query.web.read.basic** izni eklenebilir. Oyuncu, eklenti ve diğer ayrıntıların ayrı izinleri vardır; yalnız sunacağınız bilgileri açın.
+
+401/403 yanıtında izinleri, 406 yanıtında Accept başlığını, bağlantı hatasında TLS ve TCP erişimini inceleyin.
+
+[Query API](https://github.com/nitrado/hytale-plugin-query#api-endpoints) · [Komut bağlantısı](/integrations/hytale) · [Bağlantılar ve araçlar](/integrations/overview)

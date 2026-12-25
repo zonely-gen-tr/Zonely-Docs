@@ -1,0 +1,51 @@
+---
+title: "Aaio"
+description: "Merchant ID, iki secret ve API key alanlarını hazırlayın."
+icon: "/images/doc-icons/odemeler--aaio.svg"
+---
+
+<img src="/images/doc-icons/odemeler--aaio.svg" alt="Aaio logosu" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Merchant ID, iki secret ve API key alanlarını hazırlayın.
+
+## Sağlayıcı bilgilerini alın
+
+Aaio hesabınızda ilgili mağazanın entegrasyon ayarlarını açın. Merchant ID ile Secret 1, Secret 2 ve API Key bilgilerini aynı mağazadan alın.
+
+
+
+## Zonely kaydını hazırlayın
+
+Yönetim panelinde **Mağaza → Ödeme Yöntemleri** bölümünü açın. **Ödeme Yöntemi Ekle** ile yeni kayıt hazırlayın; **Başlık** alanına kullanıcıya gösterilecek adı yazın. Altyapı listesinden **Aaio** seçin.
+
+| Zonely alanı | Girilecek bilgi |
+| --- | --- |
+| **Mağaza Kimliği** | Merchant ID. |
+| **Gizli Anahtar 1** | Secret 1. |
+| **Gizli Anahtar 2** | Secret 2. |
+| **API Anahtarı** | Mağazanın API Key değeri. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-aaio.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWFhaW8ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWFhaW8tc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTWHEn2F6YSBLaW1sacSfaSwgR2l6bGkgQW5haHRhciAxLCBHaXpsaSBBbmFodGFyIDIsIEFQSSBBbmFodGFyxLEiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjI2MiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjExMDY4NzAyMjkwMDc2MzM2LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC4yNzA5OTIzNjY0MTIyMTM3NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjExMDY4NzAyMjkwMDc2MzM2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4zMTY3OTM4OTMxMjk3NzA5NiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNDc3MDk5MjM2NjQxMjIxNCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjMxNjc5Mzg5MzEyOTc3MDk2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC41MjI5MDA3NjMzNTg3Nzg3LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC42ODMyMDYxMDY4NzAyMjksImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC41MjI5MDA3NjMzNTg3Nzg3LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC43MjkwMDc2MzM1ODc3ODYzLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC44ODkzMTI5NzcwOTkyMzY2LCJjb2xvciI6IiNmYmJmMjQiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNzI5MDA3NjMzNTg3Nzg2MywidGV4dCI6IjQiLCJjb2xvciI6IiNmYmJmMjQiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-aaio.png" alt="Mağaza Kimliği, Gizli Anahtar 1, Gizli Anahtar 2, API Anahtarı" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Mağaza Kimliği">Aynı sağlayıcı hesabındaki Mağaza Kimliği bilgisini girin.</Card>
+  <Card title="2. Gizli Anahtar 1">Aynı sağlayıcı hesabındaki Gizli Anahtar 1 bilgisini girin.</Card>
+  <Card title="3. Gizli Anahtar 2">Aynı sağlayıcı hesabındaki Gizli Anahtar 2 bilgisini girin.</Card>
+  <Card title="4. API Anahtarı">Aynı sağlayıcı hesabındaki API Anahtarı bilgisini girin.</Card>
+</CardGroup>
+
+## Bildirim adresini bağlayın
+
+Kaydı sakladıktan sonra **Düzenle** ile yeniden açın. **Callback URL** satırındaki kopyalama düğmesiyle bu kayda ait tam adresi alın. Sağlayıcıdaki bildirim alanına, sorgu parametreleri dahil, bu adresi aktarın.
+
+Bildirim adresini kaydın Callback URL değeriyle eşleştirin. Secret 1 ve Secret 2 değerlerini ayrı alanlarına aktarın.
+
+## İşlemi takip edin
+
+Ödemeyi **Mağaza → Ödemeler** bölümünden açın. Sağlayıcının işlem numarasını, tutarı ve ödeme durumunu ilgili kayıtla karşılaştırın. Bakiye yüklenmesi ile ürün teslimi ayrı kayıtlardan izlenir.
+
+[Aaio kaynağı](https://wiki.aaio.so/) · [Ödeme kayıtları ve geçmiş](/guides/payment-gateways) · [Ödeme yöntemleri](/payments/overview)

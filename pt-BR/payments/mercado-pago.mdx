@@ -1,0 +1,45 @@
+---
+title: "Mercado Pago"
+description: "Conecte as informações de acesso e notificação do seu aplicativo Mercado Pago."
+icon: "/images/doc-icons/odemeler--mercado-pago.png"
+---
+
+<img src="/images/doc-icons/odemeler--mercado-pago.png" alt="Mercado Pago logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Conecte as informações de acesso e notificação do seu aplicativo Mercado Pago.
+
+## Prepare detalhes da conta
+
+Conta de Desenvolvedores do Mercado Pago **Suas integrações.** Abra seu aplicativo da seção, seu ambiente está na página de Credenciais. **Acesse o Token** Pegue o valor.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-mercado-pago-1-pt-BR.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEtcHQtQlIucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiVG9rZW4gZGUgYWNlc3NvIMOgIHByb2R1w6fDo28iLCJsb2NhbGUiOiJwdC1CUiIsImxheW91dCI6eyJ3aWR0aCI6OTcxLCJoZWlnaHQiOjEwNiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6OTIzLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA1NDU4MjkwNDIyMjQ1MTA4LCJ5IjowLjI2NDE1MDk0MzM5NjIyNjQsIngyIjowLjkzMDk5ODk3MDEzMzg4MjYsInkyIjowLjY0MTUwOTQzMzk2MjI2NDEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQxMjk3NjMxMzA3OTMsInkiOjAuMjY0MTUwOTQzMzk2MjI2NCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLW1lcmNhZG8tcGFnby0xLnBuZyIsInB0LUJSIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLW1lcmNhZG8tcGFnby0xLXB0LUJSLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-mercado-pago-1-pt-BR.png" alt="Production Access token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1o Cliente de Produção.">Copie o valor do sinal de acesso do ambiente de produção.</Card>
+</CardGroup>
+
+## Crie um registro de pagamento
+
+Painel de administração **Loja → Métodos de pagamento** Abra a parte. **Adicionar método de pagamento** Prepare o novo registro com; **Título** Digite o nome para mostrar o usuário para o campo. **Mercado Pago** Selecione e preencha as seguintes informações.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Access Token** | The specific Access Token value of the app. |
+| **Country** | Mercado Pago is the country where your account is connected. |
+| **Webhook Secret** | The key to the signature given in the Webhooks section of the same application. |
+
+## Notificação e configurações de ambiente
+
+Defina o alvo do aviso de pagamento na seção de Webhooks do App, use o valor de Callback URL no registro e informações secretas do Webhook da mesma aplicação, a escolha do país deve corresponder à conta de aplicação e à moeda de coleta.
+
+Depois de se conectar com **Editar** Reopen com **Chamada de volta URL** Obtenha o endereço completo deste deslize com o botão de cópia na linha.
+
+## Rastreamento de pagamento
+
+Número de transação, valor e status de pagamento **Loja → Pagamentos** Siga a seção. Zonely O registro deve mostrar a mesma operação com o registro do provedor.
+
+[Documento do Mercado Pago](https://www.mercadopago.com.br/developers/pt-BR/docs/your-integrations/credentials) · [Registros de pagamento e histórico](/pt-BR/guides/payment-gateways) · [Métodos de pagamento](/pt-BR/payments/overview)

@@ -1,0 +1,169 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Manuel ürün siparişi oluştur",
+    "version": "2026-10-27",
+    "description": "Manuel ürün siparişi oluştur işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://example.com",
+      "description": "Örnek alan adı — kendi Zonely kurulumunuzla değiştirin"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Licenses_LicensesAddController",
+        "summary": "Manuel ürün siparişi oluştur",
+        "description": "Manuel sipariş, seçilen kullanıcı için ürün kaydı oluşturabilir. Ürün kimliğini, tutarı ve seçilen kullanıcının yetkisini mutlaka doğrula.",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Licenses"
+              ],
+              "default": "Licenses"
+            },
+            "example": "Licenses",
+            "description": "Bu işlemin modülü."
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "LicensesAddController"
+              ],
+              "default": "LicensesAddController"
+            },
+            "example": "LicensesAddController",
+            "description": "Modülle birlikte gönderilecek işlem adı."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "İstek alanı.",
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "title": "Manuel ürün siparişi oluştur",
+                "type": "object",
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Siparişin bağlanacağı kullanıcı kimliği"
+                  },
+                  "order_status": {
+                    "type": "string",
+                    "description": "Sipariş durumu"
+                  },
+                  "order_total": {
+                    "type": "string",
+                    "description": "Sipariş toplamı"
+                  },
+                  "items[0][product_id]": {
+                    "type": "string",
+                    "description": "İlk satırdaki ürün kimliği"
+                  },
+                  "items[0][quantity]": {
+                    "type": "string",
+                    "description": "İlk satırdaki adet"
+                  },
+                  "items[0][unit_price]": {
+                    "type": "string",
+                    "description": "İlk satırdaki birim fiyatı"
+                  }
+                },
+                "required": [],
+                "additionalProperties": true,
+                "examples": [
+                  {
+                    "user": "23",
+                    "order_status": "success",
+                    "order_total": "49.90",
+                    "items[0][product_id]": "15",
+                    "items[0][quantity]": "1",
+                    "items[0][unit_price]": "49.90",
+                    "insertLicenses": "OTURUM_FORMUNUN_CSRF_DEGERI"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "İşlem controller'ının yanıtı.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "302": {
+            "description": "Oturum veya güvenlik katmanı yönlendirmesi olabilir."
+          },
+          "401": {
+            "description": "Oturum doğrulaması gerekli olabilir."
+          },
+          "403": {
+            "description": "İstek alanı."
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Licenses&container=LicensesAddController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --form 'user=ALAN_DEGERI' \\\n  --form 'order_status=ALAN_DEGERI' \\\n  --form 'order_total=ALAN_DEGERI' \\\n  --form 'items[0][product_id]=ALAN_DEGERI' \\\n  --form 'items[0][quantity]=ALAN_DEGERI' \\\n  --form 'items[0][unit_price]=ALAN_DEGERI'"
+          }
+        ],
+        "security": [
+          {},
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    }
+  },
+  "x-zonely-evidence": {
+    "verification": "source-form-historical",
+    "historicalDate": "2026-10-16",
+    "sourceCheckedAt": "2026-10-27",
+    "liveExecuted": false,
+    "sources": [
+      {
+        "file": "Files/Src/MVC/Admin/TemplateRuntime/SourcesReadable/Navigations/scripts.php",
+        "line": 289
+      },
+      {
+        "file": "Files/Src/MVC/Admin/TemplateRuntime/SourcesReadable/Navigations/scripts.php",
+        "line": 295
+      },
+      {
+        "file": "Files/Src/MVC/TemplateRuntime/ScriptConfigs/navigations_scripts_page_progress.php",
+        "line": 5
+      }
+    ]
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

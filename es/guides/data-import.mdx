@@ -1,0 +1,114 @@
+---
+title: "Conversión"
+description: "Transfiera sus datos de fuentes soportadas; prepare la conexión de recursos y la dirección de transferencia."
+icon: "/images/doc-icons/rehberler--veri-tasima.svg"
+---
+
+## Antes de migrar un sitio existente
+
+Retrocede tanto la fuente como el destino. Pruebe la importación en una base de datos vacía. Compare cuenta, productos y conteos de pedidos. Compruebe el producto, la categoría y las relaciones de cuenta en un registro de muestra.
+
+Utilice registros de muestras para pruebas y capturas de pantalla. Mantenga las exportaciones de bases de datos y archivos de importación temporales fuera de carpetas públicas.
+
+## Transferencia de tiendas e importación de miembros
+
+Elija un flujo de trabajo por fuente. Para mover cuentas solas, siga la sección de miembros en el paquete. Excluye productos, pedidos, contraseñas y permisos. La transferencia de crédito está apagada por defecto.
+
+Para una transferencia de la tienda, extraiga el archivo en un directorio privado. Siga los comandos de exportación y preparación para su fuente en la guía del paquete. Revise imágenes perdidas, registros saltados y mapas de productos.
+
+`zonely-migration.zip` · `README.txt` · `bundle/manifest.json`
+
+Revisa el destino primero. Este comando reporta resultados sin insertar filas de bases de datos y crea un punto de control local. Repita el cheque después de cambiar los mapas.
+
+`php zonely.php check-site`
+
+Verifique las copias de seguridad y ponga el destino en modo de mantenimiento. Confirme la fuente, el destino y los recuentos antes de ejecutar la importación una vez. Revise el informe y los ajustes de entrega de productos. Planifique reajustes de contraseña para cuentas importadas.
+
+`php zonely.php import-site`
+
+**Ajustes → Convertir** desde la pantalla **datos sobre recursos respaldados** Puede transferirse a Zonely. La conexión de la base de datos o la transferencia de archivos se utiliza de acuerdo con el tipo de fuente. Antes de comenzar, tome los datos de la fuente y la copia de seguridad de la instalación Zonely existente.
+
+## Seleccione la dirección de origen y transferencia
+
+**Tipo de software** Seleccione la fuente soportada de la lista. Llene el host, puerto, usuario, contraseña y nombre de la base de datos en la transferencia de la base de datos. Prepare el archivo que su método elegido en soportes de transferencia de archivos.
+
+El enlace fuente es la información de la antigua instalación que se recibirá por los datos. Compruebe que su fuente correcta es accesible a su elección y conexión.
+
+## Start Transfer
+
+Después de completar la información **Transacción de inicio** Usar el botón. Revisar la notificación de resultados y los registros transferidos. Seleccionar archivos o rellenar el formulario no comienza autoexplosivo.
+
+## Recursos apoyados y pasos detallados
+
+<Accordion title="Software web compatible">
+
+## Enter LeaderOS source
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-01-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMS1lcy5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAxLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlNvZnR3YXJlIGRlIHNvbGRhZHVyYSwgY29uZXhpw7NuIGRlIHNvbGRhZHVyYSIsImxvY2FsZSI6ImVzIiwibGF5b3V0Ijp7IndpZHRoIjoxMTQ4LCJoZWlnaHQiOjc1NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTEwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wODM2MjM2OTMzNzk3OTA5NSwieSI6MC4yNjY1NzgyNDkzMzY4NywieDIiOjAuOTE2Mzc2MzA2NjIwMjA5MSwieTIiOjAuMzI0OTMzNjg3MDAyNjUyNSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MjUwODcxMDgwMTM5MzcyLCJ5IjowLjI2NjU3ODI0OTMzNjg3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNjM1ODg4NTAxNzQyMTYwMywieSI6MC4zODcyNjc5MDQ1MDkyODM4MywieDIiOjAuOTM2NDExMTQ5ODI1Nzg0LCJ5MiI6MC43OTQ0Mjk3MDgyMjI4MTE3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0NTEyMTk1MTIxOTUxMjEsInkiOjAuMzg3MjY3OTA0NTA5MjgzODMsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAxLnBuZyIsImVzIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaS10YXNpbWEtMDEtZXMucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-01-es.png" alt="Welding software, Welding connection" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Software de soldadura">Select LeaderOS o Minexon; la conexión se hace en la base de datos de software antiguo.</Card>
+  <Card title="2. Conexión de soldadura">Enter Host, port, usuario, contraseña y nombre de la base de datos.</Card>
+</CardGroup>
+
+**Tipo de software** en el campo **LeaderOS** Select. Llene el host, puerto, usuario, contraseña y nombre de la base de datos con la información de enlace del software antiguo. Estos son el enlace fuente a los datos a recibir. Compruebe que Host y puerto son accesibles desde este servidor.
+
+Después de verificar la fuente **Transacción de inicio** Usar el botón. Lea el resultado giratorio; no muestra que la transferencia está completa, que está llenada con el formulario solo.
+
+## Enter Minexon source
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-02-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMi1lcy5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAyLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlRyYW5zZmVyZW5jaWEgZGUgbWluYXMiLCJsb2NhbGUiOiJlcyIsImxheW91dCI6eyJ3aWR0aCI6MTE0OCwiaGVpZ2h0Ijo3NTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDgzNjIzNjkzMzc5NzkwOTUsInkiOjAuMjY2NTc4MjQ5MzM2ODcsIngyIjowLjkxNjM3NjMwNjYyMDIwOTEsInkyIjowLjMyNDkzMzY4NzAwMjY1MjUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTI1MDg3MTA4MDEzOTM3MiwieSI6MC4yNjY1NzgyNDkzMzY4NywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaS10YXNpbWEtMDIucG5nIiwiZXMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMi1lcy5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-02-es.png" alt="Minexon transfer" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Transferencia de minasxon">Lleva las mismas áreas de conexión para la base de datos Minexon.</Card>
+</CardGroup>
+
+**Minexon** Las mismas áreas de conexión se utilizan para esta soldadura cuando usted elige. Introduzca la información de la base de datos antigua; compruebe de nuevo el software correcto y la base de datos correcta ha sido seleccionada antes del proceso.
+
+</Accordion>
+
+<Accordion title="Archivos de cuenta soportados y direcciones de transferencia">
+
+## Importar archivo AuthMe
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-03-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMy1lcy5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAzLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkFyY2hpdm8gU1FMaXRlIGRlIEF1dGhNZSwgSW5pY2lvIGRlIHRyYW5zZmVyZW5jaWEgaW50ZXJuYSIsImxvY2FsZSI6ImVzIiwibGF5b3V0Ijp7IndpZHRoIjoxMTQ4LCJoZWlnaHQiOjU5MCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTEwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wODM2MjM2OTMzNzk3OTA5NSwieSI6MC41ODMwNTA4NDc0NTc2MjcxLCJ4MiI6MC45MTYzNzYzMDY2MjAyMDkxLCJ5MiI6MC42NTc2MjcxMTg2NDQwNjc4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkyNTA4NzEwODAxMzkzNzIsInkiOjAuNTgzMDUwODQ3NDU3NjI3MSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuODA1NzQ5MTI4OTE5ODYwNiwieSI6MC43ODgxMzU1OTMyMjAzMzksIngyIjowLjkzNjQxMTE0OTgyNTc4NCwieTIiOjAuODUyNTQyMzcyODgxMzU1OCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDUxMjE5NTEyMTk1MTIxLCJ5IjowLjc4ODEzNTU5MzIyMDMzOSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaS10YXNpbWEtMDMucG5nIiwiZXMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMy1lcy5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-03-es.png" alt="AuthMe SQLite file, In-house transfer start" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Archivo SQLite de AuthMe">Select archivo AuthMe .db disponible; los dominios MySQL están cerca en este modo.</Card>
+  <Card title="2. Inicio de transferencia interna">Transfer en con selección de archivos es pasos separados.</Card>
+</CardGroup>
+
+**AuthMe .db (Import)** Abra la opción. MySQL áreas están cerradas y aparecerá la selección de archivos. Seleccione el archivo SQLite AuthMe disponible; extensiones soportadas **.db, .sqlite, .sqlite3** y **.db3** está en forma. No instale la copia de seguridad de texto SQL en este campo.
+
+**Seleccione el archivo** prepara sólo el archivo. Transfer **Transacción de inicio** Comience con el botón y compruebe la notificación del resultado.
+
+## Exportar archivo AuthMe
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-04-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wNC1lcy5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTA0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkNyZWFyIEF1dGhNZSAuZGIsIGdlbmVyYWNpw7NuIGRlIGFyY2hpdm9zIiwibG9jYWxlIjoiZXMiLCJsYXlvdXQiOnsid2lkdGgiOjEwOTgsImhlaWdodCI6NDIzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA4NzQzMTY5Mzk4OTA3MTA0LCJ5IjowLjQ3NTE3NzMwNDk2NDUzOSwieDIiOjAuOTEyNTY4MzA2MDEwOTI5LCJ5MiI6MC41NzkxOTYyMTc0OTQwODk4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkyMTY3NTc3NDEzNDc5MDUsInkiOjAuNDc1MTc3MzA0OTY0NTM5LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC43OTY5MDM0NjA4Mzc4ODcxLCJ5IjowLjcwNDQ5MTcyNTc2ODMyMTUsIngyIjowLjkzMzUxNTQ4MjY5NTgxMDUsInkyIjowLjc5NDMyNjI0MTEzNDc1MTgsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQyNjIyOTUwODE5NjcyMiwieSI6MC43MDQ0OTE3MjU3NjgzMjE1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wNC5wbmciLCJlcyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTA0LWVzLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-04-es.png" alt="Create AuthMe .db, File generation" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Crear AuthMe .db">Seleccione la dirección de generación de archivos para AuthMe desde Zonely.</Card>
+  <Card title="2. Generación de archivos">El área de descarga se abre cuando el proceso es exitoso.</Card>
+</CardGroup>
+
+**Crear AuthMe .db (Exportar)** Abra y abra la opción **Transacción de inicio** Presione el botón. Obtenga el archivo desde el área de descarga de resultado en uno exitoso; compruebe la información de registro de transmisión.
+
+Coloque el archivo generado en la ubicación correspondiente en su instalación AuthMe. Para la conexión y asignación de dominio [AuthMe](/es/integrations/authme)for backup [Base de datos](/es/guides/database#yedekleme-ve-geri-yukleme) Utiliza la guía.
+
+</Accordion>

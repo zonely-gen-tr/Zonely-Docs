@@ -1,0 +1,126 @@
+---
+title: "Coinbase"
+description: "与Coinbase Commerce的加密货币支付:API密钥,webhook URL和共享秘密安装步骤."
+icon: "/images/doc-icons/odemeler--coinbase.png"
+---
+
+<img src="/images/doc-icons/odemeler--coinbase.png" alt="Coinbase logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+库因克基支付方法, **库因克贸易** 它利用它的基础设施,可以让您装入受欢迎的密码硬币,如比特币、伊特鲁姆币、利特克币和克特克币等。 USDT 网站里有
+
+库因克基付款登记 **密钥** 财务报告和已审计财务报表 **网络密钥** 这些地区属于商业联系。 CDP 使用不同形式的 API 和认证。
+
+## 登记区
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **密钥** | API 库因克林商业小组生成的密钥(`Settings → Security`). |
+| **Webhook Key** | Shared secret key used to verify notification signatures (`Webhook Shared Secret`). |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-coinbase-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNvaW5iYXNlLXpoLUNOLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jb2luYmFzZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLpmpDol4/lr4bpkqUsIFdlYmhvb2sg5a+G6ZKlIiwibG9jYWxlIjoiemgtQ04iLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjoxNTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4xODgzMTE2ODgzMTE2ODgzMiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNDYxMDM4OTYxMDM4OTYxLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMTg4MzExNjg4MzExNjg4MzIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjUzODk2MTAzODk2MTAzOSwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuODExNjg4MzExNjg4MzExNywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjUzODk2MTAzODk2MTAzOSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jb2luYmFzZS5wbmciLCJ6aC1DTiI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktY29pbmJhc2UtemgtQ04ucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-coinbase-zh-CN.png" alt="Hidden Key, Webhook Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 隐藏钥匙">输入 API 键,您在 Coinbase 商业面板上创建的。</Card>
+  <Card title="2. 网路密钥">输入 Coinbase 通知时收到的共享密钥 。</Card>
+</CardGroup>
+
+## 1. 创建 API 密钥 (Gizli 密钥)
+
+登录到 Coinbase 商务面板并创建您的 API 键 :
+
+1. 从左菜单或上菜单 **设置** 转到页面。
+2. 上页 **新闻** 点击标签 。
+3. **API 密钥** 位于卡片右侧 **新设 API 键** 点击按钮。
+4. 将生成的 API 密钥保存在安全位置，并在 Zonely 管理面板中填写对应的密钥。
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-01-create-api-key-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAxLWNyZWF0ZS1hcGkta2V5LXpoLUNOLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMS1jcmVhdGUtYXBpLWtleS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLmlrDorr4gQVBJIOWvhumSpSgg5Yib5bu65pawIEFQSSDplK4pIiwibG9jYWxlIjoiemgtQ04iLCJsYXlvdXQiOnsid2lkdGgiOjIzNTIsImhlaWdodCI6NTQ1LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyMzA0LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjgxNDYyNTg1MDM0MDEzNiwieSI6MC42NTUwNDU4NzE1NTk2MzMsIngyIjowLjkyOTg0NjkzODc3NTUxMDIsInkyIjowLjc3NjE0Njc4ODk5MDgyNTcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTM0MDk4NjM5NDU1NzgyMywieSI6MC42NTUwNDU4NzE1NTk2MzMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDEtY3JlYXRlLWFwaS1rZXkucG5nIiwiemgtQ04iOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAxLWNyZWF0ZS1hcGkta2V5LXpoLUNOLnBuZyJ9fQ== */}
+<img src="/images/panel/coinbase-20261028/coinbase-01-create-api-key-zh-CN.png" alt="New API Key (Create New API Key)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 新的 API 密钥">单击按钮生成新商务 API 键。</Card>
+</CardGroup>
+
+## ^ 2. 添加 Webhook 端点
+
+网络浏览端点应该被定义,以便立即访问您的网站:
+
+1. **设置** 菜单下 **新闻** 点击标签 。
+2. 页底 **网络用户** 位于该区 **添加一个终点** 点击按钮。
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-02-add-endpoint-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAyLWFkZC1lbmRwb2ludC16aC1DTi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDItYWRkLWVuZHBvaW50LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Iua3u+WKoOS4gOS4que7iOeCuSgg5re75Yqg57uI54K5KSIsImxvY2FsZSI6InpoLUNOIiwibGF5b3V0Ijp7IndpZHRoIjoyMzUyLCJoZWlnaHQiOjExNDMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjIzMDQsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuNzkyNTE3MDA2ODAyNzIxMSwieSI6MC43ODU2NTE3OTM1MjU4MDkzLCJ4MiI6MC45MzI4MjMxMjkyNTE3MDA2LCJ5MiI6MC44NDQyNjk0NjYzMTY3MTA0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkzNzA3NDgyOTkzMTk3MjgsInkiOjAuNzg1NjUxNzkzNTI1ODA5MywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMi1hZGQtZW5kcG9pbnQucG5nIiwiemgtQ04iOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAyLWFkZC1lbmRwb2ludC16aC1DTi5wbmcifX0= */}
+<img src="/images/panel/coinbase-20261028/coinbase-02-add-endpoint-zh-CN.png" alt="Add an endpoint (Add Endpoint)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 增加一个终点">点击打开新通知地址插入窗口。</Card>
+</CardGroup>
+
+## 3. 网页浏览通知地址定义
+
+关闭 **新建 Webhook 订阅** 模式窗口 :
+
+1. 在通知中输入您的网站库因克基支付路径 URL 字段 :
+   ```txt
+   https://siteniz.com/process/coinbase
+   ```
+2. **保存** 点击按钮确认地址 。
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-03-webhook-url-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAzLXdlYmhvb2stdXJsLXpoLUNOLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMy13ZWJob29rLXVybC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLnvZHnu5zlkbzlhYvpgJrnn6XlnLDlnYAoIEUpaHR0cHM6Ly9zaXRlbml6LmNvbS9wcm9jZXNzL2NvaW5iYXNlKSzkv53lrZgo5L+d5a2YKSIsImxvY2FsZSI6InpoLUNOIiwibGF5b3V0Ijp7IndpZHRoIjoxMTQ4LCJoZWlnaHQiOjQzMCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTEwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNjAxMDQ1Mjk2MTY3MjQ3NCwieSI6MC40NTM0ODgzNzIwOTMwMjMyMywieDIiOjAuOTQyNTA4NzEwODAxMzkzOCwieTIiOjAuNjE4NjA0NjUxMTYyNzkwNywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTEyMTk1MTIxOTUxMjE5LCJ5IjowLjQ1MzQ4ODM3MjA5MzAyMzIzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNjAxMDQ1Mjk2MTY3MjQ3NCwieSI6MC42ODgzNzIwOTMwMjMyNTU5LCJ4MiI6MC45NDI1MDg3MTA4MDEzOTM4LCJ5MiI6MC44NTM0ODgzNzIwOTMwMjMzLCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1MTIxOTUxMjE5NTEyMTksInkiOjAuNjg4MzcyMDkzMDIzMjU1OSwidGV4dCI6IjIiLCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMy13ZWJob29rLXVybC5wbmciLCJ6aC1DTiI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDMtd2ViaG9vay11cmwtemgtQ04ucG5nIn19 */}
+<img src="/images/panel/coinbase-20261028/coinbase-03-webhook-url-zh-CN.png" alt="Webhook Notification Address (https://siteniz.com/process/coinbase), Save (Save)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 通知地址">`https://siteniz.com/process/coinbase` 输入路线。</Card>
+  <Card title="2. 保存( I)">点击以完成 Webhook 注册 。</Card>
+</CardGroup>
+
+## 4. 接收 Webhook 隐藏密钥( 共享密钥)
+
+1. 成功添加后,Webhook端点出现在列表中。
+2. 韦布克订阅卡的右上角 **显示共享机密** 点击按钮。
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-04-show-shared-secret-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA0LXNob3ctc2hhcmVkLXNlY3JldC16aC1DTi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDQtc2hvdy1zaGFyZWQtc2VjcmV0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuaYvuekuuWFseS6q+WvhumSpSgg5pi+56S65bey5LuY55qE6ZqQ6JeP5a+G6ZKlKSIsImxvY2FsZSI6InpoLUNOIiwibGF5b3V0Ijp7IndpZHRoIjoyMjI4LCJoZWlnaHQiOjM2MCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjE4MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC42MzQ2NDk5MTAyMzMzOTMyLCJ5IjowLjE5NDQ0NDQ0NDQ0NDQ0NDQ1LCJ4MiI6MC44MTA1OTI0NTk2MDUwMjY5LCJ5MiI6MC4zOTE2NjY2NjY2NjY2NjY2NiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44MTUwODA3ODk5NDYxNDAxLCJ5IjowLjE5NDQ0NDQ0NDQ0NDQ0NDQ1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA0LXNob3ctc2hhcmVkLXNlY3JldC5wbmciLCJ6aC1DTiI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDQtc2hvdy1zaGFyZWQtc2VjcmV0LXpoLUNOLnBuZyJ9fQ== */}
+<img src="/images/panel/coinbase-20261028/coinbase-04-show-shared-secret-zh-CN.png" alt="Show shared secret (Show The Hidden Key That Be Paid)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 显示共享机密">点击可查看隐藏的 Webhook 签名密钥 。</Card>
+</CardGroup>
+
+3. 关闭 **Webhook 共享机密** 单击窗口中隐藏密钥旁边的复制按钮。
+4. 复制到您的 Zonely 管理面板 **网络密钥** 贴入地取并省取出还法.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-05-copy-shared-secret-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA1LWNvcHktc2hhcmVkLXNlY3JldC16aC1DTi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDUtY29weS1zaGFyZWQtc2VjcmV0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuWkjeWItigg5YWx5Lqr5a+G6ZKlKSIsImxvY2FsZSI6InpoLUNOIiwibGF5b3V0Ijp7IndpZHRoIjoxMTQyLCJoZWlnaHQiOjQ0OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTA5NCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC44ODcwNDAyODAyMTAxNTc2LCJ5IjowLjQ2MjA1MzU3MTQyODU3MTQ1LCJ4MiI6MC45NDkyMTE5MDg5MzE2OTg4LCJ5MiI6MC42MjA1MzU3MTQyODU3MTQzLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1Nzk2ODQ3NjM1NzI2OCwieSI6MC40NjIwNTM1NzE0Mjg1NzE0NSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wNS1jb3B5LXNoYXJlZC1zZWNyZXQucG5nIiwiemgtQ04iOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA1LWNvcHktc2hhcmVkLXNlY3JldC16aC1DTi5wbmcifX0= */}
+<img src="/images/panel/coinbase-20261028/coinbase-05-copy-shared-secret-zh-CN.png" alt="Copy (Shared Secret Key)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 复制本">点击可将共享密钥复制到剪贴板 。</Card>
+</CardGroup>
+
+## 贸易与商业差异
+
+Coinbase作为与Business的单独合并经营贸易服务. CDP API 密钥 ID 不将链接转换为粘贴 JWT 键或商业网络wook 订阅 ID 区域。 API 您的账户使用,您需要在同一网站的支付链接上拥有相同的产品。
+
+[Coinbase的商业 – 商业迁移描述](https://help.coinbase.com/zh-CN/transitioning-from-coinbase-commerce-to-coinbase-business)告诉当前关于账户和交易历史的步骤。
+
+## 交易历史
+
+以往交易 **储存 – 付款** 请检查该部分的交易编号、 金额和状态。 匹配提供者一侧的交易记录, 并使用相同的号码 。
+
+[付款记录和历史](/zh-CN/guides/payment-gateways) · [付款方法](/zh-CN/payments/overview)

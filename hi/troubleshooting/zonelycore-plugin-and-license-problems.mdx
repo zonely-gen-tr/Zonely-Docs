@@ -1,0 +1,33 @@
+---
+title: "ZonelyCore: सेटअप और कनेक्शन की समस्याएँ"
+description: "ZonelyCore Minecraft सर्वर के खाते, स्टोर और अन्य सक्रिय मॉड्यूल आपके Zonely वेब पैनल से जोड़ता है।"
+icon: "/images/doc-icons/ui-puzzle.svg"
+---
+
+ZonelyCore Minecraft सर्वर के खाते, स्टोर और अन्य सक्रिय मॉड्यूल आपके Zonely वेब पैनल से जोड़ता है।
+
+---
+
+## अक्सर पूछे जाने वाले प्रश्न और समाधान
+
+<AccordionGroup>
+  <Accordion title="जोनलीकोर बंजीकोर्ड या वेग्य प्रॉक्सी सर्वर काम नहीं कर रहा है">
+
+ZonelyCore JAR को Spigot/Paper गेम सर्वर के `plugins/` फ़ोल्डर में रखें, BungeeCord या Velocity प्रॉक्सी पर नहीं। गेम सर्वर फिर से शुरू करें और स्टार्टअप लॉग देखें।
+
+  </Accordion>
+
+  <Accordion title="ZonelyCore पैनल के डेटाबेस से नहीं जुड़ रहा">
+
+`plugins/ZonelyCore/config.yml` में `database.mysql` की जानकारी और डेटाबेस तक पहुँच जाँचें। स्टोर के लिए `web-token` उस गेम सर्वर के लिए पैनल में बने टोकन से मेल खाना चाहिए। सामान्य सेटअप के लिए `web-token` आवश्यक नहीं है।
+
+  </Accordion>
+
+  <Accordion title="गेम के मेनू नहीं खुल रहे">
+
+स्टोर के लिए `/store`, प्रोफ़ाइल के लिए `/webprofile` और प्रबंधन सहायता के लिए `/zc` चलाएँ। ProtocolLib और PlaceholderAPI इंस्टॉल करें और `config.yml` में ज़रूरी मॉड्यूल चालू करें। सर्वर फिर से शुरू करके कंसोल में लोडिंग की त्रुटियाँ जाँचें।
+
+  </Accordion>
+</AccordionGroup>
+
+[ZonelyCore · SpigotMC](https://www.spigotmc.org/resources/core-zonely-eklentisi-web-paneli-ma%C4%9Faza-hesap-g%C3%BCvenli%C4%9Fi-ve-turnuva-sistemleri.129652/)

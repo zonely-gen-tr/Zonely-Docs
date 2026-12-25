@@ -1,0 +1,31 @@
+---
+title: "Bedrock, Floodgate och mobila spelare problem"
+description: "Spelarna i Bedrock (mobile/consol) kan inte registrera sig på webbplatsen, flodgate användarnamnet regex inställningar och UUID matchning."
+icon: "/images/doc-icons/ui-smartphone.svg"
+---
+
+På grund av sina deserMC och Floodgate plugins, Minecraft Java kan ansluta till din server med mobila (Bedrock) spelare. Men om webbplatsen användarnamn filtrerar inte accepterar speciella tecken på mobila spelare, det finns inga registreringsfel.
+
+---
+
+## De flesta vanliga problem och lösningar
+
+<AccordionGroup>
+  <Accordion title="Bedrock spelare får ett ogiltigt användarnamn fel och kan inte registrera sig">
+    En frekvent oförenlighet i supportförfrågningar.
+
+    * **Rot orsak:** Floodgate lägger automatiskt till ett prefix till användarnamn för att skilja Bedrock-spelare från Java-spelare (standardprefixet är en punkt: `.PlayerName`, eller en underscore: `_PlayerName`). Om standard Zonely-registreringsfiltret tillåter endast bokstäver och siffror (`[a-zA-Z0-9]`), den ledande punkten eller underscore orsakar formuläret för att visa *"Användarnamn innehåller ogiltiga tecken"*.
+    * **Lösning:**
+      1. Zonely Management Panel -> **Inställningar → Registreringsinställningar** Gå till fliken.
+      2. **Användarnamn Regex (utlämnat uttryck)** Uppdatera regeln med följande uttalande:
+         ```regex title="Rekommenderad Bedrock-kompatibel Regex"
+         ^\.?[a-zA-Z0-9_]{3,16}$
+         ```
+      3. Denna regel; en valfri plats i början av användarnamnet (`.`), sedan 3 till 16 tecken långa bokstäver, siffror och bottenlinjen (`_`) Låter dig hittas.
+  </Accordion>
+
+  <Accordion title="Bedrock-spelaren levererar inte till spelet när det kommer från butiken">
+    * **Floodgate UUID Separation:** Floodgate skapar ett speciellt UUID-format för att inte strida mot Java-spelare i Bedrock.
+    * **Lösning:** Som en variabel för spelarnamn när du använder WebSender eller ZonelyCore i butikskommandoleverans `%player%` Använd parameter. Din Server `Floodgate-Spigot.jar` Se till att pluginet är aktuellt och krets.
+  </Accordion>
+</AccordionGroup>

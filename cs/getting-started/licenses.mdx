@@ -1,0 +1,29 @@
+---
+title: "Doména a licence Zonely"
+icon: "/images/doc-icons/baslangic--lisans-islemleri.svg"
+---
+
+Bezplatná licence je vázána na doménu. Při nové instalaci se použije stejná licence. Pozastavená ani zrušená licence se neobnoví.
+
+Web i databáze běží na vašem serveru. Zonely ověřuje licenci centrálně. Volitelný bot pro Discord a Zonely AI jsou také centrální služby.
+
+[Discord](/cs/guides/discord-bot) · [Zonely AI](/cs/guides/zonely-ai) · [LICENSE.md](https://github.com/zonely-gen-tr/Zonely/blob/main/LICENSE.md)
+
+## Jak ověření funguje
+
+Pro aktivaci licence Zonely ukládá doménu, IP serveru, systém, architekturu a verze PHP a softwaru. Web uloží podepsanou licenci do soukromého adresáře na serveru. Zonely také zaznamená čas prvního a posledního připojení.
+
+Místo kontroluje podpis lokálně. Obvykle uchová aktivní stav po dobu 15 minut. První požadavek po tomto intervalu spustí další kontrolu.
+
+Během dočasného výpadku může být poslední podepsaný status použit až do jeho vypršení, maximálně 24 hodin od posledního ověření. Počáteční instalace vyžaduje připojení.
+
+## Další krok zůstane vypnut.
+
+- Ověřte, že doména směřuje na správný server a instalace se otevře přes HTTPS bez přesměrování.
+- Při přesunu domén nejprve ověřte licenci na novou adresu. Kopírování souborů stránek nemění licencovanou doménu.
+
+Licence na produkty prodávané ve Vašem obchodě jsou spravovány samostatně.
+
+**Související pokyny**
+
+[Instalace Zonely](/cs/getting-started/installation) · [Licencované produkty](/cs/guides/licensed-products) · [Nastavení prvního místa](/cs/getting-started/initial-site-setup)

@@ -1,0 +1,119 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kayıt güncelle",
+    "version": "1.0",
+    "description": "Kayıt güncelle işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Currencies_CurrenciesEditController_POST",
+        "summary": "Kayıt güncelle",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Currencies"
+              ],
+              "default": "Currencies"
+            },
+            "example": "Currencies"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "CurrenciesEditController"
+              ],
+              "default": "CurrenciesEditController"
+            },
+            "example": "CurrenciesEditController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Kayıt kimliği."
+                  },
+                  "code": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "label": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "symbol": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "rate": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "prefix": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "suffix": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "auto_update": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Currencies&container=CurrenciesEditController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --form 'id=ALAN_DEGERI' \\\n  --form 'code=ALAN_DEGERI' \\\n  --form 'label=ALAN_DEGERI' \\\n  --form 'symbol=ALAN_DEGERI' \\\n  --form 'rate=ALAN_DEGERI' \\\n  --form 'prefix=ALAN_DEGERI' \\\n  --form 'suffix=ALAN_DEGERI' \\\n  --form 'auto_update=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

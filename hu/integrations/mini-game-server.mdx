@@ -1,0 +1,65 @@
+---
+title: "Mini játék szerver"
+description: "Csatlakoztassa a játék folyamat a menedzsment panel JSON."
+icon: "/images/doc-icons/baglantilar--mini-oyun-sunucusu.svg"
+---
+
+## Szobacsatlakozás és szerver ügynök
+
+Először csatlakoztassa az átjárót, így a böngésző játékosai osztozhatnak egy szobán. Az alábbi szerver ügynök egy játék folyamat kezelésére szolgál a saját gépén.
+
+**Kapcsolódó útmutatók**
+
+[Minigame Studio](/hu/guides/minigame-studio)
+
+Mini játék szerver eszköz összeköti a játék folyamatát a saját gép Zonely Minigame Gateway. Csatlakozás állapota panel, folyamat kimeneti és rendszer mérések lehet ellenőrizni.
+
+## Készítsd elő a kapcsolat rekordot
+
+**Kezelés → Mini játékok** Szerver kapcsolat létrehozása a megfelelő játékhoz a részben. JSON A panel által készített adatok a webhely és a szerver egyedi azonosítóit tartalmazzák.
+
+## Indítsd a szerszámot
+
+[Hivatalos csomag](https://github.com/zonely-gen-tr/zonely-minigame-server) A fájlok letöltése és tárolása ugyanabban a mappában. **Node.js 20 vagy több** szükséges. Futtassa a kilövőt a rendszer:
+
+<Tabs>
+<Tab title="Windows">
+<div className="zn-developer-code">
+
+```bat title="Windows" icon="/images/doc-icons/ui-monitor.svg"
+Zonely-Minigame-Server.bat
+```
+
+</div>
+</Tab>
+<Tab title="Linux">
+<div className="zn-developer-code">
+
+```bash title="Linux" icon="/images/doc-icons/ui-terminal.svg" lines
+chmod +x zonely-minigame-server.sh
+./zonely-minigame-server.sh
+```
+
+</div>
+</Tab>
+</Tabs>
+
+Az első alakzat **config.json** A teljes JSON A panelről eljutsz az aktához.
+
+## Válassza ki a játék folyamatát
+
+| Terület | Function |
+| --- | --- |
+| process.command | Application to start the game process. |
+| process.args | Start parameters. |
+| process.cwd | Work folder of the process. |
+| process.env | Timely to be given environment values. |
+| auto_start | Automatic start when the connection is installed. |
+
+A folyamat területeinek a saját alkalmazásodnak megfelelően történő kitöltése és az eszköz újraindítása. **connection_key** és védje meg a többi csatlakozóazonosítót a gyártott panel formájában.
+
+## Watch from the panel
+
+A kapcsolat állapotának és a log kimenetének megnyitása. Ellenőrizze a folyamat parancsát, paramétereit és a munkamappát, ha a jármű csatlakozik, és a játék nem indul el.
+
+[Mini játék kezelése](/hu/guides/minigame-studio) · [Kapcsolatok és eszközök](/hu/integrations/overview)

@@ -1,0 +1,99 @@
+---
+title: "веб-хулиган"
+description: "Подготовьте ссылку уведомления, запускающую событие и содержание сообщения в три этапа."
+icon: "/images/doc-icons/rehberler--webhooklar.svg"
+---
+
+**веб-хулиган** открывает экран. Можно подготовить уведомление о таких событиях, как покупка, загрузка кредита или запрос поддержки. Можно установить целевую ссылку, событие и сообщение, которое будет отправлено при каждой регистрации.
+
+## Найти информацию
+
+**Добавить Webhook** открывает новый экран уведомлений. Найдите регистрацию из области поиска; отредактируйте ее из меню процесса на строке. Проверьте тип события в списке и регистрационную информацию вместе.
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/webhooklar-02-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy93ZWJob29rbGFyLTAyLXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvd2ViaG9va2xhci0wMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJXZWJob29rIEFkZCwg0J/QvtC40YHQuiDQutCw0L3QsNC70L7Qsiwg0JfQsNGA0LXQs9C40YHRgtGA0LjRgNC+0LLQsNC90L3Ri9C1INC60LDQvdCw0LvRiyIsImxvY2FsZSI6InJ1IiwibGF5b3V0Ijp7IndpZHRoIjoxNDY0LCJoZWlnaHQiOjUxNiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTQxNiwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC44NDI4OTYxNzQ4NjMzODgsInkiOjAuMDg3MjA5MzAyMzI1NTgxNCwieDIiOjAuOTMxMDEwOTI4OTYxNzQ4NiwieTIiOjAuMTYwODUyNzEzMTc4Mjk0NTgsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTM3ODQxNTMwMDU0NjQ0OCwieSI6MC4wODcyMDkzMDIzMjU1ODE0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC45NDE5Mzk4OTA3MTAzODI1LCJ5IjowLjA4MzMzMzMzMzMzMzMzMzMzLCJ4MiI6MC45NTIxODU3OTIzNDk3MjY4LCJ5MiI6MC4xNjQ3Mjg2ODIxNzA1NDI2MiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTkwMTYzOTM0NDI2MjI5LCJ5IjowLjA4MzMzMzMzMzMzMzMzMzMzLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMjgwMDU0NjQ0ODA4NzQzMTcsInkiOjAuMzI1NTgxMzk1MzQ4ODM3MjMsIngyIjowLjk3MTk5NDUzNTUxOTEyNTcsInkyIjowLjQ3NDgwNjIwMTU1MDM4NzYsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc4ODI1MTM2NjEyMDIxOSwieSI6MC4zMjU1ODEzOTUzNDg4MzcyMywidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvd2ViaG9va2xhci0wMi5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvdG9vbHMtaW50ZWdyYXRpb25zLWd1aWRlLTIwMjYxMDI3L3dlYmhvb2tsYXItMDItcnUucG5nIn19 */}
+<img src="/images/panel/tools-integrations-guide-20261027/webhooklar-02-ru.png" alt="Webhook Add, Channel Search, Registered Channels" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Добавить Webhook">O Откройте ящик, чтобы идентифицировать новый Discord или внешний канал webhook.</Card>
+  <Card title="2. Поисковый канал">Быстрый фильтр между определенными записями веб-хок.</Card>
+  <Card title="3. Зарегистрированные каналы">Активное имя бота, подключенная платформа, тип события триггера и дата создания.</Card>
+</CardGroup>
+
+## Введите информацию о ссылке
+
+**Ссылка** шаг **Имя латиницей**, **Аватар URL**, **Имя** и **URL** готовят поля.Появляется название бота postcide; используйте рекламное пространство, чтобы различить соединение на панели.
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/webhooklar-01-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy93ZWJob29rbGFyLTAxLXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvd2ViaG9va2xhci0wMS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQmNC80Y8sINGA0LXQutC70LDQvNCwLCBVUkwiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6Njk5LCJoZWlnaHQiOjI5OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjUxLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA2MTUxNjQ1MjA3NDM5MTk5LCJ5IjowLjQzOTU5NzMxNTQzNjI0MTYsIngyIjowLjQ5MTk1Mjc4OTY5OTU3MDgsInkyIjowLjU4MDUzNjkxMjc1MTY3NzgsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNTA2MjU4OTQxMzQ0Nzc4MiwieSI6MC40Mzk1OTczMTU0MzYyNDE2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNjE1MTY0NTIwNzQzOTE5OSwieSI6MC43MTQ3NjUxMDA2NzExNDEsIngyIjowLjQ5MTk1Mjc4OTY5OTU3MDgsInkyIjowLjg1NTcwNDY5Nzk4NjU3NzIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNTA2MjU4OTQxMzQ0Nzc4MiwieSI6MC43MTQ3NjUxMDA2NzExNDEsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjUwOTEyMDE3MTY3MzgxOTcsInkiOjAuNzE0NzY1MTAwNjcxMTQxLCJ4MiI6MC45Mzk1NTY1MDkyOTg5OTg2LCJ5MiI6MC44NTU3MDQ2OTc5ODY1NzcyLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1Mzg2MjY2MDk0NDIwNiwieSI6MC43MTQ3NjUxMDA2NzExNDEsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvdG9vbHMtaW50ZWdyYXRpb25zLWd1aWRlLTIwMjYxMDI3L3dlYmhvb2tsYXItMDEucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy93ZWJob29rbGFyLTAxLXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/tools-integrations-guide-20261027/webhooklar-01-ru.png" alt="Bot Name, Ad, URL" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Имя бота.">Type имя, которое появится в уведомлении.</Card>
+  <Card title="2. Имя.">S Напишите имя, которое будет отличать эту ссылку на панели.</Card>
+  <Card title="3. URL">Введите свое собственное соединение с веб-хук для отправки уведомлений.</Card>
+</CardGroup>
+
+Если вы отправите уведомление в Discord, возьмите ссылку веб-хука целевого текстового канала из настроек интеграции на Discord. **URL** Вставьте свое собственное соединение в поле. Если вы используете аватар, введите визуальную ссылку в связанном поле; следуйте описанию переменной рядом с полем для аватара пользователя.
+
+## Выберите событие, чтобы начать уведомление
+
+**Тип события** открывает этап.Выберите группу, связанную с категориями, и выберите, какое действие уведомления будет отправлено.
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/webhooklar-03-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy93ZWJob29rbGFyLTAzLXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvd2ViaG9va2xhci0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQqNCw0LMg0YHQvtC10LTQuNC90LXQvdC40Y8sINC60LDRgtC10LPQvtGA0LjQuCDRgdC+0LHRi9GC0LjQuSwg0YLQuNC/INGB0L7QsdGL0YLQuNC5IiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjY5NCwiaGVpZ2h0Ijo2MDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjY0NiwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMyMjc2NjU3MDYwNTE4NzUsInkiOjAuMDQxMTE4NDIxMDUyNjMxNTgsIngyIjowLjM0MTQ5ODU1OTA3NzgwOTgsInkyIjowLjExMTg0MjEwNTI2MzE1NzksImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMzU1OTA3NzgwOTc5ODI3MSwieSI6MC4wNDExMTg0MjEwNTI2MzE1OCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDU0NzU1MDQzMjI3NjY1NjI2LCJ5IjowLjEyODI4OTQ3MzY4NDIxMDU0LCJ4MiI6MC4xNDk4NTU5MDc3ODA5Nzk4MiwieTIiOjAuMTgwOTIxMDUyNjMxNTc4OTUsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMTY0MjY1MTI5NjgyOTk3MSwieSI6MC4xMjgyODk0NzM2ODQyMTA1NCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuOTA5MjIxOTAyMDE3MjkxLCJ5IjowLjI0ODM1NTI2MzE1Nzg5NDc1LCJ4MiI6MC45MzM3MTc1NzkyNTA3MjA0LCJ5MiI6MC4yNzYzMTU3ODk0NzM2ODQyNCwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDgxMjY4MDExNTI3Mzc3LCJ5IjowLjI0ODM1NTI2MzE1Nzg5NDc1LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy93ZWJob29rbGFyLTAzLnBuZyIsInJ1IjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvd2ViaG9va2xhci0wMy1ydS5wbmcifX0= */}
+<img src="/images/panel/tools-integrations-guide-20261027/webhooklar-03-ru.png" alt="Connection Step, Event Categories, Event Type" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Шаг соединения">Turn to Bot name and destination link settings here.</Card>
+  <Card title="2. Категории событий">Filter между событиями в магазине, поддержке, контенте, лицензии и системе.</Card>
+  <Card title="3 Тип события">Выберите событие, такое как покупка, загрузка кредита или поддержка, которая будет отправлена из уведомления.</Card>
+</CardGroup>
+
+Например, вы можете подготовить новое уведомление о запросе поддержки в виде отдельных записей с уведомлением о покупке продукта. Таким образом, вы используете различные каналы и сообщения для каждого события.
+
+## Обновить сообщение
+
+**Контент сообщения** заполняет поля на шаге. Предварительный просмотр позволяет следить за изменениями при редактировании внешнего вида сообщения.
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/webhooklar-04-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy93ZWJob29rbGFyLTA0LXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvd2ViaG9va2xhci0wNC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQn9C+0LrQsNC30LDRgtGMINC/0LXRgNC10LzQtdC90L3Ri9C1LCDRgNC10LTQsNC60YLQvtGAINC4IEpTT04sIExpdmUgRGlzY29yZCBQcmV2aWV3LCDRgtC10LrRgdGCINGB0L7QvtCx0YnQtdC90LjRjyDQuCBQaW5nLCDQstGB0YLRgNCw0LjQstCw0LXQvNGL0LUg0L7QsdC70LDRgdGC0LgiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6MTE5MSwiaGVpZ2h0IjoxMjYyLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTQzLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjQ1Njc1OTAyNjAyODU0NzQ1LCJ5IjowLjA5MTEyNTE5ODA5ODI1Njc0LCJ4MiI6MC41NTY2NzUwNjI5NzIyOTIyLCJ5MiI6MC4xMTgwNjY1NjEwMTQyNjMwOCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC41NjUwNzEzNjg1OTc4MTY5LCJ5IjowLjA5MTEyNTE5ODA5ODI1Njc0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDI4MjExNTg2OTAxNzYzMjQsInkiOjAuMDkxMTI1MTk4MDk4MjU2NzQsIngyIjowLjEwOTE1MTk3MzEzMTgyMiwieTIiOjAuMTE4MDY2NTYxMDE0MjYzMDgsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMTE3NTQ4Mjc4NzU3MzQ2NzYsInkiOjAuMDkxMTI1MTk4MDk4MjU2NzQsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjU4MDE4NDcxODcyMzc2MTUsInkiOjAuMDI1MzU2NTc2ODYyMTIzNjE0LCJ4MiI6MC45NzkwMDkyMzU5MzYxODgsInkyIjowLjE5NDkyODY4NDYyNzU3NTMsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTg1NzI2MjgwNDM2NjA3OSwieSI6MC4wMjUzNTY1NzY4NjIxMjM2MTQsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzY2MDc4OTI1MjcyODgsInkiOjAuMjE4NzAwNDc1NDM1ODE2MTcsIngyIjowLjU1NTgzNTQzMjQwOTczOTgsInkyIjowLjI5MTYwMDYzMzkxNDQyMTU0LCJjb2xvciI6IiNmYmJmMjQiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjU2NDIzMTczODAzNTI2NDUsInkiOjAuMjE4NzAwNDc1NDM1ODE2MTcsInRleHQiOiI0IiwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzODYyMzAwNTg3NzQxMzkzNSwieSI6MC4zMzc1NTk0Mjk0NzcwMjA2LCJ4MiI6MC41NjA4NzMyMTU3ODUwNTQ2LCJ5MiI6MC45MjA3NjA2OTczMDU4NjM3LCJjb2xvciI6IiNmYjcxODUiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjU2OTI2OTUyMTQxMDU3OTMsInkiOjAuMzM3NTU5NDI5NDc3MDIwNiwidGV4dCI6IjUiLCJjb2xvciI6IiNmYjcxODUiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvd2ViaG9va2xhci0wNC5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvdG9vbHMtaW50ZWdyYXRpb25zLWd1aWRlLTIwMjYxMDI3L3dlYmhvb2tsYXItMDQtcnUucG5nIn19 */}
+<img src="/images/panel/tools-integrations-guide-20261027/webhooklar-04-ru.png" alt="Show Variables, Regulatory and JSON, Live Discord Preview, Post Text & Ping, Embed Areas" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Показать переменные">&#123;имя пользователя&#125;,&#123;цена&#125;,&#123;продукт&#125; открывает динамические переменные, как&#123;продукт&#125;</Card>
+  <Card title="2. Регуляторные и JSON">Edit с доменами или переключателем между шаблоном JSON.</Card>
+  <Card title="3.Превью Live Discord">Watch момент, как сообщение вы создаете появится на канале Discord.</Card>
+  <Card title="4. Post Text & Ping">Standard - текст уведомления или @everyone тег, который появится над картой Embed.</Card>
+  <Card title="5. Встраиваемые зоны">Author (автор), заголовок, описание, цвет, миниатюра и конфигурация Footer.</Card>
+</CardGroup>
+
+| район | Usage |
+| --- | --- |
+| Текст сообщения | Прямой текст, который появится на карточке. |
+| Опубликовано | Имя автора и иконка карты. |
+| Заголовок и ссылка | Заголовок сообщения и цель, которую нужно открыть при нажатии. |
+| Описание | The main content of the notification. |
+| цвет | Edge color of the card. |
+| Small / big visual | Icon, cover or banner. |
+| Подинформация | Краткое описание под карточкой. |
+
+**Показать переменные** Получить значения, соответствующие выбранному событию, можно с помощью таких переменных, как имя пользователя, продукт или количество в сообщении. Добавить переменные с заклинанием, указанным в списке.
+
+<Accordion title="У меня есть готовый шаблон сообщения">
+  **JSON** Вставьте шаблон на вкладку. Проверьте области и предварительные просмотры, которые вы используете для редактора, как вы ожидаете.
+</Accordion>
+
+## Зарегистрируйте уведомление
+
+Просмотрите ссылку, тип события и предварительный просмотр. **Отправить тестовое сообщение** с уведомлением о выборке к цели. **публиковать** создает регистрацию; если существующая регистрация выдана, **Обновление** Применить изменения с.
+
+<Card title="Боты для раздора" href="/ru/guides/discord-bot">Prepare серверное соединение, настройки бота и сопоставление ролей.</Card>

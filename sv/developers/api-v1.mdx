@@ -1,0 +1,64 @@
+---
+title: "Referens för API v1"
+description: "Den här versionen ger läsåtkomst. Svaren innehåller fälten nedan."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+Den här versionen ger läsåtkomst. Svaren innehåller fälten nedan.
+
+[Snabbstart för API](/sv/developers/overview)
+
+## Versionsstatus
+
+Rutterna har verifierats i den lokala utvecklingsversionen. Installationen kräver API v1-uppdateringen.
+
+## Autentisering
+
+Använd adressen till din egen Zonely-webbplats. Aktivera API:t i adminpanelen och förvara nyckeln på servern.
+
+`X-API-Key` · `Authorization: Bearer <token>`
+
+## Paginering
+
+Använd next_offset som offset i nästa listförfrågan. null anger sista sidan.
+
+- `limit` (1–100, 20)
+- `offset` (0–1,000,000, 0)
+
+Lägg till `/{id}` i listans adress för att hämta en post.
+
+Priser och saldon är decimalsträngar. Sparade värden beräknar inte kassabelopp eller lagersaldo för varianter.
+
+Rensa HTML-fälten innan de visas i ett annat program.
+
+## Svar och fel
+
+| HTTP | JSON |
+| --- | --- |
+| 400 | `invalid_pagination` |
+| 401 | `api_key_required` / `status: error` |
+| 404 | `not_found` |
+| 405 | `method_not_allowed` |
+| 429 | `Retry-After` |
+| 503 | `unavailable` / `status: error` |
+
+[Webbplatsinställningar](/sv/developers/api-v1/site) · `GET /api/v1/site`
+
+[Produktkategorier](/sv/developers/api-v1/categories) · `GET /api/v1/categories` · `GET /api/v1/categories/{id}`
+
+[Produkter](/sv/developers/api-v1/products) · `GET /api/v1/products` · `GET /api/v1/products/{id}`
+
+[Meddelanden](/sv/developers/api-v1/announcements) · `GET /api/v1/announcements` · `GET /api/v1/announcements/{id}`
+
+[Bildspel](/sv/developers/api-v1/sliders) · `GET /api/v1/sliders` · `GET /api/v1/sliders/{id}`
+
+[Anpassade sidor](/sv/developers/api-v1/pages) · `GET /api/v1/pages` · `GET /api/v1/pages/{id}`
+
+[Valutor](/sv/developers/api-v1/currencies) · `GET /api/v1/currencies` · `GET /api/v1/currencies/{id}`
+
+[Användare](/sv/developers/api-v1/users) · `GET /api/v1/users` · `GET /api/v1/users/{id}`
+
+[Beställningar](/sv/developers/api-v1/orders) · `GET /api/v1/orders` · `GET /api/v1/orders/{id}`
+
+[Supportärenden](/sv/developers/api-v1/support-tickets) · `GET /api/v1/support-tickets` · `GET /api/v1/support-tickets/{id}`

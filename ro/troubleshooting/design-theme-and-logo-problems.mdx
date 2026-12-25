@@ -1,0 +1,39 @@
+---
+title: "Probleme de proiectare, tematică și logo"
+description: "Nicio schimbare de logo-ul încărcat, 90-100 KB limitele de dimensiune vizuală, Ctrl+F5 cache de curățare și setările de culoare temă."
+icon: "/images/doc-icons/ui-palette.svg"
+---
+
+Atunci când personalizările vizuale și stil pe temele Zonely, pot apărea atunci când modificările nu sunt reflectate imediat din cauza cache-ului browser-ului și a restricțiilor de dimensiune a fișierului.
+
+---
+
+## Cele mai frecvente probleme și soluții
+
+<AccordionGroup>
+  <Accordion title="Logomu yönetim panedinden yükledim fakat sitede hala eski logo / 'Zonely' görünüyor">
+    Biletele de sprijin sunt unul dintre cele mai frecvente subiecte (*"Nu pot adăuga logo-ul meu sau scrie Zonely"*).
+
+    * **1. Navigator și CDN Cache (Motivul cel mai comun):**
+      Browser-uri moderne și Cloudflare păstrează logo-ul, favicon și fișiere CSS în memoria locală pentru a îmbunătăți viteza site-urilor web. Chiar dacă modificați fișierul, browser-ul continuă să arate vechiul logo.
+      * **Soluţie:** De la tastatura **+ F5** (Pentru Mac `Cmd + Shift + R`) complet curat cache browser prin apăsarea cheilor și împrospătarea paginii forțat. Puteți verifica, de asemenea, de la un browser diferit sau tab ascuns.
+
+    * **2. Mărime fișier și restricții format:**
+      * Fişierul Logo **90- 100 KB** Dacă mărimea este de peste sau dacă este un fişier brut imens cu rezoluţie foarte mare, sistemul poate opri instalarea din cauza de securitate şi optimizarea vitezei.
+      * Logo-ul dvs. [TinyPNG](https://tinypng.com/) compactat cu un instrument de optimizare și fundal transparent **Psy** sau **SVG** reinstalat în format.
+
+    * **3. Zona de logo exactă:**
+      Există zone logo separate atât pentru aspectul desktop cât și pentru cel mobil în temele Zonely. Asigurați-vă că ambele zone sunt actualizate.
+  </Accordion>
+
+  <Accordion title="Am schimbat codurile de culoare tema dar butoanele sau meniurile au fost rupte">
+    * **Eroare format HEX:** Noi spunem la început atunci când introduceți codul de culoare (`#`) Amintind semnul (de exemplu `#2563eb` în loc de `2563eb` scris) duce la culoarea browser-ului și interfața pentru a transforma la culoare implicită sau transparentă.
+    * **Conflicte personalizate CSS:** *Special CSS* în panoul de management este un aparat dentar decorat care nu au fost închise în cod adăugat la câmp (`}`) sau orice CSS reguli după marca unghiilor poate fi invalid. Verificați valabilitatea sintaxei atunci când adăugați CSS personalizat.
+  </Accordion>
+
+  <Accordion title="Am instalat Favicon dar nu am schimbat pe fila browser">
+    Fişierele Favicon sunt cele mai agresive bunuri prin browsere.
+
+    * **Soluţie:** Your Favicon `32x32` sau `64x64` Dimensiune pixeli `.ico` sau `.png` Asigurați-vă că este în format. Istoricul browser-ului curat și cache-ul; schimbarea va sta complet în 1-2 ore în funcție de browser.
+  </Accordion>
+</AccordionGroup>

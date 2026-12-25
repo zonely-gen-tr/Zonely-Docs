@@ -1,0 +1,64 @@
+---
+title: "API v1 संदर्भ"
+description: "इस संस्करण में डेटा पढ़ सकते हैं। जवाब में नीचे तय किए गए फ़ील्ड आते हैं।"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+इस संस्करण में डेटा पढ़ सकते हैं। जवाब में नीचे तय किए गए फ़ील्ड आते हैं।
+
+[API त्वरित शुरुआत](/hi/developers/overview)
+
+## रिलीज़ की स्थिति
+
+मार्गों को स्थानीय विकास संस्करण में जाँचा गया। आपकी स्थापना में API v1 अपडेट होना चाहिए।
+
+## प्रमाणीकरण
+
+अपनी Zonely साइट का पता इस्तेमाल करें। व्यवस्थापक पैनल में API चालू करें और कुंजी अपने सर्वर पर रखें।
+
+`X-API-Key` · `Authorization: Bearer <token>`
+
+## पृष्ठांकन
+
+सूचियों की अगली अनुरोध में next_offset को offset के रूप में भेजें। null का मतलब आखिरी पृष्ठ है।
+
+- `limit` (1–100, 20)
+- `offset` (0–1,000,000, 0)
+
+एक रिकॉर्ड पाने के लिए सूची URL के अंत में `/{id}` जोड़ें।
+
+कीमतें और शेष दशमलव स्ट्रिंग हैं। संग्रहित कीमत और स्टॉक से चेकआउट राशि या वेरिएंट स्टॉक नहीं निकाला जाता।
+
+किसी दूसरे ऐप में दिखाने से पहले HTML फ़ील्ड को साफ़ करें।
+
+## जवाब और त्रुटियाँ
+
+| HTTP | JSON |
+| --- | --- |
+| 400 | `invalid_pagination` |
+| 401 | `api_key_required` / `status: error` |
+| 404 | `not_found` |
+| 405 | `method_not_allowed` |
+| 429 | `Retry-After` |
+| 503 | `unavailable` / `status: error` |
+
+[साइट सेटिंग्स](/hi/developers/api-v1/site) · `GET /api/v1/site`
+
+[उत्पाद श्रेणियाँ](/hi/developers/api-v1/categories) · `GET /api/v1/categories` · `GET /api/v1/categories/{id}`
+
+[उत्पाद](/hi/developers/api-v1/products) · `GET /api/v1/products` · `GET /api/v1/products/{id}`
+
+[घोषणाएँ](/hi/developers/api-v1/announcements) · `GET /api/v1/announcements` · `GET /api/v1/announcements/{id}`
+
+[स्लाइडर](/hi/developers/api-v1/sliders) · `GET /api/v1/sliders` · `GET /api/v1/sliders/{id}`
+
+[कस्टम पृष्ठ](/hi/developers/api-v1/pages) · `GET /api/v1/pages` · `GET /api/v1/pages/{id}`
+
+[मुद्राएँ](/hi/developers/api-v1/currencies) · `GET /api/v1/currencies` · `GET /api/v1/currencies/{id}`
+
+[उपयोगकर्ता](/hi/developers/api-v1/users) · `GET /api/v1/users` · `GET /api/v1/users/{id}`
+
+[ऑर्डर](/hi/developers/api-v1/orders) · `GET /api/v1/orders` · `GET /api/v1/orders/{id}`
+
+[सहायता अनुरोध](/hi/developers/api-v1/support-tickets) · `GET /api/v1/support-tickets` · `GET /api/v1/support-tickets/{id}`

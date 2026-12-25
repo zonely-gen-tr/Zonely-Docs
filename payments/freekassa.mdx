@@ -1,0 +1,60 @@
+---
+title: "FreeKassa"
+description: "Mağaza kimliğini ve iki ayrı imza anahtarını ödeme kaydına aktarın."
+icon: "/images/doc-icons/odemeler--freekassa.png"
+---
+
+<img src="/images/doc-icons/odemeler--freekassa.png" alt="FreeKassa logosu" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Mağaza kimliğini ve iki ayrı imza anahtarını ödeme kaydına aktarın.
+
+## Sağlayıcı bilgilerini alın
+
+FreeKassa merchant panelinde mağazanızı seçin. **SECRET WORD 1** ve **SECRET WORD 2** değerlerini ayrı alanlar olarak hazırlayın; mağazanın API key bilgisini alın.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-freekassa-2.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItZnJlZWthc3NhLTIucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItZnJlZWthc3NhLTItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU0VDUkVUIFdPUkQgMSwgU0VDUkVUIFdPUkQgMiIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjo1ODcsImhlaWdodCI6MzAzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1MzksImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ1OTk2NTkyODQ0OTc0NDUsInkiOjAuMzY5NjM2OTYzNjk2MzY5NjcsIngyIjowLjkzMTg1Njg5OTQ4ODkyNjksInkyIjowLjU3NzU1Nzc1NTc3NTU3NzYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ4ODkyNjc0NjE2Njk1MiwieSI6MC4zNjk2MzY5NjM2OTYzNjk2NywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ1OTk2NTkyODQ0OTc0NDUsInkiOjAuNjUzNDY1MzQ2NTM0NjUzNSwieDIiOjAuNjkxNjUyNDcwMTg3MzkzNSwieTIiOjAuODk0Mzg5NDM4OTQzODk0NCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43MDg2ODgyNDUzMTUxNjE4LCJ5IjowLjY1MzQ2NTM0NjUzNDY1MzUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-freekassa-2.png" alt="SECRET WORD 1, SECRET WORD 2" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. SECRET WORD 1">Ödeme formunun imzasında kullanılan birinci gizli değer.</Card>
+  <Card title="2. SECRET WORD 2">Ödeme bildiriminin doğrulanmasında kullanılan ikinci gizli değer.</Card>
+</CardGroup>
+
+## Zonely kaydını hazırlayın
+
+Yönetim panelinde **Mağaza → Ödeme Yöntemleri** bölümünü açın. **Ödeme Yöntemi Ekle** ile yeni kayıt hazırlayın; **Başlık** alanına kullanıcıya gösterilecek adı yazın. Altyapı listesinden **Freekassa** seçin.
+
+| Zonely alanı | Girilecek bilgi |
+| --- | --- |
+| **Mağaza Kimliği** | Merchant / mağaza ID. |
+| **Gizli Anahtar 1** | SECRET WORD 1. |
+| **Gizli Anahtar 2** | SECRET WORD 2. |
+| **API Anahtarı** | Aynı mağazanın API key değeri. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-freekassa.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWZyZWVrYXNzYS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktZnJlZWthc3NhLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Ik1hxJ9hemEgS2ltbGnEn2ksIEdpemxpIEFuYWh0YXIgMSwgR2l6bGkgQW5haHRhciAyLCBBUEkgQW5haHRhcsSxIiwibG9jYWxlIjoidHIiLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjoyNjIsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4xMTA2ODcwMjI5MDA3NjMzNiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuMjcwOTkyMzY2NDEyMjEzNzUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4xMTA2ODcwMjI5MDA3NjMzNiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMzE2NzkzODkzMTI5NzcwOTYsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjQ3NzA5OTIzNjY0MTIyMTQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4zMTY3OTM4OTMxMjk3NzA5NiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNTIyOTAwNzYzMzU4Nzc4NywieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNjgzMjA2MTA2ODcwMjI5LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNTIyOTAwNzYzMzU4Nzc4NywidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNzI5MDA3NjMzNTg3Nzg2MywieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuODg5MzEyOTc3MDk5MjM2NiwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjcyOTAwNzYzMzU4Nzc4NjMsInRleHQiOiI0IiwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-freekassa.png" alt="Mağaza Kimliği, Gizli Anahtar 1, Gizli Anahtar 2, API Anahtarı" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Mağaza Kimliği">Aynı sağlayıcı hesabındaki Mağaza Kimliği bilgisini girin.</Card>
+  <Card title="2. Gizli Anahtar 1">Aynı sağlayıcı hesabındaki Gizli Anahtar 1 bilgisini girin.</Card>
+  <Card title="3. Gizli Anahtar 2">Aynı sağlayıcı hesabındaki Gizli Anahtar 2 bilgisini girin.</Card>
+  <Card title="4. API Anahtarı">Aynı sağlayıcı hesabındaki API Anahtarı bilgisini girin.</Card>
+</CardGroup>
+
+## Bildirim adresini bağlayın
+
+Kaydı sakladıktan sonra **Düzenle** ile yeniden açın. **Callback URL** satırındaki kopyalama düğmesiyle bu kayda ait tam adresi alın. Sağlayıcıdaki bildirim alanına, sorgu parametreleri dahil, bu adresi aktarın.
+
+Mağaza ayarlarındaki **Notification URL** alanına tam Callback URL değerini yazın. Başarılı/başarısız müşteri dönüş adresleri bu bildirim alanından ayrıdır.
+
+## İşlemi takip edin
+
+Ödemeyi **Mağaza → Ödemeler** bölümünden açın. Sağlayıcının işlem numarasını, tutarı ve ödeme durumunu ilgili kayıtla karşılaştırın. Bakiye yüklenmesi ile ürün teslimi ayrı kayıtlardan izlenir.
+
+[FreeKassa kaynağı](https://docs.freekassa.net/) · [Ödeme kayıtları ve geçmiş](/guides/payment-gateways) · [Ödeme yöntemleri](/payments/overview)

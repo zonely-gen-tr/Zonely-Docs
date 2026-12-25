@@ -1,0 +1,181 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Ürün oluştur",
+    "version": "2026-10-27",
+    "description": "Ürün oluştur işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://example.com",
+      "description": "Örnek alan adı — kendi Zonely kurulumunuzla değiştirin"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Products_ProductsAddController",
+        "summary": "Ürün oluştur",
+        "description": "Bu örnek dijital ürün formunun alanlarından seçilmiştir. Diğer ürün türlerinde alanlar farklıdır. Her kurulumda kategori, geliştirici, stok, teslimat ve ürün tipi kuralları ayrı doğrulanır.",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Products"
+              ],
+              "default": "Products"
+            },
+            "example": "Products",
+            "description": "Bu işlemin modülü."
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ProductsAddController"
+              ],
+              "default": "ProductsAddController"
+            },
+            "example": "ProductsAddController",
+            "description": "Modülle birlikte gönderilecek işlem adı."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "İstek alanı.",
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "title": "Ürün oluştur",
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "Ürün adı"
+                  },
+                  "init": {
+                    "type": "string",
+                    "description": "Ürün kısa bilgisi"
+                  },
+                  "details": {
+                    "type": "string",
+                    "description": "Ürün ek açıklaması"
+                  },
+                  "categoryIDs": {
+                    "type": "string",
+                    "description": "Dijital ürün kategorisi"
+                  },
+                  "developerID": {
+                    "type": "string",
+                    "description": "Ürün geliştirici kimliği"
+                  },
+                  "contents": {
+                    "type": "string",
+                    "description": "Ürün içerik açıklaması"
+                  },
+                  "price": {
+                    "type": "string",
+                    "description": "Ücretli ürünün fiyatı"
+                  },
+                  "image": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Ana ürün görseli"
+                  },
+                  "variantIDs": {
+                    "type": "string",
+                    "description": "Varyant kimlikleri; panel boşken []"
+                  },
+                  "productQuestions": {
+                    "type": "string",
+                    "description": "Ürünün ek soruları; panel boşken []"
+                  },
+                  "extraServices": {
+                    "type": "string",
+                    "description": "Ek hizmetler; panel boşken []"
+                  }
+                },
+                "required": [],
+                "additionalProperties": true,
+                "examples": [
+                  {
+                    "name": "Başlangıç Paketi",
+                    "init": "Baslangic paketi",
+                    "details": "Dijital ürün açıklaması",
+                    "categoryIDs": "1",
+                    "price": "49.90",
+                    "insertProducts": "OTURUM_FORMUNUN_CSRF_DEGERI"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "İşlem controller'ının yanıtı.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "302": {
+            "description": "Oturum veya güvenlik katmanı yönlendirmesi olabilir."
+          },
+          "401": {
+            "description": "Oturum doğrulaması gerekli olabilir."
+          },
+          "403": {
+            "description": "İstek alanı."
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Products&container=ProductsAddController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --form 'name=ALAN_DEGERI' \\\n  --form 'init=ALAN_DEGERI' \\\n  --form 'details=ALAN_DEGERI' \\\n  --form 'categoryIDs=ALAN_DEGERI' \\\n  --form 'developerID=ALAN_DEGERI' \\\n  --form 'contents=ALAN_DEGERI' \\\n  --form 'price=ALAN_DEGERI' \\\n  --form 'image=@DOSYA_YOLU' \\\n  --form 'variantIDs=ALAN_DEGERI' \\\n  --form 'productQuestions=ALAN_DEGERI' \\\n  --form 'extraServices=ALAN_DEGERI'"
+          }
+        ],
+        "security": [
+          {},
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    }
+  },
+  "x-zonely-evidence": {
+    "verification": "source-form-historical",
+    "historicalDate": "2026-10-16",
+    "sourceCheckedAt": "2026-10-27",
+    "liveExecuted": false,
+    "sources": [
+      {
+        "file": "Files/Src/MVC/Admin/TemplateRuntime/ScriptSources/Pages/main.shop.php",
+        "line": 284
+      }
+    ]
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

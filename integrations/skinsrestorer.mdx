@@ -1,0 +1,56 @@
+---
+title: "SkinsRestorer"
+description: "Oyuncu görünümleri için ortak MySQL deposunu ve özel skinleri hazırlayın."
+icon: "/images/doc-icons/baglantilar--skinsrestorer.svg"
+---
+
+SkinsRestorer oyuncu görünümlerini yönetir. Birden fazla sunucuda ortak skin deposu kullanmak için aynı MySQL bilgileri ve tablo önekiyle bağlantı kurun.
+
+<Note>
+**Zonely Veritabanı Uyumlaması:** SkinsRestorer'in veritabanı şeması Zonely ile özel olarak uyumlanmıştır; şemaya eklenen ekstra sütunlar sayesinde sistem çok daha optimize ve performanslı çalışır. UUID eşleşmeleri doğrudan sitedeki kayıtlı kullanıcı hesabı üzerinden otomatik olarak oluşturulur.
+</Note>
+
+## Platform paketini kurun
+
+[SkinsRestorer yayınlarından](https://github.com/SkinsRestorer/SkinsRestorer/releases) kendi platformunuza uygun paketi alın. Paper/Spigot kurulumunda JAR **plugins/** klasörüne konur. Proxy ağında [resmî kurulum adımlarını](https://skinsrestorer.net/docs/installation) hem proxy hem backend düzenine göre uygulayın.
+
+## Ortak veritabanını seçin
+
+Zonely panelinde **Ayarlar → Veritabanı** bölümünü açın. Kendi veritabanınızın adresini, portunu, adını ve erişim bilgilerini alın. **Entegrasyon Oluşturucu → SkinsRestorer** bölümünü açın. **15.12.6** yapılandırmasında depolama türü **database.type** alanıyla seçilir.
+
+<div className="zn-developer-code">
+
+```yaml title="SkinsRestorer 15.12.6 · ilgili bölüm"
+database:
+  type: MYSQL
+  host: 'db.siteadresin.example'
+  port: 3306
+  database: 'zonely'
+  username: 'zonely_game'
+  password: 'KENDI_VERITABANI_SIFREN'
+  tablePrefix: 'zonely_'
+```
+
+</div>
+
+**tablePrefix: zonely_** değerini ortak bağlantıyla eşleştirin. Başka sürüm kullanıyorsanız onun oluşturduğu dosyadaki alan adlarını esas alın. Kaydedip yeniden başlatın; farklı depolama türüne geçişte mevcut skin kayıtlarını ayrıca taşıyın.
+
+## Özel görünüm ekleyin
+
+Doğrudan PNG sunan kendi görsel adresinizle adlandırılmış bir skin oluşturabilirsiniz:
+
+<div className="zn-developer-code">
+
+```text title="Yetkili sunucu/proxy konsolu için örnek"
+sr createcustom lobi "https://siteadresin.example/skins/lobi.png" classic
+```
+
+</div>
+
+Örnekteki adresi kendi PNG bağlantınızla değiştirin. Oyuncu **/skin set lobi** ile kayıtlı görünümü seçebilir. Ağ kurulumunda işlemi skin deposunu yöneten proxy üzerinden yapın.
+
+## Görünüm değişmiyorsa
+
+Önce platform paketini ve depolama bağlantısını kontrol edin. Skin adını, doğrudan PNG adresini ve ortak tablo önekini karşılaştırın. Dosya deposu ile MySQL kaydının farklı olabileceğini dikkate alın.
+
+[Depolama ayarları](https://skinsrestorer.net/docs/configuration/database) · [Özel skinler](https://skinsrestorer.net/docs/features/custom-skins) · [Bağlantılar ve araçlar](/integrations/overview)

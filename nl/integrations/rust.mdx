@@ -1,0 +1,51 @@
+---
+title: "ZonelyCoreRust"
+description: "Sluit het Rustscript aan op het site adres, de API sleutel en de server token."
+icon: "/images/doc-icons/baglantilar--rust.svg"
+---
+
+ZonelyCoreRust draait de commando's van de winkel op de Rust-server die ze van de site haalt. Elke gameserver bezit **Servertoetsen** gescheiden door waarde.
+
+## Installeer de plugin
+
+[ZonelyCoreRust.cs](https://github.com/zonely-gen-tr/ZonelyCoreRust) bestand uMod/Oxide op uw server **Pipe/plugins/** Zet het in de map. Eerste laden **oxy/config/ZonelyCoreRust.json** bestaat uit.
+
+## Match site en switches
+
+<div className="zn-developer-code">
+
+```json title="ZonelyCoreRust.json · relevante velden"
+{
+  "Website URL (e.g. https://example.com)": "https://example.com",
+  "API Key (shared with website)": "YOUR_RUST_API_KEY",
+  "Server Token (unique per Rust server)": "UNIQUE_SERVER_TOKEN"
+}
+```
+
+</div>
+
+**Website URL** Uw site is HTTPS root address. **API-sleutel**De site is veel voorkomend met Rust API configuratie. **Servertoetsen**Dit is het token van de Rust server. Bescherm lange domeinnamen in het aangemaakte bestand.
+
+## paneelrecord voorbereiden
+
+Beheerpaneel **Store → Servers** opent het onderdeel. Voeg nieuwe server toe of bewerk de bijbehorende record. **ZonelyCoreRust** Select. **Servertoetsen** Voer de server token in op de plugin. Geef elke afzonderlijke token als u meerdere Rustservers gebruikt.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-rust-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1ydXN0LW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcnVzdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTZXJ2ZXJ0b2V0c2VuIiwibG9jYWxlIjoibmwiLCJsYXlvdXQiOnsid2lkdGgiOjc3MywiaGVpZ2h0IjozODMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjcyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNzU3MTgwMTU2NjU3OTYzNSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjkyNjAzNjIyNzE1NDA0NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjc1NzE4MDE1NjY1Nzk2MzUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXJ1c3QucG5nIiwibmwiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1ydXN0LW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-rust-nl.png" alt="Server Token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Server Token">Voer de contraness in uw serverconfiguratie in.</Card>
+</CardGroup>
+
+Verbind producten met deze server. API Key is anders dan Server Token; schrijf de API sleutel niet naar het tokenveld van het paneel.
+
+## Volg de staart
+
+Plugin, **/api/zcr/pull**-toepassing en de geregistreerde registraties **/api/zcr/ack**-rapporten. Dit API-pad moet toegankelijk zijn aan de sitezijde. De verbinding wordt direct van de Rustserver naar de site ingesteld.
+
+Als de wachtrij niet beschikbaar is, controleer dan het site adres, HTTPS toegang en API sleutel; token overeenkomen met als het wordt verwerkt in de verkeerde server. Als het commando niet werkt en het verwachte resultaat geeft, controleer dan het scriptformaat van uw Rust plugin.
+
+[Echte configuratiegebieden](https://github.com/zonely-gen-tr/ZonelyCoreRust/blob/main/ZonelyCoreRust.cs) · [Servers](/nl/guides/servers#zonelycorerust) · [Verbindingen en gereedschappen](/nl/integrations/overview)

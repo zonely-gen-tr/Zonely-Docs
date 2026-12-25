@@ -1,0 +1,38 @@
+---
+title: "Anúncios"
+description: "GET /api/v1/announcements"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[Referência da API v1](/pt-BR/developers/api-v1)
+
+`GET /api/v1/announcements` · `GET /api/v1/announcements/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/announcements?limit=20&offset=0"
+```
+
+Para listas, passe next_offset como offset na próxima solicitação. null indica a última página.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/announcements/1"
+```
+
+Higienize os campos HTML antes de exibi-los em outro aplicativo.
+
+## Campos de resposta
+
+| Campos de resposta | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `title` | `string` / `null` |
+| `slug` | `string` / `null` |
+| `content_html` | `string` / `null` |
+| `image_id` | `string` / `null` |
+| `image_type` | `string` / `null` |
+| `views` | `integer` / `null` |
+| `created_at` | `string` / `null` |
+| `updated_at` | `string` / `null` |

@@ -1,0 +1,47 @@
+---
+title: "Paymes"
+description: "公開鍵と秘密鍵情報を支払い記録に接続します。"
+icon: "/images/doc-icons/odemeler--paymes.png"
+---
+
+<img src="/images/doc-icons/odemeler--paymes.png" alt="Paymes logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+公開鍵と秘密鍵情報を支払い記録に接続します。
+
+## プロバイダー情報の取得
+
+Paymesアカウントの統合セクションで、パブリックキーとシークレットキーの値を準備します。
+
+
+
+## Zonelyレコードを用意する
+
+管理パネル **ストア → 支払い方法** は、その部分を開きます。 **支払い方法を追加** は、新規登録の準備をします。 **タイトル** は、ユーザーにフィールドに表示する名前を入力します。 インフラストラクチャリストから **投稿ナビゲーション** 選択します。
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **ペイムの公共のキー** | 公開鍵 |
+| **Paymes プライベートキー** | 秘密鍵 |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-paymes-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheW1lcy1qYS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGF5bWVzLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuODmuOCpOODoeOCueOBruS4gOiIrOeahOOBquOCreODvOOAgeODmuOCpOODoeOCueOBrumaoOOBl+OCreODvCIsImxvY2FsZSI6ImphIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6MTU0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMTg4MzExNjg4MzExNjg4MzIsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjQ2MTAzODk2MTAzODk2MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjE4ODMxMTY4ODMxMTY4ODMyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC41Mzg5NjEwMzg5NjEwMzksIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjgxMTY4ODMxMTY4ODMxMTcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC41Mzg5NjEwMzg5NjEwMzksInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGF5bWVzLnBuZyIsImphIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1wYXltZXMtamEucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-paymes-ja.png" alt="Paymes General Key, Paymes Hidden Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. ペイムズの一般的なキー">は、同じプロバイダアカウントでペイムの一般的なキー情報を入力します。</Card>
+  <Card title="2. ペイムの隠されたキー">は同じプロバイダのアカウントでペイムの隠されたキー情報を入力します。</Card>
+</CardGroup>
+
+## 通知アドレスを接続する
+
+**編集** でリオープンしたあと。**コールバック URL** 行のコピーボタンでこのスリップのアドレスをフル取得します。このアドレスをプロバイダの通知フィールド、クエリパラメータを含む転送します。
+
+支払い通知には、完全なコールバックURL値を使用します。 モバイル決済登録のために[携帯サイト](/ja/payments/paymes-mobile)ガイドに移動します。
+
+## プロセスをフォローする
+
+決済**ストア → お支払い** セクションから開きます。 プロバイダーのトランザクション番号、金額、および支払い状況を該当する登録と比較します。 製品は、残高のロードで別のレコードから監視されます。
+
+[株式情報](https://paymes.com/) · [支払い記録と履歴](/ja/guides/payment-gateways) · [支払い方法](/ja/payments/overview)

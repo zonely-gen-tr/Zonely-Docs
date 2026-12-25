@@ -1,0 +1,61 @@
+---
+title: "ZonelyCoreFiveM"
+description: "Przygotuj źródło FiveM i połączenie skryptu HTTP."
+icon: "/images/doc-icons/baglantilar--fivem.svg"
+---
+
+ZonelyCoreFiveM działa na źródle FiveM poleceń wysyłanych przez stronę. Adres serwera, port HTTP i wspólny klucz API jest używany do nagrywania paneli.
+
+## Umieść źródło
+
+[Pliki projektu](https://github.com/zonely-gen-tr/ZonelyCoreFiveM) **resources/zonelycorefivem/** Umieść go w folderze. **fxmanifest.lua**, **Server.js** i **config.json** powinny być bezpośrednio w tym folderze. Dodaj źródło do uruchomienia pliku:
+
+<div className="zn-developer-code">
+
+```text title="server.cfg · uruchomienie zasobów"
+ensure zonelycorefivem
+```
+
+</div>
+
+## Edytuj klucze i uprawnienia
+
+<div className="zn-developer-code">
+
+```json title="Config.json - odpowiednie pola"
+{
+  "apiKey": "KENDI_UZUN_BENZERSIZ_ANAHTARIN",
+  "allowedOrigins": ["https://siteadresin.example"],
+  "ipWhitelist": ["203.0.113.10"],
+  "whitelist": ["say", "add_principal", "remove_principal"],
+  "logCommands": true
+}
+```
+
+</div>
+
+**apiKey** Dopasuj wartość z obszarem API Key na panelu. **nieskładany** adresy stron, **ipWhitelist** adres IP serwera WWW, **whitelist** określa dozwolone polecenia. Użyj informacji IP swojego własnego serwera zamiast próbki IP.
+
+## Dodaj link HTTP
+
+Panel zarządzający **Przechowywanie → Serwery** otwiera część. Dodaj nowy serwer lub edytuj odpowiedni rekord. **ZonelyCoreFiveM** Select. Wprowadź FiveM TCP / HTTP port dostępny z zewnątrz. Źródło **SetHttpHandler** wykorzystuje; port FiveM w początkowym ustawieniu **endpoint_add_tcp** i jest określony przez hosting redirect.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-fivem-pl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1maXZlbS1wbC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLWZpdmVtLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkFkcmVzIElQIHNlcndlcmEsIEFkZC0gb24gUG9ydCwgQVBJIEtleSIsImxvY2FsZSI6InBsIiwibGF5b3V0Ijp7IndpZHRoIjo3NzMsImhlaWdodCI6NDkxLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo3MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjU5MDYzMTM2NDU2MjExODIsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC42NzYxNzEwNzk0Mjk3MzUyLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNTkwNjMxMzY0NTYyMTE4MiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjcwMDYxMDk5Nzk2MzM0MDEsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC43ODYxNTA3MTI4MzA5NTczLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNzAwNjEwOTk3OTYzMzQwMSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjgxMDU5MDYzMTM2NDU2MjEsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC45NDIzMDUyNDQzOTkxODUzLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuODEwNTkwNjMxMzY0NTYyMSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tZml2ZW0ucG5nIiwicGwiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1maXZlbS1wbC5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-fivem-pl.png" alt="Server IP Address, Add-on Port, API Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Adres IP serwera">Enter kontrastowość w konfiguracji serwera.</Card>
+  <Card title="2. Dodawanie portu">Enter kontrastowość w konfiguracji serwera.</Card>
+  <Card title="3. Klucz API">Enter kontrastowość w konfiguracji serwera.</Card>
+</CardGroup>
+
+Przywróć źródło i podłącz produkt do odpowiedniego rekordu serwera. Pierwsze słowo polecenia produktu powinno być jednym z poleceń dozwolonych w źródle.
+
+## Take errors
+
+Sprawdź API Key i zegar serwera w odpowiedzi 401; uprawnienia IP, pochodzenia i komendy w odpowiedzi 403. Sprawdź nazwę folderu źródłowego i uruchomić źródło w odpowiedzi 404. Zobacz zewnętrzny dostęp TCP w czasie.
+
+[Konfiguracja spawania](https://github.com/zonely-gen-tr/ZonelyCoreFiveM/blob/main/config.json) · [Serwery](/pl/guides/servers#zonelycorefivem) · [Połączenia i narzędzia](/pl/integrations/overview)

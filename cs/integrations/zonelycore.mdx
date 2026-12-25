@@ -1,0 +1,78 @@
+---
+title: "ZonelyCore"
+description: "Připojte Minecraft účet, obchod a kriminální moduly na stránky."
+icon: "/images/doc-icons/baglantilar--zonelycore.svg"
+---
+
+ZonelyCore umožňuje Minecraft server pro použití účtu, úložiště a kriminálních modulů s Zonely. Otevřené moduly v konfiguračním souboru, který potřebujete.
+
+## Nainstalujte plugin a závislost
+
+[ZonelyCore z instalačního průvodce](https://github.com/zonely-gen-tr/ZonelyCore/blob/main/docs/KURULUM.md) Získejte příslušný balíček na vaší verzi serveru. Požadované **Novinky** a **PlaceholderaPI** nainstalovat verze. JAR soubory **plugs/** Vytvořit soubory do složky.
+
+## Connect to the site database
+
+Zonely panel **Nastavení → Databáze** otevře část. Získejte adresu, port, jméno a informace o přístupu do vaší databáze. **plug-ins/ZonelyCore/config.yml** k dispozici v souboru **database** Upravit část.
+
+<div className="zn-developer-code">
+
+```yaml title="plugins / ZonelyCore / configu.yml - databáze"
+database:
+  type: "MySQL"
+  require-mysql: true
+  fail-open: false
+  mysql:
+    hikari: true
+    mariadb: false
+    host: "DATABASE_HOST"
+    port: "3306"
+    name: "DATABASE_NAME"
+    username: "DATABASE_USER"
+    password: "DATABASE_PASSWORD"
+```
+
+</div>
+
+**host**, **name**, **username** a **password** Vyplňte pole vlastním připojením. Zvolte MySQL nebo MariaDB drive preference podle databáze, kterou používáte.
+
+<a id="ceza-sistemi"></a>
+
+## Připravte modul trestu
+
+<div className="zn-developer-code">
+
+```yaml title="plugins / ZonelyCore / config.yml - tresty"
+punishments:
+  enabled: true
+  allow:
+    ban: true
+    mute: true
+    warning: true
+  history:
+    page-size: 10
+  default-reason: "Důvod nebyl uveden"
+```
+
+</div>
+
+Panel **Add-ons → Uploadnul → Konfigurace trestů → Upravit** **Systém** Vyberte poskytovatele. Promítací, susturma a varovné protokoly [Sankce](/cs/guides/blocked-users) Postupujte podle sekce.
+
+## Connect store server
+
+Management panel **Skladování → Servery** otevřít část. Přidat nový server nebo upravit odpovídající záznam. **ZonelyCore** Vyberte odkaz. Tokenová hodnota tohoto serveru je v nastavení obchodu plugin **web- token** zápas s. Ostatní možnosti modulu skladu [Návod pro skladování](https://github.com/zonely-gen-tr/ZonelyCore/blob/main/docs/MAGAZA.md) Kompletní dle.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-core-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1jb3JlLWNzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tY29yZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJJUCBhZHJlc2Egc2VydmVydSwgQWRkLW9uIFBvcnQsIFRva2VuIiwibG9jYWxlIjoiY3MiLCJsYXlvdXQiOnsid2lkdGgiOjc3MywiaGVpZ2h0Ijo1MTIsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjcyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNjA3NDIxODc1LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNjg5NDUzMTI1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNjA3NDIxODc1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNzEyODkwNjI1LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNzk0OTIxODc1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNzEyODkwNjI1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuODE4MzU5Mzc1LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuOTQ0NjcxNjMwODU5Mzc1LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuODE4MzU5Mzc1LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1jb3JlLnBuZyIsImNzIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tY29yZS1jcy5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-core-cs.png" alt="Server IP Address, Add-on Port, Token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Adresa IP serveru">Zadejte protihodnotu v konfiguraci serveru.</Card>
+  <Card title="2. Přidání na Port">Zadejte protihodnotu v konfiguraci serveru.</Card>
+  <Card title="3. Token">Zadejte protihodnotu v konfiguraci serveru.</Card>
+</CardGroup>
+
+Vyberte tuto registraci jako cíl produktu. Po restartování serveru si zkontrolujte odkaz SQL a startovní záznamy modulu, který budete používat.
+
+[Poskytovatelé trestné činnosti](/cs/guides/addons/penalty-configuration) · [Servery](/cs/guides/servers) · [Spojovací a nástrojové nástroje](/cs/integrations/overview)

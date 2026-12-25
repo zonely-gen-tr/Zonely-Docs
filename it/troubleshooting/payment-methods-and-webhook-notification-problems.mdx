@@ -1,0 +1,21 @@
+---
+title: "Metodi di pagamento e problemi di notifica Webhook"
+description: "Confronta numero d’ordine, importo e valuta con i dati del fornitore. Controlla l’indirizzo di notifica e la verifica della firma. Evadi ogni ordine una sola volta."
+icon: "/images/doc-icons/ui-credit-card.svg"
+---
+
+## Verifica delle notifiche di pagamento
+
+Confronta numero d’ordine, importo e valuta con i dati del fornitore. Controlla l’indirizzo di notifica e la verifica della firma. Evadi ogni ordine una sola volta.
+
+[Fornitori di servizi di pagamento](/it/payments/overview)
+
+<AccordionGroup>
+  <Accordion title="Qual è la differenza tra l'interruttore API e il Token lato client?">
+    Mescolare questi due valori in particolare l'integrazione Paddle è un errore comune:
+
+    * **Live API Key (`pdl_live_apikey_...`):** Il server fornisce un linguaggio sicuro in background con le API Paddle. *API Switch*box dovrebbe essere inserito nel pannello di gestione.
+    * **Token lato client (`live_...`):** Il browser dell'utente è la chiave generale che attiva la finestra di pagamento pop-up (Paddle Checkout). *Il Token di lato client* deve essere inserito nella casella.
+    * Quando queste due posizioni chiave cambiano la finestra di pagamento non sarà aperta o l'acquisto non può essere approvato.
+  </Accordion>
+</AccordionGroup>

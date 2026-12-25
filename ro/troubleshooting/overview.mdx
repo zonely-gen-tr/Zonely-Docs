@@ -1,0 +1,97 @@
+---
+title: "Soluţie pentru probleme şi întrebări frecvente"
+description: "Ghid rapid de diagnosticare bazat pe cerinţele reale de sprijin pe platforma Zonely, soluţii de probleme bazate pe categorii şi paşi de sprijin."
+icon: "/images/doc-icons/ui-life-buoy.svg"
+---
+
+Este necesar să se detecteze componenta corectă înainte de rezolvarea unei probleme cu care vă confruntați pe Zonely. Site-ul rulează independent de numele de domeniu redirecționări, plugin server de joc (ZonelyCore/WebSender), de baze de date sau de metode de plată; nu afectează direct cealaltă dintre perturbațiile într-una.
+
+<Accordion title="Următorul pas rămâne dezactivat.">
+
+Verifică dacă domeniul indică serverul corect și pagina de instalare se deschide prin HTTPS fără redirecționări.
+
+[Activare automată](/ro/getting-started/licenses) · [Instalarea Zonely](/ro/getting-started/installation)
+
+</Accordion>
+
+---
+
+## Quick Diagnostic Panel
+
+Concentrați-vă pe câmpul relevant pentru a detecta sursa problemei care apare în sistemul dumneavoastră direct:
+
+<CardGroup cols={2}>
+  <Card title="Ecranul de încărcare WAF" icon="/images/doc-icons/ui-shield-half.svg" href="/ro/troubleshooting/waf-and-loading-screen-preloader">
+    WAF browser provocare verificare **nu închideți strict ecranul de încărcare** Probleme cu regula și de închidere.
+  </Card>
+  <Card title="WebSender / RCON" icon="/images/doc-icons/ui-terminal.svg" href="/ro/troubleshooting/websender-rcon-and-command-delivery-problems">
+    Dacă comenzile nu sunt transmise serverului de joc **TCP 8000** control al permisiunilor port și firewall.
+  </Card>
+  <Card title="Cloudflare & SSL" icon="/images/doc-icons/ui-earth.svg" href="/ro/troubleshooting/domain-and-dns">
+    Compară înregistrările DNS cu destinația oferită de furnizorul de găzduire. Verifică dacă certificatul HTTPS acoperă domeniul.
+  </Card>
+  <Card title="Criptare AuthMe" icon="/images/doc-icons/ui-key-round.svg" href="/ro/troubleshooting/authme-limboauth-and-registration-problems">
+    Pentru respectarea parolei jucătorilor care se înregistrează de pe site-ul **SHA256** Hash și LimboAuth MySQL conexiune.
+  </Card>
+  <Card title="Email & SMTP" icon="/images/doc-icons/ui-mail.svg" href="/ro/troubleshooting/email-smtp-and-discord-bot-problems">
+    Dacă nu primești e-mailurile de activare, verifică setările SMTP și înregistrările SPF și DKIM.
+  </Card>
+</CardGroup>
+
+---
+
+## Solution Pages by Topics
+
+Puteţi contacta mai jos ghiduri detaliate, care sunt compilate din 800 cereri reale de sprijin pentru clienţi şi istoricul biletelor:
+
+<CardGroup cols={2}>
+  <Card title="Ecranul WAF și încărcarea" icon="/images/doc-icons/ui-shield-half.svg" href="/ro/troubleshooting/waf-and-loading-screen-preloader">
+    Private Zonely WAF verificare browser (provocare), regula de închidere a ecranului de încărcare și 403/ciclu probleme.
+  </Card>
+  <Card title="Numele domeniului, DNS și Cloudflare" icon="/images/doc-icons/ui-earth.svg" href="/ro/troubleshooting/domain-and-dns">
+    Dacă apare alt site sau o buclă de redirecționări, verifică destinația DNS, directorul rădăcină și redirecționările HTTPS.
+  </Card>
+  <Card title="Adresa de conectare și autentificare a serverului" icon="/images/doc-icons/ui-server.svg" href="/ro/troubleshooting/server-connection-login-address-and-player-status-problems">
+    Server de joc `play/oyna` Adresă obligatorie, SRV înregistrare pentru porturi private, numărul de jucători live (Query) și BungeeCord IP redirecționare.
+  </Card>
+  <Card title="AuthMe, LimbaAuth și înregistrare" icon="/images/doc-icons/ui-key-round.svg" href="/ro/troubleshooting/authme-limboauth-and-registration-problems">
+    "Bucurați-vă de parolă" eroare în intrarea în joc, `SHA256` de criptare potrivire și de la distanță MySQL (Port 3306) permisiuni.
+  </Card>
+  <Card title="Livrare WebSender și comandă" icon="/images/doc-icons/ui-terminal.svg" href="/ro/troubleshooting/websender-rcon-and-command-delivery-problems">
+    Conexiune sincronizate erori, Port 8000 acces și pentru a preveni comenzile de a fi pierdut atunci când jucătorul este on-line.
+  </Card>
+  <Card title="ZonelyCore și licență" icon="/images/doc-icons/ui-puzzle.svg" href="/ro/troubleshooting/zonelycore-plugin-and-license-problems">
+    Cerinţe server Spigot/Paper, cârlige de meniu GUI caz şi verificare extern IP adresă licenţă.
+  </Card>
+  <Card title="Metode de plată și Webhook" icon="/images/doc-icons/ui-credit-card.svg" href="/ro/troubleshooting/payment-methods-and-webhook-notification-problems">
+    Verificați notificările de plată.
+  </Card>
+  <Card title="Proiectare, temă și logo" icon="/images/doc-icons/ui-palette.svg" href="/ro/troubleshooting/design-theme-and-logo-problems">
+    Nicio schimbare a logo-ului încărcat, a limitelor de dimensiune 90-100 KB și a treptelor de curățare `Ctrl + F5` de navigare.
+  </Card>
+  <Card title="Jucători Bedrock și Mobile" icon="/images/doc-icons/ui-smartphone.svg" href="/ro/troubleshooting/bedrock-floodgate-and-mobile-player-problems">
+    Regula de nume de utilizator regex (pentru înregistrarea jucătorilor de căprioare/Floodgate)`^\.?[a-zA-Z0-9_]{3,16}$`).
+  </Card>
+  <Card title="E-mail, SMTP și discordie" icon="/images/doc-icons/ui-mail.svg" href="/ro/troubleshooting/email-smtp-and-discord-bot-problems">
+    Port 587 (TLS)/465 (SSL) separare, SPF înregistrări și Discord bot Privileged Gateway Intents configurare.
+  </Card>
+</CardGroup>
+
+---
+
+## Informatii Trebuie sa ofere cerere de sprijin atunci cand doriti
+
+Dacă problema dumneavoastră continuă, vă rugăm să contactaţi echipa noastră tehnică pentru a rezolva problema dumneavoastră într-un singur răspuns, vă rugăm să completaţi următoarele informaţii în cererea dumneavoastră de sprijin:
+
+```text title="Model cerere de sprijin"
+1. Domeniu: play.example.com sau example.com
+2. Problema și eroarea exactă: mesajul de pe ecran sau din consolă
+3. Captură de ecran / jurnal de consolă: imagine sau link către jurnal
+4. Software-ul serverului și versiunea: Paper 1.20.4, Purpur 1.21 etc.
+5. Ultima modificare: DNS, actualizare de plugin etc.
+6. Pagina sau URL-ul afectat: /process/... sau /login
+```
+
+<Note>
+  Nu partajaţi parola, parola de baze de date sau tastele ascunse API (Secret Key) în cererile dumneavoastră de sprijin. Echipa noastră tehnică nu vă va cere parola.
+</Note>

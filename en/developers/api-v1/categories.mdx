@@ -1,0 +1,37 @@
+---
+title: "Product categories"
+description: "GET /api/v1/categories"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[API v1 reference](/en/developers/api-v1)
+
+`GET /api/v1/categories` · `GET /api/v1/categories/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/categories?limit=20&offset=0"
+```
+
+For lists, pass next_offset as offset on the next request. A null value marks the final page.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/categories/1"
+```
+
+Sanitize HTML fields before rendering them in another application.
+
+## Response fields
+
+| Response fields | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `parent_id` | `integer` / `null` |
+| `name` | `string` / `null` |
+| `description_html` | `string` / `null` |
+| `slug` | `string` / `null` |
+| `image_id` | `string` / `null` |
+| `image_type` | `string` / `null` |
+| `created_at` | `string` / `null` |

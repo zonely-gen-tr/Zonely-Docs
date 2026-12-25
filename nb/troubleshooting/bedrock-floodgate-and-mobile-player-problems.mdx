@@ -1,0 +1,31 @@
+---
+title: "Bedrock, Floodgate og mobile spillerproblemer"
+description: "Bedrock (mobil/consol) spillere kan ikke registrere seg på nettsiden, Flowgate brukernavn regulære innstillinger og UUID-matching."
+icon: "/images/doc-icons/ui-smartphone.svg"
+---
+
+På grunn av sine deserMC og Floodgate plugins kan Minecraft Java koble til serveren din med mobile (Bedrock) spillere. Men hvis nettstedet brukernavn filtre ikke aksepterer spesielle tegn på mobile spillere, det er ingen registreringsfeil.
+
+---
+
+## Mest ofte stilte problemer og løsninger
+
+<AccordionGroup>
+  <Accordion title="Bedrock-spillere mottar en ugyldig brukernavnfeil og kan ikke registrere seg">
+    En hyppig inkompatibel støtteforespørsel.
+
+    * **Rotårsak:** Floodgate legger automatisk til et prefiks til brukernavn for å skille Bedrock spillere fra Java spillere (standardprefikset er en prikk: `.PlayerName`, eller en understell: `_PlayerName`). Hvis standarden Zonely registreringsfilter tillater kun bokstaver og siffer (`[a-zA-Z0-9]`), den ledende punkten eller understrekningen forårsaker skjemaet til å vise *"Brukernavn inneholder ugyldige tegn"*.
+    * **Løsning:**
+      1. Zonely Ledelsespanel -> **Innstillinger → Registreringsinnstillinger** Gå til fanen.
+      2. **Brukernavn Regex (redigert uttrykk)** Oppdatere regelen med følgende uttalelse:
+         ```regex title="Anbefalt Bedrock-kompatibel Regex"
+         ^\.?[a-zA-Z0-9_]{3,16}$
+         ```
+      3. Denne regelen; et valgfritt sted i begynnelsen av brukernavnet (`.`), 3 til 16 tegn lange bokstaver, siffer og bunnlinje (`_`) La deg bli funnet.
+  </Accordion>
+
+  <Accordion title="Bedrock-spilleren leverer ikke til spillet når det kommer fra butikken">
+    * **Flodgate UUID Separasjon:** Floodgate skaper et spesielt UUID-format for å ikke stride med Java-spillere av Bedrock.
+    * **Løsning:** Som spillernavnvariabel når du bruker WebSender eller ZonelyCore i lager kommandolevering `%player%` Bruk parameter. Serveren din `Floodgate-Spigot.jar` Sørg for at plugin-en er oppdatert og krets.
+  </Accordion>
+</AccordionGroup>

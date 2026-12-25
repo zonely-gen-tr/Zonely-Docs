@@ -1,0 +1,114 @@
+---
+title: "преобразование"
+description: "Передача ваших данных из поддерживаемых источников; подготовка подключения к ресурсам и направление передачи."
+icon: "/images/doc-icons/rehberler--veri-tasima.svg"
+---
+
+## Перед миграцией существующего сайта
+
+Резервное копирование источника и пункта назначения. Проверка импорта в пустой базе данных. Сравнение счета, продукта и количества заказов. Проверить соотношение продуктов, категорий и счетов на выборочной записи.
+
+Используйте записи образцов для тестов и скриншотов. Храните файлы экспорта базы данных и временного импорта за пределами общедоступных папок.
+
+## Передача магазина и импорт члена
+
+Выберите один рабочий процесс на источник. Чтобы перемещать учетные записи в одиночку, следуйте разделу участников в пакете. Он исключает продукты, заказы, пароли и разрешения. Передача кредита отключена по умолчанию.
+
+Для переноса в магазин извлеките архив в частном каталоге. Следуйте командам экспорта и подготовки для вашего источника в руководстве по упаковке. Просмотрите недостающие изображения, пропущенные записи и отображения продуктов.
+
+`zonely-migration.zip` · `README.txt` · `bundle/manifest.json`
+
+Сначала проверьте пункт назначения. Эта команда сообщает результаты без вставки строк базы данных и создает локальный контрольный пункт. Повторите проверку после изменения отображения.
+
+`php zonely.php check-site`
+
+Проверить резервные копии и перевести пункт назначения в режим обслуживания. Подтвердить источник, пункт назначения и подсчеты перед запуском импорта один раз. Просмотреть отчет и настройки доставки продукта. Планировать сброс пароля для импортируемых учетных записей.
+
+`php zonely.php import-site`
+
+**Настройки → Конвертировать** с экрана **Данные в поддерживаемых ресурсах** Вы можете перенести на Zonely. Подключение к базе данных или передача файлов используется по типу источника. Перед началом возьмите исходные данные и существующую резервную копию установки Zonely.
+
+## Выберите источник и направление передачи
+
+**Тип программного обеспечения** Выберите поддерживаемый источник из списка. Заполните хост, порт, пользователя, пароль и имя базы данных при передаче из базы данных. Подготовьте файл, который поддерживает выбранный вами способ передачи файлов.
+
+Исходная ссылка - это информация о старой установке, которая будет получена данными.Проверьте, что ваш правильный источник доступен для вашего выбора и подключения.
+
+## Пуск трансфера
+
+После заполнения информации **Начать транзакцию** Используйте кнопку. Проверьте результаты уведомления и переданные записи. Выбор файлов или заполнение формы не запускается самовзрыв.
+
+## Поддерживаемые ресурсы и подробные шаги
+
+<Accordion title="Поддерживаемое веб-программное обеспечение">
+
+## Введите источник LeaderOS
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-01-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMS1ydS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAxLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6ItCf0YDQvtCz0YDQsNC80LzQvdC+0LUg0L7QsdC10YHQv9C10YfQtdC90LjQtSDQtNC70Y8g0YHQstCw0YDQutC4LCDQodCy0LDRgNC+0YfQvdC+0LUg0YHQvtC10LTQuNC90LXQvdC40LUiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6MTE0OCwiaGVpZ2h0Ijo3NTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDgzNjIzNjkzMzc5NzkwOTUsInkiOjAuMjY2NTc4MjQ5MzM2ODcsIngyIjowLjkxNjM3NjMwNjYyMDIwOTEsInkyIjowLjMyNDkzMzY4NzAwMjY1MjUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTI1MDg3MTA4MDEzOTM3MiwieSI6MC4yNjY1NzgyNDkzMzY4NywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDYzNTg4ODUwMTc0MjE2MDMsInkiOjAuMzg3MjY3OTA0NTA5MjgzODMsIngyIjowLjkzNjQxMTE0OTgyNTc4NCwieTIiOjAuNzk0NDI5NzA4MjIyODExNywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDUxMjE5NTEyMTk1MTIxLCJ5IjowLjM4NzI2NzkwNDUwOTI4MzgzLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMS5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAxLXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-01-ru.png" alt="Welding software, Welding connection" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Программное обеспечение для сварки">Select LeaderOS или Minexon; подключение осуществляется по базе данных старого программного обеспечения.</Card>
+  <Card title="2. Сварочное соединение">Enter Хост, порт, пользователь, пароль и имя базы данных.</Card>
+</CardGroup>
+
+**Тип программного обеспечения** в поле **Лидерос** Выберите. Заполните хост, порт, имя пользователя, пароль и базу данных ссылкой на информацию о старом программном обеспечении. Это исходная ссылка на данные, которые необходимо получить. Проверьте, что хост и порт доступны с этого сервера.
+
+После проверки источника **Начать транзакцию** Используйте кнопку.Читайте результат вращения; он не показывает, что передача завершена, который заполнен только формой.
+
+## Введите источник в Minexon
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-02-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMi1ydS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAyLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6ItCf0LXRgNC10LTQsNGH0LAgTWluZXhvbiIsImxvY2FsZSI6InJ1IiwibGF5b3V0Ijp7IndpZHRoIjoxMTQ4LCJoZWlnaHQiOjc1NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTEwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wODM2MjM2OTMzNzk3OTA5NSwieSI6MC4yNjY1NzgyNDkzMzY4NywieDIiOjAuOTE2Mzc2MzA2NjIwMjA5MSwieTIiOjAuMzI0OTMzNjg3MDAyNjUyNSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MjUwODcxMDgwMTM5MzcyLCJ5IjowLjI2NjU3ODI0OTMzNjg3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMi5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAyLXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-02-ru.png" alt="Minexon transfer" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1.Передача минэксона">Заполняйте те же области подключения для базы данных Minexon.</Card>
+</CardGroup>
+
+**Минексон** Для этой сварки используются те же области соединения, когда вы выбираете. Введите информацию из старой базы данных; проверьте еще раз правильное программное обеспечение и правильную базу данных, выбранную до процесса.
+
+</Accordion>
+
+<Accordion title="Поддерживаемые файлы учетных записей и направления передачи">
+
+## Импортный файл AuthMe
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-03-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMy1ydS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAzLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkF1dGhNZSBTUUxpdGUg0YTQsNC50LssINCS0L3Rg9GC0YDQtdC90L3Rj9GPINC/0LXRgNC10LTQsNGH0LAg0YHRgtCw0YDRgiIsImxvY2FsZSI6InJ1IiwibGF5b3V0Ijp7IndpZHRoIjoxMTQ4LCJoZWlnaHQiOjU5MCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTEwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wODM2MjM2OTMzNzk3OTA5NSwieSI6MC41ODMwNTA4NDc0NTc2MjcxLCJ4MiI6MC45MTYzNzYzMDY2MjAyMDkxLCJ5MiI6MC42NTc2MjcxMTg2NDQwNjc4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkyNTA4NzEwODAxMzkzNzIsInkiOjAuNTgzMDUwODQ3NDU3NjI3MSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuODA1NzQ5MTI4OTE5ODYwNiwieSI6MC43ODgxMzU1OTMyMjAzMzksIngyIjowLjkzNjQxMTE0OTgyNTc4NCwieTIiOjAuODUyNTQyMzcyODgxMzU1OCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDUxMjE5NTEyMTk1MTIxLCJ5IjowLjc4ODEzNTU5MzIyMDMzOSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaS10YXNpbWEtMDMucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMy1ydS5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-03-ru.png" alt="AuthMe SQLite file, In-house transfer start" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.AutMe SQLite файл">Выберите файл AuthMe.db; MySQL домены в этом режиме близки.</Card>
+  <Card title="2. Начало внутренней передачи">Перенос с выбором файла осуществляется отдельными шагами.</Card>
+</CardGroup>
+
+**AuthMe .db (Импорт)** Откройте опцию. MySQL области закрыты и появляется выбор файлов. Выберите файл AuthMe SQLite; поддерживаются расширения **.db, .sqlite, .sqlite3** и **.db3** в форме. Не устанавливайте SQL текстовое резервное копирование в этом поле.
+
+**Выберите файл** готовит только файл.Передача **Начать транзакцию** Начните с кнопки и проверьте уведомление о результате.
+
+## Экспортный файл AuthMe
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-04-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wNC1ydS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTA0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6ItCh0L7Qt9C00LDQudGC0LUgQXV0aE1lLmRiLCDQs9C10L3QtdGA0LDRhtC40Y8g0YTQsNC50LvQvtCyIiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjEwOTgsImhlaWdodCI6NDIzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA4NzQzMTY5Mzk4OTA3MTA0LCJ5IjowLjQ3NTE3NzMwNDk2NDUzOSwieDIiOjAuOTEyNTY4MzA2MDEwOTI5LCJ5MiI6MC41NzkxOTYyMTc0OTQwODk4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkyMTY3NTc3NDEzNDc5MDUsInkiOjAuNDc1MTc3MzA0OTY0NTM5LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC43OTY5MDM0NjA4Mzc4ODcxLCJ5IjowLjcwNDQ5MTcyNTc2ODMyMTUsIngyIjowLjkzMzUxNTQ4MjY5NTgxMDUsInkyIjowLjc5NDMyNjI0MTEzNDc1MTgsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQyNjIyOTUwODE5NjcyMiwieSI6MC43MDQ0OTE3MjU3NjgzMjE1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wNC5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTA0LXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-04-ru.png" alt="Create AuthMe .db, File generation" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Создать AuthMe.db">S Выберите направление генерации файлов для AuthMe от Zonely.</Card>
+  <Card title="2.Поколение файлов">Сфера загрузки открывается, когда процесс будет успешным.</Card>
+</CardGroup>
+
+**Создать AuthMe .db (Экспорт)** Откройте и откройте опцию **Начать транзакцию** Нажмите кнопку. Получите файл из успешной области загрузки в одном месте; проверьте переданную регистрационную информацию.
+
+Разместите файл, сгенерированный в соответствующем месте, в вашей установке AuthMe. Для отображения соединения и домена [Аутентификат](/ru/integrations/authme) для резервного копирования [База данных](/ru/guides/database#yedekleme-ve-geri-yukleme) Используйте руководство.
+
+</Accordion>

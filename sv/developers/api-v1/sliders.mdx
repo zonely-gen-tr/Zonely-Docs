@@ -1,0 +1,35 @@
+---
+title: "Bildspel"
+description: "GET /api/v1/sliders"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[Referens för API v1](/sv/developers/api-v1)
+
+`GET /api/v1/sliders` · `GET /api/v1/sliders/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/sliders?limit=20&offset=0"
+```
+
+Använd next_offset som offset i nästa listförfrågan. null anger sista sidan.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/sliders/1"
+```
+
+Rensa HTML-fälten innan de visas i ett annat program.
+
+## Svarsfält
+
+| Svarsfält | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `name` | `string` / `null` |
+| `content_html` | `string` / `null` |
+| `image_id` | `string` / `null` |
+| `image_type` | `string` / `null` |
+| `created_at` | `string` / `null` |

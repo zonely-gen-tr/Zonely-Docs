@@ -1,0 +1,70 @@
+---
+title: "PayTR Havale / EFT"
+description: "Kết nối tài khoản PayTR Air / EFT và thông báo thanh toán cuối cùng."
+icon: "/images/doc-icons/odemeler--paytr-eft.png"
+---
+
+<img src="/images/doc-icons/odemeler--paytr-eft.png" alt="PayTR By / EFT logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Kết nối PayTR Phong. EFT tài khoản và thông báo thanh toán cuối cùng.
+
+## Lấy thông tin về nhà cung cấp
+
+Chuẩn bị đi PayTR Hàng không / Hàng khoEFT Thông tin dịch vụ và tích hợp. **PayTR Transfer / EFT** Chọn cơ sở hạ tầng.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-paytr-eft-2-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTItdmkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTMawdSB0cuG7ryBLaMO0bmcsIEzGsHUgbeG6rXQga2jhuql1LCBMxrB1IGtob8OhIGLhu4sg4bqpbiIsImxvY2FsZSI6InZpIiwibGF5b3V0Ijp7IndpZHRoIjo1NjIsImhlaWdodCI6NDI4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1MTQsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDY0MDU2OTM5NTAxNzc5MjYsInkiOjAuMjI4OTcxOTYyNjE2ODIyNDMsIngyIjowLjk0MTI4MTEzODc5MDAzNTYsInkyIjowLjQxNTg4Nzg1MDQ2NzI4OTcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU5MDc0NzMzMDk2MDg1NCwieSI6MC4yMjg5NzE5NjI2MTY4MjI0MywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDY0MDU2OTM5NTAxNzc5MjYsInkiOjAuNDc4OTcxOTYyNjE2ODIyNDYsIngyIjowLjk0MTI4MTEzODc5MDAzNTYsInkyIjowLjY2ODIyNDI5OTA2NTQyMDYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU5MDc0NzMzMDk2MDg1NCwieSI6MC40Nzg5NzE5NjI2MTY4MjI0NiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDY0MDU2OTM5NTAxNzc5MjYsInkiOjAuNzI4OTcxOTYyNjE2ODIyNCwieDIiOjAuOTQxMjgxMTM4NzkwMDM1NiwieTIiOjAuOTE4MjI0Mjk5MDY1NDIwNiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTkwNzQ3MzMwOTYwODU0LCJ5IjowLjcyODk3MTk2MjYxNjgyMjQsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1wYXl0ci1lZnQtMi5wbmciLCJ2aSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1wYXl0ci1lZnQtMi12aS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-paytr-eft-2-vi.png" alt="Store No, Store Password, Store Hidden Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Lưu Số">Merchant_id → PayTR Cửa hàng số 3.</Card>
+  <Card title="2. Lưu mật khẩu">Merchant_key → PayTR Mật khẩu.</Card>
+  <Card title="3. Lưu khóa bí mật">Merchant_salt → PayTR Chìa khóa đặc biệt.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-paytr-eft-5-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTUtdmkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiVGjDtG5nIGLDoW8gdOG7kWkgxJFhIFVSTCwgS0FZREVUIiwibG9jYWxlIjoidmkiLCJsYXlvdXQiOnsid2lkdGgiOjE1NDUsImhlaWdodCI6NDE2LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxNDk3LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAyMjY1MzcyMTY4Mjg0Nzg5OCwieSI6MC41NDMyNjkyMzA3NjkyMzA3LCJ4MiI6MC45NzYwNTE3Nzk5MzUyNzUsInkyIjowLjcyMTE1Mzg0NjE1Mzg0NjEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTgyNTI0MjcxODQ0NjYwMiwieSI6MC41NDMyNjkyMzA3NjkyMzA3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMjMzMDA5NzA4NzM3ODY0MSwieSI6MC44MDUyODg0NjE1Mzg0NjE2LCJ4MiI6MC4xNjM3NTQwNDUzMDc0NDMzNCwieTIiOjAuOTE1ODY1Mzg0NjE1Mzg0NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4xNzAyMjY1MzcyMTY4Mjg0OCwieSI6MC44MDUyODg0NjE1Mzg0NjE2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTUucG5nIiwidmkiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTUtdmkucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-paytr-eft-5-vi.png" alt="Ultimate Notification URL, KAYDET" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. URL thông báo cuối cùng">Nhập vào hồi đáp URL địa chỉ đăng ký eFT của bạn.</Card>
+  <Card title="2.">Lưu giao thức và địa chỉ đầy đủ bằng cách kiểm tra.</Card>
+</CardGroup>
+
+## Chuẩn bị Zonely thu
+
+Bảng quản lý **Lưu các phương pháp thanh toán** mở ra một phần. **Thêm phương pháp thanh toán** chuẩn bị đăng ký mới; **Tựa** gõ tên người dùng ra trường. Từ danh sách cơ sở hạ tầng **Chia & sẻTR (EFT)** Chọn.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **ShareTR Store No** | Merchant_id/Shop No. |
+| **PayTR Password** | Merchant_key / Shop Password. |
+| **PayTR Special Key** | Merchant_salt / Store Hidden Key. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-paytr_eft-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheXRyX2VmdC12aS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGF5dHJfZWZ0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlBheVRSIEPhu61hIGjDoG5nIGtow7RuZywgUGF5VFIgTeG6rXQga2jhuql1LCBQYXlUUiBQaMOtbSDEkeG6t2MgYmnhu4d0IiwibG9jYWxlIjoidmkiLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjoyMDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4xMzk0MjMwNzY5MjMwNzY5MywieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuMzQxMzQ2MTUzODQ2MTUzODUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4xMzk0MjMwNzY5MjMwNzY5MywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMzk5MDM4NDYxNTM4NDYxNTYsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjYwMDk2MTUzODQ2MTUzODQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4zOTkwMzg0NjE1Mzg0NjE1NiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNjU4NjUzODQ2MTUzODQ2MSwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuODYwNTc2OTIzMDc2OTIzMSwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjY1ODY1Mzg0NjE1Mzg0NjEsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGF5dHJfZWZ0LnBuZyIsInZpIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1wYXl0cl9lZnQtdmkucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-paytr_eft-vi.png" alt="PayTR Store No, PayTR Password, PayTR Special Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Snight PayTR Store">Nhập PayTR Lưu thông tin vào tài khoản cùng nhà cung cấp.</Card>
+  <Card title="2. Mật khẩu PayTR">Nhập PayTR Thông tin mật khẩu về tài khoản cùng một nhà cung cấp.</Card>
+  <Card title="3 Phím đặc biệt PayTR">Nhập PayTR Thông tin khoá riêng về tài khoản chung nhà cung cấp.</Card>
+</CardGroup>
+
+## Kết nối địa chỉ thông báo
+
+Sau khi anh đăng nhập **Sửa** Mở lại với. **Gọi lại URL** Hãy lấy địa chỉ đầy đủ của tờ này với cái nút sao chép trên dòng. Hãy chuyển đổi địa chỉ này, gồm cả trường thông báo trong nhà cung cấp, tham số truy vấn.
+
+PayTR Trong Phong.EFT Thiết lập **Thông báo toàn cục URL** Điền vào khu vực bằng máy gọi ngược lại URL giá trị của bản ghi này. Thông báo tìm kiếm URL khác với thông báo cuối cùng về việc thanh toán đầy đủ.
+
+## Theo quy trình
+
+Trả tiền **Lưu trả tiền** Mở từ phần này. Hãy so sánh số lượng và địa điểm của nhà cung cấp với số lượng và số tiền đăng ký tương ứng.
+
+[Name](https://dev.paytr.com/havale-eft-iframe-api)* [Thanh toán hồ sơ và lịch sử](/vi/guides/payment-gateways)* [Phương pháp thanh toán](/vi/payments/overview)

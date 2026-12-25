@@ -1,0 +1,57 @@
+---
+title: "WAF e Tela de Carregamento (Preloader)"
+description: "A regra de não fechar a tela de carga no site, problemas experimentados quando a verificação privada do navegador Zonely WAF e fechar."
+icon: "/images/doc-icons/ui-shield-half.svg"
+---
+
+Zonely Esta tela, que é instalada na primeira abertura do seu site (tela pré-carregador/dom), não é uma animação visual comum ou efeito estético de standby. **Soldado Zonely WAF (Firewall de Aplicação Web)** O motor é um escudo de segurança crítico que executa a verificação do navegador de milissegundos de fundo (desafio de navegação) e proteção bot de camada 7.
+
+<Warning>
+  **Regra de segurança precisa:** do painel de gestão, editor de temas ou CSS/JS (`display: none`load screen with séptico blocking etc. **Não deve ser fechado estritamente.**. Fechando esta tela leva a bloquear seu site e bloquear visitantes legítimos.
+</Warning>
+
+---
+
+## O que a tela de carga faz no fundo?
+
+Os seguintes processos são tomados ao fundo quando o visitante entra em seu site:
+
+1. **Verificação do Navegador (JavaScript Desafio:** Se o visitante é um verdadeiro humano/seer ou um robô de ataque automático, ferramenta de raspagem ou SQL Navegador de injeção, ele escaneia em 0,2 a 0,5 segundos.
+2. **Produção de Interruptores de Sessão de Segurança:** Um especial criptografado CSRF e WAF token de sessão (token) é atribuído à sessão do visitante.
+3. A verificação **O fornecimento de Page Security:** é bem sucedida, o momento é carregado na tela em si desaparece e o visitante entra diretamente no site.
+
+---
+
+## O que acontece se a tela estiver fechada?
+
+Quando a tela de carga está escondida com CSS especial ou desativado, esses problemas críticos surgem no sistema:
+
+<AccordionGroup>
+  <Accordion title="1. 403 Ciclo Proibido e Infinito Adicionado (Desafio)" defaultOpen>
+    * **Problema:** WAF verificação do navegador tenta abrir a página DOM sem completar.
+    * **Conclusão:** O motor de segurança detecta o pedido da chegada como tráfego de barco suspeito não afetado. `HTTP 403 Forbidden` Erro é dado ou a página entra em loop infinito, recarregando continuamente.
+  </Accordion>
+
+  <Accordion title="2 . Perda de estoque e formulários de entrada" defaultOpen>
+    * **Problema:** Logs e CSRF tokens de segurança que devem ser produzidos durante a tela de carga não podem ser produzidos.
+    * **Conclusão:** Quando os usuários recebem produtos da loja, carregam saldo ou preenchem o formulário de registro/input *"Verificação de segurança falha"* ou *"Requisito obrigatório"* erro; o fluxo de pagamento e ordem são interrompidos.
+  </Accordion>
+
+  <Accordion title="3. Defisividade contra a camada 7 Ataques e Bot Blitz" defaultOpen>
+    * **Problema:** Cada pedido bruto do servidor é enviado diretamente para o banco de dados e PHP core como filtro de filtragem de bots é ignorado.
+    * **Conclusão:** Seu servidor está completamente vulnerável a HTTP Inundação, testes de contas brutas e robôs automatizados de spam, retarda ou falha no consumo de fontes excessivas.
+  </Accordion>
+
+  <Accordion title="Página Branca e Braçadeiras de Interface">
+    * **Problema:** Os ativos de estilo e roteiro do tema são estruturados para trabalhar sincronizado com verificação de segurança.
+    * **Conclusão:** Quando a tela é forçada, o cache do navegador é malha com WAF; uma tela branca em branco (Tela Branca) pode ser vista contra os visitantes.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Uso e solução precisos
+
+* **Drop As Display:** Zonely WAF é carregado tela é concluída assim que um dos dez de segundos para os usuários legítimos e não afeta negativamente a experiência do usuário.
+* **Adicione CSS personalizado:** Painel de gerenciamento -> Configurações do tema -> Campo CSS personalizado `.preloader { display: none; }` ou não adicione códigos de esconde.
+* **Limpeza de Cache:** Do teclado para seus usuários que vivem em jóias na tela de carga `Ctrl + F5` (Para Mac `Cmd + Shift + R`) Recomendar limpeza de cache do navegador.

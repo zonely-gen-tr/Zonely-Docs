@@ -1,0 +1,25 @@
+---
+title: "Ответы и коды ошибок"
+description: "Прочитайте ответы на транзакции и сообщения об ошибках."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+| HTTP | Описание |
+| --- | --- |
+| `200` | Процесс вернулся к ответу.Результаты показаны в ссылке на процесс. |
+| `401` | Key invalid or off API. |
+| `403` | Transaction or registration access was rejected. |
+| `404` | No source. |
+| `405` | The request method is not supported. |
+| `413` | The request body limit was exceeded. |
+| `422` | Недействительные области запросов или тело JSON |
+| `429` | Предположение `Retry-After` ждать до времени. |
+| `503` | The process failed to complete temporarily. |
+
+Возвращает результат процесса `status`, `success` и `message` Читайте из областей.
+
+```json
+{"status":"success","message":"Товар успешно добавлен."}
+```
+
+Проверьте соответствующий список, прежде чем отправлять их снова на запрос, который создает регистрацию.

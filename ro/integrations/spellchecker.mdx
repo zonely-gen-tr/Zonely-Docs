@@ -1,0 +1,41 @@
+---
+title: "Scrierea auditului"
+description: "Gestionează auditul turcesc pe chat-ul Minecraft pe baza jucătorului."
+icon: "/images/doc-icons/baglantilar--yazim-denetimi.svg"
+---
+
+ZonelySpellChecker verifică textele de chat selectate ale jucătorului cu serviciul turc de tastare. Auditul este deschis pe baza jucătorului; în primul caz este închis.
+
+## Instalează modulul
+
+[Din publicaţiile oficiale](https://github.com/zonely-gen-tr/ZonelySpellChecker/releases/latest) Get JAR fişier. Server **plugs/** Pune-l în folder şi reporniţi-l. Modulul trebuie să acceseze serviciul de tastarea prin HTTPS.
+
+## Open Audit
+
+Jucătorul poate alege modul în joc:
+
+<div className="zn-developer-code">
+
+```text title="Comenzi jucător"
+/spellchecker fast
+/spellchecker full
+/spellchecker status
+/spellchecker off
+```
+
+</div>
+
+**Repede.** vraja, caractere turceşti, arătând şi verificând aspectul literei mari. **full** include controlul informaţiilor lingvistice pe partea de serviciu. **status** indică statutul personal; **off** închide controlul.
+
+## Editare configurare
+
+**Plugins/ZonelySpellChecker/config.yml** setează limitele de timeout, cache și cerere prin intermediul acestuia. Alegerea jucătorului **data.yml** stocate în UUID. Configurație admin **/spellchecker reload** cu reîncărcare.
+
+Mesajele selectate sunt trimise serviciului extern de tastarea in timp ce verificarea este deschisa. Mesajul original in eroarea de serviciu ruleaza in fluxul normal de chat. Modulele care folosesc un pachet complet privat de chat pot sari peste evenimentul standard de chat Bukkit.
+
+[Comenzi și setări](https://github.com/zonely-gen-tr/ZonelySpellChecker) · [Conexiuni și unelte](/ro/integrations/overview)
+
+
+<Note>
+Verificarea ortografică acceptă numai texte în turcă. Limba documentației nu schimbă limbile acceptate de acest instrument.
+</Note>

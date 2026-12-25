@@ -1,0 +1,114 @@
+---
+title: "Omrekening"
+description: "Uw gegevens overdragen van ondersteunde bronnen; resource verbinding en overdrachtsrichting voorbereiden."
+icon: "/images/doc-icons/rehberler--veri-tasima.svg"
+---
+
+## Alvorens een bestaande site te migreren
+
+Een back-up maken van zowel de bron als de bestemming. Test de import op een lege database. Vergelijk account, product en order counts. Controleer het product, categorie en account relaties in een steekproefrecord.
+
+Gebruik sample records voor tests en screenshots. Houd database export en tijdelijke import bestanden buiten de openbare mappen.
+
+## Store transfer en lid import
+
+Kies één workflow per broncode. Om alleen accounts te verplaatsen, volg de ledensectie in het pakket. Het sluit producten, bestellingen, wachtwoorden en machtigingen uit. Credit transfer is standaard uitgeschakeld.
+
+Voor een opslagtransfer, haal het archief uit in een privé directory. Volg de export- en voorbereidingscommando's voor uw bron in de pakketgids. Bekijk ontbrekende afbeeldingen, overgeslagen records en productmappingen.
+
+`zonely-migration.zip` · `README.txt` · `bundle/manifest.json`
+
+Controleer eerst de bestemming. Dit commando rapporteert resultaten zonder database-rijen in te voegen en maakt een lokaal controlepunt aan. Herhaal deze controle na het wijzigen van mappen.
+
+`php zonely.php check-site`
+
+Controleer de back-ups en zet de bestemming in de onderhoudsmodus. Bevestig de bron, bestemming en telt voordat u de import uitvoert. Bekijk het rapport en productleveringsinstellingen. Plan wachtwoord opnieuw instellen voor geïmporteerde accounts.
+
+`php zonely.php import-site`
+
+**Instellingen → Converteren** van scherm **gegevens in ondersteunde bronnen** U kunt naar Zonely overzetten. De databaseverbinding of bestandsoverdracht wordt gebruikt volgens het type bron. Neem voor het starten de brongegevens en de bestaande Zonely installatieback-up.
+
+## Selecteer de bron en overdrachtsrichting
+
+**Softwaretype** Selecteer de ondersteunde bron uit de lijst. Vul de naam van de host, poort, gebruiker, wachtwoord en database in de overdracht uit de database. Bereid het bestand dat uw gekozen methode in bestandsoverdracht ondersteunt.
+
+De bronlink is de informatie van de oude installatie die door de gegevens moet worden ontvangen. Controleer of uw juiste bron beschikbaar is voor uw keuze en verbinding.
+
+## Start overdracht
+
+Na het invullen van de informatie **Start transactie** Gebruik de knop. Controleer de resultaten notificatie en de overgedragen records. Het selecteren van bestanden of het invullen van het formulier begint niet zelfexplosief.
+
+## Ondersteunde middelen en gedetailleerde stappen
+
+<Accordion title="Ondersteunde websoftware">
+
+## Voer LeaderOS bron in
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-01-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMS1ubC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAxLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Ikxhc3NvZnR3YXJlLCBMYXN2ZXJiaW5kaW5nIiwibG9jYWxlIjoibmwiLCJsYXlvdXQiOnsid2lkdGgiOjExNDgsImhlaWdodCI6NzU0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA4MzYyMzY5MzM3OTc5MDk1LCJ5IjowLjI2NjU3ODI0OTMzNjg3LCJ4MiI6MC45MTYzNzYzMDY2MjAyMDkxLCJ5MiI6MC4zMjQ5MzM2ODcwMDI2NTI1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkyNTA4NzEwODAxMzkzNzIsInkiOjAuMjY2NTc4MjQ5MzM2ODcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA2MzU4ODg1MDE3NDIxNjAzLCJ5IjowLjM4NzI2NzkwNDUwOTI4MzgzLCJ4MiI6MC45MzY0MTExNDk4MjU3ODQsInkyIjowLjc5NDQyOTcwODIyMjgxMTcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ1MTIxOTUxMjE5NTEyMSwieSI6MC4zODcyNjc5MDQ1MDkyODM4MywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaS10YXNpbWEtMDEucG5nIiwibmwiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMS1ubC5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-01-nl.png" alt="Welding software, Welding connection" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Lassoftware">Select LeaderOS of Minexon; de verbinding wordt gedaan op de database van oude software.</Card>
+  <Card title="2. Lasverbinding">Enter Host, poort, gebruiker, wachtwoord en databasenaam.</Card>
+</CardGroup>
+
+**Softwaretype** in het veld **LeaderOS** Selecteer. Vul de Host, poort, gebruiker, wachtwoord en databasenaam met de linkinformatie van de oude software. Dit zijn de bronlink naar de te ontvangen gegevens. Controleer of Host en poort toegankelijk zijn vanaf deze server.
+
+Na verificatie van de bron **Start transactie** Gebruik de knop. Lees het roterende resultaat; het toont niet dat de overdracht is voltooid, die is gevuld met het formulier alleen.
+
+## Minexon bron invoeren
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-02-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMi1ubC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAyLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Ik92ZXJicmVuZ2luZyB2YW4gTWluZXhvbiIsImxvY2FsZSI6Im5sIiwibGF5b3V0Ijp7IndpZHRoIjoxMTQ4LCJoZWlnaHQiOjc1NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTEwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wODM2MjM2OTMzNzk3OTA5NSwieSI6MC4yNjY1NzgyNDkzMzY4NywieDIiOjAuOTE2Mzc2MzA2NjIwMjA5MSwieTIiOjAuMzI0OTMzNjg3MDAyNjUyNSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MjUwODcxMDgwMTM5MzcyLCJ5IjowLjI2NjU3ODI0OTMzNjg3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMi5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAyLW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-02-nl.png" alt="Minexon transfer" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Overname van Minexon">Vul dezelfde aansluitgebieden in voor Minexon database.</Card>
+</CardGroup>
+
+**Minexon** Dezelfde aansluitpunten worden gebruikt voor dit lassen wanneer u kiest. Typ de informatie van de oude database; controleer opnieuw de juiste software en de juiste database is geselecteerd voordat het proces.
+
+</Accordion>
+
+<Accordion title="Ondersteunde accountbestanden en routebeschrijvingen">
+
+## AuthMe-bestand importeren
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-03-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMy1ubC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAzLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkF1dGhNZSBTUUxpdGUtYmVzdGFuZCwgSW4taG91c2UgdHJhbnNmZXIgc3RhcnQiLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6MTE0OCwiaGVpZ2h0Ijo1OTAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDgzNjIzNjkzMzc5NzkwOTUsInkiOjAuNTgzMDUwODQ3NDU3NjI3MSwieDIiOjAuOTE2Mzc2MzA2NjIwMjA5MSwieTIiOjAuNjU3NjI3MTE4NjQ0MDY3OCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MjUwODcxMDgwMTM5MzcyLCJ5IjowLjU4MzA1MDg0NzQ1NzYyNzEsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjgwNTc0OTEyODkxOTg2MDYsInkiOjAuNzg4MTM1NTkzMjIwMzM5LCJ4MiI6MC45MzY0MTExNDk4MjU3ODQsInkyIjowLjg1MjU0MjM3Mjg4MTM1NTgsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ1MTIxOTUxMjE5NTEyMSwieSI6MC43ODgxMzU1OTMyMjAzMzksInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAzLnBuZyIsIm5sIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaS10YXNpbWEtMDMtbmwucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-03-nl.png" alt="AuthMe SQLite file, In-house transfer start" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. AuthMe SQLite-bestand">Select AuthMe .db bestand beschikbaar; MySQL domeinen zijn in deze modus dicht.</Card>
+  <Card title="2. Starten van de interne overdracht">Transfer in met bestandsselectie is aparte stappen.</Card>
+</CardGroup>
+
+**AuthMe .db (Import)** Open de optie. MySQL-gebieden zijn gesloten en de bestandsselectie verschijnt. Selecteer AuthMe SQLite-bestand beschikbaar; ondersteunde extensies **.db, .sqlite, .sqlite3** en **.db3** zijn in vorm. Installeer geen SQL-tekstback-up op dit gebied.
+
+**Bestand selecteren** bereidt alleen bestand voor. Transfer **Start transactie** Start met de knop en controleer de melding van het resultaat.
+
+## Export AuthMe-bestand
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-04-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wNC1ubC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTA0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkF1dGhNZSAuZGIgYWFubWFrZW4sIGJlc3RhbmRzZ2VuZXJhdGllIiwibG9jYWxlIjoibmwiLCJsYXlvdXQiOnsid2lkdGgiOjEwOTgsImhlaWdodCI6NDIzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA4NzQzMTY5Mzk4OTA3MTA0LCJ5IjowLjQ3NTE3NzMwNDk2NDUzOSwieDIiOjAuOTEyNTY4MzA2MDEwOTI5LCJ5MiI6MC41NzkxOTYyMTc0OTQwODk4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkyMTY3NTc3NDEzNDc5MDUsInkiOjAuNDc1MTc3MzA0OTY0NTM5LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC43OTY5MDM0NjA4Mzc4ODcxLCJ5IjowLjcwNDQ5MTcyNTc2ODMyMTUsIngyIjowLjkzMzUxNTQ4MjY5NTgxMDUsInkyIjowLjc5NDMyNjI0MTEzNDc1MTgsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQyNjIyOTUwODE5NjcyMiwieSI6MC43MDQ0OTE3MjU3NjgzMjE1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wNC5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTA0LW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-04-nl.png" alt="Create AuthMe .db, File generation" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Maak AuthMe .db aan">Selecteer de richting van de bestandsgeneratie voor AuthMe van Zonely.</Card>
+  <Card title="2. Bestandsgeneratie">Het downloadgebied opent wanneer het proces succesvol is.</Card>
+</CardGroup>
+
+**AuthMe .db (Export) aanmaken** Open en open de optie **Start transactie** Druk op de knop. Haal het bestand uit het succesvolle resultaat-in-één downloadgebied; controleer de verzonden registratiegegevens.
+
+Plaats het bestand dat gegenereerd wordt op de bijbehorende locatie in uw AuthMe installatie. Voor verbinding en domein mapping [AuthMe](/nl/integrations/authme)voor back-up [Database](/nl/guides/database#yedekleme-ve-geri-yukleme) Gebruik de gids.
+
+</Accordion>

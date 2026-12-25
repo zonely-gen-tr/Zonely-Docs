@@ -1,0 +1,29 @@
+---
+title: "Domeniu și licență Zonely"
+icon: "/images/doc-icons/baslangic--lisans-islemleri.svg"
+---
+
+Licența gratuită este asociată domeniului. Reinstalarea folosește aceeași licență și nu reactivează licențele suspendate sau revocate.
+
+Site-ul și baza de date rulează pe serverul tău. Zonely verifică licența centralizat. Botul Discord și Zonely AI sunt servicii centrale opționale.
+
+[Discord](/ro/guides/discord-bot) · [Zonely AI](/ro/guides/zonely-ai) · [LICENSE.md](https://github.com/zonely-gen-tr/Zonely/blob/main/LICENSE.md)
+
+## Cum funcționează verificarea
+
+Pentru activare, Zonely salvează domeniul, IP-ul serverului, sistemul, arhitectura și versiunile PHP și ale aplicației. Site-ul salvează licența semnată într-un director privat de pe server. Zonely înregistrează și momentul primei și ultimei conexiuni.
+
+Site-ul verifică semnătura locală. În mod normal, cache un statut activ timp de 15 minute. Prima cerere după acest interval declanșează o altă verificare.
+
+În timpul unei întreruperi temporare, ultimul statut semnat poate fi utilizat până la expirarea acestuia, cel mult 24 de ore de la ultima verificare. Instalaţia iniţială necesită o conexiune.
+
+## Următorul pas rămâne dezactivat.
+
+- Verifică dacă domeniul indică serverul corect și pagina de instalare se deschide prin HTTPS fără redirecționări.
+- Atunci când se deplasează domenii, verificați licența pentru noua adresă mai întâi. Copierea fișierelor site-ului nu schimbă domeniul licențiat.
+
+Licențele pentru produsele vândute în magazinul dumneavoastră sunt gestionate separat.
+
+**Ghiduri conexe**
+
+[Instalarea Zonely](/ro/getting-started/installation) · [Produse licențiate](/ro/guides/licensed-products) · [Prima configurare a site-ului](/ro/getting-started/initial-site-setup)

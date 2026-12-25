@@ -1,0 +1,61 @@
+---
+title: "ZonelyCoreFiveM"
+description: "Chuẩn bị tài nguyên FiveM và kết nối lệnh HTTP."
+icon: "/images/doc-icons/baglantilar--fivem.svg"
+---
+
+ZonelyCoreFiveM xử lý các lệnh được gửi từ trang web trên tài nguyên FiveM. Bản ghi trong bảng điều khiển sử dụng địa chỉ máy chủ, cổng HTTP và API Key dùng chung.
+
+## Đặt nguồn
+
+[Tập tin dự án](https://github.com/zonely-gen-tr/ZonelyCoreFiveM) **resources/zonelycorefivem/** Bỏ vào thư mục. **fxmanifeest.lua**, **Server.js** và **config.json** nên trực tiếp trong thư mục này. Thêm nguồn để khởi chạy tập tin:
+
+<div className="zn-developer-code">
+
+```text title="máy chủ.cg· tài nguyên khởi chạy"
+ensure zonelycorefivem
+```
+
+</div>
+
+## Sửa khóa và quyền hạn
+
+<div className="zn-developer-code">
+
+```json title="Config.json / các trường liên quan"
+{
+  "apiKey": "KENDI_UZUN_BENZERSIZ_ANAHTARIN",
+  "allowedOrigins": ["https://siteadresin.example"],
+  "ipWhitelist": ["203.0.113.10"],
+  "whitelist": ["say", "add_principal", "remove_principal"],
+  "logCommands": true
+}
+```
+
+</div>
+
+**apiKey** Khớp giá trị với API Khu vực quan trọng trên bảng điều khiển. **Hung thủ** địa chỉ nơi, **ipWhitelist** Địa chỉ IP của máy chủ web, **whitelist** Tùy chọn này xác định lệnh cho phép. Hãy dùng thông tin IP của máy phục vụ mình thay vì IP mẫu.
+
+## Thêm HTTP liên kết
+
+Trong bảng quản trị, mở **Cửa hàng → Máy chủ**. Thêm máy chủ mới hoặc chỉnh sửa bản ghi tương ứng. Chọn **ZonelyCoreFiveM**. Nhập cổng TCP/HTTP của FiveM có thể truy cập từ bên ngoài. Tài nguyên dùng **SetHttpHandler**; cổng được xác định bởi **endpoint_add_tcp** trong cấu hình khởi động FiveM và chuyển tiếp của hosting.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-fivem-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1maXZlbS12aS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLWZpdmVtLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IsSQ4buLYSBjaOG7iSBJUCwgY+G7lW5nIGLhu5UgdHLhu6MsIEFQSSBLaMOzYToiLCJsb2NhbGUiOiJ2aSIsImxheW91dCI6eyJ3aWR0aCI6NzczLCJoZWlnaHQiOjQ5MSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC41OTA2MzEzNjQ1NjIxMTgyLCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNjc2MTcxMDc5NDI5NzM1MiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjU5MDYzMTM2NDU2MjExODIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC43MDA2MTA5OTc5NjMzNDAxLCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNzg2MTUwNzEyODMwOTU3MywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjcwMDYxMDk5Nzk2MzM0MDEsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC44MTA1OTA2MzEzNjQ1NjIxLCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuOTQyMzA1MjQ0Mzk5MTg1MywiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjgxMDU5MDYzMTM2NDU2MjEsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLWZpdmVtLnBuZyIsInZpIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tZml2ZW0tdmkucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-fivem-vi.png" alt="Server IP Address, Add-on Port, API Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Địa chỉ IP máy phục vụ">Hãy nhập độ ngược trong cấu hình máy phục vụ.</Card>
+  <Card title="Cổng 2. Cổng bổ sung">Hãy nhập độ ngược trong cấu hình máy phục vụ.</Card>
+  <Card title="3 Phím ADI">Hãy nhập độ ngược trong cấu hình máy phục vụ.</Card>
+</CardGroup>
+
+Khởi động lại nguồn và kết nối sản phẩm tới hồ sơ máy phục vụ tương ứng. Từ đầu tiên của lệnh sản xuất nên nằm trong số các lệnh cho phép trong nguồn.
+
+## Nhận lỗi #
+
+Kiểm tra API Phím và đồng hồ máy chủ trong số 401; IP, nguồn gốc và quyền câu lệnh trong 403 đáp ứng. Hãy kiểm tra tên thư mục nguồn và nguồn bắt đầu với ứng dụng 404. Xem bên ngoài. TCP Truy cập qua thời gian.
+
+[Cấu hình hàn](https://github.com/zonely-gen-tr/ZonelyCoreFiveM/blob/main/config.json)* [Máy phục vụ](/vi/guides/servers#zonelycorefivem)* [Kết nối và công cụ](/vi/integrations/overview)

@@ -1,0 +1,88 @@
+---
+title: "Square"
+description: "Access token, Location ID ve webhook hedefini eşleştirin."
+icon: "/images/doc-icons/odemeler--square.png"
+---
+
+<img src="/images/doc-icons/odemeler--square.png" alt="Square logosu" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Access token, Location ID ve webhook hedefini eşleştirin.
+
+## Sağlayıcı bilgilerini alın
+
+Square Developer Console’da uygulamanızı açın. **Credentials** bölümündeki ortamı seçin ve **Access token** değerini alın. **Locations** bölümünden aynı ortamdaki konumun **Location ID** bilgisini kopyalayın.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-square-5.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQXBwbGljYXRpb24gSUQsIEFjY2VzcyB0b2tlbiIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjo5NDUsImhlaWdodCI6Mjg1LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo4OTcsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDMzODYyNDMzODYyNDMzODY1LCJ5IjowLjEwODc3MTkyOTgyNDU2MTQyLCJ4MiI6MC45NjI5NjI5NjI5NjI5NjI5LCJ5MiI6MC40NzAxNzU0Mzg1OTY0OTEyNSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzM1NDQ5NzM1NDQ5NzM1LCJ5IjowLjEwODc3MTkyOTgyNDU2MTQyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzM4NjI0MzM4NjI0MzM4NjUsInkiOjAuNTQzODU5NjQ5MTIyODA3LCJ4MiI6MC45NjI5NjI5NjI5NjI5NjI5LCJ5MiI6MC45MDg3NzE5Mjk4MjQ1NjE1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MzU0NDk3MzU0NDk3MzUsInkiOjAuNTQzODU5NjQ5MTIyODA3LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-square-5.png" alt="Application ID, Access token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Application ID">Uygulama kimliğidir. Zonely Erişim Anahtarı alanına bunun yerine Access token girilir.</Card>
+  <Card title="2. Access token">Kopyalama simgesinden alın; Zonely Erişim Anahtarı alanına girin.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-square-7.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTcucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTctc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTG9jYXRpb24gSUQiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6MjMyLCJoZWlnaHQiOjE3MSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTg0LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjEzNzkzMTAzNDQ4Mjc1ODYyLCJ5IjowLjIwNDY3ODM2MjU3MzA5OTQsIngyIjowLjg2NjM3OTMxMDM0NDgyNzYsInkyIjowLjgwNzAxNzU0Mzg1OTY0OTEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTA5NDgyNzU4NjIwNjg5NiwieSI6MC4yMDQ2NzgzNjI1NzMwOTk0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-square-7.png" alt="Location ID" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Location ID">İlgili konumun bu sütundaki değerini Zonely Konum Kimliği alanına girin.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-square-12.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTEyLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNxdWFyZS0xMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTdWJzY3JpcHRpb24gbmFtZSwgTm90aWZpY2F0aW9uIFVSTCwgQVBJIHZlcnNpb24iLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6ODAyLCJoZWlnaHQiOjQwNywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzU0LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MjM5NDAxNDk2MjU5MzUyLCJ5IjowLjA4MzUzODA4MzUzODA4MzU0LCJ4MiI6MC45NTc2MDU5ODUwMzc0MDY1LCJ5MiI6MC4yODUwMTIyODUwMTIyODUwNCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzAwNzQ4MTI5Njc1ODEsInkiOjAuMDgzNTM4MDgzNTM4MDgzNTQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MjM5NDAxNDk2MjU5MzUyLCJ5IjowLjMzMTY5NTMzMTY5NTMzMTcsIngyIjowLjk1NzYwNTk4NTAzNzQwNjUsInkyIjowLjUzMzE2OTUzMzE2OTUzMzIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcwMDc0ODEyOTY3NTgxLCJ5IjowLjMzMTY5NTMzMTY5NTMzMTcsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MjM5NDAxNDk2MjU5MzUyLCJ5IjowLjY1NjAxOTY1NjAxOTY1NjEsIngyIjowLjk1NzYwNTk4NTAzNzQwNjUsInkyIjowLjg1OTk1MDg1OTk1MDg2LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MDA3NDgxMjk2NzU4MSwieSI6MC42NTYwMTk2NTYwMTk2NTYxLCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-square-12.png" alt="Subscription name, Notification URL, API version" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Subscription name">Zonely gibi tanıyacağınız bir ad yazın.</Card>
+  <Card title="2. Notification URL">Zonely Callback URL adresinin tamamını girin.</Card>
+  <Card title="3. API version">Alıcınızın desteklediği API sürümünü seçin.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-square-13.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTEzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNxdWFyZS0xMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJFdmVudHMiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6ODAyLCJoZWlnaHQiOjI3OSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzU0LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MjM5NDAxNDk2MjU5MzUyLCJ5IjowLjQ1ODc4MTM2MjAwNzE2ODQ2LCJ4MiI6MC45NTg4NTI4Njc4MzA0MjM5LCJ5MiI6MC44NzQ1NTE5NzEzMjYxNjQ5LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTMyMTY5NTc2MDU5ODUsInkiOjAuNDU4NzgxMzYyMDA3MTY4NDYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-square-13.png" alt="Events" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Events">Alıcınızın işlediği bildirim olaylarını seçin.</Card>
+</CardGroup>
+
+## Zonely kaydını hazırlayın
+
+Yönetim panelinde **Mağaza → Ödeme Yöntemleri** bölümünü açın. **Ödeme Yöntemi Ekle** ile yeni kayıt hazırlayın; **Başlık** alanına kullanıcıya gösterilecek adı yazın. Altyapı listesinden **Square** seçin.
+
+| Zonely alanı | Girilecek bilgi |
+| --- | --- |
+| **Erişim Anahtarı** | Access token; Application ID değildir. |
+| **Konum Kimliği** | Location ID; webhook Signature key değildir. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-square.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNxdWFyZS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktc3F1YXJlLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkVyacWfaW0gQW5haHRhcsSxLCBLb251bSBLaW1sacSfaSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6MTU0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMTg4MzExNjg4MzExNjg4MzIsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjQ2MTAzODk2MTAzODk2MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjE4ODMxMTY4ODMxMTY4ODMyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC41Mzg5NjEwMzg5NjEwMzksIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjgxMTY4ODMxMTY4ODMxMTcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC41Mzg5NjEwMzg5NjEwMzksInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-square.png" alt="Erişim Anahtarı, Konum Kimliği" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Erişim Anahtarı">Aynı sağlayıcı hesabındaki Erişim Anahtarı bilgisini girin.</Card>
+  <Card title="2. Konum Kimliği">Aynı sağlayıcı hesabındaki Konum Kimliği bilgisini girin.</Card>
+</CardGroup>
+
+## Bildirim adresini bağlayın
+
+Kaydı sakladıktan sonra **Düzenle** ile yeniden açın. **Callback URL** satırındaki kopyalama düğmesiyle bu kayda ait tam adresi alın. Sağlayıcıdaki bildirim alanına, sorgu parametreleri dahil, bu adresi aktarın.
+
+Uygulamada **Webhooks → Subscriptions** bölümünü açın. Notification URL alanını bu kaydın Callback URL değeriyle doldurun; ödeme akışının kullandığı olayları seçin. Aboneliğin Signature key değeri konum kimliğinin yerine yazılmaz.
+
+## İşlemi takip edin
+
+Ödemeyi **Mağaza → Ödemeler** bölümünden açın. Sağlayıcının işlem numarasını, tutarı ve ödeme durumunu ilgili kayıtla karşılaştırın. Bakiye yüklenmesi ile ürün teslimi ayrı kayıtlardan izlenir.
+
+[Square kaynağı](https://developer.squareup.com/docs/build-basics/access-tokens) · [Ödeme kayıtları ve geçmiş](/guides/payment-gateways) · [Ödeme yöntemleri](/payments/overview)

@@ -1,0 +1,42 @@
+---
+title: "Firewall und Traffic"
+description: "Konfigurieren Sie den eingebauten Webschutz und verbinden Sie das optionale Web- und Spiel-Gateway."
+icon: "/images/doc-icons/rehberler--guvenlik-duvari.svg"
+---
+
+Integrierter Schutz prüft Anfragen, die die PHP-Anwendung erreichen. Wählen Sie einen Zeitbereich im Traffic-Tab aus, um Trends zu überprüfen. Länderdetails werden angezeigt, wenn Standortdaten verfügbar sind.
+
+<a className="zn-doc-figure" href="/images/guide-202612/de/security.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9kZS9zZWN1cml0eS5wbmciLCAib3JpZ2luYWxTcmMiOiAiL2ltYWdlcy9ndWlkZS0yMDI2MTIvZGUvc2VjdXJpdHktc291cmNlLnBuZyIsICJhbHQiOiAiSVAtU2NodXR6IHVuZCBleHRlcm5lIEZpcmV3YWxsIFRhYnMiLCAiaHRtbEltYWdlIjogdHJ1ZSwgImxvY2FsZSI6ICJkZSIsICJsYXlvdXQiOiB7IndpZHRoIjogMTIzMCwgImhlaWdodCI6IDE1NywgImltYWdlWCI6IDAsICJpbWFnZVkiOiAwLCAiaW1hZ2VXaWR0aCI6IDEyMzAsICJiYWNrZ3JvdW5kIjogIiMwYjExMWIiLCAidHJhbnNwYXJlbnQiOiBmYWxzZX0sICJzaGFwZXMiOiBbeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuMTE2NTc1NTkxOTg1NDI4MDUsICJ5IjogMC40ODU3MTQyODU3MTQyODU3LCAieDIiOiAwLjIxMTI5MzI2MDQ3MzU4ODM1LCAieTIiOiAwLjgyMTQyODU3MTQyODU3MTQsICJjb2xvciI6ICIjNjBhNWZhIiwgIndpZHRoIjogMi41LCAidW5pdCI6IDEsICJmaWxsIjogZmFsc2UsICJ0aGVtZSI6ICJjdXN0b20ifSwgeyJ0eXBlIjogIm51bWJlciIsICJ4IjogMC4wMTU0ODI2OTU4MTA1NjQ2NjMsICJ5IjogMC42NTcxNDI4NTcxNDI4NTcxLCAiY29sb3IiOiAiIzYwYTVmYSIsICJ0ZXh0IjogIjEiLCAid2lkdGgiOiAyLCAidW5pdCI6IDF9LCB7InR5cGUiOiAicmVjdCIsICJ4IjogMC40Mjg5NjE3NDg2MzM4Nzk3NiwgInkiOiAwLjQ4NTcxNDI4NTcxNDI4NTcsICJ4MiI6IDAuNTQxODk0MzUzMzY5NzYzMiwgInkyIjogMC44MjE0Mjg1NzE0Mjg1NzE0LCAiY29sb3IiOiAiI2IxOTZmZiIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuNTU5MTk4NTQyODA1MTAwMiwgInkiOiAwLjY1NzE0Mjg1NzE0Mjg1NzEsICJjb2xvciI6ICIjYjE5NmZmIiwgInRleHQiOiAiMiIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX1dfQ== */}
+<img src="/images/guide-202612/de/security.png" alt="IP-Schutz und externe Firewall Tabs" />
+{/* ze:END */}
+</a>
+
+1. Prüfschwellenwerte für fehlgeschlagene Anmeldungen, falsche Verifizierungscodes und Regelverstöße im IP-Schutz: Legen Sie den Beobachtungszeitraum und die Blockdauer separat fest.
+2. Verwenden Sie die Registerkarte externer Schutz, um den Datenverkehr über Ihren eigenen Proxy zu leiten. Eingebaute Regeln funktionieren ohne separates Paket.
+
+## Externer Web- und Spielschutz
+
+**WAF** · [Windows](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Windows.zip) · [Linux](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Linux.zip) · [SHA256](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest)
+
+[Lesen Sie die Service Installation Guide](/de/guides/service-installation)
+
+Stellen Sie vor der Installation sicher, dass der Ursprungs-Webserver über HTTPS funktioniert. Legen Sie seine öffentliche IPv4-Adresse in der Konfiguration fest. Geben Sie für das Spielgateway auch die Adresse und den Port des Spielservers an.
+
+`setup.json → site` · `origin` · `game_origin` · `game_port`
+
+<a className="zn-doc-figure" href="/images/guide-202612/de/edge.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9kZS9lZGdlLnBuZyIsICJvcmlnaW5hbFNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9kZS9lZGdlLXNvdXJjZS5wbmciLCAiYWx0IjogIkV4dGVybmUgRmlyZXdhbGwtVmVyYmluZHVuZyIsICJodG1sSW1hZ2UiOiB0cnVlLCAibG9jYWxlIjogImRlIiwgImxheW91dCI6IHsid2lkdGgiOiA2OTIsICJoZWlnaHQiOiA0NzMsICJpbWFnZVgiOiAwLCAiaW1hZ2VZIjogMCwgImltYWdlV2lkdGgiOiA2OTIsICJiYWNrZ3JvdW5kIjogIiMwYjExMWIiLCAidHJhbnNwYXJlbnQiOiBmYWxzZX0sICJzaGFwZXMiOiBbeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuMDc0NDMzNjU2OTU3OTI4OCwgInkiOiAwLjQ3NjMwMzMxNzUzNTU0NSwgIngyIjogMC45MjU1NjYzNDMwNDIwNzEyLCAieTIiOiAwLjU5MDA0NzM5MzM2NDkyOSwgImNvbG9yIjogIiM2MGE1ZmEiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjA0MzY4OTMyMDM4ODM0OTUxNiwgInkiOiAwLjUzMzE3NTM1NTQ1MDIzNywgImNvbG9yIjogIiM2MGE1ZmEiLCAidGV4dCI6ICIxIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfSwgeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuMDc0NDMzNjU2OTU3OTI4OCwgInkiOiAwLjY2NTg3Njc3NzI1MTE4NDksICJ4MiI6IDAuOTI1NTY2MzQzMDQyMDcxMiwgInkyIjogMC43Nzk2MjA4NTMwODA1Njg3LCAiY29sb3IiOiAiI2IxOTZmZiIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuMDQzNjg5MzIwMzg4MzQ5NTE2LCAieSI6IDAuNzIyNzQ4ODE1MTY1ODc2NywgImNvbG9yIjogIiNiMTk2ZmYiLCAidGV4dCI6ICIyIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfSwgeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuNTIyNjUzNzIxNjgyODQ3OCwgInkiOiAwLjgxNzUzNTU0NTAyMzY5NjYsICJ4MiI6IDAuNzY4NjA4NDE0MjM5NDgyMiwgInkyIjogMC45MTk0MzEyNzk2MjA4NTMsICJjb2xvciI6ICIjNThkYmMxIiwgIndpZHRoIjogMi41LCAidW5pdCI6IDEsICJmaWxsIjogZmFsc2UsICJ0aGVtZSI6ICJjdXN0b20ifSwgeyJ0eXBlIjogIm51bWJlciIsICJ4IjogMC40OTE5MDkzODUxMTMyNjg2LCAieSI6IDAuODY5NjY4MjQ2NDQ1NDk3NywgImNvbG9yIjogIiM1OGRiYzEiLCAidGV4dCI6ICIzIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfV19 */}
+<img src="/images/guide-202612/de/edge.png" alt="Externe Firewall-Verbindung" />
+{/* ze:END */}
+</a>
+
+1. Geben Sie die Verwaltungsadresse ein, die von der Ursprungsserveradresse getrennt ist.
+2. Geben Sie den Verwaltungsschlüssel ein, der während des Setups generiert wurde.
+3. Testen Sie die Verbindung und speichern Sie das erfolgreiche Ergebnis.Nachdem Sie den DNS geändert haben, laden Sie die Website und überprüfen Sie das Verkehrsprotokoll.
+
+   `panel.json → waf` · `waf_key`
+
+Wenn Sie das Spiel-Gateway aktiviert haben, beginnen Sie mit einem Testspieler. Befolgen Sie die enthaltenen Anweisungen zur Weiterleitung von Spieleradressen. Vertrauen Sie nur Ihrem eigenen Gateway.
+
+`real-ip/SETUP.txt`

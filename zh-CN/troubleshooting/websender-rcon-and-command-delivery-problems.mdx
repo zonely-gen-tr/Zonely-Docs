@@ -1,0 +1,54 @@
+---
+title: "WebSender, RCON 和命令交付问题"
+description: "从网站得到的产品在游戏中不交付,WebSender 8000端口和主机脚本."
+icon: "/images/doc-icons/ui-terminal.svg"
+---
+
+购买产品或余额时 Zonely 存储,命令传输到相应的游戏服务器时,会通过 WebSender 或 RCON 协议。
+
+---
+
+## 最常被问到的问题和解决办法
+
+<AccordionGroup>
+  <Accordion title="WebSender 报告连接超时或连接被拒绝">
+    当您的网站无法访问 WebSender 插件时, 您会发现这个错误 TCP 游戏服务器上。
+
+    * **1. 安全墙(8000港)规则:**
+      Web 传感器默认 **TCP 8000** 聆听端口。如果游戏服务器关闭在机器上( Windows Firewall 或 Linux ?) 8000 端口外部连接, Zonely 服务器连接无法设置 。
+      * **Linux (英语:UFW):**
+        ```bash title="服务器终端"
+        sudo ufw allow 8000/tcp
+        sudo ufw reload
+        ```
+      * **窗口服务器 :** Windows 守护防火墙 - > *默认规则(《约束规则》 - >)* 新规则 - > * 港口 * TCP 8000 - > * 允许链接 *.
+      * **托管面板 :** 确认WebSender端口在Keyubu,Batihost或Rabisu等游戏服务器面板上"Port Management"或"security wall"标签上打开.
+
+    * **2. Cloudflare 橙云错误:**
+      用于您的 WebSender 地址 `websender.alanadiniz.com` 如果您正在使用子域, 此注册将打开 。 Cloudflare **橙花花花( 近名)** 不一定,当然 **灰云 ([ C]DNS 仅限)** 一定是这样的
+  </Accordion>
+
+  <Accordion title="WebSender 似乎已经连接, 但命令掉入了游戏控制台">
+    如果购买后连接测试失败, 尽管成功通过 :
+
+    * **密码和 hash 算法争端 :**
+      Zonely 管理小组 **服务器 – 编辑 – WebSender 密码** 与您的游戏服务器 `plugins/WebSender/config.yml` 文件中 `password` 确定字母的区间相同。密码中的土耳其字符(`ş`, `ı`, `ğ`)或不使用空间。
+    * **命令中的可变格式 :**
+      命令模板中玩家名称 `%player%`给医生看 `%amount%` 使用 Zonely 标准变量,如。假的后置变量(如 `{player}` 或 或 双 `%username%`)导致服务器上的语法错误.
+  </Accordion>
+
+  <Accordion title="玩家不在游戏中时不交付或消失">
+    Τ Minecraft 命令( 如 `/give %player% ...` 或 或 双 `/eco give %player% ...`)要求玩家在服务器上积极登录.
+
+    * **为什么根:** 如果玩家在网站上购物时不在游戏中,则服务器命令运行 *找到的"写字符"* (没有找到玩家)出错和物品可能不倒地而消失.
+    * **解决方案 :**
+      1. Zonely 管理小组 - > **储存 · 产品** 入于一节.
+      2. 编辑和 **"游戏中交付"(在线要求)** 激活选项。
+      3. 当这一选项开放时, Zonely 将产品带入量子;玩家在登录到服务器时会自动触发WebSender或ZonelyCore命令.
+  </Accordion>
+
+  <Accordion title="RCON和WebSender有什么区别,我应该选择哪一个?">
+    * **WebSender( 需要的):** Minecraft 是一个特别开发的插件。它使用加密散列验证、轻重和在大型服务器上稳定工作。
+    * **RCON:** Minecraft 服务器 `server.properties` 是位于文件中的协议。额外的插件不需要,但需要加密和端口安全 `rcon.password` 保留了很强的面积 `rcon.port` 必须安全地开放港口的外部入口。
+  </Accordion>
+</AccordionGroup>

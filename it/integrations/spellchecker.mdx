@@ -1,0 +1,41 @@
+---
+title: "Scrivere audit"
+description: "Gestisci l'audit turco su Minecraft chat sul giocatore."
+icon: "/images/doc-icons/baglantilar--yazim-denetimi.svg"
+---
+
+ZonelySpellChecker controlla i testi di chat selezionati del giocatore con il servizio di digitazione turco. L'audit viene aperto sul giocatore; nel primo caso è chiuso.
+
+## Installa il plugin
+
+[Pubblicazioni ufficiali](https://github.com/zonely-gen-tr/ZonelySpellChecker/releases/latest) Ottieni file JAR. Server **plugs/** Mettilo nella cartella e riavvialo. Il plugin deve accedere al servizio di digitazione tramite HTTPS.
+
+## Aprire la vettura
+
+Il giocatore può scegliere la modalità in gioco:
+
+<div className="zn-developer-code">
+
+```text title="Comandi del giocatore"
+/spellchecker fast
+/spellchecker full
+/spellchecker status
+/spellchecker off
+```
+
+</div>
+
+**Veloce** incantesimo, caratteri turchi, punta e controlla il layout di grande lettera. **full** include il controllo delle informazioni linguistiche sul lato del servizio. **status** indica lo stato personale; **off** chiude il controllo.
+
+## Modifica configurazione
+
+**Plugins/ZonelySpellChecker/config.yml** imposta i limiti di timeout, cache e richiesta attraverso di esso. La scelta del giocatore **data.yml** memorizzato in UUID. Configurazione di Admin **/spellchecker reload** con ricarica.
+
+I messaggi selezionati vengono inviati al servizio di digitazione esterno mentre il controllo è aperto. Il messaggio originale in errore di servizio viene eseguito in normale streaming di chat. I plugin utilizzando un pacchetto di chat completamente privato possono saltare l'evento di chat standard Bukkit.
+
+[Comandi e impostazioni](https://github.com/zonely-gen-tr/ZonelySpellChecker) · [Collegamenti e strumenti](/it/integrations/overview)
+
+
+<Note>
+Il controllo ortografico supporta solo testi in turco. Cambiare la lingua della documentazione non modifica le lingue supportate dallo strumento.
+</Note>

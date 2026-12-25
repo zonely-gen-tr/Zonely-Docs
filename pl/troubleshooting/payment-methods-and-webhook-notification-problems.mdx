@@ -1,0 +1,21 @@
+---
+title: "Metody płatności i problemy z powiadomieniem o pomocy przez internet"
+description: "Porównaj numer zamówienia, kwotę i walutę z danymi dostawcy. Sprawdź adres powiadomienia oraz weryfikację podpisu. Zrealizuj każde zamówienie tylko raz."
+icon: "/images/doc-icons/ui-credit-card.svg"
+---
+
+## Sprawdzanie powiadomień o płatności
+
+Porównaj numer zamówienia, kwotę i walutę z danymi dostawcy. Sprawdź adres powiadomienia oraz weryfikację podpisu. Zrealizuj każde zamówienie tylko raz.
+
+[Dostawcy płatności](/pl/payments/overview)
+
+<AccordionGroup>
+  <Accordion title="Jaka jest różnica między API Switch a Token po stronie klienta?">
+    Mieszanie tych dwóch wartości w szczególności w integracji Paddle jest częstym błędem:
+
+    * **Klucz API (`pdl_live_apikey_...`) na żywo:** Serwer zapewnia bezpieczne mówienie w tle z APIs Paddle. * API Switch * pole należy wprowadzić w panelu zarządzania.
+    * **Token (`live_...`):** Przeglądarka użytkownika jest kluczem ogólnym, który uruchamia okno płatności (Paddle Checkout). * W polu należy wpisać Token *.
+    * Gdy te dwa kluczowe lokalizacje zmienić okno płatności nie będzie otwarty lub zakup nie może być zatwierdzony.
+  </Accordion>
+</AccordionGroup>

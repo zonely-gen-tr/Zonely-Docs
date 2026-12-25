@@ -1,0 +1,42 @@
+---
+title: "Firewall e tráfego"
+description: "Configure a proteção da web e conecte o portal opcional."
+icon: "/images/doc-icons/rehberler--guvenlik-duvari.svg"
+---
+
+Os detalhes do país aparecem quando os dados de localização estão disponíveis.
+
+<a className="zn-doc-figure" href="/images/guide-202612/pt-BR/security.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9wdC1CUi9zZWN1cml0eS5wbmciLCAib3JpZ2luYWxTcmMiOiAiL2ltYWdlcy9ndWlkZS0yMDI2MTIvcHQtQlIvc2VjdXJpdHktc291cmNlLnBuZyIsICJhbHQiOiAiUHJvdGXDp8OjbyBJUCBlIGd1aWFzIGRlIGZpcmV3YWxsIGV4dGVybm9zLiIsICJodG1sSW1hZ2UiOiB0cnVlLCAibG9jYWxlIjogInB0LUJSIiwgImxheW91dCI6IHsid2lkdGgiOiAxMjMwLCAiaGVpZ2h0IjogMTU3LCAiaW1hZ2VYIjogMCwgImltYWdlWSI6IDAsICJpbWFnZVdpZHRoIjogMTIzMCwgImJhY2tncm91bmQiOiAiIzBiMTExYiIsICJ0cmFuc3BhcmVudCI6IGZhbHNlfSwgInNoYXBlcyI6IFt7InR5cGUiOiAicmVjdCIsICJ4IjogMC4xMTkzMDc4MzI0MjI1ODY1MiwgInkiOiAwLjQ4NTcxNDI4NTcxNDI4NTcsICJ4MiI6IDAuMjI0MDQzNzE1ODQ2OTk0NTMsICJ5MiI6IDAuODIxNDI4NTcxNDI4NTcxNCwgImNvbG9yIjogIiM2MGE1ZmEiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjAxNTQ4MjY5NTgxMDU2NDY2MywgInkiOiAwLjY1NzE0Mjg1NzE0Mjg1NzEsICJjb2xvciI6ICIjNjBhNWZhIiwgInRleHQiOiAiMSIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX0sIHsidHlwZSI6ICJyZWN0IiwgIngiOiAwLjQ5MjcxNDAyNTUwMDkxMDc2LCAieSI6IDAuNDg1NzE0Mjg1NzE0Mjg1NywgIngyIjogMC42MDQ3MzU4ODM0MjQ0MDgsICJ5MiI6IDAuODIxNDI4NTcxNDI4NTcxNCwgImNvbG9yIjogIiNiMTk2ZmYiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjYyMjA0MDA3Mjg1OTc0NDksICJ5IjogMC42NTcxNDI4NTcxNDI4NTcxLCAiY29sb3IiOiAiI2IxOTZmZiIsICJ0ZXh0IjogIjIiLCAid2lkdGgiOiAyLCAidW5pdCI6IDF9XX0= */}
+<img src="/images/guide-202612/pt-BR/security.png" alt="Proteção IP e guias de firewall externos." />
+{/* ze:END */}
+</a>
+
+1. Limites de revisão para logins fracassados, códigos de verificação incorretos e violações de regras na proteção IP.
+2. Use a guia de proteção externa para direcionar o tráfego através do seu próprio proxy.
+
+## Proteção externa da web e do jogo
+
+**WAF** · [Windows](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Windows.zip) · [Linux](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Linux.zip) · [SHA256](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest)
+
+[Leia o guia de instalação do serviço.](/pt-BR/guides/service-installation)
+
+Verifique se o servidor web de origem funciona em HTTPS antes da instalação, defina seu endereço IPv4 público na configuração, para o gateway do jogo, também especifique o endereço do servidor de jogo e a porta.
+
+`setup.json → site` · `origin` · `game_origin` · `game_port`
+
+<a className="zn-doc-figure" href="/images/guide-202612/pt-BR/edge.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9wdC1CUi9lZGdlLnBuZyIsICJvcmlnaW5hbFNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9wdC1CUi9lZGdlLXNvdXJjZS5wbmciLCAiYWx0IjogIkxpZ2HDp8OjbyBkZSBmaXJld2FsbCBleHRlcm5hLiIsICJodG1sSW1hZ2UiOiB0cnVlLCAibG9jYWxlIjogInB0LUJSIiwgImxheW91dCI6IHsid2lkdGgiOiA2OTIsICJoZWlnaHQiOiA0NzMsICJpbWFnZVgiOiAwLCAiaW1hZ2VZIjogMCwgImltYWdlV2lkdGgiOiA2OTIsICJiYWNrZ3JvdW5kIjogIiMwYjExMWIiLCAidHJhbnNwYXJlbnQiOiBmYWxzZX0sICJzaGFwZXMiOiBbeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuMDc0NDMzNjU2OTU3OTI4OCwgInkiOiAwLjQ3NjMwMzMxNzUzNTU0NSwgIngyIjogMC45MjU1NjYzNDMwNDIwNzEyLCAieTIiOiAwLjU5MDA0NzM5MzM2NDkyOSwgImNvbG9yIjogIiM2MGE1ZmEiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjA0MzY4OTMyMDM4ODM0OTUxNiwgInkiOiAwLjUzMzE3NTM1NTQ1MDIzNywgImNvbG9yIjogIiM2MGE1ZmEiLCAidGV4dCI6ICIxIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfSwgeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuMDc0NDMzNjU2OTU3OTI4OCwgInkiOiAwLjY2NTg3Njc3NzI1MTE4NDksICJ4MiI6IDAuOTI1NTY2MzQzMDQyMDcxMiwgInkyIjogMC43Nzk2MjA4NTMwODA1Njg3LCAiY29sb3IiOiAiI2IxOTZmZiIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuMDQzNjg5MzIwMzg4MzQ5NTE2LCAieSI6IDAuNzIyNzQ4ODE1MTY1ODc2NywgImNvbG9yIjogIiNiMTk2ZmYiLCAidGV4dCI6ICIyIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfSwgeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuNTkzODUxMTMyNjg2MDg0MSwgInkiOiAwLjgxNzUzNTU0NTAyMzY5NjYsICJ4MiI6IDAuODA3NDQzMzY1Njk1NzkyOSwgInkyIjogMC45MTk0MzEyNzk2MjA4NTMsICJjb2xvciI6ICIjNThkYmMxIiwgIndpZHRoIjogMi41LCAidW5pdCI6IDEsICJmaWxsIjogZmFsc2UsICJ0aGVtZSI6ICJjdXN0b20ifSwgeyJ0eXBlIjogIm51bWJlciIsICJ4IjogMC41NjMxMDY3OTYxMTY1MDQ4LCAieSI6IDAuODY5NjY4MjQ2NDQ1NDk3NywgImNvbG9yIjogIiM1OGRiYzEiLCAidGV4dCI6ICIzIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfV19 */}
+<img src="/images/guide-202612/pt-BR/edge.png" alt="Ligação de firewall externa." />
+{/* ze:END */}
+</a>
+
+1. Digite o endereço de gerenciamento, separado do servidor de origem.
+2. Digite a chave de gerenciamento gerada durante a configuração.
+3. Depois de mudar o DNS, carregue o site e verifique o registro de tráfego.
+
+   `panel.json → waf` · `waf_key`
+
+Se você habilitou o gateway do jogo, comece com um jogador de teste, siga as instruções incluídas para encaminhar os endereços do jogador, confie apenas em seu próprio gateway.
+
+`real-ip/SETUP.txt`

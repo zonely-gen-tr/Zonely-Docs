@@ -1,0 +1,36 @@
+---
+title: "ゾーンリー API"
+description: "パネルの API キーで GET および POST 操作を使用可能に使用します。"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+この参照の合計 **507 API操作** 利用可能: **137 GET**、**370 POST**。
+
+
+## 投稿・商品の作成
+
+```bash
+curl --request POST \
+  "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsAddController" \
+  --header "X-API-Key: $ZONELY_API_KEY" \
+  --form "name=スターターパッケージ" \
+  --form "categoryIDs=1" \
+  --form "details=パッケージの説明" \
+  --form "price=149" \
+  --form "image=@product.png"
+```
+
+`example.com` は、代わりにサイトアドレスを入力します。 `ZONELY_API_KEY`管理パネルから API スイッチ。 製品領域 [製品をつくり出す](/ja/developers/operations/create-products) の場所。
+
+## GET ・ リスト製品
+
+```bash
+curl "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsListController&start=0&length=10" \
+  --header "X-API-Key: $ZONELY_API_KEY"
+```
+
+## リクエストを送信
+
+パネルの API キーは既存の取引アドレスで有効です。 要求ヘッダー `X-API-Key` は加えます; アドレス `main` および `container` 参照から価値を得ます。 示する JSON か形態のフォーマットのボディを送って下さい。
+
+[API スイッチ](/ja/developers/api-switch) · [すべての取引](/ja/developers/api-operations) · [サンプルを要求して下さい](/ja/developers/request-samples)

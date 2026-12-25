@@ -1,0 +1,35 @@
+---
+title: "Karuseller"
+description: "GET /api/v1/sliders"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[Referanse for API v1](/nb/developers/api-v1)
+
+`GET /api/v1/sliders` · `GET /api/v1/sliders/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/sliders?limit=20&offset=0"
+```
+
+For lister bruker du next_offset som offset i neste forespørsel. null betyr siste side.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/sliders/1"
+```
+
+Rens HTML-feltene før du viser dem i et annet program.
+
+## Svarfelt
+
+| Svarfelt | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `name` | `string` / `null` |
+| `content_html` | `string` / `null` |
+| `image_id` | `string` / `null` |
+| `image_type` | `string` / `null` |
+| `created_at` | `string` / `null` |

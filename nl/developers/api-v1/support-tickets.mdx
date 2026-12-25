@@ -1,0 +1,34 @@
+---
+title: "Supporttickets"
+description: "GET /api/v1/support-tickets"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[API v1-referentie](/nl/developers/api-v1)
+
+`GET /api/v1/support-tickets` · `GET /api/v1/support-tickets/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/support-tickets?limit=20&offset=0"
+```
+
+Gebruik bij lijsten next_offset als offset voor het volgende verzoek. null geeft de laatste pagina aan.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/support-tickets/1"
+```
+
+## Antwoordvelden
+
+| Antwoordvelden | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `user_id` | `integer` / `null` |
+| `category_id` | `integer` / `null` |
+| `title` | `string` / `null` |
+| `status_id` | `integer` / `null` |
+| `created_at` | `string` / `null` |
+| `updated_at` | `string` / `null` |

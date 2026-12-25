@@ -1,0 +1,111 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Webhook bağlantısını dene",
+    "version": "1.0",
+    "description": "Webhook bağlantısını dene işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Webhooks_WebhooksTestController_POST",
+        "summary": "Webhook bağlantısını dene",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Webhooks"
+              ],
+              "default": "Webhooks"
+            },
+            "example": "Webhooks"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "WebhooksTestController"
+              ],
+              "default": "WebhooksTestController"
+            },
+            "example": "WebhooksTestController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "botName": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "botAvatar": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "webhookurl": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "data": {
+                    "type": "string",
+                    "description": "İşlem verisi."
+                  },
+                  "id": {
+                    "type": "string",
+                    "description": "Kayıt kimliği."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Webhooks&container=WebhooksTestController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --form 'type=ALAN_DEGERI' \\\n  --form 'botName=ALAN_DEGERI' \\\n  --form 'botAvatar=ALAN_DEGERI' \\\n  --form 'webhookurl=ALAN_DEGERI' \\\n  --form 'data=ALAN_DEGERI' \\\n  --form 'id=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

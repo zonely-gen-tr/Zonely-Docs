@@ -1,0 +1,53 @@
+---
+title: "Garry’s Mod RCON"
+description: "Passer til fjerninnstillinger ved serverregistrering."
+icon: "/images/doc-icons/baglantilar--garrysmod-rcon.svg"
+---
+
+Du kan sende butikkkommandoer til konsollen til spillserveren med Garry's Mod RCON tilkobling. Før serveren, fjernkonsollen, deretter forberede registrering på panelet.
+
+## Rediger serverfilen
+
+Stopp og stopp serveren **g/server.cfg/server.cfg** åpner filen. Bruk følgende innstillinger i den relevante delen som er tilgjengelig:
+
+<div className="zn-developer-code">
+
+```text title="garrysmod/cfg/server.cfg"
+rcon_password "YOUR_LONG_UNIQUE_RCON_PASSWORD"
+```
+
+</div>
+
+Forbered kommandoene for tillegg som spillmodus eller ULX med konsollformatet til plugin-relatert. Start serveren på nytt. Rediger hostingpanelet fra det permanente innstillingspanelet hvis det gjenskaper filen.
+
+## Legg til panelpost
+
+Ledelsespanel **Lagre → Servere** åpne delen. Legg til ny server eller rediger den tilsvarende posten. Registrer spillet **RCON** Velg lenken.
+
+| Panel area | Their |
+| --- | --- |
+| Server address | The game server address accessed from the web server. |
+| RCON Port | Ekstern TCP havnen RCON service. |
+| RCON Password | rcon_password value. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-rcon-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1yY29uLW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcmNvbi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTZXJ2ZXIgSVAtYWRyZXNzZSwgUkNPTi1wb3J0LCBSQ09OLXBhc3NvcmQiLCJsb2NhbGUiOiJuYiIsImxheW91dCI6eyJ3aWR0aCI6NzczLCJoZWlnaHQiOjI2MiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC4zMTY3OTM4OTMxMjk3NzA5NiwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjQ3NzA5OTIzNjY0MTIyMTQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC4zMTY3OTM4OTMxMjk3NzA5NiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjUyMjkwMDc2MzM1ODc3ODcsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC42ODMyMDYxMDY4NzAyMjksImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC41MjI5MDA3NjMzNTg3Nzg3LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNzI5MDA3NjMzNTg3Nzg2MywieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjg4OTMxMjk3NzA5OTIzNjYsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC43MjkwMDc2MzM1ODc3ODYzLCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1yY29uLnBuZyIsIm5iIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcmNvbi1uYi5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-rcon-nb.png" alt="Server IP Address, RCON Port, RCON Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Server IP-adresse">Skriv inn motstanden i serverkonfigurasjonen.</Card>
+  <Card title="2. RCON havn">Skriv inn motstanden i serverkonfigurasjonen.</Card>
+  <Card title="3. RCON passord">Skriv inn motstanden i serverkonfigurasjonen.</Card>
+</CardGroup>
+
+Forbered RCON TCP tilgang med UDP porten til spilltilkoblingen. 27015 er et vanlig brukt porteksempel; skriv inn den eksterne porten til din egen server.
+
+## Koble produktet til serveren
+
+Velg denne leveringsserveren i produktregistreringen. Skriv kommandoen i henhold til konsollsyntaksjen til spillet. Mode/plugins som gir spiller-ID og kommando bør også være riktig.
+
+Kontroller det aktive konsollpassordet i tidsgrensen og tilgang til TCP; verifiseringsfeil. Kontroller kommandoen til produktet hvis tilkoblingen ikke fungerer og leveres.
+
+[Serverkilde](https://wiki.facepunch.com/gmod/ConVars_In_Garrysmod) · [Felles RCON-felt](/nb/guides/servers#rcon) · [Tilkoblinger og verktøy](/nb/integrations/overview)

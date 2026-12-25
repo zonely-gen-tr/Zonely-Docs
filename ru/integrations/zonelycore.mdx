@@ -1,0 +1,78 @@
+---
+title: "ZonelyCore"
+description: "Подключите учетную запись Minecraft, магазин и криминальные модули к сайту."
+icon: "/images/doc-icons/baglantilar--zonelycore.svg"
+---
+
+ZonelyCore позволяет серверу Minecraft использовать учетные записи, хранить и криминальные модули с Zonely.
+
+## Установите плагин и зависимость
+
+[ZonelyCore из руководства по установке](https://github.com/zonely-gen-tr/ZonelyCore/blob/main/docs/KURULUM.md) Получите соответствующий пакет на серверной версии.Требуются **Новости** и **Месторасположение** установить версии. JAR файлы **plugs/** Создайте набор файлов в папку.
+
+## Подключайтесь к базе данных сайта
+
+Откройте часть панели Zonely **Настройки → База данных**. Получите адрес, порт, имя и информацию доступа к собственной базе данных. **plug-ins/ZonelyCore/config.yml** доступен в файле **database** Редактировать часть.
+
+<div className="zn-developer-code">
+
+```yaml title="плагины/ZonelyCore/config.yml — база данных"
+database:
+  type: "MySQL"
+  require-mysql: true
+  fail-open: false
+  mysql:
+    hikari: true
+    mariadb: false
+    host: "DATABASE_HOST"
+    port: "3306"
+    name: "DATABASE_NAME"
+    username: "DATABASE_USER"
+    password: "DATABASE_PASSWORD"
+```
+
+</div>
+
+**host**, **name**, **username** и **password** Заполните поля своим собственным соединением.Выберите MySQL или MariaDB диск предпочтения в соответствии с базой данных, которую вы используете.
+
+<a id="ceza-sistemi"></a>
+
+## Подготовьте модуль наказания
+
+<div className="zn-developer-code">
+
+```yaml title="плагины/ZonelyCore/config.yml — наказания"
+punishments:
+  enabled: true
+  allow:
+    ban: true
+    mute: true
+    warning: true
+  history:
+    page-size: 10
+  default-reason: "Причина не указана"
+```
+
+</div>
+
+Панель **Добавления → Загруженные → Уголовная конфигурация → Редактировать** От **Система** Выберите провайдера.Запрет, суштурма и журналы оповещения [Штрафы](/ru/guides/blocked-users) Следуйте разделу.
+
+## Серверный сервер
+
+Панель управления **Магазин → Серверы** открывает часть. Добавить новый сервер или отредактировать соответствующую запись. **ZonelyCore** Выбрать ссылку. Значение токена этого сервера находится в настройках магазина плагина **веб-токен** сопоставить с. Другие варианты модуля магазина [Руководство магазина](https://github.com/zonely-gen-tr/ZonelyCore/blob/main/docs/MAGAZA.md) Завершить по ссылке.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-core-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1jb3JlLXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tY29yZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJJUC3QsNC00YDQtdGBINGB0LXRgNCy0LXRgNCwLCDQv9C+0YDRgiDQsNC00LTQvtC90LAsINGC0L7QutC10L0iLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6NzczLCJoZWlnaHQiOjUxMiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC42MDc0MjE4NzUsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC42ODk0NTMxMjUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC42MDc0MjE4NzUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC43MTI4OTA2MjUsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC43OTQ5MjE4NzUsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC43MTI4OTA2MjUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC44MTgzNTkzNzUsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC45NDQ2NzE2MzA4NTkzNzUsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC44MTgzNTkzNzUsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLWNvcmUucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1jb3JlLXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-core-ru.png" alt="Server IP Address, Add-on Port, Token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Сервер IP-адрес">Введите счетчик в конфигурацию сервера.</Card>
+  <Card title="2. Добавить порт">Введите счетчик в конфигурацию сервера.</Card>
+  <Card title="3.Токен.">Введите счетчик в конфигурацию сервера.</Card>
+</CardGroup>
+
+Выберите эту регистрацию в качестве цели доставки продукта. После перезагрузки сервера просмотрите ссылку SQL и записи запуска модуля, который вы будете использовать.
+
+[Преступные поставщики](/ru/guides/addons/penalty-configuration) · [Серверы](/ru/guides/servers) · [Соединения и инструменты](/ru/integrations/overview)

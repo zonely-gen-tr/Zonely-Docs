@@ -1,0 +1,56 @@
+---
+title: "Płatność manualna"
+description: "Przygotowanie informacji meteorologicznych, opublikowanie opisu płatności i postępuj zgodnie z przychodzącymi operacjami."
+icon: "/images/doc-icons/odemeler--manuel-odeme.svg"
+---
+
+<img src="/images/doc-icons/odemeler--manuel-odeme.svg" alt="Manual payment logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Ręczna płatność pokazuje informacje o trasach zbierania, które śledzisz, takich jak przelew bankowy. W tej metodzie nie jest wprowadzony klucz dostawcy API.
+
+## Przygotuj metodę płatności
+
+Panel zarządzający **Przechowywanie → Metody płatności** otwiera część. **Dodaj metodę płatności** przygotowuje nową rejestrację z; **Tytuł** wpisz nazwę, aby pokazać użytkownikowi pole. Z listy infrastruktury **Podręcznik** Select. Na przykład nagłówek **Przelew bankowy** można.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-common-pl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNvbW1vbi1wbC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktY29tbW9uLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlR5dHXFgiwgSW5mcmFzdHJ1a3R1cmEgcMWCYXRuaWN6YSIsImxvY2FsZSI6InBsIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6MTU0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMTg4MzExNjg4MzExNjg4MzIsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjQ2MTAzODk2MTAzODk2MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjE4ODMxMTY4ODMxMTY4ODMyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC41Mzg5NjEwMzg5NjEwMzksIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjgxMTY4ODMxMTY4ODMxMTcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC41Mzg5NjEwMzg5NjEwMzksInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktY29tbW9uLnBuZyIsInBsIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jb21tb24tcGwucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-common-pl.png" alt="Title, Payment infrastructure" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Tytuł">Type nazwa, którą użytkownik zobaczy w opcjach płatności.</Card>
+  <Card title="2. Infrastruktura płatnicza">Wybierz dostawcę, którego chcesz połączyć</Card>
+</CardGroup>
+
+## Napisz informacje o koncie i opisie
+
+**Zawartość** dodaj nazwę banku, posiadacza konta i informacje IBAN do pola. Określ, co użytkownik zapisze do opisu powietrza i jak dotrzeć do Ciebie po dokonaniu płatności.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-manual-pl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LW1hbnVhbC1wbC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktbWFudWFsLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Ik5hZ8WCw7N3ZWsgaW5mb3JtYWN5am55LCBvcGlzIHDFgmF0bm/Fm2NpIiwibG9jYWxlIjoicGwiLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0Ijo3MDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4zMTk0NjUwODE3MjM2MjU1MywieSI6MC4yMDYyMTQ2ODkyNjU1MzY3LCJ4MiI6MC45MzkwNzg3NTE4NTczNTUxLCJ5MiI6MC4yNjU1MzY3MjMxNjM4NDE4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1MzkzNzU5Mjg2Nzc1NjQsInkiOjAuMjA2MjE0Njg5MjY1NTM2NywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMzQ0NzI1MTExNDQxMzA3NiwieSI6MC4zMDM2NzIzMTYzODQxODA4LCJ4MiI6MC45MTM4MTg3MjIxMzk2NzMxLCJ5MiI6MC42NzMwMjI1OTg4NzAwNTY0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkyODY3NzU2MzE1MDA3NDMsInkiOjAuMzAzNjcyMzE2Mzg0MTgwOCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1tYW51YWwucG5nIiwicGwiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LW1hbnVhbC1wbC5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-manual-pl.png" alt="Information header, Payment description" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Nagłówek informacji">Type nagłówka deskrypcji płatności.</Card>
+  <Card title="2. Opis płatności">Określić kanał informacji i śledzenia, aby zapisać do informacji o koncie, opis field.</Card>
+</CardGroup>
+
+Krótki opis może obejmować:
+
+- **Bank i odbiorca:** Bank i posiadacz konta do zapłaty.
+- **IBAN:** Użytkownik prześle konto.
+- **Opis powietrza:** Informacje wymagane do dopasowania procesu do użytkownika.
+- **Śledzenie płatności:** Data, kwota i numer transakcji, które mają być udostępnione z wnioskiem o wsparcie.
+
+Zapisz informacje. Użytkownik widzi opis, który przygotowałeś podczas wybierania tej metody podczas ładowania kredytu.
+
+## Kompletna płatność przychodząca
+
+Dopasuj do kolekcji w ruchach konta z użytkownikiem, kwotą i numerem transakcji. Następnie zakończ proces kredytowy odpowiedniego użytkownika z panelu zarządzania. Wyświetlanie opisu ręcznego nie wczytuje automatycznego salda.
+
+Dla ruchów kredytowych [Użytkownicy](/pl/guides/users)Dla negocjacji [Wnioski o wsparcie](/pl/guides/live-support) Użyj przewodnika.
+
+[Rejestry płatności i historia](/pl/guides/payment-gateways) · [Metody płatności](/pl/payments/overview)

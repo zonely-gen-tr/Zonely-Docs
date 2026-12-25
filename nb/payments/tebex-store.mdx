@@ -1,0 +1,207 @@
+---
+title: "Tebex Store"
+description: "Forhåndsinstallering av Tebex Store: prosjektåpning, offline plattformvalg, API-brytere, webhook og pakkeskaping."
+sidebarTitle: "Tebex Store"
+icon: "/images/doc-icons/odemeler--tebex-store.png"
+---
+
+<img src="/images/doc-icons/odemeler--tebex-store.png" alt="Tebex Store logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Denne siden forklarer trinnene som trengs for å selge kreditt gjennom Tebex Store på en enkel måte. Tebex Store plugin kobler til produktet og balanse salg direkte til Tebex infrastrukturen ved å erstatte den lokale kreditt lasting skjermen på nettstedet ditt.
+
+<Note>
+**Viktig:** Når Tebex Store-modulen er aktivert, er de klassiske kredittpakkene på styringspanelet deaktivert og erstatter Tebex Store. Kredittprodukter administreres nå fra pakker på siden av Tebex, ikke fra lokale pakker.
+</Note>
+
+## Hvordan beregne kreditt?
+
+Vår systemkredittmengde **Antall pakker** tar:
+
+* **100 kreditter** Pakke = **100 kreditt**
+* **250 kreditter**, **500 kreditter** Kredittmengden i pakkenavnene bør tydelig angis.
+* Hvis det ikke er noe nummer som heter pakke, kan salgsprisen på produktet brukes som sikkerhetskopi. Den mest garanterende måten er å skrive et klart nummer på pakkenavnet.
+
+---
+
+## 1. Aktiver Tebex-butikkmodulen i Zonely
+
+Fra ledelsens panel:
+**Settings → Addons → Puzzle Store**
+
+Aktiver Tebex Lagre modul og bytte til innstillingsskjerm.
+
+---
+
+## 2. Lag prosjekter på Tebex.io
+
+1. [Tebex Creator Panel](https://creator.tebex.io)Login til 'og logg på '**Opprett et prosjekt** Start (New Project)
+2. **Prosjektnavn** Skriv inn servernavnet i feltet.
+3. **Valuta** standardvaluta fra domenet (f.eks. Velg USD.
+4. **Ditt prosjekt** Fra **Jeg spiller en spillserver** Sjekk alternativet.
+5. Fortsett ved å bekrefte brukerkontrakten.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-01-create-project-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAxLWNyZWF0ZS1wcm9qZWN0LW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMS1jcmVhdGUtcHJvamVjdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJQcm9zamVrdG5hdm4sIFZhbHV0YSwgUHJvc2pla3RldCBkaXR0IChKZWcgZHJpdmVyIGVuIHNwaWxsc2VydmVyKSIsImxvY2FsZSI6Im5iIiwibGF5b3V0Ijp7IndpZHRoIjo4NjgsImhlaWdodCI6ODYzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo4MjAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMTI0NDIzOTYzMTMzNjQwNTYsInkiOjAuMjg3MzY5NjQwNzg3OTQ5LCJ4MiI6MC44NzU1NzYwMzY4NjYzNTk0LCJ5MiI6MC4zMzYwMzcwNzk5NTM2NTAwNiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44ODcwOTY3NzQxOTM1NDg0LCJ5IjowLjI4NzM2OTY0MDc4Nzk0OSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMTI0NDIzOTYzMTMzNjQwNTYsInkiOjAuNDUxOTExOTM1MTEwMDgxMSwieDIiOjAuODc1NTc2MDM2ODY2MzU5NCwieTIiOjAuNTAyODk2ODcxMzc4OTEwOCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44ODcwOTY3NzQxOTM1NDg0LCJ5IjowLjQ1MTkxMTkzNTExMDA4MTEsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjEyNTU3NjAzNjg2NjM1OTQ2LCJ5IjowLjU5MzI3OTI1ODQwMDkyNywieDIiOjAuNDMwODc1NTc2MDM2ODY2NCwieTIiOjAuNjY3NDM5MTY1NzAxMDQyOSwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC40NDIzOTYzMTMzNjQwNTUzLCJ5IjowLjU5MzI3OTI1ODQwMDkyNywidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMS1jcmVhdGUtcHJvamVjdC5wbmciLCJuYiI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDEtY3JlYXRlLXByb2plY3QtbmIucG5nIn19 */}
+<img src="/images/panel/tebex-store-20261028/tebex-01-create-project-nb.png" alt="Project Name, Currency, Your Project (I operate a game server)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={3}>
+  <Card title="1. Prosjektnavn">Type servernavn.</Card>
+  <Card title="2. Valuta">Velg reporter og salgsvaluta.</Card>
+  <Card title="3. Ditt prosjekt">Check 'Jeg driver en spillserver' alternativ.</Card>
+</CardGroup>
+
+---
+
+## 3. Spill og plattformvalg (valgfritt: Offline-modus)
+
+Fra spillelisten **Minecraft**Velg '.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-02-server-selection-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAyLXNlcnZlci1zZWxlY3Rpb24tbmIucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAyLXNlcnZlci1zZWxlY3Rpb24tc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTWluZWNyYWZ0IFZhbGciLCJsb2NhbGUiOiJuYiIsImxheW91dCI6eyJ3aWR0aCI6ODMzLCJoZWlnaHQiOjg0MCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6Nzg1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjI2MTcwNDY4MTg3Mjc0OTEsInkiOjAuMTg4MDk1MjM4MDk1MjM4MSwieDIiOjAuNDMyMTcyODY5MTQ3NjU5MDcsInkyIjowLjM3MTQyODU3MTQyODU3MTQ0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjQ0NDE3NzY3MTA2ODQyNzM3LCJ5IjowLjE4ODA5NTIzODA5NTIzODEsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDItc2VydmVyLXNlbGVjdGlvbi5wbmciLCJuYiI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDItc2VydmVyLXNlbGVjdGlvbi1uYi5wbmcifX0= */}
+<img src="/images/panel/tebex-store-20261028/tebex-02-server-selection-nb.png" alt="Minecraft Selection" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Minecraft utvalg">Klikk på Minecraft boks fra spillserverlisten.</Card>
+</CardGroup>
+
+### Plattformvalg: Minecraft Frakoblet
+
+<Warning>
+**Kritisk trinn:** Nødvendigvis på serverplattformskjermen **Minecraft** må velges!
+Hvis standarden "MinecraftJava Edition" er valgt, brukernavnet på Tebex prøver å verifisere brukernavnet via den opprinnelige kopien kjøpt i Mojang/Microsoft. Hvis spillerne ikke har noen premiumkonto eller registrerer seg på nettstedet med et annet navn i spillet, Tebex vil ikke bekrefte brukernavnet og betalingen vil mislykkes.
+**Minecraft** Den opprinnelige kopiverifisering fjernes når valgt; alle typer brukernavn og tverrplattform (Bedrock/Geyser) oppføringer anses glatt.
+</Warning>
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-03-minecraft-offline-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAzLW1pbmVjcmFmdC1vZmZsaW5lLW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMy1taW5lY3JhZnQtb2ZmbGluZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNaW5lY3JhZnQgT2ZmbGluZSBQbGF0Zm9ybSwgRm9ydHNldHQga25hcHBlbiIsImxvY2FsZSI6Im5iIiwibGF5b3V0Ijp7IndpZHRoIjo5MDMsImhlaWdodCI6NzA0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo4NTUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuNDkxNjk0MzUyMTU5NDY4NDQsInkiOjAuNDMxODE4MTgxODE4MTgxOCwieDIiOjAuNjY2NjY2NjY2NjY2NjY2NiwieTIiOjAuNjc2MTM2MzYzNjM2MzYzNiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC42Nzc3NDA4NjM3ODczNzU0LCJ5IjowLjQzMTgxODE4MTgxODE4MTgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjgxMDYzMTIyOTIzNTg4MDQsInkiOjAuODU5Mzc1LCJ4MiI6MC45MTI1MTM4NDI3NDY0MDA5LCJ5MiI6MC45MDYyNSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MjM1ODgwMzk4NjcxMDk3LCJ5IjowLjg1OTM3NSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMy1taW5lY3JhZnQtb2ZmbGluZS5wbmciLCJuYiI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDMtbWluZWNyYWZ0LW9mZmxpbmUtbmIucG5nIn19 */}
+<img src="/images/panel/tebex-store-20261028/tebex-03-minecraft-offline-nb.png" alt="Minecraft Offline Platform, Continue Button" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Minecraft Offline Platform">Check Minecraft Offline-alternativ fra plattformlisten.</Card>
+  <Card title="2. Fortsett knapp">Klikk på Fortsett-knappen for å bekrefte valget og passere til neste trinn.</Card>
+</CardGroup>
+
+---
+
+## 4. Offentlig Token, hemmelig nøkkel og Webhook URL
+
+Tebex Creator Panel fra venstre meny **Integrasjon** Åpne fanen.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-04-integrations-menu-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA0LWludGVncmF0aW9ucy1tZW51LW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNC1pbnRlZ3JhdGlvbnMtbWVudS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBUEkgTsO4a2tlbG1lbnksIFdlYmhvb2tzIE1lbnUiLCJsb2NhbGUiOiJuYiIsImxheW91dCI6eyJ3aWR0aCI6MzQ0LCJoZWlnaHQiOjM1NywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6Mjk2LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjExMDQ2NTExNjI3OTA2OTc3LCJ5IjowLjQ3NjE5MDQ3NjE5MDQ3NjE2LCJ4MiI6MC44ODk1MzQ4ODM3MjA5MzAzLCJ5MiI6MC41NzcwMzA4MTIzMjQ5Mjk5LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkxODYwNDY1MTE2Mjc5MDcsInkiOjAuNDc2MTkwNDc2MTkwNDc2MTYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjExMDQ2NTExNjI3OTA2OTc3LCJ5IjowLjU5NjYzODY1NTQ2MjE4NDksIngyIjowLjg4OTUzNDg4MzcyMDkzMDMsInkyIjowLjY5NzQ3ODk5MTU5NjYzODYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTE4NjA0NjUxMTYyNzkwNywieSI6MC41OTY2Mzg2NTU0NjIxODQ5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA0LWludGVncmF0aW9ucy1tZW51LnBuZyIsIm5iIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNC1pbnRlZ3JhdGlvbnMtbWVudS1uYi5wbmcifX0= */}
+<img src="/images/panel/tebex-store-20261028/tebex-04-integrations-menu-nb.png" alt="API Keys Menu, Webhooks Menu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. API-nøkler meny">Åpne API bytter seksjon.</Card>
+  <Card title="2. Webhooks Menu">Manage bestillingsvarslingspunkter.</Card>
+</CardGroup>
+
+### Kopier API nøkler
+
+1. **Integrasjon → API Keys** Skriv inn delen.
+2. **Offentlig Token** kopiere verdi og kopiere verdien i Zonely styringspanel **Offentlig Token** Lim den inn i feltet.
+3. Hvis det ikke er noen nøkkel i Private Key feltet **Selskapets** Opprette en ny nøkkel ved å trykke på knappen og i Zonely **TEBEX Hemmelig nøkkel** Lim den inn i feltet.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-05-api-keys-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA1LWFwaS1rZXlzLW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNS1hcGkta2V5cy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJQcml2YXQgbsO4a2tlbHByb2R1a3Nqb24gKEdyZWF0ZSksIE9mZmVudGxpZyB0b2tlbnZlcmRpIiwibG9jYWxlIjoibmIiLCJsYXlvdXQiOnsid2lkdGgiOjEwNzIsImhlaWdodCI6NDg1LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDI0LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjgzMzk1NTIyMzg4MDU5NzEsInkiOjAuNDM3MTEzNDAyMDYxODU1NjcsIngyIjowLjg5NzM4ODA1OTcwMTQ5MjUsInkyIjowLjQ5NDg0NTM2MDgyNDc0MjMsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTA2NzE2NDE3OTEwNDQ3OCwieSI6MC40MzcxMTM0MDIwNjE4NTU2NywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNjA1NDEwNDQ3NzYxMTk0LCJ5IjowLjY0MzI5ODk2OTA3MjE2NSwieDIiOjAuOTQxMjMxMzQzMjgzNTgyLCJ5MiI6MC43MjE2NDk0ODQ1MzYwODI1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1MDU1OTcwMTQ5MjUzNzMsInkiOjAuNjQzMjk4OTY5MDcyMTY1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA1LWFwaS1rZXlzLnBuZyIsIm5iIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNS1hcGkta2V5cy1uYi5wbmcifX0= */}
+<img src="/images/panel/tebex-store-20261028/tebex-05-api-keys-nb.png" alt="Private Key Production (Generate), Public Token Value" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Privat Nøkkelproduksjon (generasjon)">Opprett ny nøkkel ved å klikke på Opprette knappen og skriv inn Zonely TEBEX Secret Key felt.</Card>
+  <Card title="2. Offentlig token verdi">Kopier den offentlige token verdi og lim den inn i Zonely Offentlig Token felt.</Card>
+</CardGroup>
+
+### Webhook URL definisjon
+
+1. I panelet av midx **Integrasjon → Webhooks → Endepunkter → Legg til endepunkt** Klikk på knappen.
+2. Velg alle hendelser.
+3. **Endepunkt URL** Skriv inn følgende varseladresse i avsnittet:
+
+```
+https://siteniz.com/process/tebex_store
+```
+
+4. Registrer. Skriv inn webhook delen for å sjekke integrasjon passform er riktig.
+
+> [!WARNING]
+> **Viktig:** Webhook har ikke en bestillingsvarsel uten å verifisere. Tebex bekrefter ditt nettsteds svar ved å sende test webhook først.
+
+---
+
+## 5. Lag kredittpakke
+
+1. I panelet av midx **Pakker** Skriv inn delen.
+2. **Legg til ny → Pakke** Klikk på alternativet.
+3. Skriv pakkenavnet med kredittmengde:
+   * `100 Kredi`
+   * `250 Kredi`
+   * `500 Kredi`
+4. Fyll ut pris, beskrivelse, kategori og visuell informasjon.
+5. **Opprette a** Lagre med.
+
+> [!TIP]
+> Du må skrive beløpet på kreditt i et klart nummer på pakkenavnet (`100 Kredi` som). Systemet leser automatisk dette nummeret og legger det til brukerkontokreditten.
+
+---
+
+## 6. Hvis du mottar leveringsfeil
+
+Noen ganger kan det være viktig å opprette en pakke **Hjem**. Denne varslingen viser at webhook URL på toppen ennå ikke er verifisert.
+
+Hvis du mottar en slik advarsel:
+1. Første **API-nøkler** og **Webhook** Komplett trinn.
+2. Lagre pakken igjen etter Webhook verifisering er vellykket.
+3. For kreditt lasting pakker, trenger du ikke å legge til i-på-spill skript (leverbar) på Tebex siden; systemet laster automatisk opp kreditt via webhooks.
+
+---
+
+## 7. Live (Live) overgang til salg og Tebex godkjenningstrinn
+
+Når du har opprettet prosjektet, er det en onboarding varselvarsel som ligger øverst på forvaltningspanelet:
+
+![Tebex Onboarding Notice](/images/panel/tebex-store-20261028/tebex-06-onboarding-banner-nb.png)
+
+> **Fortsett om bord:** *Du kan bare bruke betalingsmetodene som prosjektet ditt er installasjons- og godkjenningsarbeid fra vårt innholds- og sikkerhetsteam.*
+> Bare testmetoder er aktive til butikken din er undersøkt og godkjent av Tebex Innhold og sikkerhetsteam. For å få ekte spillerbetalinger (for å gå i livemodus) **Før du bor** trinnene må være fullført.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-07-before-you-can-go-live-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA3LWJlZm9yZS15b3UtY2FuLWdvLWxpdmUtbmIucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA3LWJlZm9yZS15b3UtY2FuLWdvLWxpdmUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiS29uZmlndXJlciBwcm9kdWt0bGV2ZXJpbmcgKFdlYmhvb2sgLSBGZXJkaWcpLCBPcHByZXR0IGVuIHBha2tlIChLcmVkaS1wYWtrZW4gLSBmZXJkaWcpLCBCZWtyZWZ0IGt1bmRlc3VwcG9ydGtvbnRha3QgKFN1cHBvcnQtZS1wb3N0KSwgTGluay1ib2sgKFdhbGxldC9SZWdpc3RyYXNqb25za29udG8pLCBPcHByZXR0IGRpbiBsYWdlcmZyb250IChNb3VudCBTaG93Y2FzZSkiLCJsb2NhbGUiOiJuYiIsImxheW91dCI6eyJ3aWR0aCI6MTA3MiwiaGVpZ2h0Ijo0OTcsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwMjQsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM5MTc5MTA0NDc3NjExOTQsInkiOjAuMTkzMTU4OTUzNzIyMzM0LCJ4MiI6MC4yNTQ2NjQxNzkxMDQ0Nzc2NCwieTIiOjAuNTQxMjQ3NDg0OTA5NDU2NywiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNjM5OTI1MzczMTM0MzI4NiwieSI6MC4xOTMxNTg5NTM3MjIzMzQsInRleHQiOiIxIiwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjI3MzMyMDg5NTUyMjM4ODEsInkiOjAuMTkzMTU4OTUzNzIyMzM0LCJ4MiI6MC40ODk3Mzg4MDU5NzAxNDkyNCwieTIiOjAuNTQxMjQ3NDg0OTA5NDU2NywiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC40OTkwNjcxNjQxNzkxMDQ0NiwieSI6MC4xOTMxNTg5NTM3MjIzMzQsInRleHQiOiIyIiwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjUwODM5NTUyMjM4ODA1OTcsInkiOjAuMTkzMTU4OTUzNzIyMzM0LCJ4MiI6MC43MjQ4MTM0MzI4MzU4MjA5LCJ5MiI6MC41NDEyNDc0ODQ5MDk0NTY3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjczNDE0MTc5MTA0NDc3NjIsInkiOjAuMTkzMTU4OTUzNzIyMzM0LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC43NDM0NzAxNDkyNTM3MzEzLCJ5IjowLjE5MzE1ODk1MzcyMjMzNCwieDIiOjAuOTU5ODg4MDU5NzAxNDkyNSwieTIiOjAuNTQxMjQ3NDg0OTA5NDU2NywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjkyMTY0MTc5MTA0NDc4LCJ5IjowLjE5MzE1ODk1MzcyMjMzNCwidGV4dCI6IjQiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM5MTc5MTA0NDc3NjExOTQsInkiOjAuNTgxNDg4OTMzNjAxNjA5NywieDIiOjAuMjU0NjY0MTc5MTA0NDc3NjQsInkyIjowLjg5NzM4NDMwNTgzNTAxLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI2Mzk5MjUzNzMxMzQzMjg2LCJ5IjowLjU4MTQ4ODkzMzYwMTYwOTcsInRleHQiOiI1IiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDctYmVmb3JlLXlvdS1jYW4tZ28tbGl2ZS5wbmciLCJuYiI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDctYmVmb3JlLXlvdS1jYW4tZ28tbGl2ZS1uYi5wbmcifX0= */}
+<img src="/images/panel/tebex-store-20261028/tebex-07-before-you-can-go-live-nb.png" alt="Configure product delivery (Webhook - Completed), Create a package (Credi Package - Completed), Confirm customer support contact (Support Email), Link Wallet (Wallet/Registration Account), Create your storefront (Mount Showcase)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Konfigurer levering (Fullfør)">
+    **Allerede gjort:** 4. trinn i trinn `https://siteniz.com/process/tebex_store` Webhook-tilkoblingen legges til og leveringsjusteringen er fullført.
+  </Card>
+  <Card title="2. Opprett pakke (Fullfør)">
+    **Allerede gjort:** 5. kredittpakker som er kompatible med nettstedet i trinn (`100 Kredi` etc.) opprettet.
+  </Card>
+  <Card title="3. Støttekontakt (Innhold)">
+    **Gå til utsjekkingsinnstillinger** Klikk på lenken og verifiser din offisielle e-postadresse som spillerne kan få tilgang til deg.
+  </Card>
+  <Card title="4. Link Lommebok (varsle)">
+    **Link Lommebok** Koble bank- eller betalingsplånbokmetoden for å overføre salgsinntektene dine ved å trykke på knappen.
+  </Card>
+  <Card title="5. Opprette Storefront (ved)">
+    **Gå til Storefront** Start eller lagre lagerskjermen med.
+  </Card>
+</CardGroup>
+
+<Note>
+**Godkjenningsprosessen:** Når du fullfører e-post, lommebok og skjermtrinn, vil prosjektet ditt bli mottatt i konfirmasjonskøen til Tebex innholds- og sikkerhetsteam. Når anmeldelsen er godkjent, fjernes varselet i testmodus på toppen og Tebex Butikken begynner å fungere som live (Live) direkte med faktiske betalinger.
+</Note>
+
+Installasjonen er fullført. Nå kan du gjøre kredittsalg med Tebex Store og sikre at bestillinger er fullført automatisk.
+
+[Utsjekking](/nb/payments/tebex-checkout) · [Oversikt over betalingsmetoder](/nb/payments/overview) · [Bestillinger](/nb/guides/orders)

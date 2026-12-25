@@ -1,0 +1,61 @@
+---
+title: "ZonelyCoreFiveM"
+description: "Bereiten Sie FiveM-Quelle und HTTP-Skriptverbindung vor."
+icon: "/images/doc-icons/baglantilar--fivem.svg"
+---
+
+ZonelyCoreFiveM funktioniert mit der FiveM-Quelle von Befehlen, die über die Site gesendet werden. Serveradresse, HTTP-Port und der übliche API-Schlüssel werden in der Panel-Aufzeichnung verwendet.
+
+## Platzieren Sie die Quelle
+
+[Projektdateien](https://github.com/zonely-gen-tr/ZonelyCoreFiveM) **resources/zonelycorefivem/** Legen Sie es in den Ordner. **fxmanifest.lua**, **Server.js** und **config.json** sollten direkt in diesem Ordner sein.
+
+<div className="zn-developer-code">
+
+```text title="server.cfg · Ressourcen-Startup"
+ensure zonelycorefivem
+```
+
+</div>
+
+## Schlüssel und Berechtigungen bearbeiten
+
+<div className="zn-developer-code">
+
+```json title="config.json · relevante Felder"
+{
+  "apiKey": "KENDI_UZUN_BENZERSIZ_ANAHTARIN",
+  "allowedOrigins": ["https://siteadresin.example"],
+  "ipWhitelist": ["203.0.113.10"],
+  "whitelist": ["say", "add_principal", "remove_principal"],
+  "logCommands": true
+}
+```
+
+</div>
+
+**apiKey** Passen Sie den Wert mit dem API Schlüsselbereich auf dem Panel an. **nicht stichhaltig** Site-Adressen, **ipWhitelist** IP-Adresse des Webservers, **whitelist** bestimmt die zulässigen Befehle. Verwenden Sie die IP-Informationen Ihres eigenen Servers anstelle der Beispiel-IP.
+
+## Fügen Sie HTTP Link hinzu
+
+Management-Panel **Speichern → Server** öffnen Sie das Teil. Fügen Sie einen neuen Server hinzu oder bearbeiten Sie den entsprechenden Datensatz. **ZonelyCoreFiveM** Wählen Sie aus. Geben Sie FiveMs TCP/HTTP-Port ein, auf den von außen zugegriffen wird. Quelle **SetHttpHandler** verwendet; Port FiveM in der Anfangseinstellung **endpoint_add_tcp** und wird durch Hosting-Redirect bestimmt.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-fivem-de.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1maXZlbS1kZS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLWZpdmVtLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlNlcnZlciBJUC1BZHJlc3NlLCBBZGQtb24tUG9ydCwgQVBJIEtleSIsImxvY2FsZSI6ImRlIiwibGF5b3V0Ijp7IndpZHRoIjo3NzMsImhlaWdodCI6NDkxLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo3MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjU5MDYzMTM2NDU2MjExODIsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC42NzYxNzEwNzk0Mjk3MzUyLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNTkwNjMxMzY0NTYyMTE4MiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjcwMDYxMDk5Nzk2MzM0MDEsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC43ODYxNTA3MTI4MzA5NTczLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNzAwNjEwOTk3OTYzMzQwMSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjgxMDU5MDYzMTM2NDU2MjEsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC45NDIzMDUyNDQzOTkxODUzLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuODEwNTkwNjMxMzY0NTYyMSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tZml2ZW0ucG5nIiwiZGUiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1maXZlbS1kZS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-fivem-de.png" alt="Server IP Address, Add-on Port, API Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Server-IP-Adresse">Enter die Gegensätzlichkeit in Ihrer Server-Konfiguration.</Card>
+  <Card title="2. Zusatzhafen">Enter die Gegensätzlichkeit in Ihrer Server-Konfiguration.</Card>
+  <Card title="3. API-Schlüssel">Enter die Gegensätzlichkeit in Ihrer Server-Konfiguration.</Card>
+</CardGroup>
+
+Starten Sie die Quelle neu und verbinden Sie das Produkt mit dem entsprechenden Server-Eintrag. Das erste Wort des Produktbefehls sollte unter den in der Quelle erlaubten Befehlen sein.
+
+## Fehler machen
+
+API Schlüssel und Serveruhr in 401 Antwort; IP, Ursprung und Befehlsberechtigungen in 403 Antwort Überprüfen Sie den Quellordnernamen und Quellstart in 404 Antwort Sehen Sie externe TCP Zugriff im Laufe der Zeit.
+
+[Schweißkonfiguration](https://github.com/zonely-gen-tr/ZonelyCoreFiveM/blob/main/config.json) · [Server](/de/guides/servers#zonelycorefivem) · [Verbindungen und Werkzeuge](/de/integrations/overview)

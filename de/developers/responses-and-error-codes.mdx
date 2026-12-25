@@ -1,0 +1,25 @@
+---
+title: "Antworten und Fehlercodes"
+description: "Lesen Sie Transaktionsantworten und Fehlermeldungen."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+| HTTP | Beschreibung |
+| --- | --- |
+| `200` | Der Prozess kehrte zur Antwort zurück. Die Ergebnisse werden in der Referenz des Prozesses angezeigt. |
+| `401` | Schlüssel ungültig oder aus API. |
+| `403` | Der Zugriff auf Transaktion oder Registrierung wurde abgelehnt. |
+| `404` | Keine Quelle. |
+| `405` | Die Anforderungsmethode wird nicht unterstützt. |
+| `413` | Die Anfrage Body Limit wurde überschritten. |
+| `422` | Ungültige Anfragebereiche oder JSON-Körper. |
+| `429` | Das Anforderungslimit wurde überschritten. Annahme `Retry-After` wartet bis zur Zeit. |
+| `503` | Der Prozess konnte vorübergehend nicht abgeschlossen werden. |
+
+Gibt das Ergebnis des Prozesses `status`, `success` und `message` aus den Bereichen zurück, z. B.:
+
+```json
+{"status":"success","message":"Produkt erfolgreich hinzugefügt."}
+```
+
+Überprüfen Sie die entsprechende Liste, bevor Sie sie erneut an eine Anforderung senden, die eine Registrierung erstellt.

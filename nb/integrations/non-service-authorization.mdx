@@ -1,0 +1,51 @@
+---
+title: "Ikke-tjeneste autorisasjon"
+description: "Ta LuckPerms-gruppene i en varig og permanent med brukeren eller produktet."
+icon: "/images/doc-icons/baglantilar--luckperms.svg"
+---
+
+Du kan direkte gi en siderolle uten å vente på konsollkommando gjennom rollen som spillemyndighet ved å koble til LuckPerms-gruppen. Denne funksjonen [LuckPerms](/nb/integrations/luckperms) fungerer via tilkobling.
+
+<Note>
+**Fellesstruktur:** Zonelys hovedrollesystem og hudgjenopprettingstabeller er i felles struktur, så det er et optimalisert system uten ekstra tabellkostnader eller en reléserver. Spilleren gjenspeiles i rollen og myndigheten definert fra nettstedet når du går inn på serveren direkte i spillet.
+</Note>
+
+## Forbered felles lagring
+
+[LuckPerms-link](/nb/integrations/luckperms) komplett. Database og spillserver database **zonely_perms_** Bruk tabell prefiks.
+
+## Opprett VIP rolle
+
+**Brukere → Roller → Roller → Rollesett** Åpne veien. Skriv rollenavn og **Spill Authorization → Authorization-tillatelser** felt **gruppe.vip** add. Same navn på LuckPerms siden **VIP** gruppe må være. Rolle av tillatelser på stedet **Permits** Velg fra fanen.
+
+## Velg tiden
+
+**Varighet** For permanent autorisasjon på fanen **Ubegrenset**For autorisasjon med slutten **Begrenset** Velg. Skriv inn tiden i begrenset rolle; for eksempel **30d** 30 dager, **10m** -Du kan spare på Rolu.
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r11-sure-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUaWRzdHlwZSwgUm9sbGV0aWQiLCJsb2NhbGUiOiJuYiIsImxheW91dCI6eyJ3aWR0aCI6OTM5LCJoZWlnaHQiOjI5OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6ODkxLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA2Mzg5Nzc2MzU3ODI3NDc2LCJ5IjowLjI4NDgxNTQzNjI0MTYxMDc2LCJ4MiI6MC45MzYxMDIyMzY0MjE3MjUyLCJ5MiI6MC40MjU3NTUwMzM1NTcwNDY5NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDc4MTY4MjY0MTEwNzU2LCJ5IjowLjI4NDgxNTQzNjI0MTYxMDc2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNjM4OTc3NjM1NzgyNzQ3NiwieSI6MC42NTIyNjUxMDA2NzExNDEsIngyIjowLjkzNjEwMjIzNjQyMTcyNTIsInkyIjowLjc5OTkxNjEwNzM4MjU1MDQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ3ODE2ODI2NDExMDc1NiwieSI6MC42NTIyNjUxMDA2NzExNDEsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcm9sZXMtZ3VpZGUtMjAyNjEwMjUvcjExLXN1cmUucG5nIiwibmIiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLW5iLnBuZyJ9fQ== */}
+<img src="/images/panel/roles-guide-20261025/r11-sure-nb.png" alt="Time Type, Role Time" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Tidstype">Velg begrensede eller ubegrensede roller.</Card>
+  <Card title="2. Rolletid">Enter tiden for begrenset autorisasjon.Z</Card>
+</CardGroup>
+
+## Koble til brukeren eller produktet
+
+<Tabs>
+<Tab title="Brukeravtale">
+**Roller → Roller Ver** Velg brukeren og rollen du forbereder deg på skjermen. **Gi** Fullfør oppgaven med knappen.
+</Tab>
+<Tab title="Sorter etter produkt">
+Rediger det aktuelle produktet. **General → Roller som skal tildeles** Velg rollen i feltet og lagre produktet. Varighet, rolle **Varighet** Det er definert på fanen.
+</Tab>
+</Tabs>
+
+## Se den gjenværende tiden
+
+Finn brukerpost på rullesiden. Du kan se datoen og gjenværende tidspunkt for slutt ved å komme på klokkeikonet ved siden av den periodiske rollen. Ingen tidsbehandler i permanent rolle.
+
+[LuckPerms guide](/nb/integrations/luckperms) · [Produkter](/nb/guides/products) · [Rolleinnstillinger](/nb/guides/permissions) · [Tilkoblinger og verktøy](/nb/integrations/overview)

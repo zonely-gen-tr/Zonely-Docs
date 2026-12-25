@@ -1,0 +1,33 @@
+---
+title: "ZonelyCore Kurulum ve Bağlantı Sorunları"
+description: "ZonelyCore, Minecraft sunucunuzdaki hesap, mağaza ve diğer etkin modülleri Zonely web paneline bağlar."
+icon: "/images/doc-icons/ui-puzzle.svg"
+---
+
+ZonelyCore, Minecraft sunucunuzdaki hesap, mağaza ve diğer etkin modülleri Zonely web paneline bağlar.
+
+---
+
+## En Sık Karşılaşılan Sorunlar ve Çözümleri
+
+<AccordionGroup>
+  <Accordion title="ZonelyCore BungeeCord veya Velocity proxy sunucusunda çalışmıyor">
+
+ZonelyCore JAR dosyasını BungeeCord veya Velocity proxy sunucusuna değil, Spigot/Paper tabanlı oyun sunucusunun `plugins/` klasörüne yükleyin. Oyun sunucusunu yeniden başlatıp açılış kaydını inceleyin.
+
+  </Accordion>
+
+  <Accordion title="ZonelyCore panel veritabanına bağlanamıyor">
+
+`plugins/ZonelyCore/config.yml` içindeki `database.mysql` bağlantı bilgilerini ve veritabanına erişimi kontrol edin. Mağaza kullanılıyorsa `web-token`, panelde ilgili oyun sunucusu için oluşturulan token ile eşleşmelidir. Genel kurulum için `web-token` doldurulması gerekmez.
+
+  </Accordion>
+
+  <Accordion title="Oyun içi menüler açılmıyor">
+
+Mağaza için `/store`, profil için `/webprofile`, yönetim yardımı için `/zc` kullanın. ProtocolLib ve PlaceholderAPI bağımlılıklarını kurun; kullanacağınız modülü `config.yml` içinde etkinleştirin. Sunucuyu yeniden başlatıp konsoldaki yükleme hatalarını kontrol edin.
+
+  </Accordion>
+</AccordionGroup>
+
+[ZonelyCore · SpigotMC](https://www.spigotmc.org/resources/core-zonely-eklentisi-web-paneli-ma%C4%9Faza-hesap-g%C3%BCvenli%C4%9Fi-ve-turnuva-sistemleri.129652/)

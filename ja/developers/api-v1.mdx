@@ -1,0 +1,64 @@
+---
+title: "API v1 リファレンス"
+description: "このバージョンは読み取り専用です。レスポンスには以下に定義したフィールドが含まれます。"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+このバージョンは読み取り専用です。レスポンスには以下に定義したフィールドが含まれます。
+
+[API クイックスタート](/ja/developers/overview)
+
+## リリース状況
+
+このルートはローカル開発版で検証済みです。利用にはインストール先に API v1 の更新が必要です。
+
+## 認証
+
+自分の Zonely サイトのアドレスを使います。管理パネルで API を有効にし、キーはサーバーで管理してください。
+
+`X-API-Key` · `Authorization: Bearer <token>`
+
+## ページネーション
+
+一覧では、次のリクエストの offset に next_offset を指定します。null は最終ページを示します。
+
+- `limit` (1–100, 20)
+- `offset` (0–1,000,000, 0)
+
+個別のレコードを取得するには一覧 URL に `/{id}` を追加します。
+
+価格と残高は十進数の文字列です。保存済みの商品価格と在庫から決済合計やバリエーション別在庫は算出しません。
+
+HTML フィールドは別のアプリで描画する前にサニタイズしてください。
+
+## レスポンスとエラー
+
+| HTTP | JSON |
+| --- | --- |
+| 400 | `invalid_pagination` |
+| 401 | `api_key_required` / `status: error` |
+| 404 | `not_found` |
+| 405 | `method_not_allowed` |
+| 429 | `Retry-After` |
+| 503 | `unavailable` / `status: error` |
+
+[サイト設定](/ja/developers/api-v1/site) · `GET /api/v1/site`
+
+[商品カテゴリ](/ja/developers/api-v1/categories) · `GET /api/v1/categories` · `GET /api/v1/categories/{id}`
+
+[商品](/ja/developers/api-v1/products) · `GET /api/v1/products` · `GET /api/v1/products/{id}`
+
+[お知らせ](/ja/developers/api-v1/announcements) · `GET /api/v1/announcements` · `GET /api/v1/announcements/{id}`
+
+[スライダー](/ja/developers/api-v1/sliders) · `GET /api/v1/sliders` · `GET /api/v1/sliders/{id}`
+
+[カスタムページ](/ja/developers/api-v1/pages) · `GET /api/v1/pages` · `GET /api/v1/pages/{id}`
+
+[通貨](/ja/developers/api-v1/currencies) · `GET /api/v1/currencies` · `GET /api/v1/currencies/{id}`
+
+[ユーザー](/ja/developers/api-v1/users) · `GET /api/v1/users` · `GET /api/v1/users/{id}`
+
+[注文](/ja/developers/api-v1/orders) · `GET /api/v1/orders` · `GET /api/v1/orders/{id}`
+
+[サポートチケット](/ja/developers/api-v1/support-tickets) · `GET /api/v1/support-tickets` · `GET /api/v1/support-tickets/{id}`

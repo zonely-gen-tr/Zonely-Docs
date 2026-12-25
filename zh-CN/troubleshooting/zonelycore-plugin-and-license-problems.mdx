@@ -1,0 +1,33 @@
+---
+title: "ZonelyCore 安装与连接问题"
+description: "ZonelyCore 将 Minecraft 服务器的账号、商店及其他已启用模块连接到 Zonely 网页管理面板。"
+icon: "/images/doc-icons/ui-puzzle.svg"
+---
+
+ZonelyCore 将 Minecraft 服务器的账号、商店及其他已启用模块连接到 Zonely 网页管理面板。
+
+---
+
+## 最常被问到的问题和解决办法
+
+<AccordionGroup>
+  <Accordion title="区域Core Bungee Cord 或 高速代理服务器无法工作">
+
+将 ZonelyCore JAR 安装到 Spigot/Paper 游戏服务器的 `plugins/` 文件夹，而不是 BungeeCord 或 Velocity 代理服务器。重启游戏服务器并检查启动日志。
+
+  </Accordion>
+
+  <Accordion title="ZonelyCore 无法连接面板数据库">
+
+检查 `plugins/ZonelyCore/config.yml` 中的 `database.mysql` 连接信息以及数据库是否可访问。使用商店时，`web-token` 必须与面板中为该游戏服务器创建的令牌一致。基本安装无需填写 `web-token`。
+
+  </Accordion>
+
+  <Accordion title="游戏内菜单无法打开">
+
+使用 `/store` 打开商店、`/webprofile` 打开个人资料、`/zc` 查看管理帮助。安装 ProtocolLib 和 PlaceholderAPI，并在 `config.yml` 中启用所需模块。重启服务器并检查控制台中的加载错误。
+
+  </Accordion>
+</AccordionGroup>
+
+[ZonelyCore · SpigotMC](https://www.spigotmc.org/resources/core-zonely-eklentisi-web-paneli-ma%C4%9Faza-hesap-g%C3%BCvenli%C4%9Fi-ve-turnuva-sistemleri.129652/)

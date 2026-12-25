@@ -1,0 +1,56 @@
+---
+title: "PayWant Mobile"
+description: "以 PayWant 存储信息编写移动收藏记录 。"
+icon: "/images/doc-icons/odemeler--paywant-mobile.png"
+---
+
+<img src="/images/doc-icons/odemeler--paywant-mobile.png" alt="PayWant Mobile logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+以 PayWant 存储信息编写移动收藏记录 。
+
+## 获取提供者信息
+
+您的付费商店 **API 资料** 从区域中获取 Api 密钥和 Api 密钥值。 管理移动支付授权, 并存储您的 PayWant 账户中的设置 。
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-paywant-mobile-1-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5d2FudC1tb2JpbGUtMS16aC1DTi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1wYXl3YW50LW1vYmlsZS0xLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkFwaSDlr4bpkqUsIEFwaSDlr4bpkqUiLCJsb2NhbGUiOiJ6aC1DTiIsImxheW91dCI6eyJ3aWR0aCI6MTEzNywiaGVpZ2h0IjozOTEsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwODksImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDI0NjI2MjA5MzIyNzc5MjQ0LCJ5IjowLjA3OTI4Mzg4NzQ2ODAzMDcsIngyIjowLjk3MTg1NTc2MDc3Mzk2NjYsInkyIjowLjQ1MjY4NTQyMTk5NDg4NDkzLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4MDY1MDgzNTUzMjEwMiwieSI6MC4wNzkyODM4ODc0NjgwMzA3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMjQ2MjYyMDkzMjI3NzkyNDQsInkiOjAuNTY1MjE3MzkxMzA0MzQ3OCwieDIiOjAuOTcxODU1NzYwNzczOTY2NiwieTIiOjAuOTM2MDYxMzgxMDc0MTY4OCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45ODA2NTA4MzU1MzIxMDIsInkiOjAuNTY1MjE3MzkxMzA0MzQ3OCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXBheXdhbnQtbW9iaWxlLTEucG5nIiwiemgtQ04iOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5d2FudC1tb2JpbGUtMS16aC1DTi5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-paywant-mobile-1-zh-CN.png" alt="Api Key, Api Secret Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Api 密钥">输入此值 Zonely API 关键领域。</Card>
+  <Card title="2. Api 密钥">输入此值 Zonely 隐藏密钥字段 。</Card>
+</CardGroup>
+
+## 准备 Zonely 记录
+
+管理小组 **储存 – 支付方法** 打开部分。 **添加支付方法** 准备新的登记,与; **标题** 键入显示用户的名称到字段。从基础设施列表中 **移动** 选择
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Paywant API Key** | Api Key information of the store to be used in mobile collection. |
+| **Paywant Secret Key** | Api Secret Key information of the same store. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-paywant_mobile-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheXdhbnRfbW9iaWxlLXpoLUNOLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1wYXl3YW50X21vYmlsZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLku5jotLkgQVBJIOWvhumSpSwg6ZqQ6JeP55qEIFBheXdhbnQg5a+G6ZKlIiwibG9jYWxlIjoiemgtQ04iLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjoxNTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4xODgzMTE2ODgzMTE2ODgzMiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNDYxMDM4OTYxMDM4OTYxLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMTg4MzExNjg4MzExNjg4MzIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjUzODk2MTAzODk2MTAzOSwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuODExNjg4MzExNjg4MzExNywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjUzODk2MTAzODk2MTAzOSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1wYXl3YW50X21vYmlsZS5wbmciLCJ6aC1DTiI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGF5d2FudF9tb2JpbGUtemgtQ04ucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-paywant_mobile-zh-CN.png" alt="Paywant API Key , Paywant Hidden Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 付费API开关">输入付费 API 同一供应商账户的关键信息。</Card>
+  <Card title="2. 付费隐藏密钥">输入同一提供者账户的 Paywant 隐藏密钥信息 。</Card>
+</CardGroup>
+
+## 连接通知地址
+
+登入后,你就会知道 **编辑** 重开相相接. **回电 URL** 使用线上复制按钮获取此滑行的全部地址。 传输此地址, 包括提供者中的通知字段, 查询参数 。
+
+将注释地址与回调匹配 URL 。不要自动移动标准PayWant注册的地址。
+
+## 跟着过程
+
+付款 **储存 – 付款** 从该部分打开。 将提供者的交易编号、 金额和付款状况与相应的注册进行对比。 产品由单独的记录与余额加载进行监控。
+
+[付费移动源](https://www.paywant.com/dosya/Paywant_API_Dokumantasyon_iFrame_v1.1.pdf) · [付款记录和历史](/zh-CN/guides/payment-gateways) · [付款方法](/zh-CN/payments/overview)

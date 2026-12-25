@@ -1,0 +1,36 @@
+---
+title: "Sonely API"
+description: "Bruk GET- og POST-operasjoner som er tilgjengelige med API-nøkkelen på panelet."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+Totalt på denne referansen **507 API drift** Tilgjengelig: **137 GET**, **370 POST**.
+
+
+## Innlegg · Opprett et produkt
+
+```bash
+curl --request POST \
+  "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsAddController" \
+  --header "X-API-Key: $ZONELY_API_KEY" \
+  --form "name=Startpakke" \
+  --form "categoryIDs=1" \
+  --form "details=Pakkebeskrivelse" \
+  --form "price=149" \
+  --form "image=@product.png"
+```
+
+`example.com` Skriv inn din adresse i stedet. `ZONELY_API_KEY`Den API bytte fra styringspanelet. Produktområder [Lag produkter](/nb/developers/operations/create-products) Sted.
+
+## GET · Liste Produkter
+
+```bash
+curl "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsListController&start=0&length=10" \
+  --header "X-API-Key: $ZONELY_API_KEY"
+```
+
+## Send forespørsel
+
+Din API Nøkkelen på panelet er gyldig i eksisterende handelsadresser. Be om overskrift `X-API-Key` Legg til; på adressen `main` og `container` Få verdiene fra referansen. Send kroppen i JSON eller forme format som viser.
+
+[API-bryter](/nb/developers/api-switch) · [Alle transaksjoner](/nb/developers/api-operations) · [Forespørselsprøver](/nb/developers/request-samples)

@@ -1,0 +1,288 @@
+---
+title: "Paddle"
+description: "Connectez votre compte Paddle Billing ; préparez le produit, la fenêtre de paiement et les paramètres de webhook."
+icon: "/images/doc-icons/odemeler--paddle.png"
+---
+
+<img src="/images/payments/merchant-providers-20261028/paddle.png" alt="Paddle logo" width="56" height="56" style={{background: "#fff", borderRadius: "12px", padding: "6px"}} />
+
+[Prestataires de paiement](/fr/payments/overview)
+
+Consultez le calendrier des versements et les frais dans le tableau de bord du prestataire. Examinez séparément vos obligations fiscales et de facturation.
+
+<Note>
+`transaction_checkout_not_enabled` L'erreur indique que la fonction Checkout de votre compte Paddle n'a pas encore été ouverte. Vérifiez l'état de vérification du compte depuis le panneau Paddle et effectuez des étapes de navigation en direct.
+</Note>
+
+[Paddle](https://www.paddle.com/help/start/account-verification/what-is-account-verification): La disponibilité et les versements dépendent des pays pris en charge et de la validation du compte par le prestataire. Avant la mise en ligne, vérifiez les exigences de vérification et les conditions de votre compte.
+
+## Zones d'enregistrement
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **API Key** | Your live account `pdl_live_apikey_` Starting with the server API key. |
+| **Product ID** | Of the product `pro_` Starting ID. Price ID is not used. |
+| **Webhook Secret** | Paddle notification link `pdl_ntfset_` Secret key value starting with. |
+| **Client-side Token** | Your live account `live_` with the starting browser switch. |
+| **Environment** | For actual collection **live** Select. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-paddle-fr.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBhZGRsZS1mci5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGFkZGxlLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkFQSSBDbMOpLCBJRCBkZSBwcm9kdWl0LCBXZWJob29rIFNlY3JldCwgamV0b24gY8O0dMOpIGNsaWVudCwgZW52aXJvbm5lbWVudCIsImxvY2FsZSI6ImZyIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6MzE2LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMDkxNzcyMTUxODk4NzM0MTgsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjIyNDY4MzU0NDMwMzc5NzQ3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMDkxNzcyMTUxODk4NzM0MTgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjI2MjY1ODIyNzg0ODEwMTMsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjM5NTU2OTYyMDI1MzE2NDU2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMjYyNjU4MjI3ODQ4MTAxMywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNDMzNTQ0MzAzNzk3NDY4MzMsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjU2NjQ1NTY5NjIwMjUzMTcsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC40MzM1NDQzMDM3OTc0NjgzMywidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNjA0NDMwMzc5NzQ2ODM1NCwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNzM3MzQxNzcyMTUxODk4OCwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjYwNDQzMDM3OTc0NjgzNTQsInRleHQiOiI0IiwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjc3NTMxNjQ1NTY5NjIwMjYsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjkwODIyNzg0ODEwMTI2NTgsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC43NzUzMTY0NTU2OTYyMDI2LCJ0ZXh0IjoiNSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBhZGRsZS5wbmciLCJmciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGFkZGxlLWZyLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-paddle-fr.png" alt="API Key, Product ID, Webhook Secret, Client-side Token, Environment" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Clé API">Entrez la clé pdl live apikey  depuis votre compte en direct.</Card>
+  <Card title="2. ID du produit">Entrez l'ID en commençant par le pro  du produit.</Card>
+  <Card title="3. Webhook Secret">Entrez la valeur de clé secrète du lien de notification de palette pdl ntfset.</Card>
+  <Card title="4. Jeton côté client">Entrez le token côté client, en commençant par live  de votre compte live.</Card>
+  <Card title="5. Environnement">Sélectionnez Live pour une véritable collection.</Card>
+</CardGroup>
+
+<Note>
+Les produits, les adresses de notification et les commutateurs API des environnements vivants (en direct) et de test sur la palette sont totalement indépendants les uns des autres. Puisque toutes les étapes sont terminées dans le panneau de gestion Paddle en direct pour faire une réelle collection et sont dans le panneau Zonely **vivant** assurez-vous que l'environnement est sélectionné.
+</Note>
+
+## 1. Définir le lien de paiement par défaut (lien de paiement par défaut)
+
+Identifier le nom de domaine par défaut pour correspondre à la fenêtre de paiement Paddle avec votre site :
+
+1. Depuis le menu de gauche du paddle **Départ**, ouvrez l'en-tête **Configuration de la vérification** vers la page.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-01a-checkout-config-fr.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDFhLWNoZWNrb3V0LWNvbmZpZy1mci5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wMS1jaGVja291dC1saW5rLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkNvbW1hbmRlciDihpIgTWVudSBkZSBjb25maWd1cmF0aW9uIGRlIGxhIGNvbW1hbmRlIiwibG9jYWxlIjoiZnIiLCJsYXlvdXQiOnsid2lkdGgiOjMwOCwiaGVpZ2h0IjoyMTMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjI2MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNCwieSI6MC4xMiwieDIiOjAuOTYsInkyIjowLjg4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjEyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wMWEtY2hlY2tvdXQtY29uZmlnLnBuZyIsImZyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTAxYS1jaGVja291dC1jb25maWctZnIucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-01a-checkout-config-fr.png" alt="Checkout → Checkout configuration Menu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Configuration de la vérification">Open Checkout page de configuration du menu de gauche.</Card>
+</CardGroup>
+
+2. **Paramètres** Situé sur l'onglet **Lien de paiement par défaut** entrer votre site , l'adresse de l'avis **Enregistrer** Enregistrer avec:
+   ```txt
+   https://siteniz.com/process/paddle
+   ```
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-01b-default-payment-link-fr.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDFiLWRlZmF1bHQtcGF5bWVudC1saW5rLWZyLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTAxLWNoZWNrb3V0LWxpbmstc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTGllbiBkZSBwYWllbWVudCBwYXIgZMOpZmF1dCAoaHR0cHM6Ly9zaXRlbml6LmNvbS9wcm9jZXNzL3BhZGRsZSkgZXQgRW5yZWdpc3RyZXIgbGUgYm91dG9uIiwibG9jYWxlIjoiZnIiLCJsYXlvdXQiOnsid2lkdGgiOjQ4MywiaGVpZ2h0IjoxNDMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjQzNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMiwieSI6MC4xOCwieDIiOjAuOTgsInkyIjowLjgyLCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4LCJ5IjowLjE4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wMWItZGVmYXVsdC1wYXltZW50LWxpbmsucG5nIiwiZnIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDFiLWRlZmF1bHQtcGF5bWVudC1saW5rLWZyLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-01b-default-payment-link-fr.png" alt="Default payment link (https://siteniz.com/process/paddle) and Save Button" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Lien de paiement par défaut">`https://siteniz.com/process/paddle` Enregistrer l'adresse.</Card>
+</CardGroup>
+
+## 2. Réception de la clé API et du jeton côté client
+
+Préparez vos valeurs clés et jetons pour communiquer avec votre site -Paddle API et ouvrez la fenêtre de paiement :
+
+1. Ci-dessous le menu gauche de la pagaie **Paramètres** ouvrir et ouvrir la partie **DEVELOPER TOOLS** De **Empreinte** Cliquez sur l'onglet.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-02-authentication-menu-fr.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDItYXV0aGVudGljYXRpb24tbWVudS1mci5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wMi1hdXRoZW50aWNhdGlvbi1tZW51LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkRFVkVMT1BFUiBUT09MUyDihpIgTWVudSBkJ2F1dGhlbnRpZmljYXRpb24iLCJsb2NhbGUiOiJmciIsImxheW91dCI6eyJ3aWR0aCI6MzEwLCJoZWlnaHQiOjE1MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjYyLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjQ4LCJ4MiI6MC45NiwieTIiOjAuODgsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuNDgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTAyLWF1dGhlbnRpY2F0aW9uLW1lbnUucG5nIiwiZnIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDItYXV0aGVudGljYXRpb24tbWVudS1mci5wbmcifX0= */}
+<img src="/images/panel/paddle-20261028/paddle-02-authentication-menu-fr.png" alt="DEVELOPER TOOLS → Authentication Menu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Authentification">Switch to Developer Tools → Page d'authentification sous Paramètres.</Card>
+</CardGroup>
+
+2. Lignes par page **Nouvelle clé API** Cliquez sur le bouton.
+3. Donnez votre clé sous forme contextuelle (par exemple `Zonely`).
+4. **Expire à** pour maintenir la clé active dans le champ **Jamais de dépense** Select option.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-03-new-api-key-fr.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDMtbmV3LWFwaS1rZXktZnIucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDMtbmV3LWFwaS1rZXktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTm9tIChab25lbHkpLCBFeHBpcmUgw6AgKE5lIGphbWFpcyBleHBpcmVyKSIsImxvY2FsZSI6ImZyIiwibGF5b3V0Ijp7IndpZHRoIjo2NDMsImhlaWdodCI6MzkzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1OTUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuMDgsIngyIjowLjk2LCJ5MiI6MC4zMiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC4wOCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNCwieSI6MC43NCwieDIiOjAuOTYsInkyIjowLjk1LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjc0LCJ0ZXh0IjoiMiIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wMy1uZXctYXBpLWtleS5wbmciLCJmciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wMy1uZXctYXBpLWtleS1mci5wbmcifX0= */}
+<img src="/images/panel/paddle-20261028/paddle-03-new-api-key-fr.png" alt="Name (Zonely), Expires at (Never Expires)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Nom de la clé">Donnez votre nom de clé Zonely.</Card>
+  <Card title="2. Jamais de dépenses">Select Ne jamais expirer pour votre validité intemporelle.</Card>
+</CardGroup>
+
+5. **Étiquettes** dans la section **Tous** Trouvez le groupe. Pour faire votre site pour commencer le paiement et vérifier les commandes **Lire plus** et **AaUppercase** Vérifiez les deux permissions et enregistrez le commutateur.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-04-permissions-all-fr.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDQtcGVybWlzc2lvbnMtYWxsLWZyLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA0LXBlcm1pc3Npb25zLWFsbC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBdXRvcmlzYXRpb25zIChUb3VzKSwgQXV0ZXVycyAoTGlzZXogZXQgw6ljcml2ZXopIiwibG9jYWxlIjoiZnIiLCJsYXlvdXQiOnsid2lkdGgiOjYyOCwiaGVpZ2h0IjoxNDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjU4MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMiwieSI6MC4zNSwieDIiOjAuMjgsInkyIjowLjg1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI4LCJ5IjowLjM1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6InJlY3QiLCJ4IjowLjY0LCJ5IjowLjM1LCJ4MiI6MC45OCwieTIiOjAuODUsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTgsInkiOjAuMzUsInRleHQiOiIyIiwiY29sb3IiOiIjMTBiOTgxIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA0LXBlcm1pc3Npb25zLWFsbC5wbmciLCJmciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wNC1wZXJtaXNzaW9ucy1hbGwtZnIucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-04-permissions-all-fr.png" alt="Permissions (All), Authors (Read and write)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Groupe d'autorisation : Tous">Sélectionnez toute la ligne d'autorisation.</Card>
+  <Card title="2. Lire et écrire">Lisez et enregistrez deux des boîtes d'écriture en marquant.</Card>
+</CardGroup>
+
+6. Live API touche de fenêtre pour afficher (`pdl_live_apikey_...`) Copiez et copiez-la dans votre panneau de gestion Zonely **Clé API** Collez-la dans le champ.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-05-copy-api-key-fr.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDUtY29weS1hcGkta2V5LWZyLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA1LWNvcHktYXBpLWtleS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJDb3BpZXIgbGEgY2zDqSBMaXZlIEFQSSAocGRsIGxpdmUgYXBpa2V5IC4uLikiLCJsb2NhbGUiOiJmciIsImxheW91dCI6eyJ3aWR0aCI6MTA0MiwiaGVpZ2h0IjoxNzgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjk5NCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMSwieSI6MC4yNSwieDIiOjAuOTksInkyIjowLjg1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk5LCJ5IjowLjI1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wNS1jb3B5LWFwaS1rZXkucG5nIiwiZnIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDUtY29weS1hcGkta2V5LWZyLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-05-copy-api-key-fr.png" alt="Copy Live API Key (pdl_live_apikey_...)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Copie de la clé de l'API">`pdl_live_apikey_` Coller le panneau en copieant la clé commençant par.</Card>
+</CardGroup>
+
+7. Page **Empreinte** depuis les onglets supérieurs **Jetons côté client** Cliquez sur l'onglet.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-06-client-side-token-fr.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDYtY2xpZW50LXNpZGUtdG9rZW4tZnIucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDYtY2xpZW50LXNpZGUtdG9rZW4tc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiVGFibGVzIGRlIGpldG9ucyBjw7R0w6kgY2xpZW50IiwibG9jYWxlIjoiZnIiLCJsYXlvdXQiOnsid2lkdGgiOjM2OCwiaGVpZ2h0IjoxMjgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjMyMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4zOCwieSI6MC4zOCwieDIiOjAuODIsInkyIjowLjgyLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjgyLCJ5IjowLjM4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wNi1jbGllbnQtc2lkZS10b2tlbi5wbmciLCJmciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wNi1jbGllbnQtc2lkZS10b2tlbi1mci5wbmcifX0= */}
+<img src="/images/panel/paddle-20261028/paddle-06-client-side-token-fr.png" alt="Client-side tokens Tab" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Jetons côté client">De l'onglet supérieur à la zone des jetons côté client.</Card>
+</CardGroup>
+
+8. Trois points à droite du jeton actif dans la liste (`...`) ouvrir et ouvrir le menu **Copier le jeton** Cliquez sur le bouton. Copier `live_` Entrée de la touche de navigateur avec Zonely dans votre panneau de gestion **Jeton côté client** Coller dans le champ.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-06b-copy-token-fr.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDZiLWNvcHktdG9rZW4tZnIucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDYtY2xpZW50LXNpZGUtdG9rZW4tc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQ29waWVyIGxlIGpldG9uIGVuIGRpcmVjdCBhdmVjIGwnb3B0aW9uIENvcGllciBsZSBqZXRvbiIsImxvY2FsZSI6ImZyIiwibGF5b3V0Ijp7IndpZHRoIjoyOTgsImhlaWdodCI6MTk4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyNTAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMiwieSI6MC4yNywieDIiOjAuOCwieTIiOjAuOSwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44LCJ5IjowLjI3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wNmItY29weS10b2tlbi5wbmciLCJmciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wNmItY29weS10b2tlbi1mci5wbmcifX0= */}
+<img src="/images/panel/paddle-20261028/paddle-06b-copy-token-fr.png" alt="Copy Live Token with Copy token Option" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Copier le jeton">Copier le jeton en direct avec l'option de jeton Copier à partir du menu en trois points.</Card>
+</CardGroup>
+
+## 3. Création de produits et acquisition de valeur d'identification de produit
+
+Un produit doit être créé pour commencer le paiement dans l'infrastructure Paddle et l'ID de ce produit (**Numéro de produit**) doit être pris:
+
+1. Menu gauche **Catalogue** Sous l'en-tête **Sommaire** Cliquez sur l'onglet.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-07-catalog-products-fr.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDctY2F0YWxvZy1wcm9kdWN0cy1mci5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wNy1jYXRhbG9nLXByb2R1Y3RzLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Ik1lbnUgQ2F0YWxvZ3VlIGV0IG9uZ2xldCBQcm9kdWl0cyIsImxvY2FsZSI6ImZyIiwibGF5b3V0Ijp7IndpZHRoIjozMDEsImhlaWdodCI6MjM0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyNTMsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMTYsInkiOjAuNDIsIngyIjowLjY5LCJ5MiI6MC41NCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC42OSwieSI6MC40MiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDctY2F0YWxvZy1wcm9kdWN0cy5wbmciLCJmciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wNy1jYXRhbG9nLXByb2R1Y3RzLWZyLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-07-catalog-products-fr.png" alt="Catalog Menu and Products Tab" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Menu Produits">Go to Catalog → Page Produits du menu de gauche.</Card>
+</CardGroup>
+
+2. En haut du coin supérieur **+ Nouveau produit** Cliquez sur le bouton.
+3. Remplir l'information sur le produit sous forme de fenêtre :
+   - **Nom du produit:** Entrez le nom du produit (par exemple `Kredi`).
+   - **Catégorie d'impôts:** Pour les produits numériques `Standard digital goods` Sélectionnez la catégorie.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-08-new-product-fr.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDgtbmV3LXByb2R1Y3QtZnIucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDgtbmV3LXByb2R1Y3Qtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTm9tIGR1IHByb2R1aXQgKEtyZWRpKSwgQ2F0w6lnb3JpZSBkZSB0YXhlIChtYXJjaGFuZGlzZXMgbnVtw6lyaXF1ZXMgc3RhbmRhcmQpIiwibG9jYWxlIjoiZnIiLCJsYXlvdXQiOnsid2lkdGgiOjY1OCwiaGVpZ2h0IjozNjgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYxMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMiwieSI6MC4wOSwieDIiOjAuOTgsInkyIjowLjM1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4LCJ5IjowLjA5LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAyLCJ5IjowLjY5LCJ4MiI6MC45OCwieTIiOjAuOTUsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTgsInkiOjAuNjksInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA4LW5ldy1wcm9kdWN0LnBuZyIsImZyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA4LW5ldy1wcm9kdWN0LWZyLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-08-new-product-fr.png" alt="Product name (Kredi), Tax category (Standard digital goods)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Nom du produit">Nom du produit `Kredi` Entrez-le comme</Card>
+  <Card title="2. Catégorie d ' impôt">`Standard digital goods` Sélectionner une catégorie.</Card>
+</CardGroup>
+
+4. **Enregistrer** Enregistrer le produit en appuyant sur le bouton.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-08b-save-product-fr.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDhiLXNhdmUtcHJvZHVjdC1mci5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wOC1uZXctcHJvZHVjdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJFbnJlZ2lzdHJlciBsZSBib3V0b24gcG91ciBzYXV2ZWdhcmRlciB2b3RyZSBwcm9kdWl0IiwibG9jYWxlIjoiZnIiLCJsYXlvdXQiOnsid2lkdGgiOjIzMywiaGVpZ2h0IjoxNTgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjE4NSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4zMiwieSI6MC4yNywieDIiOjAuOTIsInkyIjowLjkxLCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkyLCJ5IjowLjI3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wOGItc2F2ZS1wcm9kdWN0LnBuZyIsImZyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA4Yi1zYXZlLXByb2R1Y3QtZnIucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-08b-save-product-fr.png" alt="Save Button to Save Your Product" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Enregistrer">Cliquez sur le bouton Enregistrer pour enregistrer le produit.</Card>
+</CardGroup>
+
+5. Situé dans la page de détail du produit créé `pro_` Démarrer avec la valeur de copie **Numéro de produit** et copier la valeur dans Zonely panneau de gestion **Numéro de produit** Coller dans la boîte.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-09-product-id-fr.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDktcHJvZHVjdC1pZC1mci5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wOS1wcm9kdWN0LWlkLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Ik51bcOpcm8gZCdpZGVudGlmaWNhdGlvbiBkdSBwcm9kdWl0IChwcm8gLi4uKSBDb3BpZXIiLCJsb2NhbGUiOiJmciIsImxheW91dCI6eyJ3aWR0aCI6Mzc4LCJoZWlnaHQiOjE0MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MzMwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA3LCJ5IjowLjQyLCJ4MiI6MC44NywieTIiOjAuODQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuODcsInkiOjAuNDIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA5LXByb2R1Y3QtaWQucG5nIiwiZnIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDktcHJvZHVjdC1pZC1mci5wbmcifX0= */}
+<img src="/images/panel/paddle-20261028/paddle-09-product-id-fr.png" alt="Product ID (pro_...) Copy" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Copie d'ID du produit">`pro_` Copier l'ID du produit en commençant par.</Card>
+</CardGroup>
+
+## 4. Configurer les notifications de Webhook
+
+Ouvrez l'inscription webhook sur le panneau Paddle pour transférer instantanément les paiements sur votre site:
+
+1. Situé dans le menu gauche de la paddle **Nouvelles** Sous l'en-tête **Nouvelles** Cliquez sur l'onglet.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-10-notifications-menu-fr.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTAtbm90aWZpY2F0aW9ucy1tZW51LWZyLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTEwLW5vdGlmaWNhdGlvbnMtbWVudS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJPbmdsZXQgTWVudSBldCBOb3RpZmljYXRpb25zIGRlcyDDqXbDqW5lbWVudHMiLCJsb2NhbGUiOiJmciIsImxheW91dCI6eyJ3aWR0aCI6Mjg5LCJoZWlnaHQiOjIyMywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjQxLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjE1LCJ5IjowLjQyLCJ4MiI6MC43OSwieTIiOjAuNTUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzksInkiOjAuNDIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTEwLW5vdGlmaWNhdGlvbnMtbWVudS5wbmciLCJmciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMC1ub3RpZmljYXRpb25zLW1lbnUtZnIucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-10-notifications-menu-fr.png" alt="Events Menu and Notifications Tab" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Notifications">Ouvrir l'onglet Notifications depuis le menu des événements.</Card>
+</CardGroup>
+
+2. Sur la page qui ouvre **Nouvelle destination** Cliquez sur le bouton.
+3. Remplissez les paramètres de notification:
+   - **Type de notification:** **webhook** Vérifiez l'option.
+   - **URL:** Entrez l'adresse de l'avis de votre site:
+     ```txt
+     https://siteniz.com/process/paddle
+     ```
+   - **Exposé succinct:** Écrire une description de cet objectif (par exemple... `Server`).
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-11-new-destination-fr.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTEtbmV3LWRlc3RpbmF0aW9uLWZyLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTExLW5ldy1kZXN0aW5hdGlvbi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUeXBlIGRlIG5vdGlmaWNhdGlvbiAoV2ViaG9vayksIHBvaW50IGQnZXh0csOpbWl0w6kgVVJMIChodHRwczovL3NpdGVuaXouY29tL3Byb2Nlc3MvcGFkZGxlKSwgZGVzY3JpcHRpb24iLCJsb2NhbGUiOiJmciIsImxheW91dCI6eyJ3aWR0aCI6NjMzLCJoZWlnaHQiOjQ4OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NTg1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzLCJ5IjowLjA4LCJ4MiI6MC45NSwieTIiOjAuMTksImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTUsInkiOjAuMDgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDMsInkiOjAuNTcsIngyIjowLjk1LCJ5MiI6MC42OSwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NSwieSI6MC41NywidGV4dCI6IjIiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMywieSI6MC44MiwieDIiOjAuOTUsInkyIjowLjk0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1LCJ5IjowLjgyLCJ0ZXh0IjoiMyIsImNvbG9yIjoiI2E3OGJmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMS1uZXctZGVzdGluYXRpb24ucG5nIiwiZnIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTEtbmV3LWRlc3RpbmF0aW9uLWZyLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-11-new-destination-fr.png" alt="Notification type (Webhook), Endpoint URL (https://siteniz.com/process/paddle), Description" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={3}>
+  <Card title="1. Type de notification">Check Webhook option.</Card>
+  <Card title="2. URL du point d'arrivée">`https://siteniz.com/process/paddle` tapez l'adresse.</Card>
+  <Card title="3. Désignation des marchandises">Entrez une description pour votre serveur.</Card>
+</CardGroup>
+
+4. Menu **Type d'utilisation** **plate-forme** Sélectionner.
+5. **Nouvelles** Afin de s'assurer que votre site est complété et capture complètement les mouvements de compte **Tous** Cochez la case et enregistrez le but.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-12-events-all-fr.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTItZXZlbnRzLWFsbC1mci5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMi1ldmVudHMtYWxsLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlR5cGUgZCd1dGlsaXNhdGlvbiAoUGxhdGZvcm0pLCDDiXbDqW5lbWVudHMgKFRvdXMpIiwibG9jYWxlIjoiZnIiLCJsYXlvdXQiOnsid2lkdGgiOjYyOCwiaGVpZ2h0IjoyNjgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjU4MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNCwieSI6MC4xNiwieDIiOjAuOTUsInkyIjowLjM4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1LCJ5IjowLjE2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjcsIngyIjowLjk2LCJ5MiI6MC45MiwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC43LCJ0ZXh0IjoiMiIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMi1ldmVudHMtYWxsLnBuZyIsImZyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTEyLWV2ZW50cy1hbGwtZnIucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-12-events-all-fr.png" alt="Usage type (Platform), Events (All)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Type d ' utilisation">Sélectionnez l'option Plateforme.</Card>
+  <Card title="2. Tous">Cochez toutes les cases pour obtenir tous les événements de notification.</Card>
+</CardGroup>
+
+6. Cliquez sur la cible webhook **Nouvelles** créée Saisissez l'option.
+7. Dans la fenêtre qui ouvre `pdl_ntfset_` Démarrer avec la valeur de copie **Clé secrète** et copier la valeur dans le panneau de gestion Zonely **Webhook Secret** Coller dans la boîte.
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-13-secret-key-fr.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTMtc2VjcmV0LWtleS1mci5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMy1zZWNyZXQta2V5LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkNsw6kgc2VjcsOodGUgKHBkbCBudGZzZXQgLi4uKSIsImxvY2FsZSI6ImZyIiwibGF5b3V0Ijp7IndpZHRoIjo2MzgsImhlaWdodCI6MTIzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1OTAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDMsInkiOjAuMjksIngyIjowLjk3LCJ5MiI6MC43NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NywieSI6MC4yOSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTMtc2VjcmV0LWtleS5wbmciLCJmciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMy1zZWNyZXQta2V5LWZyLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-13-secret-key-fr.png" alt="Secret key (pdl_ntfset_...)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Clé secrète">`pdl_ntfset_` Coller le champ Webhook Secret en copieant la clé commençant par.</Card>
+</CardGroup>
+
+## Connectez l'avis de paiement
+
+Enregistrement de paiement **Modifier** avec ouvert et **Célébration URL** Copiez toute l'adresse. Mettez à jour la zone URL du lien de notification que vous avez créé dans le Paddle avec cette adresse complète. Lien **Clé secrète** valeur dans Zonely **Webhook Secret** doit être enregistré dans le champ.
+
+<Tip>
+**Clé API** avec **Jeton côté client** différent. Ne pas écrire la clé API du serveur dans le champ de touche du navigateur. Panneau de gestion **Connexion d'essai** Le bouton vérifie le produit et l'accès API.
+</Tip>
+
+Ce lien est pour la collecte ponctuelle. Le montant du paiement est préparé selon la commande et la taxe incluses. Paiements complétés **Magasin → Paiements** Suivez la section.
+
+[Payments](/fr/guides/payments)

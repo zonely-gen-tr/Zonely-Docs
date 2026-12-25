@@ -1,0 +1,161 @@
+---
+title: "Canlı Destek"
+description: "Destek taleplerinin durumunu takip edin, kullanıcılara yanıt verin; talep açma ve görüşmeyi sürdürme ekranlarını inceleyin."
+icon: "/images/doc-icons/rehberler--destek-talepleri.svg"
+---
+
+**Yönetim paneli → Destek Yönetimi → Canlı Destek** bölümünde kullanıcıların sorularını yanıtlayabilirsiniz. Talebin konusunu ve geçmiş mesajlarını inceleyin; yanıtı aynı görüşmeden gönderip sonucunu takip edin.
+
+## ZonelyCore ile oyun içinden destek
+
+Minecraft sunucunuzda **ZonelyCore** kullanarak destek sistemini oyunla birlikte yönetebilirsiniz. Oyuncular **oyundan destek talebi açabilir**; yetkililer ise **siteden açılan talepleri oyun içinden görüntüleyip yönetebilir**. Oyun içinden açılan talepleri de yönetim panelindeki **Canlı Destek** bölümünden takip edebilirsiniz.
+
+Böylece oyuncu oyun sırasında yardım isteyebilir, yetkili de siteye geçmeden taleple ilgilenebilir. Kurulum için [ZonelyCore bağlantısını](/integrations/zonelycore) tamamlayın ve eklentinin destek özelliği için gerekli ayarları ve yetkili izinlerini hazırlayın.
+
+## Destek taleplerini Discord kanalınızla eşleyin
+
+Sitenizden açılan destek taleplerini **Discord sunucunuzdaki ticket kanalına** aktarmak için **Zonely Discord Botu** bağlantısını kullanın. Yetkililerin Discord üzerinden yazdığı yanıtlar sitedeki aynı görüşmede görünür; kullanıcı site üzerinden konuşmaya devam edebilir. Kapatılan talepler, yapılandırdığınız log kanallarında arşivlenebilir.
+
+<Card title="Discord Botu ile destek bağlantısını kurun" icon="/images/doc-icons/ui-bot.svg" href="/guides/discord-bot">
+Botu sunucunuza bağlayın; destek için kanal ve yetkili rolü ayarlarını rehberden tamamlayın.
+</Card>
+
+Kullanıcının destek talebi açmak için Discord sunucunuza üye olması gerekmez; görüşmeyi siteniz üzerinden sürdürebilir. Destek ekibiniz talepleri Discord’dan yanıtlayabilir, kayıtlı görüşme geçmişini inceleyebilir ve kapatılan taleplere log arşivinden yeniden ulaşabilir.
+
+## Talepleri ve durumlarını görün
+
+**Varsayılan** görünümü seçin. Talepler **Mağaza ve Teslimat** veya **Hesap ve Bağlantı** gibi kategori başlıklarının altında listelenir. Her talebin başlığını, hesabını, destek durumunu ve yayın tarihini aynı kartta görebilirsiniz. Kategori başlığından grubu daraltıp genişletebilir, talep başlığına basarak görüşmeyi açabilirsiniz.
+
+**Genel Destek Talepleri / Müşteri Destek Talepleri** seçimiyle ilgili listeye geçin; durum filtresiyle yanıt bekleyen kayıtları bulun.
+
+<a className="zn-doc-figure" href="/images/panel/references-support-20261028/support-default.png" target="_blank" rel="noreferrer">
+<img src="/images/panel/references-support-20261028/support-default.png" alt="Canlı Destek varsayılan görünümü: kategori başlıkları altında talepler ve destek durumları" />
+</a>
+
+<CardGroup cols={2}>
+  <Card title="Varsayılan görünüm">Talepleri kategori başlıkları altında inceleyin; başlığa basarak görüşmeyi açın.</Card>
+  <Card title="Talep bilgileri">Hesabı, destek durumunu ve yayın tarihini talebin altında birlikte görün.</Card>
+</CardGroup>
+
+| Durum | Anlamı |
+| --- | --- |
+| **Cevaplanmadı** | Yetkili yanıtı bekleyen talep. |
+| **Cevaplandı** | Yetkilinin yanıt verdiği talep. |
+| **Kullanıcı Yanıtı** | Kullanıcının görüşmeye yeniden mesaj gönderdiği talep. |
+| **Kapatıldı** | Görüşmesi kapatılmış talep. |
+| **Yasaklandı** | Destek erişimi yasaklama işlemi uygulanmış kayıt. |
+
+Örnekte teslimat sorusu **Cevaplanmadı**, bağlantı sorusu **Cevaplandı**, sipariş numarası paylaşılmış görüşme **Kullanıcı Yanıtı** durumundadır. **Tüm Durumlar** seçimi durum filtresini kaldırır.
+
+## Görüşmeyi açın ve mesajları okuyun
+
+Kategori görünümünde talep başlığına, normal listede **Görüntüle** işlemine basın. Üstte talebin kategorisi, tarihi ve durumu; aşağıda mesajlar bulunur.
+
+<a className="zn-doc-figure" href="/images/panel/community-support-guide-20261025/d02-yonetici-gorusmesi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1zdXBwb3J0LWd1aWRlLTIwMjYxMDI1L2QwMi15b25ldGljaS1nb3J1c21lc2kucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1zdXBwb3J0LWd1aWRlLTIwMjYxMDI1L2QwMi15b25ldGljaS1nb3J1c21lc2ktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiR8O2csO8xZ9tZWRla2kgYWt0aWZsaWssIE1lc2FqIGdlw6dtacWfaSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjo3NjMsImhlaWdodCI6Mzk3LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo3MTUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM2Njk3MjQ3NzA2NDIyMDIsInkiOjAuMjc4MzM3NTMxNDg2MTQ2MSwieDIiOjAuOTYzMzAyNzUyMjkzNTc4LCJ5MiI6MC4zMTk4OTkyNDQzMzI0OTM3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NzcxOTUyODE3ODI0MzgsInkiOjAuMjc4MzM3NTMxNDg2MTQ2MSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM2Njk3MjQ3NzA2NDIyMDIsInkiOjAuMzk1NDY1OTk0OTYyMjE2NiwieDIiOjAuOTYzMzAyNzUyMjkzNTc4LCJ5MiI6MC45Mjk0NzEwMzI3NDU1OTIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc3NzE5NTI4MTc4MjQzOCwieSI6MC4zOTU0NjU5OTQ5NjIyMTY2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/community-support-guide-20261025/d02-yonetici-gorusmesi.png" alt="Görüşmedeki aktiflik, Mesaj geçmişi" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Görüşmedeki aktiflik">Aynı görüşmedeki yetkilileri ve talep sahibinin aktifliğini kontrol edin.</Card>
+  <Card title="2. Mesaj geçmişi">Kullanıcının mesajını ve yetkili yanıtını birlikte okuyun.</Card>
+</CardGroup>
+
+**Aktif Yetkililer** aynı görüşmedeki yetkilileri gösterir. **Destek Açan Aktif mi?** bilgisi talep sahibinin görüşmedeki aktifliğini belirtir. Bu alan, talebin çözülme durumundan ayrıdır.
+
+## Yanıt hazırlayın
+
+Mesaj alanına yanıtınızı yazın. **Bir cevap seçebilirsiniz** listesinden hazır metin alıp soruya göre düzenleyebilirsiniz. **Mesajı Gönder**, yanıtı görüşmeye ekler.
+
+<a className="zn-doc-figure" href="/images/panel/community-support-guide-20261025/d03-destek-yaniti.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1zdXBwb3J0LWd1aWRlLTIwMjYxMDI1L2QwMy1kZXN0ZWsteWFuaXRpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb21tdW5pdHktc3VwcG9ydC1ndWlkZS0yMDI2MTAyNS9kMDMtZGVzdGVrLXlhbml0aS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJZYW7EsXQgaGF6xLFybGF5xLFuIiwibG9jYWxlIjoidHIiLCJsYXlvdXQiOnsid2lkdGgiOjg1MSwiaGVpZ2h0Ijo0NzMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjgwMywiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzI5MDI0Njc2ODUwNzYzOCwieSI6MC4wNTkxOTY2MTczMzYxNTIyMiwieDIiOjAuOTcxNzk3ODg0ODQxMzYzMSwieTIiOjAuOTQ5MjYwMDQyMjgzMjk4MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45ODQ3MjM4NTQyODkwNzE3LCJ5IjowLjA1OTE5NjYxNzMzNjE1MjIyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/community-support-guide-20261025/d03-destek-yaniti.png" alt="Yanıt hazırlayın" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Yanıt hazırlayın">Hazır cevap seçin veya kendi yanıtınızı yazın; Mesajı Gönder ile iletin.</Card>
+</CardGroup>
+
+Örneğin bağlantı sorunu yaşayan kullanıcıdan hata mesajının tamamını isteyin. Talep çözüldüğünde görüşmedeki kapatma işlemini kullanın. Pencerenin üstündeki kapatma simgesi yalnız ekranı kapatır; talebi kapatma ve destek erişimini yasaklama işlemleri ayrıdır.
+
+## Destek kategorisi ve hazır cevap ekleyin
+
+**Kategori Ekle** ile **Mağaza ve Teslimat** veya **Hesap ve Bağlantı** gibi bir kategori hazırlayın. Adı yazıp **Yayınla** ile kaydedin. Mevcut kategorilere normal görünümdeki **Kategoriler** sekmesinden ulaşabilirsiniz.
+
+<a className="zn-doc-figure" href="/images/panel/community-support-guide-20261025/d04-destek-kategorisi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1zdXBwb3J0LWd1aWRlLTIwMjYxMDI1L2QwNC1kZXN0ZWsta2F0ZWdvcmlzaS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29tbXVuaXR5LXN1cHBvcnQtZ3VpZGUtMjAyNjEwMjUvZDA0LWRlc3Rlay1rYXRlZ29yaXNpLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkthdGVnb3JpIGFkxLEiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6ODE2LCJoZWlnaHQiOjMyNiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzY4LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjI5NDExNzY0NzA1ODgyMzU0LCJ5IjowLjQwNzk3NTQ2MDEyMjY5OTM2LCJ4MiI6MC45MTkxMTc2NDcwNTg4MjM1LCJ5MiI6MC41NDI5NDQ3ODUyNzYwNzM2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkzMjU5ODAzOTIxNTY4NjMsInkiOjAuNDA3OTc1NDYwMTIyNjk5MzYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/community-support-guide-20261025/d04-destek-kategorisi.png" alt="Kategori adı" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Kategori adı">Kullanıcının talebini doğru başlıkta açmasını sağlayın.</Card>
+</CardGroup>
+
+**Hazır Cevaplar → Hazır Cevap Ekle** ekranında **Başlık**, metni listede tanımak için kullanılır. **İçerik** ise görüşmeye alınacak yanıttır.
+
+<a className="zn-doc-figure" href="/images/panel/community-support-guide-20261025/d05-hazir-cevap.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1zdXBwb3J0LWd1aWRlLTIwMjYxMDI1L2QwNS1oYXppci1jZXZhcC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29tbXVuaXR5LXN1cHBvcnQtZ3VpZGUtMjAyNjEwMjUvZDA1LWhhemlyLWNldmFwLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkhhesSxciBjZXZhcCBiYcWfbMSxxJ/EsSwgxLDDp2VyaWsiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6ODU2LCJoZWlnaHQiOjY0OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6ODA4LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjI3ODAzNzM4MzE3NzU3MDEsInkiOjAuMjAyMTYwNDkzODI3MTYwNSwieDIiOjAuOTI1MjMzNjQ0ODU5ODEzMSwieTIiOjAuMjYwODAyNDY5MTM1ODAyNDYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTM4MDg0MTEyMTQ5NTMyNywieSI6MC4yMDIxNjA0OTM4MjcxNjA1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNzQ3NjYzNTUxNDAxODY5MSwieSI6MC4yNzkzMjA5ODc2NTQzMjEsIngyIjowLjkyNTIzMzY0NDg1OTgxMzEsInkyIjowLjc3MzE0ODE0ODE0ODE0ODEsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTM4MDg0MTEyMTQ5NTMyNywieSI6MC4yNzkzMjA5ODc2NTQzMjEsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/community-support-guide-20261025/d05-hazir-cevap.png" alt="Hazır cevap başlığı, İçerik" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Hazır cevap başlığı">Yanıtı listede tanıyacağınız adı yazın.</Card>
+  <Card title="2. İçerik">Tekrarlanan sorular için yanıt metni hazırlayın.</Card>
+</CardGroup>
+
+Örnekte **Teslimat kontrolü** başlığı altında sipariş numarası ve Minecraft kullanıcı adı istenir. Hazır yanıtı göndermeden önce ilgili görüşmeye göre düzenleyin.
+
+## Ziyaretçi görüşmelerini açın
+
+Sitenin köşesindeki canlı destek penceresini **Ziyaretçi Destek** eklentisi açar. Ziyaretçi sorusunu aynı pencereden iletir ve yanıtı oradan takip eder. Etkinleştirme adımları ve pencerenin kullanımı [Destek Ayarları → Ziyaretçi Destek](/guides/support-settings#ziyaretci-destek) bölümündedir.
+
+## Kullanıcı nasıl destek talebi açar?
+
+Kullanıcı hesabına giriş yapıp sitenizin **Destek** bölümünü açar. Kendi taleplerini ve durumlarını burada takip eder; **Destek Talebi Oluştur** düğmesi yeni formu açar.
+
+<a className="zn-doc-figure" href="/images/panel/community-support-guide-20261025/d06-kullanici-talepleri.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1zdXBwb3J0LWd1aWRlLTIwMjYxMDI1L2QwNi1rdWxsYW5pY2ktdGFsZXBsZXJpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb21tdW5pdHktc3VwcG9ydC1ndWlkZS0yMDI2MTAyNS9kMDYta3VsbGFuaWNpLXRhbGVwbGVyaS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJEZXN0ZWsgVGFsZWJpIE9sdcWfdHVyLCBUYWxlcGxlcmluaXoiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6MTE4MiwiaGVpZ2h0Ijo3MTIsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExMzQsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuNTk4MTI1NTI4NzY0ODA1NCwieSI6MC4wNTc1ODQyNjk2NjI5MjEzNSwieDIiOjAuNzQ3ODg0OTQwNzc4MzQxOCwieTIiOjAuMTE2NTczMDMzNzA3ODY1MTYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzU3MTkxMjAxMzUzNjM3OSwieSI6MC4wNTc1ODQyNjk2NjI5MjEzNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDUxNjA3NDQ1MDA4NDYwMjM0LCJ5IjowLjMyMDIyNDcxOTEwMTEyMzYsIngyIjowLjk0ODM5MjU1NDk5MTUzOTcsInkyIjowLjg0NjkxMDExMjM1OTU1MDYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU3Njk4ODE1NTY2ODM1OSwieSI6MC4zMjAyMjQ3MTkxMDExMjM2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/community-support-guide-20261025/d06-kullanici-talepleri.png" alt="Destek Talebi Oluştur, Talepleriniz" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Destek Talebi Oluştur">Yeni talep formunu açın.</Card>
+  <Card title="2. Talepleriniz">Kendi taleplerinizin kategorisini, durumunu ve tarihini takip edin.</Card>
+</CardGroup>
+
+Formda **Başlık**, **Kategori** ve **Mesaj** alanlarını doldurur. Örneğin **VIP paketim teslim edilmedi** başlığıyla **Mağaza ve Teslimat** kategorisini seçer; sipariş bilgilerini ve Minecraft kullanıcı adını mesajına ekler. **Oluştur** ile talebi gönderir.
+
+<a className="zn-doc-figure" href="/images/panel/community-support-guide-20261025/d07-kullanici-talep-formu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1zdXBwb3J0LWd1aWRlLTIwMjYxMDI1L2QwNy1rdWxsYW5pY2ktdGFsZXAtZm9ybXUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1zdXBwb3J0LWd1aWRlLTIwMjYxMDI1L2QwNy1rdWxsYW5pY2ktdGFsZXAtZm9ybXUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQmHFn2zEsWssIEthdGVnb3JpLCBNZXNhaiIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjo1NTYsImhlaWdodCI6NjEwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1MDgsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDUwMzU5NzEyMjMwMjE1ODI2LCJ5IjowLjA0NTkwMTYzOTM0NDI2MjI5LCJ4MiI6MC45NDk2NDAyODc3Njk3ODQyLCJ5MiI6MC4xNTc2ODQ0MjYyMjk1MDgyLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2OTQyNDQ2MDQzMTY1NDYsInkiOjAuMDQ1OTAxNjM5MzQ0MjYyMjksInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA1MDM1OTcxMjIzMDIxNTgyNiwieSI6MC4xOTA0NzEzMTE0NzU0MDk4MywieDIiOjAuOTQ5NjQwMjg3NzY5Nzg0MiwieTIiOjAuMjk4OTc1NDA5ODM2MDY1NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Njk0MjQ0NjA0MzE2NTQ2LCJ5IjowLjE5MDQ3MTMxMTQ3NTQwOTgzLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNTAzNTk3MTIyMzAyMTU4MjYsInkiOjAuMzMxNzYyMjk1MDgxOTY3MiwieDIiOjAuOTQ5NjQwMjg3NzY5Nzg0MiwieTIiOjAuOTU1MDIwNDkxODAzMjc4NiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Njk0MjQ0NjA0MzE2NTQ2LCJ5IjowLjMzMTc2MjI5NTA4MTk2NzIsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/community-support-guide-20261025/d07-kullanici-talep-formu.png" alt="Başlık, Kategori, Mesaj" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Başlık">Sorunu kısa ve anlaşılır bir başlıkla belirtin.</Card>
+  <Card title="2. Kategori">Sorunuzla ilgili destek kategorisini seçin.</Card>
+  <Card title="3. Mesaj">Sipariş numarası, kullanıcı adı ve hata metni gibi gerekli ayrıntıları yazın.</Card>
+</CardGroup>
+
+Kullanıcı ilgili talebin görüntüleme işlemini açarak yetkili yanıtını okur. Ek bilgi gerekiyorsa yeni bir talep açmak yerine aynı görüşmeye mesaj göndererek devam eder.
+
+<a className="zn-doc-figure" href="/images/panel/community-support-guide-20261025/d08-kullanici-gorusmesi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1zdXBwb3J0LWd1aWRlLTIwMjYxMDI1L2QwOC1rdWxsYW5pY2ktZ29ydXNtZXNpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb21tdW5pdHktc3VwcG9ydC1ndWlkZS0yMDI2MTAyNS9kMDgta3VsbGFuaWNpLWdvcnVzbWVzaS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUYWxlYmluIGtvbnVzdSwgR8O2csO8xZ9tZSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjo3OTUsImhlaWdodCI6MzIyLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo3NDcsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM1MjIwMTI1Nzg2MTYzNTIsInkiOjAuMDg2OTU2NTIxNzM5MTMwNDMsIngyIjowLjk2NDc3OTg3NDIxMzgzNjUsInkyIjowLjE2MTQ5MDY4MzIyOTgxMzY2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3ODYxNjM1MjIwMTI1NzksInkiOjAuMDg2OTU2NTIxNzM5MTMwNDMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNTIyMDEyNTc4NjE2MzUyLCJ5IjowLjIwNDk2ODk0NDA5OTM3ODg4LCJ4MiI6MC45NjQ3Nzk4NzQyMTM4MzY1LCJ5MiI6MC45MTQyNTY1OTkzNzg4ODIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc4NjE2MzUyMjAxMjU3OSwieSI6MC4yMDQ5Njg5NDQwOTkzNzg4OCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/community-support-guide-20261025/d08-kullanici-gorusmesi.png" alt="Talebin konusu, Görüşme" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Talebin konusu">Açtığınız talebin başlığını ve görüşmedeki aktif yetkilileri görün.</Card>
+  <Card title="2. Görüşme">Yetkili yanıtını okuyup aynı talep üzerinden devam edin.</Card>
+</CardGroup>
+
+<CardGroup cols={2}>
+  <Card title="Destek Ayarları" href="/guides/support-settings">Aktif talep sınırını, mesaj şablonunu ve e-posta bildirimini ayarlayın.</Card>
+  <Card title="Discord Botu" href="/guides/discord-bot">Discord destek sistemi için sunucu, rol ve kanal ayarlarını hazırlayın.</Card>
+</CardGroup>

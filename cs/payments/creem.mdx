@@ -1,0 +1,206 @@
+---
+title: "Creem"
+description: "Připojte svůj Creem účet; připravit produkt, API klíč a oznámení o platbě."
+icon: "/images/doc-icons/odemeler--creem.png"
+---
+
+<img src="/images/payments/merchant-providers-20261028/creem.png" alt="Creem logo" width="56" height="56" style={{background: "#fff", borderRadius: "12px", padding: "6px"}} />
+
+[Poskytovatelé plateb](/cs/payments/overview)
+
+Creem platby **USD** bere jako. Částka na vybrané měně na webu je přeložena do USD během platby. **Skladovat → Měnové jednotky** Aktivovat USD v oddíle a kontrolní přepočítací koeficient. [Nastavení měny](/cs/guides/currencies)
+
+[Creem](https://www.creem.io/terms): Dostupnost služby a výplaty závisí na podporovaných zemích a schválení účtu poskytovatelem. Před spuštěním zkontrolujte požadavky na ověření a podmínky svého účtu.
+
+## Registrační oblasti
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **API Key** | Live API key that you create from Creem panel. |
+| **Product ID** | One-time product you prepared `prod_` Starting ID. |
+| **Webhook Secret** | Sign key to the notification link you will create in Creem. |
+| **Environment** | For actual collection **live** Select. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-creem-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNyZWVtLWNzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jcmVlbS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBUEkgS2zDrcSNLCBJRCBwcm9kdWt0dSwgV2ViaG9vayBTZWNyZXQsIMW9aXZvdG7DrSBwcm9zdMWZZWTDrSIsImxvY2FsZSI6ImNzIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6MjYyLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMTEwNjg3MDIyOTAwNzYzMzYsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjI3MDk5MjM2NjQxMjIxMzc1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMTEwNjg3MDIyOTAwNzYzMzYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjMxNjc5Mzg5MzEyOTc3MDk2LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC40NzcwOTkyMzY2NDEyMjE0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMzE2NzkzODkzMTI5NzcwOTYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjUyMjkwMDc2MzM1ODc3ODcsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjY4MzIwNjEwNjg3MDIyOSwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjUyMjkwMDc2MzM1ODc3ODcsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjcyOTAwNzYzMzU4Nzc4NjMsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjg4OTMxMjk3NzA5OTIzNjYsImNvbG9yIjoiI2ZiYmYyNCIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC43MjkwMDc2MzM1ODc3ODYzLCJ0ZXh0IjoiNCIsImNvbG9yIjoiI2ZiYmYyNCIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNyZWVtLnBuZyIsImNzIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jcmVlbS1jcy5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-creem-cs.png" alt="API Key, Product ID, Webhook Secret, Environment" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. API klíč">Enter je živý API klíč od Creem panel.</Card>
+  <Card title="2. Identifikace produktu">Enter ID začínající prod _ of the one-time product you preparad.</Card>
+  <Card title="3. Webhook tajemství">Zadejte podpis klíče na odkaz oznámení, který jste vytvořili Creem.</Card>
+  <Card title="4. Životní prostředí">Vyberte Live pro skutečnou sbírku.</Card>
+</CardGroup>
+
+## 1. Vytvoření API klíče
+
+Produce your live API klíč on Creem panel:
+
+1. Přihlášení do panelu řízení Creem a v dolní části levého menu **Nastavení** na stránku.
+2. Top Tags **API klíče** Klikněte na záložku.
+3. **+ Nový API klíč** Klikněte na tlačítko.
+4. Udejte název klíče do okna, které se otevře (např. `Server Adresi`), při autorizaci **Plný přístup** Activate a aktivujte možnost **Vytvořit klíč** Klikněte na tlačítko.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-01-new-api-key-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAxLW5ldy1hcGkta2V5LWNzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wMS1uZXctYXBpLWtleS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJOw6F6ZXYga2zDrcSNZSBhIFBlcm1pc3Npb24gKHBsbsO9IHDFmcOtc3R1cCksIFZ5dHZvxZlpdCBrbMOtxI0gKEtleSBHZW5lcmF0ZSkiLCJsb2NhbGUiOiJjcyIsImxheW91dCI6eyJ3aWR0aCI6NTYzLCJoZWlnaHQiOjQ3MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NTE1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjEyLCJ4MiI6MC45NiwieTIiOjAuNDksImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuMTIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoicmVjdCIsIngiOjAuNywieSI6MC44OCwieDIiOjAuOTYsInkyIjowLjk2LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjg4LCJ0ZXh0IjoiMiIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDEtbmV3LWFwaS1rZXkucG5nIiwiY3MiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAxLW5ldy1hcGkta2V5LWNzLnBuZyJ9fQ== */}
+<img src="/images/panel/creem-20261028/creem-01-new-api-key-cs.png" alt="Key Name and Permission(Full access), Create key (Key Generate)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Klíčové informace">Nastavte jméno klíče a plné povolení k přístupu.</Card>
+  <Card title="2. Vytvořit klíč">Kliknutím vytvoříte živé API Klíč.</Card>
+</CardGroup>
+
+5. Z obrazovky **Vytvořen API klíč** Kopírovat klíč v oznámení a kopírovat klíč ve svém Zonely řídící panel **API klíč** Vložte to do pole.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-02-api-key-created-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAyLWFwaS1rZXktY3JlYXRlZC1jcy5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDItYXBpLWtleS1jcmVhdGVkLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IktvcMOtcm92YXQgQVBJIFN3aXRjaCAoY3JlZW0gXy4uLikiLCJsb2NhbGUiOiJjcyIsImxheW91dCI6eyJ3aWR0aCI6NjA1LCJoZWlnaHQiOjI2OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NTU3LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA2LCJ5IjowLjQ0LCJ4MiI6MC45NCwieTIiOjAuNjUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQsInkiOjAuNDQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wMi1hcGkta2V5LWNyZWF0ZWQucG5nIiwiY3MiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAyLWFwaS1rZXktY3JlYXRlZC1jcy5wbmcifX0= */}
+<img src="/images/panel/creem-20261028/creem-02-api-key-created-cs.png" alt="Copy API Switch (creem_...)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Kopírovat API přepínač">Home `creem_...` zkopírujte klávesi.</Card>
+</CardGroup>
+
+## 2. Webhook Oznamovací adresa Definice
+
+Přímo přepnout do sekce Webhangs, aniž by opustil stránku Nastavení:
+
+1. **Nastavení** menu **Webháky** Klikněte na záložku.
+2. Zavřít **Nový webhook** ve formě:
+   - **Konečný bod URL:** Zadejte na vašich stránkách adresu oznámení:
+     ```txt
+     https://siteniz.com/process/creem
+     ```
+   - **Typy událostí:** Oznamovací události (na začátku `checkout.completed` Podívej se.
+3. **Vytvořit webhook** Uložit odkaz stisknutím tlačítka.
+4. Podepisování skrytého klíče vytvořeného webhooku (**Webhook Secret**) kopírováním Zonely ve Vašem řídícím panelu **Webhook Secret** Vložit to v poli.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-03-new-webhook-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAzLW5ldy13ZWJob29rLWNzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wMy1uZXctd2ViaG9vay1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJFbmRwb2ludCBVUkwgKGh0dHBzOi8vc2l0ZW5pei5jb20vcHJvY2Vzcy9jcmVlbSksIFbDvWLEm3IgdWTDoWxvc3TDrSAoY2hlY291dC5jb21wbGV0ZSksIFZ5dHZvxZlpdCB3ZWJob29rIChXZWJob29rIENyZWF0ZSkiLCJsb2NhbGUiOiJjcyIsImxheW91dCI6eyJ3aWR0aCI6NTYzLCJoZWlnaHQiOjQ3MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NTE1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjE0LCJ4MiI6MC45NiwieTIiOjAuMjQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuMTQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuNCwieDIiOjAuOTYsInkyIjowLjU0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjQsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoicmVjdCIsIngiOjAuNjUsInkiOjAuODgsIngyIjowLjk2LCJ5MiI6MC45NiwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC44OCwidGV4dCI6IjMiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAzLW5ldy13ZWJob29rLnBuZyIsImNzIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wMy1uZXctd2ViaG9vay1jcy5wbmcifX0= */}
+<img src="/images/panel/creem-20261028/creem-03-new-webhook-cs.png" alt="Endpoint URL (https://siteniz.com/process/creem), Event Selection (checkout.completed), Create webhook (Webhook Create)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={3}>
+  <Card title="1. Konečná URL">`https://siteniz.com/process/creem` Zadej cestu.</Card>
+  <Card title="2. Výběr událostí">`checkout.completed` Vyberte event.</Card>
+  <Card title="3. Vytvořit webhook">Kliknutím vytvoříte záznam o webhooku.</Card>
+</CardGroup>
+
+## 3. Vytvoření produktů a ID produktu Hodnota akvizice
+
+Pro zahájení platby v infrastruktuře Creem by měl být vytvořen produkt a mělo by být převzato ID tohoto produktu (**Identifikace produktu**):
+
+1. Levé menu **COMMERCE** Pod hlavičkou **Domů** Klikněte na kartu.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-04-products-menu-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0LXByb2R1Y3RzLW1lbnUtY3MucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0LXByb2R1Y3RzLW1lbnUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQ09NTUVSQ0UgVGl0dWwgYSBwcm9kdWt0eSBUYWIgdiBsZXbDqW0gbWVudSIsImxvY2FsZSI6ImNzIiwibGF5b3V0Ijp7IndpZHRoIjoyNjgsImhlaWdodCI6MjA4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyMjAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDgsInkiOjAuMjgsIngyIjowLjg4LCJ5MiI6MC41NiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44OCwieSI6MC4yOCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0LXByb2R1Y3RzLW1lbnUucG5nIiwiY3MiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0LXByb2R1Y3RzLW1lbnUtY3MucG5nIn19 */}
+<img src="/images/panel/creem-20261028/creem-04-products-menu-cs.png" alt="COMMERCE Title and Products Tab in Left Menu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Nabídka produktů">Go na stránku produktů pod COMMERCE v levém menu.</Card>
+</CardGroup>
+
+2. Umístěn na pravé horní roh **+ Nový produkt** Klikněte na tlačítko.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-04b-new-product-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0Yi1uZXctcHJvZHVjdC1jcy5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDQtcHJvZHVjdHMtbWVudS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiIrIE5vdsO9IHByb2R1a3QgUMWZaWRhdCBub3bDvSBwcm9kdWt0IHMgdGxhxI3DrXRrZW0iLCJsb2NhbGUiOiJjcyIsImxheW91dCI6eyJ3aWR0aCI6MjYzLCJoZWlnaHQiOjEyMywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjE1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjI4LCJ5IjowLjIsIngyIjowLjkyLCJ5MiI6MC44LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkyLCJ5IjowLjIsInRleHQiOiIyIiwiY29sb3IiOiIjMTBiOTgxIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNGItbmV3LXByb2R1Y3QucG5nIiwiY3MiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0Yi1uZXctcHJvZHVjdC1jcy5wbmcifX0= */}
+<img src="/images/panel/creem-20261028/creem-04b-new-product-cs.png" alt="+ New product Add New Product with Button" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="2. + Nový produkt">Otevřete nové okno pro tvorbu produktů.</Card>
+</CardGroup>
+
+3. Ve formě tvorby produktů:
+   - **Jméno:** Zadejte název produktu (např. `Server Kredi`).
+- **Cena:** Platební typ **Jednorázový čas**, měna **USD** Select.
+   - **Daň zahrnutá v ceně:** Aktivovat možnost, která ukazuje, že cena je zahrnuta v dani.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-05-create-product-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA1LWNyZWF0ZS1wcm9kdWN0LWNzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNS1jcmVhdGUtcHJvZHVjdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJOw6F6ZXYgdsO9cm9ia3UgYSBjZW5hIChPbmUtIHRpbWUsIFVTRCwgZGHFiCB6YWhybnV0YSB2IGNlbsSbKSIsImxvY2FsZSI6ImNzIiwibGF5b3V0Ijp7IndpZHRoIjo0ODMsImhlaWdodCI6NTM4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo0MzUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuMTYsIngyIjowLjk2LCJ5MiI6MC4yNywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC4xNiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNCwieSI6MC41MiwieDIiOjAuOTYsInkyIjowLjk2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjUyLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDUtY3JlYXRlLXByb2R1Y3QucG5nIiwiY3MiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA1LWNyZWF0ZS1wcm9kdWN0LWNzLnBuZyJ9fQ== */}
+<img src="/images/panel/creem-20261028/creem-05-create-product-cs.png" alt="Product Name and Pricing (One-time, USD, Tax included in price)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Název produktu">Název produktu (např. Zadejte úvěr.</Card>
+  <Card title="2. Ceny">Nastavit možnosti uvedené v One- time, USD a daně.</Card>
+</CardGroup>
+
+4. Nachází se v abstraktní karty na pravé straně **Vytvořit produkt** Uložit výrobek stisknutím tlačítka.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-05b-summary-create-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA1Yi1zdW1tYXJ5LWNyZWF0ZS1jcy5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDUtY3JlYXRlLXByb2R1Y3Qtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU291aHJuIFBhbmVsIGEgVnl0dm/FmWl0IHByb2R1a3RvdsOpIHRsYcSNw610a28iLCJsb2NhbGUiOiJjcyIsImxheW91dCI6eyJ3aWR0aCI6MjgzLCJoZWlnaHQiOjE4MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjM1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjE2LCJ5IjowLjMyLCJ4MiI6MC43OCwieTIiOjAuNjgsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzgsInkiOjAuMzIsInRleHQiOiIzIiwiY29sb3IiOiIjMTBiOTgxIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNWItc3VtbWFyeS1jcmVhdGUucG5nIiwiY3MiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA1Yi1zdW1tYXJ5LWNyZWF0ZS1jcy5wbmcifX0= */}
+<img src="/images/panel/creem-20261028/creem-05b-summary-create-cs.png" alt="Summary Panel and Create product Button" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="3. Vytvořit produkt">Uložte produkt a vyplňte formulář.</Card>
+</CardGroup>
+
+5. Po vytvoření produktu klikněte na Váš produkt uvedený v seznamu. Detailní okno výrobku se otevře na pravé straně **Identifikace produktu** hodnota (`prod_` Začněte s jedinečným ID tlačítkem stisknutím a v Zonely řídící panel **Identifikace produktu** Vložte to do pole.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-06-product-id-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA2LXByb2R1Y3QtaWQtY3MucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA2LXByb2R1Y3QtaWQtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiRGV0YWlsIGEgSUQgcHJvZHVrdHUgKHByb2QgXy4uLikga29ww61yb3bDoW7DrSIsImxvY2FsZSI6ImNzIiwibGF5b3V0Ijp7IndpZHRoIjo1NDIsImhlaWdodCI6MjczLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo0OTQsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuNjUsIngyIjowLjk2LCJ5MiI6MC45MywiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC42NSwidGV4dCI6IjEiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA2LXByb2R1Y3QtaWQucG5nIiwiY3MiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA2LXByb2R1Y3QtaWQtY3MucG5nIn19 */}
+<img src="/images/panel/creem-20261028/creem-06-product-id-cs.png" alt="Credit Product Detail and Product ID (prod_...) Copy" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. ID produktu Kopírovat">Zkopírujte ID produktu počínaje prod _.</Card>
+</CardGroup>
+
+## 4. Live Store and Authentication (Ověření totožnosti)
+
+Chcete-li získat svůj účet Creem a uložit živý (živý) a být schopni akceptovat skutečné platby, musíte dokončit ověřovací krok:
+
+1. Creem se nachází na domovské stránce řídící panel **Cesta k první platbě** Otevřít seznam ovládacích prvků.
+2. První krok **Přidat údaje o vaší firmě** (například a provozní údaje) a třetí krok **Vytvořit svůj produkt** Po dokončení (tvorba produktu), v kontrolním seznamu otevřít obchod živé kolekce **Vaše identita** Najít váš krok.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-07-verify-identity-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA3LXZlcmlmeS1pZGVudGl0eS1jcy5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDctdmVyaWZ5LWlkZW50aXR5LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkNlc3RhIGsgcHJ2bsOtbXUgcGxhdGVibsOtbXUgc2V6bmFtdSBPdsSbxZl0ZSBzaSBzdm91IGlkZW50aXR1IEtyb2siLCJsb2NhbGUiOiJjcyIsImxheW91dCI6eyJ3aWR0aCI6NTA4LCJoZWlnaHQiOjE1OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NDYwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjEyLCJ4MiI6MC45NiwieTIiOjAuODgsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuMTIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNy12ZXJpZnktaWRlbnRpdHkucG5nIiwiY3MiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA3LXZlcmlmeS1pZGVudGl0eS1jcy5wbmcifX0= */}
+<img src="/images/panel/creem-20261028/creem-07-verify-identity-cs.png" alt="Path to your first payment list Verify your identity Step" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Ověřte si svou totožnost">Najděte autentizační krok v kontrolním seznamu.</Card>
+</CardGroup>
+
+3. **Moje identita** Klikněte na tlačítko. Dokončete schvalovací proces nahráním vašeho oficiálního průkazu totožnosti (TC ID Card, Enelity nebo Pas) a okamžitého selfie shot na drop- down. Po potvrzení, Váš obchod začne platit v živém prostředí.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-07b-verify-button-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA3Yi12ZXJpZnktYnV0dG9uLWNzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNy12ZXJpZnktaWRlbnRpdHktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiT3bEm8WZdGUgc2kgbW91IGlkZW50aXR1IFRsYcSNw610a28gcHJvIExpdmVuaW5nIiwibG9jYWxlIjoiY3MiLCJsYXlvdXQiOnsid2lkdGgiOjI2MywiaGVpZ2h0IjoxNTgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjIxNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4yNCwieSI6MC4yMiwieDIiOjAuOTUsInkyIjowLjc4LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1LCJ5IjowLjIyLCJ0ZXh0IjoiMiIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDdiLXZlcmlmeS1idXR0b24ucG5nIiwiY3MiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA3Yi12ZXJpZnktYnV0dG9uLWNzLnBuZyJ9fQ== */}
+<img src="/images/panel/creem-20261028/creem-07b-verify-button-cs.png" alt="Verify my identity Button for Livening" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="2. Ověřte mou identitu">Žijte ve svém obchodě tím, že načte svůj průkaz totožnosti a selfie.</Card>
+</CardGroup>
+
+## 5. Poskytovatelé plateb
+
+V panelu poskytovatele zkontrolujte termíny výplat a poplatky. Samostatně posuďte své fakturační a daňové povinnosti.
+
+## Connect the payment notice
+
+Registrace **Upravit** s otevřenou a **Callback URL** Kopírovat adresu. Aktualizace oblasti URL webhooku, kterou jste vytvořili v Creem s touto úplnou adresou. Adresa **Metoda =** Použijte celé spojení včetně oddílu. O webhooku **Webhook Secret** hodnota musí být registrována v Zonely.
+
+<Tip>
+Řídící panel **Zkušební spojení** Tlačítko okamžitě ovládá API klíč zadáte a ID produktu od Creem API.
+</Tip>
+
+Částka v tomto spojení je určena podle pořadí v Zonely; výrobek v Creem **Jednorázový čas** a **Domů** by měl zůstat stejný.
+
+[Payments](/cs/guides/payments)

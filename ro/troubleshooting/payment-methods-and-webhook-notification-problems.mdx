@@ -1,0 +1,21 @@
+---
+title: "Metode de plată și probleme de notificare Webhook"
+description: "Comparați numărul comenzii, suma și moneda cu datele furnizorului. Verificați adresa de notificare și semnătura. Onorați fiecare comandă o singură dată."
+icon: "/images/doc-icons/ui-credit-card.svg"
+---
+
+## Verificați notificările de plată
+
+Comparați numărul comenzii, suma și moneda cu datele furnizorului. Verificați adresa de notificare și semnătura. Onorați fiecare comandă o singură dată.
+
+[Furnizori de plăți](/ro/payments/overview)
+
+<AccordionGroup>
+  <Accordion title="Care este diferenţa dintre API Switch şi Client-side Token?">
+    Amestecarea acestor două valori în special în integrarea Paddle este o greșeală comună:
+
+    * **Live API Key (`pdl_live_apikey_...`):** Serverul dvs. oferă un discurs securizat în fundal cu Paddle API. *Comutare API*box ar trebui să fie introduse în panoul de management.
+    * **Token (`live_...`):** Browser-ul utilizatorului este cheia generală care declanşează fereastra de plată pop-up (Paddle Checkout). *Token pentru client* trebuie introdus în cutie.
+    * Când aceste două locaţii cheie schimbă fereastra de plată nu va fi deschisă sau achiziţia nu poate fi aprobată.
+  </Accordion>
+</AccordionGroup>

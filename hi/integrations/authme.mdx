@@ -1,0 +1,92 @@
+---
+title: "AuthMe"
+description: "The site of the user table of the site of the user table of the site."
+icon: "/images/doc-icons/baglantilar--authme.svg"
+---
+
+AuthMe के साथ, आप सामान्य उपयोगकर्ता तालिका में Minecraft और साइट खातों को जोड़ सकते हैं। खाता कनेक्शन AuthMe यदि उत्पाद कमांड [वेब प्रेषक](/hi/integrations/websender) या [ZonelyCore](/hi/integrations/zonelycore) प्रबंधन करता है।
+
+## प्लगइन तैयार करना
+
+[AuthMe post](https://github.com/AuthMe/AuthMeReloaded/releases) प्राप्त JAR फ़ाइल जो आपके सर्वर संस्करण को फिट करती है। **plugs/** इसे फ़ोल्डर में रखें और सेट फ़ाइल बनाने के लिए सर्वर को प्रारंभ करें। सर्वर बंद होने पर कॉन्फ़िगरेशन संपादित करें।
+
+## डेटाबेस मैच बनाना
+
+Zonely में **सेटिंग → डेटाबेस** खोलें। डेटाबेस का पता, पोर्ट, नाम और लॉगिन जानकारी जाँचें। फिर **इंटीग्रेशन बिल्डर → AuthMe** से कनेक्शन का उदाहरण कॉपी करें।
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-03-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLgpKrgpY3gpLLgpJfgpIfgpKgg4KSV4KS+IOCkmuCkr+CkqCDgpJXgpLDgpYfgpIIsIOCkquClguCksOCljeCktS1jb25maWd1cmVkIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjExNDgsImhlaWdodCI6NTE0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MDA2OTY4NjQxMTE0OTgyLCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ4MiI6MC4yNTQzNTU0MDA2OTY4NjQxMywieTIiOjAuNTQwODU2MDMxMTI4NDA0NiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNjMwNjYyMDIwOTA1OTIzNCwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjc1MjYxMzI0MDQxODExODYsInkiOjAuMTM2MTg2NzcwNDI4MDE1NTUsIngyIjowLjk1OTkzMDMxMzU4ODg1MDIsInkyIjowLjgzNjU3NTg3NTQ4NjM4MTMsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY4NjQxMTE0OTgyNTc4NCwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy5wbmciLCJoaSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3Zlcml0YWJhbmktMDMtaGkucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-03-hi.png" alt="Select the plugin, Pre-configured" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. प्लगइन का चयन करें">A प्लगइन का विन्यास ड्राफ्ट खोलें जिसे आप कनेक्ट करेंगे।</Card>
+  <Card title="2. रेडी-टू-कॉन्फ़िगरेशन">Copy विभाजन अपने स्वयं के लिंक द्वारा उत्पादित।</Card>
+</CardGroup>
+
+<div className="zn-developer-code">
+
+```yaml title="प्लगइन्स / AuthMe / विन्यास.yml · प्रासंगिक अनुभाग"
+DataSource:
+  backend: MYSQL
+  caching: false
+  mySQLHost: 'db.example.com'
+  mySQLPort: 3306
+  mySQLDatabase: 'zonely'
+  mySQLUsername: 'zonely_game'
+  mySQLPassword: 'DATABASE_PASSWORD'
+  mySQLTablename: userslist
+  mySQLColumnId: id
+  mySQLColumnName: subname
+  mySQLRealName: nick
+  mySQLColumnPassword: password
+  mySQLColumnSalt: ''
+  mySQLColumnEmail: email
+  mySQLColumnLogged: authme_logged
+  mySQLColumnHasSession: authme_session
+  mySQLtotpKey: totp
+  mySQLColumnIp: ip
+  mySQLColumnLastLogin: authme_lastlogin
+  mySQLColumnRegisterDate: authme_created_at
+  mySQLColumnRegisterIp: authme_regip
+  mySQLlastlocX: x
+  mySQLlastlocY: y
+  mySQLlastlocZ: z
+  mySQLlastlocWorld: world
+  mySQLlastlocYaw: yaw
+  mySQLlastlocPitch: pitch
+  poolSize: 3
+  maxLifetime: 1140000
+```
+
+</div>
+
+इस नक्शे में खाते का चार्ट **समाचार**, लॉगिन नाम **subname**, खिलाड़ी का नाम **nick**, पासवर्ड **password** क्षेत्र है। होस्ट और उपयोगकर्ता जानकारी को अपने डेटाबेस के साथ बदलें। मौजूदा खाता तालिका बदलने से पहले अपना डेटाबेस बैकअप प्राप्त करें।
+
+## पासवर्ड विधि से मिलान करें
+
+AuthMe विन्यास **passwordHash** में आपकी साइट का पासवर्ड एन्क्रिप्शन एल्गोरिदम सेटिंग एक ही एक-एक होना चाहिए। प्रबंधन पैनल से एन्क्रिप्शन प्रकार बनाने के लिए समान:
+
+**Settings → System Settings → Cryptographic Encryption**
+
+उस अनुभाग और एल्गोरिदम को दर्ज करें जो आपके AuthMe विन्यास (जैसे, **BCRYPT** या **SHA256**चुन) के लिए उपयुक्त है वैकल्पिक रूप से पैनल पर सक्रिय चयन के अनुसार अपनी AuthMe फ़ाइल पर एल्गोरिदम को संपादित करें।
+
+<div className="zn-developer-code">
+
+```yaml title="BCRYPT का उपयोग करके साइट के लिए उदाहरण"
+settings:
+  security:
+    passwordHash: BCRYPT
+```
+
+</div>
+
+> [!]WARNING]
+> मौजूदा पंजीकृत पासवर्ड स्वचालित रूप से तब परिवर्तित नहीं होते जब एन्क्रिप्शन एल्गोरिदम बदल जाता है। साइट पर गेम सर्वर `passwordHash` मान पर `Kriptografik Şifreleme` यदि उपयोगकर्ता बिना किसी चीज के हैं, तो उपयोगकर्ता गेम में लॉग इन करते समय पासवर्ड त्रुटि प्राप्त करते हैं।
+
+## इनपुट जांचें
+
+सर्वर को फिर से शुरू करें और AuthMe के डेटाबेस लिंक की समीक्षा करें। यदि खाता नहीं मिला है, तो तालिका के प्रारूप और उपयोगकर्ता नाम मैपिंग की तुलना करें; यदि पासवर्ड अस्वीकार हो जाता है, तो हैश के प्रारूप की तुलना करें। नए पंजीकरण और पासवर्ड परिवर्तन को उसी उपयोगकर्ता रिकॉर्ड में लिखा जाना चाहिए।
+
+[AuthMe विन्यास स्रोत](https://github.com/AuthMe/AuthMeReloaded) · [डेटाबेस](/hi/guides/database) · [सिस्टम सेटिंग](/hi/guides/system-settings) · [कनेक्शन और उपकरण](/hi/integrations/overview)

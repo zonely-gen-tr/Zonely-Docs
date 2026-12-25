@@ -1,0 +1,78 @@
+---
+title: "ZonelyCore"
+description: "Conectaţi contul Minecraft, magazinul şi modulele criminale la site."
+icon: "/images/doc-icons/baglantilar--zonelycore.svg"
+---
+
+ZonelyCore permite serverului Minecraft să utilizeze contul, modulele stoc și criminale cu Zonely. Deschide modulele în fișierul de configurare de care aveți nevoie.
+
+## Instalează modulul și dependența
+
+[ZonelyCore din ghidul de instalare](https://github.com/zonely-gen-tr/ZonelyCore/blob/main/docs/KURULUM.md) Obține pachetul corespunzător pe versiunea serverului. Necesar **Noutăţi** și **Pachet API** instala versiunile. JAR fișiere **plugs/** Creați fișiere set în folder.
+
+## Conectează-te la baza de date a site-ului
+
+Zonely panou **Configurări → Baza de date** deschide partea. Obțineți adresa, portul, numele și informațiile de acces ale bazei de date proprii. **plug-ins/ZonelyCore/config.yml** disponibile în fișierul **database** Editează partea.
+
+<div className="zn-developer-code">
+
+```yaml title="Module/ZonelyCore/config.yml"
+database:
+  type: "MySQL"
+  require-mysql: true
+  fail-open: false
+  mysql:
+    hikari: true
+    mariadb: false
+    host: "DATABASE_HOST"
+    port: "3306"
+    name: "DATABASE_NAME"
+    username: "DATABASE_USER"
+    password: "DATABASE_PASSWORD"
+```
+
+</div>
+
+**host**, **name**, **username** și **password** Completați câmpurile cu propria conexiune. Selectați MySQL sau MariaDB Preferința unitate conform bazei de date pe care o utilizați.
+
+<a id="ceza-sistemi"></a>
+
+## Prepara modulul de pedeapsă
+
+<div className="zn-developer-code">
+
+```yaml title="module/ZonelyCore/config.yml"
+punishments:
+  enabled: true
+  allow:
+    ban: true
+    mute: true
+    warning: true
+  history:
+    page-size: 10
+  default-reason: "Nu a fost specificat un motiv"
+```
+
+</div>
+
+Panou **Add-ons → Încărcat → Configurarea penală → Editare** Din **Sistem** Selectaţi furnizorul. Interzis, susturma şi jurnalele de alertă [Sancțiuni](/ro/guides/blocked-users) Urmează secţiunea.
+
+## Connect store server
+
+Panou de management **Stochează → Servere** deschide partea. Adăugați server nou sau editați recordul corespunzător. **ZonelyCoreCity in Germany** Selectați link-ul. Valoarea jetonului acestui server este în setarea de magazin a plugin-ului **web-token** meci cu. Alte opțiuni ale modulului magazin [ghidul de stocare](https://github.com/zonely-gen-tr/ZonelyCore/blob/main/docs/MAGAZA.md) Complete în conformitate cu.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-core-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1jb3JlLXJvLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tY29yZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBZHJlc2EgSVAgYSBzZXJ2ZXJ1bHVpLCBBZMSDdWdhcmUgcGUgcG9ydCwgVG9rZW4iLCJsb2NhbGUiOiJybyIsImxheW91dCI6eyJ3aWR0aCI6NzczLCJoZWlnaHQiOjUxMiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC42MDc0MjE4NzUsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC42ODk0NTMxMjUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC42MDc0MjE4NzUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC43MTI4OTA2MjUsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC43OTQ5MjE4NzUsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC43MTI4OTA2MjUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC44MTgzNTkzNzUsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC45NDQ2NzE2MzA4NTkzNzUsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC44MTgzNTkzNzUsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLWNvcmUucG5nIiwicm8iOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1jb3JlLXJvLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-core-ro.png" alt="Server IP Address, Add-on Port, Token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Adresa IP a serverului">ENTTER contrast în configurarea serverului.</Card>
+  <Card title="2. Adăugare pe port">ENTTER contrast în configurarea serverului.</Card>
+  <Card title="3. Token">ENTTER contrast în configurarea serverului.</Card>
+</CardGroup>
+
+Selectaţi această înregistrare ca produsul . După repornirea serverului, revizuiţi link-ul SQL şi înregistrările de pornire ale modulului pe care îl veţi folosi.
+
+[Furnizorii de infracțiuni](/ro/guides/addons/penalty-configuration) · [Servere](/ro/guides/servers) · [Conexiuni și unelte](/ro/integrations/overview)

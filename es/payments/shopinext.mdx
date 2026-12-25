@@ -1,0 +1,55 @@
+---
+title: "Shopinext"
+description: "Conectar la información del cliente y guardar la dirección de notificación."
+icon: "/images/doc-icons/odemeler--shopinext.png"
+---
+
+<img src="/images/doc-icons/odemeler--shopinext.png" alt="Shopinext logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Conectar la información del cliente y guardar la dirección de notificación.
+
+## Obtener información del proveedor
+
+Panel Shopinext **Mi cuenta de información → API** abre la parte. Complete el nombre de dominio de su sitio y el registro IP servidor si es necesario. Obtenga información del cliente del enlace aprobado.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopinext-4-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGluZXh0LTQtZXMucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGluZXh0LTQtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiSW5mb3JtYWNpw7NuIGRlbCBjbGllbnRlIiwibG9jYWxlIjoiZXMiLCJsYXlvdXQiOnsid2lkdGgiOjU5NiwiaGVpZ2h0IjoxNjQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjU0OCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNTM2OTEyNzUxNjc3ODUyMzQsInkiOjAuMTgyOTI2ODI5MjY4MjkyNjgsIngyIjowLjk0NjMwODcyNDgzMjIxNDcsInkyIjowLjc4NjU4NTM2NTg1MzY1ODYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYzMDg3MjQ4MzIyMTQ3NiwieSI6MC4xODI5MjY4MjkyNjgyOTI2OCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNob3BpbmV4dC00LnBuZyIsImVzIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNob3BpbmV4dC00LWVzLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopinext-4-es.png" alt="Client Information" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Información del cliente">Client ID y Clave oculta con iconos de copia.</Card>
+</CardGroup>
+
+## Prepare Zonely record
+
+Panel de administración **Tienda → Métodos de pago** abre la parte. **Agregar método de pago** prepara nuevo registro con; **Título** escribe el nombre para mostrar al usuario al campo. Desde la lista de infraestructuras **Home** Select.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Client ID** | Client_id. |
+| **Client Private Key** | Client_secret, owned by the same link. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-shopinext-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpbmV4dC1lcy5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktc2hvcGluZXh0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IklEIGRlIGNsaWVudGUsIGNsYXZlIG9jdWx0YWRhIGRlbCBjbGllbnRlIiwibG9jYWxlIjoiZXMiLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjoxNzYsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4xNjQ3NzI3MjcyNzI3MjcyNywieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNDAzNDA5MDkwOTA5MDkwOSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjE2NDc3MjcyNzI3MjcyNzI3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC40NzE1OTA5MDkwOTA5MDkxLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC44MzkwNDQ3NDQzMTgxODE4LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNDcxNTkwOTA5MDkwOTA5MSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1zaG9waW5leHQucG5nIiwiZXMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpbmV4dC1lcy5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-shopinext-es.png" alt="Client ID, Client Hidden Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. ID de cliente">Enter ID de cliente en la misma cuenta de proveedor.</Card>
+  <Card title="2. Clave ocultada del cliente">Enter the Client's Secret Key información sobre la misma cuenta de proveedor.</Card>
+</CardGroup>
+
+## Conecta la dirección de notificación
+
+Después de haber iniciado sesión en **Editar** Reabrir con. **Retroalimentación URL** Obtener la dirección completa de este deslizamiento con el botón de copia en la línea. Transferir esta dirección, incluyendo el campo de notificación en el proveedor, parámetros de consulta.
+
+Escriba el valor Callback URL generado para este registro en el campo de notificación en Shopinext. Compruebe que la información del cliente y la información definida del sitio / IP en el error de autenticación pertenecen al mismo enlace.
+
+## Follow the process
+
+Pago **Tienda → Pagos** Abierto desde la sección. Compare el número de transacción, cantidad y estado de pago del proveedor con el registro correspondiente. El producto se monitoriza desde registros separados con la carga de saldo.
+
+[Fuente Shopinext](https://api.shopinext.com/) · [Registros de pagos e historia](/es/guides/payment-gateways) · [Métodos de pago](/es/payments/overview)

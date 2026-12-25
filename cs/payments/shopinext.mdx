@@ -1,0 +1,55 @@
+---
+title: "Shopinext"
+description: "Připojte informace o klientovi a uložte oznamovací adresu."
+icon: "/images/doc-icons/odemeler--shopinext.png"
+---
+
+<img src="/images/doc-icons/odemeler--shopinext.png" alt="Shopinext logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Připojte informace o klientovi a uložte oznamovací adresu.
+
+## Get Provider information
+
+Shopinext panel **Informace o účtu → API** otevřít část. Vyplňte název domény a server IP záznam v případě potřeby. Získejte informace klienta o schváleném odkazu.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopinext-4-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGluZXh0LTQtY3MucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGluZXh0LTQtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiSW5mb3JtYWNlIG8ga2xpZW50b3ZpIiwibG9jYWxlIjoiY3MiLCJsYXlvdXQiOnsid2lkdGgiOjU5NiwiaGVpZ2h0IjoxNjQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjU0OCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNTM2OTEyNzUxNjc3ODUyMzQsInkiOjAuMTgyOTI2ODI5MjY4MjkyNjgsIngyIjowLjk0NjMwODcyNDgzMjIxNDcsInkyIjowLjc4NjU4NTM2NTg1MzY1ODYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYzMDg3MjQ4MzIyMTQ3NiwieSI6MC4xODI5MjY4MjkyNjgyOTI2OCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNob3BpbmV4dC00LnBuZyIsImNzIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNob3BpbmV4dC00LWNzLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopinext-4-cs.png" alt="Client Information" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Informace o klientovi">ID klienta a skrytý klíč s ikonami kopií.</Card>
+</CardGroup>
+
+## Preparovat Zonely záznam
+
+Řídící panel **Store → Platební metody** otevře část. **Přidat platební metodu** připraví novou registraci s; **Název** typ názvu ukázat uživatele do pole. Ze seznamu infrastruktury **Domů** Select.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **ID klienta** | Client_id. |
+| **Client Private Key** | Client_secret, owned by the same link. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-shopinext-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpbmV4dC1jcy5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktc2hvcGluZXh0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IklEIGtsaWVudGEsIHNrcnl0w70ga2zDrcSNIGtsaWVudGEiLCJsb2NhbGUiOiJjcyIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjE3NiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjE2NDc3MjcyNzI3MjcyNzI3LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC40MDM0MDkwOTA5MDkwOTA5LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMTY0NzcyNzI3MjcyNzI3MjcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjQ3MTU5MDkwOTA5MDkwOTEsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjgzOTA0NDc0NDMxODE4MTgsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC40NzE1OTA5MDkwOTA5MDkxLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpbmV4dC5wbmciLCJjcyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktc2hvcGluZXh0LWNzLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-shopinext-cs.png" alt="Client ID, Client Hidden Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. ID klienta">Zadejte ID klienta na stejném účtu poskytovatele.</Card>
+  <Card title="2. Klient skrytý klíč">Zadejte informace o tajném klíči klienta na stejném účtu poskytovatele.</Card>
+</CardGroup>
+
+## Connect the notification address
+
+Po přihlášení **Upravit** Reopen. **Callback URL** Získejte plnou adresu tohoto slipu s tlačítkem kopírování na řádku. Přeneste tuto adresu, včetně pole oznámení v poskytovateli, parametry dotazu.
+
+Napište hodnotu URL vygenerovanou pro tuto registraci v poli oznámení v Shopinaxtu. Zkontrolujte, zda informace o klientovi a definované informace o webu / IP v autentizační chybě patří ke stejnému odkazu.
+
+## Follow the process
+
+Platba **Skladujte → Platby** Otevřeno z sekce. Porovnejte číslo transakce, částku a platební stav poskytovatele s příslušnou registrací. Produkt je monitorován ze samostatných záznamů s načtením zůstatku.
+
+[Zdroj Shopinxtu](https://api.shopinext.com/) · [Záznamy o platbách a historie](/cs/guides/payment-gateways) · [Platební metody](/cs/payments/overview)

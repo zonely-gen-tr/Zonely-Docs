@@ -1,0 +1,95 @@
+---
+title: "Şablonlar"
+description: "Tema, yönetim paneli ve dil dosyalarını bulun; kod editöründe düzenleyin ve açık dosyayı kaydedin."
+icon: "/images/doc-icons/rehberler--sablonlar.svg"
+---
+
+## Ekibe dosya erişimi verin
+
+Şablonları yönetim panelinde düzenleyebilirsiniz. Ekip üyelerinin bir SFTP istemcisinden bağlanması gerekiyorsa site sahibi Şablonlar sayfasındaki SFTPGo penceresini açar.
+
+**SFTPGo** · [Windows](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Windows.zip) · [Linux](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Linux.zip) · [SHA256](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest)
+
+[Hizmetlerin kurulum adımlarını inceleyin](/guides/service-installation)
+
+PHP ve SFTPGo aynı çalışma klasörüne erişmelidir. Kurulumda özel dizinin altındaki sftp klasörünün tam yolunu girin. Yalnızca bu klasörü paylaşın. Farklı makinelerde ortak dosya sistemi ve özel yönetim bağlantısı gerekir.
+
+<a className="zn-doc-figure" href="/images/guide-202612/tr/sftp.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi90ci9zZnRwLnBuZyIsICJvcmlnaW5hbFNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi90ci9zZnRwLXNvdXJjZS5wbmciLCAiYWx0IjogIsWeYWJsb24gZXJpxZ9pbWkgdmUgYmHEn2xhbnTEsSB0ZXN0aSIsICJodG1sSW1hZ2UiOiB0cnVlLCAibG9jYWxlIjogInRyIiwgImxheW91dCI6IHsid2lkdGgiOiA2OTIsICJoZWlnaHQiOiA0MTQsICJpbWFnZVgiOiAwLCAiaW1hZ2VZIjogMCwgImltYWdlV2lkdGgiOiA2OTIsICJiYWNrZ3JvdW5kIjogIiMwYjExMWIiLCAidHJhbnNwYXJlbnQiOiBmYWxzZX0sICJzaGFwZXMiOiBbeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuMDc0NDMzNjU2OTU3OTI4OCwgInkiOiAwLjYxODkxODkxODkxODkxODksICJ4MiI6IDAuOTI1NTY2MzQzMDQyMDcxMiwgInkyIjogMC43NDg2NDg2NDg2NDg2NDg3LCAiY29sb3IiOiAiIzYwYTVmYSIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuMDQzNjg5MzIwMzg4MzQ5NTE2LCAieSI6IDAuNjgzNzgzNzgzNzgzNzgzOCwgImNvbG9yIjogIiM2MGE1ZmEiLCAidGV4dCI6ICIxIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfSwgeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuNTQwNDUzMDc0NDMzNjU3LCAieSI6IDAuNzkxODkxODkxODkxODkxOSwgIngyIjogMC44MDA5NzA4NzM3ODY0MDc3LCAieTIiOiAwLjkwODEwODEwODEwODEwODIsICJjb2xvciI6ICIjYjE5NmZmIiwgIndpZHRoIjogMi41LCAidW5pdCI6IDEsICJmaWxsIjogZmFsc2UsICJ0aGVtZSI6ICJjdXN0b20ifSwgeyJ0eXBlIjogIm51bWJlciIsICJ4IjogMC41MDk3MDg3Mzc4NjQwNzc3LCAieSI6IDAuODUxMzUxMzUxMzUxMzUxMywgImNvbG9yIjogIiNiMTk2ZmYiLCAidGV4dCI6ICIyIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfV19 */}
+<img src="/images/guide-202612/tr/sftp.png" alt="Şablon erişimi ve bağlantı testi" />
+{/* ze:END */}
+</a>
+
+1. Kurulumun ürettiği anahtarı girin. Her ekip üyesine kendi erişimini tanımlayın.
+2. Bağlantıyı kontrol edin ve kaydedin. Bir deneme hesabıyla yalnızca izin verdiğiniz çalışma alanının göründüğünü doğrulayın.
+
+   `connection/sftpgo.json → api_key` · `SFTP 2022`
+
+**Şablonlar**, panelin dosya ve kod düzenleme aracıdır. Tema sayfalarını, yönetim paneli görünüm dosyalarını ve çeviri dosyalarını burada açabilirsiniz. Hazır logo, renk ve menü ayarları için [Sayfa Yaratıcı](/guides/page-builder) bölümünü kullanın.
+
+## Çalışma alanını seçin
+
+Ekran **httpdocs** konumunda açılır. Ortadaki klasörlerden düzenleyeceğiniz alanı seçin. Üstteki yol çubuğu geçerli konumu, sol bölüm açtığınız dizinleri gösterir.
+
+<a className="zn-doc-figure" href="/images/panel/content-appearance-20261026/tasarim-araclari-black/09-sablon-kokleri.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzA5LXNhYmxvbi1rb2tsZXJpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8wOS1zYWJsb24ta29rbGVyaS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJEaXppbiBnZcOnbWnFn2ksIEFyYW1hIHZlIGTEscWfYSBha3Rhcm1hLCDDh2FsxLHFn21hIGFsYW5sYXLEsSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjoxMzMwLCJoZWlnaHQiOjcwOCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTI4MiwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzM4MzQ1ODY0NjYxNjU0MSwieSI6MC4wNjM1NTkzMjIwMzM4OTgzLCJ4MiI6MC4yMjU1NjM5MDk3NzQ0MzYwOCwieTIiOjAuMTM3MDA1NjQ5NzE3NTE0MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yMzM4MzQ1ODY0NjYxNjU0MiwieSI6MC4wNjM1NTkzMjIwMzM4OTgzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC42ODg4ODYyNzgxOTU0ODg4LCJ5IjowLjA2NDk3MTc1MTQxMjQyOTM4LCJ4MiI6MC45NjU0MTM1MzM4MzQ1ODY1LCJ5MiI6MC4xMjcxMTg2NDQwNjc3OTY2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MzY4NDIxMDUyNjMxNTgsInkiOjAuMDY0OTcxNzUxNDEyNDI5MzgsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjIzNzU5Mzk4NDk2MjQwNjAyLCJ5IjowLjIwNjkyMDkwMzk1NDgwMjI1LCJ4MiI6MC45Nzc0NDM2MDkwMjI1NTYzLCJ5MiI6MC45NTc2MjcxMTg2NDQwNjc4LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4NTcxNDI4NTcxNDI4NTgsInkiOjAuMjA2OTIwOTAzOTU0ODAyMjUsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/content-appearance-20261026/tasarim-araclari-black/09-sablon-kokleri.png" alt="Dizin geçmişi, Arama ve dışa aktarma, Çalışma alanları" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Dizin geçmişi">Soldaki httpdocs ve açtığınız klasör adlarıyla geri dönün.</Card>
+  <Card title="2. Arama ve dışa aktarma">Geçerli dizinde ara; sunucuda kullanılabiliyorsa ZIP veya SFTP araçlarını açın.</Card>
+  <Card title="3. Çalışma alanları">Aktif tema, Themes, Admin ve Languages klasörlerini buradan açın.</Card>
+</CardGroup>
+
+Aktif temanın adıyla görünen klasör kullanılan temaya, **Themes** erişilebilir tema kaynaklarına, **Admin** yönetim paneli dosyalarına, **Languages** ise dil dosyalarına götürür. Dosyayı açmadan önce klasör yolunu kontrol edin.
+
+## Dosyayı bulun
+
+Klasöre girip ilgili alt dizini açın. **Arama** alanına dosya adının bir bölümünü yazın. Arama geçerli dizindeki adları süzer; bütün alt klasörlerde metin araması yapmaz.
+
+<a className="zn-doc-figure" href="/images/panel/content-appearance-20261026/tasarim-araclari-black/10-sablon-dosyalar.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzEwLXNhYmxvbi1kb3N5YWxhci5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29udGVudC1hcHBlYXJhbmNlLTIwMjYxMDI2L3Rhc2FyaW0tYXJhY2xhcmktYmxhY2svMTAtc2FibG9uLWRvc3lhbGFyLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkRvc3lhbsSxbiBrb251bXUsIEdlw6dlcmxpIGRpemluZGUgYXJhLCBEb3N5YXnEsSBhw6ciLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6MTMzMCwiaGVpZ2h0Ijo3MDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyODIsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMjQ5NjI0MDYwMTUwMzc1OTQsInkiOjAuMDc3NjgzNjE1ODE5MjA5MDUsIngyIjowLjQ5MTA0NzkzMjMzMDgyNzA1LCJ5MiI6MC4xMTQ0MDY3Nzk2NjEwMTY5NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC40OTkzMTg2MDkwMjI1NTYzNywieSI6MC4wNzc2ODM2MTU4MTkyMDkwNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNzU3NjgzMjcwNjc2NjkxNywieSI6MC4wNzc2ODM2MTU4MTkyMDkwNSwieDIiOjAuODk5MDM2NjU0MTM1MzM4NCwieTIiOjAuMTE0NDA2Nzc5NjYxMDE2OTUsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTA3MzA3MzMwODI3MDY3NywieSI6MC4wNzc2ODM2MTU4MTkyMDkwNSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjM3NTkzOTg0OTYyNDA2MDIsInkiOjAuMjA2OTIwOTAzOTU0ODAyMjUsIngyIjowLjk3NzQ0MzYwOTAyMjU1NjMsInkyIjowLjMwMTU1MzY3MjMxNjM4NDIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTg1NzE0Mjg1NzE0Mjg1OCwieSI6MC4yMDY5MjA5MDM5NTQ4MDIyNSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/content-appearance-20261026/tasarim-araclari-black/10-sablon-dosyalar.png" alt="Dosyanın konumu, Geçerli dizinde ara, Dosyayı aç" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Dosyanın konumu">Üst yol çubuğu hangi klasörde olduğunu gösterir.</Card>
+  <Card title="2. Geçerli dizinde ara">Dosya adının bir bölümünü yazın. Bu arama alt klasörleri taramaz.</Card>
+  <Card title="3. Dosyayı aç">Dosya adına bas; üç nokta menüsünde Aç ve ZIP seçenekleri bulunur.</Card>
+</CardGroup>
+
+Dosyanın adına basarak editörü açın. Satırın işlem menüsünde kullanılabilir **Aç** ve **ZIP indir** araçları bulunur. Yerel düzenlemesi olan uygun dosyalarda **Değiştirildi** bilgisi ve **Geri Yükle** aracı da sunulur.
+
+## Kodu düzenleyin ve kaydedin
+
+Editör başlığından açık dosyayı doğrulayın. Kod alanında değişikliğinizi yapın. **Kod biçimlendir** girintiyi düzenler; **Tam ekran** çalışma alanını büyütür. **Satır bilgisi**, açık içeriğin satır sayısını gösterir.
+
+<a className="zn-doc-figure" href="/images/panel/content-appearance-20261026/tasarim-araclari-black/11-sablon-editoru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzExLXNhYmxvbi1lZGl0b3J1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8xMS1zYWJsb24tZWRpdG9ydS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBw6fEsWsgZG9zeWEsIEVkaXTDtnIgYXJhw6dsYXLEsSwgU2F0xLFyIGJpbGdpc2ksIEtheWRldCIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjo5OTMsImhlaWdodCI6OTk4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo5NDUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ4MzM4MzY4NTgwMDYwNDIsInkiOjAuMDQ5NTk5MTk4Mzk2NzkzNTksIngyIjowLjQwMjIwNjA2NzQ3MjMwNjE0LCJ5MiI6MC4wNzM2NDcyOTQ1ODkxNzgzNiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC40MTMyODM2MTAyNzE5MDMzLCJ5IjowLjA0OTU5OTE5ODM5Njc5MzU5LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC44MTg3MzExMTc4MjQ3NzM0LCJ5IjowLjAzOTA3ODE1NjMxMjYyNTI1LCJ4MiI6MC45NTc3MDM5Mjc0OTI0NDcxLCJ5MiI6MC4wODExNjIzMjQ2NDkyOTg2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2ODc4MTQ3MDI5MjA0NDMsInkiOjAuMDM5MDc4MTU2MzEyNjI1MjUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0ODMzODM2ODU4MDA2MDQyLCJ5IjowLjEwNjIxMjQyNDg0OTY5OTQsIngyIjowLjA4NTk3NjgzNzg2NTA1NTM5LCJ5MiI6MC4xMjI3NDU0OTA5ODE5NjM5MywiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4wOTcwNTQzODA2NjQ2NTI1NiwieSI6MC4xMDYyMTI0MjQ4NDk2OTk0LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDgzMzgzNjg1ODAwNjA0MiwieSI6MC45Mjk4NTk3MTk0Mzg4Nzc4LCJ4MiI6MC4xMTE2NDA4NjEwMjcxOTAzMywieTIiOjAuOTYwOTIxODQzNjg3Mzc0OCwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4xMjI3MTg0MDM4MjY3ODc1MiwieSI6MC45Mjk4NTk3MTk0Mzg4Nzc4LCJ0ZXh0IjoiNCIsImNvbG9yIjoiI2ZiYmYyNCIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/content-appearance-20261026/tasarim-araclari-black/11-sablon-editoru.png" alt="Açık dosya, Editör araçları, Satır bilgisi, Kaydet" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Açık dosya">Düzenlemeye başlamadan önce dosya adını doğrulayın.</Card>
+  <Card title="2. Editör araçları">Kodu biçimlendir, tam ekran açın veya editörü kapatın.</Card>
+  <Card title="3. Satır bilgisi">Dosyadaki toplam satır sayısı burada görünür.</Card>
+  <Card title="4. Kaydet">Kod düzenlemesini bu dosya için kaydeder.</Card>
+</CardGroup>
+
+**Kaydet**, yalnız açık dosyadaki değişiklikleri kaydeder. Tam ekranı kapatmak veya editörün X düğmesine basmak kayıt işlemi değildir. Kaydettikten sonra dosyanın etkilediği site sayfasını açıp sonucu kontrol edin.
+
+Yalnız okunabilir bir dosyada kayıt yapılamaz. Görsel ve font gibi ikili dosyalar, metin kodu gibi düzenlenmez. Çevirileri PO dosyasında hazırlayıp [Diller](/guides/languages) ekranından MO olarak derleyin.
+
+## Dosyaları dışa aktarın
+
+Üstteki **ZIP İndir** geçerli klasörü arşivlemek içindir. Bir dosya veya alt klasörü indirmek için o satırın ZIP işlemini kullanın. Düzenleme öncesi mevcut dosyanın bir kopyasını saklayabilirsiniz.
+
+## Değişikliği geri alın veya yeni kaynakla karşılaştırın
+
+**Geri Yükle**, uygun dosyanın yerel özelleştirmesini kaldırıp kaynak sürüme döner. Koruyacağınız kod varsa önce kopyasını alın. Birkaç dosyayı birlikte incelemek için [Şablon Değişiklikleri](/guides/template-changes) bölümünü açın.
+
+Çekirdek güncellemesinden sonra yeni kaynak sürümü bulunan dosyalar için [Eskimiş Şablonlar](/guides/outdated-templates) bölümüne geçin. Yerel değişikliği geri almak ile şablonu yeni kaynak sürümüne güncellemek farklı işlemlerdir.

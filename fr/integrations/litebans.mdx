@@ -1,0 +1,53 @@
+---
+title: "LiteBans"
+description: "Sélectionnez la base de données de stylo LiteBans et le fournisseur de panneaux."
+icon: "/images/doc-icons/baglantilar--litebans.svg"
+---
+
+L'add-on et le site doivent accéder à la même base de données sur les pénalités pour utiliser les pénalités enregistrées avec LiteBans sur le panneau.
+
+## Installez le plugin
+
+[LiteBans à partir de la source d'installation](https://gitlab.com/ruany/LiteBans/-/wikis/home) Obtenez le fichier qui correspond à votre plateforme serveur. Installez le plugin et créez la première configuration. Lorsque le serveur est fermé **plugs/LiteBans/config.yml** ouvrir le fichier.
+
+## Configuration des paramètres de MySQL
+
+Zonely panneau **Paramètres → Base de données** ouvrir la partie. Obtenir l'adresse, le port, le nom et les informations d'accès de votre propre base de données. Modifier la partie pertinente de la configuration existante:
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/LiteBans/config.yml"
+sql:
+  driver: MySQL
+  address: DATABASE_HOST:3306
+  database: 'DATABASE_NAME'
+  username: 'DATABASE_USER'
+  password: 'DATABASE_PASSWORD'
+  table_prefix: 'litebans_'
+```
+
+</div>
+
+**table_prefix**Les tables LiteBans existantes doivent être les mêmes que le préfixe. Nouvelle installation par exemple **les litébans** utilisé. Enregistrer le fichier et redémarrer le serveur de jeu.
+
+## Sélectionnez le fournisseur dans le panneau
+
+**Add-ons → Téléchargé → Configuration pénale → Options → Modifier** ouvre la voie. **LiteBans** Activez l'option. Cet écran détermine le fournisseur à utiliser dans les casiers judiciaires.
+
+<a className="zn-doc-figure" href="/images/panel/community-guides-20261025/p01-ceza-saglayicisi-fr.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2ktZnIucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2ktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU3lzdMOobWUsIEFkdmFuY2VkQmFuLCBMaXRlQmFucyIsImxvY2FsZSI6ImZyIiwibGF5b3V0Ijp7IndpZHRoIjo1NTYsImhlaWdodCI6NDc1LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1MDgsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMTE1MTA3OTEzNjY5MDY0NzUsInkiOjAuMzQ4NDIxMDUyNjMxNTc4OTYsIngyIjowLjg4NDg5MjA4NjMzMDkzNTMsInkyIjowLjQ3MDUyNjMxNTc4OTQ3MzcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTA0Njc2MjU4OTkyODA1OCwieSI6MC4zNDg0MjEwNTI2MzE1Nzg5NiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMTE1MTA3OTEzNjY5MDY0NzUsInkiOjAuNDcwNTI2MzE1Nzg5NDczNywieDIiOjAuODg0ODkyMDg2MzMwOTM1MywieTIiOjAuNTkyNjMxNTc4OTQ3MzY4NCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MDQ2NzYyNTg5OTI4MDU4LCJ5IjowLjQ3MDUyNjMxNTc4OTQ3MzcsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjExNTEwNzkxMzY2OTA2NDc1LCJ5IjowLjU5MjYzMTU3ODk0NzM2ODQsIngyIjowLjg4NDg5MjA4NjMzMDkzNTMsInkyIjowLjcxNDczNjg0MjEwNTI2MzEsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTA0Njc2MjU4OTkyODA1OCwieSI6MC41OTI2MzE1Nzg5NDczNjg0LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2kucG5nIiwiZnIiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2ktZnIucG5nIn19 */}
+<img src="/images/panel/community-guides-20261025/p01-ceza-saglayicisi-fr.png" alt="System, AdvancedBan, LiteBans" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Système">Utilisation ZonelyCore penalty records.</Card>
+  <Card title="2. L ' interdiction avancée">Sélectionnez le magasin de pénalités AdvancedBan.</Card>
+  <Card title="3. LiteBans">Sélectionnez le magasin de pénalités LiteBans.</Card>
+</CardGroup>
+
+## Examiner les dossiers des pénalités
+
+**Paramètres des membres → Pénalités** Sélectionnez le type de punition dans la section. Recherchez par nom d'utilisateur et ouvrez le détail de l'enregistrement. Si l'enregistrement n'apparaît pas, vérifiez si le plugin écrit dans la bonne base de données et le même fournisseur est sélectionné sur le panneau.
+
+[Configuration des pénalités](/fr/guides/addons/penalty-configuration) · [Sanctions](/fr/guides/blocked-users) · [Connexions et outils](/fr/integrations/overview)

@@ -1,0 +1,61 @@
+---
+title: "ZonelyCoreFiveM"
+description: "Pregătiţi sursa FiveM şi conexiunea script-ului HTTP."
+icon: "/images/doc-icons/baglantilar--fivem.svg"
+---
+
+ZonelyCoreFiveM funcționează pe sursa de comenzi FiveM trimise prin site. Adresa serverului, portul HTTP și comun API Key este utilizat în înregistrarea panoului.
+
+## Plasați sursa
+
+[Fișiere proiect](https://github.com/zonely-gen-tr/ZonelyCoreFiveM) **resources/zonelycorefivem/** Pune-l în dosar. **fxmanifest.lua**, **Server.js** și **config.json** ar trebui să fie direct în acest dosar. Adăugați sursa pentru a începe fișierul:
+
+<div className="zn-developer-code">
+
+```text title="server.cfg · pornirea resurselor"
+ensure zonelycorefivem
+```
+
+</div>
+
+## Editare chei și permisiuni
+
+<div className="zn-developer-code">
+
+```json title="config.json · Câmpuri relevante"
+{
+  "apiKey": "KENDI_UZUN_BENZERSIZ_ANAHTARIN",
+  "allowedOrigins": ["https://siteadresin.example"],
+  "ipWhitelist": ["203.0.113.10"],
+  "whitelist": ["say", "add_principal", "remove_principal"],
+  "logCommands": true
+}
+```
+
+</div>
+
+**apiKey** Potrivire valoare cu API Zona cheie pe panoul. **nesubmitent** adrese site-ul, **ipWhitelist** Adresa IP a serverului web, **whitelist** determină comenzile permise. Utilizați informațiile IP ale serverului propriu în loc de IP eșantion.
+
+## Adăugați link-ul HTTP
+
+Panou de gestionare **Stochează → Servere** Deschideți partea. Adăugați server nou sau editați înregistrarea corespunzătoare. **ZonelyCoreFiveM** Selectaţi. Introduceți cinci M TCP/HTTP Portul accesat din exterior. Sursa **SetHttpHandler** utilizări; portul FiveM în cadrul setării inițiale **endpoint_add_tcp** și este determinat de găzduirea redirecționării.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-fivem-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1maXZlbS1yby5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLWZpdmVtLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlNlcnZlciBJUCBBZHJlc8SDLCBBZGQtb24gUG9ydCwgQVBJIEtleSIsImxvY2FsZSI6InJvIiwibGF5b3V0Ijp7IndpZHRoIjo3NzMsImhlaWdodCI6NDkxLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo3MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjU5MDYzMTM2NDU2MjExODIsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC42NzYxNzEwNzk0Mjk3MzUyLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNTkwNjMxMzY0NTYyMTE4MiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjcwMDYxMDk5Nzk2MzM0MDEsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC43ODYxNTA3MTI4MzA5NTczLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNzAwNjEwOTk3OTYzMzQwMSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjgxMDU5MDYzMTM2NDU2MjEsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC45NDIzMDUyNDQzOTkxODUzLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuODEwNTkwNjMxMzY0NTYyMSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tZml2ZW0ucG5nIiwicm8iOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1maXZlbS1yby5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-fivem-ro.png" alt="Server IP Address, Add-on Port, API Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Adresa IP a serverului">ENTTER contrast în configurarea serverului.</Card>
+  <Card title="2. Adăugare pe port">ENTTER contrast în configurarea serverului.</Card>
+  <Card title="3. Cheia API">ENTTER contrast în configurarea serverului.</Card>
+</CardGroup>
+
+Reporniți sursa și conectați produsul la înregistrarea serverului corespunzător. Primul cuvânt al comenzii produsului ar trebui să fie printre comenzile permise în sursă.
+
+## Take Errors
+
+Verificați API Key and server clock in 401 response; IP, origine și permisiuni de comandă în 403. Verificați numele dosarului sursă și sursa de pornire în 404 răspuns. Vezi accesul extern TCP în timp.
+
+[Configurare sudare](https://github.com/zonely-gen-tr/ZonelyCoreFiveM/blob/main/config.json) · [Servere](/ro/guides/servers#zonelycorefivem) · [Conexiuni și unelte](/ro/integrations/overview)

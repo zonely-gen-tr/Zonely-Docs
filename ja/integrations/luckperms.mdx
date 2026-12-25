@@ -1,0 +1,99 @@
+﻿---
+title: "LuckPerms"
+description: "一般的なMySQLストアでグループを再生し、不要な権限を与えるためにサイトの役割を接続します。"
+icon: "/images/doc-icons/baglantilar--luckperms.svg"
+---
+
+LuckPerms 接続により、サイト上のロールは、ゲーム側の許可グループと統合できます。
+
+<Note>
+**ジョイント構造とゼロ遅延:** Zonelyの主役システムとSkinsRestorerテーブルは共通の構造にあります。これは、余分なテーブルのコストや外部のリレーサーバなしではるかに最適化されたシステムです。プレーヤーは、サーバーを直接ゲームに入力する際に、サイトから定義された役割と権限に反映されます。
+</Note>
+
+## インストールLuckPerms
+
+[LuckPermsのダウンロードページから](https://luckperms.net/download/) サーバープラットフォームに合ったファイルを取得します。プラグインを乾かし、最初のセットファイルを作成します。 Bukkit **plug-ins/LuckPerms/config.yml** で、ファイルが使用されます。
+
+## MySQLストレージを用意する
+
+Zonelyパネル**設定 → データベース**は、その部分を開きます。 自分のデータベースのアドレス、ポート、名前、アクセス情報を取得します。 **統合ビルダー → LuckPerms** セクションから接続草案を得ることができます。
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-03-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLWphLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLjg5fjg6njgrDjgqTjg7PjgpLpgbjmip7jgIHkuovliY3oqK3lrpoiLCJsb2NhbGUiOiJqYSIsImxheW91dCI6eyJ3aWR0aCI6MTE0OCwiaGVpZ2h0Ijo1MTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQwMDY5Njg2NDExMTQ5ODIsInkiOjAuMTM2MTg2NzcwNDI4MDE1NTUsIngyIjowLjI1NDM1NTQwMDY5Njg2NDEzLCJ5MiI6MC41NDA4NTYwMzExMjg0MDQ2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI2MzA2NjIwMjA5MDU5MjM0LCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzUyNjEzMjQwNDE4MTE4NiwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwieDIiOjAuOTU5OTMwMzEzNTg4ODUwMiwieTIiOjAuODM2NTc1ODc1NDg2MzgxMywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Njg2NDExMTQ5ODI1Nzg0LCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLnBuZyIsImphIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1qYS5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-03-ja.png" alt="Select the plugin, Pre-configured" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. プラグインを選択">プラグインの設定草案を開きます。</Card>
+  <Card title="2. 準備に整った構成">Copy 独自のリンクで生成されたパーティション。</Card>
+</CardGroup>
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/LuckPerms/config.yml"
+storage-method: mysql
+data:
+  address: db.example.com:3306
+  database: DATABASE_NAME
+  username: DATABASE_USER
+  password: 'DATABASE_PASSWORD'
+  table-prefix: 'zonely_perms_'
+sync-minutes: 1
+```
+
+</div>
+
+**テーブルプレフィックス** は **zonely_perms_** のマッチをそのまま値します。 **同期分:1**倉庫のアップデートは1分間隔で取ります。 ファイルを保存し、ゲームサーバーを再起動します。
+
+---
+
+## 未熟な承認と役割の割り当て
+
+コンソールコマンドや配信からゲーム内認証のロールを直接エクスポートできます。
+
+### 1. ボールでゲームグループに接続
+
+管理パネルのZonely:
+**Users → Roller → Role Insert**
+
+1. 役割名(例:`VIP`)を入力します。
+2. **ゲームのAuthorization → Authorizationの許可** は、グループノードをフィールド(例えば、`group.vip`)に追加します。LuckPerms 側の `vip` グループは定義する必要があります。
+3. サイトの**パーミット** の権限の役割 タブから選択します。
+
+### 2. 役割の持続時間を設定します
+
+**期間** タブの認可の有効性の種類を選択します。
+* **無制限:**は永久的な承認を定義します。
+* **限定:** 一定時間後に自動シールド認証を定義します(例... `30d` = 30 日、`10m` = 10 分)。
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r11-sure-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLWphLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLmmYLplpPjgr/jgqTjg5fjgIHlvbnlibLjga7mmYLplpMiLCJsb2NhbGUiOiJqYSIsImxheW91dCI6eyJ3aWR0aCI6OTM5LCJoZWlnaHQiOjI5OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6ODkxLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA2Mzg5Nzc2MzU3ODI3NDc2LCJ5IjowLjI4NDgxNTQzNjI0MTYxMDc2LCJ4MiI6MC45MzYxMDIyMzY0MjE3MjUyLCJ5MiI6MC40MjU3NTUwMzM1NTcwNDY5NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDc4MTY4MjY0MTEwNzU2LCJ5IjowLjI4NDgxNTQzNjI0MTYxMDc2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNjM4OTc3NjM1NzgyNzQ3NiwieSI6MC42NTIyNjUxMDA2NzExNDEsIngyIjowLjkzNjEwMjIzNjQyMTcyNTIsInkyIjowLjc5OTkxNjEwNzM4MjU1MDQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ3ODE2ODI2NDExMDc1NiwieSI6MC42NTIyNjUxMDA2NzExNDEsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcm9sZXMtZ3VpZGUtMjAyNjEwMjUvcjExLXN1cmUucG5nIiwiamEiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLWphLnBuZyJ9fQ== */}
+<img src="/images/panel/roles-guide-20261025/r11-sure-ja.png" alt="Time Type, Role Time" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 時間のタイプ">限られたまたは無制限のロールタイプを選択します。</Card>
+  <Card title="2. 役割の時間">限られた認可のための妥当性時間を入力します。</Card>
+</CardGroup>
+
+### 3. ユーザやストア製品に接続
+
+<Tabs>
+<Tab title="ユーザへの直接割り当て">
+**ローラー → ロールバー** 画面を入力します。ユーザー名と作成するロールを選択します。 **zonely_perms_** ボタンを押していると、データベースに即座に承認が書かれています。プレイヤーがゲームにいる場合 `sync-minutes` 期間中、ゲームがサーバーに接続された瞬間がアクティブ化されます。
+</Tab>
+<Tab title="店舗商品の自動予約">
+**店舗 → 製品情報** セクションで販売される VIP 製品を編集します。 **全般 → ローラーを割り当てる** フィールドから準備し、製品を保存する役割を選択します。 購入が完了すると、ロールと権限は即座に配信なしで定義されます。
+</Tab>
+</Tabs>
+
+### 4. 残り時間に従う
+
+ローラーページでユーザーレコードを開くと、残りの時間と期間ロールの期間の横にあるクロックアイコンの終了日を表示できます。 期限が切れるときは、システムは自動的にロールとゲーム内LuckPermsの権限を解除します。
+
+---
+
+[LuckPerms の公式ソース](https://github.com/LuckPerms/LuckPerms)・[役割の](/ja/guides/permissions)・[取扱製品](/ja/guides/products)・[接続とツール](/ja/integrations/overview)
+

@@ -1,0 +1,40 @@
+---
+title: "Instalează servicii pe propriul server"
+icon: "/images/doc-icons/ui-server.svg"
+description: "Descărcați pachetele Windows sau Linux, executați configurarea și testați conexiunea pe pagina de admin relevantă."
+---
+
+Descărcaţi numai serviciul de care aveţi nevoie. Website-ul principal ruleaza independent. Discord bot şi Zonely MCP funcţionează fără o instalaţie de servicii locale.
+
+## Alegeți un pachet
+
+| Descărcări | Windows | Linux | SHA256 |
+| --- | --- | --- | --- |
+| LiveKit | [Windows](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest/download/Zonely-LiveKit-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest/download/Zonely-LiveKit-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest) |
+| Minigame | [Windows](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest) |
+| AFK | [Windows](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest/download/Zonely-AFK-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest/download/Zonely-AFK-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest) |
+| SFTPGo | [Windows](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest) |
+| WAF | [Windows](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest) |
+
+## Ferestre sau Linux
+
+1. Descărcați ZIP pentru sistemul de operare. Comparați checkum cu fișierul în aceeași versiune. Extrageți arhiva într-un director separat în afara rădăcinii web.
+
+   `SHA256SUMS.txt`
+2. Introduceți domeniul dvs. în câmpul site-ului de fișier de configurare. Omit protocolul, calea și prefixul www. Preparați discul DNS pentru serviciu.
+
+   `setup.json → site → example.com`
+3. Pe Windows 10 sau 11 selectați containere Linux în Docker Desktop. Pentru Windows Server, urmați pașii Linux într-o mașină virtuală Linux.
+
+   `Setup-Windows.cmd`
+4. Utilizaţi Docker Engine şi Compoziţie v2 pe Linux. Rulaţi această comandă din directorul extras.
+
+   `bash setup-linux.sh`
+
+## Verificați conexiunea
+
+După pornire, deschideți setările pentru acel serviciu. Testați conexiunea înainte de economisire. Păstrați fișierele de conectare, variabilele de mediu și cheile din directorul public, repertoriile și mesajele de sprijin.
+
+**Ghiduri conexe**
+
+[Şedinţă](/ro/guides/meeting) · [Studioul Minigame](/ro/guides/minigame-studio) · [Minecraft AFK Bot](/ro/guides/minecraft-afk-bot) · [Șabloane](/ro/guides/templates) · [Firewall și trafic](/ro/guides/firewall-waf)

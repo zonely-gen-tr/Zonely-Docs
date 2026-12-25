@@ -1,0 +1,45 @@
+---
+title: "Cryptomus"
+description: "Anslut Merchant UUID och betalningsacceptansnyckel."
+icon: "/images/doc-icons/odemeler--cryptomus.png"
+---
+
+<img src="/images/doc-icons/odemeler--cryptomus.png" alt="Cryptomus logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Anslut köpmannen UUID och betalningsacceptansnyckel.
+
+## Förbered kontoinformation
+
+Cryptomus konto **Företag → Merchants** Öppna din prenumeration från avsnittet. Slutföra webbplatsinformation och domännamnsverifiering; **Merchant ID** och **Betalning API Key** Få värden.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-cryptomus-3-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItY3J5cHRvbXVzLTMtc3YucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItY3J5cHRvbXVzLTMtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTWVyY2hhbnQgSUQsIEJldGFsbmluZyBBUEkgbnlja2VsIiwibG9jYWxlIjoic3YiLCJsYXlvdXQiOnsid2lkdGgiOjExMTMsImhlaWdodCI6MzIxLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDY1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAyNjA1NTcwNTMwMDk4ODMyLCJ5IjowLjA5MDM0MjY3OTEyNzcyNTg3LCJ4MiI6MC45Njk0NTE5MzE3MTYwODI3LCJ5MiI6MC40NTQ4Mjg2NjA0MzYxMzcwNywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Nzg0MzY2NTc2ODE5NDA3LCJ5IjowLjA5MDM0MjY3OTEyNzcyNTg3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMjYwNTU3MDUzMDA5ODgzMiwieSI6MC41MTA5MDM0MjY3OTEyNzcyLCJ4MiI6MC45Njk0NTE5MzE3MTYwODI3LCJ5MiI6MC44NzUzODk0MDgwOTk2ODg1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3ODQzNjY1NzY4MTk0MDcsInkiOjAuNTEwOTAzNDI2NzkxMjc3MiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLWNyeXB0b211cy0zLnBuZyIsInN2IjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLWNyeXB0b211cy0zLXN2LnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-cryptomus-3-sv.png" alt="Merchant ID, Payment API key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Merchant ID">Detta ingår UUID, Zonely Merchant UUID.</Card>
+  <Card title="Betalning API nyckel">Zonely Payment API är för nyckelfält; Utbetalningsbrytare används inte.</Card>
+</CardGroup>
+
+## Skapa ett betalningsrekord
+
+Ledningspanelen **Store → Betalningsmetoder** öppnar delen. **Lägg till betalningsmetod** förbereder ny registrering med; **Titel** typ namnet för att visa användaren på fältet. Från infrastrukturlistan **Cryptomus** Välj och fyll i följande information.
+
+| Zonely Area | Information för att ange |
+| --- | --- |
+| **Handelsplats UUID** | Merchant ID / UUID. |
+| **Betalning API Key** | Betalning API nyckelvärde för samma köpmansregistrering. |
+
+## Meddelande och miljöinställningar
+
+Betalning för godkännande **Betalning API Key** Användning; Utbetalning API nyckel är för pengar som skickar verksamhet. Store registrering. Callback URL är avgörande för din egen registrering för betalningsmeddelandet.
+
+När du har loggat in **Edit** Reopen med. **Callback URL** Få full adress på denna slip med kopiaknappen på linjen. Överför denna adress, inklusive meddelandefältet i leverantören, frågaparametrar.
+
+## Betalningsspårning
+
+Transaktionsnummer, belopp och betalningsstatus **Store → Betalningar** Följ avsnittet. Zonely registrering bör visa samma operation med leverantörsregistreringen. Kontrollera produktleveransen från beställningen.
+
+[Cryptomus dokument](https://doc.cryptomus.com/merchant-api/getting-api-keys) · [Betalningsregister och historia](/sv/guides/payment-gateways) · [Betalningsmetoder](/sv/payments/overview)

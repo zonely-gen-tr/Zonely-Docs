@@ -1,0 +1,21 @@
+---
+title: "Chuyển đổi ADI"
+description: "Truy cập vào các giao dịch của ADI đã có với khóa trong bảng quản lý."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+Bảng quản lý **Khóa API** Mở trang ra. kích hoạt API Tình trạng và sao chép chìa khóa.
+
+Thêm đầu đề theo đây khi gửi yêu cầu cho đã có GET và POST địa chỉ:
+
+```http
+X-API-Key: ANAHTARINIZ
+```
+
+Bộ điều khiển cộng sự `Authorization: Bearer ANAHTARINIZ` cũng có thể dùng. Địa chỉ yêu cầu và tham số giao dịch được hiển thị trên các trang tham khảo. Để yêu cầu quan trọng, bạn không cần phải gửi phiên chạy duyệt hay tạo thông tin xác thực.
+
+Hạt API Quản lý tập tin khoá của trang web. Hãy lưu phím vào máy phục vụ. Cập nhật liên kết với giá trị mới nếu bạn làm lại.
+
+## Giới hạn yêu cầu
+
+Trung bình 2 yêu cầu mỗi giây là 30 yêu cầu với mật độ ngắn hạn. `429` đáp ứng `Retry-After` đợi đến những giây đã định.

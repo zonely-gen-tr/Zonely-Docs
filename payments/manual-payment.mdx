@@ -1,0 +1,56 @@
+---
+title: "Manuel ödeme"
+description: "Havale bilgilerini hazırlayın, ödeme açıklamasını yayımlayın ve gelen işlemleri takip edin."
+icon: "/images/doc-icons/odemeler--manuel-odeme.svg"
+---
+
+<img src="/images/doc-icons/odemeler--manuel-odeme.svg" alt="Manuel ödeme logosu" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Manuel ödeme, banka havalesi gibi sizin takip ettiğiniz tahsilat yollarının bilgilerini kullanıcıya gösterir. Bu yöntem için sağlayıcı API anahtarı girilmez.
+
+## Ödeme yöntemini hazırlayın
+
+Yönetim panelinde **Mağaza → Ödeme Yöntemleri** bölümünü açın. **Ödeme Yöntemi Ekle** ile yeni kayıt hazırlayın; **Başlık** alanına kullanıcıya gösterilecek adı yazın. Altyapı listesinden **Manuel** seçin. Örneğin başlığı **Banka Havalesi** yapabilirsiniz.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-common.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNvbW1vbi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktY29tbW9uLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkJhxZ9sxLFrLCDDlmRlbWUgYWx0eWFwxLFzxLEiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjE1NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjE4ODMxMTY4ODMxMTY4ODMyLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC40NjEwMzg5NjEwMzg5NjEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4xODgzMTE2ODgzMTE2ODgzMiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNTM4OTYxMDM4OTYxMDM5LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC44MTE2ODgzMTE2ODgzMTE3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNTM4OTYxMDM4OTYxMDM5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-common.png" alt="Başlık, Ödeme altyapısı" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Başlık">Kullanıcının ödeme seçeneklerinde göreceği adı yazın.</Card>
+  <Card title="2. Ödeme altyapısı">Bağlamak istediğiniz sağlayıcıyı seçin.</Card>
+</CardGroup>
+
+## Hesap ve açıklama bilgilerini yazın
+
+**İçerik** alanına banka adını, hesap sahibini ve IBAN bilgisini ekleyin. Kullanıcının havale açıklamasına ne yazacağını ve ödeme sonrasında size nasıl ulaşacağını belirtin.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-manual.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LW1hbnVhbC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktbWFudWFsLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkJpbGdpIGJhxZ9sxLHEn8SxLCDDlmRlbWUgYcOnxLFrbGFtYXPEsSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6NzA4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMzE5NDY1MDgxNzIzNjI1NTMsInkiOjAuMjA2MjE0Njg5MjY1NTM2NywieDIiOjAuOTM5MDc4NzUxODU3MzU1MSwieTIiOjAuMjY1NTM2NzIzMTYzODQxOCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTM5Mzc1OTI4Njc3NTY0LCJ5IjowLjIwNjIxNDY4OTI2NTUzNjcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjM0NDcyNTExMTQ0MTMwNzYsInkiOjAuMzAzNjcyMzE2Mzg0MTgwOCwieDIiOjAuOTEzODE4NzIyMTM5NjczMSwieTIiOjAuNjczMDIyNTk4ODcwMDU2NCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Mjg2Nzc1NjMxNTAwNzQzLCJ5IjowLjMwMzY3MjMxNjM4NDE4MDgsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-manual.png" alt="Bilgi başlığı, Ödeme açıklaması" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Bilgi başlığı">Ödeme açıklamasının başlığını yazın.</Card>
+  <Card title="2. Ödeme açıklaması">Hesap bilgilerini, açıklama alanına yazılacak bilgiyi ve takip kanalını belirtin.</Card>
+</CardGroup>
+
+Kısa bir açıklama şu bilgileri içerebilir:
+
+- **Banka ve alıcı:** Ödeme yapılacak banka ve hesap sahibi.
+- **IBAN:** Kullanıcının transfer yapacağı hesap.
+- **Havale açıklaması:** İşlemi kullanıcıyla eşleştirmek için istenen bilgi.
+- **Ödeme takibi:** Destek talebinde paylaşılacak tarih, tutar ve işlem numarası.
+
+Bilgileri kaydedin. Kullanıcı kredi yükleme sırasında bu yöntemi seçtiğinde hazırladığınız açıklamayı görür.
+
+## Gelen ödemeyi tamamlayın
+
+Hesap hareketlerindeki tahsilatı kullanıcı, tutar ve işlem numarasıyla eşleştirin. Ardından ilgili kullanıcının kredi işlemini yönetim panelinden tamamlayın. Manuel açıklamanın görüntülenmesi otomatik bakiye yüklemesi yapmaz.
+
+Kullanıcıya ödeme durumunu destek talebi üzerinden iletebilirsiniz. Kredi hareketleri için [Kullanıcılar](/guides/users), görüşmeler için [Destek talepleri](/guides/live-support) rehberini kullanın.
+
+[Ödeme kayıtları ve geçmiş](/guides/payment-gateways) · [Ödeme yöntemleri](/payments/overview)

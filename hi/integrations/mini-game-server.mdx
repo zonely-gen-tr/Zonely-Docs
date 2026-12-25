@@ -1,0 +1,65 @@
+---
+title: "मिनी गेम सर्वर"
+description: "JSON के साथ प्रबंधन पैनल में गेम प्रक्रिया कनेक्ट करें।"
+icon: "/images/doc-icons/baglantilar--mini-oyun-sunucusu.svg"
+---
+
+## कक्ष कनेक्शन और सर्वर एजेंट
+
+पहले गेटवे कनेक्ट करें ताकि ब्राउज़र खिलाड़ी एक कमरा साझा कर सकें। नीचे सर्वर एजेंट अपनी मशीन पर गेम प्रक्रिया को प्रबंधित करने के लिए है।
+
+**संबंधित गाइड**
+
+[मिनिमल स्टूडियो](/hi/guides/minigame-studio)
+
+मिनी गेम सर्वर टूल गेम प्रक्रिया को अपनी मशीन में Zonely मिनिमगेम गेटवे से जोड़ता है। पैनल, प्रक्रिया उत्पादन और सिस्टम माप से कनेक्शन की स्थिति की निगरानी की जा सकती है।
+
+## कनेक्शन रिकॉर्ड तैयार करना
+
+**प्रबंधन → मिनी गेम्स** अनुभाग में संबंधित खेल के लिए सर्वर कनेक्शन बनाएं। पैनल द्वारा निर्मित कनेक्शन JSON प्राप्त करें। इस डेटा में साइट और सर्वर के लिए विशिष्ट ID शामिल हैं।
+
+## टूल शुरू करें
+
+[आधिकारिक पैकेज](https://github.com/zonely-gen-tr/zonely-minigame-server) एक ही फ़ोल्डर में फ़ाइलों को डाउनलोड और रख सकते हैं। **Node.js 20 या उससे अधिक** की आवश्यकता है। अपने सिस्टम के लॉन्चर को चलाएं:
+
+<Tabs>
+<Tab title="Windows">
+<div className="zn-developer-code">
+
+```bat title="Windows" icon="/images/doc-icons/ui-monitor.svg"
+Zonely-Minigame-Server.bat
+```
+
+</div>
+</Tab>
+<Tab title="Linux">
+<div className="zn-developer-code">
+
+```bash title="Linux" icon="/images/doc-icons/ui-terminal.svg" lines
+chmod +x zonely-minigame-server.sh
+./zonely-minigame-server.sh
+```
+
+</div>
+</Tab>
+</Tabs>
+
+पहला गठन **config.json** पैनल से फ़ाइल में मिलने वाले पूर्ण JSON टाइप करें।
+
+## खेल प्रक्रिया का चयन
+
+| क्षेत्र | Function |
+| --- | --- |
+| process.command | Application to start the game process. |
+| process.args | Start parameters. |
+| process.cwd | Work folder of the process. |
+| process.env | Timely to be given environment values. |
+| auto_start | Automatic start when the connection is installed. |
+
+अपने स्वयं के अनुप्रयोग के अनुसार पूरा प्रक्रिया क्षेत्र और उपकरण को पुनः आरंभ करें। **connection_key** और उत्पादित पैनल के रूप में अन्य कनेक्शन ID की रक्षा करता है।
+
+## पैनल से देखें
+
+कनेक्शन की स्थिति और लॉग आउटपुट खोलें। अगर वाहन जुड़ा हुआ है तो प्रक्रिया कमांड, पैरामीटर और काम करने वाले फ़ोल्डर की जांच करें और खेल शुरू नहीं हुआ है।
+
+[मिनी गेम प्रबंधन](/hi/guides/minigame-studio) · [कनेक्शन और उपकरण](/hi/integrations/overview)

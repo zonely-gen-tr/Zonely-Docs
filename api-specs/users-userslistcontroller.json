@@ -1,0 +1,274 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kullanıcılar",
+    "version": "2026-10-27",
+    "description": "Kullanıcılar işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://example.com",
+      "description": "Örnek alan adı — kendi Zonely kurulumunuzla değiştirin"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "get": {
+        "operationId": "Users_UsersListController",
+        "summary": "Kullanıcılar",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Users"
+              ],
+              "default": "Users"
+            },
+            "example": "Users",
+            "description": "Bu işlemin modülü."
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "UsersListController"
+              ],
+              "default": "UsersListController"
+            },
+            "example": "UsersListController",
+            "description": "Modülle birlikte gönderilecek işlem adı."
+          },
+          {
+            "name": "draw",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "İsteğe bağlı sorgu parametresi."
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "İsteğe bağlı sorgu parametresi."
+          },
+          {
+            "name": "length",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "İsteğe bağlı sorgu parametresi."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Yanıt alanları.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "draw": {
+                      "type": "number"
+                    },
+                    "recordsTotal": {
+                      "type": "string"
+                    },
+                    "recordsFiltered": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "row_order": {
+                            "type": "string"
+                          },
+                          "subname": {
+                            "type": "string"
+                          },
+                          "lastname": {
+                            "type": "string"
+                          },
+                          "nick": {
+                            "type": "string"
+                          },
+                          "email": {
+                            "type": "string"
+                          },
+                          "password": {
+                            "type": "string"
+                          },
+                          "discord_id": {
+                            "type": "null"
+                          },
+                          "avatar": {
+                            "type": "string"
+                          },
+                          "google_avatar": {
+                            "type": "null"
+                          },
+                          "userperms": {
+                            "type": "string"
+                          },
+                          "header_background": {
+                            "type": "null"
+                          },
+                          "header_background_type": {
+                            "type": "null"
+                          },
+                          "avatar_background": {
+                            "type": "null"
+                          },
+                          "avatar_background_type": {
+                            "type": "null"
+                          },
+                          "body_background": {
+                            "type": "null"
+                          },
+                          "body_background_type": {
+                            "type": "null"
+                          },
+                          "lastlogin": {
+                            "type": "string"
+                          },
+                          "is_logged": {
+                            "type": "string"
+                          },
+                          "credit": {
+                            "type": "string"
+                          },
+                          "gold": {
+                            "type": "string"
+                          },
+                          "gift_gold": {
+                            "type": "string"
+                          },
+                          "tfa_status": {
+                            "type": "string"
+                          },
+                          "created_ip": {
+                            "type": "string"
+                          },
+                          "linkvertise_gold": {
+                            "type": "string"
+                          },
+                          "hwid": {
+                            "type": "string"
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "cfxre_id": {
+                            "type": "null"
+                          },
+                          "cfxre_username": {
+                            "type": "null"
+                          },
+                          "roblox_username": {
+                            "type": "null"
+                          },
+                          "roblox_id": {
+                            "type": "null"
+                          },
+                          "steam_id": {
+                            "type": "null"
+                          },
+                          "realsubname": {
+                            "type": "string"
+                          },
+                          "issuedtime": {
+                            "type": "null"
+                          },
+                          "totp": {
+                            "type": "null"
+                          },
+                          "authme_created_at": {
+                            "type": "null"
+                          },
+                          "authme_lastlogin": {
+                            "type": "null"
+                          },
+                          "uuid": {
+                            "type": "null"
+                          },
+                          "premiumuuid": {
+                            "type": "null"
+                          },
+                          "authme_regip": {
+                            "type": "null"
+                          },
+                          "ip": {
+                            "type": "null"
+                          },
+                          "frameExecutor": {
+                            "type": "string"
+                          },
+                          "profile_link": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request GET \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Users&container=UsersListController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\""
+          }
+        ],
+        "security": [
+          {},
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    }
+  },
+  "x-zonely-evidence": {
+    "verification": "historical-response",
+    "historicalDate": "2026-10-16",
+    "sourceCheckedAt": "2026-10-27",
+    "liveExecuted": false,
+    "sources": [
+      {
+        "file": "Files/Src/MVC/Admin/TemplateRuntime/ScriptSources/Pages/main.users.php",
+        "line": 7
+      }
+    ]
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

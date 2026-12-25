@@ -1,0 +1,164 @@
+---
+title: "Oylamalar"
+description: "Oylama sitesini, ödülünü ve tekrar oy verme kuralını tanımlayın; kullanıcı sıralamasını hazırlayın."
+icon: "/images/doc-icons/rehberler--oylama.svg"
+---
+
+<Tip>
+**Votifier veya benzeri bir oy ödülü eklentisi kurmanıza gerek yoktur.** Oy doğrulandığında siteniz, belirlediğiniz kredi veya ürün ödülünü oyuncuya verir. Komutla verilen ödüllerde siteniz, komutu oyun sunucusu için kurduğunuz bağlantı üzerinden gönderir.
+
+Her oylama sitesine ayrı ayrı **Votifier adresi, portu veya anahtarı** vermeniz gerekmez. Oyun sunucusu bağlantısını ve ödülleri Zonely’de hazırlayın; sağlayıcıya ait oy bağlantısı ile gerekiyorsa oy doğrulama bilgilerini ilgili oylama kaydına ekleyin.
+</Tip>
+
+**Çeşitli → Oylamalar** ekranını açıp **Site Ekle** düğmesine basın. Kullanıcıların oy vereceği siteyi, ödülü ve tekrar oy verme kuralını burada tanımlayın.
+
+## Desteklenen oylama sağlayıcıları
+
+Oylama sağlayıcıları, sunucunuzu veya topluluğunuzu listeleyip kullanıcıların oylarıyla görünürlüğünü artırabileceğiniz sitelerdir. Zonely’de bu sitelere ait oy bağlantılarını ekleyerek doğrulanan oylar için ödül hazırlayabilirsiniz.
+
+| Sağlayıcı | Ne için kullanılır? |
+| --- | --- |
+| [TopG](https://topg.org/) | Sunucu ve site listeleme; sunucunuza ait oy bağlantısını panelinden alabilirsiniz. |
+| [Minecraft-MP](https://minecraft-mp.com/) | Minecraft sunucu sıralaması; oy durumunu ve ödül alımını kontrol eden API sunar. |
+| [Minecraft-Server.net](https://minecraft-server.net/) | Minecraft sunucunuzu listeleme ve oyuncuları oy sayfasına yönlendirme. |
+| [Trackyserver](https://www.trackyserver.com/) | Oyun sunucusu ve Discord listeleri; sağlayıcının desteklediği kimlik türüyle oy doğrulama. |
+| [MinecraftPocket-Servers](https://minecraftpocket-servers.com/) | Minecraft Pocket / Bedrock sunucularına yönelik listeleme ve oylama. |
+| Diğer oyun listeleri | ARK, Rust, Garry’s Mod, Team Fortress 2, Unturned, Counter-Strike ve Hytale için aşağıdaki sağlayıcıları inceleyin. |
+
+<Accordion title="Desteklenen sağlayıcıların tamamı (43)">
+
+- [topg.org](https://topg.org/)
+- [minecraft-mp.com](https://minecraft-mp.com/)
+- [minecraft-server.net](https://minecraft-server.net/)
+- [topminecraft.io](https://topminecraft.io/)
+- [topminecraft.click](https://topminecraft.click/)
+- [trackyserver.com](https://trackyserver.com/)
+- [serveurliste.com](https://serveurliste.com/)
+- [serveur-minecraft-vote.fr](https://serveur-minecraft-vote.fr/)
+- [liste-serv-minecraft.fr](https://liste-serv-minecraft.fr/)
+- [serveurs-minecraft.org](https://serveurs-minecraft.org/)
+- [serveurs-mc.net](https://serveurs-mc.net/)
+- [serveur-minecraft.fr](https://serveur-minecraft.fr/)
+- [serveur-minecraft.com](https://serveur-minecraft.com/)
+- [serveursminecraft.org](https://serveursminecraft.org/)
+- [liste-serveurs.fr](https://liste-serveurs.fr/)
+- [minecraft-italia.net](https://minecraft-italia.net/)
+- [gamemonitoring.ru](https://gamemonitoring.ru/)
+- [minecraft-server.eu](https://minecraft-server.eu/)
+- [minecraftpocket-servers.com](https://minecraftpocket-servers.com/)
+- [discordtop.net](https://discordtop.net/)
+- [hytale-servs.fr](https://hytale-servs.fr/)
+- [hytale-servers.best](https://hytale-servers.best/)
+- [gmod-servers.com](https://gmod-servers.com/)
+- [ark-servers.net](https://ark-servers.net/)
+- [rust-servers.net](https://rust-servers.net/)
+- [tf2-servers.com](https://tf2-servers.com/)
+- [unturned-servers.net](https://unturned-servers.net/)
+- [counter-strike-servers.net](https://counter-strike-servers.net/)
+- [serveur-prive.net](https://serveur-prive.net/)
+- [serveur-prive-impulsion.net](https://serveur-prive-impulsion.net/)
+- [top-serveurs.net](https://top-serveurs.net/)
+- [serveur-hytale.gg](https://serveur-hytale.gg/)
+- [top-games.net](https://top-games.net/)
+- [liste-serveurs-minecraft.org](https://liste-serveurs-minecraft.org/)
+- [playbase.pro](https://playbase.pro/)
+- [mctop.su](https://mctop.su/)
+- [topcraft.club](https://topcraft.club/)
+- [hotmc.ru](https://hotmc.ru/)
+- [mineserv.top](https://mineserv.top/)
+- [minecraftrating.ru](https://minecraftrating.ru/)
+- [gtop100.com](https://gtop100.com/)
+- [xtremetop100.com](https://xtremetop100.com/)
+- [arena-top100.com](https://arena-top100.com/)
+
+</Accordion>
+
+Seçtiğiniz sağlayıcıda önce sunucunuzu veya topluluğunuzu kaydedin. Ardından **size özel oy verme bağlantısını** ve gerekiyorsa API anahtarı ya da doğrulama bilgilerini sağlayıcının panelinden alın. Oy doğrulama yöntemi ve tekrar oy verme süresi sağlayıcıya göre değişir.
+
+[TopG oy doğrulama rehberi](https://topg.org/voting_check) · [Minecraft-MP API rehberi](https://minecraft-mp.com/help/api/) · [Trackyserver oy API’si](https://www.trackyserver.com/listing/api)
+
+## Siteyi ve oylama bağlantısını ekleyin
+
+**Site Adı** ve **Açıklama** alanlarını doldurun. **Oylama URL** alanına sağlayıcının sunucunuz için verdiği oy kullanma bağlantısını yazın. **Durum** alanından kaydı aktif veya pasif hazırlayabilirsiniz.
+
+<a className="zn-doc-figure" href="/images/panel/event-rewards-rewrite-20261027/oylama-01.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2V2ZW50LXJld2FyZHMtcmV3cml0ZS0yMDI2MTAyNy9veWxhbWEtMDEucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2V2ZW50LXJld2FyZHMtcmV3cml0ZS0yMDI2MTAyNy9veWxhbWEtMDEtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiT3lsYW1hIFVSTCwgw5Zkw7xsIHTDvHLDvCwgVGVrcmFyIG95IHZlcm1lIiwibG9jYWxlIjoidHIiLCJsYXlvdXQiOnsid2lkdGgiOjk0NywiaGVpZ2h0Ijo2MjksImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjg5OSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDQzNTA1ODA3ODE0MTQ5MywieSI6MC40NTU0ODQ4OTY2NjEzNjcyNywieDIiOjAuOTU1NjQ5NDE5MjE4NTg1LCJ5MiI6MC41MjIyNTc1NTE2NjkzMTY0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2NjIwOTA4MTMwOTM5ODEsInkiOjAuNDU1NDg0ODk2NjYxMzY3MjcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA2OTY5Mzc2OTc5OTM2NjQ4LCJ5IjowLjYwODkwMzAyMDY2NzcyNjUsIngyIjowLjI2NTgzOTQ5MzEzNjIxOTYzLCJ5MiI6MC42NzU2NzU2NzU2NzU2NzU3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI3NjM5OTE1NTIyNzAzMjczLCJ5IjowLjYwODkwMzAyMDY2NzcyNjUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0NDM1MDU4MDc4MTQxNDkzLCJ5IjowLjc2MjMyMTE0NDY3NDA4NTgsIngyIjowLjI1MzE2Nzg5ODYyNzI0MzksInkyIjowLjgyOTA5Mzc5OTY4MjAzNSwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNjM3Mjc1NjA3MTgwNTcwMywieSI6MC43NjIzMjExNDQ2NzQwODU4LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/event-rewards-rewrite-20261027/oylama-01.png" alt="Oylama URL, Ödül türü, Tekrar oy verme" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Oylama URL">Gerçek sağlayıcının bağlantı biçimini kullanın.</Card>
+  <Card title="2. Ödül türü">Kredi, Ürün veya Komut.</Card>
+  <Card title="3. Tekrar oy verme">Süreye göre veya günlük sıfırlama seçin.</Card>
+</CardGroup>
+
+Sağlayıcının istediği sunucu kimliği veya kullanıcı parametrelerini kendi bağlantınıza göre tamamlayın. Sağlayıcının genel ana sayfası yerine sunucunuza ait oy verme adresini kullanın.
+
+## Oy ödülünü belirleyin
+
+**Ödül Tipi** listesinden kredi, ürün veya komut seçin. Türe göre açılan alanları tamamlayın.
+
+| Tip | Girilecek içerik |
+| --- | --- |
+| Kredi | Verilecek kredi miktarı. |
+| Ürün | Verilecek ürün ve gerekiyorsa alt ürün veya varyant. |
+| Komut | Hedef sunucu, çalışacak komutlar ve açıklamaları. |
+
+Komut türünde **Sunucu Ekle** ile teslimat hedefini seçin. Komut ve açıklama satırlarını doldurun; gerekiyorsa başka komutlar veya sunucular ekleyin.
+
+<a className="zn-doc-figure" href="/images/panel/event-rewards-rewrite-20261027/oylama-02.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2V2ZW50LXJld2FyZHMtcmV3cml0ZS0yMDI2MTAyNy9veWxhbWEtMDIucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2V2ZW50LXJld2FyZHMtcmV3cml0ZS0yMDI2MTAyNy9veWxhbWEtMDItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU3VudWN1IHZlIGtvbXV0bGFyIiwibG9jYWxlIjoidHIiLCJsYXlvdXQiOnsid2lkdGgiOjgxNSwiaGVpZ2h0IjozNDQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjc2NywiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzA2NzQ4NDY2MjU3NjY4NywieSI6MC4wNzI2NzQ0MTg2MDQ2NTExNywieDIiOjAuOTY5MzI1MTUzMzc0MjMzMSwieTIiOjAuOTI3MzI1NTgxMzk1MzQ4OCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzkxNDExMDQyOTQ0Nzg1LCJ5IjowLjA3MjY3NDQxODYwNDY1MTE3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/event-rewards-rewrite-20261027/oylama-02.png" alt="Sunucu ve komutlar" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Sunucu ve komutlar">Hedef sunucuyu, komutları ve açıklamalarını belirleyin.</Card>
+</CardGroup>
+
+Komut biçimini ve kullanıcı değişkenini bağlantınızın desteklediği şekilde yazın. Teslimat için oy doğrulamasının ve sunucu bağlantısının uygun olması gerekir.
+
+## Tekrar oy verme kuralını seçin
+
+**Tekrar Oy Verme** alanında iki yöntem bulunur:
+
+<Tabs>
+  <Tab title="Belirli süre sonra">
+    **Süre (dk)** alanına bekleme süresini dakika cinsinden girin. Örneğin 720 dakika 12 saattir.
+  </Tab>
+  <Tab title="Her gün sıfırla">
+    **Sıfırlama Saati** alanını belirleyin. Günlük uygunluk bu saat üzerinden değerlendirilir.
+  </Tab>
+</Tabs>
+
+Kuralı sağlayıcınızın tekrar oy verme sınırıyla eşleştirin. Alanlar hazır olduğunda **Kaydet** düğmesine basın.
+
+## Sıralama görünümünü hazırlayın
+
+Oylamalar listesindeki **Ayarlar** düğmesini açın. En çok oy verenlerden kaç kişinin gösterileceğini ve ödül bilgisinin görünür olup olmayacağını seçin.
+
+<a className="zn-doc-figure" href="/images/panel/event-rewards-rewrite-20261027/oylama-03.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2V2ZW50LXJld2FyZHMtcmV3cml0ZS0yMDI2MTAyNy9veWxhbWEtMDMucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2V2ZW50LXJld2FyZHMtcmV3cml0ZS0yMDI2MTAyNy9veWxhbWEtMDMtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU8SxcmFsYW1hIHNhecSxc8SxLCDDlmTDvGwgYmlsZ2lzaSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjo3NDcsImhlaWdodCI6MzYwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2OTksImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDU2MjI0ODk5NTk4MzkzNjUsInkiOjAuMzkzMDU1NTU1NTU1NTU1NTUsIngyIjowLjk0Mzc3NTEwMDQwMTYwNjQsInkyIjowLjUwOTcyMjIyMjIyMjIyMjIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU3MTYxOTgxMjU4MzY2OCwieSI6MC4zOTMwNTU1NTU1NTU1NTU1NSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDU2MjI0ODk5NTk4MzkzNjUsInkiOjAuNjA4MzMzMzMzMzMzMzMzMywieDIiOjAuMTIzMTU5MzAzODgyMTk1NTIsInkyIjowLjY4NjExMTExMTExMTExMTEsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMTM2NTQ2MTg0NzM4OTU1OSwieSI6MC42MDgzMzMzMzMzMzMzMzMzLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/event-rewards-rewrite-20261027/oylama-03.png" alt="Sıralama sayısı, Ödül bilgisi" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Sıralama sayısı">En çok oy verenlerden kaç kişinin gösterileceği.</Card>
+  <Card title="2. Ödül bilgisi">Kullanıcı ekranında ödülleri göster.</Card>
+</CardGroup>
+
+**Ödülleri göster** seçeneği kullanıcıya verilen bilgiyi düzenler. Tercihlerinizi **Kaydet** ile uygulayın.
+
+## Kullanıcı nasıl oy verir?
+
+<Steps>
+  <Step title="Siteyi seçin">Hesabınıza giriş yapıp sitenizin oylama sayfasını açın. Ödülü ve bekleme bilgisini inceleyin.</Step>
+  <Step title="Oylamayı tamamlayın">Oy verme düğmesiyle sağlayıcıya gidin ve sağlayıcının istediği işlemi tamamlayın.</Step>
+  <Step title="Sonucu kontrol edin">Siteye dönüp doğrulama durumunu, ödülü ve tekrar kullanım bilgisini kontrol edin.</Step>
+</Steps>
+
+Yalnız dış bağlantıyı açmak oy doğrulaması sayılmaz. Sonuç görünmüyorsa sağlayıcı desteğini, oy bağlantısını, kullanıcı eşleşmesini ve tekrar süresini inceleyin.
+
+<Card title="Oyun sunucuları" href="/guides/servers">Komut ödülünün gönderileceği sunucu bağlantısını hazırlayın.</Card>

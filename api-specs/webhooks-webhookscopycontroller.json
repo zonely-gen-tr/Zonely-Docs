@@ -1,0 +1,111 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kaydı kopyala",
+    "version": "1.0",
+    "description": "Kaydı kopyala işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Webhooks_WebhooksCopyController_POST",
+        "summary": "Kaydı kopyala",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Webhooks"
+              ],
+              "default": "Webhooks"
+            },
+            "example": "Webhooks"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "WebhooksCopyController"
+              ],
+              "default": "WebhooksCopyController"
+            },
+            "example": "WebhooksCopyController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "webhook": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "webhookurl": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "botName": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "botAvatar": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "data": {
+                    "type": "string",
+                    "description": "İşlem verisi."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Webhooks&container=WebhooksCopyController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --form 'webhook=ALAN_DEGERI' \\\n  --form 'webhookurl=ALAN_DEGERI' \\\n  --form 'botName=ALAN_DEGERI' \\\n  --form 'botAvatar=ALAN_DEGERI' \\\n  --form 'type=ALAN_DEGERI' \\\n  --form 'data=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

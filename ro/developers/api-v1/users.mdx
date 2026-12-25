@@ -1,0 +1,33 @@
+---
+title: "Utilizatori"
+description: "GET /api/v1/users"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[Referință API v1](/ro/developers/api-v1)
+
+`GET /api/v1/users` · `GET /api/v1/users/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/users?limit=20&offset=0"
+```
+
+Pentru liste, trimite next_offset ca offset în cererea următoare. null indică ultima pagină.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/users/1"
+```
+
+Prețurile și soldurile sunt șiruri zecimale. Valorile stocate nu calculează totalul la plată sau stocul variantelor.
+
+## Câmpuri din răspuns
+
+| Câmpuri din răspuns | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `username` | `string` / `null` |
+| `credit` | `string` / `null` |
+| `created_at` | `string` / `null` |

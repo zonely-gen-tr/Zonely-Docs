@@ -1,0 +1,47 @@
+---
+title: "Tebex Checkout"
+description: "チェックアウトプロジェクト ID と秘密鍵情報を接続します。"
+icon: "/images/doc-icons/odemeler--tebex-checkout.png"
+---
+
+<img src="/images/doc-icons/odemeler--tebex-checkout.png" alt="Tebex Checkout logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+チェックアウトプロジェクト ID と秘密鍵情報を接続します。
+
+## プロバイダー情報の取得
+
+Tebex クリエイターパネル **開発者 → API のキー** でプロジェクトをオープンしました。チェックアウト **プロジェクトID** と同じプロジェクト **プライベートキー** で使用して、値を取得します。
+
+
+
+## Zonelyレコードを用意する
+
+管理パネル **ストア → 支払い方法** は、その部分を開きます。 **支払い方法を追加** は、新規登録の準備をします。 **タイトル** は、ユーザーにフィールドに表示する名前を入力します。 インフラストラクチャリストから **チェックアウト** 選択します。
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **ユーザー名** | 審査を通過するプロジェクト ID |
+| **Ebex Custom Switch** | Private Key value of the same Checkout project. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-tebex-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXRlYmV4LWphLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS10ZWJleC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUZWJleOOBruODpuODvOOCtuODvOWQjeOAgUNoYWxreOOBruazqOaWh+OBruOCreODvCIsImxvY2FsZSI6ImphIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6MTU0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMTg4MzExNjg4MzExNjg4MzIsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjQ2MTAzODk2MTAzODk2MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjE4ODMxMTY4ODMxMTY4ODMyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC41Mzg5NjEwMzg5NjEwMzksIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjgxMTY4ODMxMTY4ODMxMTcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC41Mzg5NjEwMzg5NjEwMzksInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktdGViZXgucG5nIiwiamEiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXRlYmV4LWphLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-tebex-ja.png" alt="Tebex User Name , Chalkx Custom Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. ユーザー名">は同じ提供者アカウントのTebexのユーザー名情報を、入力します。</Card>
+  <Card title="2. チョークの習慣スイッチ">は同じ提供の記述のTebexの私用キー情報を、立てます。</Card>
+</CardGroup>
+
+## 通知アドレスを接続する
+
+**編集** でリオープンしたあと。**コールバック URL** 行のコピーボタンでこのスリップのアドレスをフル取得します。このアドレスをプロバイダの通知フィールド、クエリパラメータを含む転送します。
+
+同じプロジェクトで webhook の設定を行います。 ヘッドレス パブリック トークンを使用して、Tebex ストアから製品をリストする チェック アウト プロジェクト ID エリアとは異なる。 製品接続 [テベックスストア](/ja/payments/tebex-store) ガイドに移動します。
+
+## プロセスをフォローする
+
+決済**ストア → お支払い** セクションから開きます。 プロバイダーのトランザクション番号、金額、および支払い状況を該当する登録と比較します。 製品は、残高のロードで別のレコードから監視されます。
+
+[チェックアウトソース](https://docs.tebex.io/developers/checkout-api/headers-and-authentication) · [支払い記録と履歴](/ja/guides/payment-gateways) · [支払い方法](/ja/payments/overview)

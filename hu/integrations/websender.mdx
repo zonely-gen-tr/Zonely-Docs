@@ -1,0 +1,81 @@
+---
+title: "ZonelyWebSender"
+description: "Telepítse port vagy portless kapcsolat Minecraft szkript szállítás."
+icon: "/images/doc-icons/baglantilar--websender.svg"
+---
+
+ZonelyWebSender a konzol a Minecraft szerver parancsok az oldalon. Az oldal csatlakozik a plugin port kapcsolat; a plugin a mobil kapcsolat működik az oldalon.
+
+## Telepítsd a plugint
+
+[Hivatalos kiadványok](https://github.com/zonely-gen-tr/ZonelyWebSender/releases) Letöltés JAR fájl. **plugs/** Tedd a mappába, és az első elején **Plugins/ZonelyWebSender/config.yml** nyissa meg a fájlt.
+
+## Válassza ki a kapcsolat típusát
+
+<Tabs>
+<Tab title="kikötővel">
+<div className="zn-developer-code">
+
+```yaml title="A port · konfigur.yml" icon="/images/doc-icons/ui-file-code.svg" lines highlight={1-3}
+connection-mode: port
+socketPort: 9876
+socketPassword: 'YOUR_LONG_UNIQUE_PASSWORD'
+relay-url: ''
+```
+
+</div>
+
+**socketPort**TCP port, amely elválasztja a hosting WebSender. **socketPassword**A közös jelszó, amit használni fog a panelen.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-web-port-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydC1odS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXdlYi1wb3J0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkNzYXRsYWtvesOhc2kgbcOzZCwga2lzem9sZ8OhbMOzIElQIGPDrW0sIGLFkXbDrXRtw6lueSBQb3J0LCBixZF2w610bcOpbnkgamVsc3rDsyIsImxvY2FsZSI6Imh1IiwibGF5b3V0Ijp7IndpZHRoIjo3NzMsImhlaWdodCI6MzkzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo3MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjIxMTE5NTkyODc1MzE4MDY2LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuMzE4MDY2MTU3NzYwODE0MjYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC4yMTExOTU5Mjg3NTMxODA2NiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjU0NDUyOTI2MjA4NjUxNCwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjY1MTM5OTQ5MTA5NDE0NzYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC41NDQ1MjkyNjIwODY1MTQsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC42ODE5MzM4NDIyMzkxODU3LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNzg4ODA0MDcxMjQ2ODE5NCwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjY4MTkzMzg0MjIzOTE4NTcsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC44MTkzMzg0MjIzOTE4NTc1LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuOTI2MjA4NjUxMzk5NDkxLCJjb2xvciI6IiNmYmJmMjQiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuODE5MzM4NDIyMzkxODU3NSwidGV4dCI6IjQiLCJjb2xvciI6IiNmYmJmMjQiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4td2ViLXBvcnQucG5nIiwiaHUiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydC1odS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-web-port-hu.png" alt="Connection mode, Server IP Address, Plugin Port, Plugin Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Kapcsolási mód">Match port vagy mobil kiválasztással a plugin.</Card>
+  <Card title="2. A kiszolgáló IP címe">Ener a szerver konfigurációjában az ellentéte.</Card>
+  <Card title="3. Port-i kiegészítés">Ener a szerver konfigurációjában az ellentéte.</Card>
+  <Card title="4. Bővítőjelszó">Ener a szerver konfigurációjában az ellentéte.</Card>
+</CardGroup>
+</Tab>
+<Tab title="kikötő nélkül">
+<div className="zn-developer-code">
+
+```yaml title="Kikötő nélkül · konfigur.yml" icon="/images/doc-icons/ui-file-code.svg" lines highlight={1-3}
+connection-mode: portless
+relay-url: 'https://example.com'
+socketPassword: 'YOUR_LONG_UNIQUE_PASSWORD'
+poll-ticks: 20
+```
+
+</div>
+
+**Relay- url** Írja be a webhely HTTPS root cím a mezőn. **socketPassword** A panel kell, hogy ugyanaz. Ebben a módban, a plugin csatlakozik a webhely kifelé.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-web-portless-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydGxlc3MtaHUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydGxlc3Mtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQ3NhdGxha296w6FzaSBtw7NkLCBraXN6b2xnw6Fsw7MgSVAtY8OtbSwgYsWRdsOtdG3DqW55IGplbHN6w7MiLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6NzczLCJoZWlnaHQiOjMzOSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC4yNDQ4Mzc3NTgxMTIwOTQ0LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuMzY4NzMxNTYzNDIxODI4OSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjI0NDgzNzc1ODExMjA5NDQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC42MzEyNjg0MzY1NzgxNzExLCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNzU1MTYyMjQxODg3OTA1NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjYzMTI2ODQzNjU3ODE3MTEsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC43OTA1NjA0NzE5NzY0MDEyLCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuOTE0NDU0Mjc3Mjg2MTM1NywiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjc5MDU2MDQ3MTk3NjQwMTIsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXdlYi1wb3J0bGVzcy5wbmciLCJodSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXdlYi1wb3J0bGVzcy1odS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-web-portless-hu.png" alt="Connection mode, Server IP Address, Plugin Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Kapcsolási mód">Match port vagy mobil kiválasztással a plugin.</Card>
+  <Card title="2. A kiszolgáló IP címe">Ener a szerver konfigurációjában az ellentéte.</Card>
+  <Card title="3. Bővítőjelszó">Ener a szerver konfigurációjában az ellentéte.</Card>
+</CardGroup>
+</Tab>
+</Tabs>
+
+## Létrehozni a panel rekordot
+
+Irányító testület **Tárolás → Szolgáltatások** Megnyitja a részt. Új szerver hozzáadása vagy a megfelelő rekord szerkesztése. **websender**Válassza ki a mód, amit a plugin, mint egy link. Match cím, TCP port- és jelszó port- módban. Ugyanaz a közös jelszó portmentes módban.
+
+Mentse a fájlt, és indítsa újra a játék szerver. Válassza ki a regisztráció előkészített, mint a szállítási szerver a termék.
+
+## View link
+
+Ha a kapcsolat vezérlése a panelen van. Ha van időkérés a portkapcsolaton, akkor összehasonlíthatja a TCP hozzáférést és portot; a webhely címét, a HTTPS hozzáférést és a közös jelszót portless módban. Ha a kapcsolat telepítve van, de a termék nem szállít, ellenőrizze a kiszolgáló kiválasztását és a konzol parancsot.
+
+[Projekt és konfiguráció](https://github.com/zonely-gen-tr/ZonelyWebSender) · [Szerver](/hu/guides/servers) · [Kapcsolatok és eszközök](/hu/integrations/overview)

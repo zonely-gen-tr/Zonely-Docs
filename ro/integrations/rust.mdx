@@ -1,0 +1,51 @@
+---
+title: "ZonelyCoreRust"
+description: "Conectați script-ul Rust cu adresa site-ului, tasta API și jetonul serverului."
+icon: "/images/doc-icons/baglantilar--rust.svg"
+---
+
+ZonelyCoreRust ruleaza comenzile magazinului pe serverul Rust trăgându-le de pe site. Fiecare server de joc deţine **Token server** separate de valoare.
+
+## Instalează modulul
+
+[ZonelyCoreRust.cs](https://github.com/zonely-gen-tr/ZonelyCoreRust) fişier uMod/Oxide pe serverul dvs. **Pipe/plugins/** Pune-l în dosar. Prima încărcare **oxy/config/ZonelyCoreRust.json** constă din.
+
+## Match site and switchs
+
+<div className="zn-developer-code">
+
+```json title="ZonelyCoreRust.json · Câmpuri relevante"
+{
+  "Website URL (e.g. https://example.com)": "https://example.com",
+  "API Key (shared with website)": "YOUR_RUST_API_KEY",
+  "Server Token (unique per Rust server)": "UNIQUE_SERVER_TOKEN"
+}
+```
+
+</div>
+
+**Site-ul web URL** Site-ul dvs. este HTTPS Adresa rădăcină. **Cheie API**Site-ul este o valoare comună cu Rust API configurare. **Token server**Acesta este simbolul serverului Rust. Protejați nume de domenii lungi în fișierul creat.
+
+## Preparați panou record
+
+Panou de management **Stochează → Servere** deschideți partea. Adăugați server nou sau editați înregistrarea corespunzătoare. **ZonelyCoreRust** Select. **Token server** Introduceți jetonul serverului pe plugin. Dă fiecare un jeton separat dacă utilizați mai multe servere Rust.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-rust-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1ydXN0LXJvLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcnVzdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUb2tlbiBzZXJ2ZXIiLCJsb2NhbGUiOiJybyIsImxheW91dCI6eyJ3aWR0aCI6NzczLCJoZWlnaHQiOjM4MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC43NTcxODAxNTY2NTc5NjM1LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuOTI2MDM2MjI3MTU0MDQ3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNzU3MTgwMTU2NjU3OTYzNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcnVzdC5wbmciLCJybyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXJ1c3Qtcm8ucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-rust-ro.png" alt="Server Token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Token server">ENTTER contrast în configurarea serverului.</Card>
+</CardGroup>
+
+Conectați produsele la acest server. API Key este diferit de server Token; nu scrieți tasta API pentru câmpul jeton al panoului.
+
+## Follow the tail
+
+Modul, site-ul **/api/zcr/pull** și înregistrările înregistrate **/api/zcr/ack** rapoarte. Această cale API trebuie să fie accesibile pe partea site-ului. Conexiunea este setată de la serverul Rust la site.
+
+Dacă coada nu este disponibilă, verificați adresa site-ului, HTTPS acces și tasta API; potrivire jeton dacă este procesat în serverul greșit. Dacă comanda nu funcționează și da rezultatul așteptat, verificați formatul script al plugin-ului Rust.
+
+[Zone reale de configurare](https://github.com/zonely-gen-tr/ZonelyCoreRust/blob/main/ZonelyCoreRust.cs) · [Servere](/ro/guides/servers#zonelycorerust) · [Conexiuni și unelte](/ro/integrations/overview)

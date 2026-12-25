@@ -1,0 +1,81 @@
+---
+title: "ZonelyWebSender"
+description: "Installera port eller portlös anslutning för Minecraft script leverans."
+icon: "/images/doc-icons/baglantilar--websender.svg"
+---
+
+ZonelyWebSender är med konsolen av Minecraft-serverkommandon från webbplatsen. Webbplatsen ansluter till plugin i portanslutning; pluginet i den portlösa anslutningen fungerar från webbplatsen.
+
+## Installera plugin
+
+[Från officiella publikationer](https://github.com/zonely-gen-tr/ZonelyWebSender/releases) Ladda ner JAR fil. **plugs/** Sätt den i mappen och bildades i den första början **Plugins/ZonelyWebSender/config.yml** öppna filen.
+
+## Välj anslutningstypen
+
+<Tabs>
+<Tab title="med port">
+<div className="zn-developer-code">
+
+```yaml title="Med en port · config.yml" icon="/images/doc-icons/ui-file-code.svg" lines highlight={1-3}
+connection-mode: port
+socketPort: 9876
+socketPassword: 'YOUR_LONG_UNIQUE_PASSWORD'
+relay-url: ''
+```
+
+</div>
+
+**SocketPort**TCP-port som skiljer din hosting för WebSender. **SocketPassword**Det vanliga lösenordet du kommer att använda på panelen.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-web-port-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydC1zdi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXdlYi1wb3J0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkFuc2x1dG5pbmdzbMOkZ2UsIFNlcnZlciBJUC1hZHJlc3MsIFBsdWdpbiBQb3J0LCBQbHVnaW4gUGFzc3dvcmQiLCJsb2NhbGUiOiJzdiIsImxheW91dCI6eyJ3aWR0aCI6NzczLCJoZWlnaHQiOjM5MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC4yMTExOTU5Mjg3NTMxODA2NiwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjMxODA2NjE1Nzc2MDgxNDI2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuMjExMTk1OTI4NzUzMTgwNjYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC41NDQ1MjkyNjIwODY1MTQsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC42NTEzOTk0OTEwOTQxNDc2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNTQ0NTI5MjYyMDg2NTE0LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNjgxOTMzODQyMjM5MTg1NywieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjc4ODgwNDA3MTI0NjgxOTQsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC42ODE5MzM4NDIyMzkxODU3LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuODE5MzM4NDIyMzkxODU3NSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjkyNjIwODY1MTM5OTQ5MSwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjgxOTMzODQyMjM5MTg1NzUsInRleHQiOiI0IiwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXdlYi1wb3J0LnBuZyIsInN2IjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4td2ViLXBvcnQtc3YucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-web-port-sv.png" alt="Connection mode, Server IP Address, Plugin Port, Plugin Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Anslutningsläge">Match med port eller portlöst urval på plugin.</Card>
+  <Card title="2. Server IP-adress">Ange motgången i din serverkonfiguration.</Card>
+  <Card title="3. Add-on Port">Ange motgången i din serverkonfiguration.</Card>
+  <Card title="Plugin lösenord">Ange motgången i din serverkonfiguration.</Card>
+</CardGroup>
+</Tab>
+<Tab title="utan port">
+<div className="zn-developer-code">
+
+```yaml title="Utan en port · config.yml" icon="/images/doc-icons/ui-file-code.svg" lines highlight={1-3}
+connection-mode: portless
+relay-url: 'https://example.com'
+socketPassword: 'YOUR_LONG_UNIQUE_PASSWORD'
+poll-ticks: 20
+```
+
+</div>
+
+**Relay-url** Typ din webbplats HTTPS root adress i fältet. **SocketPassword** panelen ska vara densamma. I detta läge ansluter plugin till webbplatsen utåt.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-web-portless-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydGxlc3Mtc3YucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydGxlc3Mtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQW5zbHV0bmluZ3Nsw6RnZSwgU2VydmVyIElQLWFkcmVzcywgUGx1Z2luIFBhc3N3b3JkIiwibG9jYWxlIjoic3YiLCJsYXlvdXQiOnsid2lkdGgiOjc3MywiaGVpZ2h0IjozMzksImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjcyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuMjQ0ODM3NzU4MTEyMDk0NCwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjM2ODczMTU2MzQyMTgyODksImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC4yNDQ4Mzc3NTgxMTIwOTQ0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNjMxMjY4NDM2NTc4MTcxMSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjc1NTE2MjI0MTg4NzkwNTYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC42MzEyNjg0MzY1NzgxNzExLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNzkwNTYwNDcxOTc2NDAxMiwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjkxNDQ1NDI3NzI4NjEzNTcsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC43OTA1NjA0NzE5NzY0MDEyLCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydGxlc3MucG5nIiwic3YiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydGxlc3Mtc3YucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-web-portless-sv.png" alt="Connection mode, Server IP Address, Plugin Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Anslutningsläge">Match med port eller portlöst urval på plugin.</Card>
+  <Card title="2. Server IP-adress">Ange motgången i din serverkonfiguration.</Card>
+  <Card title="Plugin lösenord">Ange motgången i din serverkonfiguration.</Card>
+</CardGroup>
+</Tab>
+</Tabs>
+
+## Skapa panelrekord
+
+Management panelen **Store → Servrar** öppnar delen. Lägg till ny server eller redigera motsvarande rekord. Som ett fordon **Websender**Select det läge du använder på plugin som en länk. Match adress, TCP port och lösenord i portläge. Använd samma vanliga lösenord i portlöst läge.
+
+Spara filen och starta om spelservern. Välj den registrering du förbereder som en leveransserver av produkten.
+
+## Visa länk
+
+Använd anslutningskontroll på panelen. Om det finns timeout på portanslutning kan du jämföra TCP-åtkomst och port; webbplatsadress, HTTPS-åtkomst och vanligt lösenord i portlöst läge. Om anslutningen är installerad, men om produkten inte levererar, kontrollera servervalet och konsolkommandot.
+
+[Projekt och konfiguration](https://github.com/zonely-gen-tr/ZonelyWebSender) · [Servrar](/sv/guides/servers) · [Anslutningar och verktyg](/sv/integrations/overview)

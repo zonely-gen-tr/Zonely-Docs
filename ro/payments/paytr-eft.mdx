@@ -1,0 +1,70 @@
+---
+title: "PayTR Havale / EFT"
+description: "Conectați contul PayTR Air / EFT și notificarea finală de plată."
+icon: "/images/doc-icons/odemeler--paytr-eft.png"
+---
+
+<img src="/images/doc-icons/odemeler--paytr-eft.png" alt="PayTR By / EFT logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Conectați contul PayTR Air / EFT și notificarea finală de plată.
+
+## Get Provider information
+
+Pregăteşte-te. PayTR magazinul Air/EFT service și informații de integrare. Deși are aceleași antete cu metoda cardului, este în panou **PayTR Transfer / EFT** Selectaţi infrastructura.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-paytr-eft-2-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTItcm8ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTWFnYXppbiBuciwgTWFnYXppbiBwYXJvbGEsIE1hZ2F6aW4gQ2hlaWUgYXNjdW5zxIMiLCJsb2NhbGUiOiJybyIsImxheW91dCI6eyJ3aWR0aCI6NTYyLCJoZWlnaHQiOjQyOCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NTE0LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA2NDA1NjkzOTUwMTc3OTI2LCJ5IjowLjIyODk3MTk2MjYxNjgyMjQzLCJ4MiI6MC45NDEyODExMzg3OTAwMzU2LCJ5MiI6MC40MTU4ODc4NTA0NjcyODk3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1OTA3NDczMzA5NjA4NTQsInkiOjAuMjI4OTcxOTYyNjE2ODIyNDMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA2NDA1NjkzOTUwMTc3OTI2LCJ5IjowLjQ3ODk3MTk2MjYxNjgyMjQ2LCJ4MiI6MC45NDEyODExMzg3OTAwMzU2LCJ5MiI6MC42NjgyMjQyOTkwNjU0MjA2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1OTA3NDczMzA5NjA4NTQsInkiOjAuNDc4OTcxOTYyNjE2ODIyNDYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA2NDA1NjkzOTUwMTc3OTI2LCJ5IjowLjcyODk3MTk2MjYxNjgyMjQsIngyIjowLjk0MTI4MTEzODc5MDAzNTYsInkyIjowLjkxODIyNDI5OTA2NTQyMDYsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU5MDc0NzMzMDk2MDg1NCwieSI6MC43Mjg5NzE5NjI2MTY4MjI0LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTIucG5nIiwicm8iOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTItcm8ucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-paytr-eft-2-ro.png" alt="Store No, Store Password, Store Hidden Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Nr. de depozitare">Merchant_id → PayTR Magazin nr.</Card>
+  <Card title="2. Păstrați parola">Merchant_key → PayTR Parola.</Card>
+  <Card title="3. Magazin cheie ascunsă">Merchant_salt → PayTR Cheie specială.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-paytr-eft-5-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTUtcm8ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTm90aWZpY2FyZSBmaW5hbGEgVVJMLCBLQVlERVQiLCJsb2NhbGUiOiJybyIsImxheW91dCI6eyJ3aWR0aCI6MTU0NSwiaGVpZ2h0Ijo0MTYsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjE0OTcsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDIyNjUzNzIxNjgyODQ3ODk4LCJ5IjowLjU0MzI2OTIzMDc2OTIzMDcsIngyIjowLjk3NjA1MTc3OTkzNTI3NSwieTIiOjAuNzIxMTUzODQ2MTUzODQ2MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45ODI1MjQyNzE4NDQ2NjAyLCJ5IjowLjU0MzI2OTIzMDc2OTIzMDcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAyMzMwMDk3MDg3Mzc4NjQxLCJ5IjowLjgwNTI4ODQ2MTUzODQ2MTYsIngyIjowLjE2Mzc1NDA0NTMwNzQ0MzM0LCJ5MiI6MC45MTU4NjUzODQ2MTUzODQ2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjE3MDIyNjUzNzIxNjgyODQ4LCJ5IjowLjgwNTI4ODQ2MTUzODQ2MTYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1wYXl0ci1lZnQtNS5wbmciLCJybyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1wYXl0ci1lZnQtNS1yby5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-paytr-eft-5-ro.png" alt="Ultimate Notification URL, KAYDET" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. URL- ul de notificare finală">ENTTER Callback URL adresa de înregistrare eFT.</Card>
+  <Card title="2. Zahăr">Save the protocol and full address way by checking.</Card>
+</CardGroup>
+
+## Preparare Zonely record
+
+Panoul de management **Stocare → Metode de plată** deschide partea. **Adaugă metoda de plată** pregăteşte o nouă înregistrare cu **Titlu** tastaţi numele pentru a arăta utilizatorului la teren. Din lista de infrastructură **PartajareTR (EFT)** Select.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Nr. depozitului ShareTR** | Merchant_id/Shop No. |
+| **Parola PayTR** | Merchant_key / Shop Password. |
+| **Cheie specială PayTR** | Merchant_salt / Store Hidden Key. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-paytr_eft-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheXRyX2VmdC1yby5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGF5dHJfZWZ0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlBheVRSIE1hZ2F6aW4gbnIuLCBQYXlUUiBQYXJvbGEsIFBheVRSIENoZWllIHNwZWNpYWzEgyIsImxvY2FsZSI6InJvIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6MjA4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMTM5NDIzMDc2OTIzMDc2OTMsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjM0MTM0NjE1Mzg0NjE1Mzg1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMTM5NDIzMDc2OTIzMDc2OTMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjM5OTAzODQ2MTUzODQ2MTU2LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC42MDA5NjE1Mzg0NjE1Mzg0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMzk5MDM4NDYxNTM4NDYxNTYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjY1ODY1Mzg0NjE1Mzg0NjEsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjg2MDU3NjkyMzA3NjkyMzEsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC42NTg2NTM4NDYxNTM4NDYxLCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheXRyX2VmdC5wbmciLCJybyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGF5dHJfZWZ0LXJvLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-paytr_eft-ro.png" alt="PayTR Store No, PayTR Password, PayTR Special Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Nr. depozitului PayTR">ENTTER PayTR Magazin Nu există informații despre același cont furnizor.</Card>
+  <Card title="2. Parola PayTR">ENTTER PayTR Parola de informatii pe acelasi cont furnizor.</Card>
+  <Card title="3. Cheie specială PayTR">ENTTER PayTR Private Key informaţii despre acelaşi cont furnizor.</Card>
+</CardGroup>
+
+## Conectează adresa notificării
+
+După ce ați înregistrat în **Editare** Redeschis cu. **Apelare URL** Obțineți adresa completă a acestei alunecare cu butonul copie pe linie. Transferați această adresă, inclusiv câmpul de notificare în furnizor, parametrii de interogare.
+
+PayTR In Air/EFT Setări **Notificare finală URL** Completați zona cu valoarea apelback URL a acestei înregistrări. Notificarea de căutare URL este diferită de notificarea finală a plății finalizate.
+
+## Follow the processe
+
+Plata **Depozitare → Plăți** Deschide din secțiunea. Comparați numărul de tranzacție furnizor . Numărul de tranzacție, suma și starea de plată cu înregistrarea corespunzătoare. Produsul este monitorizat din înregistrări separate cu încărcarea soldului.
+
+[PayTR Air / EFT source](https://dev.paytr.com/havale-eft-iframe-api) · [Înregistrările de plată și istoricul](/ro/guides/payment-gateways) · [Metode de plată](/ro/payments/overview)

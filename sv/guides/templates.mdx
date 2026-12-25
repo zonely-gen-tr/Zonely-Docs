@@ -1,0 +1,95 @@
+---
+title: "Mallar"
+description: "Hitta tema, hanteringspanel och språkfiler; redigera den i kodredigerare och spara öppen fil."
+icon: "/images/doc-icons/rehberler--sablonlar.svg"
+---
+
+## Ge ditt team filåtkomst
+
+Du kan redigera mallar i panelen. Om teammedlemmar behöver en SFTP-klient öppnar webbplatsägaren SFTPGo på sidanmallar.
+
+**SFTPGo** · [Windows](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Windows.zip) · [Linux](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Linux.zip) · [SHA256](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest)
+
+[Läs serviceinstallationsguiden](/sv/guides/service-installation)
+
+PHP och SFTPGo behöver tillgång till samma arbetsyta. Ange hela vägen av sftp-mappen under privat lagring. Dela bara den här mappen. Separata maskiner kräver ett delat filsystem och en privat förvaltningsanslutning.
+
+<a className="zn-doc-figure" href="/images/guide-202612/sv/sftp.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9zdi9zZnRwLnBuZyIsICJvcmlnaW5hbFNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9zdi9zZnRwLXNvdXJjZS5wbmciLCAiYWx0IjogIk1hbHRhIMOldGtvbXN0LSBvY2ggYW5zbHV0bmluZ3N0ZXN0IiwgImh0bWxJbWFnZSI6IHRydWUsICJsb2NhbGUiOiAic3YiLCAibGF5b3V0IjogeyJ3aWR0aCI6IDY5MiwgImhlaWdodCI6IDQxNCwgImltYWdlWCI6IDAsICJpbWFnZVkiOiAwLCAiaW1hZ2VXaWR0aCI6IDY5MiwgImJhY2tncm91bmQiOiAiIzBiMTExYiIsICJ0cmFuc3BhcmVudCI6IGZhbHNlfSwgInNoYXBlcyI6IFt7InR5cGUiOiAicmVjdCIsICJ4IjogMC4wNzQ0MzM2NTY5NTc5Mjg4LCAieSI6IDAuNjE4OTE4OTE4OTE4OTE4OSwgIngyIjogMC45MjU1NjYzNDMwNDIwNzEyLCAieTIiOiAwLjc0ODY0ODY0ODY0ODY0ODcsICJjb2xvciI6ICIjNjBhNWZhIiwgIndpZHRoIjogMi41LCAidW5pdCI6IDEsICJmaWxsIjogZmFsc2UsICJ0aGVtZSI6ICJjdXN0b20ifSwgeyJ0eXBlIjogIm51bWJlciIsICJ4IjogMC4wNDM2ODkzMjAzODgzNDk1MTYsICJ5IjogMC42ODM3ODM3ODM3ODM3ODM4LCAiY29sb3IiOiAiIzYwYTVmYSIsICJ0ZXh0IjogIjEiLCAid2lkdGgiOiAyLCAidW5pdCI6IDF9LCB7InR5cGUiOiAicmVjdCIsICJ4IjogMC41NTk4NzA1NTAxNjE4MTIzLCAieSI6IDAuNzkxODkxODkxODkxODkxOSwgIngyIjogMC44MTA2Nzk2MTE2NTA0ODU0LCAieTIiOiAwLjkwODEwODEwODEwODEwODIsICJjb2xvciI6ICIjYjE5NmZmIiwgIndpZHRoIjogMi41LCAidW5pdCI6IDEsICJmaWxsIjogZmFsc2UsICJ0aGVtZSI6ICJjdXN0b20ifSwgeyJ0eXBlIjogIm51bWJlciIsICJ4IjogMC41MjkxMjYyMTM1OTIyMzMsICJ5IjogMC44NTEzNTEzNTEzNTEzNTEzLCAiY29sb3IiOiAiI2IxOTZmZiIsICJ0ZXh0IjogIjIiLCAid2lkdGgiOiAyLCAidW5pdCI6IDF9XX0= */}
+<img src="/images/guide-202612/sv/sftp.png" alt="Malta åtkomst- och anslutningstest" />
+{/* ze:END */}
+</a>
+
+1. Ange nyckeln som genereras under installationen. Ge varje gruppmedlem individuell åtkomst.
+2. Testa och spara anslutningen. Använd ett testkonto för att bekräfta att endast den tilldelade arbetsytan är synlig.
+
+   `connection/sftpgo.json → api_key` · `SFTP 2022`
+
+**Mallar**is fil- och kodredigeringsverktyget för panelen. Du kan öppna temasidorna, hanteringspanelvisningsfiler och översättningsfiler här. För färdig logotyp, färg och menyinställningar [Sidbyggare](/sv/guides/page-builder) Använd delen.
+
+## Välj arbetsområdet
+
+Skärm **httpdocs** öppnar i position. Välj det utrymme du kommer att redigera från mappar i mitten. Den nuvarande positionen av vägfältet på toppen visar de kataloger du öppnar vänster partition.
+
+<a className="zn-doc-figure" href="/images/panel/content-appearance-20261026/tasarim-araclari-black/09-sablon-kokleri-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzA5LXNhYmxvbi1rb2tsZXJpLXN2LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8wOS1zYWJsb24ta29rbGVyaS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJLYXRhbG9naGlzdG9yaWEsIFPDtmsgb2NoIGV4cG9ydCwgQXJiZXRzb21yw6VkZW4iLCJsb2NhbGUiOiJzdiIsImxheW91dCI6eyJ3aWR0aCI6MTMzMCwiaGVpZ2h0Ijo3MDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyODIsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDMzODM0NTg2NDY2MTY1NDEsInkiOjAuMDYzNTU5MzIyMDMzODk4MywieDIiOjAuMjI1NTYzOTA5Nzc0NDM2MDgsInkyIjowLjEzNzAwNTY0OTcxNzUxNDEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMjMzODM0NTg2NDY2MTY1NDIsInkiOjAuMDYzNTU5MzIyMDMzODk4MywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNjg4ODg2Mjc4MTk1NDg4OCwieSI6MC4wNjQ5NzE3NTE0MTI0MjkzOCwieDIiOjAuOTY1NDEzNTMzODM0NTg2NSwieTIiOjAuMTI3MTE4NjQ0MDY3Nzk2NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzM2ODQyMTA1MjYzMTU4LCJ5IjowLjA2NDk3MTc1MTQxMjQyOTM4LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yMzc1OTM5ODQ5NjI0MDYwMiwieSI6MC4yMDY5MjA5MDM5NTQ4MDIyNSwieDIiOjAuOTc3NDQzNjA5MDIyNTU2MywieTIiOjAuOTU3NjI3MTE4NjQ0MDY3OCwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45ODU3MTQyODU3MTQyODU4LCJ5IjowLjIwNjkyMDkwMzk1NDgwMjI1LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzA5LXNhYmxvbi1rb2tsZXJpLnBuZyIsInN2IjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8wOS1zYWJsb24ta29rbGVyaS1zdi5wbmcifX0= */}
+<img src="/images/panel/content-appearance-20261026/tasarim-araclari-black/09-sablon-kokleri-sv.png" alt="Directory history, Search and export, Working areas" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Directory History">Back med httpdocs på vänster och mappnamn du öppnar.</Card>
+  <Card title="2. Sök och export">Search på den aktuella katalogen; öppna ZIP eller SFTP verktyg om den är tillgänglig på servern.</Card>
+  <Card title="3. Arbetsområden">Open det aktiva temat, teman, Admin och språk mappar här.</Card>
+</CardGroup>
+
+Temat som används i mappen, som visas med namnet på det aktiva temat, **Taggar** tillgängliga temaresurser, **Nyheter** till hanteringspanelfiler, **Hem » Hem »** ta språkfiler. Kontrollera mappväg innan du öppnar filen.
+
+## Hitta fil
+
+Ange mappen och öppna motsvarande underkatalog. **Sök efter sökningar** typ en del av filnamnet i fältet. Sök kan inte namn i den aktuella katalogen; gör inte textsökning i alla undermappar.
+
+<a className="zn-doc-figure" href="/images/panel/content-appearance-20261026/tasarim-araclari-black/10-sablon-dosyalar-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzEwLXNhYmxvbi1kb3N5YWxhci1zdi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29udGVudC1hcHBlYXJhbmNlLTIwMjYxMDI2L3Rhc2FyaW0tYXJhY2xhcmktYmxhY2svMTAtc2FibG9uLWRvc3lhbGFyLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlBsYWNlcmluZ2VuIGF2IGZpbGVuLCBzw7ZrIHDDpSBkZW4gYWt0dWVsbGEga2F0YWxvZ2VuLCDDtnBwbmEgZmlsZW4iLCJsb2NhbGUiOiJzdiIsImxheW91dCI6eyJ3aWR0aCI6MTMzMCwiaGVpZ2h0Ijo3MDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyODIsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMjQ5NjI0MDYwMTUwMzc1OTQsInkiOjAuMDc3NjgzNjE1ODE5MjA5MDUsIngyIjowLjQ5MTA0NzkzMjMzMDgyNzA1LCJ5MiI6MC4xMTQ0MDY3Nzk2NjEwMTY5NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC40OTkzMTg2MDkwMjI1NTYzNywieSI6MC4wNzc2ODM2MTU4MTkyMDkwNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNzU3NjgzMjcwNjc2NjkxNywieSI6MC4wNzc2ODM2MTU4MTkyMDkwNSwieDIiOjAuODk5MDM2NjU0MTM1MzM4NCwieTIiOjAuMTE0NDA2Nzc5NjYxMDE2OTUsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTA3MzA3MzMwODI3MDY3NywieSI6MC4wNzc2ODM2MTU4MTkyMDkwNSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjM3NTkzOTg0OTYyNDA2MDIsInkiOjAuMjA2OTIwOTAzOTU0ODAyMjUsIngyIjowLjk3NzQ0MzYwOTAyMjU1NjMsInkyIjowLjMwMTU1MzY3MjMxNjM4NDIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTg1NzE0Mjg1NzE0Mjg1OCwieSI6MC4yMDY5MjA5MDM5NTQ4MDIyNSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8xMC1zYWJsb24tZG9zeWFsYXIucG5nIiwic3YiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzEwLXNhYmxvbi1kb3N5YWxhci1zdi5wbmcifX0= */}
+<img src="/images/panel/content-appearance-20261026/tasarim-araclari-black/10-sablon-dosyalar-sv.png" alt="The location of the file, search on the current directory, open the file" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. platsen för filen">Den övre vägbaren visar vilken i mappen.</Card>
+  <Card title="Sök i den aktuella katalogen">Type en del av filnamnet. Denna sökning skannar inte undermappar.</Card>
+  <Card title="3. Öppna filen">Print på filnamnet; Öppna i tre punktmeny och har ZIP alternativ.</Card>
+</CardGroup>
+
+Öppna redaktören genom att trycka på filens namn. Finns i processmenyn i linjen **Öppet öppet** och **Ladda ner ZIP** verktyg. I lämpliga filer med lokal arrangemang **Ersatt** kunskap och **Återställ** Verktyget finns på plats.
+
+## Redigera och spara kod
+
+Verifiera öppen fil från redaktörsrubriken. Ändra din förändring i kodfältet. **Formatkod** reglerar recessationen; **Full skärm** förstorar arbetsytan. **Line Information**shows antalet rader av öppet innehåll.
+
+<a className="zn-doc-figure" href="/images/panel/content-appearance-20261026/tasarim-araclari-black/11-sablon-editoru-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzExLXNhYmxvbi1lZGl0b3J1LXN2LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8xMS1zYWJsb24tZWRpdG9ydS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLDlnBwZW4gZmlsLCByZWRha3TDtnJzdmVya3R5ZywgTGluZSBpbmZvcm1hdGlvbiwgU3BhcmEiLCJsb2NhbGUiOiJzdiIsImxheW91dCI6eyJ3aWR0aCI6OTkzLCJoZWlnaHQiOjk5OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6OTQ1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0ODMzODM2ODU4MDA2MDQyLCJ5IjowLjA0OTU5OTE5ODM5Njc5MzU5LCJ4MiI6MC40MDIyMDYwNjc0NzIzMDYxNCwieTIiOjAuMDczNjQ3Mjk0NTg5MTc4MzYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNDEzMjgzNjEwMjcxOTAzMywieSI6MC4wNDk1OTkxOTgzOTY3OTM1OSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuODE4NzMxMTE3ODI0NzczNCwieSI6MC4wMzkwNzgxNTYzMTI2MjUyNSwieDIiOjAuOTU3NzAzOTI3NDkyNDQ3MSwieTIiOjAuMDgxMTYyMzI0NjQ5Mjk4NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Njg3ODE0NzAyOTIwNDQzLCJ5IjowLjAzOTA3ODE1NjMxMjYyNTI1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDgzMzgzNjg1ODAwNjA0MiwieSI6MC4xMDYyMTI0MjQ4NDk2OTk0LCJ4MiI6MC4wODU5NzY4Mzc4NjUwNTUzOSwieTIiOjAuMTIyNzQ1NDkwOTgxOTYzOTMsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMDk3MDU0MzgwNjY0NjUyNTYsInkiOjAuMTA2MjEyNDI0ODQ5Njk5NCwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ4MzM4MzY4NTgwMDYwNDIsInkiOjAuOTI5ODU5NzE5NDM4ODc3OCwieDIiOjAuMTExNjQwODYxMDI3MTkwMzMsInkyIjowLjk2MDkyMTg0MzY4NzM3NDgsImNvbG9yIjoiI2ZiYmYyNCIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMTIyNzE4NDAzODI2Nzg3NTIsInkiOjAuOTI5ODU5NzE5NDM4ODc3OCwidGV4dCI6IjQiLCJjb2xvciI6IiNmYmJmMjQiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8xMS1zYWJsb24tZWRpdG9ydS5wbmciLCJzdiI6Ii9pbWFnZXMvcGFuZWwvY29udGVudC1hcHBlYXJhbmNlLTIwMjYxMDI2L3Rhc2FyaW0tYXJhY2xhcmktYmxhY2svMTEtc2FibG9uLWVkaXRvcnUtc3YucG5nIn19 */}
+<img src="/images/panel/content-appearance-20261026/tasarim-araclari-black/11-sablon-editoru-sv.png" alt="Open file, Editor tools, Line information, Save" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Öppna filen">Verify filnamn innan du börjar redigera.</Card>
+  <Card title="2. reditorverktyg">Koden är formaterad, öppna hela skärmen eller stänga redaktören.</Card>
+  <Card title="3. Linjeinformation">Totalt antal rader i filen visas här.</Card>
+  <Card title="4. Spara">It sparar kodredigering för den här filen.</Card>
+</CardGroup>
+
+**Spara**saves ändrar i den öppna filen ensam. Det är inte registreringsprocessen för att stänga hela skärmen eller tryck på X-knappen på redaktören. Efter registrering, kontrollera webbplatsen som filen har påverkat och kontrollera resultatet.
+
+Endast läsbara filer kan inte registreras. Dubbla filer som visuell och teckensnitt, ingen textkod ordnas. Förbered och förbereda översättningar i PO-fil [Språk](/sv/guides/languages) kompilera MO från skärmen.
+
+## Exportera filer
+
+Top **Ladda ner ZIP** är för arkivering av den aktuella mappen. Använd ZIP-processen för att ladda ner en fil eller undermapp. Du kan lagra en kopia av den befintliga filen innan redigeringen.
+
+## Gå tillbaka för att ändra eller jämföra den med ny källa
+
+**Återställ**Removes den lokala anpassningen av lämplig fil och återvänder till källversionen. Få kopian innan du har koden du kommer att skydda. För att granska flera filer tillsammans [Mallen Förändringar](/sv/guides/template-changes) öppna delen.
+
+För filer med ny källversion efter kärnuppdateringen [Föråldrade mallar](/sv/guides/outdated-templates) Gå till sektionen. Med den lokala förändringen för att komma tillbaka är mallen olika processer för att uppdatera den till den nya källversionen.

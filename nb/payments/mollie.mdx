@@ -1,0 +1,54 @@
+---
+title: "Mollie"
+description: "Forbered betalingslenken med standard API-nøkkel for nettstedets profil."
+icon: "/images/doc-icons/odemeler--mollie.png"
+---
+
+<img src="/images/doc-icons/odemeler--mollie.png" alt="Mollie logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Forbered betalingslenken med standard API-nøkkelen for sidens profil.
+
+## Forbered kontodetaljer
+
+I Mollie **Utviklere → API Keys** åpner delen. For den relevante siden profil **Standard API Nøkkel** Opprett eller få eksisterende nøkkel. Gjør test og live utvalg i henhold til den samme profilen.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-mollie-0-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbW9sbGllLTAtbmIucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbW9sbGllLTAtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU3RhbmRhcmQgQVBJIE7DuGtrZWwiLCJsb2NhbGUiOiJuYiIsImxheW91dCI6eyJ3aWR0aCI6MTI2NywiaGVpZ2h0IjozMjIsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyMTksImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDI0NDY3MjQ1NDYxNzIwNiwieSI6MC41NTkwMDYyMTExODAxMjQyLCJ4MiI6MC40NjQwODgzOTc3OTAwNTUyMywieTIiOjAuOTAzNzI2NzA4MDc0NTM0MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC40NzE5ODEwNTc2MTY0MTY3MywieSI6MC41NTkwMDYyMTExODAxMjQyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbW9sbGllLTAucG5nIiwibmIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbW9sbGllLTAtbmIucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-mollie-0-nb.png" alt="Standard API Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Standard API-nøkkel">Velg standard API nøkkel i polen type seksjon.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-mollie-2-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbW9sbGllLTItbmIucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbW9sbGllLTItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQVBJIE7DuGtrZWwsIExpdmUgb2cgUHJvZmlsIiwibG9jYWxlIjoibmIiLCJsYXlvdXQiOnsid2lkdGgiOjEyNjEsImhlaWdodCI6NzIyLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjEzLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0NTk5NTI0MTg3MTUzMDUzNCwieSI6MC4xMjA0OTg2MTQ5NTg0NDg3NSwieDIiOjAuOTU0MDA0NzU4MTI4NDY5NSwieTIiOjAuMTk5NDQ1OTgzMzc5NTAxNCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjE5MzQ5NzIyNDQyNTA2LCJ5IjowLjEyMDQ5ODYxNDk1ODQ0ODc1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMjI5OTc2MjA5MzU3NjUyNjcsInkiOjAuNjkyNTIwNzc1NjIzMjY4NywieDIiOjAuOTc3MDAyMzc5MDY0MjM0NywieTIiOjAuODUwNDE1NTEyNDY1Mzc0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4NDkzMjU5MzE4MDAxNTksInkiOjAuNjkyNTIwNzc1NjIzMjY4NywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLW1vbGxpZS0yLnBuZyIsIm5iIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLW1vbGxpZS0yLW5iLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-mollie-2-nb.png" alt="API Key, Live and Profile" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. API-nøkkel">Angi nøkkelen i Zonely API Nøkkelfelt.</Card>
+  <Card title="2. Live og profil">Velg den API modus og den tilkoblede profilen du vil bruke.</Card>
+</CardGroup>
+
+## Opprette betalingspost
+
+Ledelsespanel **Betalingsmetoder** Åpne delen. **Legg til betalingsmetode** forberede ny registrering med; **Title** Skriv navnet for å vise brukeren til feltet. Fra infrastrukturlisten **Mollie** Velg og fyll ut følgende informasjon.
+
+| Zonely Area | Informasjon å skrive inn |
+| --- | --- |
+| **API Key** | Test or Live Standard API key value of selected site profile. |
+
+## Varsel og miljøinnstillinger
+
+Når betaling opprettes i denne flyten **webhookUrl** og **omdirigere** overføres som separat informasjon. Du trenger ikke å produsere en webhook hemmelighet i Mollie panelet. Oppdater Zonely-post når du endrer test eller Live-nøkkel.
+
+Du kan se tilbakemelding URL-informasjon ved å åpne registreringen med reordre.
+
+## Betalingssporing
+
+Transaksjonsnummer, beløp og betalingsstatus **Kjøp → Betalinger** Følg delen. Zonely registrering bør vise samme operasjon med leverandørregistreringen. Sjekk produktleveringen fra bestillingen.
+
+[Mollie-dokument](https://docs.mollie.com/reference/create-payment) · [Betalingsposter og historie](/nb/guides/payment-gateways) · [Betalingsformer](/nb/payments/overview)

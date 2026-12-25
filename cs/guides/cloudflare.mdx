@@ -1,0 +1,219 @@
+---
+title: "Mrakodrap"
+description: "Connect Cloudflare účet; používat doménu název, Turnstile, DNS, cache a bezpečnostní nástroje."
+icon: "/images/doc-icons/rehberler--cloudflare.svg"
+---
+
+**Nastavení → Cloudflare** otevřete obrazovku. Jakmile zálohujete svůj účet, můžete použít dopravní shrnutí a nástroje řízení z karet na stejné obrazovce.
+
+## Match Account
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-01-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAxLWNzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTIENsb3VkZmxhcmUsIHNwb2p1anRlIGtyb2t5IiwibG9jYWxlIjoiY3MiLCJsYXlvdXQiOnsid2lkdGgiOjEwOTgsImhlaWdodCI6MzEwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjM2MzM4Nzk3ODE0MjA3NjUsInkiOjAuNTc3NDE5MzU0ODM4NzA5NywieDIiOjAuNTA2Mzc1MjI3Njg2NzAzLCJ5MiI6MC43LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjUxNTQ4MjY5NTgxMDU2NDYsInkiOjAuNTc3NDE5MzU0ODM4NzA5NywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNTE1NDgyNjk1ODEwNTY0NiwieSI6MC41Nzc0MTkzNTQ4Mzg3MDk3LCJ4MiI6MC42MzY2MTIwMjE4NTc5MjM1LCJ5MiI6MC43LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjY0NTcxOTQ4OTk4MTc4NTEsInkiOjAuNTc3NDE5MzU0ODM4NzA5NywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMS5wbmciLCJjcyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDEtY3MucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-01-cs.png" alt="With Cloudflare, connect steps" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Zápas s mračnem">Cloudflail otevře okno pro tvorbu autorizačních kódů.</Card>
+  <Card title="2. Propojovací kroky">Jak vytvořit a vstoupit do obrazu.</Card>
+</CardGroup>
+
+**Pár se Cloudflare** Stiskněte tlačítko. V okně Cloudflare se přihlaste na svůj účet a dokončete kroky při vytváření tokenů. Tlačítko **Jak se spojit?** otevře krátký instalační výraz na panelu.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-02-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAyLWNzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLDmnBsbsOhIG9wcsOhdm7Em27DrSIsImxvY2FsZSI6ImNzIiwibGF5b3V0Ijp7IndpZHRoIjoxMDQ4LCJoZWlnaHQiOjM3NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTAwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDM4OTMxMjk3NzA5OTIzNiwieSI6MC4xODcxNjU3NzU0MDEwNjk1MiwieDIiOjAuOTU2MTA2ODcwMjI5MDA3NiwieTIiOjAuNzcyNzI3MjcyNzI3MjcyNywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjU2NDg4NTQ5NjE4MzIxLCJ5IjowLjE4NzE2NTc3NTQwMTA2OTUyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAyLnBuZyIsImNzIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMi1jcy5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-02-cs.png" alt="Complete permissions" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Kompletní oprávnění">Vytvořit kód na Cloudflare, pak zadejte kód odkazu Zonely.</Card>
+</CardGroup>
+
+Zkontrolujte oprávnění a přístup k tokenům v Cloudflare. Zkopírujte vytvořený kód a vraťte se do Zonely. Po přihlášení na váš účet, musíte zadat panel kódu.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-03-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAzLWNzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJLw7NkIHDFmWlwb2plbsOtLCBEb2tvbsSNaXQgesOhcGFzIiwibG9jYWxlIjoiY3MiLCJsYXlvdXQiOnsid2lkdGgiOjk0OCwiaGVpZ2h0IjoyNDEsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjkwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDg1MjMyMDY3NTEwNTQ4NSwieSI6MC40MDI0ODk2MjY1NTYwMTY2LCJ4MiI6MC44NzIzNjI4NjkxOTgzMTIyLCJ5MiI6MC41ODUwNjIyNDA2NjM5MDA0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjg4MjkxMTM5MjQwNTA2MzMsInkiOjAuNDAyNDg5NjI2NTU2MDE2NiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuODkxMzUwMjEwOTcwNDY0MiwieSI6MC41ODUwNjIyNDA2NjM5MDA0LCJ4MiI6MC45NTE0NzY3OTMyNDg5NDUyLCJ5MiI6MC43NDI3Mzg1ODkyMTE2MTgzLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2MjAyNTMxNjQ1NTY5NjIsInkiOjAuNTg1MDYyMjQwNjYzOTAwNCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMy5wbmciLCJjcyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDMtY3MucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-03-cs.png" alt="Connection code, Complete the Match" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Kód připojení">Vložit API symbol, který jste vytvořili v Cloudflare.</Card>
+  <Card title="2. Dokončit zápas">Název domény při ověření kódu otevře pracovní prostor.</Card>
+</CardGroup>
+
+API token **Kód připojení** lepidlo a vložte jej do pole **zápas** Stiskněte tlačítko. Kód je zobrazen skrytý; můžete zkontrolovat pomocí tlačítka displeje. Ověřte, zda je v horní části dokončení spojení otevřena správná doména. Pokud není doména nalezena, zkontrolujte stav token přístupu a propojený účet domény stránky.
+
+## Read the surview
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-04-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA0LWNzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUYWJzLCBkb3ByYXZuw60gcMWZZWhsZWQiLCJsb2NhbGUiOiJjcyIsImxheW91dCI6eyJ3aWR0aCI6MTI5OCwiaGVpZ2h0Ijo4MzAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyNTAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM1NDM5MTM3MTM0MDUyMzksInkiOjAuMTQwOTYzODU1NDIxNjg2NzQsIngyIjowLjk2NDU2MDg2Mjg2NTk0NzcsInkyIjowLjE5MDM2MTQ0NTc4MzEzMjUyLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MjI2NTAyMzExMjQ4MDgsInkiOjAuMTQwOTYzODU1NDIxNjg2NzQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNTQzOTEzNzEzNDA1MjM5LCJ5IjowLjU5MDM2MTQ0NTc4MzEzMjUsIngyIjowLjk2NDU2MDg2Mjg2NTk0NzcsInkyIjowLjgzMTMyNTMwMTIwNDgxOTMsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcyMjY1MDIzMTEyNDgwOCwieSI6MC41OTAzNjE0NDU3ODMxMzI1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA0LnBuZyIsImNzIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNC1jcy5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-04-cs.png" alt="Tabs, Traffic summary" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Tabs">Souhrn, Turnstile, Hry, DNS, cache a bezpečnostní nástroje zde.</Card>
+  <Card title="2. Přehled dopravy">Read the user, bot, request, blocking and data transfer together.</Card>
+</CardGroup>
+
+**Obecné** Na kartě je zdravotní skóre, distribuce uživatele / bota, bezpečnostní skóre, žádosti, blokování a přenos dat. **Obnovit** Obnovuje data o vázaném účtu. Odhadněte počet uživatelů individuálně s celkovou žádostí.
+
+Informace o čekání na analytickou kartu mohou naznačovat, že ještě nejsou obdržena. Pododdíl **jmenovatel** označuje doménové přiřazené názvy serverů; musíte změnit název domény ve vaší společnosti.
+
+## Enter turnistile switch
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-05-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA1LWNzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJLbMOtxI0gbmEgbcOtc3TEmywgdGFqbsO9IGtsw63EjSIsImxvY2FsZSI6ImNzIiwibGF5b3V0Ijp7IndpZHRoIjoxMTk4LCJoZWlnaHQiOjQzMiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTE1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNTA5MTgxOTY5OTQ5OTE2NSwieSI6MC41NDM5ODE0ODE0ODE0ODE0LCJ4MiI6MC40OTQ5OTE2NTI3NTQ1OTEsInkyIjowLjYzMTk0NDQ0NDQ0NDQ0NDQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNTAzMzM4ODk4MTYzNjA2LCJ5IjowLjU0Mzk4MTQ4MTQ4MTQ4MTQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjUwNTAwODM0NzI0NTQwOSwieSI6MC41NDM5ODE0ODE0ODE0ODE0LCJ4MiI6MC45NDkwODE4MDMwMDUwMDgzLCJ5MiI6MC42MzE5NDQ0NDQ0NDQ0NDQ0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1NzQyOTA0ODQxNDAyMzMsInkiOjAuNTQzOTgxNDgxNDgxNDgxNCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNS5wbmciLCJjcyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDUtY3MucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-05-cs.png" alt="Site Key, Secret Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Klíč pro stránky">Enter klíč od webu vašeho Cloudflare Turnstile app.</Card>
+  <Card title="2. Tajný klíč">Zadejte skrytý klíč stejné aplikace a aktivujte stav.</Card>
+</CardGroup>
+
+**turnstile** Přejděte na kartu **Otevřít v Cloudflare** Otevřete obrazovku řízení tlačítkem. Zkontrolujte název domény aplikace, kterou vytvoříte pro vaše stránky. Stejná aplikace **Klíč na místě** a **Tajný klíč** Zadejte hodnoty v panelu, stav **Aktivní** a zvolte **Uložit** Stiskněte tlačítko.
+
+Nelze jej vyplnit zpět přímo do dříve uložené skryté oblasti klíče. Při zachování stávajícího skrytého klíče můžete nechat prázdné, pokud se chystáte na novou aplikaci, aktualizovat dva klíče společně.
+
+## Play DNS draft
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-06-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA2LWNzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJWeWJlcnRlIHNpIGhydSwgdml6IEROUyB0YXNsYSIsImxvY2FsZSI6ImNzIiwibGF5b3V0Ijp7IndpZHRoIjoxMjQ4LCJoZWlnaHQiOjY5MCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTIwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzY4NTg5NzQzNTg5NzQzNiwieSI6MC4yMjg5ODU1MDcyNDYzNzY4LCJ4MiI6MC4yMzcxNzk0ODcxNzk0ODcxNywieTIiOjAuOTMzMzMzMzMzMzMzMzMzMywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNDUxOTIzMDc2OTIzMDc2OCwieSI6MC4yMjg5ODU1MDcyNDYzNzY4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNTg4MTQxMDI1NjQxMDI2LCJ5IjowLjQ5NzEwMTQ0OTI3NTM2MjMsIngyIjowLjk1MTEyMTc5NDg3MTc5NDgsInkyIjowLjgzMDQzNDc4MjYwODY5NTYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU5MTM0NjE1Mzg0NjE1NCwieSI6MC40OTcxMDE0NDkyNzUzNjIzLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA2LnBuZyIsImNzIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNi1jcy5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-06-cs.png" alt="Select your game, see DNS tasla" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Vyberte si hru">Volba ready vyplní název služby, protokol a výchozí port.</Card>
+  <Card title="2. Viz DNS zálohování">As cílový server a vstup portu, A a SRV draft is updated.</Card>
+</CardGroup>
+
+**Server hry** Vyberte hru zleva na kartě. Připravená volba přináší servis, protokol a výchozí port. **Subdomény**, **IP server** a **Přístav** Vyplňte pole podle vlastního serveru. Zkontrolujte návrh vpravo.
+
+**Vytvořit registraci DNS** Tlačítko vytváří záznamy připravené po potvrzení. Porovnejte připravený port s reálným serverovým portem. Instalace jeho CNAME, pokud používáte Zonely ochranu hry [Firewall & WAF](/cs/guides/firewall-waf) Sledujte průvodce.
+
+## Správa protokolů DNS
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-07-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA3LWNzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJOb3bDvSBETlMgesOhem5hbSwgZXhpc3R1asOtY8OtIEROUyB6w6F6bmFteSIsImxvY2FsZSI6ImNzIiwibGF5b3V0Ijp7IndpZHRoIjoxMjk4LCJoZWlnaHQiOjc1MCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTI1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC44OTI5MTIxNzI1NzMxODk2LCJ5IjowLjIzMDY2NjY2NjY2NjY2NjY2LCJ4MiI6MC45NTMwMDQ2MjI0OTYxNDc5LCJ5MiI6MC4yNzE5OTk5OTk5OTk5OTk5NiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjA3MDg3ODI3NDI2ODEsInkiOjAuMjMwNjY2NjY2NjY2NjY2NjYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0Nzc2NTc5MzUyODUwNTM4NiwieSI6MC4zOTA2NjY2NjY2NjY2NjY2NiwieDIiOjAuOTUyMjM0MjA2NDcxNDk0NiwieTIiOjAuODEzMzMzMzMzMzMzMzMzNCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTk5MzgzNjY3MTgwMjc3LCJ5IjowLjM5MDY2NjY2NjY2NjY2NjY2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA3LnBuZyIsImNzIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNy1jcy5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-07-cs.png" alt="New DNS record, existing DNS records" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Nový záznam DNS">Otevře okno, kde jsou k dispozici vhodné prostory.</Card>
+  <Card title="2. Aktuální DNS záznamy">Spravovat typ, jméno, cíl, TTL a status proxy v této tabulce.</Card>
+</CardGroup>
+
+**DNS** Přečtěte si typ, jméno, místo určení, TTL a status proxy na kartě. **Upravit** registrační forma zatížení; **Smazat** Vyžádejte si potvrzení. **Nová registrace DNS** Otevřít nový formulář tlačítkem.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-08-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA4LWNzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wOC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUeXAgcmVnaXN0cmFjZSwgUHJveHkgdm9sYmEiLCJsb2NhbGUiOiJjcyIsImxheW91dCI6eyJ3aWR0aCI6MTA0OCwiaGVpZ2h0IjozOTEsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzODkzMTI5NzcwOTkyMzE1LCJ5IjowLjI0ODA4MTg0MTQzMjIyNTA2LCJ4MiI6MC4yNjMzNTg3Nzg2MjU5NTQyLCJ5MiI6MC4zNjA2MTM4MTA3NDE2ODc5NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNzI5MDA3NjMzNTg3Nzg2LCJ5IjowLjI0ODA4MTg0MTQzMjIyNTA2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzQ4MDkxNjAzMDUzNDM1LCJ5IjowLjM5MTMwNDM0NzgyNjA4NywieDIiOjAuNDk0Mjc0ODA5MTYwMzA1MzYsInkyIjowLjU3Mjg5MDAyNTU3NTQ0NzcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNTAzODE2NzkzODkzMTI5NywieSI6MC4zOTEzMDQzNDc4MjYwODcsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDgucG5nIiwiY3MiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA4LWNzLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-08-cs.png" alt="Registration type, Proxy choice" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Typ registrace">Vyberte A,AAA,CNAME, MX, TXT, SRV nebo CAA.</Card>
+  <Card title="2. Proxy volba">Potřeba proxy webových a herních protokolů je jiná.</Card>
+</CardGroup>
+
+| Registration Type | Target to enter |
+| --- | --- |
+| A | IPv4 address. |
+| AAAA | IPv6 address. |
+| CNAME | Target domain name. Do not add file path to the protocol or end per. |
+| MX | Email server and priority. |
+| TXT | Verification or text value provided by the provider. |
+| SRV | Service, protocol, port, priority, weight and target. |
+| CAA | Flag, label and related value. |
+
+Pro kořenovou plochu **@**Pro subpole `www` nebo `play` zadejte jméno. **TTL** a typy k dispozici **Prox** Vyberte si své preference. Porovnejte svého poskytovatele s typem a destinací, které chcete před registrací.
+
+### SRV fields
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-09-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA5LWNzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wOS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTZXJ2aXMgYSBwcm90b2tvbCwgY8OtbG92w70gcG9ydCIsImxvY2FsZSI6ImNzIiwibGF5b3V0Ijp7IndpZHRoIjoxMDk4LCJoZWlnaHQiOjQ3NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTA1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC41MDU0NjQ0ODA4NzQzMTcxLCJ5IjowLjMyMjc4NDgxMDEyNjU4MjMsIngyIjowLjcyNjc3NTk1NjI4NDE1MywieTIiOjAuNDcyNTczODM5NjYyNDQ3MjYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzM1ODgzNDI0NDA4MDE0NiwieSI6MC4zMjI3ODQ4MTAxMjY1ODIzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzQxMzQ3OTA1MjgyMzMxNCwieSI6MC40OTU3ODA1OTA3MTcyOTk2LCJ4MiI6MC40OTU0NDYyNjU5MzgwNjkyMywieTIiOjAuNjQ1NTY5NjIwMjUzMTY0NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC41MDQ1NTM3MzQwNjE5MzA4LCJ5IjowLjQ5NTc4MDU5MDcxNzI5OTYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDkucG5nIiwiY3MiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA5LWNzLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-09-cs.png" alt="Service and protocol, Target port" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Služba a protokol">Použijte _ minecraft a TCP Pole pro Minecraft.</Card>
+  <Card title="2. Cílový port">Zadejte skutečný port hry s prioritou a váhou.</Card>
+</CardGroup>
+
+Typ **SRV** Objevují se další oblasti. Minecraft například služba `_minecraft`, protokol **TCP**, cíl `play.zonely.example` . Získejte port z vlastního herního serveru; zadejte prioritu a váhu podle vaší instalace. **Uložit** Tato informace posílá Cloudflare.
+
+## Spravovat cache
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-10-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEwLWNzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJKZWRub3LDoXpvdsOpIMSNacWhdMSbbsOtIFVSTCwgY2hvdsOhbsOtIGNhY2hlIiwibG9jYWxlIjoiY3MiLCJsYXlvdXQiOnsid2lkdGgiOjEyNDgsImhlaWdodCI6NDgwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0ODg3ODIwNTEyODIwNTEzLCJ5IjowLjQ4OTU4MzMzMzMzMzMzMzMsIngyIjowLjQ5NTE5MjMwNzY5MjMwNzcsInkyIjowLjU2ODc1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjUwMzIwNTEyODIwNTEyODIsInkiOjAuNDg5NTgzMzMzMzMzMzMzMywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ4ODc4MjA1MTI4MjA1MTMsInkiOjAuNzkzNzUsIngyIjowLjI2NzYyODIwNTEyODIwNTEsInkyIjowLjg3MjkxNjY2NjY2NjY2NjcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMjc1NjQxMDI1NjQxMDI1NjYsInkiOjAuNzkzNzUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMTAucG5nIiwiY3MiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEwLWNzLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-10-cs.png" alt="Single URL cleaning, Cache behavior" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Jednorázové čištění URL">Napište celou adresu aktualizovaného souboru a vyprázdněte toto URL.</Card>
+  <Card title="2. Chování cache">Nastavit vývojový režim, úroveň cache a čas prohlížeče.</Card>
+</CardGroup>
+
+**cache** Úplná adresa pro jeden soubor na záložce **Úklid URL** stiskněte příslušné tlačítko pro čištění. **Vyčistit všechny cache** žádá o schválení pro celou oblast.
+
+Ze spodní části **Režim vývoje**, **Úroveň cache** a **Kachna prohlížeče** Vyberte preference. Tyto volby se odesílají samostatně, když se mění; nečekejte na další dávkové tlačítko záznamu. Čištění funguje s tlačítky.
+
+## Vybrat bezpečnostní preference
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-11-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTExLWNzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJPY2hyYW5hIHByb3RpIMO6dG9rdSwgcHJlZmVyZW5jZSBIVFRQUyIsImxvY2FsZSI6ImNzIiwibGF5b3V0Ijp7IndpZHRoIjoxMTk4LCJoZWlnaHQiOjQyMSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTE1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzgzOTczMjg4ODE0NjkxMTQsInkiOjAuMzc1Mjk2OTEyMTE0MDE0MiwieDIiOjAuOTYxNjAyNjcxMTE4NTMwOSwieTIiOjAuNTQ4NjkzNTg2Njk4MzM3MywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Njk5NDk5MTY1Mjc1NDU5LCJ5IjowLjM3NTI5NjkxMjExNDAxNDIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjUwNTAwODM0NzI0NTQwOSwieSI6MC43NjI0NzAzMDg3ODg1OTg2LCJ4MiI6MC43MjIwMzY3Mjc4Nzk3OTk3LCJ5MiI6MC44NTI3MzE1OTE0NDg5MzExLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjczMDM4Mzk3MzI4ODgxNDcsInkiOjAuNzYyNDcwMzA4Nzg4NTk4NiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMS5wbmciLCJjcyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMTEtY3MucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-11-cs.png" alt="Attack protection, HTTPS preferences" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Ochrana proti útoku">Spravovat stav pod útokem s tímto tlačítkem.</Card>
+  <Card title="2. Předvolby HTTPS">Set HTTPS přesměrovává a automaticky URL korekční oddělovače.</Card>
+</CardGroup>
+
+**Bezpečnost** na záložce **Ochrana proti útoku** Spravuje tlačítko Pod upřednostněním útoku. Úroveň zabezpečení panelu při uzavření tímto tlačítkem **střední** má hodnotu.
+
+Pododdíl **Úroveň zabezpečení**, **Ovládání prohlížeče**, **Vždy HTTPS** a **Automatická korekce HTTPS** Volby jsou k dispozici. Je aplikován při každé změně výběru. Zkontrolujte, zda HTTPS preference s vaším stávajícím certifikátem a routingovou instalací.
+
+## Připravte pravidla GuardBan
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-12-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEyLWNzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJQcmFob3bDqSBob2Rub3R5IGRldGVrY2UsIHNlem5hbSBJUCB0cmFuc2FrY8OtIiwibG9jYWxlIjoiY3MiLCJsYXlvdXQiOnsid2lkdGgiOjEyOTgsImhlaWdodCI6OTg4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0Njk5NTM3NzUwMzg1MjA4LCJ5IjowLjI5NjU1ODcwNDQ1MzQ0MTMsIngyIjowLjI2NjU2Mzk0NDUzMDA0NjIsInkyIjowLjMzNTAyMDI0MjkxNDk3OTgsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMjc0MjY4MTA0Nzc2NTc5MzcsInkiOjAuMjk2NTU4NzA0NDUzNDQxMywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ3NzY1NzkzNTI4NTA1MzksInkiOjAuNjg5MjcxMjU1MDYwNzI4NywieDIiOjAuOTUyMjM0MjA2NDcxNDk0NiwieTIiOjAuODU4Mjk5NTk1MTQxNzAwNCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTk5MzgzNjY3MTgwMjc3LCJ5IjowLjY4OTI3MTI1NTA2MDcyODcsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMTIucG5nIiwiY3MiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEyLWNzLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-12-cs.png" alt="Detection thresholds, IP transaction list" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Prahové hodnoty detekce">Nastavit nepožadovaný vstup, formulář, API a rizikový práh společně.</Card>
+  <Card title="2. Seznam obchodů s IP">Why, sledovat čas bodů, aplikované obchodování a finish.</Card>
+</CardGroup>
+
+**GuardBan** Na kartě **Pasivní, návrh** nebo **automatické** Vyberte pracovní formát. Nastavte nepožadovaný vstup, zasílání informací, API a rizikové prahové hodnoty. **Důvěryhodné IP** a **Nikdy nezablokovat** Napište řádky adres do seznamů.
+
+Mapy a seznam změn **Uložit** Odeslat s. Tlačítka Mode také odešle hodnoty tohoto okamžiku spolu s vybraným módem. Monitor IP, body, příčina, aplikovaný proces a čas dokončení ze spodní tabulky; **Odstranit** odstraní příslušnou aplikaci.
+
+### Ruční IP provoz
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-13-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEzLWNzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLEjGFzIGEgcG9waXMsIHBvc3R1cCwga3RlcsO9IHNlIG3DoSBwb3XFvsOtdCIsImxvY2FsZSI6ImNzIiwibGF5b3V0Ijp7IndpZHRoIjoxMDQ4LCJoZWlnaHQiOjMyMywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTAwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC43MzY2NDEyMjEzNzQwNDU2LCJ5IjowLjMwMDMwOTU5NzUyMzIxOTg0LCJ4MiI6MC45NTYxMDY4NzAyMjkwMDc2LCJ5MiI6MC40MzY1MzI1MDc3Mzk5MzgwNywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjU2NDg4NTQ5NjE4MzIxLCJ5IjowLjMwMDMwOTU5NzUyMzIxOTg0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC41MDU3MjUxOTA4Mzk2OTQ3LCJ5IjowLjU1NDE3OTU2NjU2MzQ2NzUsIngyIjowLjk1NjEwNjg3MDIyOTAwNzYsInkyIjowLjY5MDQwMjQ3Njc4MDE4NTcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY1NjQ4ODU0OTYxODMyMSwieSI6MC41NTQxNzk1NjY1NjM0Njc1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEzLnBuZyIsImNzIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMy1jcy5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-13-cs.png" alt="Time and description, Process to be applied" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Čas a popis">Upřesněte, proč je IP zpracovávána a čas.</Card>
+  <Card title="2. Použije se postup">Vybrat jednu z hodinek, ověření, blokování nebo spolehlivé IP volby.</Card>
+</CardGroup>
+
+**Ručně** Stiskněte tlačítko. Vyplňte IP adresu, skóre rizik, popis a čas. **Jen sledovat, spravován výzva, výzva, dočasný blok, trvalý blok** nebo **Důvěryhodné IP** Vybrat to, co je vhodné pro operace **Aplikovat** Odeslat s.
+
+Volby času jsou 5 minut, 15 minut, 1 hodina, 6 hodin, 24 hodin a manuál. Správa záznamu na seznamu odstranit přetrvávající překážky; nespoléhejte na výběr dočasného času.

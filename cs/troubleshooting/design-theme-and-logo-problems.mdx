@@ -1,0 +1,39 @@
+---
+title: "Design, téma a problémy s logem"
+description: "Žádná změna loga Uploaded, 90-100 KB vizuální rozměry limity, Ctrl + F5 cache čištění a nastavení barev tématu."
+icon: "/images/doc-icons/ui-palette.svg"
+---
+
+Pokud se vizuální a stylové úpravy na téma Zonely, může dojít k tomu, když změny nejsou okamžitě odráží kvůli cache prohlížeče a omezení velikosti souboru.
+
+---
+
+## Nejčastěji kladené problémy a řešení
+
+<AccordionGroup>
+  <Accordion title="Logomu younetim panelinden yükledim fakat sitede hala eski logo / 'Zonely' görünüyor">
+    Vstupenky na podporu jsou jedním z nejčastějších témat (* "Nemohu přidat logo nebo napsat Zonely" *).
+
+    * **1. Prohlížeč a CDN Cache (nejčastější důvod):**
+      Moderní prohlížeče a Cloudflare uchovávají logo, favicon a CSS soubory v lokální paměti pro zlepšení rychlosti webových stránek. I když změníte soubor, prohlížeč pokračuje v zobrazení starého loga.
+      * **Roztok:** Z klávesnice **+ F5** (Pro Mac `Cmd + Shift + R`) Kompletně čistá cache prohlížeče stisknutím kláves a obnovením stránky nucené. Můžete také zkontrolovat z jiného prohlížeče nebo skryté karty.
+
+    * **2. Velikost souboru a Formát omezení:**
+      * Váš Logo soubor **90- 100 KB** Pokud velikost je u konce, nebo pokud je to obrovský surový soubor s velmi vysokým rozlišením, může systém zastavit instalaci díky bezpečnosti a optimalizaci rychlosti.
+      * Vaše Logo [TinyPNG](https://tinypng.com/) zkomprimované optimalizovacím nástrojem a transparentním pozadím **Psycolor** nebo **SVG** přeinstalovat ve formátu.
+
+    * **3. Přesná oblast loga:**
+      V tématech Zonely jsou samostatné oblasti loga pro desktop i mobilní vzhled. Ujistěte se, že obě oblasti jsou aktualizovány.
+  </Accordion>
+
+  <Accordion title="Změnila jsem barevné kódy, ale tlačítka nebo menu byly rozbité.">
+    * **Chyba ve formátu HEX:** Říkáme na začátku při zadávání barevného kódu (`#`) Zapamatování znaménka (například `#2563eb` místo zapisování `2563eb`) vede k barvě prohlížeče a rozhraní pro přepnutí na výchozí nebo transparentní barvu.
+    * **Vlastní konflikt CSS:** * Speciální CSS * v řídícím panelu je zdobené rovnátka, které nebyly uzavřeny v kódu přidaném do pole (`}`) nebo jakékoliv CSS pravidla po značce nehtu mohou být neplatné. Ověřte platnost syntaxe při přidání vlastní CSS.
+  </Accordion>
+
+  <Accordion title="Nainstaloval jsem Favicon, ale na záložce prohlížeče jsem se nezměnil.">
+    Favicon soubory jsou nejvíce agresivně cached aktiva prohlížečů.
+
+    * **Roztok:** Váš favoricon `32x32` nebo `64x64` pixelů velikosti `.ico` nebo `.png` Ujistěte se, že je ve formátu. Čistá historie prohlížeče a cache; změna bude zcela sedět do 1-2 hodin v závislosti na prohlížeči.
+  </Accordion>
+</AccordionGroup>

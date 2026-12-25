@@ -1,0 +1,21 @@
+---
+title: "API-schakelaar"
+description: "Toegang tot bestaande API-transacties met sleutel in het managementpaneel."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+Beheerpaneel **API-sleutel** Open de pagina. Activeer de API-status en kopieer uw sleutel.
+
+Voeg de volgende header toe bij het versturen van verzoeken naar bestaande GET en POST adressen:
+
+```http
+X-API-Key: ANAHTARINIZ
+```
+
+Ook kan de partnercontroller `Authorization: Bearer ANAHTARINIZ` gebruikt worden. De adresgegevens en transactieparameters worden weergegeven op de referentiepagina's. Voor belangrijke verzoeken hoeft u geen browsersessie of formulierverificatie te versturen.
+
+De API sleutel verwerkt uw sites management autoriteit. Bewaar uw sleutel op uw server. Update uw links met nieuwe waarde als u vernieuwd.
+
+## Verzoeklimiet
+
+De gemiddelde 2 verzoeken per seconde per sleutel zijn 30 verzoeken in korte termijn dichtheid. `429` in reactie `Retry-After` wacht tot de opgegeven seconden.

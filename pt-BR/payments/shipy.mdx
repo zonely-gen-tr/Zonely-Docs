@@ -1,0 +1,45 @@
+---
+title: "Shipy"
+description: "Adicione a chave da API Shipy ao registro de pagamento."
+icon: "/images/doc-icons/odemeler--shipy.svg"
+---
+
+<img src="/images/doc-icons/odemeler--shipy.svg" alt="Shipy logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Adicione a chave Shipy API ao registro de pagamento.
+
+## Obter informações sobre provedores
+
+Prepare a chave API para integração de pagamento no painel de trabalho dos membros do Shipy.
+
+
+
+## Prepare o registro Zonely
+
+Painel de administração **Loja → Métodos de pagamento** Abra a parte. **Adicionar método de pagamento** Prepare o novo registro com; **Título** Digite o nome para mostrar o usuário para o campo. **Shipy** Selecione.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Shipy Password** | Shipy payment API key; use integration key instead of account login password. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-shipy-pt-BR.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNoaXB5LXB0LUJSLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1zaGlweS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTZW5oYSBkZSBFbnZpbyIsImxvY2FsZSI6InB0LUJSIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6MTAwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMjksIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjcxLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMjksInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktc2hpcHkucG5nIiwicHQtQlIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNoaXB5LXB0LUJSLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-shipy-pt-BR.png" alt="Shipy Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="Senha de envio">Enter Shipy Senha informações na mesma conta do provedor.</Card>
+</CardGroup>
+
+## Conecte o endereço de notificação
+
+Depois de se conectar com **Editar** Reopen com **Chamada de volta URL** Obtenha o endereço completo deste deslize com o botão de cópia na linha.
+
+Coincidir área de notificação Shipy com o valor de Callback URL deste registro.
+
+## Siga o processo
+
+Pagamento **Loja → Pagamentos** Aberto da seção. Compare o número de transação do provedor, o valor e o estado de pagamento com o registro correspondente.
+
+[Suprimento de navio.](https://www.shipy.net/) · [Registros de pagamento e histórico](/pt-BR/guides/payment-gateways) · [Métodos de pagamento](/pt-BR/payments/overview)

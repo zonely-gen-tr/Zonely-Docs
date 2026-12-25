@@ -1,0 +1,42 @@
+---
+title: "फ़ायरवॉल और यातायात"
+description: "अंतर्निहित वेब सुरक्षा को कॉन्फ़िगर करें और वैकल्पिक वेब और गेम गेटवे को कनेक्ट करें।"
+icon: "/images/doc-icons/rehberler--guvenlik-duvari.svg"
+---
+
+अंतर्निहित सुरक्षा जांच अनुरोध जो PHP एप्लिकेशन तक पहुंचता है। रुझानों की समीक्षा के लिए यातायात टैब में एक समय सीमा का चयन करें।
+
+<a className="zn-doc-figure" href="/images/guide-202612/hi/security.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9oaS9zZWN1cml0eS5wbmciLCAib3JpZ2luYWxTcmMiOiAiL2ltYWdlcy9ndWlkZS0yMDI2MTIvaGkvc2VjdXJpdHktc291cmNlLnBuZyIsICJhbHQiOiAi4KSG4KSI4KSq4KWAIOCkuOClgeCksOCkleCljeCkt+CkviDgpJTgpLAg4KSs4KS+4KS54KSw4KWAIOCkq+CkvOCkvuCkr+CksOCkteClieCksiDgpJ/gpYjgpKwiLCAiaHRtbEltYWdlIjogdHJ1ZSwgImxvY2FsZSI6ICJoaSIsICJsYXlvdXQiOiB7IndpZHRoIjogMTIzMCwgImhlaWdodCI6IDE1NywgImltYWdlWCI6IDAsICJpbWFnZVkiOiAwLCAiaW1hZ2VXaWR0aCI6IDEyMzAsICJiYWNrZ3JvdW5kIjogIiMwYjExMWIiLCAidHJhbnNwYXJlbnQiOiBmYWxzZX0sICJzaGFwZXMiOiBbeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuMTEzODQzMzUxNTQ4MjY5NTgsICJ5IjogMC40ODU3MTQyODU3MTQyODU3LCAieDIiOiAwLjIxNTg0Njk5NDUzNTUxOTEyLCAieTIiOiAwLjgyMTQyODU3MTQyODU3MTQsICJjb2xvciI6ICIjNjBhNWZhIiwgIndpZHRoIjogMi41LCAidW5pdCI6IDEsICJmaWxsIjogZmFsc2UsICJ0aGVtZSI6ICJjdXN0b20ifSwgeyJ0eXBlIjogIm51bWJlciIsICJ4IjogMC4wMTU0ODI2OTU4MTA1NjQ2NjMsICJ5IjogMC42NTcxNDI4NTcxNDI4NTcxLCAiY29sb3IiOiAiIzYwYTVmYSIsICJ0ZXh0IjogIjEiLCAid2lkdGgiOiAyLCAidW5pdCI6IDF9LCB7InR5cGUiOiAicmVjdCIsICJ4IjogMC4zNzcwNDkxODAzMjc4Njg4LCAieSI6IDAuNDg1NzE0Mjg1NzE0Mjg1NywgIngyIjogMC40ODYzMzg3OTc4MTQyMDc2NCwgInkyIjogMC44MjE0Mjg1NzE0Mjg1NzE0LCAiY29sb3IiOiAiI2IxOTZmZiIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuNTAzNjQyOTg3MjQ5NTQ0NiwgInkiOiAwLjY1NzE0Mjg1NzE0Mjg1NzEsICJjb2xvciI6ICIjYjE5NmZmIiwgInRleHQiOiAiMiIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX1dfQ== */}
+<img src="/images/guide-202612/hi/security.png" alt="आईपी सुरक्षा और बाहरी फ़ायरवॉल टैब" />
+{/* ze:END */}
+</a>
+
+1. IP सुरक्षा में असफल लॉगिन, गलत सत्यापन कोड और नियम उल्लंघन के लिए समीक्षा थ्रेसहोल्ड। अवलोकन अवधि और ब्लॉक अवधि को अलग से सेट करें।
+2. अपने स्वयं के प्रॉक्सी के माध्यम से यातायात मार्ग करने के लिए बाहरी सुरक्षा टैब का उपयोग करें। अंतर्निहित नियम एक अलग पैकेज के बिना काम करते हैं।
+
+## बाह्य वेब और खेल संरक्षण
+
+**WAF** · [Windows](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Windows.zip) · [Linux](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Linux.zip) · [SHA256](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest)
+
+[सेवा स्थापना गाइड पढ़ें](/hi/guides/service-installation)
+
+जांचें कि मूल वेब सर्वर स्थापना से पहले HTTPS पर काम करता है। कॉन्फ़िगरेशन में अपना सार्वजनिक IPv4 पता सेट करें। गेम गेटवे के लिए, गेम सर्वर एड्रेस और पोर्ट को भी निर्दिष्ट करें।
+
+`setup.json → site` · `origin` · `game_origin` · `game_port`
+
+<a className="zn-doc-figure" href="/images/guide-202612/hi/edge.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9oaS9lZGdlLnBuZyIsICJvcmlnaW5hbFNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9oaS9lZGdlLXNvdXJjZS5wbmciLCAiYWx0IjogIuCkrOCkvuCkueCksOClgCDgpKvgpLzgpL7gpK/gpLDgpLXgpYngpLIg4KSV4KSo4KWH4KSV4KWN4KS24KSoIiwgImh0bWxJbWFnZSI6IHRydWUsICJsb2NhbGUiOiAiaGkiLCAibGF5b3V0IjogeyJ3aWR0aCI6IDY5MiwgImhlaWdodCI6IDQ3MywgImltYWdlWCI6IDAsICJpbWFnZVkiOiAwLCAiaW1hZ2VXaWR0aCI6IDY5MiwgImJhY2tncm91bmQiOiAiIzBiMTExYiIsICJ0cmFuc3BhcmVudCI6IGZhbHNlfSwgInNoYXBlcyI6IFt7InR5cGUiOiAicmVjdCIsICJ4IjogMC4wNzQ0MzM2NTY5NTc5Mjg4LCAieSI6IDAuNDc2MzAzMzE3NTM1NTQ1LCAieDIiOiAwLjkyNTU2NjM0MzA0MjA3MTIsICJ5MiI6IDAuNTkwMDQ3MzkzMzY0OTI5LCAiY29sb3IiOiAiIzYwYTVmYSIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuMDQzNjg5MzIwMzg4MzQ5NTE2LCAieSI6IDAuNTMzMTc1MzU1NDUwMjM3LCAiY29sb3IiOiAiIzYwYTVmYSIsICJ0ZXh0IjogIjEiLCAid2lkdGgiOiAyLCAidW5pdCI6IDF9LCB7InR5cGUiOiAicmVjdCIsICJ4IjogMC4wNzQ0MzM2NTY5NTc5Mjg4LCAieSI6IDAuNjY1ODc2Nzc3MjUxMTg0OSwgIngyIjogMC45MjU1NjYzNDMwNDIwNzEyLCAieTIiOiAwLjc3OTYyMDg1MzA4MDU2ODcsICJjb2xvciI6ICIjYjE5NmZmIiwgIndpZHRoIjogMi41LCAidW5pdCI6IDEsICJmaWxsIjogZmFsc2UsICJ0aGVtZSI6ICJjdXN0b20ifSwgeyJ0eXBlIjogIm51bWJlciIsICJ4IjogMC4wNDM2ODkzMjAzODgzNDk1MTYsICJ5IjogMC43MjI3NDg4MTUxNjU4NzY3LCAiY29sb3IiOiAiI2IxOTZmZiIsICJ0ZXh0IjogIjIiLCAid2lkdGgiOiAyLCAidW5pdCI6IDF9LCB7InR5cGUiOiAicmVjdCIsICJ4IjogMC42NDcyNDkxOTA5Mzg1MTEzLCAieSI6IDAuODE3NTM1NTQ1MDIzNjk2NiwgIngyIjogMC44MjM2MjQ1OTU0NjkyNTU3LCAieTIiOiAwLjkxOTQzMTI3OTYyMDg1MywgImNvbG9yIjogIiM1OGRiYzEiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjYxNjUwNDg1NDM2ODkzMiwgInkiOiAwLjg2OTY2ODI0NjQ0NTQ5NzcsICJjb2xvciI6ICIjNThkYmMxIiwgInRleHQiOiAiMyIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX1dfQ== */}
+<img src="/images/guide-202612/hi/edge.png" alt="बाहरी फ़ायरवॉल कनेक्शन" />
+{/* ze:END */}
+</a>
+
+1. प्रबंधन पता दर्ज करें। यह मूल सर्वर पते से अलग है।
+2. सेटअप के दौरान उत्पन्न प्रबंधन कुंजी दर्ज करें।
+3. कनेक्शन का परीक्षण करें और सफल परिणाम बचाएं DNS बदलने के बाद, साइट को लोड करें और ट्रैफिक लॉग की जांच करें।
+
+   `panel.json → waf` · `waf_key`
+
+यदि आप गेम गेटवे को सक्षम करते हैं, तो एक टेस्ट प्लेयर के साथ शुरू करें। खिलाड़ी पते को अग्रेषित करने के लिए शामिल निर्देशों का पालन करें।
+
+`real-ip/SETUP.txt`

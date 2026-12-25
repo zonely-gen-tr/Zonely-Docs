@@ -1,0 +1,36 @@
+---
+title: "इन्वेंटरी व्यूअर"
+description: "उपयोगकर्ता प्रोफ़ाइल पर सर्वर का चयन करें; सूची, स्वास्थ्य, भूख और अनुभव की जानकारी की समीक्षा करें।"
+icon: "/images/doc-icons/rehberler--eklentiler--envanter-goruntuleyici.svg"
+---
+
+**एडन** ऑन स्क्रीन **इन्वेंटरी व्यूअर** रिकॉर्ड को सक्रिय करता है। ओपन प्रोफाइल में सभी को प्रदान की जाने वाली गेम सूची और स्टेटस की जानकारी प्रदर्शित की जाती है।
+
+## ZonelyCore कनेक्शन तैयार करें
+
+यह सुविधा **ZonelyCore के साथ संगत**. आप सूची दिखाने और साइट कनेक्शन और सूची सुविधा तैयार करना चाहते हैं Minecraft सर्वर के लिए प्लगइन को सूखा। उपयोगकर्ता को साइट खाते के साथ गेम खाते से मेल खाता है। [ZonelyCore इंस्टॉलेशन गाइड →](/hi/integrations/zonelycore)
+
+यदि उपयोगकर्ता प्रोफ़ाइल में एकाधिक कनेक्टेड सर्वर हैं **सर्वर** आप सूची से इच्छित सर्वर चुन सकते हैं। इन्वेंटरी और स्टेटस जानकारी आपके द्वारा चुने गए सर्वर के अनुसार दिखाई जाती है।
+
+## सर्वर चुनें
+
+<a className="zn-doc-figure" href="/images/panel/addon-guides-20261027/eklentiler--envanter-goruntuleyici-01-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2FkZG9uLWd1aWRlcy0yMDI2MTAyNy9la2xlbnRpbGVyLS1lbnZhbnRlci1nb3J1bnR1bGV5aWNpLTAxLWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9hZGRvbi1ndWlkZXMtMjAyNjEwMjcvZWtsZW50aWxlci0tZW52YW50ZXItZ29ydW50dWxleWljaS0wMS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLgpLjgpLDgpY3gpLXgpLAg4KSa4KSv4KSoLCDgpLjgpYLgpJrgpYAiLCJsb2NhbGUiOiJoaSIsImxheW91dCI6eyJ3aWR0aCI6MTMyMCwiaGVpZ2h0Ijo4MjYsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyNzIsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuNDc4MDMwMzAzMDMwMzAzLCJ5IjowLjM5MzQ2MjQ2OTczMzY1NjIsIngyIjowLjU2NjY2NjY2NjY2NjY2NjcsInkyIjowLjQ0OTE1MjU0MjM3Mjg4MTQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNTc0MjQyNDI0MjQyNDI0MiwieSI6MC4zOTM0NjI0Njk3MzM2NTYyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzQwOTA5MDkwOTA5MDkwOSwieSI6MC40Njg1MjMwMDI0MjEzMDc1LCJ4MiI6MC45NjU5MDkwOTA5MDkwOTA5LCJ5MiI6MC43NTQyMzcyODgxMzU1OTMyLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MzQ4NDg0ODQ4NDg0ODUsInkiOjAuNDY4NTIzMDAyNDIxMzA3NSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9hZGRvbi1ndWlkZXMtMjAyNjEwMjcvZWtsZW50aWxlci0tZW52YW50ZXItZ29ydW50dWxleWljaS0wMS5wbmciLCJoaSI6Ii9pbWFnZXMvcGFuZWwvYWRkb24tZ3VpZGVzLTIwMjYxMDI3L2VrbGVudGlsZXItLWVudmFudGVyLWdvcnVudHVsZXlpY2ktMDEtaGkucG5nIn19 */}
+<img src="/images/panel/addon-guides-20261027/eklentiler--envanter-goruntuleyici-01-hi.png" alt="Server selection, Inventory" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. सर्वर चयन">आप कौन से सर्वर को देख सकते हैं।</Card>
+  <Card title="2. इन्वेंटरी">Items और खेल की स्थिति इस क्षेत्र में दिखाई गई है।</Card>
+</CardGroup>
+
+प्रासंगिक उपयोगकर्ता की प्रोफ़ाइल खोलें। **सर्वर** उस स्रोत का चयन करें जिसे आप सूची से समीक्षा करेंगे। सूची में मुख्य स्लॉट उत्पाद और कवच क्षेत्रों में उपलब्ध हैं। आइटम को शीर्ष पर रखकर प्रदान किए गए विवरण पढ़ें; मात्रा की मात्रा स्लॉट में मात्रा को इंगित करती है।
+
+प्रोफ़ाइल **स्वास्थ्य, भूख**अनुभव स्तर और प्रगति चयनित सर्वर के रिकॉर्ड से संबंधित है। सर्वर चयन को बदलने के लिए नए संसाधनों के साथ इस जानकारी का आकलन करें।
+
+## डेटा स्रोत की जाँच करें
+
+वह कनेक्शन जो सर्वर के सूची डेटा प्रदान करता है, तैयार होना चाहिए। विभिन्न स्थितियां हैं जहां सूची डेटा खाली स्लॉट के साथ प्राप्त नहीं किया जा सकता है; जब पंजीकरण नहीं मिला तो दिखाया गया विवरण पढ़ें।
+
+इस प्रदर्शन की सूची प्रदर्शित करता है। वस्तुओं को ले जाने या उन्हें दूसरे खाते में भेजने की कोई प्रक्रिया नहीं है। कनेक्शन तैयारी के लिए [सर्वर](/hi/guides/servers) गाइड देखें।

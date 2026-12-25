@@ -1,0 +1,207 @@
+---
+title: "Tebex Store"
+description: "Предварительная установка магазина Tebex: открытие проекта, выбор офлайн-платформы, API-переключатели, создание веб-хука и пакетов."
+sidebarTitle: "Tebex Store"
+icon: "/images/doc-icons/odemeler--tebex-store.png"
+---
+
+<img src="/images/doc-icons/odemeler--tebex-store.png" alt="Tebex Store logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+На этой странице объясняются шаги, необходимые для продажи кредита через Tebex Store простым способом. Плагин Tebex Store подключает продукт и балансирует продажи непосредственно к инфраструктуре Tebex, заменяя локальный экран загрузки кредита на вашем сайте.
+
+<Note>
+**Важно:** При активации модуля Tebex Store классические кредитные пакеты на панели управления остаются отключенными и заменяют Tebex Store. Кредитные продукты теперь управляются из пакетов на стороне Tebex, а не из локальных пакетов.
+</Note>
+
+## Как рассчитать кредит?
+
+Наша система кредитной суммы **Количество пакетов** принимает:
+
+* **100 кредитов** Package = **100 Кредит**
+* **250 кредитов**, **500 кредитов** Сумма кредита в названиях пакетов должна быть четко указана.
+* Если нет номера названной упаковки, в качестве резервной можно использовать цену продажи товара.Наиболее гарантированный способ - написать четкий номер на названии упаковки.
+
+---
+
+## 1. Активировать модуль Tebex Store в Zonely
+
+Из панели управления:
+**Settings → Addons → Puzzle Store**
+
+Активируйте модуль Tebex Store и переключитесь на экран настроек.
+
+---
+
+## 2.Создание проектов на Tebex.io
+
+1. [Групповой движок Tebex Creator](https://creator.tebex.io)Login to 'и вход в систему **Создать проект** Start (Новый проект)
+2. **Название проекта** Введите имя сервера в поле.
+3. валюта по умолчанию **Валюта** из домена (например, выберите USD).
+4. **Ваш проект** От **Играю на игровом сервере** Проверьте опцию.
+5. 5.Продолжить, подтвердив договор пользователя.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-01-create-project-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAxLWNyZWF0ZS1wcm9qZWN0LXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMS1jcmVhdGUtcHJvamVjdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQndCw0LfQstCw0L3QuNC1INC/0YDQvtC10LrRgtCwLCDQstCw0LvRjtGC0LAsINCy0LDRiCDQv9GA0L7QtdC60YIgKNGPINGD0L/RgNCw0LLQu9GP0Y4g0LjQs9GA0L7QstGL0Lwg0YHQtdGA0LLQtdGA0L7QvCkiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6ODY4LCJoZWlnaHQiOjg2MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6ODIwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjEyNDQyMzk2MzEzMzY0MDU2LCJ5IjowLjI4NzM2OTY0MDc4Nzk0OSwieDIiOjAuODc1NTc2MDM2ODY2MzU5NCwieTIiOjAuMzM2MDM3MDc5OTUzNjUwMDYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuODg3MDk2Nzc0MTkzNTQ4NCwieSI6MC4yODczNjk2NDA3ODc5NDksInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjEyNDQyMzk2MzEzMzY0MDU2LCJ5IjowLjQ1MTkxMTkzNTExMDA4MTEsIngyIjowLjg3NTU3NjAzNjg2NjM1OTQsInkyIjowLjUwMjg5Njg3MTM3ODkxMDgsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuODg3MDk2Nzc0MTkzNTQ4NCwieSI6MC40NTE5MTE5MzUxMTAwODExLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4xMjU1NzYwMzY4NjYzNTk0NiwieSI6MC41OTMyNzkyNTg0MDA5MjcsIngyIjowLjQzMDg3NTU3NjAzNjg2NjQsInkyIjowLjY2NzQzOTE2NTcwMTA0MjksImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNDQyMzk2MzEzMzY0MDU1MywieSI6MC41OTMyNzkyNTg0MDA5MjcsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDEtY3JlYXRlLXByb2plY3QucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAxLWNyZWF0ZS1wcm9qZWN0LXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/tebex-store-20261028/tebex-01-create-project-ru.png" alt="Project Name, Currency, Your Project (I operate a game server)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={3}>
+  <Card title="1.Название проекта">Type Имя сервера.</Card>
+  <Card title="2.Валюта.">S Выберите репортера и валюту продаж.</Card>
+  <Card title="3.Ваш проект">Check «Я управляю игровым сервером» опция.</Card>
+</CardGroup>
+
+---
+
+## 3.Выбор игр и платформ (опционально: оффлайн-режим)
+
+Из списка игр **Minecraft**Select'.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-02-server-selection-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAyLXNlcnZlci1zZWxlY3Rpb24tcnUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAyLXNlcnZlci1zZWxlY3Rpb24tc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTWluZWNyYWZ0INCS0YvQsdC+0YAiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6ODMzLCJoZWlnaHQiOjg0MCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6Nzg1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjI2MTcwNDY4MTg3Mjc0OTEsInkiOjAuMTg4MDk1MjM4MDk1MjM4MSwieDIiOjAuNDMyMTcyODY5MTQ3NjU5MDcsInkyIjowLjM3MTQyODU3MTQyODU3MTQ0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjQ0NDE3NzY3MTA2ODQyNzM3LCJ5IjowLjE4ODA5NTIzODA5NTIzODEsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDItc2VydmVyLXNlbGVjdGlvbi5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDItc2VydmVyLXNlbGVjdGlvbi1ydS5wbmcifX0= */}
+<img src="/images/panel/tebex-store-20261028/tebex-02-server-selection-ru.png" alt="Minecraft Selection" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1.Выбор Minecraft">Click on Minecraft box from the game server list.</Card>
+</CardGroup>
+
+### Выбор платформы: Minecraft Offline
+
+<Warning>
+**Критический шаг:** Обязательно на экране серверной платформы **Minecraft** необходимо выбрать!
+Если выбран стандарт «Minecraft: Java Edition», имя пользователя Tebex пытается проверить имя пользователя через оригинальную копию, купленную в Mojang/Microsoft.Если у ваших игроков нет обязательств по премиум-аккаунту или они регистрируются на сайте с другим именем в игре, Tebex не будет проверять имя пользователя и оплата не будет выполнена.
+**Minecraft** При выборе оригинальная проверка копий удаляется; все типы имен пользователей и кроссплатформенных записей (Bedrock / Gayser) считаются плавными.
+</Warning>
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-03-minecraft-offline-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAzLW1pbmVjcmFmdC1vZmZsaW5lLXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMy1taW5lY3JhZnQtb2ZmbGluZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNaW5lY3JhZnQgT2ZmbGluZSBQbGF0Zm9ybSwg0L/RgNC+0LTQvtC70LbQtdC90LjQtSDQutC90L7Qv9C60LgiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6OTAzLCJoZWlnaHQiOjcwNCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6ODU1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjQ5MTY5NDM1MjE1OTQ2ODQ0LCJ5IjowLjQzMTgxODE4MTgxODE4MTgsIngyIjowLjY2NjY2NjY2NjY2NjY2NjYsInkyIjowLjY3NjEzNjM2MzYzNjM2MzYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNjc3NzQwODYzNzg3Mzc1NCwieSI6MC40MzE4MTgxODE4MTgxODE4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC44MTA2MzEyMjkyMzU4ODA0LCJ5IjowLjg1OTM3NSwieDIiOjAuOTEyNTEzODQyNzQ2NDAwOSwieTIiOjAuOTA2MjUsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTIzNTg4MDM5ODY3MTA5NywieSI6MC44NTkzNzUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDMtbWluZWNyYWZ0LW9mZmxpbmUucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAzLW1pbmVjcmFmdC1vZmZsaW5lLXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/tebex-store-20261028/tebex-03-minecraft-offline-ru.png" alt="Minecraft Offline Platform, Continue Button" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Оффлайн-платформа Minecraft">Check Minecraft Опция Offline из списка платформ.</Card>
+  <Card title="2.Продолжить кнопку">Кнопка Click Продолжайте, чтобы подтвердить выбор и перейти к следующему шагу.</Card>
+</CardGroup>
+
+---
+
+## 4. Открытый токен, секретный ключ и Webhook URL
+
+Панель создателя Tebex из левого меню **Интеграция** Откройте вкладку.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-04-integrations-menu-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA0LWludGVncmF0aW9ucy1tZW51LXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNC1pbnRlZ3JhdGlvbnMtbWVudS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBUEkg0JrQu9GO0YfQuCDQnNC10L3Rjiwg0JzQtdC90Y4gV2ViaG9va3MiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6MzQ0LCJoZWlnaHQiOjM1NywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6Mjk2LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjExMDQ2NTExNjI3OTA2OTc3LCJ5IjowLjQ3NjE5MDQ3NjE5MDQ3NjE2LCJ4MiI6MC44ODk1MzQ4ODM3MjA5MzAzLCJ5MiI6MC41NzcwMzA4MTIzMjQ5Mjk5LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkxODYwNDY1MTE2Mjc5MDcsInkiOjAuNDc2MTkwNDc2MTkwNDc2MTYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjExMDQ2NTExNjI3OTA2OTc3LCJ5IjowLjU5NjYzODY1NTQ2MjE4NDksIngyIjowLjg4OTUzNDg4MzcyMDkzMDMsInkyIjowLjY5NzQ3ODk5MTU5NjYzODYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTE4NjA0NjUxMTYyNzkwNywieSI6MC41OTY2Mzg2NTU0NjIxODQ5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA0LWludGVncmF0aW9ucy1tZW51LnBuZyIsInJ1IjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNC1pbnRlZ3JhdGlvbnMtbWVudS1ydS5wbmcifX0= */}
+<img src="/images/panel/tebex-store-20261028/tebex-04-integrations-menu-ru.png" alt="API Keys Menu, Webhooks Menu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. API меню ключей">O Откройте коммутаторы API секция.</Card>
+  <Card title="2.Меню Webhooks">Управление точками уведомления о заказе</Card>
+</CardGroup>
+
+### Копирование ключей API
+
+1. **Интеграция ключей API** Введите раздел.
+2. **Публичный токен** скопировать значение и скопировать значение в Zonely панели управления **Публичный токен** Вставить его в поле.
+3. 3.Если в поле Private Key отсутствует ключ **Компания** Генерировать новую клавишу нажатием кнопки и в поле Zonely **Секретный ключ TEBEX** Вставить ее.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-05-api-keys-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA1LWFwaS1rZXlzLXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNS1hcGkta2V5cy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQn9GA0L7QuNC30LLQvtC00YHRgtCy0L4g0YfQsNGB0YLQvdGL0YUg0LrQu9GO0YfQtdC5IChHZW5lcmF0ZSksINGB0YLQvtC40LzQvtGB0YLRjCDQv9GD0LHQu9C40YfQvdGL0YUg0YLQvtC60LXQvdC+0LIiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6MTA3MiwiaGVpZ2h0Ijo0ODUsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwMjQsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuODMzOTU1MjIzODgwNTk3MSwieSI6MC40MzcxMTM0MDIwNjE4NTU2NywieDIiOjAuODk3Mzg4MDU5NzAxNDkyNSwieTIiOjAuNDk0ODQ1MzYwODI0NzQyMywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MDY3MTY0MTc5MTA0NDc4LCJ5IjowLjQzNzExMzQwMjA2MTg1NTY3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC42MDU0MTA0NDc3NjExOTQsInkiOjAuNjQzMjk4OTY5MDcyMTY1LCJ4MiI6MC45NDEyMzEzNDMyODM1ODIsInkyIjowLjcyMTY0OTQ4NDUzNjA4MjUsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTUwNTU5NzAxNDkyNTM3MywieSI6MC42NDMyOTg5NjkwNzIxNjUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDUtYXBpLWtleXMucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA1LWFwaS1rZXlzLXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/tebex-store-20261028/tebex-05-api-keys-ru.png" alt="Private Key Production (Generate), Public Token Value" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Производство с использованием частных ключей (генерировать)">Generate новый ключ, нажав кнопку Generate и введите Zonely TEBEX Секретный ключ поле.</Card>
+  <Card title="2.Ценность публичных токенов">Copy значение публичного токена и вставить его в Zonely публичное поле токенов.</Card>
+</CardGroup>
+
+### Web-cook URL определение
+
+1. 1.В панели середины **Интеграции → Webhooks → Endpoints → Добавить Endpoint** Нажмите на кнопку.
+2. 2.Выберите все события.
+3. **Конечная точка URL** Введите следующий адрес уведомления в разделе:
+
+```
+https://siteniz.com/process/tebex_store
+```
+
+4. Регистрация. Введите раздел веб-хук, чтобы проверить правильность интеграции.
+
+> [!WARNING]
+> **Важно:** Webhook не имеет уведомления о заказе без проверки. Tebex подтверждает ответ вашего сайта, отправив сначала тестовый вебхук.
+
+---
+
+## 5 Создайте кредитный пакет
+
+1. 1.В панели середины **Пакеты** Введите раздел.
+2. **Добавить новый пакет** Нажмите на опцию.
+3. Наименование упаковки с указанием суммы кредита:
+   * `100 Kredi`
+   * `250 Kredi`
+   * `500 Kredi`
+4. Заполните цену, описание, категорию и визуальную информацию.
+5. **Создать** Сохранить.
+
+> [!TIP]
+> Вы должны написать сумму кредита в четком номере на имя пакета (`100 Kredi`, как и). Система автоматически считывает этот номер и добавляет его в кредит учетной записи пользователя.
+
+---
+
+## 6 Если вы получили ошибку доставки
+
+Иногда при создании пакета **Домой** может выдать предупреждение. Это предупреждение показывает, что веб-хук URL наверху пока не проверен.
+
+Если вы получили такое предупреждение:
+1. Первые шаги **API Ключи** и **Web-cook**.
+2. 2.Сохранить пакет снова после успешной проверки Webhook.
+3. 3.Для пакетов загрузки кредитов вам не нужно добавлять скрипт внутри игры (доставляемый) на стороне Tebex; система автоматически загружает кредит через веб-хуки.
+
+---
+
+## 7.Переход в прямом эфире (Live) и этапы утверждения Tebex
+
+После того, как вы создали свой проект, в верхней части панели управления находится оповещение о включении:
+
+![Tebex Onboarding Notice](/images/panel/tebex-store-20261028/tebex-06-onboarding-banner-ru.png)
+
+> **Продолжайте погрузку:** *Вы можете использовать только способы оплаты, поскольку ваш проект настроен и одобрен нашей командой по контенту и безопасности.*
+> Активны только методы тестирования, пока ваш магазин не будет проверен и одобрен командой Tebex Content and Safety. Для получения реальных платежей игрока (для перехода в режим live) необходимо выполнить шаги **Прежде чем жить**.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-07-before-you-can-go-live-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA3LWJlZm9yZS15b3UtY2FuLWdvLWxpdmUtcnUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA3LWJlZm9yZS15b3UtY2FuLWdvLWxpdmUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi0J3QsNGB0YLRgNC+0LnQutCwINC00L7RgdGC0LDQstC60Lgg0L/RgNC+0LTRg9C60YLQsCAoV2ViaG9vayAtIENvbXBsZXRlZCksINCh0L7Qt9C00LDQvdC40LUg0L/QsNC60LXRgtCwIChDcmVkaSBQYWNrYWdlIC0gQ29tcGxldGVkKSwg0J/QvtC00YLQstC10YDQttC00LXQvdC40LUg0LrQvtC90YLQsNC60YLQsCDRgSDRgdC70YPQttCx0L7QuSDQv9C+0LTQtNC10YDQttC60Lgg0LrQu9C40LXQvdGC0L7QsiAoU3VwcG9ydCBFbWFpbCksINCa0L7RiNC10LvQtdC6INGB0YHRi9C70L7QuiAoV2FsbGV0IC8g0KDQtdCz0LjRgdGC0YDQsNGG0LjQvtC90L3Ri9C5INGB0YfQtdGCKSwg0KHQvtC30LTQsNC90LjQtSDQstC40YLRgNC40L3RiyDQvNCw0LPQsNC30LjQvdCwIChNb3VudCBTaG93Y2FzZSkiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6MTA3MiwiaGVpZ2h0Ijo0OTcsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwMjQsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM5MTc5MTA0NDc3NjExOTQsInkiOjAuMTkzMTU4OTUzNzIyMzM0LCJ4MiI6MC4yNTQ2NjQxNzkxMDQ0Nzc2NCwieTIiOjAuNTQxMjQ3NDg0OTA5NDU2NywiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNjM5OTI1MzczMTM0MzI4NiwieSI6MC4xOTMxNTg5NTM3MjIzMzQsInRleHQiOiIxIiwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjI3MzMyMDg5NTUyMjM4ODEsInkiOjAuMTkzMTU4OTUzNzIyMzM0LCJ4MiI6MC40ODk3Mzg4MDU5NzAxNDkyNCwieTIiOjAuNTQxMjQ3NDg0OTA5NDU2NywiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC40OTkwNjcxNjQxNzkxMDQ0NiwieSI6MC4xOTMxNTg5NTM3MjIzMzQsInRleHQiOiIyIiwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjUwODM5NTUyMjM4ODA1OTcsInkiOjAuMTkzMTU4OTUzNzIyMzM0LCJ4MiI6MC43MjQ4MTM0MzI4MzU4MjA5LCJ5MiI6MC41NDEyNDc0ODQ5MDk0NTY3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjczNDE0MTc5MTA0NDc3NjIsInkiOjAuMTkzMTU4OTUzNzIyMzM0LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC43NDM0NzAxNDkyNTM3MzEzLCJ5IjowLjE5MzE1ODk1MzcyMjMzNCwieDIiOjAuOTU5ODg4MDU5NzAxNDkyNSwieTIiOjAuNTQxMjQ3NDg0OTA5NDU2NywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjkyMTY0MTc5MTA0NDc4LCJ5IjowLjE5MzE1ODk1MzcyMjMzNCwidGV4dCI6IjQiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM5MTc5MTA0NDc3NjExOTQsInkiOjAuNTgxNDg4OTMzNjAxNjA5NywieDIiOjAuMjU0NjY0MTc5MTA0NDc3NjQsInkyIjowLjg5NzM4NDMwNTgzNTAxLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI2Mzk5MjUzNzMxMzQzMjg2LCJ5IjowLjU4MTQ4ODkzMzYwMTYwOTcsInRleHQiOiI1IiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDctYmVmb3JlLXlvdS1jYW4tZ28tbGl2ZS5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDctYmVmb3JlLXlvdS1jYW4tZ28tbGl2ZS1ydS5wbmcifX0= */}
+<img src="/images/panel/tebex-store-20261028/tebex-07-before-you-can-go-live-ru.png" alt="Configure product delivery (Webhook - Completed), Create a package (Credi Package - Completed), Confirm customer support contact (Support Email), Link Wallet (Wallet/Registration Account), Create your storefront (Mount Showcase)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Конфигурация доставки (полная)">
+    **Уже сделано:** 4. шаг за шагом `https://siteniz.com/process/tebex_store` Добавлено соединение с веб-хук и завершена настройка доставки.
+  </Card>
+  <Card title="2.Создать пакет (полный)">
+    **Уже сделано:** 5. созданные пакеты кредитных карт, совместимые с вашим сайтом на шаге (`100 Kredi` и т.д.).
+  </Card>
+  <Card title="3. Контактная поддержка (Контент)">
+    **Перейти к Checkout Settings** Нажмите на ссылку и проверьте свой официальный адрес электронной почты поддержки, к которому могут получить доступ ваши игроки.
+  </Card>
+  <Card title="4. Ссылочный кошелек (предупреждение)">
+    **Link кошелек** Подключите свой банк или платежный кошелек, чтобы перевести доход от продаж, нажав кнопку.
+  </Card>
+  <Card title="5.Создать Storefront (посредством)">
+    **Перейти в Storefront** Запустите или сохраните дисплей вашего магазина.
+  </Card>
+</CardGroup>
+
+<Note>
+**Процесс утверждения:** Когда вы завершите этапы поддержки электронной почты, кошелька и отображения, ваш проект будет получен в очереди подтверждения команды Tebex Content and Safety. При одобрении обзора, оповещение о режиме тестирования в верхней части удаляется, и магазин Tebex начинает работать как в прямом эфире (в прямом эфире) непосредственно с фактическими платежами.
+</Note>
+
+Теперь вы можете сделать кредитную продажу в магазине Tebex и убедиться, что заказы выполняются автоматически.
+
+[Проверка](/ru/payments/tebex-checkout) · [Методы оплаты Обзор](/ru/payments/overview) · [Заказы](/ru/guides/orders)

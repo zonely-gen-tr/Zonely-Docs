@@ -1,0 +1,78 @@
+---
+title: "ZonelyCore"
+description: "Csatlakoztassa Minecraft számla, tárolja és bűnügyi modulok az oldalon."
+icon: "/images/doc-icons/baglantilar--zonelycore.svg"
+---
+
+A ZonelyCore lehetővé teszi Minecraft a fiók, a tároló és a bűnügyi modulok használatára szolgáló szerver, Zonely. Megnyitja a modulokat a konfigurációs fájlban, amire szüksége van.
+
+## Telepítsd a plugint és a függőséget
+
+[ZonelyCore a telepítési útmutatóból](https://github.com/zonely-gen-tr/ZonelyCore/blob/main/docs/KURULUM.md) Szerezd meg a megfelelő csomagot a szerveren. Szükség van a **Hírek** és **PlaceholderAPI** telepítésre a verziók. JAR fájlok **plugs/** Készíts beállított fájlokat a mappába.
+
+## Csatlakozás az oldal adatbázisához
+
+Zonely panel **Beállítások → Adatbázis** nyissa meg a részt. Szerezze meg a címet, portot, nevet és hozzáférési információt a saját adatbázis. **plug-ins/ZonelyCore/config.yml** elérhető a fájl **database** Szerkesztése a részt.
+
+<div className="zn-developer-code">
+
+```yaml title="plugins / ZonelyCore / config.yml - adatbázis"
+database:
+  type: "MySQL"
+  require-mysql: true
+  fail-open: false
+  mysql:
+    hikari: true
+    mariadb: false
+    host: "DATABASE_HOST"
+    port: "3306"
+    name: "DATABASE_NAME"
+    username: "DATABASE_USER"
+    password: "DATABASE_PASSWORD"
+```
+
+</div>
+
+**host**, **name**, **username** és **password** A mezőket a saját kapcsolatával töltse ki. Válassza ki MySQL vagy MariaDB A preferenciát az Ön által használt adatbázis szerint kell meghajtania.
+
+<a id="ceza-sistemi"></a>
+
+## Készítsd elő a büntető modult
+
+<div className="zn-developer-code">
+
+```yaml title="Plugins / ZonelyCore / config.yml - büntetések"
+punishments:
+  enabled: true
+  allow:
+    ban: true
+    mute: true
+    warning: true
+  history:
+    page-size: 10
+  default-reason: "Nincs megadva indok"
+```
+
+</div>
+
+Panel **Hozzáadás → Feltöltött → Büntetőbírságbeállítás → Szerkesztés** A **Rendszer** Válassza ki a szolgáltató. Pályázat, susturma és figyelmeztető naplók [Szankciók](/hu/guides/blocked-users) Kövesse a szakaszt.
+
+## Connect store szerver
+
+Irányító testület **Tárolás → Szolgáltatások** Megnyitja a részt. Új kiszolgáló hozzáadása vagy a megfelelő rekord szerkesztése. **ZonelyCore** Válassza ki a linket. A jelképes értéke a kiszolgáló a bolt beállítás a plugin **Web- token** a tármodul egyéb lehetőségei [Üzletvezető](https://github.com/zonely-gen-tr/ZonelyCore/blob/main/docs/MAGAZA.md) A teljes.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-core-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1jb3JlLWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tY29yZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBIGtpc3pvbGfDoWzDsyBJUCBjw61tZSwgUG9ydCwgVG9rZW4iLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6NzczLCJoZWlnaHQiOjUxMiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC42MDc0MjE4NzUsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC42ODk0NTMxMjUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC42MDc0MjE4NzUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC43MTI4OTA2MjUsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC43OTQ5MjE4NzUsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC43MTI4OTA2MjUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC44MTgzNTkzNzUsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC45NDQ2NzE2MzA4NTkzNzUsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC44MTgzNTkzNzUsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLWNvcmUucG5nIiwiaHUiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1jb3JlLWh1LnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-core-hu.png" alt="Server IP Address, Add-on Port, Token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. A kiszolgáló IP címe">Ener a szerver konfigurációjában az ellentéte.</Card>
+  <Card title="2. Port-i kiegészítés">Ener a szerver konfigurációjában az ellentéte.</Card>
+  <Card title="3. Token">Ener a szerver konfigurációjában az ellentéte.</Card>
+</CardGroup>
+
+Válassza ki ezt a regisztrációt, mint a termék szállítási célját. A szerver újraindítása után, vizsgálja át a SQL link és a start rekordok a modul használni fogja.
+
+[Bűnügyi szolgáltatók](/hu/guides/addons/penalty-configuration) · [Szerver](/hu/guides/servers) · [Kapcsolatok és eszközök](/hu/integrations/overview)

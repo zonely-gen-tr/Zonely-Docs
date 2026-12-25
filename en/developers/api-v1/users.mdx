@@ -1,0 +1,33 @@
+---
+title: "Users"
+description: "GET /api/v1/users"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[API v1 reference](/en/developers/api-v1)
+
+`GET /api/v1/users` · `GET /api/v1/users/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/users?limit=20&offset=0"
+```
+
+For lists, pass next_offset as offset on the next request. A null value marks the final page.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/users/1"
+```
+
+Prices and balances are decimal strings. Product price and stock are stored values; they do not compute checkout totals or variant inventory.
+
+## Response fields
+
+| Response fields | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `username` | `string` / `null` |
+| `credit` | `string` / `null` |
+| `created_at` | `string` / `null` |

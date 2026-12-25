@@ -1,0 +1,39 @@
+---
+title: "Design, Thema und Logo Probleme"
+description: "Keine Änderung des Hochgeladenen Logos, 90-100 KB visuelle Größenbegrenzung, Strg + F5 Cache-Bereinigung und Thema Farbeinstellungen."
+icon: "/images/doc-icons/ui-palette.svg"
+---
+
+Wenn visuelle und Stilanpassungen auf Zonely Themes, kann es vorkommen, wenn Änderungen aufgrund von Browser-Cache- und Dateigrößenbeschränkungen nicht sofort berücksichtigt werden.
+
+---
+
+## Häufig gestellte Probleme und Lösungen
+
+<AccordionGroup>
+  <Accordion title="Logomu yönetim panelinden yükledim fakat sitede hala eski logo / 'Zonely' görünüyor">
+    Support-Tickets sind eines der häufigsten Themen (*"Ich kann mein Logo nicht hinzufügen oder Zonely schreiben"*).
+
+    * **1. Browser und CDN Cache (der häufigste Grund):**
+      Moderne Browser und Cloudflare halten Logo-, Favicon- und CSS-Dateien im lokalen Speicher, um die Geschwindigkeit von Websites zu verbessern.
+      * **Lösung:** Von Ihrer Tastatur **+ F5** (Für Mac `Cmd + Shift + R`) Browser-Cache vollständig reinigen, indem Sie Tasten drücken und die Seite erzwungen aktualisieren.
+
+    * **2. Beschränkungen der Dateigröße und des Formats:**
+      * Ihre Logodatei **90-100 KB** Wenn die Größe vorbei ist oder wenn es sich um eine riesige Rohdatei mit sehr hoher Auflösung handelt, kann das System die Installation aufgrund von Sicherheits- und Geschwindigkeitsoptimierung einstellen.
+      * Ihr Logo [TinyPNG](https://tinypng.com/) kompaktiert mit einem Optimierungstool und transparentem Hintergrund **Psy** oder **SVG** im Format neu installieren.
+
+    * **3. Präzise Logo-Zone:**
+      Es gibt separate Logobereiche für Desktop- und mobiles Erscheinungsbild in Zonely-Themen.
+  </Accordion>
+
+  <Accordion title="Ich habe die Farbcodes des Themas geändert, aber die Buttons oder Menüs waren defekt">
+    * **HEX Formatfehler:** Wir sagen am Anfang bei der Eingabe des Farbcodes (`#`) Wenn Sie sich an das Zeichen erinnern (z. B. `#2563eb` anstelle von `2563eb` schreiben), führt dies dazu, dass die Farbe des Browsers und der Benutzeroberfläche in Standard- oder transparente Farbe umgewandelt wird.
+    * **Benutzerdefinierte CSS-Konflikte:** *Besondere CSS* im Management-Panel ist eine dekorierte Zahnspange, die nicht in Code geschlossen wurde, der dem Feld hinzugefügt wurde (`}`) oder CSS Regeln nach der Nagelmarkierung können ungültig sein. CSS.
+  </Accordion>
+
+  <Accordion title="Ich habe Favicon installiert, aber ich habe mich nicht auf der Browser-Tab geändert">
+    Favicon-Dateien sind die aggressivsten zwischengespeicherten Assets von Browsern.
+
+    * **Lösung:** Ihr Favicon `32x32` oder `64x64` Pixelgröße `.ico` oder `.png` Stellen Sie sicher, dass es im Format ist. Browserverlauf und Cache reinigen; die Änderung wird je nach Browser vollständig innerhalb von 1-2 Stunden erfolgen.
+  </Accordion>
+</AccordionGroup>

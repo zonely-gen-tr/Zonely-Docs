@@ -1,0 +1,50 @@
+---
+title: "लिम्बोअथ"
+description: "वेग पर Zonely खातों के साथ परिचय विन्यास।"
+icon: "/images/doc-icons/baglantilar--limboauth.svg"
+---
+
+LimboAuth वेग प्रॉक्सी पर साइट खातों तक पहुंच प्रदान करता है। उपयोगकर्ता का नाम मैपिंग **userslist.nick** क्षेत्र का उपयोग करता है।
+
+## वेग पैकेज स्थापित करें
+
+[LimboAuth स्थापना पृष्ठ से](https://github.com/zonely-gen-tr/zonely-limboauth/blob/main/docs/KURULUM.md) वेग्य संस्करण के लिए उपयुक्त है जिसका आप **लिम्बोअथ** और **लिम्बोपा** का उपयोग करते हैं। दो JAR फाइलें वेग्य **plugs/** हैं। प्रॉक्सी का जावा संस्करण उन पैकेजों के साथ संगत होना चाहिए जिन्हें आप चुन सकते हैं।
+
+## डेटाबेस कनेक्ट करें
+
+Zonely पैनल **सेटिंग्स → डेटाबेस** भाग को खुला। अपने स्वयं के डेटाबेस का पता, बंदरगाह, नाम और एक्सेस जानकारी प्राप्त करें। पहला गठन **plug-ins/limboauth/config.yml** फ़ाइल में मौजूदा डेटाबेस अनुभाग संपादित करें।
+
+<div className="zn-developer-code">
+
+```yaml title="LimboAuth · डेटाबेस अनुभाग"
+database:
+  storage-type: MYSQL
+  hostname: 'db.example.com:3306'
+  user: 'zonely_game'
+  password: 'DATABASE_PASSWORD'
+  database: 'zonely'
+```
+
+</div>
+
+**hostname** मूल्य में पता और एक साथ पोर्ट शामिल है। खाता नाम **nick**, पासवर्ड **password** स्तंभ से पढ़ा गया। AuthMe **subname** के लिए इस्तेमाल किया इस लिंक पर नक्शा नहीं ले जाना चाहिए।
+
+## खाता विकल्प संपादित करें
+
+<div className="zn-developer-code">
+
+```yaml title="प्रासंगिक मुख्य विकल्प"
+main:
+  protect-website-accounts: true
+  password-change-check-millis: 5000
+```
+
+</div>
+
+**वेब साइट-खाता**manages साइट खातों को गेम से हटाए जाने से बचाने के लिए। **पासवर्ड-परिवर्तन-चेक-मिलिस** खुला सत्र में पासवर्ड परिवर्तन की प्रतिबिंब सीमा। अपने मौजूदा पासवर्ड प्रारूप को सुरक्षित रखें; bcrypt और पुराने AuthMe SHA रिकॉर्ड ऐड-ऑन दस्तावेजों में समझाया गया है।
+
+## लॉबी को देखें
+
+Velocity **वेग.toml** फ़ाइल में अपने लॉबी सर्वर की पहचान करता है। प्रॉक्सी को पुनरारंभ करने के बाद, प्लगइन इंस्टॉलेशन और SQL लिंक की जांच करें। यदि लॉगिन सफल नहीं है तो प्रॉक्सी सर्वर पते की जाँच करें।
+
+[आधिकारिक स्थापना](https://github.com/zonely-gen-tr/zonely-limboauth)· [AuthMe](/hi/integrations/authme)· [कनेक्शन और उपकरण](/hi/integrations/overview)

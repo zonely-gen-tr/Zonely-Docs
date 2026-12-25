@@ -1,0 +1,280 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "İstatistik kayıtları",
+    "version": "2026-10-27",
+    "description": "İstatistik kayıtları işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://example.com",
+      "description": "Örnek alan adı — kendi Zonely kurulumunuzla değiştirin"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "get": {
+        "operationId": "Statistics_StatisticsListController",
+        "summary": "İstatistik kayıtları",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Statistics"
+              ],
+              "default": "Statistics"
+            },
+            "example": "Statistics",
+            "description": "Bu işlemin modülü."
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "StatisticsListController"
+              ],
+              "default": "StatisticsListController"
+            },
+            "example": "StatisticsListController",
+            "description": "Modülle birlikte gönderilecek işlem adı."
+          },
+          {
+            "name": "draw",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "İsteğe bağlı sorgu parametresi."
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "İsteğe bağlı sorgu parametresi."
+          },
+          {
+            "name": "length",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "İsteğe bağlı sorgu parametresi."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Yanıt alanları.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "draw": {
+                      "type": "number"
+                    },
+                    "recordsTotal": {
+                      "type": "number"
+                    },
+                    "recordsFiltered": {
+                      "type": "number"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "row_order": {
+                            "type": "null"
+                          },
+                          "userid": {
+                            "type": "number"
+                          },
+                          "payment": {
+                            "type": "string"
+                          },
+                          "api": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "type": {
+                            "type": "string"
+                          },
+                          "price": {
+                            "type": "number"
+                          },
+                          "gain": {
+                            "type": "number"
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "sended": {
+                            "type": "string"
+                          },
+                          "token": {
+                            "type": "null"
+                          },
+                          "kullaniciID": {
+                            "type": "number"
+                          },
+                          "paymentlist_id": {
+                            "type": "null"
+                          },
+                          "payment_base_amount": {
+                            "type": "null"
+                          },
+                          "payment_commission_amount": {
+                            "type": "null"
+                          },
+                          "payment_total_amount": {
+                            "type": "null"
+                          },
+                          "paymentlist_status": {
+                            "type": "null"
+                          },
+                          "direct_purchase_status": {
+                            "type": "null"
+                          },
+                          "direct_purchase_error": {
+                            "type": "null"
+                          },
+                          "direct_purchase_data": {
+                            "type": "null"
+                          },
+                          "paymentlist_credit": {
+                            "type": "null"
+                          },
+                          "amount": {
+                            "type": "string"
+                          },
+                          "paid_amount": {
+                            "type": "string"
+                          },
+                          "paid_value": {
+                            "type": "number"
+                          },
+                          "base_amount": {
+                            "type": "string"
+                          },
+                          "base_value": {
+                            "type": "number"
+                          },
+                          "commission_amount": {
+                            "type": "string"
+                          },
+                          "commission_value": {
+                            "type": "number"
+                          },
+                          "result_amount": {
+                            "type": "string"
+                          },
+                          "result_value": {
+                            "type": "number"
+                          },
+                          "result_type": {
+                            "type": "string"
+                          },
+                          "credited_amount": {
+                            "type": "string"
+                          },
+                          "credited_value": {
+                            "type": "number"
+                          },
+                          "adjustments": {
+                            "type": "array"
+                          },
+                          "adjustment_text": {
+                            "type": "string"
+                          },
+                          "has_adjustment": {
+                            "type": "number"
+                          },
+                          "pricing_base": {
+                            "type": "string"
+                          },
+                          "pricing_base_value": {
+                            "type": "number"
+                          },
+                          "pricing_net": {
+                            "type": "string"
+                          },
+                          "pricing_net_value": {
+                            "type": "number"
+                          },
+                          "pricing_tax": {
+                            "type": "string"
+                          },
+                          "pricing_tax_value": {
+                            "type": "number"
+                          },
+                          "pricing_tax_rate": {
+                            "type": "number"
+                          },
+                          "pricing_total": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request GET \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Statistics&container=StatisticsListController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\""
+          }
+        ],
+        "security": [
+          {},
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    }
+  },
+  "x-zonely-evidence": {
+    "verification": "historical-response",
+    "historicalDate": "2026-10-16",
+    "sourceCheckedAt": "2026-10-27",
+    "liveExecuted": false,
+    "sources": [
+      {
+        "file": "Files/Src/MVC/Admin/TemplateRuntime/ScriptSources/Pages/main.statistics.php",
+        "line": 25
+      }
+    ]
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

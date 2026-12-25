@@ -1,0 +1,53 @@
+---
+title: "AdvancedBan"
+description: "Wählen Sie die AdvancedBan-Strafdatenbank und wählen Sie den Panel-Anbieter aus."
+icon: "/images/doc-icons/baglantilar--advancedban.svg"
+---
+
+Das Add-on und die Website müssen auf dieselbe Strafdatenbank zugreifen, um die mit AdvancedBan aufgezeichneten Spielstrafen auf dem Panel zu verwenden.
+
+## Installieren Sie das Plugin
+
+[AdvancedBan Installationsquelle](https://github.com/DevLeoko/AdvancedBan) Holen Sie sich die Datei, die zu Ihrer Serverplattform passt. Installieren Sie das Plugin und erstellen Sie die erste Konfiguration. Wenn der Server geschlossen ist **Plugins/AdvancedBan/config.yml** öffnen Sie die Datei.
+
+## MySQL Einstellungen konfigurieren
+
+Zonely-Panel **Einstellungen → Datenbank** öffnen Sie das Teil. Erhalten Sie die Adresse, den Port, den Namen und die Zugangsinformationen Ihrer eigenen Datenbank. Bearbeiten Sie den entsprechenden Teil der vorhandenen Konfiguration:
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/AdvancedBan/config.yml"
+UseMySQL: true
+MySQL:
+  IP: DATABASE_HOST
+  DB-Name: DATABASE_NAME
+  Username: DATABASE_USER
+  Password: 'DATABASE_PASSWORD'
+  Port: 3306
+```
+
+</div>
+
+**UseMySQL: true** Öffnen Sie SQL Speicher mit. **MySQL** Match IP, Port, Datenbankname und Zugriffsinformationen unter dem Boden. Speichern Sie die Datei und starten Sie den Spielserver neu.
+
+## Wählen Sie den Anbieter im Panel aus
+
+**Add-ons → Hochgeladen → Penal Configuration → Optionen → Edit** Öffne den Weg. **AdvancedBan** Aktivieren Sie die Option. Dieser Bildschirm bestimmt den Anbieter, der in Strafregistern verwendet werden soll.
+
+<a className="zn-doc-figure" href="/images/panel/community-guides-20261025/p01-ceza-saglayicisi-de.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2ktZGUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2ktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU3lzdGVtLCBBZHZhbmNlZEJhbiwgTGl0ZUJhbnMiLCJsb2NhbGUiOiJkZSIsImxheW91dCI6eyJ3aWR0aCI6NTU2LCJoZWlnaHQiOjQ3NSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NTA4LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjExNTEwNzkxMzY2OTA2NDc1LCJ5IjowLjM0ODQyMTA1MjYzMTU3ODk2LCJ4MiI6MC44ODQ4OTIwODYzMzA5MzUzLCJ5MiI6MC40NzA1MjYzMTU3ODk0NzM3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkwNDY3NjI1ODk5MjgwNTgsInkiOjAuMzQ4NDIxMDUyNjMxNTc4OTYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjExNTEwNzkxMzY2OTA2NDc1LCJ5IjowLjQ3MDUyNjMxNTc4OTQ3MzcsIngyIjowLjg4NDg5MjA4NjMzMDkzNTMsInkyIjowLjU5MjYzMTU3ODk0NzM2ODQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTA0Njc2MjU4OTkyODA1OCwieSI6MC40NzA1MjYzMTU3ODk0NzM3LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4xMTUxMDc5MTM2NjkwNjQ3NSwieSI6MC41OTI2MzE1Nzg5NDczNjg0LCJ4MiI6MC44ODQ4OTIwODYzMzA5MzUzLCJ5MiI6MC43MTQ3MzY4NDIxMDUyNjMxLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkwNDY3NjI1ODk5MjgwNTgsInkiOjAuNTkyNjMxNTc4OTQ3MzY4NCwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb21tdW5pdHktZ3VpZGVzLTIwMjYxMDI1L3AwMS1jZXphLXNhZ2xheWljaXNpLnBuZyIsImRlIjoiL2ltYWdlcy9wYW5lbC9jb21tdW5pdHktZ3VpZGVzLTIwMjYxMDI1L3AwMS1jZXphLXNhZ2xheWljaXNpLWRlLnBuZyJ9fQ== */}
+<img src="/images/panel/community-guides-20261025/p01-ceza-saglayicisi-de.png" alt="System, AdvancedBan, LiteBans" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. System">Use ZonelyCore Strafaufzeichnungen.</Card>
+  <Card title="2. Fortgeschrittene Ban">Wählen Sie den AdvancedBan Penalty Store.</Card>
+  <Card title="3. LiteBans">Wählen Sie den LiteBans Penalty Store.</Card>
+</CardGroup>
+
+## Überprüfungsstrafregister
+
+**Mitgliedereinstellungen → Strafen** Wählen Sie die Art der Strafe aus dem Abschnitt. Suchen Sie nach Benutzername und öffnen Sie die Registrierungsdetail. Wenn die Registrierung nicht angezeigt wird, prüfen Sie, ob das Plugin in die richtige Datenbank schreibt und derselbe Anbieter auf dem Panel ausgewählt ist.
+
+[Strafanordnung](/de/guides/addons/penalty-configuration) · [Sanktionen](/de/guides/blocked-users) · [Verbindungen und Werkzeuge](/de/integrations/overview)

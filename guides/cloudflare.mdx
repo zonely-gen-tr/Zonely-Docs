@@ -1,0 +1,219 @@
+---
+title: "Cloudflare"
+description: "Cloudflare hesabını bağlayın; alan adı, Turnstile, DNS, önbellek ve güvenlik araçlarını kullanın."
+icon: "/images/doc-icons/rehberler--cloudflare.svg"
+---
+
+**Ayarlar → Cloudflare** ekranını açın. Hesabınızı eşledikten sonra alan adınızın trafik özetini ve yönetim araçlarını aynı ekrandaki sekmelerden kullanabilirsiniz.
+
+## Hesabı eşleyin
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-01.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAxLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJDbG91ZGZsYXJlIGlsZSBlxZ9sZSwgQmHEn2xhbnTEsSBhZMSxbWxhcsSxIiwibG9jYWxlIjoidHIiLCJsYXlvdXQiOnsid2lkdGgiOjEwOTgsImhlaWdodCI6MzEwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjM2MzM4Nzk3ODE0MjA3NjUsInkiOjAuNTc3NDE5MzU0ODM4NzA5NywieDIiOjAuNTA2Mzc1MjI3Njg2NzAzLCJ5MiI6MC43LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjUxNTQ4MjY5NTgxMDU2NDYsInkiOjAuNTc3NDE5MzU0ODM4NzA5NywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNTE1NDgyNjk1ODEwNTY0NiwieSI6MC41Nzc0MTkzNTQ4Mzg3MDk3LCJ4MiI6MC42MzY2MTIwMjE4NTc5MjM1LCJ5MiI6MC43LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjY0NTcxOTQ4OTk4MTc4NTEsInkiOjAuNTc3NDE5MzU0ODM4NzA5NywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-01.png" alt="Cloudflare ile eşle, Bağlantı adımları" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Cloudflare ile eşle">Cloudflare’da yetki kodu oluşturma penceresini açar.</Card>
+  <Card title="2. Bağlantı adımları">Kodun nasıl oluşturulup panele girileceğini gösterir.</Card>
+</CardGroup>
+
+**Cloudflare ile Eşle** düğmesine basın. Açılan Cloudflare penceresinde hesabınıza giriş yapıp token oluşturma adımlarını tamamlayın. **Nasıl bağlanır?** düğmesi paneldeki kısa kurulum anlatımını açar.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-02.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAyLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLEsHppbmxlcmkgdGFtYW1sYXnEsW4iLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6MTA0OCwiaGVpZ2h0IjozNzQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzODkzMTI5NzcwOTkyMzYsInkiOjAuMTg3MTY1Nzc1NDAxMDY5NTIsIngyIjowLjk1NjEwNjg3MDIyOTAwNzYsInkyIjowLjc3MjcyNzI3MjcyNzI3MjcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY1NjQ4ODU0OTYxODMyMSwieSI6MC4xODcxNjU3NzU0MDEwNjk1MiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-02.png" alt="İzinleri tamamlayın" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. İzinleri tamamlayın">Cloudflare’da kod oluşturun, sonra bağlantı kodunu Zonely’ye girin.</Card>
+</CardGroup>
+
+Cloudflare'da tokenın izinlerini ve erişeceği alan adlarını kontrol edin. Oluşturulan kodu kopyalayıp Zonely'ye dönün. Hesabınızda oturum açmanızdan sonra kodu panele girmeniz de gerekir.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-03.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJCYcSfbGFudMSxIGtvZHUsIEXFn2xlbWV5aSB0YW1hbWxhecSxbiIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjo5NDgsImhlaWdodCI6MjQxLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo5MDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ4NTIzMjA2NzUxMDU0ODUsInkiOjAuNDAyNDg5NjI2NTU2MDE2NiwieDIiOjAuODcyMzYyODY5MTk4MzEyMiwieTIiOjAuNTg1MDYyMjQwNjYzOTAwNCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44ODI5MTEzOTI0MDUwNjMzLCJ5IjowLjQwMjQ4OTYyNjU1NjAxNjYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjg5MTM1MDIxMDk3MDQ2NDIsInkiOjAuNTg1MDYyMjQwNjYzOTAwNCwieDIiOjAuOTUxNDc2NzkzMjQ4OTQ1MiwieTIiOjAuNzQyNzM4NTg5MjExNjE4MywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjIwMjUzMTY0NTU2OTYyLCJ5IjowLjU4NTA2MjI0MDY2MzkwMDQsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-03.png" alt="Bağlantı kodu, Eşlemeyi tamamlayın" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Bağlantı kodu">Cloudflare’da oluşturduğunuz API tokenını yapıştırın.</Card>
+  <Card title="2. Eşlemeyi tamamlayın">Kod doğrulandığında alan adı çalışma alanı açılır.</Card>
+</CardGroup>
+
+API tokenını **Bağlantı Kodu** alanına yapıştırıp **Eşle** düğmesine basın. Kod gizli gösterilir; gösterme düğmesiyle kontrol edebilirsiniz. Bağlantı tamamlanınca üstte doğru alan adının açıldığını doğrulayın. Alan bulunamıyorsa token erişimini ve site alan adının bağlı hesaptaki durumunu kontrol edin.
+
+## Genel özeti okuyun
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-04.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA0LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTZWttZWxlciwgVHJhZmlrIMO2emV0aSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjoxMjk4LCJoZWlnaHQiOjgzMCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTI1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzU0MzkxMzcxMzQwNTIzOSwieSI6MC4xNDA5NjM4NTU0MjE2ODY3NCwieDIiOjAuOTY0NTYwODYyODY1OTQ3NywieTIiOjAuMTkwMzYxNDQ1NzgzMTMyNTIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcyMjY1MDIzMTEyNDgwOCwieSI6MC4xNDA5NjM4NTU0MjE2ODY3NCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM1NDM5MTM3MTM0MDUyMzksInkiOjAuNTkwMzYxNDQ1NzgzMTMyNSwieDIiOjAuOTY0NTYwODYyODY1OTQ3NywieTIiOjAuODMxMzI1MzAxMjA0ODE5MywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzIyNjUwMjMxMTI0ODA4LCJ5IjowLjU5MDM2MTQ0NTc4MzEzMjUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-04.png" alt="Sekmeler, Trafik özeti" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Sekmeler">Özet, Turnstile, Oyunlar, DNS, önbellek ve güvenlik araçlarına buradan geçin.</Card>
+  <Card title="2. Trafik özeti">Kullanıcı, bot, istek, engelleme ve veri aktarımını birlikte okuyun.</Card>
+</CardGroup>
+
+**Genel** sekmesinde sağlık skoru, kullanıcı/bot dağılımı, güvenlik skoru, istekler, engellemeler ve veri aktarımı bulunur. **Yenile** bağlı hesabın verilerini tekrar alır. Toplam istek ile tekil kullanıcı sayısını birbirinden ayrı değerlendirin.
+
+Analitik kartındaki bekleme bilgisi henüz veri alınmadığını gösterebilir. Alt bölümdeki **Nameserver** alanı atanmış ad sunucularını gösterir; alan adı firmanızdaki değişikliği ayrıca yapmanız gerekir.
+
+## Turnstile anahtarlarını girin
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-05.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTaXRlIEtleSwgU2VjcmV0IEtleSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjoxMTk4LCJoZWlnaHQiOjQzMiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTE1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNTA5MTgxOTY5OTQ5OTE2NSwieSI6MC41NDM5ODE0ODE0ODE0ODE0LCJ4MiI6MC40OTQ5OTE2NTI3NTQ1OTEsInkyIjowLjYzMTk0NDQ0NDQ0NDQ0NDQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNTAzMzM4ODk4MTYzNjA2LCJ5IjowLjU0Mzk4MTQ4MTQ4MTQ4MTQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjUwNTAwODM0NzI0NTQwOSwieSI6MC41NDM5ODE0ODE0ODE0ODE0LCJ4MiI6MC45NDkwODE4MDMwMDUwMDgzLCJ5MiI6MC42MzE5NDQ0NDQ0NDQ0NDQ0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1NzQyOTA0ODQxNDAyMzMsInkiOjAuNTQzOTgxNDgxNDgxNDgxNCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-05.png" alt="Site Key, Secret Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Site Key">Cloudflare Turnstile uygulamanızın site anahtarını girin.</Card>
+  <Card title="2. Secret Key">Aynı uygulamanın gizli anahtarını girip durumu Aktif yapın.</Card>
+</CardGroup>
+
+**Turnstile** sekmesine geçip **Cloudflare’da Aç** düğmesiyle yönetim ekranını açın. Siteniz için oluşturduğunuz uygulamanın alan adını kontrol edin. Aynı uygulamanın **Site Key** ve **Secret Key** değerlerini paneldeki karşılıklarına girin, durumu **Aktif** seçip **Kaydet** düğmesine basın.
+
+Önceden kaydedilmiş gizli anahtar alana düz metin olarak geri doldurulmaz. Mevcut gizli anahtarı korurken boş bırakabilirsiniz; yeni uygulamaya geçiyorsanız iki anahtarı birlikte güncelleyin.
+
+## Oyun DNS taslağı hazırlayın
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-06.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA2LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJPeXVudW51enUgc2XDp2luLCBETlMgdGFzbGHEn8SxbsSxIGfDtnLDvG4iLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6MTI0OCwiaGVpZ2h0Ijo2OTAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM2ODU4OTc0MzU4OTc0MzYsInkiOjAuMjI4OTg1NTA3MjQ2Mzc2OCwieDIiOjAuMjM3MTc5NDg3MTc5NDg3MTcsInkyIjowLjkzMzMzMzMzMzMzMzMzMzMsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMjQ1MTkyMzA3NjkyMzA3NjgsInkiOjAuMjI4OTg1NTA3MjQ2Mzc2OCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjU4ODE0MTAyNTY0MTAyNiwieSI6MC40OTcxMDE0NDkyNzUzNjIzLCJ4MiI6MC45NTExMjE3OTQ4NzE3OTQ4LCJ5MiI6MC44MzA0MzQ3ODI2MDg2OTU2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1OTEzNDYxNTM4NDYxNTQsInkiOjAuNDk3MTAxNDQ5Mjc1MzYyMywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-06.png" alt="Oyununuzu seçin, DNS taslağını görün" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Oyununuzu seçin">Hazır seçenek, servis adını, protokolü ve varsayılan portu doldurur.</Card>
+  <Card title="2. DNS taslağını görün">Sunucu hedefi ve portu girdikçe A ve SRV taslağı güncellenir.</Card>
+</CardGroup>
+
+**Oyun Sunucusu** sekmesinde soldan oyunu seçin. Hazır seçim servis, protokol ve varsayılan portu getirir. **Alt Alan Adı**, **Sunucu IP** ve **Port** alanlarını kendi sunucunuza göre doldurun. Sağdaki taslağı kontrol edin.
+
+**DNS Kaydı Oluştur** düğmesi onaydan sonra hazırlanan kayıtları oluşturur. Hazır portu gerçek sunucu portuyla karşılaştırın. Zonely oyun korumasını kullanıyorsanız onun CNAME kurulumunu [Güvenlik Duvarı](/guides/firewall-waf) rehberinden izleyin.
+
+## DNS kayıtlarını yönetin
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-07.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA3LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJZZW5pIEROUyBrYXlkxLEsIE1ldmN1dCBETlMga2F5xLF0bGFyxLEiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6MTI5OCwiaGVpZ2h0Ijo3NTAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyNTAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuODkyOTEyMTcyNTczMTg5NiwieSI6MC4yMzA2NjY2NjY2NjY2NjY2NiwieDIiOjAuOTUzMDA0NjIyNDk2MTQ3OSwieTIiOjAuMjcxOTk5OTk5OTk5OTk5OTYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYwNzA4NzgyNzQyNjgxLCJ5IjowLjIzMDY2NjY2NjY2NjY2NjY2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDc3NjU3OTM1Mjg1MDUzODYsInkiOjAuMzkwNjY2NjY2NjY2NjY2NjYsIngyIjowLjk1MjIzNDIwNjQ3MTQ5NDYsInkyIjowLjgxMzMzMzMzMzMzMzMzMzQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU5OTM4MzY2NzE4MDI3NywieSI6MC4zOTA2NjY2NjY2NjY2NjY2NiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-07.png" alt="Yeni DNS kaydı, Mevcut DNS kayıtları" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Yeni DNS kaydı">Kayıt türüne uygun alanların olduğu pencereyi açar.</Card>
+  <Card title="2. Mevcut DNS kayıtları">Tür, ad, hedef, TTL ve proxy durumunu bu tabloda yönetin.</Card>
+</CardGroup>
+
+**DNS** sekmesinde kayıtların türünü, adını, hedefini, TTL ve proxy durumunu okuyun. **Düzenle** kaydı forma yükler; **Sil** onay ister. **Yeni DNS Kaydı** düğmesiyle yeni formu açın.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-08.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA4LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wOC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJLYXnEsXQgdMO8csO8LCBQcm94eSB0ZXJjaWhpIiwibG9jYWxlIjoidHIiLCJsYXlvdXQiOnsid2lkdGgiOjEwNDgsImhlaWdodCI6MzkxLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0Mzg5MzEyOTc3MDk5MjMxNSwieSI6MC4yNDgwODE4NDE0MzIyMjUwNiwieDIiOjAuMjYzMzU4Nzc4NjI1OTU0MiwieTIiOjAuMzYwNjEzODEwNzQxNjg3OTcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMjcyOTAwNzYzMzU4Nzc4NiwieSI6MC4yNDgwODE4NDE0MzIyMjUwNiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjc0ODA5MTYwMzA1MzQzNSwieSI6MC4zOTEzMDQzNDc4MjYwODcsIngyIjowLjQ5NDI3NDgwOTE2MDMwNTM2LCJ5MiI6MC41NzI4OTAwMjU1NzU0NDc3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjUwMzgxNjc5Mzg5MzEyOTcsInkiOjAuMzkxMzA0MzQ3ODI2MDg3LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-08.png" alt="Kayıt türü, Proxy tercihi" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Kayıt türü">A, AAAA, CNAME, MX, TXT, SRV veya CAA seçin.</Card>
+  <Card title="2. Proxy tercihi">Web ve oyun kayıtlarının proxy ihtiyacı farklıdır.</Card>
+</CardGroup>
+
+| Kayıt türü | Girilecek hedef |
+| --- | --- |
+| A | IPv4 adresi. |
+| AAAA | IPv6 adresi. |
+| CNAME | Hedef alan adı. Başına protokol veya sonuna dosya yolu eklemeyin. |
+| MX | E-posta sunucusu ve öncelik. |
+| TXT | Sağlayıcının verdiği doğrulama veya metin değeri. |
+| SRV | Servis, protokol, port, öncelik, ağırlık ve hedef. |
+| CAA | Bayrak, etiket ve ilgili değer. |
+
+Kök alan için **@**, alt alan için `www` veya `play` gibi ad girin. **TTL** ve kullanılabilen türlerde **Proxy** tercihini belirleyin. Kaydetmeden önce sağlayıcınızın istediği tür ve hedefle karşılaştırın.
+
+### SRV alanları
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-09.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA5LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wOS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTZXJ2aXMgdmUgcHJvdG9rb2wsIEhlZGVmIHBvcnQiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6MTA5OCwiaGVpZ2h0Ijo0NzQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwNTAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuNTA1NDY0NDgwODc0MzE3MSwieSI6MC4zMjI3ODQ4MTAxMjY1ODIzLCJ4MiI6MC43MjY3NzU5NTYyODQxNTMsInkyIjowLjQ3MjU3MzgzOTY2MjQ0NzI2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjczNTg4MzQyNDQwODAxNDYsInkiOjAuMzIyNzg0ODEwMTI2NTgyMywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjc0MTM0NzkwNTI4MjMzMTQsInkiOjAuNDk1NzgwNTkwNzE3Mjk5NiwieDIiOjAuNDk1NDQ2MjY1OTM4MDY5MjMsInkyIjowLjY0NTU2OTYyMDI1MzE2NDYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNTA0NTUzNzM0MDYxOTMwOCwieSI6MC40OTU3ODA1OTA3MTcyOTk2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-09.png" alt="Servis ve protokol, Hedef port" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Servis ve protokol">Minecraft için _minecraft ve TCP alanlarını kullanın.</Card>
+  <Card title="2. Hedef port">Öncelik ve ağırlıkla birlikte oyunun gerçek portunu girin.</Card>
+</CardGroup>
+
+Türü **SRV** seçince ek alanlar görünür. Minecraft örneğinde servis `_minecraft`, protokol **TCP**, hedef `play.zonely.example` olur. Portu kendi oyun sunucunuzdan alın; öncelik ve ağırlığı kurulumunuza göre girin. **Kaydet** bu bilgileri Cloudflare'a gönderir.
+
+## Önbelleği yönetin
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-10.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEwLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUZWsgVVJMIHRlbWl6bGnEn2ksIMOWbmJlbGxlayBkYXZyYW7EscWfxLEiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6MTI0OCwiaGVpZ2h0Ijo0ODAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ4ODc4MjA1MTI4MjA1MTMsInkiOjAuNDg5NTgzMzMzMzMzMzMzMywieDIiOjAuNDk1MTkyMzA3NjkyMzA3NywieTIiOjAuNTY4NzUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNTAzMjA1MTI4MjA1MTI4MiwieSI6MC40ODk1ODMzMzMzMzMzMzMzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDg4NzgyMDUxMjgyMDUxMywieSI6MC43OTM3NSwieDIiOjAuMjY3NjI4MjA1MTI4MjA1MSwieTIiOjAuODcyOTE2NjY2NjY2NjY2NywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNzU2NDEwMjU2NDEwMjU2NiwieSI6MC43OTM3NSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-10.png" alt="Tek URL temizliği, Önbellek davranışı" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Tek URL temizliği">Güncellenen dosyanın tam adresini yazıp bu URL’yi temizleyin.</Card>
+  <Card title="2. Önbellek davranışı">Geliştirme modu, önbellek düzeyi ve tarayıcı süresini ayarlayın.</Card>
+</CardGroup>
+
+**Önbellek** sekmesinde tek dosya için tam adresi **URL temizliği** alanına girip ilgili temizleme düğmesine basın. **Tüm önbelleği temizle** alanın tamamı için onay ister.
+
+Alt bölümden **Geliştirme modu**, **Önbellek düzeyi** ve **Tarayıcı önbelleği** tercihlerini seçin. Bu seçimler değiştiğinde ayrı ayrı gönderilir; ek bir toplu kayıt düğmesi beklemeyin. Temizleme işlemleri kendi düğmeleriyle çalışır.
+
+## Güvenlik tercihlerini belirleyin
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-11.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTExLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTYWxkxLFyxLEga29ydW1hc8SxLCBIVFRQUyB0ZXJjaWhsZXJpIiwibG9jYWxlIjoidHIiLCJsYXlvdXQiOnsid2lkdGgiOjExOTgsImhlaWdodCI6NDIxLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzODM5NzMyODg4MTQ2OTExNCwieSI6MC4zNzUyOTY5MTIxMTQwMTQyLCJ4MiI6MC45NjE2MDI2NzExMTg1MzA5LCJ5MiI6MC41NDg2OTM1ODY2OTgzMzczLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2OTk0OTkxNjUyNzU0NTksInkiOjAuMzc1Mjk2OTEyMTE0MDE0MiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNTA1MDA4MzQ3MjQ1NDA5LCJ5IjowLjc2MjQ3MDMwODc4ODU5ODYsIngyIjowLjcyMjAzNjcyNzg3OTc5OTcsInkyIjowLjg1MjczMTU5MTQ0ODkzMTEsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzMwMzgzOTczMjg4ODE0NywieSI6MC43NjI0NzAzMDg3ODg1OTg2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-11.png" alt="Saldırı koruması, HTTPS tercihleri" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Saldırı koruması">Under Attack durumunu bu düğme ile yönetin.</Card>
+  <Card title="2. HTTPS tercihleri">HTTPS yönlendirmesi ve otomatik URL düzeltmesini ayrı ayrı ayarlayın.</Card>
+</CardGroup>
+
+**Güvenlik** sekmesindeki **Saldırı koruması** düğmesi Under Attack tercihini yönetir. Bu düğmeyle kapatıldığında panel güvenlik seviyesini **Orta** değerine alır.
+
+Alt bölümde **Güvenlik seviyesi**, **Tarayıcı kontrolü**, **Her zaman HTTPS** ve **Otomatik HTTPS düzeltme** seçenekleri bulunur. Her seçim değiştiğinde uygulanır. HTTPS tercihlerini mevcut sertifika ve yönlendirme kurulumunuzla birlikte kontrol edin.
+
+## GuardBan kurallarını hazırlayın
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-12.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEyLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBbGfEsWxhbWEgZcWfaWtsZXJpLCBJUCBpxZ9sZW0gbGlzdGVzaSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjoxMjk4LCJoZWlnaHQiOjk4OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTI1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDY5OTUzNzc1MDM4NTIwOCwieSI6MC4yOTY1NTg3MDQ0NTM0NDEzLCJ4MiI6MC4yNjY1NjM5NDQ1MzAwNDYyLCJ5MiI6MC4zMzUwMjAyNDI5MTQ5Nzk4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI3NDI2ODEwNDc3NjU3OTM3LCJ5IjowLjI5NjU1ODcwNDQ1MzQ0MTMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0Nzc2NTc5MzUyODUwNTM5LCJ5IjowLjY4OTI3MTI1NTA2MDcyODcsIngyIjowLjk1MjIzNDIwNjQ3MTQ5NDYsInkyIjowLjg1ODI5OTU5NTE0MTcwMDQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU5OTM4MzY2NzE4MDI3NywieSI6MC42ODkyNzEyNTUwNjA3Mjg3LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-12.png" alt="Algılama eşikleri, IP işlem listesi" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Algılama eşikleri">Başarısız giriş, form, API ve risk eşiğini birlikte belirleyin.</Card>
+  <Card title="2. IP işlem listesi">Neden, puan, uygulanan işlem ve bitiş zamanını izleyin.</Card>
+</CardGroup>
+
+**GuardBan** sekmesinde **Pasif, Öneri** veya **Otomatik** çalışma biçimini seçin. Başarısız giriş, bilgi gönderimi, API ve risk eşiklerini belirleyin. **Güvenilir IP** ve **Asla engelleme** listelerine adresleri satır satır yazın.
+
+Eşik ve liste değişikliklerini **Kaydet** ile gönderin. Mod düğmeleri de seçilen modla birlikte o anki değerleri gönderir. Alt tablodan IP, puan, neden, uygulanan işlem ve bitiş zamanını izleyin; **Kaldır** ilgili uygulamayı kaldırır.
+
+### Manuel IP işlemi
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-13.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTw7xyZSB2ZSBhw6fEsWtsYW1hLCBVeWd1bGFuYWNhayBpxZ9sZW0iLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6MTA0OCwiaGVpZ2h0IjozMjMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuNzM2NjQxMjIxMzc0MDQ1NiwieSI6MC4zMDAzMDk1OTc1MjMyMTk4NCwieDIiOjAuOTU2MTA2ODcwMjI5MDA3NiwieTIiOjAuNDM2NTMyNTA3NzM5OTM4MDcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY1NjQ4ODU0OTYxODMyMSwieSI6MC4zMDAzMDk1OTc1MjMyMTk4NCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNTA1NzI1MTkwODM5Njk0NywieSI6MC41NTQxNzk1NjY1NjM0Njc1LCJ4MiI6MC45NTYxMDY4NzAyMjkwMDc2LCJ5MiI6MC42OTA0MDI0NzY3ODAxODU3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2NTY0ODg1NDk2MTgzMjEsInkiOjAuNTU0MTc5NTY2NTYzNDY3NSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-13.png" alt="Süre ve açıklama, Uygulanacak işlem" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Süre ve açıklama">IP’nin neden işleme alındığını ve süresini belirleyin.</Card>
+  <Card title="2. Uygulanacak işlem">İzle, doğrulama, engelleme veya güvenilir IP seçeneklerinden birini seçin.</Card>
+</CardGroup>
+
+**Manuel** düğmesine basın. IP adresini, risk puanını, açıklamayı ve süreyi doldurun. **Sadece izle, Managed Challenge, Challenge, Geçici engelle, Kalıcı engelle** veya **Güvenilir IP** işlemlerinden uygun olanı seçip **Uygula** ile gönderin.
+
+Süre seçenekleri 5 dakika, 15 dakika, 1 saat, 6 saat, 24 saat ve Manuel şeklindedir. Kalıcı engeli kaldırmak için listedeki kaydı yönetin; geçici süre seçimine güvenmeyin.

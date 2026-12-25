@@ -1,0 +1,98 @@
+---
+title: "LuckPerms"
+description: "连接站点角色在普通的MySQL商店中玩出组,并给予无主的授权."
+icon: "/images/doc-icons/baglantilar--luckperms.svg"
+---
+
+LuckPerms连接使得站点上的角色可以和游戏侧面的允许组相融合.
+
+<Note>
+**联合结构和零延迟:** Zonely其主要角色系统和Skins Restorer表格在共同结构中. 这是一个更优化的系统,没有额外的表格成本或外部中继服务器. 玩家直接进入游戏时体现在从网站定义的角色和权威上.
+</Note>
+
+## 安装幸运器
+
+[从 LuckPerms 下载页面](https://luckperms.net/download/) 获取符合服务器平台的文件。 擦干插件并创建第一个设定的文件。 在 Bukkit 上 **plug-ins/LuckPerms/config.yml** 文件被使用。
+
+## 准备 MySQL 存储
+
+Zonely 面板 **设置 ~ 数据库** 打开该部分。获取您数据库的地址、端口、名称和访问信息。 **集成器 – 幸运器** 你可以从这个区域得到连接草稿.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-03-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLXpoLUNOLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLpgInmi6nmj5Lku7YsIOmihOmFjee9riIsImxvY2FsZSI6InpoLUNOIiwibGF5b3V0Ijp7IndpZHRoIjoxMTQ4LCJoZWlnaHQiOjUxNCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTEwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDAwNjk2ODY0MTExNDk4MiwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwieDIiOjAuMjU0MzU1NDAwNjk2ODY0MTMsInkyIjowLjU0MDg1NjAzMTEyODQwNDYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMjYzMDY2MjAyMDkwNTkyMzQsInkiOjAuMTM2MTg2NzcwNDI4MDE1NTUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjI3NTI2MTMyNDA0MTgxMTg2LCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ4MiI6MC45NTk5MzAzMTM1ODg4NTAyLCJ5MiI6MC44MzY1NzU4NzU0ODYzODEzLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2ODY0MTExNDk4MjU3ODQsInkiOjAuMTM2MTg2NzcwNDI4MDE1NTUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3Zlcml0YWJhbmktMDMucG5nIiwiemgtQ04iOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLXpoLUNOLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-03-zh-CN.png" alt="Select the plugin, Pre-configured" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 选择插件">打开您将要连接的插件的配置草稿 。</Card>
+  <Card title="2. 准备配置">复制您自己链接生成的分区 。</Card>
+</CardGroup>
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/LuckPerms/config.yml"
+storage-method: mysql
+data:
+  address: db.example.com:3306
+  database: DATABASE_NAME
+  username: DATABASE_USER
+  password: 'DATABASE_PASSWORD'
+  table-prefix: 'zonely_perms_'
+sync-minutes: 1
+```
+
+</div>
+
+**表格前缀** 价值 *** perms * * 贝斯 ***相配为.**同步分钟:1**仓库中的更新每隔一分钟进行。 保存文件并重新启动游戏服务器 。
+
+---
+
+## 无领导授权和角色分配
+
+您可以直接从控制台命令或发送中导出游戏中的授权角色,无需等待.
+
+### QQ 1. 与球相接的游戏组
+
+Zonely 管理小组中:
+**Users → Roller → Role Insert**
+
+1. 1.类型角色名(如: `VIP`).
+2. **游戏 Authorization → Authorization 权限** 向字段添加组节点(例如). `group.vip`勒克珀姆斯一侧的同一座岛屿 `vip` 组合应被定义。
+3. 许可在网站中的作用 **许可** 从标签中选择 。
+
+### 2. 确定角色的延续时间
+
+**会期** 选择标签上的授权的有效性类型 :
+* **无限制 :** 定义永久授权。
+* **有限 :** 它定义了一段时间后自动屏蔽授权(例如. `30d` = 30天,(按时间计算) `10m` =10分钟).
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r11-sure-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLXpoLUNOLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLml7bpl7TnsbvlnossIOinkuiJsuaXtumXtCIsImxvY2FsZSI6InpoLUNOIiwibGF5b3V0Ijp7IndpZHRoIjo5MzksImhlaWdodCI6Mjk4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo4OTEsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDYzODk3NzYzNTc4Mjc0NzYsInkiOjAuMjg0ODE1NDM2MjQxNjEwNzYsIngyIjowLjkzNjEwMjIzNjQyMTcyNTIsInkyIjowLjQyNTc1NTAzMzU1NzA0Njk3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0NzgxNjgyNjQxMTA3NTYsInkiOjAuMjg0ODE1NDM2MjQxNjEwNzYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA2Mzg5Nzc2MzU3ODI3NDc2LCJ5IjowLjY1MjI2NTEwMDY3MTE0MSwieDIiOjAuOTM2MTAyMjM2NDIxNzI1MiwieTIiOjAuNzk5OTE2MTA3MzgyNTUwNCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDc4MTY4MjY0MTEwNzU2LCJ5IjowLjY1MjI2NTEwMDY3MTE0MSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS5wbmciLCJ6aC1DTiI6Ii9pbWFnZXMvcGFuZWwvcm9sZXMtZ3VpZGUtMjAyNjEwMjUvcjExLXN1cmUtemgtQ04ucG5nIn19 */}
+<img src="/images/panel/roles-guide-20261025/r11-sure-zh-CN.png" alt="Time Type, Role Time" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 时间类型">选择有限或无限角色类型 。</Card>
+  <Card title="2. 角色时间">输入有限授权的有效性时间。</Card>
+</CardGroup>
+
+### QQ 3. 连接用户或存储产品
+
+<Tabs>
+<Tab title="直接向用户指派">
+**滚球 – 角色 Ver** 输入屏幕。选择用户名和您创建的角色。 **zonely_perms_** 按钮时, 授权立即写入数据库。 如果玩家在游戏中 `sync-minutes` 在这段时间里,游戏连接到服务器的瞬间被激活.
+</Tab>
+<Tab title="自动预约仓库产品">
+**储存 · 产品** 编辑 VIP 产品将在该节中出售。 **· 将分配的滚轮** 从字段选择您准备的角色并保存产品。 当购买完成时, 角色和权限会立即被定义, 而无需交付 。
+</Tab>
+</Tabs>
+
+### 4. 跟踪剩余时间
+
+当您打开滚动页上的用户记录时,您可以查看剩余时间和持续时间角色旁边的时钟图标结束的日期。当时间到期时,系统会自动终止角色和游戏中的LuckPerms权限.
+
+---
+
+[幸运者官方来源](https://github.com/LuckPerms/LuckPerms) · [角色](/zh-CN/guides/permissions) · [产品](/zh-CN/guides/products) · [连接和工具](/zh-CN/integrations/overview)

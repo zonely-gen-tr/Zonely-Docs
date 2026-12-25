@@ -1,0 +1,53 @@
+---
+title: "アドバンストバーン"
+description: "選択する アドバンストバンのペナルティ データベース と パネル プロバイダーを選択します。"
+icon: "/images/doc-icons/baglantilar--advancedban.svg"
+---
+
+アドオンとサイトは、パネル上でAdvancedBanで記録されたゲームペナルティを使用するために、同じペナルティデータベースにアクセスする必要があります。
+
+## プラグインをインストールします。
+
+[アドバンストバーンインストールソース](https://github.com/DevLeoko/AdvancedBan) サーバープラットフォームに合ったファイルを取得します。プラグインをインストールして最初の設定を作成します。サーバーが**Plugins/AdvancedBan/config.yml**を閉じた場合は、ファイルを開きます。
+
+## 設定 MySQL の設定
+
+Zonely パネル **設定 → データベース** は、その部分を開きます。 自分のデータベースのアドレス、ポート、名前、アクセス情報を取得します。 既存の構成の関連部分を編集します。
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/AdvancedBan/config.yml"
+UseMySQL: true
+MySQL:
+  IP: DATABASE_HOST
+  DB-Name: DATABASE_NAME
+  Username: DATABASE_USER
+  Password: 'DATABASE_PASSWORD'
+  Port: 3306
+```
+
+</div>
+
+**使用MySQL: true** は SQL ストレージをそのまま開いて、**MySQL** マッチ IP、ポート、データベース名、アクセス情報が下部にあります。ファイルを保存し、ゲームサーバーを再起動します。
+
+## パネルのプロバイダを選択します。
+
+**Add-ons → アップロード → ペンラル設定 → オプション → 編集** は、方法を開きます。 **アドバンストバーン** オプションをアクティブにします。 この画面では、プロバイダが犯罪記録で使用することを決定します。
+
+<a className="zn-doc-figure" href="/images/panel/community-guides-20261025/p01-ceza-saglayicisi-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2ktamEucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2ktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi44K344K544OG44OgLCDjgqLjg4njg5Djg7Pjgrnjg4jjg5Djg7zjg7MsIExpdGVCYW5zIiwibG9jYWxlIjoiamEiLCJsYXlvdXQiOnsid2lkdGgiOjU1NiwiaGVpZ2h0Ijo0NzUsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjUwOCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4xMTUxMDc5MTM2NjkwNjQ3NSwieSI6MC4zNDg0MjEwNTI2MzE1Nzg5NiwieDIiOjAuODg0ODkyMDg2MzMwOTM1MywieTIiOjAuNDcwNTI2MzE1Nzg5NDczNywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MDQ2NzYyNTg5OTI4MDU4LCJ5IjowLjM0ODQyMTA1MjYzMTU3ODk2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4xMTUxMDc5MTM2NjkwNjQ3NSwieSI6MC40NzA1MjYzMTU3ODk0NzM3LCJ4MiI6MC44ODQ4OTIwODYzMzA5MzUzLCJ5MiI6MC41OTI2MzE1Nzg5NDczNjg0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkwNDY3NjI1ODk5MjgwNTgsInkiOjAuNDcwNTI2MzE1Nzg5NDczNywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMTE1MTA3OTEzNjY5MDY0NzUsInkiOjAuNTkyNjMxNTc4OTQ3MzY4NCwieDIiOjAuODg0ODkyMDg2MzMwOTM1MywieTIiOjAuNzE0NzM2ODQyMTA1MjYzMSwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MDQ2NzYyNTg5OTI4MDU4LCJ5IjowLjU5MjYzMTU3ODk0NzM2ODQsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY29tbXVuaXR5LWd1aWRlcy0yMDI2MTAyNS9wMDEtY2V6YS1zYWdsYXlpY2lzaS5wbmciLCJqYSI6Ii9pbWFnZXMvcGFuZWwvY29tbXVuaXR5LWd1aWRlcy0yMDI2MTAyNS9wMDEtY2V6YS1zYWdsYXlpY2lzaS1qYS5wbmcifX0= */}
+<img src="/images/panel/community-guides-20261025/p01-ceza-saglayicisi-ja.png" alt="System, AdvancedBan, LiteBans" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. システム">UseのZonelyCoreのペナルティの記録。</Card>
+  <Card title="2. アドバンストバーン">AdvancedBanのペナルティ店を選ぶ.</Card>
+  <Card title="3. ライムバンズ">LiteBansのペナルティ店を選ぶ.</Card>
+</CardGroup>
+
+## レビュー ペナルティ レコード
+
+**会員設定 → 罰則** セクションから罰の種類を選択します。 ユーザー名で検索し、登録の詳細を開きます。 登録が表示されない場合は、プラグインが正しいデータベースに書き込み、パネルで同じプロバイダが選択されているかどうかを確認してください。
+
+[罰則の設定](/ja/guides/addons/penalty-configuration) · [ペンタリティー](/ja/guides/blocked-users) · [接続とツール](/ja/integrations/overview)

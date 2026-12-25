@@ -1,0 +1,38 @@
+---
+title: "Zonely installeren"
+icon: "/images/doc-icons/baslangic--kurulum.svg"
+---
+
+Installeer Zonely op je eigen server met je eigen domeinnaam. De installatie controleert het domein automatisch. Je hoeft geen Zonely-account aan te maken of te koppelen.
+
+## Voordat u uploadt
+
+- Wijs het domein naar uw webserver. Open het adres in een browser en controleer of het HTTPS certificaat die naam dekt.
+- Controleer of deze extensies zijn ingeschakeld voor PHP 8.2. **PDO MySQL, Sodium, cURL, OpenSSL, mbstring, fileinfo, GD, ZIP**.
+- Schakel voor het gecodeerde pakket **ionCube Loader** in voor de PHP-versie van je site. Controleer of de server de herschrijfregels uit `.htaccess` toepast.
+- Maak een lege MySQL-database aan. Geef de installateur een gebruiker die tabellen kan maken, wijzigen en alleen records in die database schrijven.
+
+Gebruik een lege map. Maak samen een back-up van de bestanden en database voordat u een werksite vervangt.
+
+## Het document root voorbereiden
+
+Upload de site bestanden naar de document root voor het domein. De onderstaande items behoren op hetzelfde niveau. Controleer of verborgen bestanden ook zijn gekopieerd.
+
+`index.php` · `.htaccess` · `Files/`
+
+Privéinstellingen en back-ups buiten de publieke directory houden. PHP heeft schrijftoegang nodig tot de privédirectory. Houd service installateurs buiten de sitemap.
+
+## Automatische activering
+
+1. Open je website op je eigen domein via HTTPS en kies de installatietaal.
+2. Klik op **Volgende**. Het installatieprogramma controleert het domein automatisch. Je hoeft geen Zonely-account aan te maken en geen domein of licentiesleutel in te voeren.
+
+<a className="zn-doc-figure" href="/images/guide-202612/nl/activation.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9ubC9hY3RpdmF0aW9uLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9ndWlkZS0yMDI2MTIvbmwvYWN0aXZhdGlvbi1zb3VyY2UucG5nIiwiYWx0IjoiVGFsZW4gwrcgVm9sZ2VuZGUiLCJodG1sSW1hZ2UiOnRydWUsImxvY2FsZSI6Im5sIiwibGF5b3V0Ijp7IndpZHRoIjoxNTYwLCJoZWlnaHQiOjgxMCwiaW1hZ2VYIjowLCJpbWFnZVkiOjAsImltYWdlV2lkdGgiOjE1NjAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQwMTQ0MjMwNzY5MjMwNzcsInkiOjAuNDgxNDgxNDgxNDgxNDgxNDUsIngyIjowLjc0MDE0NDIzMDc2OTIzMDcsInkyIjowLjYyOTYyOTYyOTYyOTYyOTcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMDIxODc1LCJ5IjowLjU1NTU1NTU1NTU1NTU1NTYsImNvbG9yIjoiIzYwYTVmYSIsInRleHQiOiIxIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjc5Mjg0ODU1NzY5MjMwNzcsInkiOjAuODUxODUxODUxODUxODUxOSwieDIiOjAuOTY3ODQ4NTU3NjkyMzA3NywieTIiOjAuOTg1MTg1MTg1MTg1MTg1MiwiY29sb3IiOiIjYjE5NmZmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44ODAzNDg1NTc2OTIzMDc3LCJ5IjowLjgxNjY2NjY2NjY2NjY2NjcsImNvbG9yIjoiI2IxOTZmZiIsInRleHQiOiIyIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/guide-202612/nl/activation.png" alt="Talen · Volgende" />
+{/* ze:END */}
+</a>
+
+**Gerelateerde gidsen**
+
+[Eerste site-opstelling](/nl/getting-started/initial-site-setup) · [Domein en Zonely-licentie](/nl/getting-started/licenses) · [Domein en DNS](/nl/getting-started/domain-and-dns)

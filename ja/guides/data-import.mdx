@@ -1,0 +1,114 @@
+---
+title: "変換"
+description: "サポートされているソースからデータを転送します。リソース接続と転送方向を用意します。"
+icon: "/images/doc-icons/rehberler--veri-tasima.svg"
+---
+
+## 既存のサイトを移行する前に
+
+ソースと宛先の両方をバックアップします。 空のデータベースにインポートをテストします。 アカウント、製品、注文数を比較します。 製品、カテゴリ、およびサンプルレコードに関するアカウント関係を確認します。
+
+テストとスクリーンショットのサンプルレコードを使用します。 パブリックフォルダの外にデータベースのエクスポートと一時的なインポートファイルを保持します。
+
+## 店舗移転・会員輸入
+
+ソースごとに1つのワークフローを選択します。アカウントを単独で動かすには、パッケージ内のメンバーセクションに従ってください。それは、製品、注文、パスワード、権限を除外します。クレジット転送はデフォルトでオフです。
+
+ストア転送のために、アーカイブをプライベートディレクトリに抽出します。パッケージガイドのソースのエクスポートと準備コマンドに従ってください。不足している画像、スキップされたレコードや製品マッピングを確認します。
+
+`zonely-migration.zip` · `README.txt` · `bundle/manifest.json`
+
+先物をチェックします。このコマンドはデータベースの行を差し込み、ローカルチェックポイントを作成せずに結果を表示します。マッピングを変更した後にチェックを繰り返します。
+
+`php zonely.php check-site`
+
+バックアップを確認し、保存先をメンテナンスモードにします。 インポートを実行する前にソース、宛先、カウントを確認します。 レポートと製品の配送設定を確認します。 インポートされたアカウントのパスワードリセットを計画します。
+
+`php zonely.php import-site`
+
+**設定 → 変換** から **サポートされているリソースのデータ** 転送することができます Zonely. データベース接続またはファイル転送は、ソースの種類に応じて使用されます。 開始する前に、ソースデータと既存の Zonely インストールバックアップを取ります。
+
+## ソースを選択し、方向を転送する
+
+**ソフトウェアの種類** リストからサポートされているソースを選択します。 データベースから転送するホスト、ポート、ユーザー、パスワード、データベース名を入力します。 ファイル転送で選択したメソッドがサポートするファイルを用意します。
+
+ソースリンクは、データによって受信される古いインストールの情報をです。 適切なソースが選択と接続にアクセス可能であることを確認してください。
+
+## 転送を開始
+
+情報完了後 **取引を開始** ボタンを使用します。結果通知と転送されたレコードを確認します。ファイルを選択するか、フォームを記入しても、自己爆発的を開始しません。
+
+## リソースと詳細な手順をサポート
+
+<Accordion title="対応するWebソフトウェア">
+
+## リーダーOS ソースの入力
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-01-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMS1qYS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAxLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Iua6tuaOpeOCveODleODiOOCpuOCp+OCouOAgea6tuaOpeOBrumWouS/giIsImxvY2FsZSI6ImphIiwibGF5b3V0Ijp7IndpZHRoIjoxMTQ4LCJoZWlnaHQiOjc1NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTEwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wODM2MjM2OTMzNzk3OTA5NSwieSI6MC4yNjY1NzgyNDkzMzY4NywieDIiOjAuOTE2Mzc2MzA2NjIwMjA5MSwieTIiOjAuMzI0OTMzNjg3MDAyNjUyNSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MjUwODcxMDgwMTM5MzcyLCJ5IjowLjI2NjU3ODI0OTMzNjg3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNjM1ODg4NTAxNzQyMTYwMywieSI6MC4zODcyNjc5MDQ1MDkyODM4MywieDIiOjAuOTM2NDExMTQ5ODI1Nzg0LCJ5MiI6MC43OTQ0Mjk3MDgyMjI4MTE3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0NTEyMTk1MTIxOTUxMjEsInkiOjAuMzg3MjY3OTA0NTA5MjgzODMsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAxLnBuZyIsImphIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaS10YXNpbWEtMDEtamEucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-01-ja.png" alt="Welding software, Welding connection" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 溶接ソフトウェア">Select LeaderOS または Minexon; 接続は、古いソフトウェアのデータベース上で行われます。</Card>
+  <Card title="2. 溶接の関係">Enter ホスト、ポート、ユーザ、パスワード、データベース名。</Card>
+</CardGroup>
+
+**ソフトウェアの種類** フィールドで **リーダーOS** 選択します。 ホスト、ポート、ユーザー、パスワード、データベース名を、古いソフトウェアのリンク情報に記入します。 これらは、受信するデータへのリンクです。 ホストとポートがこのサーバーからアクセス可能であることを確認してください。
+
+ソースの検証後 **取引を開始** ボタンを使用します。 回転結果を読みます。 転送が完了していない、フォームだけで満たされています。
+
+## Minexon ソースを入力します。
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-02-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMi1qYS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAyLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuODn+ODjeOCr+OCveODs+i7oumAgSIsImxvY2FsZSI6ImphIiwibGF5b3V0Ijp7IndpZHRoIjoxMTQ4LCJoZWlnaHQiOjc1NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTEwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wODM2MjM2OTMzNzk3OTA5NSwieSI6MC4yNjY1NzgyNDkzMzY4NywieDIiOjAuOTE2Mzc2MzA2NjIwMjA5MSwieTIiOjAuMzI0OTMzNjg3MDAyNjUyNSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MjUwODcxMDgwMTM5MzcyLCJ5IjowLjI2NjU3ODI0OTMzNjg3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMi5wbmciLCJqYSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAyLWphLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-02-ja.png" alt="Minexon transfer" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. ミネソタの転送">Minexonデータベースの同じ接続領域をフィールします。</Card>
+</CardGroup>
+
+**ミネソタ** 選択すると、この溶接に同じ接続領域が使用されます。 古いデータベースの情報を入力します。 正しいソフトウェアと正しいデータベースがプロセスの前に再び選択されていることを確認してください。
+
+</Accordion>
+
+<Accordion title="サポートされているアカウントファイルと転送指示">
+
+## インポートAuthMeファイル
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-03-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMy1qYS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAzLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkF1dGhNZSBTUUxpdGXjg5XjgqHjgqTjg6vjgIHnpL7lhoXou6LpgIHplovlp4siLCJsb2NhbGUiOiJqYSIsImxheW91dCI6eyJ3aWR0aCI6MTE0OCwiaGVpZ2h0Ijo1OTAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDgzNjIzNjkzMzc5NzkwOTUsInkiOjAuNTgzMDUwODQ3NDU3NjI3MSwieDIiOjAuOTE2Mzc2MzA2NjIwMjA5MSwieTIiOjAuNjU3NjI3MTE4NjQ0MDY3OCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MjUwODcxMDgwMTM5MzcyLCJ5IjowLjU4MzA1MDg0NzQ1NzYyNzEsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjgwNTc0OTEyODkxOTg2MDYsInkiOjAuNzg4MTM1NTkzMjIwMzM5LCJ4MiI6MC45MzY0MTExNDk4MjU3ODQsInkyIjowLjg1MjU0MjM3Mjg4MTM1NTgsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ1MTIxOTUxMjE5NTEyMSwieSI6MC43ODgxMzU1OTMyMjAzMzksInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAzLnBuZyIsImphIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaS10YXNpbWEtMDMtamEucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-03-ja.png" alt="AuthMe SQLite file, In-house transfer start" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. AuthMe SQLiteファイル">Select AuthMe .db ファイルが利用可能; MySQL ドメインは、このモードではクローズされます。</Card>
+  <Card title="2. 社内転送開始">ファイル拡張子 - Transfer.com -</Card>
+</CardGroup>
+
+**AuthMe .db (インポート)** はオプションを開きます。 MySQL 領域はクローズされ、ファイル選択が表示されます。 利用可能な AuthMe SQLite ファイルを選択します。 サポートされている拡張子 **.db, .sqlite, .sqlite3** と **.db3の特長** は、形状です。 このフィールドに SQL テキストバックアップをインストールしないでください。
+
+**ファイルの選択**はファイルのみを用意します。 **取引を開始** ボタンで起動し、結果通知を確認します。
+
+## AuthMe ファイルのエクスポート
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-04-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wNC1qYS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTA0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkF1dGhNZSAuZGIg44CB44OV44Kh44Kk44Or55Sf5oiQIiwibG9jYWxlIjoiamEiLCJsYXlvdXQiOnsid2lkdGgiOjEwOTgsImhlaWdodCI6NDIzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA4NzQzMTY5Mzk4OTA3MTA0LCJ5IjowLjQ3NTE3NzMwNDk2NDUzOSwieDIiOjAuOTEyNTY4MzA2MDEwOTI5LCJ5MiI6MC41NzkxOTYyMTc0OTQwODk4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkyMTY3NTc3NDEzNDc5MDUsInkiOjAuNDc1MTc3MzA0OTY0NTM5LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC43OTY5MDM0NjA4Mzc4ODcxLCJ5IjowLjcwNDQ5MTcyNTc2ODMyMTUsIngyIjowLjkzMzUxNTQ4MjY5NTgxMDUsInkyIjowLjc5NDMyNjI0MTEzNDc1MTgsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQyNjIyOTUwODE5NjcyMiwieSI6MC43MDQ0OTE3MjU3NjgzMjE1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wNC5wbmciLCJqYSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTA0LWphLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-04-ja.png" alt="Create AuthMe .db, File generation" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. AuthMe .db を作成する">AuthMe のファイル生成の方向を選択します。 Zonely.</Card>
+  <Card title="2. ファイルの生成">プロセスが成功したときにダウンロードエリアが開きます。</Card>
+</CardGroup>
+
+**AuthMe .db (エクスポート) を作成する** ボタンを押しながら、オプションの **取引を開始** を開きます。 成功した結果の 1 つのダウンロードエリアからファイルを入手してください。 送信された登録情報を確認してください。
+
+AuthMe のインストールで、対応する場所に生成されたファイルを配置します。 接続とドメインマッピングのために [AuthMe の使い方](/ja/integrations/authme)for バックアップ [ライブラリ](/ja/guides/database#yedekleme-ve-geri-yukleme) ガイドを使用します。
+
+</Accordion>

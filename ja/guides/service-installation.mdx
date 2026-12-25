@@ -1,0 +1,40 @@
+---
+title: "自分のサーバーにサービスをインストールする"
+icon: "/images/doc-icons/ui-server.svg"
+description: "WindowsまたはLinuxパッケージをダウンロードし、設定を実行して、関連する管理者ページ上の接続をテストします。"
+---
+
+必要なサービスだけをダウンロードしてください。メインのウェブサイトは独立して運営されています。DiscordボットとZonely MCPは、ローカルサービスのインストールなしで動作します。
+
+## パッケージを選択します。
+
+| ダウンロード | Windows | Linux | SHA256 |
+| --- | --- | --- | --- |
+| LiveKit | [Windows](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest/download/Zonely-LiveKit-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest/download/Zonely-LiveKit-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest) |
+| Minigame | [Windows](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest) |
+| AFK | [Windows](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest/download/Zonely-AFK-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest/download/Zonely-AFK-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest) |
+| SFTPGo | [Windows](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest) |
+| WAF | [Windows](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest) |
+
+## ウィンドウズまたはLinux
+
+1. オペレーティングシステム用のZIPをダウンロードします。同じリリースのファイルでチェックサムを比較します。 アーカイブをWebルート外に別のディレクトリに抽出します。
+
+   `SHA256SUMS.txt`
+2. 設定ファイルのサイトフィールドにドメインを入力します。プロトコル、パス、およびwwwプレフィックスを省略します。DNSレコードをサービス用に準備します。
+
+   `setup.json → site → example.com`
+3. Windows 10 または 11 では、Docker Desktop で Linux コンテナを選択します。Windows Server の場合、Linux 仮想マシンの Linux 手順に従います。
+
+   `Setup-Windows.cmd`
+4. Docker Engine と Compose v2 を Linux で使用します。このコマンドは、抽出されたディレクトリから実行します。
+
+   `bash setup-linux.sh`
+
+## 接続を確認する
+
+起動後、そのサービスの設定を開きます。 保存する前に接続をテストします。 パブリックディレクトリ、リポジトリ、サポートメッセージからコネクションファイル、環境変数、キーを保持してください。
+
+**関連ガイド**
+
+[会議・会議](/ja/guides/meeting) · [ミニゲームスタジオ](/ja/guides/minigame-studio) · [Minecraft AFKボット](/ja/guides/minecraft-afk-bot) · [テンプレート](/ja/guides/templates) · [防火壁および交通](/ja/guides/firewall-waf)

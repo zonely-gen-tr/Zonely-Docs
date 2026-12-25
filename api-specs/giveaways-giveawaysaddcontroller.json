@@ -1,0 +1,180 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kayıt ver",
+    "version": "1.0",
+    "description": "Kayıt ver işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Giveaways_GiveawaysAddController_POST",
+        "summary": "Kayıt ver",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Giveaways"
+              ],
+              "default": "Giveaways"
+            },
+            "example": "Giveaways"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "GiveawaysAddController"
+              ],
+              "default": "GiveawaysAddController"
+            },
+            "example": "GiveawaysAddController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "credit": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "winnerCredit": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "products": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "winnerProducts": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "host": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "nodeUcreti": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "winnerHost": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "goldPay": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "winnerPay": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "ozelCekilis": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "cekilisResim": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "cekilisUcreti": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "winnerPrivate": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "developerID": {
+                    "type": "string",
+                    "description": "İlgili kaydın kimliği."
+                  },
+                  "giveawayName": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "giveawayContent": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "giveawayStartDate": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "maxUser": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "giveawayEndDate": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "tableTitles": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "tableData": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "image": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Görsel."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Giveaways&container=GiveawaysAddController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --form 'type=ALAN_DEGERI' \\\n  --form 'credit=ALAN_DEGERI' \\\n  --form 'winnerCredit=ALAN_DEGERI' \\\n  --form 'products=ALAN_DEGERI' \\\n  --form 'winnerProducts=ALAN_DEGERI' \\\n  --form 'host=ALAN_DEGERI' \\\n  --form 'nodeUcreti=ALAN_DEGERI' \\\n  --form 'winnerHost=ALAN_DEGERI' \\\n  --form 'goldPay=ALAN_DEGERI' \\\n  --form 'winnerPay=ALAN_DEGERI' \\\n  --form 'ozelCekilis=ALAN_DEGERI' \\\n  --form 'cekilisResim=ALAN_DEGERI' \\\n  --form 'cekilisUcreti=ALAN_DEGERI' \\\n  --form 'winnerPrivate=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

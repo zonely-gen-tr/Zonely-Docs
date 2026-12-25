@@ -1,0 +1,70 @@
+---
+title: "PayTR Havale / EFT"
+description: "PayTR Havale / EFT hesabını ve nihai ödeme bildirimini bağlayın."
+icon: "/images/doc-icons/odemeler--paytr-eft.png"
+---
+
+<img src="/images/doc-icons/odemeler--paytr-eft.png" alt="PayTR Havale / EFT logosu" width="56" height="56" style={{borderRadius: "12px"}} />
+
+PayTR Havale / EFT hesabını ve nihai ödeme bildirimini bağlayın.
+
+## Sağlayıcı bilgilerini alın
+
+PayTR mağazanızın Havale/EFT hizmetini ve entegrasyon bilgilerini hazırlayın. Kart yöntemiyle aynı başlıklara sahip olsa da panelde **PayTR Havale / EFT** altyapısını seçin.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-paytr-eft-2.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTIucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTWHEn2F6YSBObywgTWHEn2F6YSBQYXJvbGEsIE1hxJ9hemEgR2l6bGkgQW5haHRhciIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjo1NjIsImhlaWdodCI6NDI4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1MTQsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDY0MDU2OTM5NTAxNzc5MjYsInkiOjAuMjI4OTcxOTYyNjE2ODIyNDMsIngyIjowLjk0MTI4MTEzODc5MDAzNTYsInkyIjowLjQxNTg4Nzg1MDQ2NzI4OTcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU5MDc0NzMzMDk2MDg1NCwieSI6MC4yMjg5NzE5NjI2MTY4MjI0MywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDY0MDU2OTM5NTAxNzc5MjYsInkiOjAuNDc4OTcxOTYyNjE2ODIyNDYsIngyIjowLjk0MTI4MTEzODc5MDAzNTYsInkyIjowLjY2ODIyNDI5OTA2NTQyMDYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU5MDc0NzMzMDk2MDg1NCwieSI6MC40Nzg5NzE5NjI2MTY4MjI0NiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDY0MDU2OTM5NTAxNzc5MjYsInkiOjAuNzI4OTcxOTYyNjE2ODIyNCwieDIiOjAuOTQxMjgxMTM4NzkwMDM1NiwieTIiOjAuOTE4MjI0Mjk5MDY1NDIwNiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTkwNzQ3MzMwOTYwODU0LCJ5IjowLjcyODk3MTk2MjYxNjgyMjQsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-paytr-eft-2.png" alt="Mağaza No, Mağaza Parola, Mağaza Gizli Anahtar" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Mağaza No">merchant_id → PayTR Mağaza No.</Card>
+  <Card title="2. Mağaza Parola">merchant_key → PayTR Şifresi.</Card>
+  <Card title="3. Mağaza Gizli Anahtar">merchant_salt → PayTR Özel Anahtarı.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-paytr-eft-5.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTmloYWkgQmlsZGlyaW0gVVJMLCBLQVlERVQiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6MTU0NSwiaGVpZ2h0Ijo0MTYsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjE0OTcsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDIyNjUzNzIxNjgyODQ3ODk4LCJ5IjowLjU0MzI2OTIzMDc2OTIzMDcsIngyIjowLjk3NjA1MTc3OTkzNTI3NSwieTIiOjAuNzIxMTUzODQ2MTUzODQ2MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45ODI1MjQyNzE4NDQ2NjAyLCJ5IjowLjU0MzI2OTIzMDc2OTIzMDcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAyMzMwMDk3MDg3Mzc4NjQxLCJ5IjowLjgwNTI4ODQ2MTUzODQ2MTYsIngyIjowLjE2Mzc1NDA0NTMwNzQ0MzM0LCJ5MiI6MC45MTU4NjUzODQ2MTUzODQ2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjE3MDIyNjUzNzIxNjgyODQ4LCJ5IjowLjgwNTI4ODQ2MTUzODQ2MTYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-paytr-eft-5.png" alt="Nihai Bildirim URL, KAYDET" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Nihai Bildirim URL">EFT kaydınızın Callback URL adresini girin.</Card>
+  <Card title="2. KAYDET">Protokolü ve tam adres yolunu kontrol ederek kaydedin.</Card>
+</CardGroup>
+
+## Zonely kaydını hazırlayın
+
+Yönetim panelinde **Mağaza → Ödeme Yöntemleri** bölümünü açın. **Ödeme Yöntemi Ekle** ile yeni kayıt hazırlayın; **Başlık** alanına kullanıcıya gösterilecek adı yazın. Altyapı listesinden **PayTR (EFT)** seçin.
+
+| Zonely alanı | Girilecek bilgi |
+| --- | --- |
+| **PayTR Mağaza No** | merchant_id / Mağaza No. |
+| **PayTR Şifresi** | merchant_key / Mağaza Parola. |
+| **PayTR Özel Anahtarı** | merchant_salt / Mağaza Gizli Anahtar. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-paytr_eft.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheXRyX2VmdC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGF5dHJfZWZ0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlBheVRSIE1hxJ9hemEgTm8sIFBheVRSIMWeaWZyZXNpLCBQYXlUUiDDlnplbCBBbmFodGFyxLEiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjIwOCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjEzOTQyMzA3NjkyMzA3NjkzLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC4zNDEzNDYxNTM4NDYxNTM4NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjEzOTQyMzA3NjkyMzA3NjkzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4zOTkwMzg0NjE1Mzg0NjE1NiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNjAwOTYxNTM4NDYxNTM4NCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjM5OTAzODQ2MTUzODQ2MTU2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC42NTg2NTM4NDYxNTM4NDYxLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC44NjA1NzY5MjMwNzY5MjMxLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNjU4NjUzODQ2MTUzODQ2MSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-paytr_eft.png" alt="PayTR Mağaza No, PayTR Şifresi, PayTR Özel Anahtarı" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. PayTR Mağaza No">Aynı sağlayıcı hesabındaki PayTR Mağaza No bilgisini girin.</Card>
+  <Card title="2. PayTR Şifresi">Aynı sağlayıcı hesabındaki PayTR Şifresi bilgisini girin.</Card>
+  <Card title="3. PayTR Özel Anahtarı">Aynı sağlayıcı hesabındaki PayTR Özel Anahtarı bilgisini girin.</Card>
+</CardGroup>
+
+## Bildirim adresini bağlayın
+
+Kaydı sakladıktan sonra **Düzenle** ile yeniden açın. **Callback URL** satırındaki kopyalama düğmesiyle bu kayda ait tam adresi alın. Sağlayıcıdaki bildirim alanına, sorgu parametreleri dahil, bu adresi aktarın.
+
+PayTR Havale/EFT ayarlarındaki **Nihai Bildirim URL** alanını bu kaydın Callback URL değeriyle doldurun. Ara Bildirim URL, tamamlanmış ödemenin nihai bildirim adresinden farklıdır.
+
+## İşlemi takip edin
+
+Ödemeyi **Mağaza → Ödemeler** bölümünden açın. Sağlayıcının işlem numarasını, tutarı ve ödeme durumunu ilgili kayıtla karşılaştırın. Bakiye yüklenmesi ile ürün teslimi ayrı kayıtlardan izlenir.
+
+[PayTR Havale / EFT kaynağı](https://dev.paytr.com/havale-eft-iframe-api) · [Ödeme kayıtları ve geçmiş](/guides/payment-gateways) · [Ödeme yöntemleri](/payments/overview)

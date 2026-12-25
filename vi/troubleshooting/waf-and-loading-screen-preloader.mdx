@@ -1,0 +1,57 @@
+---
+title: "Máy tính xách tay và màn hình nạp (máy tải)"
+description: "Quy tắc không đóng màn hình tải trên trang web, vấn đề xảy ra khi trình duyệt « Khu vực riêng » WAF xác thực và đóng."
+icon: "/images/doc-icons/ui-shield-half.svg"
+---
+
+Zonely được cài đặt vào lần đầu tiên mở trang web của bạn (hình ảnh nạp trước/ mức độ), nó không phải là một hiệu ứng đồ họa hay hiệu ứng tạm dừng thẩm mỹ bình thường. **Riêng Zonely WAF (Nồng lửa ứng dụng)** Động cơ là một lá chắn bảo mật quan trọng chạy phần nghìn giây phía sau của trình duyệt xác thực (thử thách gỡ lông mày) và bảo vệ lớp 7
+
+<Warning>
+  **Quy tắc an toàn được chuẩn:** Từ bảng quản lý, biên tập sắc thái hay tùy thích CSSMã /JS (`display: none`Chụp màn hình với các lớp ngăn cách... **Không nên đóng cửa hoàn toàn**Đóng màn hình này sẽ khoá trang của bạn và chặn những vị khách hợp pháp.
+</Warning>
+
+---
+
+## Màn hình trọng tải trên nền là gì?
+
+Những tiến trình sau được lấy ra sau khi người truy cập vào trang web của bạn:
+
+1. **Độ chính xác của bộ duyệt (JavaScript Thử thách:** Nếu du khách là một con người/người chứng kiến hoặc một robot tấn công tự động, công cụ cạo hoặc SQL Trong trình duyệt, nó quét trong 0,2 đến 0.5 giây.
+2. **Tạo phiên chạy bảo mật:** Name CSRF và WAF hiệu bài phiên chạy (tken) được chỉ định cho phiên họp của người truy cập.
+3. **Điều khoản bảo mật trang:** Xác định thành công, khoảnh khắc được tải lên màn hình chính nó biến mất và khách truy cập trực tiếp vào trang web.
+
+---
+
+## Nếu màn hình tải lên đóng rồi thì sao?
+
+Khi màn hình tải bị ẩn với đặc biệt CSS Hoặc vô hiệu hóa, những vấn đề cấp thiết này nảy sinh trong hệ thống:
+
+<AccordionGroup>
+  <Accordion title="1. 403 bị cấm và vòng quay Vô tận (Chalenge Loop)" defaultOpen>
+    * **Vấn đề:** WAF Mở trang DOM Không hoàn thành.
+    * **Kết luận:** Động cơ an ninh phát hiện yêu cầu từ tàu đến đây là giao thông đáng ngờ. `HTTP 403 Forbidden` Lỗi được đưa ra hoặc trang đi vào vòng lặp vô tận bằng cách tiếp tục tải lại.
+  </Accordion>
+
+  <Accordion title="2. Mất tiền mua hàng và đồ đạc" defaultOpen>
+    * **Vấn đề:** Bản ghi và CSRF Không thể sản xuất những vật bảo mật cần phải được tạo ra trong khi tải màn hình.
+    * **Kết luận:** Khi người dùng nhận sản phẩm từ cửa hàng, tải lên cân bằng hoặc điền vào mẫu đăng ký/ nhập *"Sự xác thực bị lỗi"* hay *"Xin đáp lại"* lỗi; thanh toán và dòng lệnh bị ngắt quãng.
+  </Accordion>
+
+  <Accordion title="3. Phòng chống lại lớp 7 những cuộc tấn công và Bot Blitz" defaultOpen>
+    * **Vấn đề:** Mọi yêu cầu thô từ máy phục vụ được gửi trực tiếp đến cơ sở dữ liệu và PHP lõi như bộ lọc robot bị bỏ qua.
+    * **Kết luận:** Máy chủ của bạn hoàn toàn dễ bị HTTP lũ lụt, kiểm tra tài khoản thô bạo và rô bốt thư rác tự động; chậm hoặc tai nạn từ việc tiêu thụ quá nhiều nguồn.
+  </Accordion>
+
+  <Accordion title="4. Trang trắng và giao diện chủ đề">
+    * **Vấn đề:** Tài sản kiểu dáng và văn lệnh của sắc thái được cấu trúc để đồng bộ hóa với việc kiểm tra bảo mật.
+    * **Kết luận:** Khi màn hình bị ép buộc, bộ nhớ tạm duyệt sẽ được gắn kết với WAF; một màn hình trắng trắng (mành trắng) có thể được thấy đối với khách.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Dùng chính xác và giải pháp
+
+* **Thả xuống như Hiển thị:** Zonely WAF là màn hình đã được nạp xong ngay sau khi một trong mười giây cho người dùng hợp lệ và không ảnh hưởng tiêu cực đến kinh nghiệm người dùng.
+* **Tự chọn CSS:** Bảng quản lý -> Thiết lập sắc thái -> Tự chọn CSS trường `.preloader { display: none; }` Nếu không thêm những mã này, hãy bỏ ngay lập tức.
+* **Độ sạch bộ nhớ tạm:** Từ bàn phím đến người dùng của bạn những người sống trong trang sức trên màn hình tải `Ctrl + F5` (Vì Mac `Cmd + Shift + R`) Khuyên bộ lọc bộ nhớ tạm bộ nhớ tạm làm sạch.

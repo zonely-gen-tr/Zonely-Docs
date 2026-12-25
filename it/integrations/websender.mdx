@@ -1,0 +1,81 @@
+---
+title: "ZonelyWebSender"
+description: "Installare la connessione portless o portless per la consegna dello script Minecraft."
+icon: "/images/doc-icons/baglantilar--websender.svg"
+---
+
+ZonelyWebSender è con la console dei comandi del server Minecraft dal sito. Il sito si collega al plugin nella connessione della porta; il plugin nella connessione senza porta funziona dal sito.
+
+## Installa il plugin
+
+[Pubblicazioni ufficiali](https://github.com/zonely-gen-tr/ZonelyWebSender/releases) Scarica il file JAR. **plugs/** Mettilo nella cartella e formato nel primo avviamento **Plugins/ZonelyWebSender/config.yml** aprire il file.
+
+## Selezionare il tipo di connessione
+
+<Tabs>
+<Tab title="con porto">
+<div className="zn-developer-code">
+
+```yaml title="Con una porta · config.yml" icon="/images/doc-icons/ui-file-code.svg" lines highlight={1-3}
+connection-mode: port
+socketPort: 9876
+socketPassword: 'YOUR_LONG_UNIQUE_PASSWORD'
+relay-url: ''
+```
+
+</div>
+
+**Presa di presa**TCP porta che separa il vostro hosting per WebSender. **Presapassword**La password comune che userete sul pannello.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-web-port-it.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydC1pdC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXdlYi1wb3J0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Ik1vZGFsaXTDoCBkaSBjb25uZXNzaW9uZSwgSW5kaXJpenpvIElQIGRlbCBzZXJ2ZXIsIFBvcnRhIGRlbCBwbHVnaW4sIFBhc3N3b3JkIGRlbCBwbHVnaW4iLCJsb2NhbGUiOiJpdCIsImxheW91dCI6eyJ3aWR0aCI6NzczLCJoZWlnaHQiOjM5MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC4yMTExOTU5Mjg3NTMxODA2NiwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjMxODA2NjE1Nzc2MDgxNDI2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuMjExMTk1OTI4NzUzMTgwNjYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC41NDQ1MjkyNjIwODY1MTQsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC42NTEzOTk0OTEwOTQxNDc2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNTQ0NTI5MjYyMDg2NTE0LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNjgxOTMzODQyMjM5MTg1NywieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjc4ODgwNDA3MTI0NjgxOTQsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC42ODE5MzM4NDIyMzkxODU3LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuODE5MzM4NDIyMzkxODU3NSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjkyNjIwODY1MTM5OTQ5MSwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjgxOTMzODQyMjM5MTg1NzUsInRleHQiOiI0IiwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXdlYi1wb3J0LnBuZyIsIml0IjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4td2ViLXBvcnQtaXQucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-web-port-it.png" alt="Connection mode, Server IP Address, Plugin Port, Plugin Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Modalità di connessione">Match con la selezione port o senza porta sul plugin.</Card>
+  <Card title="2. Indirizzo IP del server">Enter la contromiglia nella configurazione del server.</Card>
+  <Card title="3. Aggiungi al porto">Enter la contromiglia nella configurazione del server.</Card>
+  <Card title="4. Password di inserimento">Enter la contromiglia nella configurazione del server.</Card>
+</CardGroup>
+</Tab>
+<Tab title="senza porto">
+<div className="zn-developer-code">
+
+```yaml title="Senza una porta · config.yml" icon="/images/doc-icons/ui-file-code.svg" lines highlight={1-3}
+connection-mode: portless
+relay-url: 'https://example.com'
+socketPassword: 'YOUR_LONG_UNIQUE_PASSWORD'
+poll-ticks: 20
+```
+
+</div>
+
+**Relè-url** Digitare l'indirizzo root del tuo sito HTTPS nel campo. **Presapassword** il pannello dovrebbe essere lo stesso. In questa modalità, il plugin si connette al sito verso l'esterno.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-web-portless-it.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydGxlc3MtaXQucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydGxlc3Mtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTW9kYWxpdMOgIGRpIGNvbm5lc3Npb25lLCBJbmRpcml6em8gSVAgZGVsIHNlcnZlciwgcGFzc3dvcmQgZGVsIHBsdWdpbiIsImxvY2FsZSI6Iml0IiwibGF5b3V0Ijp7IndpZHRoIjo3NzMsImhlaWdodCI6MzM5LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo3MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjI0NDgzNzc1ODExMjA5NDQsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC4zNjg3MzE1NjM0MjE4Mjg5LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuMjQ0ODM3NzU4MTEyMDk0NCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjYzMTI2ODQzNjU3ODE3MTEsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC43NTUxNjIyNDE4ODc5MDU2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNjMxMjY4NDM2NTc4MTcxMSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjc5MDU2MDQ3MTk3NjQwMTIsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC45MTQ0NTQyNzcyODYxMzU3LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNzkwNTYwNDcxOTc2NDAxMiwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4td2ViLXBvcnRsZXNzLnBuZyIsIml0IjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4td2ViLXBvcnRsZXNzLWl0LnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-web-portless-it.png" alt="Connection mode, Server IP Address, Plugin Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Modalità di connessione">Match con la selezione port o senza porta sul plugin.</Card>
+  <Card title="2. Indirizzo IP del server">Enter la contromiglia nella configurazione del server.</Card>
+  <Card title="3. Inserisci la password">Enter la contromiglia nella configurazione del server.</Card>
+</CardGroup>
+</Tab>
+</Tabs>
+
+## Creare un record di pannello
+
+Pannello di gestione **Conservare → Server** aprire la parte. Aggiungere un nuovo server o modificare il record corrispondente. Come veicolo **websender**Selezionare la modalità che si utilizza sul plugin come un link. TCP porta e password in modalità porta. Utilizzare la stessa password comune in modalità senza porta.
+
+Salvare il file e riavviare il server di gioco. Selezionare la registrazione che si prepara come server di consegna del prodotto.
+
+## Visualizza link
+
+Se c'è un timeout sulla connessione della porta, è possibile confrontare l'accesso e la porta TCP; indirizzo del sito, accesso HTTPS e password comune in modalità senza porta. Se la connessione è installata, ma se il prodotto non viene fornito, controllare la selezione del server e il comando della console.
+
+[Progetto e configurazione](https://github.com/zonely-gen-tr/ZonelyWebSender) · [Server](/it/guides/servers) · [Collegamenti e strumenti](/it/integrations/overview)

@@ -1,0 +1,51 @@
+---
+title: "गैर-सेवा प्राधिकरण"
+description: "उपयोगकर्ता या उत्पाद के साथ स्थायी और स्थायी रूप से LuckPerms समूहों को ले लो।"
+icon: "/images/doc-icons/baglantilar--luckperms.svg"
+---
+
+आप सीधे LuckPerms समूह से जुड़कर गेम प्राधिकरण की भूमिका के माध्यम से कंसोल कमांड की प्रतीक्षा किए बिना साइट भूमिका दे सकते हैं। यह सुविधा [LuckPerms](/hi/integrations/luckperms) कनेक्शन के माध्यम से काम करता है।
+
+<Note>
+**संयुक्त संरचना:** Zonely की मुख्य भूमिका प्रणाली और स्किन्सरिस्टोररर टेबल सामान्य संरचना में हैं, इसलिए अतिरिक्त तालिका लागत या रिले सर्वर के बिना एक अनुकूलित प्रणाली है। खिलाड़ी सीधे गेम में सर्वर में प्रवेश करते समय साइट से परिभाषित भूमिका और प्राधिकरण में परिलक्षित होता है।
+</Note>
+
+## सामान्य भंडारण तैयार करना
+
+[LuckPerms लिंक](/hi/integrations/luckperms) पूरा डेटाबेस और गेम सर्वर डेटाबेस **zonely_perms_** तालिका उपसर्ग का उपयोग करें।
+
+## वीआईपी भूमिका
+
+**उपयोगकर्ता → रोलर → रोल इंसर्टर** का रास्ता खुला है। प्रकार भूमिका का नाम और **खेल Authorization → Authorization अनुमतियाँ** क्षेत्र **समूह.vip** जोड़। LuckPerms पक्ष **VIP** समूह पर भी यही नाम होना चाहिए। इन-साइट अनुमतियों की भूमिका **परमिट** टैब से चुनें।
+
+## समय चुनें
+
+**अवधि** टैब पर स्थायी प्राधिकरण के लिए अंतिम **लिमिटेड** चयन के साथ **असीमित**for प्राधिकरण। सीमित भूमिका में समय दर्ज करें; उदाहरण के लिए **30d** तीस दिन, **10 मीटर** का मतलब दस मिनट है। रोलू के साथ सहेजें।
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r11-sure-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLgpLjgpK7gpK8g4KSV4KS+IOCkquCljeCksOCkleCkvuCksCwg4KSw4KWL4KSyIOCkn+CkvuCkh+CkriIsImxvY2FsZSI6ImhpIiwibGF5b3V0Ijp7IndpZHRoIjo5MzksImhlaWdodCI6Mjk4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo4OTEsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDYzODk3NzYzNTc4Mjc0NzYsInkiOjAuMjg0ODE1NDM2MjQxNjEwNzYsIngyIjowLjkzNjEwMjIzNjQyMTcyNTIsInkyIjowLjQyNTc1NTAzMzU1NzA0Njk3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0NzgxNjgyNjQxMTA3NTYsInkiOjAuMjg0ODE1NDM2MjQxNjEwNzYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA2Mzg5Nzc2MzU3ODI3NDc2LCJ5IjowLjY1MjI2NTEwMDY3MTE0MSwieDIiOjAuOTM2MTAyMjM2NDIxNzI1MiwieTIiOjAuNzk5OTE2MTA3MzgyNTUwNCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDc4MTY4MjY0MTEwNzU2LCJ5IjowLjY1MjI2NTEwMDY3MTE0MSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS5wbmciLCJoaSI6Ii9pbWFnZXMvcGFuZWwvcm9sZXMtZ3VpZGUtMjAyNjEwMjUvcjExLXN1cmUtaGkucG5nIn19 */}
+<img src="/images/panel/roles-guide-20261025/r11-sure-hi.png" alt="Time Type, Role Time" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. समय प्रकार">सीमित या असीमित भूमिकाओं का चयन करें।</Card>
+  <Card title="2. रोल टाइम">Enter सीमित प्राधिकरण के लिए समय।</Card>
+</CardGroup>
+
+## उपयोगकर्ता या उत्पाद से कनेक्ट करें
+
+<Tabs>
+<Tab title="उपयोगकर्ता नियुक्ति">
+**रोलर → रोल वेर** उपयोगकर्ता और उस भूमिका को चुनें जिसे आप स्क्रीन पर तैयार करते हैं। **देना** बटन के साथ कार्य को पूरा करते हैं।
+</Tab>
+<Tab title="उत्पाद द्वारा क्रमबद्ध">
+प्रासंगिक उत्पाद संपादित करें **सामान्य → रोलर को सौंपा जाना** क्षेत्र में भूमिका का चयन करें और उत्पाद को बचाओ। अवधि, भूमिका **अवधि** इसे टैब पर परिभाषित किया गया है।
+</Tab>
+</Tabs>
+
+## शेष समय देखें
+
+रोलर पृष्ठ पर उपयोगकर्ता रिकॉर्ड खोजें। आप आवधिक भूमिका के आगे घड़ी आइकन पर आने के बाद तारीख और शेष समय को देख सकते हैं। स्थायी भूमिका में कोई समय नहीं काउंटर।
+
+[LuckPerms गाइड](/hi/integrations/luckperms) · [उत्पाद](/hi/guides/products) · [भूमिका सेटिंग्स](/hi/guides/permissions) · [कनेक्शन और उपकरण](/hi/integrations/overview)

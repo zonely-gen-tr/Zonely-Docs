@@ -1,0 +1,92 @@
+---
+title: "AuthMe"
+description: "Meci de intrări Minecraft cu tabelul de utilizator al site-ului."
+icon: "/images/doc-icons/baglantilar--authme.svg"
+---
+
+Cu AuthMe, puteți conecta Minecraft și conturile site-ului la masa de utilizator comun. Conexiune cont AuthMe dacă comenzile de produs [WebSender](/ro/integrations/websender) sau [ZonelyCoreCity in Germany](/ro/integrations/zonelycore) gestiona.
+
+## Prepara plugin-ul
+
+[Posturi AuthMe](https://github.com/AuthMe/AuthMeReloaded/releases) Get JAR fişier care se potriveşte versiunii serverului. **plugs/** Pune-l în folder şi începe serverul pentru a crea fişierul set. Editează configuraţia atunci când serverul este închis.
+
+## Make Database match
+
+Zonely Panou **Configurări → Baza de date** deschide partea. Obțineți adresa, portul, numele și informațiile de acces ale bazei de date proprii. **Integrare Constructor → AuthMe** Copiați alocația de legătură de la secțiunea. Disponibil **plug-ins/AuthMe/config.yml** în fișierul **Source de date** Editați partea.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-03-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLXJvLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBbGVnZcibaSBtb2R1bHVsLCBwcmVjb25maWd1cmF0IiwibG9jYWxlIjoicm8iLCJsYXlvdXQiOnsid2lkdGgiOjExNDgsImhlaWdodCI6NTE0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MDA2OTY4NjQxMTE0OTgyLCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ4MiI6MC4yNTQzNTU0MDA2OTY4NjQxMywieTIiOjAuNTQwODU2MDMxMTI4NDA0NiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNjMwNjYyMDIwOTA1OTIzNCwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjc1MjYxMzI0MDQxODExODYsInkiOjAuMTM2MTg2NzcwNDI4MDE1NTUsIngyIjowLjk1OTkzMDMxMzU4ODg1MDIsInkyIjowLjgzNjU3NTg3NTQ4NjM4MTMsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY4NjQxMTE0OTgyNTc4NCwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy5wbmciLCJybyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3Zlcml0YWJhbmktMDMtcm8ucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-03-ro.png" alt="Select the plugin, Pre-configured" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Selectaţi modulul">OPEN proiectul de configurare al modulului pe care îl veți conecta.</Card>
+  <Card title="2. Gata de configurat">Copy partiția produsă de propriul link.</Card>
+</CardGroup>
+
+<div className="zn-developer-code">
+
+```yaml title="Module/AuthMe/config.yml · secțiunea relevantă"
+DataSource:
+  backend: MYSQL
+  caching: false
+  mySQLHost: 'db.example.com'
+  mySQLPort: 3306
+  mySQLDatabase: 'zonely'
+  mySQLUsername: 'zonely_game'
+  mySQLPassword: 'DATABASE_PASSWORD'
+  mySQLTablename: userslist
+  mySQLColumnId: id
+  mySQLColumnName: subname
+  mySQLRealName: nick
+  mySQLColumnPassword: password
+  mySQLColumnSalt: ''
+  mySQLColumnEmail: email
+  mySQLColumnLogged: authme_logged
+  mySQLColumnHasSession: authme_session
+  mySQLtotpKey: totp
+  mySQLColumnIp: ip
+  mySQLColumnLastLogin: authme_lastlogin
+  mySQLColumnRegisterDate: authme_created_at
+  mySQLColumnRegisterIp: authme_regip
+  mySQLlastlocX: x
+  mySQLlastlocY: y
+  mySQLlastlocZ: z
+  mySQLlastlocWorld: world
+  mySQLlastlocYaw: yaw
+  mySQLlastlocPitch: pitch
+  poolSize: 3
+  maxLifetime: 1140000
+```
+
+</div>
+
+Graficul contului în această hartă **Listă de știri**, numele de login **subname**, numele jucătorului **nick**, parola **password** este zona. Schimbă informațiile despre gazdă și utilizator cu baza ta de date. Obțineți rezerva de date înainte de a modifica tabelul de cont existent.
+
+## Meci de metoda parolei
+
+Site-ul dvs. algoritmul de criptare parola în configurarea AuthMe **passwordHash** setarea ar trebui să fie aceeași unu-la-unu. Din panoul de management pentru a face tip de criptare același:
+
+**Settings → System Settings → Cryptographic Encryption**
+
+Introduceți secțiunea și algoritmul care este potrivit pentru configurația AuthMe (de exemplu, **BCRYPT** sau **SHA256**Select) Editați alternativ algoritmul din fișierul AuthMe în funcție de selecția activă de pe panou.
+
+<div className="zn-developer-code">
+
+```yaml title="Exemplu pentru un site care utilizează BCRYPT"
+settings:
+  security:
+    passwordHash: BCRYPT
+```
+
+</div>
+
+> [!WARNING]
+> Parolele înregistrate existente nu sunt convertite automat atunci când algoritmul de criptare este schimbat. Pe serverul de joc `passwordHash` valoare pe site-ul `Kriptografik Şifreleme` Dacă utilizatorii sunt deconectați, utilizatorii primesc eroare de parolă atunci când se loghează la joc.
+
+## Check the input
+
+Reporniți serverul și revizuiți link-ul de bază de date al AuthMe. Dacă contul nu este găsit, comparați formatul tabelului cu harta numelui de utilizator; dacă parola este respinsă, apoi comparați formatul hash-ului. Noua înregistrare și schimbarea parolei trebuie să fie scrise în același record de utilizator.
+
+[Sursă de configurare AuthMe](https://github.com/AuthMe/AuthMeReloaded) · [Baza de date](/ro/guides/database) · [Configurări sistem](/ro/guides/system-settings) · [Conexiuni și unelte](/ro/integrations/overview)

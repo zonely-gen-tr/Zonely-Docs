@@ -1,0 +1,27 @@
+---
+title: "Dominio e DNS"
+description: "Puntare il dominio sul server e controllare HTTPS prima dell'installazione."
+icon: "/images/doc-icons/baslangic--alan-adi-ve-dns.svg"
+---
+
+## Collegare il dominio
+
+1. Aggiungi il dominio al tuo pannello di hosting. Nota l'indirizzo del documento root e del server.
+2. Utilizza la destinazione fornita dal tuo host per il dominio root nel pannello DNS. Registra i valori esistenti prima di cambiare un sito live.
+3. Se si utilizza www, puntalo sullo stesso sito. Verificare che il certificato copre gli indirizzi utilizzati.
+
+## Test prima della configurazione
+
+Apri il tuo indirizzo HTTPS nel browser. Se vedi un altro sito, controlla la mappatura del dominio e la root del documento. Risolvi qualsiasi avviso di certificato prima di entrare nelle credenziali.
+
+## Servizi addizionali
+
+Indicare ogni sottodominio di servizio alla macchina che lo gestisce. Il sito e i suoi servizi possono funzionare su host diversi.
+
+`oyun.example.com` · `rtc.example.com` · `afk.example.com` · `waf.example.com`
+
+Questi indirizzi sono esempi. Se i servizi condividono un host, decidere quale applicazione ascolterà i porti 80 e 443 prima di avviarli.
+
+**Guide correlate**
+
+[Installare Zonely](/it/getting-started/installation) · [Problemi di connessione del dominio](/it/troubleshooting/domain-and-dns)

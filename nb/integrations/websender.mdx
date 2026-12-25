@@ -1,0 +1,81 @@
+---
+title: "ZonelyWebSender"
+description: "Installer port eller portløs tilkobling for Minecraft-skriptlevering."
+icon: "/images/doc-icons/baglantilar--websender.svg"
+---
+
+ZonelyWebSender er med konsollen til Minecraft serverkommandoer fra nettstedet. Siden kobler til programtillegget i porttilkobling; plugin i portløs tilkobling fungerer fra nettstedet.
+
+## Installer plugin
+
+[Fra offisielle publikasjoner](https://github.com/zonely-gen-tr/ZonelyWebSender/releases) Last ned JAR-fil. **plugs/** Sett den i mappen og som er dannet i den første begynnelsen **Plugins/ZonelyWebSender/config.yml** åpner filen.
+
+## Velg tilkoblingstype
+
+<Tabs>
+<Tab title="med havn">
+<div className="zn-developer-code">
+
+```yaml title="Med en port · config.yml" icon="/images/doc-icons/ui-file-code.svg" lines highlight={1-3}
+connection-mode: port
+socketPort: 9876
+socketPassword: 'YOUR_LONG_UNIQUE_PASSWORD'
+relay-url: ''
+```
+
+</div>
+
+**socketPort**TCP-porten som skiller vertshuset ditt for WebSender. **socketPassword**Det vanlige passordet du vil bruke på panelet.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-web-port-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydC1uYi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXdlYi1wb3J0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlRpbGtvYmxpbmdzbW9kdXMsIElQLWFkcmVzc2UgdGlsIHNlcnZlciwgUGx1Z2luLXBvcnQsIFBsdWdpbi1wYXNzb3JkIiwibG9jYWxlIjoibmIiLCJsYXlvdXQiOnsid2lkdGgiOjc3MywiaGVpZ2h0IjozOTMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjcyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuMjExMTk1OTI4NzUzMTgwNjYsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC4zMTgwNjYxNTc3NjA4MTQyNiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjIxMTE5NTkyODc1MzE4MDY2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNTQ0NTI5MjYyMDg2NTE0LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNjUxMzk5NDkxMDk0MTQ3NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjU0NDUyOTI2MjA4NjUxNCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjY4MTkzMzg0MjIzOTE4NTcsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC43ODg4MDQwNzEyNDY4MTk0LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNjgxOTMzODQyMjM5MTg1NywidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjgxOTMzODQyMjM5MTg1NzUsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC45MjYyMDg2NTEzOTk0OTEsImNvbG9yIjoiI2ZiYmYyNCIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC44MTkzMzg0MjIzOTE4NTc1LCJ0ZXh0IjoiNCIsImNvbG9yIjoiI2ZiYmYyNCIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydC5wbmciLCJuYiI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXdlYi1wb3J0LW5iLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-web-port-nb.png" alt="Connection mode, Server IP Address, Plugin Port, Plugin Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Tilkoblingsmodus">Match med port eller portløs markering på plugin.</Card>
+  <Card title="2. Server IP-adresse">Skriv inn motstanden i serverkonfigurasjonen.</Card>
+  <Card title="3. Tilleggshavn">Skriv inn motstanden i serverkonfigurasjonen.</Card>
+  <Card title="4. Plugin passord">Skriv inn motstanden i serverkonfigurasjonen.</Card>
+</CardGroup>
+</Tab>
+<Tab title="uten port">
+<div className="zn-developer-code">
+
+```yaml title="Uten en port · config.yml" icon="/images/doc-icons/ui-file-code.svg" lines highlight={1-3}
+connection-mode: portless
+relay-url: 'https://example.com'
+socketPassword: 'YOUR_LONG_UNIQUE_PASSWORD'
+poll-ticks: 20
+```
+
+</div>
+
+**Relay-url** Skriv inn nettstedets HTTPS rotadresse i feltet. **socketPassword** panelet bør være det samme. I denne modusen kobler plugin til nettstedet utover.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-web-portless-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydGxlc3MtbmIucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydGxlc3Mtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiVGlsa29ibGluZ3Ntb2R1cywgU2VydmVyIElQLWFkcmVzc2UsIFBsdWdpbi1wYXNzb3JkIiwibG9jYWxlIjoibmIiLCJsYXlvdXQiOnsid2lkdGgiOjc3MywiaGVpZ2h0IjozMzksImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjcyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuMjQ0ODM3NzU4MTEyMDk0NCwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjM2ODczMTU2MzQyMTgyODksImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC4yNDQ4Mzc3NTgxMTIwOTQ0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNjMxMjY4NDM2NTc4MTcxMSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjc1NTE2MjI0MTg4NzkwNTYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC42MzEyNjg0MzY1NzgxNzExLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNzkwNTYwNDcxOTc2NDAxMiwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjkxNDQ1NDI3NzI4NjEzNTcsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC43OTA1NjA0NzE5NzY0MDEyLCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydGxlc3MucG5nIiwibmIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi13ZWItcG9ydGxlc3MtbmIucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-web-portless-nb.png" alt="Connection mode, Server IP Address, Plugin Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Tilkoblingsmodus">Match med port eller portløs markering på plugin.</Card>
+  <Card title="2. Server IP-adresse">Skriv inn motstanden i serverkonfigurasjonen.</Card>
+  <Card title="3. Plugin passord">Skriv inn motstanden i serverkonfigurasjonen.</Card>
+</CardGroup>
+</Tab>
+</Tabs>
+
+## Opprett panelpost
+
+Ledelsespanelet **Lagre → Servere** åpner delen. Legg til ny server eller rediger tilsvarende post. Som et kjøretøy **websender** Velg modusen du bruker på plugin som en lenke. Match adresse, TCP port og passord i portmodus. Bruk det samme vanlige passordet i portløs modus.
+
+Lagre filen og omstart spillserveren. Velg registreringen du forbereder som en leveringsserver for produktet.
+
+## Vis lenke
+
+Bruk tilkoblingskontrollen på panelet. Hvis det er tidsavbrudd på porttilkoblingen, kan du sammenligne TCP-tilgang og port; nettstedsadresse, HTTPS-tilgang og felles passord i portløs modus. Hvis tilkoblingen er installert, men hvis produktet ikke leverer, sjekk servervalget og konsollkommandoen.
+
+[Prosjekt og konfigurasjon](https://github.com/zonely-gen-tr/ZonelyWebSender) · [Servere](/nb/guides/servers) · [Tilkoblinger og verktøy](/nb/integrations/overview)

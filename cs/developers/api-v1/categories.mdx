@@ -1,0 +1,37 @@
+---
+title: "Kategorie produktů"
+description: "GET /api/v1/categories"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[Referenční příručka API v1](/cs/developers/api-v1)
+
+`GET /api/v1/categories` · `GET /api/v1/categories/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/categories?limit=20&offset=0"
+```
+
+U seznamů předejte next_offset jako offset dalšího požadavku. Hodnota null označuje poslední stránku.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/categories/1"
+```
+
+Před zobrazením v jiné aplikaci očistěte pole HTML.
+
+## Pole odpovědi
+
+| Pole odpovědi | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `parent_id` | `integer` / `null` |
+| `name` | `string` / `null` |
+| `description_html` | `string` / `null` |
+| `slug` | `string` / `null` |
+| `image_id` | `string` / `null` |
+| `image_type` | `string` / `null` |
+| `created_at` | `string` / `null` |

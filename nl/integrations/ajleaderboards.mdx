@@ -1,0 +1,100 @@
+---
+title: "ajLeaderboards"
+description: "Verbind Minecraft ajLeaderboards database; configureer seizoensrankings en optioneel seizoensticket."
+icon: "/images/doc-icons/baglantilar--ajleaderboards.svg"
+---
+
+ajLeaderboards is een ranking plugin die PlaceholderAPI gegevens (maat, balans, eilandniveau of speciale evenementpunten) verzamelt op uw Minecraft server en opslaat op MySQL database.
+
+Deze handleiding is hoe u de ajLeaderboards database kunt verbinden met Zonely paneel, hoe u live seizoensrankings en optionele **Seizoen Ticket** kunt maken U kunt vinden hoe u het kunt converteren naar vooruitgang.
+
+## Installeer en voeg rangschikking toe
+
+Uw server [PlaatshouderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) en [ajLeaderboards](https://www.spigotmc.org/resources/ajleaderboards.85548/) Installeer plugins.
+
+Stel het voorgerecht in dat u wilt rangschikken en voeg rangschikking toe vanaf de spel- of serverconsole:
+
+<div className="zn-developer-code">
+
+```bash title="Serverconsole"
+# Voorbeeld: een ranglijst voor gedode spelers toevoegen
+ajlb add kills %statistic_player_kills%
+
+# Voorbeeld: een ranglijst voor saldo of aangepaste punten toevoegen
+ajlb add points %playerpoints_points%
+```
+
+</div>
+
+Na het toevoegen van rangschikking, de plugin begint om gegevens te verzamelen.
+
+## Instellingen voor MySQL instellen
+
+Om de rankings van het webpaneel te lezen, moeten ajLeaderboards gegevens opslaan in MySQL. Stop de server en **plug-in/milkerboards/config.yml** het bestand openen.
+
+Zonely-paneel **Instellingen → Database** Updateconfiguratie door uw databaselinkgegevens uit de sectie te halen:
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/ajLeaderboards/config.yml"
+mysql:
+  enabled: true
+  host: 'DATABASE_HOST'
+  port: 3306
+  database: 'DATABASE_NAME'
+  username: 'DATABASE_USER'
+  password: 'DATABASE_PASSWORD'
+  table_prefix: 'ajlb_'
+  update_interval: 60
+```
+
+</div>
+
+**table_prefix**to niet mix tabellen `ajlb_` bepaald zoals bepaald. **update_interval** bepaalt hoeveel seconden data naar een database worden overgebracht (samengesteld: 60 seconden). Sla het bestand op en herstart de server.
+
+## De seizoensdata-link instellen
+
+Beheerpaneel **Diverse → Seizoenen** opent het onderdeel. Om nieuw seizoen **Seizoen toevoegen** te creëren Druk op de knop of bewerk een huidig seizoen.
+
+**Dataverbinding** Match de ajLeaderboards MySQL tabel en de nodige kolommen op het tabblad:
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/s02-veri-baglantisi-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDItdmVyaS1iYWdsYW50aXNpLW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvczAyLXZlcmktYmFnbGFudGlzaS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNeVNRTCBUYWJlbCwgR2VicnVpa2VyIGVuIHJhbmdzY2hpa2tpbmciLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6ODc3LCJoZWlnaHQiOjQ5NywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6ODI5LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0NTYxMDAzNDIwNzUyNTY2LCJ5IjowLjM3MDIyMTMyNzk2NzgwNjgsIngyIjowLjk1NDM4OTk2NTc5MjQ3NDQsInkyIjowLjUyNTE1MDkwNTQzMjU5NTYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY2OTMyNzI1MTk5NTQzOSwieSI6MC4zNzAyMjEzMjc5Njc4MDY4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzE5MjcwMjM5NDUyNjc5NiwieSI6MC41NzM0NDA2NDM4NjMxNzkxLCJ4MiI6MC45NjgwNzI5NzYwNTQ3MzIxLCJ5MiI6MC43MjgzNzAyMjEzMjc5Njc4LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4MDYxNTczNTQ2MTgwMTYsInkiOjAuNTczNDQwNjQzODYzMTc5MSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvczAyLXZlcmktYmFnbGFudGlzaS5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L3MwMi12ZXJpLWJhZ2xhbnRpc2ktbmwucG5nIn19 */}
+<img src="/images/panel/participation-seasons-guide-20261025/s02-veri-baglantisi-nl.png" alt="MySQL Table, User and ranking" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. MySQL-tabel">Selecteer de ranglijst die door ajLeaderboards is gemaakt.</Card>
+  <Card title="2. Gebruiker en rangschikking">Match gebruikersnaam kolom en rangschikking score.</Card>
+</CardGroup>
+
+| Panel Area | Their |
+| --- | --- |
+| MySQL Table | ajLeaderboards table (eg `ajlb_data` or `ajlb_kills`). |
+| User Name Column | Column holding player’s name (`player` or `player_name`). |
+| Rank Column | Numerical score column (which determines ranking)`value` or `score`). |
+| History Column | If the plugin keeps instant total `Kullanılmasın` Select. |
+
+Zorg ervoor dat gebruikersnamen overeenkomen met gebruikersaccounts op de site.
+
+## Optioneel: Seizoen Ticket configuratie
+
+Seizoen Ticket (Season Pass) is een optionele functie die spelers kunnen overslaan niveaus met punten verdiend via ajLeaderboards en prijzen ontvangen. Als u wilt alleen de ranglijst tonen, kunt u deze stap overslaan.
+
+Om het seizoensticket te activeren:
+
+1. Seizoen bewerken scherm **Seizoen Ticket** Open het tabblad.
+2. **Activeer Seizoen Ticket** Open de optie.
+3. **Voortgangsstatistieken** Selecteer de ranglijstkolom die u linkt van ajLeaderboards.
+4. **Niveau toevoegen** Identificeer scoredoelen (bv. 50, 100, 250 punten) en beloningen (krediet, case switch of server delivery commando's).
+
+Spelers zullen punten verhogen als ze acties uitvoeren gevolgd door ajLeaderboards op Minecraft, Season Ticket bars op de site kunnen ontvangen van het gebruikersprofiel van de beloningen die ze verdienen.
+
+## Controle en probleemoplossing
+
+- **Punten worden niet bijgewerkt:** `config.yml` binnen `update_interval` Controleer de tijd en de MySQL-verbindingsstatus. De plugin moet worden gemachtigd om naar de database te schrijven.
+- **Gebruiker niet gevonden:** Als AuthMe of nLogin op uw server worden gebruikt, zorg dan dat de accountnaam op de site overeenkomt met de gebruikersnaam op het spel.
+- **Sorteren lijkt leeg:** `ajlb_` Controleer of er gegevens op tabellen staan; spelers kunnen lege tabellen krijgen totdat ze de server invoeren en statistieken maken.
+
+[Seizoengids](/nl/guides/seasons) · [Instellingen voor seizoenstickets](/nl/guides/season-tickets) · [Databasebeheer](/nl/guides/database) · [Verbindingen en gereedschappen](/nl/integrations/overview)

@@ -1,0 +1,49 @@
+---
+title: "Hytale WebServer e Consulta"
+description: "Faça as informações do servidor Hytale questionáveis via WebServer."
+icon: "/images/doc-icons/baglantilar--hytale-webserver-query.svg"
+---
+
+O WebServer abre o serviço web em Hytale, a Consulta oferece o nome do servidor, versão e informações do jogador deste serviço.
+
+## Instale complementos
+
+[Nitrado WebServer](https://github.com/nitrado/hytale-plugin-webserver/releases) e [Nitrado Query](https://github.com/nitrado/hytale-plugin-query/releases) arquivos **mods/** Coloque-o na pasta.
+
+## Prepare a porta da web
+
+A porta padrão da web é mais três da porta do jogo. **5520** Porta web **5523** . Configurações personalizadas **mods/Nitrado_WebServer/config.json** está no arquivo.
+
+<div className="zn-developer-code">
+
+```json title="Exemplo restrito a um proxy reverso na mesma máquina."
+{
+  "BindHost": "127.0.0.1",
+  "BindPort": 5523
+}
+```
+
+</div>
+
+Este exemplo usa o endereço de escuta local para proxy reverso na mesma máquina. Prepare o layout de acesso externo e TCP porta de acordo com sua própria hospedagem. WebServer usa TLS; a confiança do cliente será certificada ou revertida [guia de administração](https://github.com/nitrado/hytale-plugin-webserver/blob/main/docs/admin/admin-guide.md) Configure de acordo com.
+
+## Prepare pedido de consulta
+
+<div className="zn-developer-code">
+
+```http title="Formato de solicitação da API"
+GET /Nitrado/Query HTTP/1.1
+Accept: application/x.hytale.nitrado.query+json;version=1
+```
+
+</div>
+
+Página inicial **/Nitrado/Query** em forma, use o cabeçalho JSON Accept lançado no cliente API, o navegador pode exibir HTML no mesmo endereço.
+
+## Selecione a informação a ser visualizada
+
+**permissions.json** dentro de **Grupos. ANONYMOUS** para aparência básica **nitrado.query.web.read.basic** A permissão pode ser adicionada. O jogador tem permissões separadas do plugin e outros detalhes; abra a informação que você vai oferecer sozinho.
+
+Verifique as permissões na resposta de 401/403, o cabeçalho de aceitação em 406, TLS e TCP em falha de conexão.
+
+[API de consulta](https://github.com/nitrado/hytale-plugin-query#api-endpoints) · [Conexão de comando](/pt-BR/integrations/hytale) · [Conexões e ferramentas](/pt-BR/integrations/overview)

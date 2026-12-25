@@ -1,0 +1,54 @@
+---
+title: "Mollie"
+description: "Připravte platební odkaz se standardním API klíčem pro profil webu."
+icon: "/images/doc-icons/odemeler--mollie.png"
+---
+
+<img src="/images/doc-icons/odemeler--mollie.png" alt="Mollie logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Připravte platební spojení s klávesou Standard API pro profil webu.
+
+## Připravte detaily účtu
+
+V Mollie **Vývojáři → API klíče** otevřete část. Pro příslušný profil webu **Standardní API klíč** Vytvořte nebo získejte existující klíč. Udělejte test a živý výběr podle stejného profilu.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-mollie-0-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbW9sbGllLTAtY3MucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbW9sbGllLTAtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU3RhbmRhcmRuw60gQVBJIGtsw63EjSIsImxvY2FsZSI6ImNzIiwibGF5b3V0Ijp7IndpZHRoIjoxMjY3LCJoZWlnaHQiOjMyMiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTIxOSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMjQ0NjcyNDU0NjE3MjA2LCJ5IjowLjU1OTAwNjIxMTE4MDEyNDIsIngyIjowLjQ2NDA4ODM5Nzc5MDA1NTIzLCJ5MiI6MC45MDM3MjY3MDgwNzQ1MzQxLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjQ3MTk4MTA1NzYxNjQxNjczLCJ5IjowLjU1OTAwNjIxMTE4MDEyNDIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1tb2xsaWUtMC5wbmciLCJjcyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1tb2xsaWUtMC1jcy5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-mollie-0-cs.png" alt="Standard API Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Standardní API klíč">Select Standard API klíč v token type section.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-mollie-2-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbW9sbGllLTItY3MucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbW9sbGllLTItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQVBJIGtsw63EjSwgxb5pdsO9IGEgcHJvZmlsIiwibG9jYWxlIjoiY3MiLCJsYXlvdXQiOnsid2lkdGgiOjEyNjEsImhlaWdodCI6NzIyLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjEzLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0NTk5NTI0MTg3MTUzMDUzNCwieSI6MC4xMjA0OTg2MTQ5NTg0NDg3NSwieDIiOjAuOTU0MDA0NzU4MTI4NDY5NSwieTIiOjAuMTk5NDQ1OTgzMzc5NTAxNCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjE5MzQ5NzIyNDQyNTA2LCJ5IjowLjEyMDQ5ODYxNDk1ODQ0ODc1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMjI5OTc2MjA5MzU3NjUyNjcsInkiOjAuNjkyNTIwNzc1NjIzMjY4NywieDIiOjAuOTc3MDAyMzc5MDY0MjM0NywieTIiOjAuODUwNDE1NTEyNDY1Mzc0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4NDkzMjU5MzE4MDAxNTksInkiOjAuNjkyNTIwNzc1NjIzMjY4NywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLW1vbGxpZS0yLnBuZyIsImNzIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLW1vbGxpZS0yLWNzLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-mollie-2-cs.png" alt="API Key, Live and Profile" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Klíč API">Zadejte svůj klíč Zonely API Klíčové pole.</Card>
+  <Card title="2. Živý a profil">Vybrat režim API a připojený profil budete používat.</Card>
+</CardGroup>
+
+## Vytvořit záznam platby
+
+Řídící panel **Store → Platební metody** otevře část. **Přidat platební metodu** připraví novou registraci s; **Název** typ názvu ukázat uživatele do pole. Ze seznamu infrastruktury **Mollie** Vyberte a vyplňte následující informace.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **API Key** | Test or Live Standard API key value of selected site profile. |
+
+## Oznámení a nastavení prostředí
+
+Při vytvoření platby v tomto toku je předáno **webhookurl** a **přesměrovat** jako samostatné informace. Nemusíte vytvářet webhook tajemství v panelu Mollie. Aktualizujte Zonely záznam při změně testu nebo Live klíč.
+
+Informace o Callback URL můžete vidět otevřením registrace s přeřazením.
+
+## Sledování plateb
+
+Číslo transakce, částka a platební stav **Skladujte → Platby** Sledujte sekci. Registrace Zonely by měla ukázat stejnou operaci s registrací poskytovatele. Zkontrolujte dodání produktu z objednávky.
+
+[Dokument Mollie](https://docs.mollie.com/reference/create-payment) · [Záznamy o platbách a historie](/cs/guides/payment-gateways) · [Platební metody](/cs/payments/overview)

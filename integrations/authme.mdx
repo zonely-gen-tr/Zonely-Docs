@@ -1,0 +1,92 @@
+---
+title: "AuthMe"
+description: "Minecraft girişlerini sitenin kullanıcı tablosuyla eşleştirin."
+icon: "/images/doc-icons/baglantilar--authme.svg"
+---
+
+AuthMe ile Minecraft ve site hesaplarını ortak kullanıcı tablosuna bağlayabilirsiniz. Hesap bağlantısını AuthMe, ürün komutlarını ise [WebSender](/integrations/websender) veya [ZonelyCore](/integrations/zonelycore) yönetir.
+
+## Eklentiyi hazırlayın
+
+[AuthMe yayınlarından](https://github.com/AuthMe/AuthMeReloaded/releases) sunucu sürümünüze uygun JAR dosyasını alın. **plugins/** klasörüne koyun ve ayar dosyası oluşacak şekilde sunucuyu başlatın. Yapılandırmayı sunucu kapalıyken düzenleyin.
+
+## Veritabanı eşlemesini yapın
+
+Zonely panelinde **Ayarlar → Veritabanı** bölümünü açın. Kendi veritabanınızın adresini, portunu, adını ve erişim bilgilerini alın. **Entegrasyon Oluşturucu → AuthMe** bölümünden bağlantı taslağını kopyalayın. Mevcut **plugins/AuthMe/config.yml** dosyasındaki **DataSource** bölümünü düzenleyin.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-03.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJFa2xlbnRpeWkgc2XDp2luLCBIYXrEsXIgeWFwxLFsYW5kxLFybWEiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6MTE0OCwiaGVpZ2h0Ijo1MTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQwMDY5Njg2NDExMTQ5ODIsInkiOjAuMTM2MTg2NzcwNDI4MDE1NTUsIngyIjowLjI1NDM1NTQwMDY5Njg2NDEzLCJ5MiI6MC41NDA4NTYwMzExMjg0MDQ2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI2MzA2NjIwMjA5MDU5MjM0LCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzUyNjEzMjQwNDE4MTE4NiwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwieDIiOjAuOTU5OTMwMzEzNTg4ODUwMiwieTIiOjAuODM2NTc1ODc1NDg2MzgxMywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Njg2NDExMTQ5ODI1Nzg0LCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-03.png" alt="Eklentiyi seçin, Hazır yapılandırma" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Eklentiyi seçin">Bağlayacağınız eklentiye ait yapılandırma taslağını açın.</Card>
+  <Card title="2. Hazır yapılandırma">Kendi bağlantınıza göre üretilen bölümü kopyalayın.</Card>
+</CardGroup>
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/AuthMe/config.yml · ilgili bölüm"
+DataSource:
+  backend: MYSQL
+  caching: false
+  mySQLHost: 'db.siteadresin.example'
+  mySQLPort: 3306
+  mySQLDatabase: 'zonely'
+  mySQLUsername: 'zonely_game'
+  mySQLPassword: 'KENDI_VERITABANI_SIFREN'
+  mySQLTablename: userslist
+  mySQLColumnId: id
+  mySQLColumnName: subname
+  mySQLRealName: nick
+  mySQLColumnPassword: password
+  mySQLColumnSalt: ''
+  mySQLColumnEmail: email
+  mySQLColumnLogged: authme_logged
+  mySQLColumnHasSession: authme_session
+  mySQLtotpKey: totp
+  mySQLColumnIp: ip
+  mySQLColumnLastLogin: authme_lastlogin
+  mySQLColumnRegisterDate: authme_created_at
+  mySQLColumnRegisterIp: authme_regip
+  mySQLlastlocX: x
+  mySQLlastlocY: y
+  mySQLlastlocZ: z
+  mySQLlastlocWorld: world
+  mySQLlastlocYaw: yaw
+  mySQLlastlocPitch: pitch
+  poolSize: 3
+  maxLifetime: 1140000
+```
+
+</div>
+
+Bu eşlemede hesap tablosu **userslist**, giriş adı **subname**, görünen oyuncu adı **nick**, parola **password** alanıdır. Host ve kullanıcı bilgilerini kendi veritabanınızla değiştirin. Var olan hesap tablosunu değiştirmeden önce veritabanı yedeğinizi alın.
+
+## Parola yöntemini eşleştirin
+
+Sitenizin parola şifreleme algoritması ile AuthMe yapılandırmasındaki **passwordHash** ayarının birebir aynı olması gerekir. Şifreleme türünü aynı yapmak için yönetim panelinden:
+
+**Ayarlar → Sistem Ayarları → Kriptografik Şifreleme**
+
+bölümüne girin ve AuthMe yapılandırmanıza uygun olan algoritmayı (örneğin **BCRYPT** veya **SHA256**) seçin. Alternatif olarak AuthMe dosyanızdaki algoritmayı paneldeki aktif seçime göre düzenleyin.
+
+<div className="zn-developer-code">
+
+```yaml title="BCRYPT kullanan site için örnek"
+settings:
+  security:
+    passwordHash: BCRYPT
+```
+
+</div>
+
+> [!WARNING]
+> Şifreleme algoritması değiştirildiğinde mevcut kayıtlı parolalar otomatik dönüştürülmez. Oyun sunucusundaki `passwordHash` değeri ile sitedeki `Kriptografik Şifreleme` seçeneği uyuşmazsa kullanıcılar oyuna giriş yaparken parola hatası alır.
+
+## Girişi kontrol edin
+
+Sunucuyu yeniden başlatın ve AuthMe’nin veritabanı bağlantısını inceleyin. Hesap bulunamıyorsa tablo ve kullanıcı adı eşlemesini; parola reddediliyorsa hash biçimini karşılaştırın. Yeni kayıt ve parola değişikliğinin de aynı kullanıcı kaydına yazılması gerekir.
+
+[AuthMe yapılandırma kaynağı](https://github.com/AuthMe/AuthMeReloaded) · [Veritabanı](/guides/database) · [Sistem Ayarları](/guides/system-settings) · [Bağlantılar ve araçlar](/integrations/overview)

@@ -1,0 +1,38 @@
+---
+title: "A Zonely telepítése"
+icon: "/images/doc-icons/baslangic--kurulum.svg"
+---
+
+Telepítse a Zonelyt saját szerverére a saját domainnevével. A telepítő automatikusan ellenőrzi a domaint. Nem kell Zonely-fiókot létrehoznia vagy összekapcsolnia.
+
+## Feltöltés előtt @ action: inmenu
+
+- Irányítsa a domain-t a webszerverére. Nyissa meg a címet a böngészőben, és ellenőrizze, hogy a HTTPS tanúsítvány lefedi-e ezt a nevet.
+- Ellenőrizze a PHP 8.2 alábbi bővítményeit. **PDO MySQL, Sodium, cURL, OpenSSL, mbstring, fileinfo, GD, ZIP**.
+- A kódolt csomaghoz engedélyezze a webhely PHP-verziójához tartozó **ionCube Loader** bővítményt. Ellenőrizze, hogy a szerver alkalmazza-e a `.htaccess` átírási szabályait.
+- Létrehozunk egy üres MySQL adatbázist. Adjunk a telepítőnek egy olyan felhasználót, aki táblázatokat tud létrehozni, azokat módosítani, és csak abban az adatbázisban írhat rekordokat.
+
+Egy üres könyvtár használata. A fájlok és az adatbázis közös mentése, mielőtt kicserélnénk a munkahelyet.
+
+## A dokumentum gyökerének előkészítése
+
+Az oldalfájlok feltöltése a document root-ra. Az alábbi bejegyzések ugyanabba a szintre tartoznak. Ellenőrizze, hogy a rejtett fájlokat is lemásolták-e.
+
+`index.php` · `.htaccess` · `Files/`
+
+A privát beállításoknak és mentéseknek a nyilvános könyvtáron kívül kell maradniuk. A PHP-nek írási hozzáférésre van szüksége a privát könyvtárhoz.
+
+## Automatikus aktiválás
+
+1. Nyissa meg webhelyét a saját domainjén HTTPS-en keresztül, és válassza ki a telepítés nyelvét.
+2. Kattintson a **Tovább** gombra. A telepítő automatikusan ellenőrzi a domaint. Nincs szükség Zonely-fiókra, a domain vagy licenckulcs megadására.
+
+<a className="zn-doc-figure" href="/images/guide-202612/hu/activation.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9odS9hY3RpdmF0aW9uLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9ndWlkZS0yMDI2MTIvaHUvYWN0aXZhdGlvbi1zb3VyY2UucG5nIiwiYWx0IjoiTnllbHZlayDCtyBUb3bDoWJiIiwiaHRtbEltYWdlIjp0cnVlLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6MTU2MCwiaGVpZ2h0Ijo4MTAsImltYWdlWCI6MCwiaW1hZ2VZIjowLCJpbWFnZVdpZHRoIjoxNTYwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MDE0NDIzMDc2OTIzMDc3LCJ5IjowLjQ4MTQ4MTQ4MTQ4MTQ4MTQ1LCJ4MiI6MC43NDAxNDQyMzA3NjkyMzA3LCJ5MiI6MC42Mjk2Mjk2Mjk2Mjk2Mjk3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjAyMTg3NSwieSI6MC41NTU1NTU1NTU1NTU1NTU2LCJjb2xvciI6IiM2MGE1ZmEiLCJ0ZXh0IjoiMSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC43OTI4NDg1NTc2OTIzMDc3LCJ5IjowLjg1MTg1MTg1MTg1MTg1MTksIngyIjowLjk2Nzg0ODU1NzY5MjMwNzcsInkyIjowLjk4NTE4NTE4NTE4NTE4NTIsImNvbG9yIjoiI2IxOTZmZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuODgwMzQ4NTU3NjkyMzA3NywieSI6MC44MTY2NjY2NjY2NjY2NjY3LCJjb2xvciI6IiNiMTk2ZmYiLCJ0ZXh0IjoiMiIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/guide-202612/hu/activation.png" alt="Nyelvek · Tovább" />
+{/* ze:END */}
+</a>
+
+**Kapcsolódó útmutatók**
+
+[Első beállítás](/hu/getting-started/initial-site-setup) · [Domain és Zonely-licenc](/hu/getting-started/licenses) · [Terület és DNS](/hu/getting-started/domain-and-dns)

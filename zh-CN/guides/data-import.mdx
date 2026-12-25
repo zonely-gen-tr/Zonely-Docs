@@ -1,0 +1,114 @@
+---
+title: "改划"
+description: "从支持的来源传输您的数据; 准备资源连接和传输方向 。"
+icon: "/images/doc-icons/rehberler--veri-tasima.svg"
+---
+
+## 在迁移现有网站之前
+
+备份来源和目的地。 在空数据库中测试导入。 比较账户、 产品和订单计数。 请检查样本记录中的产品、 类别和账户关系 。
+
+使用样本记录进行测试和截图。 将数据库导出和临时导入文件保存在公共文件夹之外 。
+
+## 存储转让和成员进口
+
+每个源选择一个工作流程。 要单独移动账户, 请跟随软件包中的成员部分。 它不包括产品、 命令、 密码和权限。 默认情况下, 信用转账被关闭 。
+
+对于存储传输, 请在私人目录中提取归档 。 遵循软件包指南中导出和准备源的命令。 审查缺失的图像、 跳过的记录和产品映射 。
+
+`zonely-migration.zip` · `README.txt` · `bundle/manifest.json`
+
+先检查目的地。 此命令报告结果时, 不插入数据库行并创建本地检查点。 更改映射后重复检查 。
+
+`php zonely.php check-site`
+
+校验备份, 并将目的地放入维护模式。 在一次运行导入前确认源、 目的地和计数。 检查报表和产品发送设置。 计划重新配置导入账户的密码 。
+
+`php zonely.php import-site`
+
+**设置 − 转换** 从屏幕中 **支助资源中的数据** 你可以转帐到 Zonely中,根据源类型使用数据库连接或文件传输。在开始前,取出源数据和已有的源数据 Zonely 安装备份。
+
+## 选择源并传送方向
+
+**软件类型** 从列表中选择所支持的源。 从数据库中填入主机、 端口、 用户、 密码和数据库名称。 准备您在文件传输中选择的方法所支持的文件 。
+
+源链接是数据将接收的旧安装信息。 请检查您的右源是否可供您选择和连接 。
+
+## 开始传输
+
+完成信息后 **开始交易** 使用按钮。 请检查结果通知和已传输的记录。 选择文件或填入表格不会启动自爆 。
+
+## 支持的资源和详细的步骤
+
+<Accordion title="支持的网络软件">
+
+## 输入 LAEANDOS 源码
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-01-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMS16aC1DTi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAxLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IueEiuaOpei9r+S7tuOAgeeEiuaOpei/nuaOpSIsImxvY2FsZSI6InpoLUNOIiwibGF5b3V0Ijp7IndpZHRoIjoxMTQ4LCJoZWlnaHQiOjc1NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTEwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wODM2MjM2OTMzNzk3OTA5NSwieSI6MC4yNjY1NzgyNDkzMzY4NywieDIiOjAuOTE2Mzc2MzA2NjIwMjA5MSwieTIiOjAuMzI0OTMzNjg3MDAyNjUyNSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MjUwODcxMDgwMTM5MzcyLCJ5IjowLjI2NjU3ODI0OTMzNjg3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNjM1ODg4NTAxNzQyMTYwMywieSI6MC4zODcyNjc5MDQ1MDkyODM4MywieDIiOjAuOTM2NDExMTQ5ODI1Nzg0LCJ5MiI6MC43OTQ0Mjk3MDgyMjI4MTE3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0NTEyMTk1MTIxOTUxMjEsInkiOjAuMzg3MjY3OTA0NTA5MjgzODMsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAxLnBuZyIsInpoLUNOIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaS10YXNpbWEtMDEtemgtQ04ucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-01-zh-CN.png" alt="Welding software, Welding connection" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 焊接软件">选择 LEANDOS 或 Minexon;连接是在旧软件的数据库上完成的.</Card>
+  <Card title="2. 焊接连接">输入主机,端口,用户,密码和数据库名称.</Card>
+</CardGroup>
+
+**软件类型** 外地 **领导系统** 选择。 将主机、 端口、 用户、 密码和数据库名称与旧软件的链接信息相填充。 这些是接收数据的源链接。 请检查主机和端口是否可从此服务器访问 。
+
+核实来源后 **开始交易** 使用按钮。 读取旋转结果; 它不显示传输完成, 仅用窗体填充 。
+
+## 输入Minexon 源码
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-02-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMi16aC1DTi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAyLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Iui9rOiuqU1pbmV4b24iLCJsb2NhbGUiOiJ6aC1DTiIsImxheW91dCI6eyJ3aWR0aCI6MTE0OCwiaGVpZ2h0Ijo3NTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDgzNjIzNjkzMzc5NzkwOTUsInkiOjAuMjY2NTc4MjQ5MzM2ODcsIngyIjowLjkxNjM3NjMwNjYyMDIwOTEsInkyIjowLjMyNDkzMzY4NzAwMjY1MjUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTI1MDg3MTA4MDEzOTM3MiwieSI6MC4yNjY1NzgyNDkzMzY4NywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaS10YXNpbWEtMDIucG5nIiwiemgtQ04iOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMi16aC1DTi5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-02-zh-CN.png" alt="Minexon transfer" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 转让Minexon">填入Minexon数据库的相同连接区域。</Card>
+</CardGroup>
+
+**密克逊** 选择此焊接时使用相同的连接区域。 请输入旧数据库的信息; 在进程之前已选择了正确的软件和正确的数据库 。
+
+</Accordion>
+
+<Accordion title="支持的账户文件和传输方向">
+
+## 导入 AuthMe 文件
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-03-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMy16aC1DTi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAzLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkF1dGhNZSBTUUxpdGUg5paH5Lu2LCDlhoXpg6jkvKDovpPlkK/liqgiLCJsb2NhbGUiOiJ6aC1DTiIsImxheW91dCI6eyJ3aWR0aCI6MTE0OCwiaGVpZ2h0Ijo1OTAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDgzNjIzNjkzMzc5NzkwOTUsInkiOjAuNTgzMDUwODQ3NDU3NjI3MSwieDIiOjAuOTE2Mzc2MzA2NjIwMjA5MSwieTIiOjAuNjU3NjI3MTE4NjQ0MDY3OCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MjUwODcxMDgwMTM5MzcyLCJ5IjowLjU4MzA1MDg0NzQ1NzYyNzEsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjgwNTc0OTEyODkxOTg2MDYsInkiOjAuNzg4MTM1NTkzMjIwMzM5LCJ4MiI6MC45MzY0MTExNDk4MjU3ODQsInkyIjowLjg1MjU0MjM3Mjg4MTM1NTgsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ1MTIxOTUxMjE5NTEyMSwieSI6MC43ODgxMzU1OTMyMjAzMzksInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAzLnBuZyIsInpoLUNOIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaS10YXNpbWEtMDMtemgtQ04ucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-03-zh-CN.png" alt="AuthMe SQLite file, In-house transfer start" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. AuthMe SQLite文件( 存档于2007年9月1日)">选择可用的 AuthMe.db 文件; MySQL 域在此模式中接近。</Card>
+  <Card title="2. 内部转移的启动">随文件选择的传输是单独的步骤 。</Card>
+</CardGroup>
+
+**AuthMe.db(进口)** 打开选项。 MySQL 区域关闭并显示文件选择。选择可用的 AuthMe SQLite 文件; 支持的扩展名 **.db,.sqlite,.sqlite3 互联网档案馆的存檔,存档日期2013-12-21.** 财务报告和已审计财务报表 **.db3 数据** 。不安装 SQL 文本备份。
+
+**选择文件** 只准备文件。 传输 **开始交易** 以按钮开始并检查结果通知 。
+
+## 导出 AuthMe 文件
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-04-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wNC16aC1DTi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTA0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuWIm+W7uiBBdXRoTWUuZGIsIOaWh+S7tueUn+aIkCIsImxvY2FsZSI6InpoLUNOIiwibGF5b3V0Ijp7IndpZHRoIjoxMDk4LCJoZWlnaHQiOjQyMywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTA1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wODc0MzE2OTM5ODkwNzEwNCwieSI6MC40NzUxNzczMDQ5NjQ1MzksIngyIjowLjkxMjU2ODMwNjAxMDkyOSwieTIiOjAuNTc5MTk2MjE3NDk0MDg5OCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MjE2NzU3NzQxMzQ3OTA1LCJ5IjowLjQ3NTE3NzMwNDk2NDUzOSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNzk2OTAzNDYwODM3ODg3MSwieSI6MC43MDQ0OTE3MjU3NjgzMjE1LCJ4MiI6MC45MzM1MTU0ODI2OTU4MTA1LCJ5MiI6MC43OTQzMjYyNDExMzQ3NTE4LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0MjYyMjk1MDgxOTY3MjIsInkiOjAuNzA0NDkxNzI1NzY4MzIxNSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaS10YXNpbWEtMDQucG5nIiwiemgtQ04iOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wNC16aC1DTi5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-04-zh-CN.png" alt="Create AuthMe .db, File generation" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 创建 AuthMe.db">选择 AuthMe 文件生成方向 Zonely.</Card>
+  <Card title="2. 文件生成">下载区域在进程成功时打开.</Card>
+</CardGroup>
+
+**创建 AuthMe.db( 输出)** 打开并打开选项 **开始交易** 按下按钮。 从成功结果的一号下载区域获取文件; 检查传输的注册信息 。
+
+将生成的文件放置在 AuthMe 安装中的相应位置。 用于连接和域映射 [自动调用( A)](/zh-CN/integrations/authme)用于备份 [数据库](/zh-CN/guides/database#yedekleme-ve-geri-yukleme) 取取向导.
+
+</Accordion>

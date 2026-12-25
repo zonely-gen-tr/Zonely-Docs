@@ -1,0 +1,44 @@
+---
+title: "További CSS"
+description: "A téma megjelenését a kódszerkesztő további stílusszabályaival egészítse ki."
+icon: "/images/doc-icons/rehberler--sayfa-yaratici--ek-css.svg"
+---
+
+Oldal Creative **Kiegészítő CSS** nyissa meg a részt. Írhatja saját CSS szabályok a kód szerkesztő. Sorszámok segít megtalálni a helyet, amit elrendezte egy hosszú fájlt.
+
+<a className="zn-doc-figure" href="/images/panel/page-builder-guide-20261025/22-ek-css-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZ2UtYnVpbGRlci1ndWlkZS0yMDI2MTAyNS8yMi1lay1jc3MtaHUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZ2UtYnVpbGRlci1ndWlkZS0yMDI2MTAyNS8yMi1lay1jc3Mtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQ1NTIHN6ZXJrZXN6dMWRLCB2b25hbHN6w6Ftb2siLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6MTEzNiwiaGVpZ2h0Ijo0NzcsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwODgsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDI2NDA4NDUwNzA0MjI1MzUsInkiOjAuMTgzNjM0Njk2MDE2NzcxNSwieDIiOjAuOTczNTkxNTQ5Mjk1Nzc0NiwieTIiOjAuOTM4MzUxNjc3MTQ4ODQ2OSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45ODMyNzQ2NDc4ODczMjQsInkiOjAuMTgzNjM0Njk2MDE2NzcxNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDI3Mjg4NzMyMzk0MzY2MTk2LCJ5IjowLjE4NTczMTEzMjA3NTQ3MTcsIngyIjowLjA2OTU0MjI1MzUyMTEyNjc3LCJ5MiI6MC45MzYyNTUyNDEwOTAxNDY4LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjA3OTIyNTM1MjExMjY3NjA2LCJ5IjowLjE4NTczMTEzMjA3NTQ3MTcsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFnZS1idWlsZGVyLWd1aWRlLTIwMjYxMDI1LzIyLWVrLWNzcy5wbmciLCJodSI6Ii9pbWFnZXMvcGFuZWwvcGFnZS1idWlsZGVyLWd1aWRlLTIwMjYxMDI1LzIyLWVrLWNzcy1odS5wbmcifX0= */}
+<img src="/images/panel/page-builder-guide-20261025/22-ek-css-hu.png" alt="CSS editor, Line numbers" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. CSS szerkesztő">Type A stílus szabályai itt. A példában, a kártya sarkai roled.</Card>
+  <Card title="2. Sorszámok">Helps kövesse a sor változik a hosszú szabályok.</Card>
+</CardGroup>
+
+## Add a style rule
+
+Először is válassza ki a kívánt elem osztályát. A következő szabály a súgókártya sarkainak görgetése az alapértelmezett témán:
+
+```css
+.zn-help-article-card {
+  border-radius: 18px;
+}
+```
+
+Szelektív határozza meg a termék kell alkalmazni a szabály; a terület a díszített fogszabályzó megváltoztatja a stílust. Használja az osztály az adott elem, ha dolgozik egy másik téma.
+
+## Azonosítsa a domain-t
+
+`.card` Mint egy általános beállító is hatással lehet sok kártyát ugyanabban az osztályban. Adja hozzá az osztály vagy a tartály szelektíven abban a szakaszban, hogy megváltoztassa egy adott részt egyedül.
+
+Általános szín, szélesség és betűtípus előtt [Színek](/hu/guides/page-builder/colors), [kiegyenlítés](/hu/guides/page-builder/layout) és [Betűtípusok](/hu/guides/page-builder/fonts) használja a mezőket. További CSS Lehet, hogy a következő szabályokban két helyet kell ellenőriznie, ha ezeket a beállításokat átírja.
+
+## Előnézet és mentés
+
+Miután megírta a szabályt, nyissa meg az érintett oldalt az előnézetben. Például, ellenőrizze a szabály a súgókártya a súgócikkben; a fő oldalon lehet, hogy nem elérhető.
+
+Zárd be az ablakot **Mentés** Nyomja meg a gombot. Ugyanarra az oldalra, nyitott / asztali nézet és telefon kijelző a felhasználó oldalon.
+
+Ha az eredmény nem jelenik meg, ellenőrizze, hogy a szelektív illeszkedik-e a megfelelő elem, a díszített fogszabályzó zárva van, és a funkcionalitás vonalak elválasztják a hegyes vessző. Megtudhatja, hogy milyen változás befolyásolja a megjelenést eltávolításával és összehasonlításával az utolsó hozzáadott szabály.

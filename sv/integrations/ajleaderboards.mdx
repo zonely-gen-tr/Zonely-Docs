@@ -1,0 +1,100 @@
+---
+title: "ajLeaderboards"
+description: "Anslut Minecraft ajLeaderboards databas; konfigurera säsong ranking och valfri säsong biljett."
+icon: "/images/doc-icons/baglantilar--ajleaderboards.svg"
+---
+
+ajLeaderboards är en rankingplugin som samlar in PlaceholderAPI-data (mätning, balans, ö-nivå eller speciella evenemangspunkter) på din Minecraft-server och sparar på MySQL-databas.
+
+Denna guide är hur man ansluter ajLeaderboards-databasen till Zonely-panelen, hur man skapar live-säsongrankingar och valfri **Säsongsbiljett** Du kan hitta hur du konverterar den till framsteg.
+
+## Installera och lägga till ranking
+
+Din Server [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) och [ajLeaderboards](https://www.spigotmc.org/resources/ajleaderboards.85548/) Installera plugins.
+
+Ange aptitretaren du vill inkludera ranking och lägga till rankning från spelet eller serverkonsolen:
+
+<div className="zn-developer-code">
+
+```bash title="Serverkonsol"
+# Exempel: lägg till en topplista för dödade spelare
+ajlb add kills %statistic_player_kills%
+
+# Exempel: lägg till en topplista för saldo eller egna poäng
+ajlb add points %playerpoints_points%
+```
+
+</div>
+
+Efter att ha lagt till ranking börjar pluginet samla in data.
+
+## Konfigurera MySQL inställningar
+
+För att läsa rankningarna i webbpanelen bör ajLeaderboards spara data till MySQL. Stoppa servern och **plug-in/milkerboards/config.yml** öppna filen.
+
+Zonely-panelen **Inställningar → Databas** Update genom att ta din databasläsarinformation från avsnittet:
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/ajLeaderboards/config.yml"
+mysql:
+  enabled: true
+  host: 'DATABASE_HOST'
+  port: 3306
+  database: 'DATABASE_NAME'
+  username: 'DATABASE_USER'
+  password: 'DATABASE_PASSWORD'
+  table_prefix: 'ajlb_'
+  update_interval: 60
+```
+
+</div>
+
+**table_prefix**to blandar inte tabeller `ajlb_` bestäms som fastställt. **update_interval** bestämmer hur många sekunder data som överförs till en databas (rekomponeras: 60 sekunder). Spara filen och starta om servern.
+
+## Ställ in säsongsdatalänk
+
+Ledningspanelen **Olika → Säsonger** öppnar delen. För att skapa ny säsong **Lägg till säsong** Tryck på knappen eller redigera en aktuell säsong.
+
+**Dataanslutning** Match ajLeaderboards MySQL tabell och nödvändiga kolumner på fliken:
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/s02-veri-baglantisi-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDItdmVyaS1iYWdsYW50aXNpLXN2LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvczAyLXZlcmktYmFnbGFudGlzaS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNeVNRTCBCb3JkLCBBbnbDpG5kYXJlIG9jaCByYW5rbmluZyIsImxvY2FsZSI6InN2IiwibGF5b3V0Ijp7IndpZHRoIjo4NzcsImhlaWdodCI6NDk3LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo4MjksImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ1NjEwMDM0MjA3NTI1NjYsInkiOjAuMzcwMjIxMzI3OTY3ODA2OCwieDIiOjAuOTU0Mzg5OTY1NzkyNDc0NCwieTIiOjAuNTI1MTUwOTA1NDMyNTk1NiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjY5MzI3MjUxOTk1NDM5LCJ5IjowLjM3MDIyMTMyNzk2NzgwNjgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzMTkyNzAyMzk0NTI2Nzk2LCJ5IjowLjU3MzQ0MDY0Mzg2MzE3OTEsIngyIjowLjk2ODA3Mjk3NjA1NDczMjEsInkyIjowLjcyODM3MDIyMTMyNzk2NzgsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTgwNjE1NzM1NDYxODAxNiwieSI6MC41NzM0NDA2NDM4NjMxNzkxLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDItdmVyaS1iYWdsYW50aXNpLnBuZyIsInN2IjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvczAyLXZlcmktYmFnbGFudGlzaS1zdi5wbmcifX0= */}
+<img src="/images/panel/participation-seasons-guide-20261025/s02-veri-baglantisi-sv.png" alt="MySQL Table, User and ranking" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. MySQL-bordet">Select ranking tabell skapad av ajLeaderboards.</Card>
+  <Card title="2. Användare och ranking">Match användarnamn kolumn och ranking poäng.</Card>
+</CardGroup>
+
+| Panel Area | Their |
+| --- | --- |
+| MySQL Tabell | ajLeaderboards tabell (t.ex. `ajlb_data` eller `ajlb_kills`). |
+| Användarnamn Kolumn | Kolumn innehavarens namn (`player` eller `player_name`). |
+| Rank Column | Numerical score column (which determines ranking)`value` or `score`). |
+| Historia kolumn | If the plugin keeps instant total `Kullanılmasın` Select. |
+
+Se till att användarnamn matchar användarkonton på webbplatsen.
+
+## Valfritt: Säsongsbiljettkonfiguration
+
+Säsongsbiljett (säsongspass) är en valfri funktion som spelare kan hoppa över nivåer med poäng som tjänats via ajLeaderboards och få priser. Om du vill visa bara rankningslistan kan du hoppa över det här steget.
+
+För att aktivera Season Ticket:
+
+1. säsong redigering skärm **Säsongsbiljett** Öppna fliken.
+2. **Aktivera säsongsbiljett** Öppna alternativet.
+3. **Framstegsstatistik** Välj den rankningskolumn som du länkar från ajLeaderboards.
+4. **Lägg till nivå** Identifiera poängmål (t.ex. 50, 100, 250 poäng) och belöningar (kredit, växel eller serverleveranskommandon).
+
+Spelare kommer att öka poängen när de utför åtgärder följt av ajLeaderboards på Minecraft, säsongsbiljettstänger på webbplatsen kan ta emot från användarprofilen av de belöningar de förtjänar.
+
+## Kontroll och felsökning
+
+- **Poäng uppdateras inte:** `config.yml` inuti `update_interval` Check tid och MySQL anslutningsstatus. Pluginet måste godkännas att skriva till databasen.
+- **Användare som inte hittats:** Om AuthMe eller nLogin används på din server, se till att kontonamnet på webbplatsen matchar en-mot-en med användarnamnet på spelet.
+- **Sort verkar tom:** `ajlb_` Kontrollera om det finns data på tabeller; spelare kan få tomma tabeller tills de kommer in på servern och skapa statistik.
+
+[Säsongsguide](/sv/guides/seasons) · [Säsongsbiljettinställningar](/sv/guides/season-tickets) · [Databashantering](/sv/guides/database) · [Anslutningar och verktyg](/sv/integrations/overview)

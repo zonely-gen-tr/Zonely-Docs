@@ -1,0 +1,207 @@
+---
+title: "Tebex Store"
+description: "Tebex Store kurulumu: proje açma, offline platform seçimi, API anahtarları, webhook ve paket oluşturma."
+sidebarTitle: "Tebex Store"
+icon: "/images/doc-icons/odemeler--tebex-store.png"
+---
+
+<img src="/images/doc-icons/odemeler--tebex-store.png" alt="Tebex Store logosu" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Bu sayfa, Tebex Store üzerinden kredi satmak için gereken adımları basit bir şekilde anlatır. Tebex Store eklentisi, sitenizdeki yerel kredi yükleme ekranının yerini alarak ürün ve bakiye satışlarını doğrudan Tebex altyapısına bağlar.
+
+<Note>
+**Önemli:** Tebex Store modülü aktif edildiğinde, yönetim panelindeki klasik kredi paketleri ekranı devre dışı kalır ve yerini Tebex Store alır. Kredi ürünleri artık yerel paketlerden değil, doğrudan Tebex tarafındaki paketlerden yönetilir.
+</Note>
+
+## Kredi nasıl hesaplanır?
+
+Sistemimiz kredi miktarını **paket adındaki sayıdan** alır:
+
+* **100 Kredi** paketi = **100 kredi**
+* **250 Kredi**, **500 Kredi** gibi paket adlarında kredi miktarı net belirtilmelidir.
+* Paket adında sayı yoksa, ürünün satış fiyatı yedek olarak kullanılabilir. En garanti yol, paket adına net bir sayı yazmaktır.
+
+---
+
+## 1. Zonely'de Tebex Store modülünü aktif edin
+
+Yönetim panelinden:
+**Ayarlar → Eklentiler → Tebex Store**
+
+Tebex Store modülünü aktif edin ve ayarlar ekranına geçiş sağlayın.
+
+---
+
+## 2. Tebex.io üzerinde proje oluşturun
+
+1. [Tebex Creator Panel](https://creator.tebex.io)'e giriş yapın ve **Create a Project** (Yeni Proje) başlatın.
+2. **Project Name** alanına sunucu adınızı yazın.
+3. **Currency** alanından varsayılan para birimini (örn. USD) seçin.
+4. **Your Project** bölümünden **I operate a game server** seçeneğini işaretleyin.
+5. Kullanıcı sözleşmesini onaylayarak devam edin.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-01-create-project.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAxLWNyZWF0ZS1wcm9qZWN0LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMS1jcmVhdGUtcHJvamVjdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJQcm9qZWN0IE5hbWUsIEN1cnJlbmN5LCBZb3VyIFByb2plY3QgKEkgb3BlcmF0ZSBhIGdhbWUgc2VydmVyKSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjo4NjgsImhlaWdodCI6ODYzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo4MjAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMTI0NDIzOTYzMTMzNjQwNTYsInkiOjAuMjg3MzY5NjQwNzg3OTQ5LCJ4MiI6MC44NzU1NzYwMzY4NjYzNTk0LCJ5MiI6MC4zMzYwMzcwNzk5NTM2NTAwNiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44ODcwOTY3NzQxOTM1NDg0LCJ5IjowLjI4NzM2OTY0MDc4Nzk0OSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMTI0NDIzOTYzMTMzNjQwNTYsInkiOjAuNDUxOTExOTM1MTEwMDgxMSwieDIiOjAuODc1NTc2MDM2ODY2MzU5NCwieTIiOjAuNTAyODk2ODcxMzc4OTEwOCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44ODcwOTY3NzQxOTM1NDg0LCJ5IjowLjQ1MTkxMTkzNTExMDA4MTEsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjEyNTU3NjAzNjg2NjM1OTQ2LCJ5IjowLjU5MzI3OTI1ODQwMDkyNywieDIiOjAuNDMwODc1NTc2MDM2ODY2NCwieTIiOjAuNjY3NDM5MTY1NzAxMDQyOSwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC40NDIzOTYzMTMzNjQwNTUzLCJ5IjowLjU5MzI3OTI1ODQwMDkyNywidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/tebex-store-20261028/tebex-01-create-project.png" alt="Project Name, Currency, Your Project (I operate a game server)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={3}>
+  <Card title="1. Project Name">Sunucu adınızı yazın.</Card>
+  <Card title="2. Currency">Raporlama ve satış para birimini belirleyin.</Card>
+  <Card title="3. Your Project">'I operate a game server' seçeneğini işaretleyin.</Card>
+</CardGroup>
+
+---
+
+## 3. Oyun ve platform seçimi (Önemli: Offline Mod)
+
+Oyun listesinden **Minecraft**'ı seçin.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-02-server-selection.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAyLXNlcnZlci1zZWxlY3Rpb24ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAyLXNlcnZlci1zZWxlY3Rpb24tc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTWluZWNyYWZ0IFNlw6dpbWkiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6ODMzLCJoZWlnaHQiOjg0MCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6Nzg1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjI2MTcwNDY4MTg3Mjc0OTEsInkiOjAuMTg4MDk1MjM4MDk1MjM4MSwieDIiOjAuNDMyMTcyODY5MTQ3NjU5MDcsInkyIjowLjM3MTQyODU3MTQyODU3MTQ0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjQ0NDE3NzY3MTA2ODQyNzM3LCJ5IjowLjE4ODA5NTIzODA5NTIzODEsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/tebex-store-20261028/tebex-02-server-selection.png" alt="Minecraft Seçimi" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Minecraft Seçimi">Oyun sunucusu listesinden Minecraft kutucuğuna tıklayın.</Card>
+</CardGroup>
+
+### Platform seçimi: Minecraft Offline
+
+<Warning>
+**Kritik Adım:** Sunucu platformu ekranında mutlaka **Minecraft Offline** seçilmelidir!
+Standart "Minecraft: Java Edition" seçilirse Tebex oyuncunun kullanıcı adını Mojang/Microsoft satın alınmış orijinal kopyası üzerinden doğrulamaya çalışır. Oyuncularınızın premium hesap zorunluluğu yoksa veya siteye oyun içi farklı bir isimle kayıt olmuşlarsa, Tebex kullanıcı adını doğrulayamaz ve ödeme başarısız olur.
+**Minecraft Offline** seçildiğinde orijinal kopya doğrulaması kalkar; her türlü kullanıcı adı ve çapraz platform (Bedrock/Geyser) girişleri sorunsuz kabul edilir.
+</Warning>
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-03-minecraft-offline.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAzLW1pbmVjcmFmdC1vZmZsaW5lLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMy1taW5lY3JhZnQtb2ZmbGluZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNaW5lY3JhZnQgT2ZmbGluZSBQbGF0Zm9ybXUsIENvbnRpbnVlIETDvMSfbWVzaSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjo5MDMsImhlaWdodCI6NzA0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo4NTUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuNDkxNjk0MzUyMTU5NDY4NDQsInkiOjAuNDMxODE4MTgxODE4MTgxOCwieDIiOjAuNjY2NjY2NjY2NjY2NjY2NiwieTIiOjAuNjc2MTM2MzYzNjM2MzYzNiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC42Nzc3NDA4NjM3ODczNzU0LCJ5IjowLjQzMTgxODE4MTgxODE4MTgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjgxMDYzMTIyOTIzNTg4MDQsInkiOjAuODU5Mzc1LCJ4MiI6MC45MTI1MTM4NDI3NDY0MDA5LCJ5MiI6MC45MDYyNSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MjM1ODgwMzk4NjcxMDk3LCJ5IjowLjg1OTM3NSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/tebex-store-20261028/tebex-03-minecraft-offline.png" alt="Minecraft Offline Platformu, Continue Düğmesi" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Minecraft Offline Platformu">Platform listesinden mutlaka Minecraft Offline seçeneğini işaretleyin.</Card>
+  <Card title="2. Continue Düğmesi">Seçimi onaylayıp sonraki adıma geçmek için Continue butonuna tıklayın.</Card>
+</CardGroup>
+
+---
+
+## 4. Public Token, Secret Key ve Webhook URL
+
+Tebex Creator Panel sol menüsünden **Integrations** sekmesini açın.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-04-integrations-menu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA0LWludGVncmF0aW9ucy1tZW51LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNC1pbnRlZ3JhdGlvbnMtbWVudS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBUEkgS2V5cyBNZW7DvHPDvCwgV2ViaG9va3MgTWVuw7xzw7wiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6MzQ0LCJoZWlnaHQiOjM1NywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6Mjk2LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjExMDQ2NTExNjI3OTA2OTc3LCJ5IjowLjQ3NjE5MDQ3NjE5MDQ3NjE2LCJ4MiI6MC44ODk1MzQ4ODM3MjA5MzAzLCJ5MiI6MC41NzcwMzA4MTIzMjQ5Mjk5LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkxODYwNDY1MTE2Mjc5MDcsInkiOjAuNDc2MTkwNDc2MTkwNDc2MTYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjExMDQ2NTExNjI3OTA2OTc3LCJ5IjowLjU5NjYzODY1NTQ2MjE4NDksIngyIjowLjg4OTUzNDg4MzcyMDkzMDMsInkyIjowLjY5NzQ3ODk5MTU5NjYzODYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTE4NjA0NjUxMTYyNzkwNywieSI6MC41OTY2Mzg2NTU0NjIxODQ5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/tebex-store-20261028/tebex-04-integrations-menu.png" alt="API Keys Menüsü, Webhooks Menüsü" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. API Keys Menüsü">API anahtarları bölümünü açın.</Card>
+  <Card title="2. Webhooks Menüsü">Sipariş bildirim uç noktalarını yönetin.</Card>
+</CardGroup>
+
+### API anahtarlarını kopyalama
+
+1. **Integrations → API Keys** bölümüne girin.
+2. **Public Token** değerini kopyalayın ve Zonely yönetim panelindeki **Public Token** alanına yapıştırın.
+3. Private Key alanında anahtar yoksa **Generate** butonuna basarak yeni bir anahtar üretin ve Zonely'deki **TEBEX Secret Key** alanına yapıştırın.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-05-api-keys.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA1LWFwaS1rZXlzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNS1hcGkta2V5cy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJQcml2YXRlIEtleSDDnHJldGltaSAoR2VuZXJhdGUpLCBQdWJsaWMgVG9rZW4gRGXEn2VyaSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjoxMDcyLCJoZWlnaHQiOjQ4NSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTAyNCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC44MzM5NTUyMjM4ODA1OTcxLCJ5IjowLjQzNzExMzQwMjA2MTg1NTY3LCJ4MiI6MC44OTczODgwNTk3MDE0OTI1LCJ5MiI6MC40OTQ4NDUzNjA4MjQ3NDIzLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkwNjcxNjQxNzkxMDQ0NzgsInkiOjAuNDM3MTEzNDAyMDYxODU1NjcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjYwNTQxMDQ0Nzc2MTE5NCwieSI6MC42NDMyOTg5NjkwNzIxNjUsIngyIjowLjk0MTIzMTM0MzI4MzU4MiwieTIiOjAuNzIxNjQ5NDg0NTM2MDgyNSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTA1NTk3MDE0OTI1MzczLCJ5IjowLjY0MzI5ODk2OTA3MjE2NSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/tebex-store-20261028/tebex-05-api-keys.png" alt="Private Key Üretimi (Generate), Public Token Değeri" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Private Key Üretimi (Generate)">Generate butonuna tıklayarak yeni anahtar üretin ve Zonely TEBEX Secret Key alanına girin.</Card>
+  <Card title="2. Public Token Değeri">Public Token değerini kopyalayıp Zonely Public Token alanına yapıştırın.</Card>
+</CardGroup>
+
+### Webhook URL tanımlama
+
+1. Tebex panelinde **Integrations → Webhooks → Endpoints → Add Endpoint** butonuna tıklayın.
+2. Tüm olayları seçin.
+3. **Endpoint URL** bölümüne aşağıdaki bildirim adresini yazın:
+
+```
+https://siteniz.com/process/tebex_store
+```
+
+4. Kaydedin. Entegrasyon uyumunun doğrulandığını kontrol etmek için webhook bölümüne tekrar girin.
+
+> [!WARNING]
+> **Önemli:** Webhook doğrulanmadan sipariş bildirimi gelmez. Tebex önce test webhook'u göndererek sitenizin yanıtını doğrular.
+
+---
+
+## 5. Kredi paketini oluşturun
+
+1. Tebex panelinde **Packages** bölümüne girin.
+2. **Add New → Package** seçeneğini tıklayın.
+3. Paket adını kredi miktarıyla birlikte yazın:
+   * `100 Kredi`
+   * `250 Kredi`
+   * `500 Kredi`
+4. Fiyat, açıklama, kategori ve görsel bilgilerini doldurun.
+5. **Create** ile kaydedin.
+
+> [!TIP]
+> Paket adına kredi miktarını net bir sayı olarak yazmanız gerekir (`100 Kredi` gibi). Sistem bu sayıyı otomatik olarak okuyup kullanıcı hesabına kredi olarak ekler.
+
+---
+
+## 6. Deliverable hatası alırsanız
+
+Paket oluştururken bazen **deliverable** uyarısı verebilir. Bu uyarı üstteki webhook URL'sinin henüz doğrulanmadığını gösterir.
+
+Böyle bir uyarı alırsanız:
+1. Önce **API Keys** ve **Webhook validation** adımlarını tamamlayın.
+2. Webhook doğrulaması başarılı olduktan sonra paketi tekrar kaydedin.
+3. Kredi yükleme paketleri için Tebex tarafında oyun içi komut (deliverable) eklemenize gerek yoktur; sistem webhooks üzerinden krediyi otomatik yükler.
+
+---
+
+## 7. Canlı (Live) satışa geçiş ve Tebex onay adımları
+
+Tebex projenizi oluşturduktan sonra yönetim panelinin üst kısmında bir onboarding uyarı bildirimi yer alır:
+
+![Tebex Onboarding Bildirimi](/images/panel/tebex-store-20261028/tebex-06-onboarding-banner.png)
+
+> **Continue onboarding:** *You can only checkout using test payment methods until your project is setup & approved by our Content and Safety team.*
+> Mağazanız Tebex Content and Safety ekibi tarafından incelenip onaylanana kadar yalnızca test ödeme yöntemleri aktiftir. Gerçek oyuncu ödemelerini alabilmek (Live moda geçmek) için **Before you can go live** adımlarının tamamlanması gerekir.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-07-before-you-can-go-live.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA3LWJlZm9yZS15b3UtY2FuLWdvLWxpdmUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA3LWJlZm9yZS15b3UtY2FuLWdvLWxpdmUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQ29uZmlndXJlIHByb2R1Y3QgZGVsaXZlcnkgKFdlYmhvb2sgLSBUYW1hbWxhbmTEsSksIENyZWF0ZSBhIHBhY2thZ2UgKEtyZWRpIFBha2V0aSAtIFRhbWFtbGFuZMSxKSwgQ29uZmlybSBjdXN0b21lciBzdXBwb3J0IGNvbnRhY3QgKERlc3RlayBFLXBvc3Rhc8SxKSwgTGluayBXYWxsZXQgKEPDvHpkYW4gLyBUYWhzaWxhdCBIZXNhYsSxKSwgQ3JlYXRlIHlvdXIgc3RvcmVmcm9udCAoTWHEn2F6YSBWaXRyaW5pKSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjoxMDcyLCJoZWlnaHQiOjQ5NywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTAyNCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzkxNzkxMDQ0Nzc2MTE5NCwieSI6MC4xOTMxNTg5NTM3MjIzMzQsIngyIjowLjI1NDY2NDE3OTEwNDQ3NzY0LCJ5MiI6MC41NDEyNDc0ODQ5MDk0NTY3LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI2Mzk5MjUzNzMxMzQzMjg2LCJ5IjowLjE5MzE1ODk1MzcyMjMzNCwidGV4dCI6IjEiLCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjczMzIwODk1NTIyMzg4MSwieSI6MC4xOTMxNTg5NTM3MjIzMzQsIngyIjowLjQ4OTczODgwNTk3MDE0OTI0LCJ5MiI6MC41NDEyNDc0ODQ5MDk0NTY3LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjQ5OTA2NzE2NDE3OTEwNDQ2LCJ5IjowLjE5MzE1ODk1MzcyMjMzNCwidGV4dCI6IjIiLCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNTA4Mzk1NTIyMzg4MDU5NywieSI6MC4xOTMxNTg5NTM3MjIzMzQsIngyIjowLjcyNDgxMzQzMjgzNTgyMDksInkyIjowLjU0MTI0NzQ4NDkwOTQ1NjcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzM0MTQxNzkxMDQ0Nzc2MiwieSI6MC4xOTMxNTg5NTM3MjIzMzQsInRleHQiOiIzIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjc0MzQ3MDE0OTI1MzczMTMsInkiOjAuMTkzMTU4OTUzNzIyMzM0LCJ4MiI6MC45NTk4ODgwNTk3MDE0OTI1LCJ5MiI6MC41NDEyNDc0ODQ5MDk0NTY3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2OTIxNjQxNzkxMDQ0NzgsInkiOjAuMTkzMTU4OTUzNzIyMzM0LCJ0ZXh0IjoiNCIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzkxNzkxMDQ0Nzc2MTE5NCwieSI6MC41ODE0ODg5MzM2MDE2MDk3LCJ4MiI6MC4yNTQ2NjQxNzkxMDQ0Nzc2NCwieTIiOjAuODk3Mzg0MzA1ODM1MDEsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMjYzOTkyNTM3MzEzNDMyODYsInkiOjAuNTgxNDg4OTMzNjAxNjA5NywidGV4dCI6IjUiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/tebex-store-20261028/tebex-07-before-you-can-go-live.png" alt="Configure product delivery (Webhook - Tamamlandı), Create a package (Kredi Paketi - Tamamlandı), Confirm customer support contact (Destek E-postası), Link Wallet (Cüzdan / Tahsilat Hesabı), Create your storefront (Mağaza Vitrini)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Configure delivery (Tamamlandı)">
+    **Zaten Yapıldı:** 4. adımda `https://siteniz.com/process/tebex_store` webhook bağlantısı eklenerek teslimat ayarı tamamlanmıştır.
+  </Card>
+  <Card title="2. Create package (Tamamlandı)">
+    **Zaten Yapıldı:** 5. adımda sitenizle uyumlu kredi paketleri (`100 Kredi` vb.) oluşturulmuştur.
+  </Card>
+  <Card title="3. Support Contact (Gerekiyor)">
+    **Go to Checkout Settings** bağlantısına tıklayın ve oyuncularınızın size ulaşabileceği resmî destek e-posta adresinizi doğrulayın.
+  </Card>
+  <Card title="4. Link Wallet (Gerekiyor)">
+    **Link Wallet** butonuna basarak satış gelirlerinizin aktarılacağı banka veya ödeme cüzdanı yönteminizi bağlayın.
+  </Card>
+  <Card title="5. Create Storefront (Gerekiyor)">
+    **Go to Storefront** ile mağaza vitrin görünümünüzü başlatın veya kaydedin.
+  </Card>
+</CardGroup>
+
+<Note>
+**Onay Süreci:** Destek e-postası, cüzdan ve vitrin adımlarını tamamladığınızda projeniz Tebex Content and Safety ekibinin onay kuyruğuna alınır. İnceleme onaylandığında üstteki test modu uyarısı kalkar ve Tebex Store doğrudan gerçek ödemelerle canlı (Live) olarak çalışmaya başlar.
+</Note>
+
+Kurulum tamamlandı. Artık Tebex Store ile kredi satışı yapabilir ve siparişlerin otomatik tamamlanmasını sağlayabilirsiniz.
+
+[Tebex Checkout](/payments/tebex-checkout) · [Ödeme yöntemleri genel bakış](/payments/overview) · [Siparişler](/guides/orders)

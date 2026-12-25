@@ -1,0 +1,97 @@
+---
+title: "问题解决和经常被问到的问题"
+description: "根据Zonely平台的实际支持需求,分类解决问题及支持步骤,快速诊断指南."
+icon: "/images/doc-icons/ui-life-buoy.svg"
+---
+
+在解决你所面临的一个问题之前,必须先检测正确的组件 Zonely。网站运行时不依赖域名重定向,游戏服务器插件(ZonelyCore/WebSender),数据库或支付方法;不会直接影响其中之一中断的另一种.
+
+<Accordion title="下一步仍为禁用">
+
+请确认域名指向正确的服务器，并且安装页面可通过 HTTPS 直接打开，无需重定向。
+
+[自动激活](/zh-CN/getting-started/licenses) · [安装 Zonely](/zh-CN/getting-started/installation)
+
+</Accordion>
+
+---
+
+## 快诊断小组
+
+聚焦相关领域,以检测系统直接出问题的根源: 1.
+
+<CardGroup cols={2}>
+  <Card title="WAF 装入屏幕( L)" icon="/images/doc-icons/ui-shield-half.svg" href="/zh-CN/troubleshooting/waf-and-loading-screen-preloader">
+    WAF 浏览器挑战校验 **不严格关闭负载屏幕** 规则和收尾有问题
+  </Card>
+  <Card title="WebSender / RCON 网络传感器" icon="/images/doc-icons/ui-terminal.svg" href="/zh-CN/troubleshooting/websender-rcon-and-command-delivery-problems">
+    如果命令没有传送到游戏服务器 **TCP 8000** 控制端口和防火墙权限。
+  </Card>
+  <Card title="云花板 & SSL" icon="/images/doc-icons/ui-earth.svg" href="/zh-CN/troubleshooting/domain-and-dns">
+    对照托管服务商提供的目标地址检查 DNS 记录，并确认 HTTPS 证书涵盖你的域名。
+  </Card>
+  <Card title="加密( E)" icon="/images/doc-icons/ui-key-round.svg" href="/zh-CN/troubleshooting/authme-limboauth-and-registration-problems">
+    关于从网站注册的玩家的密码合规性 **SHA256** 哈什和林博奥特 MySQL 连接。
+  </Card>
+  <Card title="电子邮件 & SMTP" icon="/images/doc-icons/ui-mail.svg" href="/zh-CN/troubleshooting/email-smtp-and-discord-bot-problems">
+    如果收不到激活邮件，请检查 SMTP 设置以及 SPF 和 DKIM 记录。
+  </Card>
+</CardGroup>
+
+---
+
+## 按主题划分的问题解决页面
+
+详细指南由800个客户支持申请和票证记录汇编而成:
+
+<CardGroup cols={2}>
+  <Card title="WAF 和装入屏幕" icon="/images/doc-icons/ui-shield-half.svg" href="/zh-CN/troubleshooting/waf-and-loading-screen-preloader">
+    私人 Zonely WAF 浏览器验证(质疑),关闭负载屏幕的规则和403/循环问题.
+  </Card>
+  <Card title="域名、 DNS 和 Cloudflare 数据" icon="/images/doc-icons/ui-earth.svg" href="/zh-CN/troubleshooting/domain-and-dns">
+    如果打开了其他网站或出现循环重定向，请检查 DNS 目标、网站根目录和 HTTPS 重定向设置。
+  </Card>
+  <Card title="服务器连接和登录地址" icon="/images/doc-icons/ui-server.svg" href="/zh-CN/troubleshooting/server-connection-login-address-and-player-status-problems">
+    游戏服务器 `play/oyna` 地址装订, SRV 用于私人端口的录入,活播放器(查询)和 Bungee Cord IP 重定向的数量。
+  </Card>
+  <Card title="自动取款机、自动取款机和注册" icon="/images/doc-icons/ui-key-round.svg" href="/zh-CN/troubleshooting/authme-limboauth-and-registration-problems">
+    游戏条目中的“ 快乐密码” 错误, `SHA256` 加密匹配和远程 MySQL (Port 3306)权限.
+  </Card>
+  <Card title="网络传送和命令" icon="/images/doc-icons/ui-terminal.svg" href="/zh-CN/troubleshooting/websender-rcon-and-command-delivery-problems">
+    连接超时出错, 端口 8000 访问, 防止在玩家在线时丢失命令 。
+  </Card>
+  <Card title="区内费用和许可证" icon="/images/doc-icons/ui-puzzle.svg" href="/zh-CN/troubleshooting/zonelycore-plugin-and-license-problems">
+    斯皮戈特/纸张服务器要求, GUI 大小写菜单钩和外部IP地址许可证验证。
+  </Card>
+  <Card title="付款方法和网上购物" icon="/images/doc-icons/ui-credit-card.svg" href="/zh-CN/troubleshooting/payment-methods-and-webhook-notification-problems">
+    检查支付通知。
+  </Card>
+  <Card title="设计、主题和日志" icon="/images/doc-icons/ui-palette.svg" href="/zh-CN/troubleshooting/design-theme-and-logo-problems">
+    上传的标志、90-100 KB 大小限制和 `Ctrl + F5` 浏览器缓存清理步骤 。
+  </Card>
+  <Card title="贝德洛克和移动玩家" icon="/images/doc-icons/ui-smartphone.svg" href="/zh-CN/troubleshooting/bedrock-floodgate-and-mobile-player-problems">
+    用户名 regex 规则(用于鹿/花门玩家的注册) `^\.?[a-zA-Z0-9_]{3,16}$`.
+  </Card>
+  <Card title="电子邮件、 SMTP 和 Discord" icon="/images/doc-icons/ui-mail.svg" href="/zh-CN/troubleshooting/email-smtp-and-discord-bot-problems">
+    港口587(TLS)/465 (SSL分离, SPF 记录和记录 Discord 自动专用通道内设配置 。
+  </Card>
+</CardGroup>
+
+---
+
+## 需要信息时需要提供支持请求
+
+如果您的问题还在继续,请联系我们的技术小组,以一个答复方式解决您的问题,请在您的支持请求中填写以下信息:
+
+```text title="支持请求模板"
+1. 域名：play.example.com 或 example.com
+2. 问题及完整错误信息：屏幕或控制台显示的消息
+3. 截图 / 控制台日志：图片或日志链接
+4. 服务器软件及版本：Paper 1.20.4、Purpur 1.21 等
+5. 最近的更改：DNS、插件更新等
+6. 出现问题的页面或 URL：/process/... 或 /login
+```
+
+<Note>
+  不要共享密码、 数据库密码或 API 您支持请求中隐藏的密钥( 密钥) 。 我们的技术团队永远不会向您请求您的密码 。
+</Note>

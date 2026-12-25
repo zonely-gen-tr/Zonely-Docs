@@ -1,0 +1,41 @@
+---
+title: "Pisanie audytu"
+description: "Zarządzaj tureckim audytem na czacie Minecraft na bazie gracza."
+icon: "/images/doc-icons/baglantilar--yazim-denetimi.svg"
+---
+
+ZonelySpellChecker sprawdza wybrane przez gracza czaty z turecką usługą maszynową. Audyt jest otwarty na podstawie gracza; w pierwszym przypadku jest zamknięty.
+
+## Instaluj wtyczkę
+
+[Z publikacji urzędowych](https://github.com/zonely-gen-tr/ZonelySpellChecker/releases/latest) Pobierz JAR plik. Serwer **plugs/** Umieść go w folderze i ponownie uruchomić go. Wtyczka musi uzyskać dostęp do usługi pisania za pośrednictwem HTTPS.
+
+## Open Audit
+
+Gracz może wybrać tryb gry:
+
+<div className="zn-developer-code">
+
+```text title="Polecenia gracza"
+/spellchecker fast
+/spellchecker full
+/spellchecker status
+/spellchecker off
+```
+
+</div>
+
+**Szybko** zaklęcie, tureckie znaki, wskazując i sprawdzając duży układ liter. **full**zawiera kontrolę informacji językowej po stronie usługi. **status** wskazuje osobisty status; **off** zamyka kontrolę.
+
+## Edytuj konfigurację
+
+**Plugins/ZonelySpellChecker/config.yml** ustawił limit czasu, pamięci podręcznej i żądania przez niego. Wybór gracza **data.yml** przechowywany w UUID. Konfiguracja admin **/spellchecker reload** z przeładowaniem.
+
+Wybrane wiadomości są wysyłane do zewnętrznej usługi maszynowej podczas sprawdzania. Oryginalna wiadomość w błędzie serwisowym jest uruchomiona w normalnym strumieniu czatów. Wtyczki z użyciem całkowicie prywatnego pakietu czatu mogą pominąć standardowe zdarzenie Bukkit chat.
+
+[Polecenia i ustawienia](https://github.com/zonely-gen-tr/ZonelySpellChecker) · [Połączenia i narzędzia](/pl/integrations/overview)
+
+
+<Note>
+Sprawdzanie pisowni obsługuje wyłącznie tekst w języku tureckim. Język dokumentacji nie zmienia języków obsługiwanych przez narzędzie.
+</Note>

@@ -1,0 +1,99 @@
+---
+title: "网络呼号"
+description: "准备通知链接,触发事件和消息内容分三个步骤."
+icon: "/images/doc-icons/rehberler--webhooklar.svg"
+---
+
+**网络呼号** 打开屏幕。您可以为购买、信用加载或支持请求等事件准备通知。您可以设定每次注册中要发送的目标链接、事件和消息。
+
+## 查找通知
+
+**添加 Webhook 语句** 打开新的通知屏幕。从搜索区域中查找注册;从线上的进程菜单中编辑。检查列表中的事件类型和注册信息。
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/webhooklar-02-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy93ZWJob29rbGFyLTAyLXpoLUNOLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvd2ViaG9va2xhci0wMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJXZWJob29rIOa3u+WKoOOAgSDpopHpgZPmkJzntKLjgIEg5rOo5YaM6aKR6YGTIiwibG9jYWxlIjoiemgtQ04iLCJsYXlvdXQiOnsid2lkdGgiOjE0NjQsImhlaWdodCI6NTE2LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxNDE2LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjg0Mjg5NjE3NDg2MzM4OCwieSI6MC4wODcyMDkzMDIzMjU1ODE0LCJ4MiI6MC45MzEwMTA5Mjg5NjE3NDg2LCJ5MiI6MC4xNjA4NTI3MTMxNzgyOTQ1OCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Mzc4NDE1MzAwNTQ2NDQ4LCJ5IjowLjA4NzIwOTMwMjMyNTU4MTQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjk0MTkzOTg5MDcxMDM4MjUsInkiOjAuMDgzMzMzMzMzMzMzMzMzMzMsIngyIjowLjk1MjE4NTc5MjM0OTcyNjgsInkyIjowLjE2NDcyODY4MjE3MDU0MjYyLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1OTAxNjM5MzQ0MjYyMjksInkiOjAuMDgzMzMzMzMzMzMzMzMzMzMsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAyODAwNTQ2NDQ4MDg3NDMxNywieSI6MC4zMjU1ODEzOTUzNDg4MzcyMywieDIiOjAuOTcxOTk0NTM1NTE5MTI1NywieTIiOjAuNDc0ODA2MjAxNTUwMzg3NiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Nzg4MjUxMzY2MTIwMjE5LCJ5IjowLjMyNTU4MTM5NTM0ODgzNzIzLCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy93ZWJob29rbGFyLTAyLnBuZyIsInpoLUNOIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvd2ViaG9va2xhci0wMi16aC1DTi5wbmcifX0= */}
+<img src="/images/panel/tools-integrations-guide-20261027/webhooklar-02-zh-CN.png" alt="Webhook Add, Channel Search, Registered Channels" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 增加网络呼声">打开抽屉来识别新 Discord 或外部的网络呼声频道。</Card>
+  <Card title="2. 搜索频道">在定义的 Webhook 记录之间快速过滤 。</Card>
+  <Card title="3. 注册频道">活性机器人名称,连接平台,触发事件类型和创建日期.</Card>
+</CardGroup>
+
+## 输入链接信息
+
+**链接** 步骤 **瓶名**, **有远见 URL**, **名称** 财务报告和已审计财务报表 **URL** 准备字段。 出现瓶名后杀; 使用广告空间来区分面板上的连接。
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/webhooklar-01-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy93ZWJob29rbGFyLTAxLXpoLUNOLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvd2ViaG9va2xhci0wMS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLnk7blkI0sIOW5v+WRiiwgVVJMIiwibG9jYWxlIjoiemgtQ04iLCJsYXlvdXQiOnsid2lkdGgiOjY5OSwiaGVpZ2h0IjoyOTgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjY1MSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNjE1MTY0NTIwNzQzOTE5OSwieSI6MC40Mzk1OTczMTU0MzYyNDE2LCJ4MiI6MC40OTE5NTI3ODk2OTk1NzA4LCJ5MiI6MC41ODA1MzY5MTI3NTE2Nzc4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjUwNjI1ODk0MTM0NDc3ODIsInkiOjAuNDM5NTk3MzE1NDM2MjQxNiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDYxNTE2NDUyMDc0MzkxOTksInkiOjAuNzE0NzY1MTAwNjcxMTQxLCJ4MiI6MC40OTE5NTI3ODk2OTk1NzA4LCJ5MiI6MC44NTU3MDQ2OTc5ODY1NzcyLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjUwNjI1ODk0MTM0NDc3ODIsInkiOjAuNzE0NzY1MTAwNjcxMTQxLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC41MDkxMjAxNzE2NzM4MTk3LCJ5IjowLjcxNDc2NTEwMDY3MTE0MSwieDIiOjAuOTM5NTU2NTA5Mjk4OTk4NiwieTIiOjAuODU1NzA0Njk3OTg2NTc3MiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTM4NjI2NjA5NDQyMDYsInkiOjAuNzE0NzY1MTAwNjcxMTQxLCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy93ZWJob29rbGFyLTAxLnBuZyIsInpoLUNOIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvd2ViaG9va2xhci0wMS16aC1DTi5wbmcifX0= */}
+<img src="/images/panel/tools-integrations-guide-20261027/webhooklar-01-zh-CN.png" alt="Bot Name, Ad, URL" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 瓶名">输入通知中将显示的名称。</Card>
+  <Card title="2. 名称">设置一个名称, 可以在面板上区分此链接 。</Card>
+  <Card title="3. URL( URL)">输入您自己的网络浏览连接以发送通知 。</Card>
+</CardGroup>
+
+如果你愿意通知我,我就会通知你 Discord,从集成设置中取下目标文本通道的网页链接 Discord. **URL** 粘贴您自己对字段的连接。 如果您使用相机, 请输入相机相关的字段的可视链接; 遵循字段旁边的变量描述, 供用户相机使用 。
+
+## 选择启动通知的事件
+
+**事件类型** 打开该步骤。选择与类别有关的组,并选择通知将发送的动作。
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/webhooklar-03-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy93ZWJob29rbGFyLTAzLXpoLUNOLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvd2ViaG9va2xhci0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLov57mjqXmraXpqqTjgIEg5LqL5Lu257G75Yir44CBIOS6i+S7tuexu+WeiyIsImxvY2FsZSI6InpoLUNOIiwibGF5b3V0Ijp7IndpZHRoIjo2OTQsImhlaWdodCI6NjA4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2NDYsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMjI3NjY1NzA2MDUxODc1LCJ5IjowLjA0MTExODQyMTA1MjYzMTU4LCJ4MiI6MC4zNDE0OTg1NTkwNzc4MDk4LCJ5MiI6MC4xMTE4NDIxMDUyNjMxNTc5LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjM1NTkwNzc4MDk3OTgyNzEsInkiOjAuMDQxMTE4NDIxMDUyNjMxNTgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA1NDc1NTA0MzIyNzY2NTYyNiwieSI6MC4xMjgyODk0NzM2ODQyMTA1NCwieDIiOjAuMTQ5ODU1OTA3NzgwOTc5ODIsInkyIjowLjE4MDkyMTA1MjYzMTU3ODk1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjE2NDI2NTEyOTY4Mjk5NzEsInkiOjAuMTI4Mjg5NDczNjg0MjEwNTQsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjkwOTIyMTkwMjAxNzI5MSwieSI6MC4yNDgzNTUyNjMxNTc4OTQ3NSwieDIiOjAuOTMzNzE3NTc5MjUwNzIwNCwieTIiOjAuMjc2MzE1Nzg5NDczNjg0MjQsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ4MTI2ODAxMTUyNzM3NywieSI6MC4yNDgzNTUyNjMxNTc4OTQ3NSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvd2ViaG9va2xhci0wMy5wbmciLCJ6aC1DTiI6Ii9pbWFnZXMvcGFuZWwvdG9vbHMtaW50ZWdyYXRpb25zLWd1aWRlLTIwMjYxMDI3L3dlYmhvb2tsYXItMDMtemgtQ04ucG5nIn19 */}
+<img src="/images/panel/tools-integrations-guide-20261027/webhooklar-03-zh-CN.png" alt="Connection Step, Event Categories, Event Type" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 连接步骤">在此转而使用 Bot 名称和目的链接设置 。</Card>
+  <Card title="2. 事件类别">过滤存储、 支持、 内容、 许可证和系统事件之间的过滤 。</Card>
+  <Card title="3. 事件类型">选择要从通知中发送的购买、信用加载或支持等事件。</Card>
+</CardGroup>
+
+例如,您可以编写新的支持请求通知,作为单独的记录,并附上产品购买通知。所以您对每个事件使用不同的频道和消息。
+
+## 编辑信件
+
+**信件内容** 填写步骤中的字段。预览允许您在编辑消息的外观时跟踪修改。
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/webhooklar-04-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy93ZWJob29rbGFyLTA0LXpoLUNOLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvd2ViaG9va2xhci0wNC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLmmL7npLrlj5jph4/jgIEg57yW6L6R5Zmo5ZKMIEpTT04sIOeOsOWcuiBEaXNjb3JkIOmihOiniOOAgSDkv6Hku7bmlofmnKzlkozlubPpnaIsIOW1jOWFpeWMuuWfnyIsImxvY2FsZSI6InpoLUNOIiwibGF5b3V0Ijp7IndpZHRoIjoxMTkxLCJoZWlnaHQiOjEyNjIsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExNDMsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuNDU2NzU5MDI2MDI4NTQ3NDUsInkiOjAuMDkxMTI1MTk4MDk4MjU2NzQsIngyIjowLjU1NjY3NTA2Mjk3MjI5MjIsInkyIjowLjExODA2NjU2MTAxNDI2MzA4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjU2NTA3MTM2ODU5NzgxNjksInkiOjAuMDkxMTI1MTk4MDk4MjU2NzQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MjgyMTE1ODY5MDE3NjMyNCwieSI6MC4wOTExMjUxOTgwOTgyNTY3NCwieDIiOjAuMTA5MTUxOTczMTMxODIyLCJ5MiI6MC4xMTgwNjY1NjEwMTQyNjMwOCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4xMTc1NDgyNzg3NTczNDY3NiwieSI6MC4wOTExMjUxOTgwOTgyNTY3NCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNTgwMTg0NzE4NzIzNzYxNSwieSI6MC4wMjUzNTY1NzY4NjIxMjM2MTQsIngyIjowLjk3OTAwOTIzNTkzNjE4OCwieTIiOjAuMTk0OTI4Njg0NjI3NTc1MywiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45ODU3MjYyODA0MzY2MDc5LCJ5IjowLjAyNTM1NjU3Njg2MjEyMzYxNCwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzNjYwNzg5MjUyNzI4OCwieSI6MC4yMTg3MDA0NzU0MzU4MTYxNywieDIiOjAuNTU1ODM1NDMyNDA5NzM5OCwieTIiOjAuMjkxNjAwNjMzOTE0NDIxNTQsImNvbG9yIjoiI2ZiYmYyNCIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNTY0MjMxNzM4MDM1MjY0NSwieSI6MC4yMTg3MDA0NzU0MzU4MTYxNywidGV4dCI6IjQiLCJjb2xvciI6IiNmYmJmMjQiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM4NjIzMDA1ODc3NDEzOTM1LCJ5IjowLjMzNzU1OTQyOTQ3NzAyMDYsIngyIjowLjU2MDg3MzIxNTc4NTA1NDYsInkyIjowLjkyMDc2MDY5NzMwNTg2MzcsImNvbG9yIjoiI2ZiNzE4NSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNTY5MjY5NTIxNDEwNTc5MywieSI6MC4zMzc1NTk0Mjk0NzcwMjA2LCJ0ZXh0IjoiNSIsImNvbG9yIjoiI2ZiNzE4NSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy93ZWJob29rbGFyLTA0LnBuZyIsInpoLUNOIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvd2ViaG9va2xhci0wNC16aC1DTi5wbmcifX0= */}
+<img src="/images/panel/tools-integrations-guide-20261027/webhooklar-04-zh-CN.png" alt="Show Variables, Regulatory and JSON, Live Discord Preview, Post Text & Ping, Embed Areas" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 显示变量">-123; 用户名-------------125; ----------125; --------------125; -----123;------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------</Card>
+  <Card title="2. 监管和JSON">以域编辑或切换到 JSON 模板。</Card>
+  <Card title="3. 现场迪斯科德预览">注意您创建的消息将如何在 Discord 频道.</Card>
+  <Card title="4. 后文字平.">标准通知文本或将出现在嵌入卡上方的@每个人标签。</Card>
+  <Card title="5. 嵌入区">作者(作者),标题,描述,颜色,缩略图和脚本配置.</Card>
+</CardGroup>
+
+| 区域 | Usage |
+| --- | --- |
+| Message text | Straight text that will appear on the card. |
+| Posted by | Author name and icon of the card. |
+| Title and link | Message header and the target to be opened when clicked. |
+| 说明 | The main content of the notification. |
+| 颜色 | Edge color of the card. |
+| Small / big visual | Icon, cover or banner. |
+| Sub-information | Brief description under the card. |
+
+**显示变量** 从按钮中获取与选定事件相适应的值。您可以在信件中使用用户名称、产品或数量等变量。在列表中添加拼写值。
+
+<Accordion title="我有一个信息模板">
+  **JSON** 粘贴标签上的模板。 请检查您正在向编辑器转折的区域和预览, 看上去您期待着 。
+</Accordion>
+
+## 登记通知
+
+检讨链接,事件类型和预览. **发送测试信件**样本通知目标 **出版** 建立登记;如果已签发现有登记 **更新** 应用更改 。
+
+<Card title="解析器瓶" href="/zh-CN/guides/discord-bot">准备服务器连接, 机器人设置和角色匹配 。</Card>

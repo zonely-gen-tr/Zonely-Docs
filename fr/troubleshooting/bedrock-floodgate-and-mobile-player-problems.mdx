@@ -1,0 +1,31 @@
+---
+title: "Problèmes de rock, de déluge et de lecteur mobile"
+description: "Les joueurs Bedrock (mobile/consol) ne peuvent pas s'inscrire sur le site, les paramètres de regex de l'utilisateur Floodgate et la correspondance UUID."
+icon: "/images/doc-icons/ui-smartphone.svg"
+---
+
+Grâce à ses plugins de déserMC et Floodgate, Minecraft Java peut se connecter à votre serveur avec des lecteurs mobiles (Bedrock). Cependant, si les filtres de noms d'utilisateur du site Web n'acceptent pas les caractères spéciaux des lecteurs mobiles, il n'y a pas d'erreurs d'enregistrement.
+
+---
+
+## Les problèmes les plus fréquemment rencontrés et les solutions
+
+<AccordionGroup>
+  <Accordion title="Les lecteurs Bedrock reçoivent une erreur d'utilisateur invalide et ne peuvent pas s'enregistrer">
+    Une incompatibilité fréquente dans les demandes d'appui.
+
+    * **Cause racine:** Floodgate ajoute automatiquement un préfixe aux noms d'utilisateur pour distinguer les lecteurs Bedrock des lecteurs Java (le préfixe par défaut est un point : `.PlayerName`, ou un point de repère : `_PlayerName`). Si le filtre d'enregistrement standard Zonely permet seulement des lettres et des chiffres (`[a-zA-Z0-9]`), le point de repère ou de point de repère principal fait apparaître *"Nom d'utilisateur contient des caractères invalides"*.
+    * **Solution:**
+      1. Zonely Panel de gestion -> **Paramètres → Paramètres d'enregistrement** Allez dans l'onglet.
+      2. **Nom d'utilisateur Regex (Expression modifiée)** Mettre à jour la règle avec la déclaration suivante :
+         ```regex title="Regex compatible avec le lit de roche recommandé"
+         ^\.?[a-zA-Z0-9_]{3,16}$
+         ```
+      3. Cette règle; un point optionnel au début du nom d'utilisateur (`.`), puis de 3 à 16 caractères de longues lettres, chiffres et ligne de bas (`_`) permet de vous retrouver.
+  </Accordion>
+
+  <Accordion title="Le lecteur Bedrock ne livre pas au jeu quand il vient du magasin">
+    * **Séparation UUID de la porte de crue :** Le Floodgate crée un format spécial UUID pour ne pas entrer en conflit avec les joueurs Java de Bedrock.
+    * **Solution:** Comme variable nom de lecteur lors de l'utilisation de WebSender ou ZonelyCore dans la livraison de commande en magasin `%player%` Utiliser le paramètre. Votre serveur `Floodgate-Spigot.jar` Assurez-vous que le plugin est à jour et le circuit.
+  </Accordion>
+</AccordionGroup>

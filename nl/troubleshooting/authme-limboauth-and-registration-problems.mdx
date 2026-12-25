@@ -1,0 +1,88 @@
+---
+title: "AuthMe, LimboAuth en registratieproblemen"
+description: "Spelers die op de website zijn geregistreerd, mogen niet spelen, SHA256 wachtwoord hash compliance en LimboAuth MySQL verbinding fouten."
+icon: "/images/doc-icons/ui-key-round.svg"
+---
+
+Accountsynchronisatie tussen uw Minecraft-server en Zonely-website; AuthMe of LimboAuth-plugins zijn afhankelijk van databaseverbinding en encryptiealgoritme compliance.
+
+---
+
+## Meest gestelde problemen en oplossingen
+
+<AccordionGroup>
+  <Accordion title="Een speler die op de site is geregistreerd krijgt een fout in het spel met een fout in het wachtwoord">
+    Ondersteuningsverzoeken zijn de meest gemelde registratiefout.
+
+    * **Waarom Root:** Zonely websoftware veilige gebruikerswachtwoorden **SHA256** vat samen met het hash-algoritme en slaat de database op. AuthMe plugin standaard op uw Minecraft server `BCRYPT`, `ARGON2` Als een ander algoritme wordt overgelaten aan het gebruik, kan AuthMe het wachtwoord niet verifiëren met hetzelfde algoritme en het wachtwoord geeft de verkeerde waarschuwing.
+    * **Oplossing:**
+      1. Van de bestandsbeheerder van uw gaming server `plugins/AuthMe/config.yml` het bestand openen.
+      2. `settings.security.passwordHash` Zoek de lijn en de waarde is noodzakelijk **`SHA256`** aanpassen als:
+         ```yaml title="plugins/AuthMe/config.yml"
+         settings:
+           security:
+             passwordHash: 'SHA256'
+         ```
+      3. Om de gebieden zoals e-mailplicht bij het registreren van spelers `userslist` Zorg ervoor dat u de tabel gebruiken.
+      4. Spelconsole `/authme reload` voert het commando uit.
+  </Accordion>
+
+  <Accordion title="LimboAuth of AuthMe kan geen verbinding maken met de MySQL-database op afstand">
+    *"Communicatielink failure"*, *"Connection denyed"* of *"Host 'x.x.x' is niet toegestaan om verbinding te maken met deze MySQL server"* fouten.
+
+    * **1. MariaDB / MySQL Bind Address Configuration:**
+      Uw database server alleen lokale verbindingen (`127.0.0.1`) Als u wilt luisteren, weigert het spel van buitenaf rechtstreeks de verzoeken van uw server.
+      * Uw Server `/etc/mysql/my.cnf` (of `mariadb.conf.d/50-server.cnf`) bestand:
+        ```ini title="MySQL-configuratie"
+        bind-address = 0.0.0.0
+        ```
+        Stel het in en start de MySQL-service opnieuw in.
+
+    * **2. Firewall (Port 3306) Vergunning:**
+      TCP op uw webhosting of VDS provider .. firewall `3306` zorg ervoor dat de poort open staat voor externe toegang.
+
+    * **3. Remote User Authorization (`GRANT`):**
+Uw database gebruiker kan alleen worden toegestaan voor `localhost`. In de MySQL console, verlenen toegang tot uw game server .. externe IP of alle IP's (`%`):
+      ```sql title="MySQL Authorization Command"
+      GRANT ALL PRIVILEGES ON zonely_db.* TO 'veritabani_kullanici'@'%' IDENTIFIED BY 'guclu_sifreniz';
+      FLUSH PRIVILEGES;
+      ```
+  </Accordion>
+
+  <Accordion title="AuthMe-plugin met ZonelyCore-overlapt">
+    ZonelyCore plugin bevat een intern input/coherent verificatiesysteem.
+
+    * **Waarom Root:** Wanneer u al actief bent AuthMe Reloaded of LimboAuth in uw server, ZonelyCore stuurt ook meerdere inlogberichten wanneer de authenticatie module het spel binnenkomt of de sessie vergrendeld.
+    * **Oplossing:**
+      1. `plugins/ZonelyCore/config.yml` opent het bestand.
+      2. `auth.enabled` parameter `false` Wijziging als:
+         ```yaml title="plugins/ZonelyCore/config.yml"
+         auth:
+           enabled: false
+         ```
+      3. Op deze manier wordt het authenticatieproces volledig beheerd door AuthMe, ZonelyCore draait alleen store delivery en GUI menu haken.
+  </Accordion>
+
+  <Accordion title="Hoe moet LimboAuth encryptie en tabelstructuur zijn?">
+    Vasten van lobby / LimboAuth installaties `settings.conf` Gebruik de volgende parameters om de database instellingen in het bestand met Zonely te vergelijken:
+
+    ```hocon title="LimboAuth settings.conf"
+    database {
+      type = "MYSQL"
+      host = "veritabani_host_adresiniz"
+      port = 3306
+      database = "zonely_veritabani_adi"
+      username = "veritabani_kullanici"
+      password = "veritabani_sifresi"
+      table = "userslist"
+      columns {
+        username = "username"
+        password = "password"
+      }
+    }
+    crypto {
+      hash = "SHA256"
+    }
+    ```
+  </Accordion>
+</AccordionGroup>

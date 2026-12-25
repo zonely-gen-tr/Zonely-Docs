@@ -1,0 +1,21 @@
+---
+title: "Interruttore API"
+description: "Accedere alle transazioni API esistenti con chiave nel pannello di gestione."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+Pannello di gestione **Chiave API** Apri la pagina. Attiva lo stato API e copia la chiave.
+
+Aggiungere l'intestazione seguente quando si inviano richieste agli indirizzi GET e POST esistenti:
+
+```http
+X-API-Key: ANAHTARINIZ
+```
+
+Il controller partner `Authorization: Bearer ANAHTARINIZ` può essere utilizzato anche. Gli indirizzi di richiesta e i parametri di transazione sono visualizzati nelle pagine di riferimento. Per le richieste chiave, non è necessario inviare la sessione del browser o la verifica del modulo.
+
+Il tasto API elabora l’autorità di gestione del tuo sito. Conserva la chiave sul tuo server. Aggiorna i tuoi link con un nuovo valore se si rinnova.
+
+## Richiesta limite
+
+Le richieste medie di 2 al secondo per chiave sono 30 richieste in densità a breve termine. `429` in risposta `Retry-After` attendere fino ai secondi specificati.

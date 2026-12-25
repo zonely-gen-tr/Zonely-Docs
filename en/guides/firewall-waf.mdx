@@ -1,0 +1,42 @@
+---
+title: "Firewall and traffic"
+description: "Configure the built-in web protection and connect the optional web and game gateway."
+icon: "/images/doc-icons/rehberler--guvenlik-duvari.svg"
+---
+
+Built-in protection checks requests that reach the PHP application. Select a time range in the traffic tab to review trends. Country details appear when location data is available.
+
+<a className="zn-doc-figure" href="/images/guide-202612/en/security.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9lbi9zZWN1cml0eS5wbmciLCAib3JpZ2luYWxTcmMiOiAiL2ltYWdlcy9ndWlkZS0yMDI2MTIvZW4vc2VjdXJpdHktc291cmNlLnBuZyIsICJhbHQiOiAiSVAgcHJvdGVjdGlvbiBhbmQgZXh0ZXJuYWwgZmlyZXdhbGwgdGFicyIsICJodG1sSW1hZ2UiOiB0cnVlLCAibG9jYWxlIjogImVuIiwgImxheW91dCI6IHsid2lkdGgiOiAxMjMwLCAiaGVpZ2h0IjogMTU3LCAiaW1hZ2VYIjogMCwgImltYWdlWSI6IDAsICJpbWFnZVdpZHRoIjogMTIzMCwgImJhY2tncm91bmQiOiAiIzBiMTExYiIsICJ0cmFuc3BhcmVudCI6IGZhbHNlfSwgInNoYXBlcyI6IFt7InR5cGUiOiAicmVjdCIsICJ4IjogMC4xMTAyMDAzNjQyOTg3MjQ5NiwgInkiOiAwLjQ4NTcxNDI4NTcxNDI4NTcsICJ4MiI6IDAuMjIxMzExNDc1NDA5ODM2MDYsICJ5MiI6IDAuODIxNDI4NTcxNDI4NTcxNCwgImNvbG9yIjogIiM2MGE1ZmEiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjAxNTQ4MjY5NTgxMDU2NDY2MywgInkiOiAwLjY1NzE0Mjg1NzE0Mjg1NzEsICJjb2xvciI6ICIjNjBhNWZhIiwgInRleHQiOiAiMSIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX0sIHsidHlwZSI6ICJyZWN0IiwgIngiOiAwLjQxODk0MzUzMzY5NzYzMjA0LCAieSI6IDAuNDg1NzE0Mjg1NzE0Mjg1NywgIngyIjogMC41MzQ2MDgzNzg4NzA2NzM5LCAieTIiOiAwLjgyMTQyODU3MTQyODU3MTQsICJjb2xvciI6ICIjYjE5NmZmIiwgIndpZHRoIjogMi41LCAidW5pdCI6IDEsICJmaWxsIjogZmFsc2UsICJ0aGVtZSI6ICJjdXN0b20ifSwgeyJ0eXBlIjogIm51bWJlciIsICJ4IjogMC41NTE5MTI1NjgzMDYwMTA5LCAieSI6IDAuNjU3MTQyODU3MTQyODU3MSwgImNvbG9yIjogIiNiMTk2ZmYiLCAidGV4dCI6ICIyIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfV19 */}
+<img src="/images/guide-202612/en/security.png" alt="IP protection and external firewall tabs" />
+{/* ze:END */}
+</a>
+
+1. Review thresholds for failed logins, incorrect verification codes and rule violations in IP protection. Set the observation period and block duration separately.
+2. Use the external protection tab to route traffic through your own proxy. Built-in rules work without a separate package.
+
+## External web and game protection
+
+**WAF** · [Windows](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Windows.zip) · [Linux](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Linux.zip) · [SHA256](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest)
+
+[Read the service installation guide](/en/guides/service-installation)
+
+Check that the origin web server works over HTTPS before installation. Set its public IPv4 address in the configuration. For the game gateway, also specify the game server address and port.
+
+`setup.json → site` · `origin` · `game_origin` · `game_port`
+
+<a className="zn-doc-figure" href="/images/guide-202612/en/edge.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9lbi9lZGdlLnBuZyIsICJvcmlnaW5hbFNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9lbi9lZGdlLXNvdXJjZS5wbmciLCAiYWx0IjogIkV4dGVybmFsIGZpcmV3YWxsIGNvbm5lY3Rpb24iLCAiaHRtbEltYWdlIjogdHJ1ZSwgImxvY2FsZSI6ICJlbiIsICJsYXlvdXQiOiB7IndpZHRoIjogNjkyLCAiaGVpZ2h0IjogNDczLCAiaW1hZ2VYIjogMCwgImltYWdlWSI6IDAsICJpbWFnZVdpZHRoIjogNjkyLCAiYmFja2dyb3VuZCI6ICIjMGIxMTFiIiwgInRyYW5zcGFyZW50IjogZmFsc2V9LCAic2hhcGVzIjogW3sidHlwZSI6ICJyZWN0IiwgIngiOiAwLjA3NDQzMzY1Njk1NzkyODgsICJ5IjogMC40NzYzMDMzMTc1MzU1NDUsICJ4MiI6IDAuOTI1NTY2MzQzMDQyMDcxMiwgInkyIjogMC41OTAwNDczOTMzNjQ5MjksICJjb2xvciI6ICIjNjBhNWZhIiwgIndpZHRoIjogMi41LCAidW5pdCI6IDEsICJmaWxsIjogZmFsc2UsICJ0aGVtZSI6ICJjdXN0b20ifSwgeyJ0eXBlIjogIm51bWJlciIsICJ4IjogMC4wNDM2ODkzMjAzODgzNDk1MTYsICJ5IjogMC41MzMxNzUzNTU0NTAyMzcsICJjb2xvciI6ICIjNjBhNWZhIiwgInRleHQiOiAiMSIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX0sIHsidHlwZSI6ICJyZWN0IiwgIngiOiAwLjA3NDQzMzY1Njk1NzkyODgsICJ5IjogMC42NjU4NzY3NzcyNTExODQ5LCAieDIiOiAwLjkyNTU2NjM0MzA0MjA3MTIsICJ5MiI6IDAuNzc5NjIwODUzMDgwNTY4NywgImNvbG9yIjogIiNiMTk2ZmYiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjA0MzY4OTMyMDM4ODM0OTUxNiwgInkiOiAwLjcyMjc0ODgxNTE2NTg3NjcsICJjb2xvciI6ICIjYjE5NmZmIiwgInRleHQiOiAiMiIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX0sIHsidHlwZSI6ICJyZWN0IiwgIngiOiAwLjYwMDMyMzYyNDU5NTQ2OTMsICJ5IjogMC44MTc1MzU1NDUwMjM2OTY2LCAieDIiOiAwLjgyMDM4ODM0OTUxNDU2MzEsICJ5MiI6IDAuOTE5NDMxMjc5NjIwODUzLCAiY29sb3IiOiAiIzU4ZGJjMSIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuNTY5NTc5Mjg4MDI1ODksICJ5IjogMC44Njk2NjgyNDY0NDU0OTc3LCAiY29sb3IiOiAiIzU4ZGJjMSIsICJ0ZXh0IjogIjMiLCAid2lkdGgiOiAyLCAidW5pdCI6IDF9XX0= */}
+<img src="/images/guide-202612/en/edge.png" alt="External firewall connection" />
+{/* ze:END */}
+</a>
+
+1. Enter the management address. This is separate from the origin server address.
+2. Enter the management key generated during setup.
+3. Test the connection and save the successful result. After changing DNS, load the site and check the traffic log.
+
+   `panel.json → waf` · `waf_key`
+
+If you enabled the game gateway, start with one test player. Follow the included instructions for forwarding player addresses. Trust only your own gateway.
+
+`real-ip/SETUP.txt`

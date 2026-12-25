@@ -1,0 +1,35 @@
+---
+title: "Commandes"
+description: "GET /api/v1/orders"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[Référence de l’API v1](/fr/developers/api-v1)
+
+`GET /api/v1/orders` · `GET /api/v1/orders/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/orders?limit=20&offset=0"
+```
+
+Pour une liste, transmettez next_offset comme offset à la requête suivante. La valeur null indique la dernière page.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/orders/1"
+```
+
+Les prix et soldes sont des chaînes décimales. Les valeurs stockées ne calculent ni le total du panier ni les stocks des variantes.
+
+## Champs de réponse
+
+| Champs de réponse | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `user_id` | `integer` / `null` |
+| `subtotal` | `string` / `null` |
+| `discount` | `string` / `null` |
+| `total` | `string` / `null` |
+| `created_at` | `string` / `null` |

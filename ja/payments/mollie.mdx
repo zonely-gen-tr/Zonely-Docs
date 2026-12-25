@@ -1,0 +1,54 @@
+---
+title: "Mollie"
+description: "サイトプロファイルの標準的なAPIキーで支払いリンクを用意します。"
+icon: "/images/doc-icons/odemeler--mollie.png"
+---
+
+<img src="/images/doc-icons/odemeler--mollie.png" alt="Mollie logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+サイトプロファイルの標準的なAPIキーで支払いリンクを用意します。
+
+## 口座の詳細情報を用意する
+
+Mollie **開発者 → API のキー** では、部分を開きます。関連するサイトプロファイル **標準的なAPIのキー** 既存のキーを作成または取得します。同じプロファイルに従ってテストとライブ選択を行います。
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-mollie-0-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbW9sbGllLTAtamEucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbW9sbGllLTAtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi5qiZ5rqW55qE44GqQVBJ44Gu44Kt44O8IiwibG9jYWxlIjoiamEiLCJsYXlvdXQiOnsid2lkdGgiOjEyNjcsImhlaWdodCI6MzIyLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjE5LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAyNDQ2NzI0NTQ2MTcyMDYsInkiOjAuNTU5MDA2MjExMTgwMTI0MiwieDIiOjAuNDY0MDg4Mzk3NzkwMDU1MjMsInkyIjowLjkwMzcyNjcwODA3NDUzNDEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNDcxOTgxMDU3NjE2NDE2NzMsInkiOjAuNTU5MDA2MjExMTgwMTI0MiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLW1vbGxpZS0wLnBuZyIsImphIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLW1vbGxpZS0wLWphLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-mollie-0-ja.png" alt="Standard API Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 標準 API のキー">トークンタイプセクションの標準的なAPIのキーを選んで下さい。</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-mollie-2-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbW9sbGllLTItamEucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbW9sbGllLTItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQVBJ44Gu44Kt44O844CB55Sf44GN44Gm44GE44KL44GK44KI44Gz44OX44Ot44OV44Kj44O844OrIiwibG9jYWxlIjoiamEiLCJsYXlvdXQiOnsid2lkdGgiOjEyNjEsImhlaWdodCI6NzIyLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjEzLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0NTk5NTI0MTg3MTUzMDUzNCwieSI6MC4xMjA0OTg2MTQ5NTg0NDg3NSwieDIiOjAuOTU0MDA0NzU4MTI4NDY5NSwieTIiOjAuMTk5NDQ1OTgzMzc5NTAxNCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjE5MzQ5NzIyNDQyNTA2LCJ5IjowLjEyMDQ5ODYxNDk1ODQ0ODc1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMjI5OTc2MjA5MzU3NjUyNjcsInkiOjAuNjkyNTIwNzc1NjIzMjY4NywieDIiOjAuOTc3MDAyMzc5MDY0MjM0NywieTIiOjAuODUwNDE1NTEyNDY1Mzc0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4NDkzMjU5MzE4MDAxNTksInkiOjAuNjkyNTIwNzc1NjIzMjY4NywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLW1vbGxpZS0yLnBuZyIsImphIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLW1vbGxpZS0yLWphLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-mollie-2-ja.png" alt="API Key, Live and Profile" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. APIキー">はZonely APIのキーの分野にあなたのキーを、のキーのキーを置きます。ZXQXZ</Card>
+  <Card title="2. ライブとプロファイル">ZZAPIモードと接続されたプロファイルを選択します。</Card>
+</CardGroup>
+
+## 支払い記録を作成する
+
+管理パネル **ストア → 支払い方法** は、その部分を開きます。 **支払い方法を追加** は、新規登録の準備をします。 **タイトル** は、ユーザーにフィールドに表示する名前を入力します。 インフラストラクチャリストから **Mollie** 選択し、次の情報を入力します。
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **APIのキー** | 選択したサイトプロファイルの試験・標準 API のキー値 |
+
+## 通知と環境設定
+
+このフローで決済が作成されると、**ウェビオウルフ**と**リダイレクト**は別々の情報として送信されます。 MollieパネルでWebhookシークレットを生成する必要はありません。 テストやライブキーを変更すると、Zonelyレコードを更新します。
+
+注文書で登録を開くと、コールバックURL情報を見ることができます。
+
+## 支払追跡
+
+取引番号、金額、支払い状況 **ストア → お支払い** セクションに従ってください。 Zonely の登録は、プロバイダ登録と同じ操作が表示されます。 注文から製品配送を確認してください。
+
+[モーリー文書](https://docs.mollie.com/reference/create-payment) · [支払い記録と履歴](/ja/guides/payment-gateways) · [支払い方法](/ja/payments/overview)

@@ -1,0 +1,37 @@
+---
+title: "Para birimleri"
+description: "GET /api/v1/currencies"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[API v1 referansı](/developers/api-v1)
+
+`GET /api/v1/currencies` · `GET /api/v1/currencies/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/currencies?limit=20&offset=0"
+```
+
+Listelerde sonraki isteğin offset değeri olarak next_offset alanını kullanın. null, son sayfaya ulaştığınızı gösterir.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/currencies/1"
+```
+
+Fiyatlar ve bakiyeler ondalık dizge olarak gelir. Ürün fiyatı ve stoğu kayıtlı değerlerdir; ödeme anındaki tutarı veya varyant stoklarını hesaplamaz.
+
+## Yanıt alanları
+
+| Yanıt alanları | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `code` | `string` / `null` |
+| `symbol` | `string` / `null` |
+| `label` | `string` / `null` |
+| `prefix` | `string` / `null` |
+| `suffix` | `string` / `null` |
+| `rate` | `string` / `null` |
+| `is_default` | `boolean` / `null` |

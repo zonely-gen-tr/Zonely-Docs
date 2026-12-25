@@ -1,0 +1,65 @@
+---
+title: "Mini herní server"
+description: "Připojte herní proces k panelu řízení s JSON."
+icon: "/images/doc-icons/baglantilar--mini-oyun-sunucusu.svg"
+---
+
+## Pokojové připojení a server agent
+
+Připojte nejprve bránu, aby si hráči prohlížeče mohli sdílet pokoj. Serverový agent níže je pro správu herního procesu na vašem vlastním počítači.
+
+**Související pokyny**
+
+[Minigame Studio](/cs/guides/minigame-studio)
+
+Nástroj Mini herní server spojuje herní proces ve vašem vlastním stroji s Zonely Minigame Gateway. Stav připojení z panelu, procesní výstup a systémové měření lze sledovat.
+
+## Připravte záznam spojení
+
+**Management → Mini hry** Vytvořit připojení serveru pro odpovídající hru v sekci. Získejte připojení JSON Vyrobeno obrazem. Tato data obsahují specifické ID na webu a serveru.
+
+## Start the tool
+
+[Úřední balíček](https://github.com/zonely-gen-tr/zonely-minigame-server) Stáhněte si a podržte soubory ve stejné složce. **Node.js 20 nebo vyšší** je vyžadováno. Spusťte spouštěč vašeho systému:
+
+<Tabs>
+<Tab title="Windows">
+<div className="zn-developer-code">
+
+```bat title="Windows" icon="/images/doc-icons/ui-monitor.svg"
+Zonely-Minigame-Server.bat
+```
+
+</div>
+</Tab>
+<Tab title="Linux">
+<div className="zn-developer-code">
+
+```bash title="Linux" icon="/images/doc-icons/ui-terminal.svg" lines
+chmod +x zonely-minigame-server.sh
+./zonely-minigame-server.sh
+```
+
+</div>
+</Tab>
+</Tabs>
+
+První tvořený **config.json** Typ plné JSON dostanete z obrazu do souboru.
+
+## Select game process
+
+| Oblast | Function |
+| --- | --- |
+| process.command | Application to start the game process. |
+| process.args | Start parameters. |
+| process.cwd | Work folder of the process. |
+| process.env | Timely to be given environment values. |
+| auto_start | Automatic start when the connection is installed. |
+
+Kompletní procesní oblasti dle vlastní aplikace a restartovat nástroj. **connection_key** a chránit další ID připojení ve formě vytvořeného panelu.
+
+## Watch from the panel
+
+Otevřete stav připojení a výstup záznamu. Zkontrolujte příkaz procesu, parametry a pracovní složku, pokud je vozidlo připojeno a hra není spuštěna.
+
+[Správa mini her](/cs/guides/minigame-studio) · [Spojovací a nástrojové nástroje](/cs/integrations/overview)

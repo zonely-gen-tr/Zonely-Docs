@@ -1,0 +1,98 @@
+---
+title: "LuckPerms"
+description: "Site rollerini ortak MySQL deposundaki oyun gruplarına bağlayın ve teslimatsız yetki verin."
+icon: "/images/doc-icons/baglantilar--luckperms.svg"
+---
+
+LuckPerms bağlantısı, sitedeki rollerin oyun tarafındaki izin gruplarıyla entegre çalışmasını sağlar. 
+
+<Note>
+**Ortak Yapı ve Sıfır Gecikme:** Zonely'nin ana rol sistemi ve SkinsRestorer tabloları ortak yapıdadır. Bu sayede ekstra tablo maliyeti veya harici bir relay sunucusu olmadan çok daha optimize bir sistem sunulur. Oyuncu sunucuya girdiği anda siteden tanımlanan rol ve yetkisi doğrudan oyun içerisine yansır.
+</Note>
+
+## LuckPerms’i kurun
+
+[LuckPerms indirme sayfasından](https://luckperms.net/download/) sunucu platformunuza uygun dosyayı alın. Eklentiyi kurup ilk ayar dosyasını oluşturun. Bukkit tarafında **plugins/LuckPerms/config.yml** dosyası kullanılır.
+
+## MySQL deposunu hazırlayın
+
+Zonely panelinde **Ayarlar → Veritabanı** bölümünü açın. Kendi veritabanınızın adresini, portunu, adını ve erişim bilgilerini alın. **Entegrasyon Oluşturucu → LuckPerms** bölümünden bağlantı taslağını alabilirsiniz.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-03.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJFa2xlbnRpeWkgc2XDp2luLCBIYXrEsXIgeWFwxLFsYW5kxLFybWEiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6MTE0OCwiaGVpZ2h0Ijo1MTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQwMDY5Njg2NDExMTQ5ODIsInkiOjAuMTM2MTg2NzcwNDI4MDE1NTUsIngyIjowLjI1NDM1NTQwMDY5Njg2NDEzLCJ5MiI6MC41NDA4NTYwMzExMjg0MDQ2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI2MzA2NjIwMjA5MDU5MjM0LCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzUyNjEzMjQwNDE4MTE4NiwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwieDIiOjAuOTU5OTMwMzEzNTg4ODUwMiwieTIiOjAuODM2NTc1ODc1NDg2MzgxMywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Njg2NDExMTQ5ODI1Nzg0LCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-03.png" alt="Eklentiyi seçin, Hazır yapılandırma" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Eklentiyi seçin">Bağlayacağınız eklentiye ait yapılandırma taslağını açın.</Card>
+  <Card title="2. Hazır yapılandırma">Kendi bağlantınıza göre üretilen bölümü kopyalayın.</Card>
+</CardGroup>
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/LuckPerms/config.yml"
+storage-method: mysql
+data:
+  address: db.siteadresin.example:3306
+  database: VERITABANI_ADI
+  username: VERITABANI_KULLANICISI
+  password: 'VERITABANI_SIFRESI'
+  table-prefix: 'zonely_perms_'
+sync-minutes: 1
+```
+
+</div>
+
+**table-prefix** değerini **zonely_perms_** olarak eşleştirin. **sync-minutes: 1**, depodaki güncellemelerin bir dakikalık aralıklarla alınmasını sağlar. Dosyayı kaydedip oyun sunucusunu yeniden başlatın.
+
+---
+
+## Teslimatsız yetki ve rol atama
+
+Bir site rolünü LuckPerms grubuna bağlayarak oyun içi yetkileri konsol komutu veya teslimat beklemeden doğrudan rol üzerinden verebilirsiniz.
+
+### 1. Rolü oyun grubuna bağlayın
+
+Zonely yönetim panelinde:
+**Kullanıcılar → Roller → Rol Ekle**
+
+1. Rol adını yazın (örn. `VIP`).
+2. **Oyun Yetkisi → Yetki İzinleri** alanına ilgili grup düğümünü ekleyin (örn. `group.vip`). LuckPerms tarafında da aynı ada sahip bir `vip` grubu tanımlı olmalıdır.
+3. Sitedeki izinlerini rolün **İzinler** sekmesinden belirleyin.
+
+### 2. Rolün süresini belirleyin
+
+**Süre** sekmesinde yetkinin geçerlilik türünü seçin:
+* **Sınırsız:** Kalıcı yetki tanımlar.
+* **Sınırlı:** Belirli bir süre sonra otomatik kalkan yetki tanımlar (örn. `30d` = 30 gün, `10m` = 10 dakika).
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r11-sure.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTw7xyZSB0w7xyw7wsIFJvbCBzw7xyZXNpIiwibG9jYWxlIjoidHIiLCJsYXlvdXQiOnsid2lkdGgiOjkzOSwiaGVpZ2h0IjoyOTgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjg5MSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNjM4OTc3NjM1NzgyNzQ3NiwieSI6MC4yODQ4MTU0MzYyNDE2MTA3NiwieDIiOjAuOTM2MTAyMjM2NDIxNzI1MiwieTIiOjAuNDI1NzU1MDMzNTU3MDQ2OTcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ3ODE2ODI2NDExMDc1NiwieSI6MC4yODQ4MTU0MzYyNDE2MTA3NiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDYzODk3NzYzNTc4Mjc0NzYsInkiOjAuNjUyMjY1MTAwNjcxMTQxLCJ4MiI6MC45MzYxMDIyMzY0MjE3MjUyLCJ5MiI6MC43OTk5MTYxMDczODI1NTA0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0NzgxNjgyNjQxMTA3NTYsInkiOjAuNjUyMjY1MTAwNjcxMTQxLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/roles-guide-20261025/r11-sure.png" alt="Süre türü, Rol süresi" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Süre türü">Sınırlı veya sınırsız rol türünü seçin.</Card>
+  <Card title="2. Rol süresi">Sınırlı yetki için geçerlilik süresini girin.</Card>
+</CardGroup>
+
+### 3. Kullanıcıya veya mağaza ürününe bağlayın
+
+<Tabs>
+<Tab title="Kullanıcıya doğrudan atama">
+**Roller → Rol Ver** ekranına girin. Kullanıcı adını ve oluşturduğunuz rolü seçin. **Ver** butonuna bastığınızda yetki anında veritabanına yazılır. Oyuncu oyundaysa `sync-minutes` periyodunda, oyunda değilse sunucuya bağlandığı an yetki devreye girer.
+</Tab>
+<Tab title="Mağaza ürünüyle otomatik atama">
+**Mağaza → Ürünler** bölümünden satılacak VIP ürününü düzenleyin. **Genel → Atanacak Roller** alanından hazırladığınız rolü seçip ürünü kaydedin. Satın alma tamamlandığında rol ve yetki teslimatsız olarak anında hesaba tanımlanır.
+</Tab>
+</Tabs>
+
+### 4. Kalan süreyi takip edin
+
+Roller sayfasında kullanıcı kaydını açtığınızda süreli rolün yanındaki saat simgesinden kalan süreyi ve bitiş tarihini görüntüleyebilirsiniz. Süre dolduğunda sistem rolü ve oyun içi LuckPerms izinlerini otomatik olarak sonlandırır.
+
+---
+
+[LuckPerms resmi kaynak](https://github.com/LuckPerms/LuckPerms) · [Roller](/guides/permissions) · [Ürünler](/guides/products) · [Bağlantılar ve araçlar](/integrations/overview)

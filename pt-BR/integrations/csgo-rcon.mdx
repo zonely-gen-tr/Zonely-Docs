@@ -1,0 +1,53 @@
+---
+title: "CS:GO RCON"
+description: "Combine as configurações remotas com o registro do servidor."
+icon: "/images/doc-icons/baglantilar--csgo-rcon.svg"
+---
+
+Com a conexão CS:GO RCON, você pode enviar os comandos da loja para o console do servidor de jogo.
+
+## Edite o arquivo do servidor
+
+Pare e pare o servidor **CSGOServer.cfg** abra o arquivo. Use as seguintes configurações na seção relevante disponível:
+
+<div className="zn-developer-code">
+
+```text title="csgo/cfg/server.cfg"
+rcon_password "YOUR_LONG_UNIQUE_RCON_PASSWORD"
+```
+
+</div>
+
+CS:GO suporta RCON em configurações iniciais e, se necessário, **-Usercon** usa a opção. Reinicie o servidor. Edite seu painel de hospedagem do painel de configuração permanente se ele recriar o arquivo.
+
+## Adicionar registro de painel
+
+Painel de gerenciamento **Loja → Servidores** abra a parte, adicione um novo servidor ou edite o registro correspondente, registre seu jogo **RCON** Selecione o link.
+
+| Panel area | Their |
+| --- | --- |
+| Server address | The game server address accessed from the web server. |
+| RCON Port | External TCP port of RCON service. |
+| RCON Password | rcon_password value. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-rcon-pt-BR.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1yY29uLXB0LUJSLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcmNvbi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJFbmRlcmXDp28gSVAgZG8gc2Vydmlkb3IsIFJDT04gUG9ydCwgUkNPTiBTZW5oYSIsImxvY2FsZSI6InB0LUJSIiwibGF5b3V0Ijp7IndpZHRoIjo3NzMsImhlaWdodCI6MjYyLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo3MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjMxNjc5Mzg5MzEyOTc3MDk2LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNDc3MDk5MjM2NjQxMjIxNCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjMxNjc5Mzg5MzEyOTc3MDk2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNTIyOTAwNzYzMzU4Nzc4NywieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjY4MzIwNjEwNjg3MDIyOSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjUyMjkwMDc2MzM1ODc3ODcsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC43MjkwMDc2MzM1ODc3ODYzLCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuODg5MzEyOTc3MDk5MjM2NiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjcyOTAwNzYzMzU4Nzc4NjMsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXJjb24ucG5nIiwicHQtQlIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1yY29uLXB0LUJSLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-rcon-pt-BR.png" alt="Server IP Address, RCON Port, RCON Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Endereço IP do servidor">Entrar a contrariedade em sua configuração do servidor.</Card>
+  <Card title="2o Porto RCON">Entrar a contrariedade em sua configuração do servidor.</Card>
+  <Card title="Senha do RCON 3.">Entrar a contrariedade em sua configuração do servidor.</Card>
+</CardGroup>
+
+Prepare RCON TCP acesso com UDP porta da conexão do jogo. 27015 é um exemplo de porta comumente usado; entre na porta externa do seu próprio servidor.
+
+## Conecte o produto ao servidor
+
+Selecione este servidor de entrega no registro do produto, digite o comando de acordo com a sintaxe do console do jogo, o modo/plugins que fornecem a identificação do jogador e o comando também devem estar corretos.
+
+Verifique a senha do console no endereço de tempo limite e acesso TCP; erro de verificação.
+
+[Fonte do servidor](https://developer.valvesoftware.com/wiki/Source_RCON_Protocol) · [Campos comuns de RCON](/pt-BR/guides/servers#rcon) · [Conexões e ferramentas](/pt-BR/integrations/overview)

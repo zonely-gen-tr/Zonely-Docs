@@ -1,0 +1,280 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Ürünler",
+    "version": "2026-10-27",
+    "description": "Ürünler işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://example.com",
+      "description": "Örnek alan adı — kendi Zonely kurulumunuzla değiştirin"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "get": {
+        "operationId": "Products_ProductsListController",
+        "summary": "Ürünler",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Products"
+              ],
+              "default": "Products"
+            },
+            "example": "Products",
+            "description": "Bu işlemin modülü."
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ProductsListController"
+              ],
+              "default": "ProductsListController"
+            },
+            "example": "ProductsListController",
+            "description": "Modülle birlikte gönderilecek işlem adı."
+          },
+          {
+            "name": "draw",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "İsteğe bağlı sorgu parametresi."
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "İsteğe bağlı sorgu parametresi."
+          },
+          {
+            "name": "length",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "İsteğe bağlı sorgu parametresi."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Yanıt alanları.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "draw": {
+                      "type": "number"
+                    },
+                    "recordsTotal": {
+                      "type": "string"
+                    },
+                    "recordsFiltered": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "row_order": {
+                            "type": "string"
+                          },
+                          "categoryID": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "developerID": {
+                            "type": "string"
+                          },
+                          "slug": {
+                            "type": "string"
+                          },
+                          "init": {
+                            "type": "null"
+                          },
+                          "entry": {
+                            "type": "null"
+                          },
+                          "image_id": {
+                            "type": "string"
+                          },
+                          "image_type": {
+                            "type": "string"
+                          },
+                          "details": {
+                            "type": "null"
+                          },
+                          "contents": {
+                            "type": "null"
+                          },
+                          "price": {
+                            "type": "string"
+                          },
+                          "discountedPrice": {
+                            "type": "string"
+                          },
+                          "discountexpiry_at": {
+                            "type": "string"
+                          },
+                          "duration": {
+                            "type": "null"
+                          },
+                          "stock": {
+                            "type": "string"
+                          },
+                          "paidFreeStatus": {
+                            "type": "string"
+                          },
+                          "downloadURL": {
+                            "type": "null"
+                          },
+                          "gamemodes": {
+                            "type": "null"
+                          },
+                          "fork": {
+                            "type": "null"
+                          },
+                          "views": {
+                            "type": "string"
+                          },
+                          "versions": {
+                            "type": "null"
+                          },
+                          "tags": {
+                            "type": "null"
+                          },
+                          "videos": {
+                            "type": "null"
+                          },
+                          "videosImage": {
+                            "type": "null"
+                          },
+                          "discordRole": {
+                            "type": "null"
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "productType": {
+                            "type": "string"
+                          },
+                          "gametype": {
+                            "type": "string"
+                          },
+                          "featureComparison": {
+                            "type": "null"
+                          },
+                          "minecraftData": {
+                            "type": "null"
+                          },
+                          "stock_type": {
+                            "type": "string"
+                          },
+                          "sale_duration": {
+                            "type": "string"
+                          },
+                          "required_products": {
+                            "type": "null"
+                          },
+                          "require_only_one": {
+                            "type": "string"
+                          },
+                          "plugin_data": {
+                            "type": "string"
+                          },
+                          "skin_data": {
+                            "type": "string"
+                          },
+                          "cosmetic_data": {
+                            "type": "null"
+                          },
+                          "plugin_features": {
+                            "type": "string"
+                          },
+                          "grant_role_ids": {
+                            "type": "string"
+                          },
+                          "service_type": {
+                            "type": "string"
+                          },
+                          "provider_id": {
+                            "type": "null"
+                          },
+                          "provider_service_id": {
+                            "type": "null"
+                          },
+                          "min_quantity": {
+                            "type": "null"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request GET \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Products&container=ProductsListController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\""
+          }
+        ],
+        "security": [
+          {},
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    }
+  },
+  "x-zonely-evidence": {
+    "verification": "historical-response",
+    "historicalDate": "2026-10-16",
+    "sourceCheckedAt": "2026-10-27",
+    "liveExecuted": false,
+    "sources": [
+      {
+        "file": "Files/Src/MVC/Admin/TemplateRuntime/ScriptSources/Pages/main.shop.php",
+        "line": 266
+      }
+    ]
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

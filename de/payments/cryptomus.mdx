@@ -1,0 +1,45 @@
+---
+title: "Cryptomus"
+description: "Verbinden Sie die Merchant UUID und den Zahlungsannahmeschlüssel."
+icon: "/images/doc-icons/odemeler--cryptomus.png"
+---
+
+<img src="/images/doc-icons/odemeler--cryptomus.png" alt="Cryptomus logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Verbinden Sie den Händler UUID und den Zahlungsannahmeschlüssel.
+
+## Kontodaten vorbereiten
+
+Cryptomus Konto **Business → Händler** Öffnen Sie Ihr Abonnement aus dem Abschnitt. Vervollständigen Sie die Websiteinformationen und die Domain-Namensüberprüfung; **Kennung des Händlers** und **Zahlung API Schlüssel** Erhalten Sie Werte.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-cryptomus-3-de.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItY3J5cHRvbXVzLTMtZGUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItY3J5cHRvbXVzLTMtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiSMOkbmRsZXItSUQsIFphaGx1bmcgQVBJIFNjaGzDvHNzZWwiLCJsb2NhbGUiOiJkZSIsImxheW91dCI6eyJ3aWR0aCI6MTExMywiaGVpZ2h0IjozMjEsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwNjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDI2MDU1NzA1MzAwOTg4MzIsInkiOjAuMDkwMzQyNjc5MTI3NzI1ODcsIngyIjowLjk2OTQ1MTkzMTcxNjA4MjcsInkyIjowLjQ1NDgyODY2MDQzNjEzNzA3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3ODQzNjY1NzY4MTk0MDcsInkiOjAuMDkwMzQyNjc5MTI3NzI1ODcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAyNjA1NTcwNTMwMDk4ODMyLCJ5IjowLjUxMDkwMzQyNjc5MTI3NzIsIngyIjowLjk2OTQ1MTkzMTcxNjA4MjcsInkyIjowLjg3NTM4OTQwODA5OTY4ODUsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc4NDM2NjU3NjgxOTQwNywieSI6MC41MTA5MDM0MjY3OTEyNzcyLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItY3J5cHRvbXVzLTMucG5nIiwiZGUiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItY3J5cHRvbXVzLTMtZGUucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-cryptomus-3-de.png" alt="Merchant ID, Payment API key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Händler-ID">Dies wird in UUID, Zonely Merchant UUID. eingetragen</Card>
+  <Card title="2. Payment API Key">Zonely Payment API steht für Key-Feld; Auszahlungsschalter wird nicht verwendet.</Card>
+</CardGroup>
+
+## Erstellen Sie einen Zahlungsaufzeichnung
+
+Management-Panel **Store → Zahlungsmethoden** öffnen Sie das Teil. **Add Payment Methode** bereiten neue Registrierung mit; **Titel** geben Sie den Namen, um den Benutzer in das Feld zeigen. Aus der Infrastruktur-Liste **Cryptomus** Wählen Sie und füllen Sie die folgenden Informationen.
+
+| Zonely Bereich | Informationen zum Betreten |
+| --- | --- |
+| **Händler UUID** | Merchant ID / UUID. |
+| **Zahlung API Schlüssel** | Zahlung API Schlüsselwert der gleichen Händlerregistrierung. |
+
+## Benachrichtigung und Umgebungseinstellungen
+
+Die Zahlung für die Annahme **Zahlung API Schlüssel** Verwendung; Auszahlung API Schlüssel ist für Geld senden Operationen. Speicher Registrierung. Rückruf URL ist wesentlich für Ihre eigene Registrierung für die Zahlung Mitteilung.
+
+Nachdem Sie sich in **Edit** angemeldet haben, öffnen Sie mit. **Rückruf URL** Erhalten Sie die vollständige Adresse dieses Zettels mit der Kopierschaltfläche in der Zeile. Übertragen Sie diese Adresse, einschließlich des Benachrichtigungsfeldes im Anbieter, Abfrageparameter.
+
+## Zahlungsverfolgung
+
+Transaktionsnummer, Betrag und Zahlungsstatus **Store → Zahlungen** Folgen Sie dem Abschnitt. Zonely Registrierung sollte die gleiche Operation mit der Anbieterregistrierung zeigen. Überprüfen Sie die Produktlieferung von der Bestellung.
+
+[Cryptomus-Dokument](https://doc.cryptomus.com/merchant-api/getting-api-keys) · [Zahlungsaufzeichnungen und -historie](/de/guides/payment-gateways) · [Zahlungsmethoden](/de/payments/overview)

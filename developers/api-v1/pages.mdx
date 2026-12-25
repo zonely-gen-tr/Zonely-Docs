@@ -1,0 +1,34 @@
+---
+title: "Özel sayfalar"
+description: "GET /api/v1/pages"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[API v1 referansı](/developers/api-v1)
+
+`GET /api/v1/pages` · `GET /api/v1/pages/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/pages?limit=20&offset=0"
+```
+
+Listelerde sonraki isteğin offset değeri olarak next_offset alanını kullanın. null, son sayfaya ulaştığınızı gösterir.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/pages/1"
+```
+
+HTML alanlarını başka bir uygulamada görüntülemeden önce temizleyin.
+
+## Yanıt alanları
+
+| Yanıt alanları | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `name` | `string` / `null` |
+| `slug` | `string` / `null` |
+| `content_html` | `string` / `null` |
+| `created_at` | `string` / `null` |

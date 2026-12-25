@@ -1,0 +1,45 @@
+---
+title: "Mercado Pago"
+description: "Connectez les informations d'accès et de notification de votre application Mercado Pago."
+icon: "/images/doc-icons/odemeler--mercado-pago.png"
+---
+
+<img src="/images/doc-icons/odemeler--mercado-pago.png" alt="Mercado Pago logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Connectez les informations d'accès et de notification de votre application Mercado Pago.
+
+## Préparer les détails du compte
+
+Mercado Pago Compte développeur **Vos intégrations** Ouvrez votre application depuis la section. Votre environnement est dans la page des lettres de créances **Marque d'accès** Obtenez la valeur.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-mercado-pago-1-fr.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEtZnIucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiUHJvZHVjdGlvbiIsImxvY2FsZSI6ImZyIiwibGF5b3V0Ijp7IndpZHRoIjo5NzEsImhlaWdodCI6MTA2LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo5MjMsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDU0NTgyOTA0MjIyNDUxMDgsInkiOjAuMjY0MTUwOTQzMzk2MjI2NCwieDIiOjAuOTMwOTk4OTcwMTMzODgyNiwieTIiOjAuNjQxNTA5NDMzOTYyMjY0MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDEyOTc2MzEzMDc5MywieSI6MC4yNjQxNTA5NDMzOTYyMjY0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEucG5nIiwiZnIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEtZnIucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-mercado-pago-1-fr.png" alt="Production Access token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Jeton d'accès à la production">Copier la valeur de jeton d'accès de l'environnement de production.</Card>
+</CardGroup>
+
+## Créer un enregistrement de paiement
+
+Panneau de gestion **Magasin → Méthodes de paiement** ouvrir la partie. **Ajouter la méthode de paiement** préparer une nouvelle inscription avec; **Titre** taper le nom pour afficher l'utilisateur au champ. De la liste des infrastructures **Pago Mercado** Sélectionnez et remplissez les informations suivantes.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Access Token** | The specific Access Token value of the app. |
+| **Country** | Mercado Pago is the country where your account is connected. |
+| **Webhook Secret** | The key to the signature given in the Webhooks section of the same application. |
+
+## Paramètres de notification et d'environnement
+
+Définir la cible de l'avis de paiement dans la section App Webhooks. Utilisez la valeur Callback URL dans l'enregistrement et Webhook Secret informations de la même application. Le choix du pays doit correspondre au compte de l'application et la monnaie de collecte.
+
+Après avoir connecté **Modifier** Réouvrir avec. **Célébration URL** Obtenir l'adresse complète de ce feuillet avec le bouton copie sur la ligne. Transférer cette adresse, y compris le champ de notification dans le fournisseur, paramètres de requête.
+
+## Suivi des paiements
+
+Numéro de transaction, montant et état de paiement **Magasin → Paiements** Suivez la section. L'enregistrement Zonely doit afficher la même opération avec l'enregistrement du fournisseur. Vérifiez la livraison du produit à partir de la commande.
+
+[Document Mercado Pago](https://www.mercadopago.com.br/developers/fr/docs/your-integrations/credentials) · [Dossiers de paiement et historique](/fr/guides/payment-gateways) · [Modalités de paiement](/fr/payments/overview)

@@ -1,0 +1,51 @@
+---
+title: "Vallet"
+description: "ユーザ、パスワード、コード、ハッシュドメインをマッチさせます。"
+icon: "/images/doc-icons/odemeler--vallet.svg"
+---
+
+<img src="/images/doc-icons/odemeler--vallet.svg" alt="Vallet logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+ユーザ、パスワード、コード、ハッシュドメインをマッチさせます。
+
+## プロバイダー情報の取得
+
+Valletメンバーの職場アカウントに統合情報を開きます。 APIユーザー情報、保存コード、暗号化キーを入手してください。
+
+
+
+## Zonelyレコードを用意する
+
+管理パネル **ストア → 支払い方法** は、その部分を開きます。 **支払い方法を追加** は、新規登録の準備をします。 **タイトル** は、ユーザーにフィールドに表示する名前を入力します。 インフラストラクチャリストから **ヴァルレット** 選択します。
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **ヴァレットユーザー** | API ご利用者情報 |
+| **ヴァレットパスワード** | APIアクセスパスワード |
+| **ヴァレットストアコード** | 店舗コード・店舗コード |
+| **ヴァレット暗号化暗号化** | ハッシュ/インテグレーション暗号化キー |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-vallet-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXZhbGxldC1qYS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktdmFsbGV0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlZhbGxldOODpuODvOOCtuODvOOAgVZhbGxldOODkeOCueODr+ODvOODieOAgVZhbGxldOOCueODiOOCouOCs+ODvOODieOAgVZhbGxldCBDcnlwdG9ncmFwaGlj5pqX5Y+35YyWIiwibG9jYWxlIjoiamEiLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjoyNjIsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4xMTA2ODcwMjI5MDA3NjMzNiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuMjcwOTkyMzY2NDEyMjEzNzUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4xMTA2ODcwMjI5MDA3NjMzNiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMzE2NzkzODkzMTI5NzcwOTYsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjQ3NzA5OTIzNjY0MTIyMTQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4zMTY3OTM4OTMxMjk3NzA5NiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNTIyOTAwNzYzMzU4Nzc4NywieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNjgzMjA2MTA2ODcwMjI5LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNTIyOTAwNzYzMzU4Nzc4NywidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNzI5MDA3NjMzNTg3Nzg2MywieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuODg5MzEyOTc3MDk5MjM2NiwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjcyOTAwNzYzMzU4Nzc4NjMsInRleHQiOiI0IiwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktdmFsbGV0LnBuZyIsImphIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS12YWxsZXQtamEucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-vallet-ja.png" alt="Vallet User, Vallet Password, Vallet Store Code, Vallet Cryptographic Encryption" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. ヴァレットユーザー">は、同じプロバイダアカウントでValletユーザー情報を入力します。</Card>
+  <Card title="2. バレーパスワード">は同じ提供の記述のValletパスワード情報を、に進入させます</Card>
+  <Card title="3. ヴァレットストアコード">は、同じプロバイダアカウントでValletストアコード情報を入力します。</Card>
+  <Card title="4. ヴァレット暗号化の暗号化">は、同じプロバイダアカウントでVallet Cryptographic暗号化情報を入力します。</Card>
+</CardGroup>
+
+## 通知アドレスを接続する
+
+**編集** でリオープンしたあと。**コールバック URL** 行のコピーボタンでこのスリップのアドレスをフル取得します。このアドレスをプロバイダの通知フィールド、クエリパラメータを含む転送します。
+
+このレコードのコールバックURL値でVallet通知アドレスにマッチします。ストアコードとハッシュ値が同じメンバーの職場登録に属していることに注意してください。
+
+## プロセスをフォローする
+
+決済**ストア → お支払い** セクションから開きます。 プロバイダーのトランザクション番号、金額、および支払い状況を該当する登録と比較します。 製品は、残高のロードで別のレコードから監視されます。
+
+[ヴァレーソース](https://www.vallet.com.tr/) · [支払い記録と履歴](/ja/guides/payment-gateways) · [支払い方法](/ja/payments/overview)

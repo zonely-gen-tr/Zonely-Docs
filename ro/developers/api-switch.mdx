@@ -1,0 +1,21 @@
+---
+title: "Comută API"
+description: "Accesează tranzacțiile API existente cu cheia în cadrul comitetului de conducere."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+Panou de management **Cheie API** Deschide pagina. Activați statusul API și copiați cheia.
+
+Adăugați antetul următor la trimiterea cererilor către adresele GET și POST existente:
+
+```http
+X-API-Key: ANAHTARINIZ
+```
+
+Controler partener `Authorization: Bearer ANAHTARINIZ` poate fi, de asemenea, utilizat. Adresele de cerere și parametrii tranzacției sunt afișate pe paginile de referință. Pentru cererile cheie, nu trebuie să trimiteți sesiune de browser sau de verificare formular.
+
+Cheia API procesează autoritatea de management a site-ului. Păstrează cheia pe server. Actualizează-ţi legăturile cu o nouă valoare dacă reînnoieşti.
+
+## Cerere limită
+
+Cele 2 cereri medii pe secundă per cheie sunt 30 de cereri în densitate pe termen scurt. `429` ca răspuns `Retry-After` așteptați până la secundele specificate.

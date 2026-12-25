@@ -1,0 +1,206 @@
+---
+title: "Creem"
+description: "Conecta tu cuenta Creem; prepara las notificaciones de producto, clave de API y pago."
+icon: "/images/doc-icons/odemeler--creem.png"
+---
+
+<img src="/images/payments/merchant-providers-20261028/creem.png" alt="Creem logo" width="56" height="56" style={{background: "#fff", borderRadius: "12px", padding: "6px"}} />
+
+[Proveedores de pago](/es/payments/overview)
+
+Creem Pagos **USD** la cantidad en la moneda seleccionada en el sitio se traduce a USD durante el pago. **Tienda → Unidades de Moneda** Activar USD en la sección y comprobar la tasa de conversión. [Ajustes de la moneda](/es/guides/currencies)
+
+[Creem](https://www.creem.io/terms): La disponibilidad y los pagos al vendedor dependen de los países admitidos y de la aprobación de la cuenta por el proveedor. Antes de publicar, revisa los requisitos de verificación y las condiciones de tu cuenta.
+
+## Áreas de registro
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **API Key** | Live API key that you create from Creem panel. |
+| **Product ID** | One-time product you prepared `prod_` Starting ID. |
+| **Webhook Secret** | Sign key to the notification link you will create in Creem. |
+| **Environment** | For actual collection **live** Select. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-creem-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNyZWVtLWVzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jcmVlbS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBUEkgS2V5LCBJRCBkZSBwcm9kdWN0bywgV2ViaG9vayBTZWNyZXQsIEVudmlyb25tZW50IiwibG9jYWxlIjoiZXMiLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjoyNjIsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4xMTA2ODcwMjI5MDA3NjMzNiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuMjcwOTkyMzY2NDEyMjEzNzUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4xMTA2ODcwMjI5MDA3NjMzNiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMzE2NzkzODkzMTI5NzcwOTYsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjQ3NzA5OTIzNjY0MTIyMTQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4zMTY3OTM4OTMxMjk3NzA5NiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNTIyOTAwNzYzMzU4Nzc4NywieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNjgzMjA2MTA2ODcwMjI5LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNTIyOTAwNzYzMzU4Nzc4NywidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNzI5MDA3NjMzNTg3Nzg2MywieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuODg5MzEyOTc3MDk5MjM2NiwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjcyOTAwNzYzMzU4Nzc4NjMsInRleHQiOiI0IiwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktY3JlZW0ucG5nIiwiZXMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNyZWVtLWVzLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-creem-es.png" alt="API Key, Product ID, Webhook Secret, Environment" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. API Key">Enter la tecla API en vivo desde el panel Creem.</Card>
+  <Card title="2. ID de producto">Enter la ID comenzando con el prod  del producto único que preparó.</Card>
+  <Card title="3. Secreto Webhook">Enter la clave de la firma del enlace de notificación que creó en Creem.</Card>
+  <Card title="4. Medio ambiente">Select Live para la colección real.</Card>
+</CardGroup>
+
+## 1. Creación de la llave API
+
+Produzca su llave API en vivo en el panel Creem:
+
+1. Inicie sesión en el panel de gestión Creem y en la parte inferior del menú izquierdo **Ajustes** a la página.
+2. Fichas principales **API Keys** Pulse en la pestaña.
+3. **+ nueva clave API** Haga clic en el botón.
+4. Dar un nombre clave a la ventana que se abre (por ejemplo... `Server Adresi`), a la autorización **Acceso completo** Activar y activar la opción **Crear una clave** Haga clic en el botón.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-01-new-api-key-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAxLW5ldy1hcGkta2V5LWVzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wMS1uZXctYXBpLWtleS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJOb21icmUgY2xhdmUgeSBQZXJtaXNzaW9uKEFjY2VzbyB0b3RhbCksIENyZWFyIGNsYXZlIChLZXkgR2VuZXJhdGUpIiwibG9jYWxlIjoiZXMiLCJsYXlvdXQiOnsid2lkdGgiOjU2MywiaGVpZ2h0Ijo0NzMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjUxNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNCwieSI6MC4xMiwieDIiOjAuOTYsInkyIjowLjQ5LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjEyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6InJlY3QiLCJ4IjowLjcsInkiOjAuODgsIngyIjowLjk2LCJ5MiI6MC45NiwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC44OCwidGV4dCI6IjIiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAxLW5ldy1hcGkta2V5LnBuZyIsImVzIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wMS1uZXctYXBpLWtleS1lcy5wbmcifX0= */}
+<img src="/images/panel/creem-20261028/creem-01-new-api-key-es.png" alt="Key Name and Permission(Full access), Create key (Key Generate)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Información básica">Segure el nombre clave y el permiso de acceso completo.</Card>
+  <Card title="2. Crear clave">Haga clic para producir API clave.</Card>
+</CardGroup>
+
+5. Desde la pantalla **API Key created** Copia la clave en la notificación y copia la clave en su panel de gestión Zonely **API Key** Pruébela en el campo.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-02-api-key-created-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAyLWFwaS1rZXktY3JlYXRlZC1lcy5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDItYXBpLWtleS1jcmVhdGVkLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkNvcGlhciBlbCBpbnRlcnJ1cHRvciBBUEkgKGNyZWVtIC4uLikiLCJsb2NhbGUiOiJlcyIsImxheW91dCI6eyJ3aWR0aCI6NjA1LCJoZWlnaHQiOjI2OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NTU3LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA2LCJ5IjowLjQ0LCJ4MiI6MC45NCwieTIiOjAuNjUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQsInkiOjAuNDQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wMi1hcGkta2V5LWNyZWF0ZWQucG5nIiwiZXMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAyLWFwaS1rZXktY3JlYXRlZC1lcy5wbmcifX0= */}
+<img src="/images/panel/creem-20261028/creem-02-api-key-created-es.png" alt="Copy API Switch (creem_...)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Copiar el conmutador de API">Home `creem_...` copiar la clave.</Card>
+</CardGroup>
+
+## 2. Notificación de Webhook
+
+Cambiar directamente a la sección Webhooks sin dejar la página Ajustes:
+
+1. Menú **Ajustes** **Webhooks** Haga clic en la pestaña.
+2. Cerrar **Nuevo Webhook** en el formulario:
+   - **Endpoint URL:** Introduzca la dirección de aviso de su sitio:
+     ```txt
+     https://siteniz.com/process/creem
+     ```
+   - Eventos de notificación **Tipos de evento:** (en el inicio `checkout.completed` Comprobarlo.
+3. **Crear webhook** Guardar el enlace pulsando el botón.
+4. Firmar la clave oculta del webhook creado (**Webhook Secret**) copiando Zonely en su panel de gestión **Webhook Secret** Pruébalo en el campo.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-03-new-webhook-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAzLW5ldy13ZWJob29rLWVzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wMy1uZXctd2ViaG9vay1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJFbmRwb2ludCBVUkwgKGh0dHBzOi8vc2l0ZW5pei5jb20vcHJvY2Vzcy9jcmVlbSksIFNlbGVjY2nDs24gZGUgZXZlbnRvcyAoY2hlY2tvdXQuY29tcGxldGVkKSwgQ3JlYXIgV2ViaG9vayAoV2ViaG9vayBDcmVhdGUpIiwibG9jYWxlIjoiZXMiLCJsYXlvdXQiOnsid2lkdGgiOjU2MywiaGVpZ2h0Ijo0NzMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjUxNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNCwieSI6MC4xNCwieDIiOjAuOTYsInkyIjowLjI0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjE0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjQsIngyIjowLjk2LCJ5MiI6MC41NCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC40LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6InJlY3QiLCJ4IjowLjY1LCJ5IjowLjg4LCJ4MiI6MC45NiwieTIiOjAuOTYsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuODgsInRleHQiOiIzIiwiY29sb3IiOiIjMTBiOTgxIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wMy1uZXctd2ViaG9vay5wbmciLCJlcyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDMtbmV3LXdlYmhvb2stZXMucG5nIn19 */}
+<img src="/images/panel/creem-20261028/creem-03-new-webhook-es.png" alt="Endpoint URL (https://siteniz.com/process/creem), Event Selection (checkout.completed), Create webhook (Webhook Create)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={3}>
+  <Card title="1. URL de punto final">`https://siteniz.com/process/creem` Introduzca la ruta.</Card>
+  <Card title="2. Selección de eventos">`checkout.completed` Seleccione el evento.</Card>
+  <Card title="3. Crear webhook">Click para crear un registro de Webhook.</Card>
+</CardGroup>
+
+## 3. Creación de productos y adquisición de valor de identificación de productos
+
+Se debe crear un producto para iniciar el pago en la infraestructura Creem y se debe tomar el ID de este producto (**ID de producto**):
+
+1. Menú izquierdo **COMMERCE** Bajo el encabezado **Home** Haga clic en la pestaña.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-04-products-menu-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0LXByb2R1Y3RzLW1lbnUtZXMucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0LXByb2R1Y3RzLW1lbnUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQ09NTUVSQ0UgVMOtdHVsbyB5IHByb2R1Y3RvcyBUYWIgZW4gZWwgbWVuw7ogaXpxdWllcmRvIiwibG9jYWxlIjoiZXMiLCJsYXlvdXQiOnsid2lkdGgiOjI2OCwiaGVpZ2h0IjoyMDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjIyMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wOCwieSI6MC4yOCwieDIiOjAuODgsInkyIjowLjU2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjg4LCJ5IjowLjI4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDQtcHJvZHVjdHMtbWVudS5wbmciLCJlcyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDQtcHJvZHVjdHMtbWVudS1lcy5wbmcifX0= */}
+<img src="/images/panel/creem-20261028/creem-04-products-menu-es.png" alt="COMMERCE Title and Products Tab in Left Menu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Menú de productos">Ir a la página Productos bajo COMMERCE en el menú izquierdo.</Card>
+</CardGroup>
+
+2. Colocado en la esquina superior derecha **+ Nuevo producto** Haga clic en el botón.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-04b-new-product-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0Yi1uZXctcHJvZHVjdC1lcy5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDQtcHJvZHVjdHMtbWVudS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiIrIE51ZXZvIHByb2R1Y3RvIEHDsWFkaXIgbnVldm8gcHJvZHVjdG8gY29uIGJvdMOzbiIsImxvY2FsZSI6ImVzIiwibGF5b3V0Ijp7IndpZHRoIjoyNjMsImhlaWdodCI6MTIzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyMTUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMjgsInkiOjAuMiwieDIiOjAuOTIsInkyIjowLjgsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTIsInkiOjAuMiwidGV4dCI6IjIiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0Yi1uZXctcHJvZHVjdC5wbmciLCJlcyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDRiLW5ldy1wcm9kdWN0LWVzLnBuZyJ9fQ== */}
+<img src="/images/panel/creem-20261028/creem-04b-new-product-es.png" alt="+ New product Add New Product with Button" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="2. + Nuevo producto">Abre la nueva ventana de creación de productos.</Card>
+</CardGroup>
+
+3. En forma de creación de producto:
+   - **Nombre:** Introduzca el nombre del producto (por ejemplo, `Server Kredi`).
+- **Precios:** Tipo de pago **Una vez**, moneda **USD** Select.
+   - **Impuestos incluidos en el precio:** Activar la opción que indica que el precio está incluido en el impuesto.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-05-create-product-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA1LWNyZWF0ZS1wcm9kdWN0LWVzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNS1jcmVhdGUtcHJvZHVjdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJOb21icmUgZGVsIHByb2R1Y3RvIHkgcHJlY2lvICh1biB0aWVtcG8sIFVTRCwgSW1wdWVzdG9zIGluY2x1aWRvcyBlbiBlbCBwcmVjaW8pIiwibG9jYWxlIjoiZXMiLCJsYXlvdXQiOnsid2lkdGgiOjQ4MywiaGVpZ2h0Ijo1MzgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjQzNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNCwieSI6MC4xNiwieDIiOjAuOTYsInkyIjowLjI3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjE2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjUyLCJ4MiI6MC45NiwieTIiOjAuOTYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuNTIsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNS1jcmVhdGUtcHJvZHVjdC5wbmciLCJlcyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDUtY3JlYXRlLXByb2R1Y3QtZXMucG5nIn19 */}
+<img src="/images/panel/creem-20261028/creem-05-create-product-es.png" alt="Product Name and Pricing (One-time, USD, Tax included in price)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Nombre del producto">Nombre del producto (por ejemplo, introduzca su crédito.</Card>
+  <Card title="2. Precios">Segure las opciones incluidas en una sola vez, USD e Impuestos.</Card>
+</CardGroup>
+
+4. Situado en la tarjeta abstracta en el lado derecho **Crear producto** Guardar el producto pulsando el botón.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-05b-summary-create-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA1Yi1zdW1tYXJ5LWNyZWF0ZS1lcy5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDUtY3JlYXRlLXByb2R1Y3Qtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiUGFuZWwgZGUgcmVzdW1lbiB5IGNyZWFyIGJvdMOzbiBkZSBwcm9kdWN0byIsImxvY2FsZSI6ImVzIiwibGF5b3V0Ijp7IndpZHRoIjoyODMsImhlaWdodCI6MTgzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyMzUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMTYsInkiOjAuMzIsIngyIjowLjc4LCJ5MiI6MC42OCwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43OCwieSI6MC4zMiwidGV4dCI6IjMiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA1Yi1zdW1tYXJ5LWNyZWF0ZS5wbmciLCJlcyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDViLXN1bW1hcnktY3JlYXRlLWVzLnBuZyJ9fQ== */}
+<img src="/images/panel/creem-20261028/creem-05b-summary-create-es.png" alt="Summary Panel and Create product Button" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="3. Crear producto">Ahorre el producto y complete el formulario de resumen.</Card>
+</CardGroup>
+
+5. Después de que el producto haya sido creado, haga clic en el producto que aparece. La ventana de detalles del producto se abrió en el lado derecho **ID de producto** valor (`prod_` Empieza con el botón de identificación único pulsando y en el panel de gestión Zonely **ID de producto** Pruéelo en el campo.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-06-product-id-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA2LXByb2R1Y3QtaWQtZXMucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA2LXByb2R1Y3QtaWQtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQ3LDqWRpdG8gRGV0YWxsZSBkZWwgcHJvZHVjdG8gZSBJRCBkZWwgcHJvZHVjdG8gKHByb2QgLi4uKSBDb3BpYXIiLCJsb2NhbGUiOiJlcyIsImxheW91dCI6eyJ3aWR0aCI6NTQyLCJoZWlnaHQiOjI3MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NDk0LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjY1LCJ4MiI6MC45NiwieTIiOjAuOTMsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuNjUsInRleHQiOiIxIiwiY29sb3IiOiIjMTBiOTgxIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNi1wcm9kdWN0LWlkLnBuZyIsImVzIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNi1wcm9kdWN0LWlkLWVzLnBuZyJ9fQ== */}
+<img src="/images/panel/creem-20261028/creem-06-product-id-es.png" alt="Credit Product Detail and Product ID (prod_...) Copy" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. ID del producto Copiado">Copiar el valor de ID del producto empezando por prod .</Card>
+</CardGroup>
+
+## 4. Tienda en vivo y autenticación (Verificación de identidad)
+
+Para obtener su cuenta Creem y almacenar en vivo (en vivo) y para poder aceptar pagos reales, necesita completar el paso de autenticación:
+
+1. Creem está situado en la página principal del panel de gestión **Camino a su primer pago** Abra la lista de controles.
+2. Primer paso **Añada detalles de su negocio** (por ejemplo, y detalles de funcionamiento) y **Crear su producto** de tercer paso Después de completar (crear producto), en la lista de control para abrir la colección en vivo de la tienda **Su identidad** Encuentra tu paso.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-07-verify-identity-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA3LXZlcmlmeS1pZGVudGl0eS1lcy5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDctdmVyaWZ5LWlkZW50aXR5LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkNhbWlubyBhIHN1IHByaW1lcmEgbGlzdGEgZGUgcGFnb3MgVmVyaWZpY2FyIHN1IGlkZW50aWRhZCBQYXNvIiwibG9jYWxlIjoiZXMiLCJsYXlvdXQiOnsid2lkdGgiOjUwOCwiaGVpZ2h0IjoxNTgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjQ2MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNCwieSI6MC4xMiwieDIiOjAuOTYsInkyIjowLjg4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjEyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDctdmVyaWZ5LWlkZW50aXR5LnBuZyIsImVzIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNy12ZXJpZnktaWRlbnRpdHktZXMucG5nIn19 */}
+<img src="/images/panel/creem-20261028/creem-07-verify-identity-es.png" alt="Path to your first payment list Verify your identity Step" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Verificar su identidad">Encuentra el paso de autenticación en la lista de control.</Card>
+</CardGroup>
+
+3. **Mi identidad** Haga clic en el botón. Complete el proceso de aprobación subiendo su documento oficial de identificación (TC ID Card, Ehlity o Passport) y un autoequipo instantáneo en la desplegación. Después de la confirmación, su tienda comienza a pagar en el entorno en vivo.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-07b-verify-button-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA3Yi12ZXJpZnktYnV0dG9uLWVzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNy12ZXJpZnktaWRlbnRpdHktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiVmVyaWZpY2EgbWkgaWRlbnRpZGFkIEJvdMOzbiBwYXJhIFZpdmlyIiwibG9jYWxlIjoiZXMiLCJsYXlvdXQiOnsid2lkdGgiOjI2MywiaGVpZ2h0IjoxNTgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjIxNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4yNCwieSI6MC4yMiwieDIiOjAuOTUsInkyIjowLjc4LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1LCJ5IjowLjIyLCJ0ZXh0IjoiMiIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDdiLXZlcmlmeS1idXR0b24ucG5nIiwiZXMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA3Yi12ZXJpZnktYnV0dG9uLWVzLnBuZyJ9fQ== */}
+<img src="/images/panel/creem-20261028/creem-07b-verify-button-es.png" alt="Verify my identity Button for Livening" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="2. Verificar mi identidad">Live tu tienda subiendo tu documento de identidad y tu selfie.</Card>
+</CardGroup>
+
+## 5. Proveedores de pago
+
+Consulta las fechas de abono y las comisiones en el panel del proveedor. Revisa por separado tus obligaciones fiscales y de facturación.
+
+## Conecta el aviso de pago
+
+Registro **Editar** con abierto y **Retroalimentación URL** Copiar la dirección. Actualizar la URL área de webhook que usted creó en Creem con esta dirección completa. Dirección **Método=** Utilice toda la conexión incluyendo la partición. **Webhook Secret** valor debe estar registrado Zonely.
+
+<Tip>
+Panel de gestión **Prueba de conexión** El botón controla al instante la tecla API que introduce y el ID de producto de Creem API.
+</Tip>
+
+La cantidad en este sentido se determina de acuerdo con el pedido en Zonely; el producto en Creem **Una vez** y **Home** debe permanecer como.
+
+[Payments](/es/guides/payments)

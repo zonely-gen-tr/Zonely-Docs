@@ -1,0 +1,45 @@
+---
+title: "Cryptomus"
+description: "Csatlakoztassa a kereskedelmi UUID és a fizetési elfogadási kulcsot."
+icon: "/images/doc-icons/odemeler--cryptomus.png"
+---
+
+<img src="/images/doc-icons/odemeler--cryptomus.png" alt="Cryptomus logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Csatlakoztassa a kereskedelmi UUID és a fizetési elfogadási kulcs.
+
+## Készítsd elő a számlaadatokat!
+
+Cryptomus fiók **Üzleti → Kereskedelem** Nyitsd meg az előfizetést a szakaszból. Teljes webhely információ és domain név ellenőrzés; **Kereskedelmi azonosító** és **Kifizetés API Kulcs** Kapjon értékeket.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-cryptomus-3-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItY3J5cHRvbXVzLTMtaHUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItY3J5cHRvbXVzLTMtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiS2VyZXNrZWRlbG1pIGF6b25vc8OtdMOzLCBGaXpldMOpcyBBUEkga3VsY3MiLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6MTExMywiaGVpZ2h0IjozMjEsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwNjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDI2MDU1NzA1MzAwOTg4MzIsInkiOjAuMDkwMzQyNjc5MTI3NzI1ODcsIngyIjowLjk2OTQ1MTkzMTcxNjA4MjcsInkyIjowLjQ1NDgyODY2MDQzNjEzNzA3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3ODQzNjY1NzY4MTk0MDcsInkiOjAuMDkwMzQyNjc5MTI3NzI1ODcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAyNjA1NTcwNTMwMDk4ODMyLCJ5IjowLjUxMDkwMzQyNjc5MTI3NzIsIngyIjowLjk2OTQ1MTkzMTcxNjA4MjcsInkyIjowLjg3NTM4OTQwODA5OTY4ODUsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc4NDM2NjU3NjgxOTQwNywieSI6MC41MTA5MDM0MjY3OTEyNzcyLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItY3J5cHRvbXVzLTMucG5nIiwiaHUiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItY3J5cHRvbXVzLTMtaHUucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-cryptomus-3-hu.png" alt="Merchant ID, Payment API key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Kereskedelmi azonosító">Ez be van írva UUID, Zonely Kereskedelem UUID.</Card>
+  <Card title="2. Fizetési API kulcs">Zonely Payment API a kulcsmező; Payout kapcsoló nem használható.</Card>
+</CardGroup>
+
+## Készíts egy fizetési rekordot.
+
+Irányító testület **Store → Fizetési módszerek** Nyisd ki a részt. **Fizetési mód hozzáadása** új nyilvántartásba vételt kell készíteni; **Cím** a név beírása a felhasználó mezőbe. Az infrastruktúra listából **Cryptomus** Válassza ki és töltse ki a következő információkat.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Merchant UUID** | Merchant ID / UUID. |
+| **Payment API Key** | Payment API key value of same merchant registration. |
+
+## Értesítés és környezet beállítások
+
+Fizetés elfogadás **Kifizetés API Kulcs** Felhasználás; Payout API kulcs a pénzt küldő műveletek. Tárolja regisztráció. Visszahívás URL elengedhetetlen a saját regisztrációhoz a fizetési felszólítás.
+
+Miután bejelentkezett **Szerkesztés** Újra megnyitom. **Visszahívás URL** A másoló gomb segítségével a teljes cím megadásával. Továbbítsa ezt a címet, beleértve a szolgáltató értesítési mezejét, lekérdezési paramétereket.
+
+## Fizetési nyomkövetés
+
+A **Áruház → Kifizetések** tranzakciós szám, összeg és fizetési állapot Kövesse a szakaszt. A Zonely regisztrációnak ugyanazt a műveletet kell mutatnia a szolgáltató regisztrációjával. Ellenőrizze a termék rendelésből történő kiszállítását.
+
+[Cryptomus-dokumentum](https://doc.cryptomus.com/merchant-api/getting-api-keys) · [Fizetési nyilvántartások és történeti adatok](/hu/guides/payment-gateways) · [Fizetési módszerek](/hu/payments/overview)

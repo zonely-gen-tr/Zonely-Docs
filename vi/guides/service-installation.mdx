@@ -1,0 +1,40 @@
+---
+title: "Cài đặt dịch vụ trên máy phục vụ riêng của bạn"
+icon: "/images/doc-icons/ui-server.svg"
+description: "Tải về các gói Windows hay Linux, chạy thiết lập và kiểm tra kết nối trên trang nền thích hợp."
+---
+
+Chỉ tải về các dịch vụ bạn cần. Trang mạng chính chạy độc lập. Máy Discord và Zonely MCP làm việc mà không cần cài đặt dịch vụ cục bộ.
+
+## Chọn một gói
+
+| Tải về | Windows | Linux | SHA256 |
+| --- | --- | --- | --- |
+| LiveKit | [Windows](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest/download/Zonely-LiveKit-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest/download/Zonely-LiveKit-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest) |
+| Minigame | [Windows](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest) |
+| AFK | [Windows](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest/download/Zonely-AFK-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest/download/Zonely-AFK-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest) |
+| SFTPGo | [Windows](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest) |
+| WAF | [Windows](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest) |
+
+## Cửa sổ hay Linux
+
+1. Tải ZIP về hệ điều hành của bạn. So sánh tổng kiểm tra với tập tin trong cùng một bản phát hành. Hãy nén nó vào thư mục riêng, bên ngoài gốc web.
+
+   `SHA256SUMS.txt`
+2. Hãy nhập miền của bạn vào trường cấu hình. Hãy đặt giao thức, đường dẫn và danh sách trang đầu. Hãy chuẩn bị hồ sơ DNS cho dịch vụ.
+
+   `setup.json → site → example.com`
+3. Trên Windows 10 hoặc 11 chọn hộp Linux trong màn hình nền Docker. Đối với máy phục vụ Windows, hãy theo bước Linux trong một máy ảo Linux.
+
+   `Setup-Windows.cmd`
+4. Dùng máy Docker và dàn nhạc v2 trên Linux. Chạy lệnh này từ thư mục chiết xuất.
+
+   `bash setup-linux.sh`
+
+## Kiểm tra kết nối
+
+Sau khi khởi chạy, mở thiết lập cho dịch vụ đó. Kiểm tra kết nối trước khi lưu. Giữ các tập tin kết nối, biến môi trường và phím ra khỏi thư mục công cộng, sao lưu và tin nhắn hỗ trợ.
+
+**Hướng dẫn liên quan**
+
+[Họp](/vi/guides/meeting) · [Phòng thu trò chơi nhỏ](/vi/guides/minigame-studio) · [Máy mỏ AFK Bot](/vi/guides/minecraft-afk-bot) · [Mẫu](/vi/guides/templates) · [Tường lửa và giao thông.](/vi/guides/firewall-waf)

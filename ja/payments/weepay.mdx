@@ -1,0 +1,49 @@
+---
+title: "WeePay"
+description: "ディーラーIDとAPIキーを一致させます。"
+icon: "/images/doc-icons/odemeler--weepay.svg"
+---
+
+<img src="/images/doc-icons/odemeler--weepay.svg" alt="WeePay logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+ディーラーIDとAPIキーを一致させます。
+
+## プロバイダー情報の取得
+
+WeePay会員の職場アカウントにAPIリンク情報を用意してください。 ディーラーID、APIキー、シークレットキーは同じアカウントでなければなりません。
+
+
+
+## Zonelyレコードを用意する
+
+管理パネル **ストア → 支払い方法** は、その部分を開きます。 **支払い方法を追加** は、新規登録の準備をします。 **タイトル** は、ユーザーにフィールドに表示する名前を入力します。 インフラストラクチャリストから **イーペイ** 選択します。
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **WeePay ID の** | 取扱店・会員 勤務地 ID |
+| **WeePay API Key** | apiKey. |
+| **WeePay プライベートキー** | 秘密鍵 |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-weepay-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXdlZXBheS1qYS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktd2VlcGF5LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IldlZVBheSBJROOAgVdlZVBheSBBUEnjgq3jg7zjgIFXZWVQYXnjga7pmqDjgZXjgozjgZ/jgq3jg7wiLCJsb2NhbGUiOiJqYSIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjIwOCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjEzOTQyMzA3NjkyMzA3NjkzLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC4zNDEzNDYxNTM4NDYxNTM4NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjEzOTQyMzA3NjkyMzA3NjkzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4zOTkwMzg0NjE1Mzg0NjE1NiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNjAwOTYxNTM4NDYxNTM4NCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjM5OTAzODQ2MTUzODQ2MTU2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC42NTg2NTM4NDYxNTM4NDYxLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC44NjA1NzY5MjMwNzY5MjMxLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNjU4NjUzODQ2MTUzODQ2MSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS13ZWVwYXkucG5nIiwiamEiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXdlZXBheS1qYS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-weepay-ja.png" alt="WeePay ID, WeePay API Key, WeePay Hidden Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. WeePay ID">Enter WeePay ID を同一のプロバイダアカウントで登録します。</Card>
+  <Card title="2. WeePay API キー">Enter WeePay API 同じ提供者アカウントのキー情報。</Card>
+  <Card title="3. WeePay によって隠されるキー">Enter WeePay は、同じプロバイダーアカウントでキー情報を隠しました。</Card>
+</CardGroup>
+
+## 通知アドレスを接続する
+
+**編集** でリオープンしたあと。**コールバック URL** 行のコピーボタンでこのスリップのアドレスをフル取得します。このアドレスをプロバイダの通知フィールド、クエリパラメータを含む転送します。
+
+決済通知アドレスにコールバックURL値を使用します。 API認証のリセラーIDエリアは、ストアヘッダーとは異なることに注意してください。
+
+## プロセスをフォローする
+
+決済**ストア → お支払い** セクションから開きます。 プロバイダーのトランザクション番号、金額、および支払い状況を該当する登録と比較します。 製品は、残高のロードで別のレコードから監視されます。
+
+[WeePay ソース](https://developer.weepay.co/) · [支払い記録と履歴](/ja/guides/payment-gateways) · [支払い方法](/ja/payments/overview)

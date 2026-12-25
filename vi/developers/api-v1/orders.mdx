@@ -1,0 +1,35 @@
+---
+title: "Đơn hàng"
+description: "GET /api/v1/orders"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[Tham chiếu API v1](/vi/developers/api-v1)
+
+`GET /api/v1/orders` · `GET /api/v1/orders/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/orders?limit=20&offset=0"
+```
+
+Với danh sách, truyền next_offset vào offset của yêu cầu kế tiếp. null biểu thị trang cuối.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/orders/1"
+```
+
+Giá và số dư là chuỗi thập phân. Giá và tồn kho đã lưu không tính tổng thanh toán hoặc tồn kho biến thể.
+
+## Trường phản hồi
+
+| Trường phản hồi | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `user_id` | `integer` / `null` |
+| `subtotal` | `string` / `null` |
+| `discount` | `string` / `null` |
+| `total` | `string` / `null` |
+| `created_at` | `string` / `null` |

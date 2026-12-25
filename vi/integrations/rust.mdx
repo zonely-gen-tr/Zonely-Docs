@@ -1,0 +1,51 @@
+---
+title: "ZonelyCoreRust"
+description: "Kết nối tập lệnh Rust với địa chỉ nơi Mạng, khoá ADI và thẻ máy chủ."
+icon: "/images/doc-icons/baglantilar--rust.svg"
+---
+
+ZonelyCoreRust chạy lệnh cửa hàng trên máy chủ Rust kéo chúng ra khỏi nơi Mạng. Mỗi máy chủ trò chơi sở hữu **Máy phục vụ Token** tách ra theo giá trị.
+
+## Cài đặt bổ sung
+
+[Bản đồ vùng](https://github.com/zonely-gen-tr/ZonelyCoreRust) Tập tin UMod/Oxide trên máy chủ của bạn **Pipe/plugins/** Bỏ vào thư mục trước. **oxy/config/ZonelyCoreRust.json** Bao gồm cả.
+
+## [ Mã hóa] [C ứng dụng]
+
+<div className="zn-developer-code">
+
+```json title="VùngCoreRust.json  2 trường liên quan"
+{
+  "Website URL (e.g. https://example.com)": "https://example.com",
+  "API Key (shared with website)": "YOUR_RUST_API_KEY",
+  "Server Token (unique per Rust server)": "UNIQUE_SERVER_TOKEN"
+}
+```
+
+</div>
+
+**Website URL** Nơi Mạng của bạn là HTTPS Địa chỉ gốc. **Khóa API**Nơi này có giá trị chung với Rust. API cấu hình. **Máy phục vụ Token**Đây là biểu tượng của máy phục vụ Rust. Bảo vệ tên miền dài trong tập tin được tạo.
+
+## Chuẩn bị ghi âm
+
+Bảng quản lý **Lưu các máy phục vụ** Mở phần. Thêm máy phục vụ mới hoặc sửa đổi mục ghi tương ứng. **ZonelyCoreRust** Chọn đi. **Máy phục vụ Token** Hãy nhập hiệu ứng máy phục vụ trên bổ sung. Hãy tặng mỗi một hiệu suất riêng nếu bạn dùng nhiều máy phục vụ Rust.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-rust-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1ydXN0LXZpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcnVzdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNw6F5IHBo4bulYyB24bulIFRva2VuIiwibG9jYWxlIjoidmkiLCJsYXlvdXQiOnsid2lkdGgiOjc3MywiaGVpZ2h0IjozODMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjcyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNzU3MTgwMTU2NjU3OTYzNSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjkyNjAzNjIyNzE1NDA0NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjc1NzE4MDE1NjY1Nzk2MzUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXJ1c3QucG5nIiwidmkiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1ydXN0LXZpLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-rust-vi.png" alt="Server Token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Máy phục vụ Token">Hãy nhập độ ngược trong cấu hình máy phục vụ.</Card>
+</CardGroup>
+
+Kết nối sản phẩm tới máy phục vụ này. API Khóa khác với máy phục vụ Token; không viết API Chìa khóa vào trường hiệu của bảng điều khiển.
+
+## Theo đuôi
+
+Bổ sung, nơi Mạng **/api/zcr/pull** ứng dụng và các hồ sơ đã đăng ký **/api/zcr/ack** Báo cáo. API phải truy cập được ở phía trang Mạng. Kết nối được đặt ngay từ máy phục vụ Rust tới nơi Mạng.
+
+Nếu hàng đợi không sẵn sàng, hãy kiểm tra địa chỉ nơi Mạng, HTTPS Truy cập và API Chìa khóa; dấu hiệu khớp nếu nó được xử lý không đúng trong máy phục vụ. Nếu lệnh không hoạt động và đưa ra kết quả mong đợi, kiểm tra định dạng tập lệnh của bổ sung Rust.
+
+[Vùng cấu hình thật](https://github.com/zonely-gen-tr/ZonelyCoreRust/blob/main/ZonelyCoreRust.cs)* [Máy phục vụ](/vi/guides/servers#zonelycorerust)* [Kết nối và công cụ](/vi/integrations/overview)

@@ -1,0 +1,99 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Ceza işlemi uygula",
+    "version": "1.0",
+    "description": "Ceza işlemi uygula işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Banneds_BannedsController_POST",
+        "summary": "Ceza işlemi uygula",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Banneds"
+              ],
+              "default": "Banneds"
+            },
+            "example": "Banneds"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "BannedsController"
+              ],
+              "default": "BannedsController"
+            },
+            "example": "BannedsController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "delete": {
+                    "type": "string",
+                    "description": "Form doğrulama alanı."
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "reorderedIds": {
+                    "type": "string",
+                    "description": "Kayıt kimlikleri."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Banneds&container=BannedsController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --header \"Content-Type: application/x-www-form-urlencoded\" \\\n  --data-urlencode 'delete=ALAN_DEGERI' \\\n  --data-urlencode 'type=ALAN_DEGERI' \\\n  --data-urlencode 'reorderedIds=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

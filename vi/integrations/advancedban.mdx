@@ -1,0 +1,53 @@
+---
+title: "Cấp cao"
+description: "Chọn cơ sở dữ liệu về hình phạt cấp cao và chọn nhà cung cấp bảng."
+icon: "/images/doc-icons/baglantilar--advancedban.svg"
+---
+
+Thêm vào và trang web phải truy cập cùng một cơ sở dữ liệu hình phạt để sử dụng hình phạt trò chơi được ghi lại với ERBan trên bảng điều khiển.
+
+## Cài đặt bổ sung
+
+[Nguồn cài đặt cao cấpBan](https://github.com/DevLeoko/AdvancedBan) Lấy tập tin vừa với nền trình phục vụ của bạn. Cài đặt bổ sung và tạo cấu hình đầu tiên. Khi máy phục vụ đóng **Plugins/AdvancedBan/config.yml** Mở tập tin ra.
+
+## Cấu hình # MySQL Thiết lập
+
+Zonely bảng điều khiển **Thiết lập co sở dữ liệu  GPS** Mở phần. Lấy địa chỉ, cổng, tên và thông tin truy cập của cơ sở dữ liệu của bạn. Hãy sửa đổi phần thích hợp của cấu hình đã có:
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/AdvancedBan/config.yml"
+UseMySQL: true
+MySQL:
+  IP: DATABASE_HOST
+  DB-Name: DATABASE_NAME
+  Username: DATABASE_USER
+  Password: 'DATABASE_PASSWORD'
+  Port: 3306
+```
+
+</div>
+
+**Dùng & Xoá** Mở SQL - Ừ. **MySQL** Khớp IP, cổng, tên cơ sở dữ liệu và thông tin truy cập bên dưới. Lưu tập tin rồi khởi chạy lại trình phục vụ trò chơi.
+
+## Chọn nhà cung cấp trong bảng
+
+Mở **Tiện ích → Đã cài đặt → Cấu hình hình phạt → Tùy chọn → Chỉnh sửa** và bật **AdvancedBan**.
+
+<a className="zn-doc-figure" href="/images/panel/community-guides-20261025/p01-ceza-saglayicisi-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2ktdmkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2ktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiSOG7hyB0aOG7kW5nLCBsxrDGoW5nIGNhbywgTGl0ZUJhbnMiLCJsb2NhbGUiOiJ2aSIsImxheW91dCI6eyJ3aWR0aCI6NTU2LCJoZWlnaHQiOjQ3NSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NTA4LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjExNTEwNzkxMzY2OTA2NDc1LCJ5IjowLjM0ODQyMTA1MjYzMTU3ODk2LCJ4MiI6MC44ODQ4OTIwODYzMzA5MzUzLCJ5MiI6MC40NzA1MjYzMTU3ODk0NzM3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkwNDY3NjI1ODk5MjgwNTgsInkiOjAuMzQ4NDIxMDUyNjMxNTc4OTYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjExNTEwNzkxMzY2OTA2NDc1LCJ5IjowLjQ3MDUyNjMxNTc4OTQ3MzcsIngyIjowLjg4NDg5MjA4NjMzMDkzNTMsInkyIjowLjU5MjYzMTU3ODk0NzM2ODQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTA0Njc2MjU4OTkyODA1OCwieSI6MC40NzA1MjYzMTU3ODk0NzM3LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4xMTUxMDc5MTM2NjkwNjQ3NSwieSI6MC41OTI2MzE1Nzg5NDczNjg0LCJ4MiI6MC44ODQ4OTIwODYzMzA5MzUzLCJ5MiI6MC43MTQ3MzY4NDIxMDUyNjMxLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkwNDY3NjI1ODk5MjgwNTgsInkiOjAuNTkyNjMxNTc4OTQ3MzY4NCwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb21tdW5pdHktZ3VpZGVzLTIwMjYxMDI1L3AwMS1jZXphLXNhZ2xheWljaXNpLnBuZyIsInZpIjoiL2ltYWdlcy9wYW5lbC9jb21tdW5pdHktZ3VpZGVzLTIwMjYxMDI1L3AwMS1jZXphLXNhZ2xheWljaXNpLXZpLnBuZyJ9fQ== */}
+<img src="/images/panel/community-guides-20261025/p01-ceza-saglayicisi-vi.png" alt="System, AdvancedBan, LiteBans" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="Hệ thống 1.">Dùng hồ sơ hình phạt khu vực.</Card>
+  <Card title="2. Cấp cao">Chọn cửa hàng hình phạt kiểu cao cấp.</Card>
+  <Card title="3. LiteBans">Chọn cửa hàng hình phạt LiteBans.</Card>
+</CardGroup>
+
+## Xem lại hồ sơ hình phạt
+
+**Thiết lập thành viên   thấy sự trầm tích** Hãy chọn kiểu hình phạt từ phần. Tìm kiếm theo tên người dùng và chi tiết đăng ký mở. Nếu không xuất khẩu, kiểm tra nếu bổ sung ghi vào cơ sở dữ liệu đúng và nhà cung cấp được chọn trên bảng.
+
+[Cấu hình hình phạt](/vi/guides/addons/penalty-configuration) · [Hình phạt](/vi/guides/blocked-users) · [Kết nối và công cụ](/vi/integrations/overview)

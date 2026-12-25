@@ -1,0 +1,95 @@
+---
+title: "Sablon"
+description: "Keresse meg a téma, menedzsment panel és nyelvi fájlokat; szerkessze a kód szerkesztő és mentse a nyitott fájl."
+icon: "/images/doc-icons/rehberler--sablonlar.svg"
+---
+
+## Hozzáférés a csapatfájlokhoz
+
+A sablonok szerkesztése a panelben. Ha a csapattagoknak SFTP kliensre van szükségük, a weboldal tulajdonosa az SFTPGo-t a Sablon oldalon nyitja meg.
+
+**SFTPGo** · [Windows](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Windows.zip) · [Linux](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Linux.zip) · [SHA256](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest)
+
+[Olvassa el a szerviz installációs útmutatót](/hu/guides/service-installation)
+
+A PHP-nek és az SFTPGo-nak hozzá kell férnie ugyanahhoz a munkaterülethez. Adja meg az sftp mappa teljes útvonalát a privát tárhely alatt. Csak ezt a mappát ossza meg. A külön gépekhez közös fájlrendszer és egy privát kapcsolat szükséges.
+
+<a className="zn-doc-figure" href="/images/guide-202612/hu/sftp.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9odS9zZnRwLnBuZyIsICJvcmlnaW5hbFNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9odS9zZnRwLXNvdXJjZS5wbmciLCAiYWx0IjogIlNhYmxvbi1ob3p6w6Fmw6lyw6lzIMOpcyBjc2F0bGFrb3rDoXMgdml6c2fDoWxhdGEiLCAiaHRtbEltYWdlIjogdHJ1ZSwgImxvY2FsZSI6ICJodSIsICJsYXlvdXQiOiB7IndpZHRoIjogNjkyLCAiaGVpZ2h0IjogNDE0LCAiaW1hZ2VYIjogMCwgImltYWdlWSI6IDAsICJpbWFnZVdpZHRoIjogNjkyLCAiYmFja2dyb3VuZCI6ICIjMGIxMTFiIiwgInRyYW5zcGFyZW50IjogZmFsc2V9LCAic2hhcGVzIjogW3sidHlwZSI6ICJyZWN0IiwgIngiOiAwLjA3NDQzMzY1Njk1NzkyODgsICJ5IjogMC42MTg5MTg5MTg5MTg5MTg5LCAieDIiOiAwLjkyNTU2NjM0MzA0MjA3MTIsICJ5MiI6IDAuNzQ4NjQ4NjQ4NjQ4NjQ4NywgImNvbG9yIjogIiM2MGE1ZmEiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjA0MzY4OTMyMDM4ODM0OTUxNiwgInkiOiAwLjY4Mzc4Mzc4Mzc4Mzc4MzgsICJjb2xvciI6ICIjNjBhNWZhIiwgInRleHQiOiAiMSIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX0sIHsidHlwZSI6ICJyZWN0IiwgIngiOiAwLjUyNTg4OTk2NzYzNzU0MDUsICJ5IjogMC43OTE4OTE4OTE4OTE4OTE5LCAieDIiOiAwLjc5Mjg4MDI1ODg5OTY3NjQsICJ5MiI6IDAuOTA4MTA4MTA4MTA4MTA4MiwgImNvbG9yIjogIiNiMTk2ZmYiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjQ5NTE0NTYzMTA2Nzk2MTE3LCAieSI6IDAuODUxMzUxMzUxMzUxMzUxMywgImNvbG9yIjogIiNiMTk2ZmYiLCAidGV4dCI6ICIyIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfV19 */}
+<img src="/images/guide-202612/hu/sftp.png" alt="Sablon-hozzáférés és csatlakozás vizsgálata" />
+{/* ze:END */}
+</a>
+
+1. Adja meg a beállítás során generált kulcsot. Minden csapattag egyéni hozzáférést kap.
+2. Tesztelje és mentse a kapcsolatot. Használjon egy vizsgálati számlát annak megerősítésére, hogy csak a kijelölt munkaterület látható.
+
+   `connection/sftpgo.json → api_key` · `SFTP 2022`
+
+**Sablon**a panel fájl- és kódszerkesztési eszköze. Megnyithatja a téma oldalait, a panel panel nézeteit és a fordítási fájlokat. A kész logó, szín és menü beállításaihoz [Oldalépítés](/hu/guides/page-builder) Használd a szerepet.
+
+## Válassza ki a munkaterületet
+
+A **httpdocok** képernyőn a középső mappák közül a kijelölt hely található. A felső útsáv jelenlegi helyzete a bal oldali partíciót nyitó könyvtárakat mutatja.
+
+<a className="zn-doc-figure" href="/images/panel/content-appearance-20261026/tasarim-araclari-black/09-sablon-kokleri-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzA5LXNhYmxvbi1rb2tsZXJpLWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8wOS1zYWJsb24ta29rbGVyaS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBIGhvbmxhcCB0w7ZydMOpbmV0ZSwgS2VyZXPDqXMgw6lzIGV4cG9ydCwgTXVua2FoZWx5ZWsiLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6MTMzMCwiaGVpZ2h0Ijo3MDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyODIsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDMzODM0NTg2NDY2MTY1NDEsInkiOjAuMDYzNTU5MzIyMDMzODk4MywieDIiOjAuMjI1NTYzOTA5Nzc0NDM2MDgsInkyIjowLjEzNzAwNTY0OTcxNzUxNDEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMjMzODM0NTg2NDY2MTY1NDIsInkiOjAuMDYzNTU5MzIyMDMzODk4MywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNjg4ODg2Mjc4MTk1NDg4OCwieSI6MC4wNjQ5NzE3NTE0MTI0MjkzOCwieDIiOjAuOTY1NDEzNTMzODM0NTg2NSwieTIiOjAuMTI3MTE4NjQ0MDY3Nzk2NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzM2ODQyMTA1MjYzMTU4LCJ5IjowLjA2NDk3MTc1MTQxMjQyOTM4LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yMzc1OTM5ODQ5NjI0MDYwMiwieSI6MC4yMDY5MjA5MDM5NTQ4MDIyNSwieDIiOjAuOTc3NDQzNjA5MDIyNTU2MywieTIiOjAuOTU3NjI3MTE4NjQ0MDY3OCwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45ODU3MTQyODU3MTQyODU4LCJ5IjowLjIwNjkyMDkwMzk1NDgwMjI1LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzA5LXNhYmxvbi1rb2tsZXJpLnBuZyIsImh1IjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8wOS1zYWJsb24ta29rbGVyaS1odS5wbmcifX0= */}
+<img src="/images/panel/content-appearance-20261026/tasarim-araclari-black/09-sablon-kokleri-hu.png" alt="Directory history, Search and export, Working areas" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. A könyvtár története">Back a httpdocs a bal oldalon és a mappa nevek open.</Card>
+  <Card title="2. Keresés és export">Keresés az aktuális könyvtáron; megnyitás ZIP vagy SFTP szerszámok, ha a szerveren is elérhető.</Card>
+  <Card title="3. Munkahelyek">Open az aktív téma, Themes, Admin és Nyelvek mappák itt.</Card>
+</CardGroup>
+
+A mappában használt téma, amely az aktív téma nevével jelenik meg, **Címkék** hozzáférhető tematikus források, **Hírek** a vezetőségi panel fájljai, **Tartalom** A fájl megnyitása előtt ellenőrizze a mappa elérési útját.
+
+## Find File
+
+Adja meg a mappát, és nyissa meg a megfelelő alkönyvtárat. **Keresés** A keresés nem képes a neveket az aktuális könyvtárban megadni, nem minden almappában szöveges keresésre.
+
+<a className="zn-doc-figure" href="/images/panel/content-appearance-20261026/tasarim-araclari-black/10-sablon-dosyalar-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzEwLXNhYmxvbi1kb3N5YWxhci1odS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29udGVudC1hcHBlYXJhbmNlLTIwMjYxMDI2L3Rhc2FyaW0tYXJhY2xhcmktYmxhY2svMTAtc2FibG9uLWRvc3lhbGFyLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkEgZsOhamwgaGVseWUsIGtlcmVzw6lzIGF6IGFrdHXDoWxpcyBrw7ZueXZ0w6Fyb24sIGEgZsOhamwgbWVnbnlpdMOhc2EiLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6MTMzMCwiaGVpZ2h0Ijo3MDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyODIsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMjQ5NjI0MDYwMTUwMzc1OTQsInkiOjAuMDc3NjgzNjE1ODE5MjA5MDUsIngyIjowLjQ5MTA0NzkzMjMzMDgyNzA1LCJ5MiI6MC4xMTQ0MDY3Nzk2NjEwMTY5NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC40OTkzMTg2MDkwMjI1NTYzNywieSI6MC4wNzc2ODM2MTU4MTkyMDkwNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNzU3NjgzMjcwNjc2NjkxNywieSI6MC4wNzc2ODM2MTU4MTkyMDkwNSwieDIiOjAuODk5MDM2NjU0MTM1MzM4NCwieTIiOjAuMTE0NDA2Nzc5NjYxMDE2OTUsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTA3MzA3MzMwODI3MDY3NywieSI6MC4wNzc2ODM2MTU4MTkyMDkwNSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjM3NTkzOTg0OTYyNDA2MDIsInkiOjAuMjA2OTIwOTAzOTU0ODAyMjUsIngyIjowLjk3NzQ0MzYwOTAyMjU1NjMsInkyIjowLjMwMTU1MzY3MjMxNjM4NDIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTg1NzE0Mjg1NzE0Mjg1OCwieSI6MC4yMDY5MjA5MDM5NTQ4MDIyNSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8xMC1zYWJsb24tZG9zeWFsYXIucG5nIiwiaHUiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzEwLXNhYmxvbi1kb3N5YWxhci1odS5wbmcifX0= */}
+<img src="/images/panel/content-appearance-20261026/tasarim-araclari-black/10-sablon-dosyalar-hu.png" alt="The location of the file, search on the current directory, open the file" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. A fájl helye">A felső útsáv mutatja, amely a mappában.</Card>
+  <Card title="2. Keresés az aktuális könyvtárban">Type a fájlnév egy része. Ez a keresés nem szkenneli az alkönyvtárakat.</Card>
+  <Card title="3. Nyissa meg a fájlt">Print a fájl neve; nyissa meg három pont menü és a ZIP options.</Card>
+</CardGroup>
+
+A szerkesztõ megnyitása a fájl nevének megnyomásával. A sor folyamatmenüjében elérhető **nyitott** és **Letöltés ZIP** szerszámok. A megfelelő fájlok helyi elrendezésű **Helyettesítő** a tudás és a **Helyreállítás** Az eszköz elérhető a helyszínen.
+
+## Szerkesztés és mentés kód
+
+A szerkesztőfejléc nyitott fájljának ellenőrzése. A kódmező módosítása. **Formátum kódja** szabályozza a visszavonást; **Teljes képernyő** Nagyobb munkaterület. **Vonalinformáció**mutatja a nyílt tartalom sorszámát.
+
+<a className="zn-doc-figure" href="/images/panel/content-appearance-20261026/tasarim-araclari-black/11-sablon-editoru-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzExLXNhYmxvbi1lZGl0b3J1LWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8xMS1zYWJsb24tZWRpdG9ydS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJGw6FqbCBtZWdueWl0w6FzYSwgU3plcmtlc3p0xZEgZXN6a8O2esO2aywgVm9uYWxpbmZvcm3DoWNpw7MsIE1lbnTDqXMiLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6OTkzLCJoZWlnaHQiOjk5OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6OTQ1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0ODMzODM2ODU4MDA2MDQyLCJ5IjowLjA0OTU5OTE5ODM5Njc5MzU5LCJ4MiI6MC40MDIyMDYwNjc0NzIzMDYxNCwieTIiOjAuMDczNjQ3Mjk0NTg5MTc4MzYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNDEzMjgzNjEwMjcxOTAzMywieSI6MC4wNDk1OTkxOTgzOTY3OTM1OSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuODE4NzMxMTE3ODI0NzczNCwieSI6MC4wMzkwNzgxNTYzMTI2MjUyNSwieDIiOjAuOTU3NzAzOTI3NDkyNDQ3MSwieTIiOjAuMDgxMTYyMzI0NjQ5Mjk4NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Njg3ODE0NzAyOTIwNDQzLCJ5IjowLjAzOTA3ODE1NjMxMjYyNTI1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDgzMzgzNjg1ODAwNjA0MiwieSI6MC4xMDYyMTI0MjQ4NDk2OTk0LCJ4MiI6MC4wODU5NzY4Mzc4NjUwNTUzOSwieTIiOjAuMTIyNzQ1NDkwOTgxOTYzOTMsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMDk3MDU0MzgwNjY0NjUyNTYsInkiOjAuMTA2MjEyNDI0ODQ5Njk5NCwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ4MzM4MzY4NTgwMDYwNDIsInkiOjAuOTI5ODU5NzE5NDM4ODc3OCwieDIiOjAuMTExNjQwODYxMDI3MTkwMzMsInkyIjowLjk2MDkyMTg0MzY4NzM3NDgsImNvbG9yIjoiI2ZiYmYyNCIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMTIyNzE4NDAzODI2Nzg3NTIsInkiOjAuOTI5ODU5NzE5NDM4ODc3OCwidGV4dCI6IjQiLCJjb2xvciI6IiNmYmJmMjQiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8xMS1zYWJsb24tZWRpdG9ydS5wbmciLCJodSI6Ii9pbWFnZXMvcGFuZWwvY29udGVudC1hcHBlYXJhbmNlLTIwMjYxMDI2L3Rhc2FyaW0tYXJhY2xhcmktYmxhY2svMTEtc2FibG9uLWVkaXRvcnUtaHUucG5nIn19 */}
+<img src="/images/panel/content-appearance-20261026/tasarim-araclari-black/11-sablon-editoru-hu.png" alt="Open file, Editor tools, Line information, Save" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Fájl megnyitása">Verify fájlnév a szerkesztés megkezdése előtt.</Card>
+  <Card title="2. Szerkesztő eszközök">A kód formázott, nyissa meg a teljes képernyőt vagy zárja le a szerkesztő.</Card>
+  <Card title="3. Vonalinformáció">A fájlok sorainak száma itt jelenik meg.</Card>
+  <Card title="4. Mentés">It mentse kódszerkesztés ehhez a fájlhoz.</Card>
+</CardGroup>
+
+**Mentés**save változások a nyílt fájl egyedül. Ez nem a regisztráció folyamat bezárni a teljes képernyőt, vagy nyomja meg az X gombot a szerkesztő. Regisztrálás után ellenőrizze a webhely oldalon, hogy a fájl érintett, és ellenőrizze az eredményt.
+
+Csak olvasható fájlok nem regisztrálhatók. Dual fájlok, mint a vizuális és betűtípus, nincs szöveges kód elrendezve. Készítse elő és készítse el fordítások PO fájl [Nyelvek](/hu/guides/languages) A képernyőről a MO összeállítása.
+
+## Exportfájlok
+
+Top **Letöltés ZIP** az aktuális mappa archiválásához. ZIP a sor feldolgozása a fájl vagy az almappa letöltéséhez. A szerkesztés előtt tárolhatja a fájl másolatát.
+
+## Get back to change or compare it with new source
+
+**Helyreállítás**Eltávolítja a helyi testreszabás a megfelelő fájlt, és visszatér a forrás verziót. Szerezze meg a másolatot, mielőtt a kódot, amit védeni fog. Ahhoz, hogy vizsgálja felül több fájlt együtt [A CRR 429. cikke (1) bekezdésének b) pontja](/hu/guides/template-changes) Nyisd ki a részt.
+
+A fájlok új forrás verzió után core frissítés [Lejárati sablonok](/hu/guides/outdated-templates) Go a szakaszba. A helyi változás, hogy vissza, a sablon különböző folyamatok frissíteni az új forrás verzió.

@@ -1,0 +1,39 @@
+---
+title: "Design, tema och logoproblem"
+description: "Ingen förändring av laddad logotyp, 90-100 KB visuella storleksgränser, Ctrl + F5 cache rengöring och tema färginställningar."
+icon: "/images/doc-icons/ui-palette.svg"
+---
+
+När visuella och stil anpassningar på Zonely teman, kan det inträffa när förändringar inte omedelbart återspeglas på grund av webbläsare cache och filstorlek begränsningar.
+
+---
+
+## De flesta vanliga problem och lösningar
+
+<AccordionGroup>
+  <Accordion title="Logomu yönetim panelinden yükledim fakat sitede hala eski logotyp / 'Zonely' görünüyor">
+    Supportbiljetter är ett av de vanligaste ämnena (*Jag kan inte lägga till min logotyp eller skriva Zonely*).
+
+    * **1. Webbläsare och CDN Cache (den vanligaste anledningen):**
+      Moderna webbläsare och Cloudflare hålla logotyp, favicon och CSS filer i lokalt minne för att förbättra hastigheten på webbplatser. Även om du ändrar filen, fortsätter webbläsaren att visa den gamla logotypen.
+      * **Lösning:** Från tangentbordet **+ F5** (För Mac `Cmd + Shift + R`) Helt ren webbläsare cache genom att trycka på nycklar och uppdatera sidan tvingas. Du kan också kontrollera från en annan webbläsare eller dold flik.
+
+    * **2. Filstorlek och formatbegränsningar:**
+      * Din Logofil **90-100 KB** Om storleken är över eller om det är en stor råfil med mycket hög upplösning, kan systemet sluta installera på grund av säkerhet och hastighetsoptimering.
+      * Din Logo [TinyPNG](https://tinypng.com/) kompakterade med ett optimeringsverktyg och transparent bakgrund **Psy** eller **SVG** ominstallera i format.
+
+    * **3. exakt Logo Area:**
+      Det finns separata logotyper för både stationära och mobila utseende i Zonely-teman. Se till att båda områdena uppdateras.
+  </Accordion>
+
+  <Accordion title="Jag ändrade tema färgkoder men knapparna eller menyerna var trasiga">
+    * **HEX Formatera fel:** Vi säger i början när du går in i färgkoden (`#`) Kom ihåg tecknet (till exempel `#2563eb` istället för `2563eb`-skrivande) leder till färgen på webbläsaren och gränssnittet för att vända sig till standard eller transparent färg.
+    * **Anpassade CSS-konflikter:** *Särskild CSS* i ledningspanelen är en dekorerad hängslen som inte har stängts i kod som läggs till på fältet (`}`) eller någon CSS regler efter nagelmärket kan vara ogiltig. Verifiera syntax validitet när du lägger till anpassad CSS.
+  </Accordion>
+
+  <Accordion title="Jag installerade Favicon men jag ändrade inte på fliken webbläsare">
+    Favicon-filer är de mest aggressivt cachade tillgångarna av webbläsare.
+
+    * **Lösning:** Din Favicon `32x32` eller `64x64` pixlar storlek `.ico` eller `.png` Se till att det är i formatet. Ren webbläsare historia och cache; förändring kommer helt sitta inom 1-2 timmar beroende på webbläsaren.
+  </Accordion>
+</AccordionGroup>

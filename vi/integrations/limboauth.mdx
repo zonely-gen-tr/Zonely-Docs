@@ -1,0 +1,50 @@
+---
+title: "U Linh Giới"
+description: "Cấu hình đăng nhập bằng tài khoản Zonely trên Velocity."
+icon: "/images/doc-icons/baglantilar--limboauth.svg"
+---
+
+U Linh Giới cung cấp truy cập vào tài khoản nơi Mạng trên ủy nhiệm Velocity. Bản đồ tên người dùng **Người dùng.nick** sử dụng lĩnh vực.
+
+## Cài đặt các gói Velocity
+
+[Từ u Linh Giới](https://github.com/zonely-gen-tr/zonely-limboauth/blob/main/docs/KURULUM.md) Name **U Linh Giới** và **U Linh Giới** Lấy phân phối. 2 JAR Tập tin là Velocity **plugs/** Bỏ nó vào thư mục. Phiên bản ủy nhiệm Java sẽ tương thích với các gói bạn chọn.
+
+## [Chuyến bay] [Cam]
+
+Zonely bảng điều khiển **Thiết lập co sở dữ liệu  GPS** Mở phần. Lấy địa chỉ, cổng, tên và thông tin về cơ sở dữ liệu của bạn. **plug-ins/limboauth/config.yml** Sửa phần cơ sở dữ liệu tồn tại trong tập tin.
+
+<div className="zn-developer-code">
+
+```yaml title="Phần cơ sở dữ liệu U Linh giới"
+database:
+  storage-type: MYSQL
+  hostname: 'db.example.com:3306'
+  user: 'zonely_game'
+  password: 'DATABASE_PASSWORD'
+  database: 'zonely'
+```
+
+</div>
+
+**hostname** Giá trị bao gồm địa chỉ và cổng với nhau. Tài khoản tên **nick**Mật khẩu **password** Đọc từ cột. Dùng cho InthMe **subname** Đừng mang bản đồ đến liên kết này.
+
+## Chỉnh sửa tùy chọn tài khoản #
+
+<div className="zn-developer-code">
+
+```yaml title="Tùy chọn chính thích hợp"
+main:
+  protect-website-accounts: true
+  password-change-check-millis: 5000
+```
+
+</div>
+
+**Bảo vệ- vệ- vi đếm- acister**Quản lý để bảo vệ tài khoản trang web khỏi bị xoá ra khỏi trò chơi. **Kiểm tra xem thay đổi mật khẩu**Phạm vi phản ánh thay đổi mật khẩu để mở phiên chạy. Bảo vệ định dạng mật khẩu đã có; mật mã và lmthMe cũ SHA Hồ sơ được giải thích trong các tài liệu phụ.
+
+## Refer to the lobby
+
+Tốc độ **Vận tốc.toml** Nhận diện trình phục vụ hành lang của bạn trong tập tin. Sau khi khởi chạy lại ủy nhiệm, kiểm tra lại cài đặt bổ sung và SQL liên kết. Hãy kiểm tra địa chỉ máy phục vụ ủy nhiệm nếu việc đăng nhập không thành công.
+
+[Cài đặt chính thức](https://github.com/zonely-gen-tr/zonely-limboauth)* [AuthMe](/vi/integrations/authme)* [Kết nối và công cụ](/vi/integrations/overview)

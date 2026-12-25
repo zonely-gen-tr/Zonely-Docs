@@ -1,0 +1,51 @@
+---
+title: "ZonelyCoreRust"
+description: "Collegare lo script Rust con l'indirizzo del sito, chiave API e token del server."
+icon: "/images/doc-icons/baglantilar--rust.svg"
+---
+
+ZonelyCoreRust esegue i comandi del negozio sul server Rust tirandoli dal sito. Ogni server di gioco possiede **Token del server** separato dal valore.
+
+## Installa il plugin
+
+[ZonelyCoreRust.cs](https://github.com/zonely-gen-tr/ZonelyCoreRust) file uMod/Oxide sul server **Pipe/plugins/** Mettilo nella cartella. Prima carica **oxy/config/ZonelyCoreRust.json** consistono di.
+
+## Match site and switchs
+
+<div className="zn-developer-code">
+
+```json title="ZonelyCoreRust.json · campi rilevanti"
+{
+  "Website URL (e.g. https://example.com)": "https://example.com",
+  "API Key (shared with website)": "YOUR_RUST_API_KEY",
+  "Server Token (unique per Rust server)": "UNIQUE_SERVER_TOKEN"
+}
+```
+
+</div>
+
+**Sito web URL** Il tuo sito è indirizzo root HTTPS. **Chiave API**Il sito è un valore comune con la configurazione Rust API. **Token del server**Questo è il simbolo del server Rust. Proteggere i nomi di dominio lunghi nel file creato.
+
+## Preparare il record del pannello
+
+Pannello di gestione **Conservare → Server** Aprire la parte. Aggiungere un nuovo server o modificare il record corrispondente. **ZonelyCoreRust** Seleziona. **Token del server** Inserisci il token del server sul plugin. Dare a ciascuno un token separato se si utilizzano più server Rust.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-rust-it.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1ydXN0LWl0LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcnVzdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUb2tlbiBkZWwgc2VydmVyIiwibG9jYWxlIjoiaXQiLCJsYXlvdXQiOnsid2lkdGgiOjc3MywiaGVpZ2h0IjozODMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjcyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNzU3MTgwMTU2NjU3OTYzNSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjkyNjAzNjIyNzE1NDA0NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjc1NzE4MDE1NjY1Nzk2MzUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXJ1c3QucG5nIiwiaXQiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1ydXN0LWl0LnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-rust-it.png" alt="Server Token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Token del server">Enter la contromiglia nella configurazione del server.</Card>
+</CardGroup>
+
+La chiave API è diversa dal token del server; non scrivere la chiave API al campo di token del pannello.
+
+## Segui la coda
+
+Plugin, applicazione del sito **/api/zcr/pull** e i rapporti registrati **/api/zcr/ack**. Questo percorso API deve essere accessibile sul lato del sito. La connessione è impostata direttamente dal server Rust al sito.
+
+Se la coda non è disponibile, controlla l'indirizzo del sito, l'accesso HTTPS e la chiave API; token match se viene elaborata nel server sbagliato. Se il comando non funziona e dà il risultato previsto, controlla il formato di script del tuo plugin Rust.
+
+[Aree di configurazione reali](https://github.com/zonely-gen-tr/ZonelyCoreRust/blob/main/ZonelyCoreRust.cs) · [Server](/it/guides/servers#zonelycorerust) · [Collegamenti e strumenti](/it/integrations/overview)

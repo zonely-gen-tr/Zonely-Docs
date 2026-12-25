@@ -1,0 +1,53 @@
+---
+title: "Zaawansowany Ban"
+description: "Wybierz bazę danych kar AdvancedBan i wybierz dostawcę paneli."
+icon: "/images/doc-icons/baglantilar--advancedban.svg"
+---
+
+Add- on i strona muszą mieć dostęp do tej samej bazy kar, aby korzystać z kar gry zapisanych z AdvancedBan na panelu.
+
+## Instaluj wtyczkę
+
+[Zaawansowane źródło instalacji Ban](https://github.com/DevLeoko/AdvancedBan) Pobierz plik, który pasuje do platformy serwera. Zainstaluj wtyczkę i utworzyć pierwszą konfigurację. Po zamknięciu serwera **Plugins/AdvancedBan/config.yml** otwórz plik.
+
+## Konfiguracja ustawień MySQL
+
+Panel Zonely **Ustawienia → Baza danych** otwiera część. Pobierz adres, port, nazwę i informacje dostępu do własnej bazy danych. Edytuj odpowiednią część istniejącej konfiguracji:
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/AdvancedBan/config.yml"
+UseMySQL: true
+MySQL:
+  IP: DATABASE_HOST
+  DB-Name: DATABASE_NAME
+  Username: DATABASE_USER
+  Password: 'DATABASE_PASSWORD'
+  Port: 3306
+```
+
+</div>
+
+**UseMySQL: true** Open SQL z. **MySQL** Match IP, port, nazwa bazy danych i informacje o dostępie pod spodem. Zapisz plik i ponownie uruchomić serwer gry.
+
+## Wybierz dostawcę w panelu
+
+**Add- ons → Przeładowany → Konfiguracja karna → Opcje → Edycja** otwiera drogę. **Zaawansowany Ban** Aktywuj opcję. Ten ekran określa dostawcę, który ma być używany w rejestrach karnych.
+
+<a className="zn-doc-figure" href="/images/panel/community-guides-20261025/p01-ceza-saglayicisi-pl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2ktcGwucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2ktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU3lzdGVtLCBBZHZhbmNlZEJhbiwgTGl0ZUJhbnMiLCJsb2NhbGUiOiJwbCIsImxheW91dCI6eyJ3aWR0aCI6NTU2LCJoZWlnaHQiOjQ3NSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NTA4LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjExNTEwNzkxMzY2OTA2NDc1LCJ5IjowLjM0ODQyMTA1MjYzMTU3ODk2LCJ4MiI6MC44ODQ4OTIwODYzMzA5MzUzLCJ5MiI6MC40NzA1MjYzMTU3ODk0NzM3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkwNDY3NjI1ODk5MjgwNTgsInkiOjAuMzQ4NDIxMDUyNjMxNTc4OTYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjExNTEwNzkxMzY2OTA2NDc1LCJ5IjowLjQ3MDUyNjMxNTc4OTQ3MzcsIngyIjowLjg4NDg5MjA4NjMzMDkzNTMsInkyIjowLjU5MjYzMTU3ODk0NzM2ODQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTA0Njc2MjU4OTkyODA1OCwieSI6MC40NzA1MjYzMTU3ODk0NzM3LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4xMTUxMDc5MTM2NjkwNjQ3NSwieSI6MC41OTI2MzE1Nzg5NDczNjg0LCJ4MiI6MC44ODQ4OTIwODYzMzA5MzUzLCJ5MiI6MC43MTQ3MzY4NDIxMDUyNjMxLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkwNDY3NjI1ODk5MjgwNTgsInkiOjAuNTkyNjMxNTc4OTQ3MzY4NCwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb21tdW5pdHktZ3VpZGVzLTIwMjYxMDI1L3AwMS1jZXphLXNhZ2xheWljaXNpLnBuZyIsInBsIjoiL2ltYWdlcy9wYW5lbC9jb21tdW5pdHktZ3VpZGVzLTIwMjYxMDI1L3AwMS1jZXphLXNhZ2xheWljaXNpLXBsLnBuZyJ9fQ== */}
+<img src="/images/panel/community-guides-20261025/p01-ceza-saglayicisi-pl.png" alt="System, AdvancedBan, LiteBans" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. System">Use ZonelyCore crimination records.</Card>
+  <Card title="2. AdvancedBan">Wybierz zaawansowany skład karny.</Card>
+  <Card title="3. LiteBans">Wybierz skład karny.</Card>
+</CardGroup>
+
+## Review crite records
+
+**Ustawienia członków → Kary** Wybierz rodzaj kary z sekcji. Szukaj według nazwy użytkownika i otwartego szczegółu rejestracji. Jeśli rejestracja nie pojawi się, sprawdź, czy wtyczka pisze do właściwej bazy danych i ten sam dostawca jest wybrany na panelu.
+
+[Konfiguracja kar](/pl/guides/addons/penalty-configuration) · [Sankcje](/pl/guides/blocked-users) · [Połączenia i narzędzia](/pl/integrations/overview)

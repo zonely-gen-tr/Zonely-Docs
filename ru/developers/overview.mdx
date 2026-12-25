@@ -1,0 +1,36 @@
+---
+title: "Zonely API"
+description: "Используйте операции GET и POST, доступные с помощью ключа API на панели."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+Всего по этой ссылке **507 API Операция** Доступно: **137 GET**, **370 POST**.
+
+
+## Почта · Создать продукт
+
+```bash
+curl --request POST \
+  "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsAddController" \
+  --header "X-API-Key: $ZONELY_API_KEY" \
+  --form "name=Стартовый набор" \
+  --form "categoryIDs=1" \
+  --form "details=Описание набора" \
+  --form "price=149" \
+  --form "image=@product.png"
+```
+
+`example.com` Введите адрес вашего сайта. `ZONELY_API_KEY`Переключитесь с панели управления API. Зоны продуктов [Создавать продукты](/ru/developers/operations/create-products) место.
+
+## GET · Список продуктов
+
+```bash
+curl "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsListController&start=0&length=10" \
+  --header "X-API-Key: $ZONELY_API_KEY"
+```
+
+## Отправить запрос
+
+Ваш ключ API на панели действителен в существующих торговых адресах. Запрос заголовка `X-API-Key` добавьте; по адресу `main` и `container` Получите значения из ссылки. Отправьте тело в JSON или формат формы, который он показывает.
+
+[API коммутатор](/ru/developers/api-switch) · [Все транзакции](/ru/developers/api-operations) · [Запросить образцы](/ru/developers/request-samples)

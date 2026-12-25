@@ -1,0 +1,36 @@
+---
+title: "Zonely API"
+description: "Dùng phím ARI sẵn sàng trên bảng điều khiển."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+Tổng tham chiếu này **507 Hành động API** Có sẵn: **137 GET**, **370 POST**.
+
+
+## Post · Tạo ra một sản phẩm
+
+```bash
+curl --request POST \
+  "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsAddController" \
+  --header "X-API-Key: $ZONELY_API_KEY" \
+  --form "name=Gói khởi đầu" \
+  --form "categoryIDs=1" \
+  --form "details=Mô tả gói" \
+  --form "price=149" \
+  --form "image=@product.png"
+```
+
+`example.com` Thay vào đó hãy gõ địa chỉ nơi Mạng của bạn. `ZONELY_API_KEY`Hạt API Chuyển đổi từ bảng quản lý. Khu sản xuất [Tạo sản phẩm](/vi/developers/operations/create-products) nơi.
+
+## GET · Liệt kê sản phẩm
+
+```bash
+curl "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsListController&start=0&length=10" \
+  --header "X-API-Key: $ZONELY_API_KEY"
+```
+
+## Gửi yêu cầu
+
+Của bạn API Phím trên bảng điều khiển là hợp lệ trong địa chỉ giao dịch đã có. Yêu cầu đầu đề `X-API-Key` Thêm; tại địa chỉ `main` và `container` Lấy các giá trị từ tham khảo, gửi thi thể vào JSON hoặc định dạng hình mà nó hiển thị.
+
+[Chuyển đổi ADI](/vi/developers/api-switch)* [Mọi giao dịch](/vi/developers/api-operations)* [Yêu cầu mẫu](/vi/developers/request-samples)

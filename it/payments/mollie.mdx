@@ -1,0 +1,54 @@
+---
+title: "Mollie"
+description: "Preparare il collegamento di pagamento con chiave API standard per il profilo del sito."
+icon: "/images/doc-icons/odemeler--mollie.png"
+---
+
+<img src="/images/doc-icons/odemeler--mollie.png" alt="Mollie logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Preparare il collegamento di pagamento con chiave standard API per il profilo del sito.
+
+## Preparare i dettagli del conto
+
+In Mollie **Sviluppatori → API Keys** aprire la parte. Per il profilo del sito **Chiave standard API** Creare o ottenere la chiave esistente. Fare test e selezione Live secondo lo stesso profilo.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-mollie-0-it.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbW9sbGllLTAtaXQucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbW9sbGllLTAtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQ2hpYXZlIHN0YW5kYXJkIEFQSSIsImxvY2FsZSI6Iml0IiwibGF5b3V0Ijp7IndpZHRoIjoxMjY3LCJoZWlnaHQiOjMyMiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTIxOSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMjQ0NjcyNDU0NjE3MjA2LCJ5IjowLjU1OTAwNjIxMTE4MDEyNDIsIngyIjowLjQ2NDA4ODM5Nzc5MDA1NTIzLCJ5MiI6MC45MDM3MjY3MDgwNzQ1MzQxLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjQ3MTk4MTA1NzYxNjQxNjczLCJ5IjowLjU1OTAwNjIxMTE4MDEyNDIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1tb2xsaWUtMC5wbmciLCJpdCI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1tb2xsaWUtMC1pdC5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-mollie-0-it.png" alt="Standard API Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Chiave standard API">Seleziona la chiave standard API nella sezione tipo di token.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-mollie-2-it.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbW9sbGllLTItaXQucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbW9sbGllLTItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQVBJIEtleSwgTGl2ZSBlIFByb2ZpbG8iLCJsb2NhbGUiOiJpdCIsImxheW91dCI6eyJ3aWR0aCI6MTI2MSwiaGVpZ2h0Ijo3MjIsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyMTMsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ1OTk1MjQxODcxNTMwNTM0LCJ5IjowLjEyMDQ5ODYxNDk1ODQ0ODc1LCJ4MiI6MC45NTQwMDQ3NTgxMjg0Njk1LCJ5MiI6MC4xOTk0NDU5ODMzNzk1MDE0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2MTkzNDk3MjI0NDI1MDYsInkiOjAuMTIwNDk4NjE0OTU4NDQ4NzUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAyMjk5NzYyMDkzNTc2NTI2NywieSI6MC42OTI1MjA3NzU2MjMyNjg3LCJ4MiI6MC45NzcwMDIzNzkwNjQyMzQ3LCJ5MiI6MC44NTA0MTU1MTI0NjUzNzQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTg0OTMyNTkzMTgwMDE1OSwieSI6MC42OTI1MjA3NzU2MjMyNjg3LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbW9sbGllLTIucG5nIiwiaXQiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbW9sbGllLTItaXQucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-mollie-2-it.png" alt="API Key, Live and Profile" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Chiave API">Enter la chiave in Zonely API Key field.</Card>
+  <Card title="2. Live e profilo">Seleziona la modalità API e il profilo collegato che userai.</Card>
+</CardGroup>
+
+## Crea un record di pagamento
+
+**Conservare → Metodi di pagamento** apri la parte. **Aggiungi metodo di pagamento** prepara la nuova registrazione con; **Titolo** digita il nome per mostrare l'utente al campo. Dalla lista delle infrastrutture **Mollie** Selezionare e riempire le seguenti informazioni.
+
+| Zonely Area | Informazioni per l'inserimento |
+| --- | --- |
+| **API Key** | Test or Live Standard API key value of selected site profile. |
+
+## Notifica e impostazioni dell'ambiente
+
+Quando il pagamento viene creato in questo flusso **webhookUrl** e **redigi** vengono trasmessi come informazioni separate. Non è necessario produrre un segreto webhook nel pannello Mollie. Aggiornare il record Zonely quando si modifica il test o chiave Live.
+
+Puoi vedere le informazioni di Callback URL aprendo la registrazione con il riordine.
+
+## Il monitoraggio dei pagamenti
+
+Numero di transazione, importo e stato di pagamento **Negozio → Pagamenti** Seguire la sezione. La registrazione Zonely dovrebbe mostrare la stessa operazione con la registrazione del fornitore.
+
+[Documento di Mollie](https://docs.mollie.com/reference/create-payment) · [Registrazioni di pagamento e storia](/it/guides/payment-gateways) · [Modalità di pagamento](/it/payments/overview)

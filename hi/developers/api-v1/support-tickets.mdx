@@ -1,0 +1,34 @@
+---
+title: "सहायता अनुरोध"
+description: "GET /api/v1/support-tickets"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[API v1 संदर्भ](/hi/developers/api-v1)
+
+`GET /api/v1/support-tickets` · `GET /api/v1/support-tickets/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/support-tickets?limit=20&offset=0"
+```
+
+सूचियों की अगली अनुरोध में next_offset को offset के रूप में भेजें। null का मतलब आखिरी पृष्ठ है।
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/support-tickets/1"
+```
+
+## जवाब के फ़ील्ड
+
+| जवाब के फ़ील्ड | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `user_id` | `integer` / `null` |
+| `category_id` | `integer` / `null` |
+| `title` | `string` / `null` |
+| `status_id` | `integer` / `null` |
+| `created_at` | `string` / `null` |
+| `updated_at` | `string` / `null` |

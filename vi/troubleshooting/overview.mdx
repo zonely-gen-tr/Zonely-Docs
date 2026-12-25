@@ -1,0 +1,97 @@
+---
+title: "Giải pháp khó khăn và thường xuyên đặt câu hỏi"
+description: "Hướng dẫn chẩn đoán nhanh dựa trên các yêu cầu thực tế trên nền tảng không gian, các giải pháp dựa trên phân loại và các bước hỗ trợ."
+icon: "/images/doc-icons/ui-life-buoy.svg"
+---
+
+Nó là cần thiết để phát hiện thành phần đúng trước khi giải quyết một vấn đề bạn phải đối mặt trên Zonely. Mạng này chạy độc lập tên miền chuyển tiếp, bổ sung máy phục vụ trò chơi (ZonelyCore/webSender), cơ sở dữ liệu hoặc phương pháp thanh toán; không trực tiếp ảnh hưởng đến tên khác của sự ngắt kết nối trong một.
+
+<Accordion title="Bước kế tiếp bị tắt">
+
+Kiểm tra xem tên miền có trỏ đến đúng máy chủ và trang cài đặt có mở qua HTTPS mà không cần chuyển hướng hay không.
+
+[Kích hoạt tự động](/vi/getting-started/licenses) · [Cài đặt Zonely](/vi/getting-started/installation)
+
+</Accordion>
+
+---
+
+## Bảng chẩn đoán nhanh
+
+Tập trung vào lĩnh vực liên quan để phát hiện nguồn gốc vấn đề xảy ra trực tiếp trong hệ thống của bạn:
+
+<CardGroup cols={2}>
+  <Card title="Màn hình & nạp WAF" icon="/images/doc-icons/ui-shield-half.svg" href="/vi/troubleshooting/waf-and-loading-screen-preloader">
+    WAF Xem thử trình duyệt **không phải để đóng màn hình tải chặt chẽ** Vấn đề với luật lệ và việc đóng cửa.
+  </Card>
+  <Card title="WebSender/ RCON" icon="/images/doc-icons/ui-terminal.svg" href="/vi/troubleshooting/websender-rcon-and-command-delivery-problems">
+    Nếu lệnh không được truyền tới máy chủ trò chơi **TCP 8000** Điều khiển cổng và các quyền hạn tường lửa.
+  </Card>
+  <Card title="Mây và SSL" icon="/images/doc-icons/ui-earth.svg" href="/vi/troubleshooting/domain-and-dns">
+    Đối chiếu bản ghi DNS với địa chỉ mà nhà cung cấp dịch vụ lưu trữ cung cấp. Kiểm tra xem chứng chỉ HTTPS có áp dụng cho tên miền của bạn không.
+  </Card>
+  <Card title="Comment" icon="/images/doc-icons/ui-key-round.svg" href="/vi/troubleshooting/authme-limboauth-and-registration-problems">
+    Cho sự tuân thủ mật khẩu của người chơi đăng ký từ trang web **SHA256** HÌNH VÀ U Linh Giới MySQL kết nối.
+  </Card>
+  <Card title="Thư điện tử và Sổ tay" icon="/images/doc-icons/ui-mail.svg" href="/vi/troubleshooting/email-smtp-and-discord-bot-problems">
+    Nếu không nhận được email kích hoạt, hãy kiểm tra cấu hình SMTP và các bản ghi SPF, DKIM.
+  </Card>
+</CardGroup>
+
+---
+
+## Vấn đề về giải pháp qua các mục tiêu
+
+Bạn có thể liên lạc bên dưới với mục tiêu chi tiết, được biên dịch từ 800 yêu cầu hỗ trợ khách hàng và lịch sử vé:
+
+<CardGroup cols={2}>
+  <Card title="Comment" icon="/images/doc-icons/ui-shield-half.svg" href="/vi/troubleshooting/waf-and-loading-screen-preloader">
+    Riêng Zonely WAF Xác thực trình duyệt (chong kết), quy tắc đóng màn hình tải và số vấn đề xe đạp 403.
+  </Card>
+  <Card title="Tên miền, DNS và đám mây" icon="/images/doc-icons/ui-earth.svg" href="/vi/troubleshooting/domain-and-dns">
+    Nếu trang khác mở ra hoặc chuyển hướng lặp lại, hãy kiểm tra đích DNS, thư mục gốc và chuyển hướng HTTPS.
+  </Card>
+  <Card title="Name" icon="/images/doc-icons/ui-server.svg" href="/vi/troubleshooting/server-connection-login-address-and-player-status-problems">
+    Máy chủ trò chơi `play/oyna` Đóng dấu địa chỉ, SRV Ghi âm cho cổng riêng, số cầu thủ trực tiếp (cầu vấn) và điểm IP kế tiếp.
+  </Card>
+  <Card title="AthMe, U Linh Giới và đăng ký" icon="/images/doc-icons/ui-key-round.svg" href="/vi/troubleshooting/authme-limboauth-and-registration-problems">
+    Lỗi mật khẩu 'Đã thỏa mãn' trong mục nhập trò chơi, `SHA256` giải mã khớp và từ xa MySQL ( Cổng 3306) Quyền hạn.
+  </Card>
+  <Card title="Giao hàng và lệnh cho WebSender" icon="/images/doc-icons/ui-terminal.svg" href="/vi/troubleshooting/websender-rcon-and-command-delivery-problems">
+    Kết nối đã quá giờ, cổng 8000 truy cập và ngăn lệnh bị mất khi người chơi online.
+  </Card>
+  <Card title="Giấy phép và vùng" icon="/images/doc-icons/ui-puzzle.svg" href="/vi/troubleshooting/zonelycore-plugin-and-license-problems">
+    Yêu cầu máy chủ kiểu Spiot/Pper, GUI móc thực đơn và địa chỉ IP bên ngoài xác nhận bằng lái.
+  </Card>
+  <Card title="Phương pháp thanh toán và móc nối" icon="/images/doc-icons/ui-credit-card.svg" href="/vi/troubleshooting/payment-methods-and-webhook-notification-problems">
+    Kiểm tra thông báo thanh toán.
+  </Card>
+  <Card title="Thiết kế, Sắc thái và Biểu tượng" icon="/images/doc-icons/ui-palette.svg" href="/vi/troubleshooting/design-theme-and-logo-problems">
+    Không thay đổi logo đã tải lên, giới hạn 90-100 KB kích thước và `Ctrl + F5` Các bước làm sạch các khe hở trong trình duyệt.
+  </Card>
+  <Card title="Bộ chơi nhạc nền và di động" icon="/images/doc-icons/ui-smartphone.svg" href="/vi/troubleshooting/bedrock-floodgate-and-mobile-player-problems">
+    Quy tắc đăng ký tên người dùng (để ghi tên người chơi hươu/Floodegate)`^\.?[a-zA-Z0-9_]{3,16}$`).
+  </Card>
+  <Card title="Email, SBP và Discord" icon="/images/doc-icons/ui-mail.svg" href="/vi/troubleshooting/email-smtp-and-discord-bot-problems">
+    Cổng 587 (TLS)/465 (SSLtách ra. SPF thu và Discord Hệ thống định vị cổng vào.
+  </Card>
+</CardGroup>
+
+---
+
+## Thông tin cần cung cấp hỗ trợ khi bạn muốn
+
+Nếu vấn đề của bạn vẫn còn tiếp tục, vui lòng liên lạc với đội kỹ thuật của chúng tôi để giải quyết vấn đề của bạn chỉ với một phản ứng, xin vui lòng hoàn thành những thông tin sau đây trong yêu cầu hỗ trợ của bạn:
+
+```text title="Hỗ trợ Mẫu yêu cầu"
+1. Tên miền: play.example.com hoặc example.com
+2. Sự cố và lỗi chính xác: thông báo trên màn hình hoặc trong bảng điều khiển
+3. Ảnh chụp / nhật ký bảng điều khiển: ảnh hoặc liên kết nhật ký
+4. Phần mềm máy chủ và phiên bản: Paper 1.20.4, Purpur 1.21, v.v.
+5. Thay đổi gần nhất: DNS, cập nhật plugin, v.v.
+6. Trang hoặc URL gặp lỗi: /process/... hoặc /login
+```
+
+<Note>
+  Không chia sẻ mật khẩu, mật khẩu hoặc cơ sở dữ liệu API Phím ẩn (Scret Key) trong yêu cầu hỗ trợ của bạn. Nhóm kỹ thuật của chúng tôi sẽ không bao giờ yêu cầu bạn mật khẩu.
+</Note>

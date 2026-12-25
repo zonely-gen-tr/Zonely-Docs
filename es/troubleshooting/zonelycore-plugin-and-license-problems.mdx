@@ -1,0 +1,33 @@
+---
+title: "ZonelyCore: instalación y problemas de conexión"
+description: "ZonelyCore conecta las cuentas, la tienda y otros módulos activos del servidor de Minecraft con el panel web de Zonely."
+icon: "/images/doc-icons/ui-puzzle.svg"
+---
+
+ZonelyCore conecta las cuentas, la tienda y otros módulos activos del servidor de Minecraft con el panel web de Zonely.
+
+---
+
+## Problemas y soluciones más frecuentes
+
+<AccordionGroup>
+  <Accordion title="ZonelyCore BungeeCord o Velocity proxy servidor no funcionan">
+
+Instala el JAR de ZonelyCore en la carpeta `plugins/` del servidor de juego Spigot/Paper, no en el proxy BungeeCord o Velocity. Reinicia el servidor de juego y revisa el registro de inicio.
+
+  </Accordion>
+
+  <Accordion title="ZonelyCore no puede conectarse a la base de datos del panel">
+
+Revisa los datos de `database.mysql` en `plugins/ZonelyCore/config.yml` y comprueba el acceso a la base de datos. Si usas la tienda, `web-token` debe coincidir con el token creado en el panel para ese servidor de juego. La instalación general no requiere `web-token`.
+
+  </Accordion>
+
+  <Accordion title="Los menús del juego no se abren">
+
+Usa `/store` para la tienda, `/webprofile` para el perfil y `/zc` para la ayuda de administración. Instala ProtocolLib y PlaceholderAPI y activa el módulo necesario en `config.yml`. Reinicia el servidor y revisa los errores de carga en la consola.
+
+  </Accordion>
+</AccordionGroup>
+
+[ZonelyCore · SpigotMC](https://www.spigotmc.org/resources/core-zonely-eklentisi-web-paneli-ma%C4%9Faza-hesap-g%C3%BCvenli%C4%9Fi-ve-turnuva-sistemleri.129652/)

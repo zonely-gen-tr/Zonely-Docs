@@ -1,0 +1,29 @@
+---
+title: "अनुरोध नमूने"
+description: "अपने API कुंजी के साथ मौजूदा ट्रेडिंग पते पर अनुरोध भेजें।"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+## GET · सूची
+
+```bash
+curl "https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Products&container=CategoriesListController&start=0&length=20" \
+  --header "X-API-Key: $ZONELY_API_KEY"
+```
+
+## इस वेबसाइट को प्राप्त करें
+
+अपने सर्वर पर चल रहे ऐप से:
+
+```javascript
+const response = await fetch(
+  "https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Products&container=ProductsListController&start=0&length=10",
+  { headers: { "X-API-Key": process.env.ZONELY_API_KEY } }
+);
+const result = await response.json();
+console.log(result);
+```
+
+## फ़ाइल पोस्ट
+
+इस तरह के उत्पाद दृश्य के रूप में फार्म शरीर में फ़ाइलों को भेजें। [उदाहरण के लिए उत्पाद निर्माण](/hi/developers/overview) फ़ील्ड और फ़ाइल प्रस्तुतीकरण एक साथ दिखाया गया है। JSON स्वीकार किए गए आपरेशन `Content-Type: application/json` उपयोग में।

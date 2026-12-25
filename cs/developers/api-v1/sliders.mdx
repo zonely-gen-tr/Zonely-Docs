@@ -1,0 +1,35 @@
+---
+title: "Slidery"
+description: "GET /api/v1/sliders"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[Referenční příručka API v1](/cs/developers/api-v1)
+
+`GET /api/v1/sliders` · `GET /api/v1/sliders/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/sliders?limit=20&offset=0"
+```
+
+U seznamů předejte next_offset jako offset dalšího požadavku. Hodnota null označuje poslední stránku.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/sliders/1"
+```
+
+Před zobrazením v jiné aplikaci očistěte pole HTML.
+
+## Pole odpovědi
+
+| Pole odpovědi | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `name` | `string` / `null` |
+| `content_html` | `string` / `null` |
+| `image_id` | `string` / `null` |
+| `image_type` | `string` / `null` |
+| `created_at` | `string` / `null` |

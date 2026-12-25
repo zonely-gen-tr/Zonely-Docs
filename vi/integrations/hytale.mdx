@@ -1,0 +1,62 @@
+---
+title: "ZonelyCoreHytale"
+description: "Chuẩn bị cửa hàng tài khoản Hytale và liên lạc lệnh Socket."
+icon: "/images/doc-icons/baglantilar--hytale.svg"
+---
+
+ZonelyCoreHytale sử dụng tài khoản trang web và giao dịch tín dụng trên máy phục vụ Hytale. Sự kết nối an toàn được chuẩn bị để chỉ thị cửa hàng.
+
+## Cài đặt JAR Tập tin
+
+[Từ mô tả cài đặt chính thức](https://github.com/zonely-gen-tr/ZonelyCoreHytale) Lấy phân phối. Đặt máy phục vụ vào thư mục chỉnh sửa và tạo bổ sung **config.yml** Mở tập tin đó. Dự án Java 21 mục tiêu; đáp ứng yêu cầu Java của máy phục vụ.
+
+## [Chuyến bay] [Cam]
+
+Zonely bảng điều khiển **Thiết lập co sở dữ liệu  GPS** Mở phần. Hãy lấy địa chỉ, cổng, tên và truy cập cơ sở dữ liệu của riêng bạn. Hãy sửa đổi vùng gốc trong tập tin đã tạo:
+
+<div className="zn-developer-code">
+
+```yaml title="Config.yml · co sở dữ liệu"
+host: 'db.example.com'
+port: '3306'
+name: 'zonely'
+username: 'zonely_game'
+password: 'DATABASE_PASSWORD'
+```
+
+</div>
+
+**host**, **Cổng**, **name**, **username** và **password** Kết nối đến cùng cơ sở dữ liệu nơi Mạng. Bảo vệ các tùy chọn khác của tập tin.
+
+## Mở ra lệnh
+
+<div className="zn-developer-code">
+
+```yaml title="cấu hình kết nối lệnh.yml.·"
+socket_enabled: true
+socket_port: 5555
+socket_token: 'YOUR_LONG_UNIQUE_TOKEN'
+```
+
+</div>
+
+**socket_port** TCP Cổng được cấp cho máy chủ, **socket_token** Dùng chìa khóa để chia sẻ với bảng điều khiển. Chuẩn bị bản ghi ZonelyCore trên bảng điều khiển với cùng cổng và vật thể.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-old-hytale-0-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1vbGQtaHl0YWxlLTAtdmkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1vbGQtaHl0YWxlLTAtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiSHl0YWxlICBUcmFsZSBzb2NrZXRfcG9ydEh5dGFsZSAgR3VyYSBzb2NrZXRfdG9rZW4iLCJsb2NhbGUiOiJ2aSIsImxheW91dCI6eyJ3aWR0aCI6NzYzLCJoZWlnaHQiOjE2NywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzE1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjI1OTUwMTk2NTkyMzk4NDMsInkiOjAuMTQ5NzAwNTk4ODAyMzk1MiwieDIiOjAuOTY3MjM0NjAwMjYyMTIzMiwieTIiOjAuMzk1MjA5NTgwODM4MzIzMzYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc3NzE5NTI4MTc4MjQzOCwieSI6MC4xNDk3MDA1OTg4MDIzOTUyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNTk1MDE5NjU5MjM5ODQzLCJ5IjowLjQ2NzA2NTg2ODI2MzQ3MzA3LCJ4MiI6MC43MzM1NzYzNDMzODEzODkyLCJ5MiI6MC43MTg1NjI4NzQyNTE0OTcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzQ2NjgyNTAzMjc2NTQsInkiOjAuNDY3MDY1ODY4MjYzNDczMDcsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLW9sZC1oeXRhbGUtMC5wbmciLCJ2aSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLW9sZC1oeXRhbGUtMC12aS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-old-hytale-0-vi.png" alt="Hytale → socket_port, Hytale → socket_token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.">Nhập socket_port giá trị trên Hytale config.yml Hồ sơ.</Card>
+  <Card title="2. Hytale  stken">Khớp giá trị hiệu quả với socket_token trên tập tin và socket_enabled: đúng bộ.</Card>
+</CardGroup>
+
+Khớp máy chủ giao hàng với giấy đăng ký này. SQL Truy cập vào tài khoản, bạn cần quyền truy cập Socket để giao hàng.
+
+## Tình trạng máy chủ cần điều tra
+
+Thông tin về máy phát và trạng thái [Hytale WebServer và Tra hỏi](/vi/integrations/hytale-webserver-query) đã dùng. Cấu hình cổng gửi lệnh riêng bằng địa chỉ Truy vấn.
+
+[Nguồn vùng](https://github.com/zonely-gen-tr/ZonelyCoreHytale)* [Máy phục vụ](/vi/guides/servers)* [Kết nối và công cụ](/vi/integrations/overview)

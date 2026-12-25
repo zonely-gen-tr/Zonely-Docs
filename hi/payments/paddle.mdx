@@ -1,0 +1,288 @@
+---
+title: "Paddle"
+description: "अपने पैडल बिलिंग खाते से कनेक्ट करें; उत्पाद, भुगतान विंडो और वेबहुक सेटिंग्स तैयार करें।"
+icon: "/images/doc-icons/odemeler--paddle.png"
+---
+
+<img src="/images/payments/merchant-providers-20261028/paddle.png" alt="Paddle logo" width="56" height="56" style={{background: "#fff", borderRadius: "12px", padding: "6px"}} />
+
+[भुगतान प्रदाता](/hi/payments/overview)
+
+प्रदाता के पैनल में भुगतान की तारीखें और शुल्क देखें। बिल और कर संबंधी अपनी ज़िम्मेदारियाँ अलग से जाँचें।
+
+<Note>
+`transaction_checkout_not_enabled` त्रुटि इंगित करती है कि आपके Paddle खाते में चेकआउट सुविधा अभी तक नहीं खोली गई है। Paddle पैनल से खाता सत्यापन स्थिति की जांच करें और लाइव ऑनबोर्डिंग चरणों को पूरा करें।
+</Note>
+
+[Paddle](https://www.paddle.com/help/start/account-verification/what-is-account-verification): सेवा की उपलब्धता और भुगतान समर्थित देशों तथा प्रदाता द्वारा खाते की मंज़ूरी पर निर्भर करते हैं। शुरू करने से पहले सत्यापन की आवश्यकताएँ और अपने खाते की शर्तें जाँचें।
+
+## पंजीकरण क्षेत्र
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **API Key** | Your live account `pdl_live_apikey_` Starting with the server API key. |
+| **Product ID** | Of the product `pro_` Starting ID. Price ID is not used. |
+| **Webhook Secret** | Paddle notification link `pdl_ntfset_` Secret key value starting with. |
+| **Client-side Token** | Your live account `live_` with the starting browser switch. |
+| **Environment** | For actual collection **live** Select. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-paddle-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBhZGRsZS1oaS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGFkZGxlLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkFQSSDgpJXgpYHgpILgpJzgpYAsIOCkieCkpOCljeCkquCkvuCkpiBJRCwgV2ViaG9vayDgpJfgpYHgpKrgpY3gpKQsIOCkleCljeCksuCkvuCkh+CkguCkny3gpLjgpL7gpIfgpKEg4KSf4KWL4KSV4KSoLCDgpKrgpLDgpY3gpK/gpL7gpLXgpLDgpKMiLCJsb2NhbGUiOiJoaSIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjMxNiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjA5MTc3MjE1MTg5ODczNDE4LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC4yMjQ2ODM1NDQzMDM3OTc0NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjA5MTc3MjE1MTg5ODczNDE4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4yNjI2NTgyMjc4NDgxMDEzLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC4zOTU1Njk2MjAyNTMxNjQ1NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjI2MjY1ODIyNzg0ODEwMTMsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjQzMzU0NDMwMzc5NzQ2ODMzLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC41NjY0NTU2OTYyMDI1MzE3LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNDMzNTQ0MzAzNzk3NDY4MzMsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjYwNDQzMDM3OTc0NjgzNTQsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjczNzM0MTc3MjE1MTg5ODgsImNvbG9yIjoiI2ZiYmYyNCIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC42MDQ0MzAzNzk3NDY4MzU0LCJ0ZXh0IjoiNCIsImNvbG9yIjoiI2ZiYmYyNCIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC43NzUzMTY0NTU2OTYyMDI2LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC45MDgyMjc4NDgxMDEyNjU4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNzc1MzE2NDU1Njk2MjAyNiwidGV4dCI6IjUiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1wYWRkbGUucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBhZGRsZS1oaS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-paddle-hi.png" alt="API Key, Product ID, Webhook Secret, Client-side Token, Environment" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. एपीआई कुंजी">Enter pdl live apikey  key from your live account.</Card>
+  <Card title="2. उत्पाद ID">Enter ID, जो उत्पाद की pro  से शुरू होती है।</Card>
+  <Card title="3. Webhook रहस्य">Enter pdl ntfset  paddle अधिसूचना लिंक का गुप्त कुंजी मान।</Card>
+  <Card title="4. क्लाइंट साइड टोकन">Enter क्लाइंट-साइड टोकन, अपने लाइव अकाउंट के लाइव  से शुरू होता है।</Card>
+  <Card title="5. पर्यावरण">वास्तविक संग्रह के लिए लाइव का चयन करें।</Card>
+</CardGroup>
+
+<Note>
+उत्पाद, सूचना पते और API स्विच ऑफ लाइव (live) और परीक्षण वातावरण पैडल पर पूरी तरह से एक दूसरे से स्वतंत्र हैं। चूंकि सभी कदम वास्तविक संग्रह बनाने के लिए लाइव Paddle प्रबंधन पैनल में पूरा हो गए हैं और Zonely पैनल **जीना** में हैं, यह सुनिश्चित करते हैं कि पर्यावरण का चयन किया गया है।
+</Note>
+
+## 1. डिफ़ॉल्ट भुगतान लिंक परिभाषित करें (डिफ़ॉल्ट भुगतान लिंक)
+
+अपनी साइट के साथ Paddle भुगतान विंडो से मिलान करने के लिए डिफ़ॉल्ट डोमेन नाम की पहचान करें:
+
+1. पैडल **चेकआउट** के बाएं मेनू से शीर्षलेखक **चेकआउट विन्यास** को पृष्ठ पर खुला।
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-01a-checkout-config-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDFhLWNoZWNrb3V0LWNvbmZpZy1oaS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wMS1jaGVja291dC1saW5rLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuCkmuClh+CkleCkhuCkieCknyDihpIg4KSa4KWH4KSV4KSG4KSJ4KSfIOCkleClieCkqOCljeCkq+CkvOCkv+Ckl+CksOClh+CktuCkqCDgpK7gpYfgpKjgpYIiLCJsb2NhbGUiOiJoaSIsImxheW91dCI6eyJ3aWR0aCI6MzA4LCJoZWlnaHQiOjIxMywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjYwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjEyLCJ4MiI6MC45NiwieTIiOjAuODgsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuMTIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTAxYS1jaGVja291dC1jb25maWcucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDFhLWNoZWNrb3V0LWNvbmZpZy1oaS5wbmcifX0= */}
+<img src="/images/panel/paddle-20261028/paddle-01a-checkout-config-hi.png" alt="Checkout → Checkout configuration Menu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. चेकआउट विन्यास">Open चेकआउट कॉन्फ़िगरेशन पृष्ठ बाएं मेनू से.</Card>
+</CardGroup>
+
+2. **सेटिंग्स** टैब पर स्थित है **डिफ़ॉल्ट भुगतान लिंक** अपनी साइट के नोटिस पते में प्रवेश करें **सेव** साथ सहेजें:
+   ```txt
+   https://siteniz.com/process/paddle
+   ```
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-01b-default-payment-link-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDFiLWRlZmF1bHQtcGF5bWVudC1saW5rLWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTAxLWNoZWNrb3V0LWxpbmstc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi4KSh4KS/4KSr4KS84KWJ4KSy4KWN4KSfIOCkreClgeCkl+CkpOCkvuCkqCDgpLLgpL/gpILgpJUgKGh0dHBzOi8vc2l0ZW5pei5jb20vcHJvY2Vzcy9wYWRkbGUpIOCklOCksCDgpLjgpLngpYfgpJzgpYfgpIIg4KSs4KSf4KSoIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjQ4MywiaGVpZ2h0IjoxNDMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjQzNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMiwieSI6MC4xOCwieDIiOjAuOTgsInkyIjowLjgyLCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4LCJ5IjowLjE4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wMWItZGVmYXVsdC1wYXltZW50LWxpbmsucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDFiLWRlZmF1bHQtcGF5bWVudC1saW5rLWhpLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-01b-default-payment-link-hi.png" alt="Default payment link (https://siteniz.com/process/paddle) and Save Button" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. डिफ़ॉल्ट भुगतान लिंक">`https://siteniz.com/process/paddle` पते को सहेजें।</Card>
+</CardGroup>
+
+## 2. लाइव एपीआई कुंजी और क्लाइंट साइड टोकन प्राप्त करना
+
+अपनी साइट के Paddle API के साथ संवाद करने के लिए अपनी कुंजी और टोकन मान तैयार करें और भुगतान विंडो खोलें:
+
+1. पैडल **सेटिंग्स** के बाएं मेनू के नीचे खुला और खुला हिस्सा **DEVELOPER TOOLS** से **छाप** टैब पर क्लिक करें।
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-02-authentication-menu-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDItYXV0aGVudGljYXRpb24tbWVudS1oaS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wMi1hdXRoZW50aWNhdGlvbi1tZW51LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkRFVkVMT1BFUiBUT09MUyDihpIg4KSq4KWN4KSw4KSu4KS+4KSj4KWA4KSV4KSw4KSjIOCkruClh+CkqOClgiIsImxvY2FsZSI6ImhpIiwibGF5b3V0Ijp7IndpZHRoIjozMTAsImhlaWdodCI6MTUzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyNjIsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuNDgsIngyIjowLjk2LCJ5MiI6MC44OCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC40OCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDItYXV0aGVudGljYXRpb24tbWVudS5wbmciLCJoaSI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wMi1hdXRoZW50aWNhdGlvbi1tZW51LWhpLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-02-authentication-menu-hi.png" alt="DEVELOPER TOOLS → Authentication Menu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. प्रमाणीकरण">Switch to डेवलपर टूल्स → प्रमाणीकरण पृष्ठ under Settings.</Card>
+</CardGroup>
+
+2. पंक्तियाँ प्रति पृष्ठ **नई API कुंजी** बटन पर क्लिक करें।
+3. पॉप-अप फॉर्म (जैसे `Zonely`) में अपनी कुंजी दें।
+4. **पर समाप्त हो रहा है** क्षेत्र में प्रमुख सक्रिय रखने के लिए **कभी भी खर्च नहीं करना** विकल्प का चयन करें।
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-03-new-api-key-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDMtbmV3LWFwaS1rZXktaGkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDMtbmV3LWFwaS1rZXktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi4KSo4KS+4KSuIChab25lbHkpLCDgpI/gpJXgpY3gpLjgpKrgpL7gpK/gpLDgpY3gpLgg4KSR4KSoICjgpJXgpK3gpYAg4KSP4KSV4KWN4KS44KSq4KS+4KSv4KSwKSIsImxvY2FsZSI6ImhpIiwibGF5b3V0Ijp7IndpZHRoIjo2NDMsImhlaWdodCI6MzkzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1OTUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuMDgsIngyIjowLjk2LCJ5MiI6MC4zMiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC4wOCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNCwieSI6MC43NCwieDIiOjAuOTYsInkyIjowLjk1LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjc0LCJ0ZXh0IjoiMiIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wMy1uZXctYXBpLWtleS5wbmciLCJoaSI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wMy1uZXctYXBpLWtleS1oaS5wbmcifX0= */}
+<img src="/images/panel/paddle-20261028/paddle-03-new-api-key-hi.png" alt="Name (Zonely), Expires at (Never Expires)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. कुंजी नाम">Give your key name ZonelyXQ00001QXZ</Card>
+  <Card title="2. कभी व्यय नहीं">चुन कभी भी आपके समय-समय पर वैधता के लिए समाप्त नहीं होता है।</Card>
+</CardGroup>
+
+5. **टैग** अनुभाग में **सब** समूह का पता लगाएं। भुगतान शुरू करने और सत्यापित करने के लिए अपनी साइट बनाने के लिए आदेश **Read More** और **AaUppercase** दोनों अनुमतियों की जाँच करें और स्विच को बचाओ।
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-04-permissions-all-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDQtcGVybWlzc2lvbnMtYWxsLWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA0LXBlcm1pc3Npb25zLWFsbC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLgpIXgpKjgpYHgpK7gpKTgpL/gpK/gpL7gpIIgKOCkuOCkreClgCksIOCksuClh+CkluCklSAoUmVhZCBhbmQgd3JpdGUpIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjYyOCwiaGVpZ2h0IjoxNDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjU4MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMiwieSI6MC4zNSwieDIiOjAuMjgsInkyIjowLjg1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI4LCJ5IjowLjM1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6InJlY3QiLCJ4IjowLjY0LCJ5IjowLjM1LCJ4MiI6MC45OCwieTIiOjAuODUsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTgsInkiOjAuMzUsInRleHQiOiIyIiwiY29sb3IiOiIjMTBiOTgxIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA0LXBlcm1pc3Npb25zLWFsbC5wbmciLCJoaSI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wNC1wZXJtaXNzaW9ucy1hbGwtaGkucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-04-permissions-all-hi.png" alt="Permissions (All), Authors (Read and write)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. प्राधिकरण समूह: सभी">सभी प्राधिकरण लाइन का चयन करें।</Card>
+  <Card title="2. पढ़ें और लिखें">दो अक्षरों को चिह्नित करके पढ़ना और सहेजना।</Card>
+</CardGroup>
+
+6. लाइव API विंडो से कुंजी प्रदर्शित करने के लिए (`pdl_live_apikey_...`) कॉपी करें और इसे अपने Zonely प्रबंधन पैनल **API कुंजी** में कॉपी करें इसे क्षेत्र में पेस्ट करें।
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-05-copy-api-key-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDUtY29weS1hcGkta2V5LWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA1LWNvcHktYXBpLWtleS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLgpKrgpY3gpLDgpKTgpL/gpLLgpL/gpKrgpL8g4KSy4KS+4KSH4KS1IEFQSSDgpJXgpYHgpILgpJzgpYAgKHBkbCBsaXZlIGFwaWtleSAuLi4pIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjEwNDIsImhlaWdodCI6MTc4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo5OTQsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDEsInkiOjAuMjUsIngyIjowLjk5LCJ5MiI6MC44NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45OSwieSI6MC4yNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDUtY29weS1hcGkta2V5LnBuZyIsImhpIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA1LWNvcHktYXBpLWtleS1oaS5wbmcifX0= */}
+<img src="/images/panel/paddle-20261028/paddle-05-copy-api-key-hi.png" alt="Copy Live API Key (pdl_live_apikey_...)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. एपीआई कुंजी कॉपी">`pdl_live_apikey_` इसके साथ शुरू होने वाली कुंजी की प्रतिलिपि द्वारा पैनल को चिपका दें।</Card>
+</CardGroup>
+
+7. शीर्ष टैब से **छाप** पृष्ठ **ग्राहक-साइड टोकन** टैब पर क्लिक करें।
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-06-client-side-token-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDYtY2xpZW50LXNpZGUtdG9rZW4taGkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDYtY2xpZW50LXNpZGUtdG9rZW4tc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi4KSX4KWN4KSw4KS+4KS54KSVLeCkuOCkvuCkh+CkoSDgpJ/gpYvgpJXgpKgg4KSf4KWI4KSsIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjM2OCwiaGVpZ2h0IjoxMjgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjMyMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4zOCwieSI6MC4zOCwieDIiOjAuODIsInkyIjowLjgyLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjgyLCJ5IjowLjM4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wNi1jbGllbnQtc2lkZS10b2tlbi5wbmciLCJoaSI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wNi1jbGllbnQtc2lkZS10b2tlbi1oaS5wbmcifX0= */}
+<img src="/images/panel/paddle-20261028/paddle-06-client-side-token-hi.png" alt="Client-side tokens Tab" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. क्लाइंट साइड टोकन">From ऊपरी टैब से क्लाइंट-साइड टोकन क्षेत्र तक।</Card>
+</CardGroup>
+
+8. सूची में सक्रिय टोकन के दाईं ओर तीन बिंदु (`...`) खुला और खुला मेनू **Token कॉपी** बटन पर क्लिक करें। कॉपी `live_` अपने प्रबंधन पैनल **ग्राहक-साइड टोकन** में Zonely के साथ ब्राउज़र कुंजी शुरू करना इसे क्षेत्र में पेस्ट करें।
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-06b-copy-token-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDZiLWNvcHktdG9rZW4taGkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDYtY2xpZW50LXNpZGUtdG9rZW4tc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi4KSV4KWJ4KSq4KWAIOCkn+Cli+CkleCkqCDgpJHgpKrgpY3gpLbgpKgg4KSV4KWHIOCkuOCkvuCkpSDgpLLgpL7gpIfgpLUg4KSf4KWL4KSV4KSoIOCkleClieCkquClgCDgpJXgpLDgpYfgpIIiLCJsb2NhbGUiOiJoaSIsImxheW91dCI6eyJ3aWR0aCI6Mjk4LCJoZWlnaHQiOjE5OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjIsInkiOjAuMjcsIngyIjowLjgsInkyIjowLjksImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOCwieSI6MC4yNywidGV4dCI6IjEiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDZiLWNvcHktdG9rZW4ucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDZiLWNvcHktdG9rZW4taGkucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-06b-copy-token-hi.png" alt="Copy Live Token with Copy token Option" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. कॉपी टोकन">Copy तीन बिंदु मेनू से कॉपी टोकन विकल्प के साथ लाइव टोकन।</Card>
+</CardGroup>
+
+## 3. उत्पाद निर्माण और उत्पाद ID मूल्य अधिग्रहण
+
+Paddle अवसंरचना में भुगतान शुरू करने के लिए एक उत्पाद तैयार किया जाना चाहिए और इस उत्पाद की आईडी (**उत्पाद ID**) को लिया जाना चाहिए:
+
+1. बाएं मेनू **कैटलॉग** हेडर **घर** के तहत टैब पर क्लिक करें।
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-07-catalog-products-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDctY2F0YWxvZy1wcm9kdWN0cy1oaS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wNy1jYXRhbG9nLXByb2R1Y3RzLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuCkleCliOCkn+CksuClieCklyDgpK7gpYfgpKjgpYIg4KSU4KSwIOCkieCkpOCljeCkquCkvuCkpiDgpJ/gpYjgpKwiLCJsb2NhbGUiOiJoaSIsImxheW91dCI6eyJ3aWR0aCI6MzAxLCJoZWlnaHQiOjIzNCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjUzLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjE2LCJ5IjowLjQyLCJ4MiI6MC42OSwieTIiOjAuNTQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNjksInkiOjAuNDIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA3LWNhdGFsb2ctcHJvZHVjdHMucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDctY2F0YWxvZy1wcm9kdWN0cy1oaS5wbmcifX0= */}
+<img src="/images/panel/paddle-20261028/paddle-07-catalog-products-hi.png" alt="Catalog Menu and Products Tab" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. उत्पाद मेनू">Go to Catalog → उत्पाद पृष्ठ बायीं मेनू से.</Card>
+</CardGroup>
+
+2. ऊपरी कोने में राइट **+ नया उत्पाद** बटन पर क्लिक करें।
+3. पॉप-अप फॉर्म में उत्पाद की जानकारी भरें:
+   - **उत्पाद का नाम:** उत्पाद का नाम दर्ज करें (जैसे `Kredi`)।
+   - **कर श्रेणी:** डिजिटल उत्पाद `Standard digital goods` चयन श्रेणी के लिए।
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-08-new-product-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDgtbmV3LXByb2R1Y3QtaGkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDgtbmV3LXByb2R1Y3Qtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi4KSJ4KSk4KWN4KSq4KS+4KSmIOCkleCkviDgpKjgpL7gpK4gKOCkleCljeCksOClh+CkoeClgCksIOCkleCksCDgpLbgpY3gpLDgpYfgpKPgpYAgKOCkruCkvuCkqOCklSDgpKHgpL/gpJzgpL/gpJ/gpLIg4KS44KS+4KSu4KS+4KSoKSIsImxvY2FsZSI6ImhpIiwibGF5b3V0Ijp7IndpZHRoIjo2NTgsImhlaWdodCI6MzY4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MTAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDIsInkiOjAuMDksIngyIjowLjk4LCJ5MiI6MC4zNSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45OCwieSI6MC4wOSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMiwieSI6MC42OSwieDIiOjAuOTgsInkyIjowLjk1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4LCJ5IjowLjY5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wOC1uZXctcHJvZHVjdC5wbmciLCJoaSI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wOC1uZXctcHJvZHVjdC1oaS5wbmcifX0= */}
+<img src="/images/panel/paddle-20261028/paddle-08-new-product-hi.png" alt="Product name (Kredi), Tax category (Standard digital goods)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. उत्पाद का नाम">उत्पाद का नाम `Kredi` इसे  के रूप में दर्ज करें</Card>
+  <Card title="2. कर श्रेणी">`Standard digital goods` श्रेणी का चयन करें।</Card>
+</CardGroup>
+
+4. **सेव** बटन दबाकर उत्पाद को बचाओ।
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-08b-save-product-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDhiLXNhdmUtcHJvZHVjdC1oaS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wOC1uZXctcHJvZHVjdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLgpIXgpKrgpKjgpYcg4KSJ4KSk4KWN4KSq4KS+4KSmIOCkleCliyDgpKzgpJrgpL7gpKjgpYcg4KSV4KWHIOCksuCkv+CkjyDgpKzgpJ/gpKgg4KS44KS54KWH4KSc4KWH4KSCIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjIzMywiaGVpZ2h0IjoxNTgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjE4NSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4zMiwieSI6MC4yNywieDIiOjAuOTIsInkyIjowLjkxLCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkyLCJ5IjowLjI3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wOGItc2F2ZS1wcm9kdWN0LnBuZyIsImhpIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA4Yi1zYXZlLXByb2R1Y3QtaGkucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-08b-save-product-hi.png" alt="Save Button to Save Your Product" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. सेव">Click उत्पाद को बचाने के लिए बटन सहेजें।</Card>
+</CardGroup>
+
+5. उत्पाद के विस्तार पृष्ठ में स्थित `pro_` ने **उत्पाद ID** प्रतिलिपि मान के साथ शुरू किया और बॉक्स में Zonely प्रबंधन पैनल **उत्पाद ID** पेस्ट में मूल्य की प्रतिलिपि बनाई।
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-09-product-id-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMDktcHJvZHVjdC1pZC1oaS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wOS1wcm9kdWN0LWlkLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuCkieCkpOCljeCkquCkvuCkpiBJRCAocHJvIC4uLikg4KSV4KWJ4KSq4KWAIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjM3OCwiaGVpZ2h0IjoxNDMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjMzMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNywieSI6MC40MiwieDIiOjAuODcsInkyIjowLjg0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjg3LCJ5IjowLjQyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0wOS1wcm9kdWN0LWlkLnBuZyIsImhpIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTA5LXByb2R1Y3QtaWQtaGkucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-09-product-id-hi.png" alt="Product ID (pro_...) Copy" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. उत्पाद ID कॉपी">`pro_` उत्पाद ID के साथ शुरू करने की प्रतिलिपि बनाएँ।</Card>
+</CardGroup>
+
+## 4. वेबहुक अधिसूचनाओं को कॉन्फ़िगर करें
+
+अपनी साइट पर तत्काल भुगतान स्थानांतरित करने के लिए Paddle पैनल पर वेबहुक पंजीकरण खोलें:
+
+1. पैडल **समाचार** के बाएं मेनू में हेडर **समाचार** के तहत टैब पर क्लिक करें।
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-10-notifications-menu-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTAtbm90aWZpY2F0aW9ucy1tZW51LWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTEwLW5vdGlmaWNhdGlvbnMtbWVudS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLgpJXgpL7gpLDgpY3gpK/gpJXgpY3gpLDgpK4g4KSu4KWH4KSo4KWCIOCklOCksCDgpIXgpKfgpL/gpLjgpYLgpJrgpKjgpL4g4KSf4KWI4KSsIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjI4OSwiaGVpZ2h0IjoyMjMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjI0MSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4xNSwieSI6MC40MiwieDIiOjAuNzksInkyIjowLjU1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjc5LCJ5IjowLjQyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMC1ub3RpZmljYXRpb25zLW1lbnUucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTAtbm90aWZpY2F0aW9ucy1tZW51LWhpLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-10-notifications-menu-hi.png" alt="Events Menu and Notifications Tab" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. अधिसूचनाएं">इवेंट्स मेनू से ओपन नोटिफिकेशन टैब।</Card>
+</CardGroup>
+
+2. पृष्ठ पर जो खुलता है **नया गंतव्य** बटन पर क्लिक करें।
+3. अधिसूचना सेटिंग्स में भरें:
+   - **अधिसूचना प्रकार:** **वेबहुक** विकल्प की जाँच करें।
+   - **URL:** अपनी साइट के नोटिस पते दर्ज करें:
+     ```txt
+     https://siteniz.com/process/paddle
+     ```
+   - **वर्णन:** इस लक्ष्य के लिए एक विवरण लिखें (जैसे... `Server`).
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-11-new-destination-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTEtbmV3LWRlc3RpbmF0aW9uLWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTExLW5ldy1kZXN0aW5hdGlvbi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLgpIXgpKfgpL/gpLjgpYLgpJrgpKjgpL4g4KSq4KWN4KSw4KSV4KS+4KSwICjgpLXgpYfgpKwpLCDgpLjgpK7gpL7gpKrgpKgg4KSs4KS/4KSC4KSm4KWBIFVSTCAoaHR0cHM6Ly9zaXRlbml6LmNvbS9wcm9jZXNzL3BhZGRsZSksIOCkteCkv+CkteCksOCkoyIsImxvY2FsZSI6ImhpIiwibGF5b3V0Ijp7IndpZHRoIjo2MzMsImhlaWdodCI6NDg4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1ODUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDMsInkiOjAuMDgsIngyIjowLjk1LCJ5MiI6MC4xOSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NSwieSI6MC4wOCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMywieSI6MC41NywieDIiOjAuOTUsInkyIjowLjY5LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1LCJ5IjowLjU3LCJ0ZXh0IjoiMiIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzLCJ5IjowLjgyLCJ4MiI6MC45NSwieTIiOjAuOTQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTUsInkiOjAuODIsInRleHQiOiIzIiwiY29sb3IiOiIjYTc4YmZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWRkbGUtMjAyNjEwMjgvcGFkZGxlLTExLW5ldy1kZXN0aW5hdGlvbi5wbmciLCJoaSI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMS1uZXctZGVzdGluYXRpb24taGkucG5nIn19 */}
+<img src="/images/panel/paddle-20261028/paddle-11-new-destination-hi.png" alt="Notification type (Webhook), Endpoint URL (https://siteniz.com/process/paddle), Description" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={3}>
+  <Card title="1. अधिसूचना प्रकार">चे वेबहुक विकल्प।</Card>
+  <Card title="2. एंडपॉइंट यूआरएल">`https://siteniz.com/process/paddle` प्रकार पता।</Card>
+  <Card title="3. विवरण">Enter अपने सर्वर के लिए एक विवरण।</Card>
+</CardGroup>
+
+4. **उपयोग प्रकार** मेनू **मंच** चुनें।
+5. **समाचार** यह सुनिश्चित करने के लिए कि आपकी साइट पूरी हो गई है और पूरी तरह से खाता आंदोलनों को कैप्चर कर रही है **सब** बॉक्स की जाँच करें और लक्ष्य को बचाओ।
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-12-events-all-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTItZXZlbnRzLWFsbC1oaS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMi1ldmVudHMtYWxsLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuCkieCkquCkr+Cli+CklyDgpKrgpY3gpLDgpJXgpL7gpLAgKOCkquCljeCksuClh+Ckn+Ckq+ClieCksOCljeCkriksIOCkhuCkr+Cli+CknOCkqCAo4KS44KSt4KWAKSIsImxvY2FsZSI6ImhpIiwibGF5b3V0Ijp7IndpZHRoIjo2MjgsImhlaWdodCI6MjY4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1ODAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuMTYsIngyIjowLjk1LCJ5MiI6MC4zOCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NSwieSI6MC4xNiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNCwieSI6MC43LCJ4MiI6MC45NiwieTIiOjAuOTIsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuNywidGV4dCI6IjIiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTItZXZlbnRzLWFsbC5wbmciLCJoaSI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMi1ldmVudHMtYWxsLWhpLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-12-events-all-hi.png" alt="Usage type (Platform), Events (All)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. उपयोग प्रकार">चयन प्लेटफार्म विकल्प.</Card>
+  <Card title="2. सब">सभी को सभी अधिसूचना कार्यक्रमों को प्राप्त करने के लिए सभी बॉक्स को चेक करें।</Card>
+</CardGroup>
+
+6. वेबहुक लक्ष्य **समाचार** पर क्लिक करें विकल्प दर्ज करें।
+7. खिड़की में जो `pdl_ntfset_` प्रारंभ को **गुप्त कुंजी** प्रतिलिपि मान के साथ खुलता है और बॉक्स में Zonely प्रबंधन पैनल **Webhook गुप्त** पेस्ट में मान कॉपी करता है।
+
+<a className="zn-doc-figure" href="/images/panel/paddle-20261028/paddle-13-secret-key-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTMtc2VjcmV0LWtleS1oaS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMy1zZWNyZXQta2V5LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuCkl+ClgeCkquCljeCkpCDgpJXgpYHgpILgpJzgpYAgKHBkbCBudGZzZXQgLi4uKSIsImxvY2FsZSI6ImhpIiwibGF5b3V0Ijp7IndpZHRoIjo2MzgsImhlaWdodCI6MTIzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1OTAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDMsInkiOjAuMjksIngyIjowLjk3LCJ5MiI6MC43NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NywieSI6MC4yOSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhZGRsZS0yMDI2MTAyOC9wYWRkbGUtMTMtc2VjcmV0LWtleS5wbmciLCJoaSI6Ii9pbWFnZXMvcGFuZWwvcGFkZGxlLTIwMjYxMDI4L3BhZGRsZS0xMy1zZWNyZXQta2V5LWhpLnBuZyJ9fQ== */}
+<img src="/images/panel/paddle-20261028/paddle-13-secret-key-hi.png" alt="Secret key (pdl_ntfset_...)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. गुप्त कुंजी">`pdl_ntfset_` वेबहुक गुप्त क्षेत्र को कुंजी के साथ शुरू करने की प्रतिलिपि द्वारा पेस्ट करें।</Card>
+</CardGroup>
+
+## भुगतान सूचना कनेक्ट करें
+
+भुगतान रिकॉर्ड **संपादित करें** खुला और **कॉलबैक URL** के साथ सभी पते की प्रतिलिपि बनाएँ। इस पूर्ण पते के साथ Paddle में बनाए गए अधिसूचना लिंक के URL क्षेत्र को अद्यतन करें। Zonely **Webhook गुप्त** में लिंक **गुप्त कुंजी** मान को क्षेत्र में पंजीकृत होना चाहिए।
+
+<Tip>
+**API कुंजी** **ग्राहक-साइड टोकन** के साथ अलग-अलग सर्वर API कुंजी को ब्राउज़र कुंजी क्षेत्र में लिखने के लिए मत करो। प्रबंधन पैनल **परीक्षण कनेक्शन** बटन उत्पाद और API पहुँच को सत्यापित करता है।
+</Tip>
+
+यह लिंक एक बार संग्रह के लिए है। भुगतान राशि आदेश और कर के अनुसार तैयार की जाती है। पूरा भुगतान **स्टोर → भुगतान** अनुभाग का पालन करें।
+
+[Payments](/hi/guides/payments)

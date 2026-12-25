@@ -1,0 +1,65 @@
+---
+title: "Mini-Spieleserver"
+description: "Verbinden Sie den Spielprozess mit dem Management Panel mit JSON."
+icon: "/images/doc-icons/baglantilar--mini-oyun-sunucusu.svg"
+---
+
+## Room Connection und Server Agent
+
+Schließen Sie zuerst das Gateway an, damit Browserspieler einen Raum teilen können. Der Server-Agent unten dient zur Verwaltung eines Spielprozesses auf Ihrem eigenen Computer.
+
+**zugehörige Leitfäden**
+
+[Minigame Studio](/de/guides/minigame-studio)
+
+Mini-Game-Server-Tool verbindet den Spielprozess in Ihrem eigenen Computer mit Zonely Minigame Gateway. Verbindungsstatus von Panel, Prozessausgabe und Systemmessungen können überwacht werden.
+
+## Verbindungsdatensatz vorbereiten
+
+**Management: Minispiele** Serververbindung für das entsprechende Spiel in der Sektion erstellen. Die Verbindung JSON, die vom Panel erzeugt wird. Diese Daten enthalten spezifische IDs für die Site und den Server.
+
+## Starten Sie das Tool
+
+[Offizielles Paket](https://github.com/zonely-gen-tr/zonely-minigame-server) Dateien im gleichen Ordner herunterladen und halten. **Node.js 20 oder höher** erforderlich.
+
+<Tabs>
+<Tab title="Windows">
+<div className="zn-developer-code">
+
+```bat title="Windows" icon="/images/doc-icons/ui-monitor.svg"
+Zonely-Minigame-Server.bat
+```
+
+</div>
+</Tab>
+<Tab title="Linux">
+<div className="zn-developer-code">
+
+```bash title="Linux" icon="/images/doc-icons/ui-terminal.svg" lines
+chmod +x zonely-minigame-server.sh
+./zonely-minigame-server.sh
+```
+
+</div>
+</Tab>
+</Tabs>
+
+Die erste gebildete **config.json** Geben Sie die vollständige JSON Sie aus dem Panel in die Datei erhalten.
+
+## Wählen Sie den Spielprozess
+
+| Bereich | Funktion |
+| --- | --- |
+| process.command | Anwendung zum Starten des Spielprozesses. |
+| process.args | Startparameter. |
+| process.cwd | Arbeitsordner des Prozesses. |
+| process.env | Zeitnahe Umgebungswerte. |
+| auto_start | Automatischer Start, wenn die Verbindung installiert ist. |
+
+Komplette Prozessbereiche nach eigener Anwendung und Neustart des Tools. **connection_key** und schützen andere Anschluss-IDs in Form von Panel produziert.
+
+## Watch aus dem Panel
+
+Öffnen Sie den Verbindungsstatus und die Protokollausgabe. Überprüfen Sie den Prozessbefehl, die Parameter und den Arbeitsordner, wenn das Fahrzeug verbunden ist und das Spiel nicht gestartet wird.
+
+[Mini-Spielmanagement](/de/guides/minigame-studio) · [Verbindungen und Werkzeuge](/de/integrations/overview)

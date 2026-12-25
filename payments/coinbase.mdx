@@ -1,0 +1,126 @@
+---
+title: "Coinbase"
+description: "Coinbase Commerce ile kripto para ödemeleri: API anahtarı, webhook URL'si ve shared secret kurulum adımları."
+icon: "/images/doc-icons/odemeler--coinbase.png"
+---
+
+<img src="/images/doc-icons/odemeler--coinbase.png" alt="Coinbase logosu" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Coinbase ödeme yöntemi, **Coinbase Commerce** altyapısını kullanarak web sitenizde Bitcoin, Ethereum, Litecoin ve USDT gibi popüler kripto paralarla otomatik bakiye yüklemesi almanızı sağlar.
+
+Coinbase ödeme kaydındaki **Gizli Anahtar** ve **Webhook Anahtarı** alanları Commerce bağlantısına aittir. Coinbase Business ve CDP farklı API ve kimlik doğrulama biçimleri kullanır.
+
+## Kayıttaki alanlar
+
+| Zonely alanı | Girilecek bilgi |
+| --- | --- |
+| **Gizli Anahtar** | Coinbase Commerce panelinden üretilen API anahtarı (`Settings → Security`). |
+| **Webhook Anahtarı** | Bildirim imzalarını doğrulamak için kullanılan paylaşılan gizli anahtar (`Webhook Shared Secret`). |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-coinbase.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNvaW5iYXNlLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jb2luYmFzZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJHaXpsaSBBbmFodGFyLCBXZWJob29rIEFuYWh0YXLEsSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6MTU0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMTg4MzExNjg4MzExNjg4MzIsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjQ2MTAzODk2MTAzODk2MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjE4ODMxMTY4ODMxMTY4ODMyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC41Mzg5NjEwMzg5NjEwMzksIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjgxMTY4ODMxMTY4ODMxMTcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC41Mzg5NjEwMzg5NjEwMzksInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-coinbase.png" alt="Gizli Anahtar, Webhook Anahtarı" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Gizli Anahtar">Coinbase Commerce panelinde oluşturduğunuz API anahtarını girin.</Card>
+  <Card title="2. Webhook Anahtarı">Coinbase bildirimleri için aldığınız Shared Secret anahtarını girin.</Card>
+</CardGroup>
+
+## 1. API Anahtarı (Gizli Anahtar) Oluşturma
+
+Coinbase Commerce paneline giriş yapın ve API anahtarınızı oluşturun:
+
+1. Sol menüden veya üst kısımdan **Settings** sayfasına geçin.
+2. Üst sekmelerden **Security** sekmesine tıklayın.
+3. **API keys** kartının sağında bulunan **New API key** butonuna tıklayın.
+4. Üretilen API anahtarını güvenli bir yere kopyalayın ve Zonely yönetim panelinizdeki **Gizli Anahtar** kutusuna yapıştırın.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-01-create-api-key.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAxLWNyZWF0ZS1hcGkta2V5LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMS1jcmVhdGUtYXBpLWtleS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJOZXcgQVBJIGtleSAoWWVuaSBBUEkgQW5haHRhcsSxIE9sdcWfdHVyKSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjoyMzUyLCJoZWlnaHQiOjU0NSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjMwNCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC44MTQ2MjU4NTAzNDAxMzYsInkiOjAuNjU1MDQ1ODcxNTU5NjMzLCJ4MiI6MC45Mjk4NDY5Mzg3NzU1MTAyLCJ5MiI6MC43NzYxNDY3ODg5OTA4MjU3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkzNDA5ODYzOTQ1NTc4MjMsInkiOjAuNjU1MDQ1ODcxNTU5NjMzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/coinbase-20261028/coinbase-01-create-api-key.png" alt="New API key (Yeni API Anahtarı Oluştur)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. New API key">Yeni bir Commerce API anahtarı üretmek için butona tıklayın.</Card>
+</CardGroup>
+
+## 2. Webhook Endpoint Ekleme
+
+Ödeme bildirimlerinin web sitenize anlık ulaşabilmesi için bir webhook endpoint tanımlanmalıdır:
+
+1. **Settings** menüsü altında **Notifications** sekmesine tıklayın.
+2. Sayfanın alt kısmındaki **Webhook subscriptions** bölümünde yer alan **Add an endpoint** butonuna tıklayın.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-02-add-endpoint.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAyLWFkZC1lbmRwb2ludC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDItYWRkLWVuZHBvaW50LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkFkZCBhbiBlbmRwb2ludCAoRW5kcG9pbnQgRWtsZSkiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6MjM1MiwiaGVpZ2h0IjoxMTQzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyMzA0LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjc5MjUxNzAwNjgwMjcyMTEsInkiOjAuNzg1NjUxNzkzNTI1ODA5MywieDIiOjAuOTMyODIzMTI5MjUxNzAwNiwieTIiOjAuODQ0MjY5NDY2MzE2NzEwNCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MzcwNzQ4Mjk5MzE5NzI4LCJ5IjowLjc4NTY1MTc5MzUyNTgwOTMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/coinbase-20261028/coinbase-02-add-endpoint.png" alt="Add an endpoint (Endpoint Ekle)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Add an endpoint">Yeni bildirim adresi ekleme penceresini açmak için tıklayın.</Card>
+</CardGroup>
+
+## 3. Webhook Bildirim Adresini Tanımlama
+
+Açılan **New Webhook Subscription** modal penceresinde:
+
+1. Bildirim URL alanına sitenizin Coinbase ödeme rotasını girin:
+   ```txt
+   https://siteniz.com/process/coinbase
+   ```
+2. **Save** butonuna basarak adresi onaylayın.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-03-webhook-url.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAzLXdlYmhvb2stdXJsLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMy13ZWJob29rLXVybC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJXZWJob29rIEJpbGRpcmltIEFkcmVzaSAoaHR0cHM6Ly9zaXRlbml6LmNvbS9wcm9jZXNzL2NvaW5iYXNlKSwgU2F2ZSAoS2F5ZGV0KSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjoxMTQ4LCJoZWlnaHQiOjQzMCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTEwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNjAxMDQ1Mjk2MTY3MjQ3NCwieSI6MC40NTM0ODgzNzIwOTMwMjMyMywieDIiOjAuOTQyNTA4NzEwODAxMzkzOCwieTIiOjAuNjE4NjA0NjUxMTYyNzkwNywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTEyMTk1MTIxOTUxMjE5LCJ5IjowLjQ1MzQ4ODM3MjA5MzAyMzIzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNjAxMDQ1Mjk2MTY3MjQ3NCwieSI6MC42ODgzNzIwOTMwMjMyNTU5LCJ4MiI6MC45NDI1MDg3MTA4MDEzOTM4LCJ5MiI6MC44NTM0ODgzNzIwOTMwMjMzLCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1MTIxOTUxMjE5NTEyMTksInkiOjAuNjg4MzcyMDkzMDIzMjU1OSwidGV4dCI6IjIiLCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/coinbase-20261028/coinbase-03-webhook-url.png" alt="Webhook Bildirim Adresi (https://siteniz.com/process/coinbase), Save (Kaydet)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Bildirim Adresi">`https://siteniz.com/process/coinbase` rotasını yazın.</Card>
+  <Card title="2. Save">Webhook kaydını tamamlamak için tıklayın.</Card>
+</CardGroup>
+
+## 4. Webhook Gizli Anahtarını (Shared Secret) Alma
+
+1. Webhook endpoint başarıyla eklendikten sonra listede görünür.
+2. Webhook subscriptions kartının üst sağındaki **Show shared secret** butonuna tıklayın.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-04-show-shared-secret.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA0LXNob3ctc2hhcmVkLXNlY3JldC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDQtc2hvdy1zaGFyZWQtc2VjcmV0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlNob3cgc2hhcmVkIHNlY3JldCAoUGF5bGHFn8SxbGFuIEdpemxpIEFuYWh0YXLEsSBHw7ZzdGVyKSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjoyMjI4LCJoZWlnaHQiOjM2MCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjE4MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC42MzQ2NDk5MTAyMzMzOTMyLCJ5IjowLjE5NDQ0NDQ0NDQ0NDQ0NDQ1LCJ4MiI6MC44MTA1OTI0NTk2MDUwMjY5LCJ5MiI6MC4zOTE2NjY2NjY2NjY2NjY2NiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44MTUwODA3ODk5NDYxNDAxLCJ5IjowLjE5NDQ0NDQ0NDQ0NDQ0NDQ1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/coinbase-20261028/coinbase-04-show-shared-secret.png" alt="Show shared secret (Paylaşılan Gizli Anahtarı Göster)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Show shared secret">Gizli webhook imzalama anahtarını görüntülemek için tıklayın.</Card>
+</CardGroup>
+
+3. Açılan **Webhook Shared Secret** penceresinde gizli anahtarın yanındaki kopyalama butonuna tıklayın.
+4. Kopyaladığınız değeri Zonely yönetim panelinizdeki **Webhook Anahtarı** alanına yapıştırın ve ödeme yöntemini kaydedin.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-05-copy-shared-secret.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA1LWNvcHktc2hhcmVkLXNlY3JldC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDUtY29weS1zaGFyZWQtc2VjcmV0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IktvcHlhbGEgKFNoYXJlZCBTZWNyZXQgQW5haHRhcsSxKSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjoxMTQyLCJoZWlnaHQiOjQ0OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTA5NCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC44ODcwNDAyODAyMTAxNTc2LCJ5IjowLjQ2MjA1MzU3MTQyODU3MTQ1LCJ4MiI6MC45NDkyMTE5MDg5MzE2OTg4LCJ5MiI6MC42MjA1MzU3MTQyODU3MTQzLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1Nzk2ODQ3NjM1NzI2OCwieSI6MC40NjIwNTM1NzE0Mjg1NzE0NSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/coinbase-20261028/coinbase-05-copy-shared-secret.png" alt="Kopyala (Shared Secret Anahtarı)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Kopyala">Shared secret anahtarını panoya kopyalamak için tıklayın.</Card>
+</CardGroup>
+
+## Commerce ve Business farkı
+
+Coinbase, Commerce hizmetinden Business’a geçişi ayrı bir entegrasyon olarak yürütür. CDP API key ID, JWT anahtarı veya Business webhook abonelik kimliğini Commerce alanlarına yapıştırmak bağlantıyı dönüştürmez. Hesabınızın kullandığı API ile sitedeki ödeme bağlantısının aynı ürün olması gerekir.
+
+[Coinbase’in Commerce → Business geçiş açıklaması](https://help.coinbase.com/en/transitioning-from-coinbase-commerce-to-coinbase-business), hesap ve işlem geçmişiyle ilgili güncel adımları anlatır.
+
+## İşlem geçmişi
+
+Önceki işlemleri **Mağaza → Ödemeler** bölümünde işlem numarası, tutar ve durumuyla inceleyin. Sağlayıcı tarafındaki işlem kaydını aynı numarayla eşleştirin.
+
+[Ödeme kayıtları ve geçmiş](/guides/payment-gateways) · [Ödeme yöntemleri](/payments/overview)

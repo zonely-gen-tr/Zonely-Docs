@@ -1,0 +1,21 @@
+---
+title: "Zahlungsmethoden und Webhook-Benachrichtigungsprobleme"
+description: "Vergleichen Sie Bestellnummer, Betrag und Währung mit den Angaben des Anbieters. Prüfen Sie die Rückrufadresse und die Signatur. Liefern Sie jede Bestellung nur einmal aus."
+icon: "/images/doc-icons/ui-credit-card.svg"
+---
+
+## Zahlungsbenachrichtigungen prüfen
+
+Vergleichen Sie Bestellnummer, Betrag und Währung mit den Angaben des Anbieters. Prüfen Sie die Rückrufadresse und die Signatur. Liefern Sie jede Bestellung nur einmal aus.
+
+[Zahlungsanbieter](/de/payments/overview)
+
+<AccordionGroup>
+  <Accordion title="Was ist der Unterschied zwischen API Switch und Client-Side Token?">
+    Die Mischung dieser beiden Werte in insbesondere Paddle Integration ist ein häufiger Fehler:
+
+    * **Live API Key (`pdl_live_apikey_...`):** Ihr Server bietet eine sichere Sprache im Hintergrund mit Paddle APIs. *API Switch*box sollte in das Management-Panel eingegeben werden.
+    * **Clientseitiges Token (`live_...`):** Der Browser des Benutzers ist der allgemeine Schlüssel, der das Pop-up-Zahlungsfenster auslöst (Paddle Checkout). *Clientseitiges Token* muss in das Feld eingegeben werden.
+    * Wenn sich diese beiden Schlüsselstandorte ändern, wird das Zahlungsfenster nicht geöffnet oder der Kauf kann nicht genehmigt werden.
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,61 @@
+---
+title: "ZonelyCoreFiveM"
+description: "Prepare FiveM source and HTTP script connection."
+icon: "/images/doc-icons/baglantilar--fivem.svg"
+---
+
+ZonelyCoreFiveM works on FiveM source of commands sent through the site. Server address, HTTP port and common API Key is used in panel recording.
+
+## Place the source
+
+[Project files](https://github.com/zonely-gen-tr/ZonelyCoreFiveM) **resources/zonelycorefivem/** Put it in the folder. **fxmanifest.lua**, **Server.js** and **config.json** should be directly in this folder. Add source to start file:
+
+<div className="zn-developer-code">
+
+```text title="server.cfg · resource startup"
+ensure zonelycorefivem
+```
+
+</div>
+
+## Edit keys and permissions
+
+<div className="zn-developer-code">
+
+```json title="config.json · relevant fields"
+{
+  "apiKey": "KENDI_UZUN_BENZERSIZ_ANAHTARIN",
+  "allowedOrigins": ["https://siteadresin.example"],
+  "ipWhitelist": ["203.0.113.10"],
+  "whitelist": ["say", "add_principal", "remove_principal"],
+  "logCommands": true
+}
+```
+
+</div>
+
+**apiKey** Match the value with the API Key area on the panel. **unsubmittent** site addresses, **ipWhitelist** IP address of the web server, **whitelist** determines the permitted commands. Use the IP information of your own server instead of the sample IP.
+
+## Add HTTP link
+
+Management panel **Store → Servers** open the part. Add new server or edit the corresponding record. **ZonelyCoreFiveM** Select. Enter FiveM’s TCP/HTTP port accessed from outside. Source **SetHttpHandler** uses; port FiveM in the initial setting **endpoint_add_tcp** and is determined by hosting redirect.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-fivem-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1maXZlbS1lbi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLWZpdmVtLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlNlcnZlciBJUCBBZGRyZXNzLCBBZGQtb24gUG9ydCwgQVBJIEtleSIsImxvY2FsZSI6ImVuIiwibGF5b3V0Ijp7IndpZHRoIjo3NzMsImhlaWdodCI6NDkxLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo3MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjU5MDYzMTM2NDU2MjExODIsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC42NzYxNzEwNzk0Mjk3MzUyLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNTkwNjMxMzY0NTYyMTE4MiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjcwMDYxMDk5Nzk2MzM0MDEsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC43ODYxNTA3MTI4MzA5NTczLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNzAwNjEwOTk3OTYzMzQwMSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjgxMDU5MDYzMTM2NDU2MjEsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC45NDIzMDUyNDQzOTkxODUzLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuODEwNTkwNjMxMzY0NTYyMSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tZml2ZW0ucG5nIiwiZW4iOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1maXZlbS1lbi5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-fivem-en.png" alt="Server IP Address, Add-on Port, API Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Server IP Address">Enter the counterness in your server configuration.</Card>
+  <Card title="2. Add-on Port">Enter the counterness in your server configuration.</Card>
+  <Card title="3. API Key">Enter the counterness in your server configuration.</Card>
+</CardGroup>
+
+Restart the source and connect the product to the corresponding server record. The first word of the product command should be among the commands allowed in the source.
+
+## Take errors
+
+Check API Key and server clock in 401 response; IP, origin and command permissions in 403 response. Check the source folder name and source start in 404 response. See external TCP access over time.
+
+[Welding configuration](https://github.com/zonely-gen-tr/ZonelyCoreFiveM/blob/main/config.json) · [Servers](/en/guides/servers#zonelycorefivem) · [Connections and tools](/en/integrations/overview)

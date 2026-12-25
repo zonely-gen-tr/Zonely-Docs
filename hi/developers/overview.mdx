@@ -1,0 +1,36 @@
+---
+title: "Zonely एपीआई"
+description: "अपने पैनल पर अपनी एपीआई कुंजी के साथ उपलब्ध GET और POST संचालन का उपयोग करें।"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+इस संदर्भ पर कुल **507 API ऑपरेशन** उपलब्ध: **137 GET**, **370 POST**।
+
+
+## पोस्ट · एक उत्पाद बनाएँ
+
+```bash
+curl --request POST \
+  "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsAddController" \
+  --header "X-API-Key: $ZONELY_API_KEY" \
+  --form "name=प्रारंभिक पैकेज" \
+  --form "categoryIDs=1" \
+  --form "details=पैकेज का विवरण" \
+  --form "price=149" \
+  --form "image=@product.png"
+```
+
+`example.com` अपने साइट पते के बजाय टाइप करें। `ZONELY_API_KEY` API प्रबंधन पैनल से स्विच करें। उत्पाद क्षेत्र [उत्पाद](/hi/developers/operations/create-products) स्थान।
+
+## GET · सूची उत्पाद
+
+```bash
+curl "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsListController&start=0&length=10" \
+  --header "X-API-Key: $ZONELY_API_KEY"
+```
+
+## अनुरोध भेजें
+
+अपने पैनल पर API कुंजी मौजूदा व्यापारिक पते में मान्य है। अनुरोध हैडर `X-API-Key` जोड़ें; पते पर `main` और `container` संदर्भ से मान प्राप्त करें। JSON में शरीर को भेजें या प्रारूप दें जो यह दिखाता है।
+
+[एपीआई स्विच](/hi/developers/api-switch)· [सभी लेनदेन](/hi/developers/api-operations)· [अनुरोध नमूने](/hi/developers/request-samples)

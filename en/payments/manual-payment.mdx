@@ -1,0 +1,56 @@
+---
+title: "Manual payment"
+description: "Prepare the weather information, publish the payment description and follow the incoming operations."
+icon: "/images/doc-icons/odemeler--manuel-odeme.svg"
+---
+
+<img src="/images/doc-icons/odemeler--manuel-odeme.svg" alt="Manual payment logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Manual payment shows the information of the collection routes you follow, such as bank transfer. For this method, the provider API key is not entered.
+
+## Prepare the payment method
+
+Management panel **Store → Payment Methods** open the part. **Add Payment Method** prepare new registration with; **Title** type the name to show the user to the field. From the infrastructure list **Manual** Select. For example header **Bank Transfer** You can.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-common-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNvbW1vbi1lbi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktY29tbW9uLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlRpdGxlLCBQYXltZW50IGluZnJhc3RydWN0dXJlIiwibG9jYWxlIjoiZW4iLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjoxNTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4xODgzMTE2ODgzMTE2ODgzMiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNDYxMDM4OTYxMDM4OTYxLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMTg4MzExNjg4MzExNjg4MzIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjUzODk2MTAzODk2MTAzOSwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuODExNjg4MzExNjg4MzExNywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjUzODk2MTAzODk2MTAzOSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jb21tb24ucG5nIiwiZW4iOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNvbW1vbi1lbi5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-common-en.png" alt="Title, Payment infrastructure" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Title">Type the name the user will see in the payment options.</Card>
+  <Card title="2. Payment infrastructure">Select the provider you want to connect.</Card>
+</CardGroup>
+
+## Write account and description information
+
+**Content** add bank name, account holder and IBAN information to the field. Specify what the user will write to the air description and how to reach you after payment.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-manual-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LW1hbnVhbC1lbi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktbWFudWFsLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkluZm9ybWF0aW9uIGhlYWRlciwgUGF5bWVudCBkZXNjcmlwdGlvbiIsImxvY2FsZSI6ImVuIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6NzA4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMzE5NDY1MDgxNzIzNjI1NTMsInkiOjAuMjA2MjE0Njg5MjY1NTM2NywieDIiOjAuOTM5MDc4NzUxODU3MzU1MSwieTIiOjAuMjY1NTM2NzIzMTYzODQxOCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTM5Mzc1OTI4Njc3NTY0LCJ5IjowLjIwNjIxNDY4OTI2NTUzNjcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjM0NDcyNTExMTQ0MTMwNzYsInkiOjAuMzAzNjcyMzE2Mzg0MTgwOCwieDIiOjAuOTEzODE4NzIyMTM5NjczMSwieTIiOjAuNjczMDIyNTk4ODcwMDU2NCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Mjg2Nzc1NjMxNTAwNzQzLCJ5IjowLjMwMzY3MjMxNjM4NDE4MDgsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktbWFudWFsLnBuZyIsImVuIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1tYW51YWwtZW4ucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-manual-en.png" alt="Information header, Payment description" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Information header">Type the header of the payment description.</Card>
+  <Card title="2. Payment description">Specify the information and tracking channel to write to the account information, description field.</Card>
+</CardGroup>
+
+A brief description may include:
+
+- **Bank and receiver:** Bank and account holder to pay.
+- **IBAN:** The user will transfer the account.
+- **Description of the air:** Information required to match the process with the user.
+- **Payment tracking:** The date, amount and transaction number to be shared with the request for support.
+
+Save information. The user sees the description you prepared when you select this method during the credit loading.
+
+## Complete incoming payment
+
+Match the collection in account movements with the user, amount and transaction number. Then complete the credit process of the corresponding user from the management panel. The display of manual description does not load automatic balance.
+
+You can send the user the payment status via the request. For credit movements [Users](/en/guides/users)For negotiations [Support requests](/en/guides/live-support) Use the guide.
+
+[Payment records and history](/en/guides/payment-gateways) · [Payment methods](/en/payments/overview)

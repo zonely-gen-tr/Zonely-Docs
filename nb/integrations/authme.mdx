@@ -1,0 +1,92 @@
+---
+title: "AuthMe"
+description: "Match Minecraft-oppføringer med brukertabellen på nettstedet."
+icon: "/images/doc-icons/baglantilar--authme.svg"
+---
+
+Med AuthMe kan du koble Minecraft og nettstedskontoer til felles brukertabell. Kontotilkobling AuthMe hvis produktkommandoer [WebSender](/nb/integrations/websender) eller [ZonelyCore](/nb/integrations/zonelycore) administreres.
+
+## Forbered plugin
+
+[AuthMe innlegg](https://github.com/AuthMe/AuthMeReloaded/releases) Hent JAR fil som passer til din serverversjon. **plugs/** Sett den i mappen og start serveren for å opprette set-filen. Rediger konfigurasjonen når serveren er stengt.
+
+## Gjør databasematch
+
+Zonely-panelet **Innstillinger → Database** åpner delen. Få adresse, port, navn og tilgangsinformasjon i din egen database. **Integrasjonsbyggere → Authme** Kopier linkasjebidrag fra delen. Tilgjengelig **plug-ins/AuthMe/config.yml** i filen **Datakilde** Rediger delen.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-03-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJWZWxnIHByb2dyYW10aWxsZWdnZXQsIGZvcmjDpW5kc2tvbmZpZ3VyZXJ0IiwibG9jYWxlIjoibmIiLCJsYXlvdXQiOnsid2lkdGgiOjExNDgsImhlaWdodCI6NTE0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MDA2OTY4NjQxMTE0OTgyLCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ4MiI6MC4yNTQzNTU0MDA2OTY4NjQxMywieTIiOjAuNTQwODU2MDMxMTI4NDA0NiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNjMwNjYyMDIwOTA1OTIzNCwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjc1MjYxMzI0MDQxODExODYsInkiOjAuMTM2MTg2NzcwNDI4MDE1NTUsIngyIjowLjk1OTkzMDMxMzU4ODg1MDIsInkyIjowLjgzNjU3NTg3NTQ4NjM4MTMsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY4NjQxMTE0OTgyNTc4NCwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy5wbmciLCJuYiI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3Zlcml0YWJhbmktMDMtbmIucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-03-nb.png" alt="Select the plugin, Pre-configured" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Velg plugin">Åpn konfigurasjonsutkastet til pluginen du vil koble til.</Card>
+  <Card title="2. Klar til å konfigurere">Copy partisjonen produsert av din egen link.</Card>
+</CardGroup>
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/AuthMe/config.yml · relevant seksjon"
+DataSource:
+  backend: MYSQL
+  caching: false
+  mySQLHost: 'db.example.com'
+  mySQLPort: 3306
+  mySQLDatabase: 'zonely'
+  mySQLUsername: 'zonely_game'
+  mySQLPassword: 'DATABASE_PASSWORD'
+  mySQLTablename: userslist
+  mySQLColumnId: id
+  mySQLColumnName: subname
+  mySQLRealName: nick
+  mySQLColumnPassword: password
+  mySQLColumnSalt: ''
+  mySQLColumnEmail: email
+  mySQLColumnLogged: authme_logged
+  mySQLColumnHasSession: authme_session
+  mySQLtotpKey: totp
+  mySQLColumnIp: ip
+  mySQLColumnLastLogin: authme_lastlogin
+  mySQLColumnRegisterDate: authme_created_at
+  mySQLColumnRegisterIp: authme_regip
+  mySQLlastlocX: x
+  mySQLlastlocY: y
+  mySQLlastlocZ: z
+  mySQLlastlocWorld: world
+  mySQLlastlocYaw: yaw
+  mySQLlastlocPitch: pitch
+  poolSize: 3
+  maxLifetime: 1140000
+```
+
+</div>
+
+Diagrammet på kontoen på dette kartet **Nyhetsliste**, innloggingsnavn **subname**, spillernavn **nick**, passord **password** er området. Endre verts- og brukerinformasjon med din egen database. Få databasesikkerhetskopi før du endrer den eksisterende kontotabellen.
+
+## Passer til passordmetoden
+
+Nettstedets passordkrypteringsalgoritme i AuthMe-konfigurasjonen **passwordHash** bør innstillingen være den samme en-mot-en. Fra styringspanelet for å gjøre krypteringstypen den samme:
+
+**Settings → System Settings → Cryptographic Encryption**
+
+Skriv inn delen og algoritmen som passer til AuthMe-konfigurasjonen din (f.eks. **BCRYPT** eller **SHA256**Select) Alternativt redigere algoritmen på AuthMe-filen i henhold til det aktive utvalget på panelet.
+
+<div className="zn-developer-code">
+
+```yaml title="Eksempel på et sted ved bruk av BCRYPT"
+settings:
+  security:
+    passwordHash: BCRYPT
+```
+
+</div>
+
+> [!WARNING]
+> De eksisterende registrerte passordene konverteres ikke automatisk når krypteringsalgoritmen endres. På spillserveren `passwordHash` Verdi på nettstedet `Kriptografik Şifreleme` Hvis brukerne ikke er i samsvar med dette, får brukerne passordfeil når de logger inn på spillet.
+
+## Sjekk inngangen
+
+Start serveren på nytt og se gjennom databaselenken i AuthMe. Hvis kontoen ikke er funnet, kan du sammenligne tabellens format og brukernavnkartleggingen. Hvis passordet blir avvist, må du sammenligne hash-formatet. Den nye endringen i registrering og passord skal skrives til samme brukerpost.
+
+[AuthMe-konfigurasjonskilde](https://github.com/AuthMe/AuthMeReloaded) · [Database](/nb/guides/database) · [Systeminnstillinger](/nb/guides/system-settings) · [Tilkoblinger og verktøy](/nb/integrations/overview)

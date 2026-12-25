@@ -1,0 +1,51 @@
+---
+title: "非サービス許可"
+description: "ユーザや製品で、LuckPermsグループを持続的かつ永久に取ります。"
+icon: "/images/doc-icons/baglantilar--luckperms.svg"
+---
+
+直接、LuckPermsグループに接続することで、ゲーム権限のロールを経由してコンソールコマンドを待つことなく、サイトの役割を渡すことができます。 この機能は、[ラックパーム](/ja/integrations/luckperms)は接続を介して動作します。
+
+<Note>
+**共同構造:** Zonelyの主役システムおよびSkinsRestorerテーブルは共通の構造にあります、従って余分テーブルの費用かリレー サーバーなしで最大限に活用されたシステムがあります。プレーヤーはゲームに直接サーバーを書き入れるとき場所から定義される役割そして権限で反映されます。
+</Note>
+
+## 共通ストレージを用意する
+
+[LuckPerms リンク](/ja/integrations/luckperms) 完了。 データベースとゲーム サーバー データベース **zonely_perms_** 利用テーブルのプレフィックス。
+
+## VIP の役割を作成します。
+
+**ユーザ → ローラー → ロールインサート** は、方法を開きます。 役割名と **ゲームのAuthorization → Authorizationの許可** フィールド **グループ.vip** を追加します。 LuckPerms 側の **VIP** グループと同じ名前でなければなりません。 サイトの許可のロール **パーミット** タブから選択します。
+
+## 時刻を選択します
+
+**期間** タブの永続許可のために **無制限**エンドとの承認のため **限定商品** 選択。 限られたロールで時間を入力してください。 たとえば **30dの** 日数, **千円寺** つまり10分。 ルールで保存します。
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r11-sure-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLWphLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLmmYLplpPjgr/jgqTjg5fjgIHlvbnlibLjga7mmYLplpMiLCJsb2NhbGUiOiJqYSIsImxheW91dCI6eyJ3aWR0aCI6OTM5LCJoZWlnaHQiOjI5OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6ODkxLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA2Mzg5Nzc2MzU3ODI3NDc2LCJ5IjowLjI4NDgxNTQzNjI0MTYxMDc2LCJ4MiI6MC45MzYxMDIyMzY0MjE3MjUyLCJ5MiI6MC40MjU3NTUwMzM1NTcwNDY5NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDc4MTY4MjY0MTEwNzU2LCJ5IjowLjI4NDgxNTQzNjI0MTYxMDc2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNjM4OTc3NjM1NzgyNzQ3NiwieSI6MC42NTIyNjUxMDA2NzExNDEsIngyIjowLjkzNjEwMjIzNjQyMTcyNTIsInkyIjowLjc5OTkxNjEwNzM4MjU1MDQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ3ODE2ODI2NDExMDc1NiwieSI6MC42NTIyNjUxMDA2NzExNDEsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcm9sZXMtZ3VpZGUtMjAyNjEwMjUvcjExLXN1cmUucG5nIiwiamEiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLWphLnBuZyJ9fQ== */}
+<img src="/images/panel/roles-guide-20261025/r11-sure-ja.png" alt="Time Type, Role Time" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 時間のタイプ">限定または無制限のロールを選択します。</Card>
+  <Card title="2. 役割の時間">限られた承認のための時間を入力します。</Card>
+</CardGroup>
+
+## ユーザや製品に接続
+
+<Tabs>
+<Tab title="ユーザ登録">
+**ローラー → ロールバー** 画面上で準備するユーザーとロールを選択します。 **プレゼント** ボタンで割り当てを完了します。
+</Tab>
+<Tab title="商品別">
+関連する製品を編集します。 **全般 → ローラーを割り当てる** フィールドのロールを選択し、製品を保存します。 期間、ロール**期間** タブで定義されます。
+</Tab>
+</Tabs>
+
+## 残っている時間を見る
+
+ローラーページでユーザーレコードを検索します。 定期的なロールの横にあるクロックアイコンで来ることによって、終了日時と残りの時間を見ることができます。 永久的なロールの時間のカウンターはありません。
+
+[LuckPerms ガイド](/ja/integrations/luckperms)・[取扱製品](/ja/guides/products)・[ロール設定](/ja/guides/permissions)・[接続とツール](/ja/integrations/overview)

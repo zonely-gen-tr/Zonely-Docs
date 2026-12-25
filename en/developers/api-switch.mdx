@@ -1,0 +1,21 @@
+---
+title: "API Switch"
+description: "Access existing API transactions with key in the management panel."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+Management panel **API Key** Open the page. Activate the API status and copy your key.
+
+Add the following header when sending requests to existing GET and POST addresses:
+
+```http
+X-API-Key: ANAHTARINIZ
+```
+
+Partner controller `Authorization: Bearer ANAHTARINIZ` can also be used. The request addresses and transaction parameters are shown on the reference pages. For key requests, you don’t need to send browser session or form verification.
+
+The API key processes your site’s management authority. Store your key on your server. Update your links with new value if you renew.
+
+## Request limit
+
+The average 2 requests per second per key are 30 requests in short-term density. `429` in response `Retry-After` wait until the specified seconds.

@@ -1,0 +1,97 @@
+---
+title: "Problemløsning og ofte stilte spørsmål"
+description: "Rask diagnostisk guide basert på faktiske støttekrav på Zonely plattform, kategoribaserte problemløsninger og støttetrinn."
+icon: "/images/doc-icons/ui-life-buoy.svg"
+---
+
+Det er nødvendig å oppdage den riktige komponenten før du løser et problem du står overfor på Zonely. Nettstedet kjører uavhengig av domenenavn omdirigerer, spillserver plugin (ZonelyCore/WebSender), database eller betalingsmetoder; påvirker ikke direkte den andre av forstyrrelsen i den ene.
+
+<Accordion title="Neste trinn er deaktivert">
+
+Kontroller at domenet peker til riktig server og at installasjonssiden åpnes via HTTPS uten omdirigering.
+
+[Automatisk aktivering](/nb/getting-started/licenses) · [Installer Zonely](/nb/getting-started/installation)
+
+</Accordion>
+
+---
+
+## Hurtig diagnostiseringspanel
+
+Fokuser på det aktuelle feltet for å oppdage kilden til problemet som oppstår i systemet ditt direkte:
+
+<CardGroup cols={2}>
+  <Card title="WAF & Laster inn skjerm" icon="/images/doc-icons/ui-shield-half.svg" href="/nb/troubleshooting/waf-and-loading-screen-preloader">
+    WAF-nettleserutfordringsverifisering **ikke å stenge lasteskjermen strengt** Problemer med regelen og stengingen.
+  </Card>
+  <Card title="WebSender / RCON" icon="/images/doc-icons/ui-terminal.svg" href="/nb/troubleshooting/websender-rcon-and-command-delivery-problems">
+    Hvis kommandoene ikke overføres til spillserveren **TCP 8000** kontroll av port- og brannmursbegrensninger.
+  </Card>
+  <Card title="Skyflare & SSL" icon="/images/doc-icons/ui-earth.svg" href="/nb/troubleshooting/domain-and-dns">
+    Sammenlign DNS-postene med adressen du fikk fra webhotellet. Sjekk at HTTPS-sertifikatet dekker domenet.
+  </Card>
+  <Card title="Authme & kryptering" icon="/images/doc-icons/ui-key-round.svg" href="/nb/troubleshooting/authme-limboauth-and-registration-problems">
+    For passord samsvar av spillere som registrerer seg fra nettstedet **SHA256** Hash og LimboAuth MySQL-tilkobling.
+  </Card>
+  <Card title="E- post & SMTP" icon="/images/doc-icons/ui-mail.svg" href="/nb/troubleshooting/email-smtp-and-discord-bot-problems">
+    Hvis aktiveringsmeldinger ikke kommer frem, sjekk SMTP-innstillingene og SPF- og DKIM-postene.
+  </Card>
+</CardGroup>
+
+---
+
+## Problemer Løsning Sider etter emner
+
+Du kan kontakte nedenfor til detaljerte guider som er kompilert fra 800 faktiske kundesupportforespørsler og billetthistorikk:
+
+<CardGroup cols={2}>
+  <Card title="WAF og Laster inn skjerm" icon="/images/doc-icons/ui-shield-half.svg" href="/nb/troubleshooting/waf-and-loading-screen-preloader">
+    Privat Zonely WAF nettleser verifisering (utenom), regelen om å lukke lasteskjermen og 403/syklus problemer.
+  </Card>
+  <Card title="Domenenavn, DNS og Cloudflare" icon="/images/doc-icons/ui-earth.svg" href="/nb/troubleshooting/domain-and-dns">
+    Hvis feil nettsted åpnes eller du får en omdirigeringssløyfe, sjekk DNS-målet, rotmappen og HTTPS-omdirigeringene.
+  </Card>
+  <Card title="Servertilkobling og innloggingsadresse" icon="/images/doc-icons/ui-server.svg" href="/nb/troubleshooting/server-connection-login-address-and-player-status-problems">
+    Spillserver `play/oyna` Adressebinding, SRV opptak for private porter, antall live spillere (Query) og BungeeCord IP omdirigering.
+  </Card>
+  <Card title="AuthMe, LimboAuth og Registrering" icon="/images/doc-icons/ui-key-round.svg" href="/nb/troubleshooting/authme-limboauth-and-registration-problems">
+    'Enjoy Password' feil i spillet oppføringen, `SHA256` kryptering samsvarer og fjern MySQL (Port 3306) tillatelser.
+  </Card>
+  <Card title="WebSender og kommandolevering" icon="/images/doc-icons/ui-terminal.svg" href="/nb/troubleshooting/websender-rcon-and-command-delivery-problems">
+    Tilkobling tidsavbrudd feil, Port 8000 tilgang og hindre at kommandoer går tapt når spilleren er på nettet.
+  </Card>
+  <Card title="SonelyCore og lisens" icon="/images/doc-icons/ui-puzzle.svg" href="/nb/troubleshooting/zonelycore-plugin-and-license-problems">
+    Spigot/Paper server krav, GUI tilfelle meny kroker og ekstern IP-adresse lisens verifisering.
+  </Card>
+  <Card title="Betalingsmetoder og Webhook" icon="/images/doc-icons/ui-credit-card.svg" href="/nb/troubleshooting/payment-methods-and-webhook-notification-problems">
+    Kontroller betalingsvarsler.
+  </Card>
+  <Card title="Design, tema og logo" icon="/images/doc-icons/ui-palette.svg" href="/nb/troubleshooting/design-theme-and-logo-problems">
+    Ingen endring av opplastet logo, 90-100 KB størrelsesgrenser og `Ctrl + F5` Nettleser cache rengjøring trinn.
+  </Card>
+  <Card title="Bedrock og mobile spillere" icon="/images/doc-icons/ui-smartphone.svg" href="/nb/troubleshooting/bedrock-floodgate-and-mobile-player-problems">
+    Regulering av brukernavnsreglene (for registrering av hjorte/Flodgate spillere)`^\.?[a-zA-Z0-9_]{3,16}$`).
+  </Card>
+  <Card title="E-post, SMTP og Discord" icon="/images/doc-icons/ui-mail.svg" href="/nb/troubleshooting/email-smtp-and-discord-bot-problems">
+    Port 587 (TLS)/465 (SSL) separasjon, SPF-poster og Discord-botn Privilegert Gateway-intentskonfigurasjon.
+  </Card>
+</CardGroup>
+
+---
+
+## Informasjon trenger å gi støtteforespørsel når du vil
+
+Hvis problemet ditt fortsatt fortsetter, vennligst kontakt vårt tekniske team for å løse problemet i ett svar, vennligst fyll ut følgende informasjon i din støtteforespørsel:
+
+```text title="Støtteforespørselsmal"
+1. Domene: play.example.com eller example.com
+2. Problem og nøyaktig feilmelding: meldingen på skjermen eller i konsollen
+3. Skjermbilde / konsollogg: bilde eller lenke til loggen
+4. Serverprogramvare og versjon: Paper 1.20.4, Purpur 1.21 osv.
+5. Siste endring: DNS, oppdatering av et tillegg osv.
+6. Berørt side eller URL: /process/... eller /login
+```
+
+<Note>
+  Ikke del passordet ditt, databasepassordet eller API skjulte nøkler (Secret Key) i dine støtteforespørsler. Vårt tekniske team vil aldri be deg om passordet ditt.
+</Note>

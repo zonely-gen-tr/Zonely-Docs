@@ -1,0 +1,169 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kayıt güncelle",
+    "version": "1.0",
+    "description": "Kayıt güncelle işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Hosting_HostingUpdateController_POST",
+        "summary": "Kayıt güncelle",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Hosting"
+              ],
+              "default": "Hosting"
+            },
+            "example": "Hosting"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "HostingUpdateController"
+              ],
+              "default": "HostingUpdateController"
+            },
+            "example": "HostingUpdateController"
+          },
+          {
+            "name": "eggOption",
+            "in": "query",
+            "required": false,
+            "description": "İşlem alanı.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "description": "Başlık."
+                  },
+                  "content": {
+                    "type": "string",
+                    "description": "İçerik."
+                  },
+                  "svg": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "serverOption": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "id": {
+                    "type": "string",
+                    "description": "Kayıt kimliği."
+                  },
+                  "price": {
+                    "type": "string",
+                    "description": "Fiyat."
+                  },
+                  "ram": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "disk": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "cpu": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "port": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "mysql": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "backup": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "suspension": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "ip": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "alias": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "color": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "eggOption": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "image": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Görsel."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Hosting&container=HostingUpdateController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --form 'title=ALAN_DEGERI' \\\n  --form 'content=ALAN_DEGERI' \\\n  --form 'svg=ALAN_DEGERI' \\\n  --form 'serverOption=ALAN_DEGERI' \\\n  --form 'id=ALAN_DEGERI' \\\n  --form 'price=ALAN_DEGERI' \\\n  --form 'ram=ALAN_DEGERI' \\\n  --form 'disk=ALAN_DEGERI' \\\n  --form 'cpu=ALAN_DEGERI' \\\n  --form 'port=ALAN_DEGERI' \\\n  --form 'mysql=ALAN_DEGERI' \\\n  --form 'backup=ALAN_DEGERI' \\\n  --form 'suspension=ALAN_DEGERI' \\\n  --form 'ip=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

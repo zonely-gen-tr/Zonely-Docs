@@ -1,0 +1,42 @@
+---
+title: "Tường lửa và giao thông."
+description: "Cấu hình sự bảo vệ mạng có sẵn và kết nối mạng tùy chọn và cổng ra trò chơi."
+icon: "/images/doc-icons/rehberler--guvenlik-duvari.svg"
+---
+
+Kiểm tra bảo vệ xây dựng yêu cầu tới ứng dụng PHP. Hãy chọn phạm vi thời gian trong thẻ giao thông để xem lại xu hướng. Chi tiết quốc gia xuất hiện khi có dữ liệu vị trí.
+
+<a className="zn-doc-figure" href="/images/guide-202612/vi/security.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi92aS9zZWN1cml0eS5wbmciLCAib3JpZ2luYWxTcmMiOiAiL2ltYWdlcy9ndWlkZS0yMDI2MTIvdmkvc2VjdXJpdHktc291cmNlLnBuZyIsICJhbHQiOiAiQuG7mSBi4bqjbyB24buHIElQIHbDoCB0aGFuaCB0xrDhu51uZyBs4butYSBiw6puIG5nb8OgaSIsICJodG1sSW1hZ2UiOiB0cnVlLCAibG9jYWxlIjogInZpIiwgImxheW91dCI6IHsid2lkdGgiOiAxMjMwLCAiaGVpZ2h0IjogMTU3LCAiaW1hZ2VYIjogMCwgImltYWdlWSI6IDAsICJpbWFnZVdpZHRoIjogMTIzMCwgImJhY2tncm91bmQiOiAiIzBiMTExYiIsICJ0cmFuc3BhcmVudCI6IGZhbHNlfSwgInNoYXBlcyI6IFt7InR5cGUiOiAicmVjdCIsICJ4IjogMC4xMzc1MjI3Njg2NzAzMDk2NiwgInkiOiAwLjQ4NTcxNDI4NTcxNDI4NTcsICJ4MiI6IDAuMjI5NTA4MTk2NzIxMzExNDgsICJ5MiI6IDAuODIxNDI4NTcxNDI4NTcxNCwgImNvbG9yIjogIiM2MGE1ZmEiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjAxNTQ4MjY5NTgxMDU2NDY2MywgInkiOiAwLjY1NzE0Mjg1NzE0Mjg1NzEsICJjb2xvciI6ICIjNjBhNWZhIiwgInRleHQiOiAiMSIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX0sIHsidHlwZSI6ICJyZWN0IiwgIngiOiAwLjQ2MjY1OTM4MDY5MjE2NzU1LCAieSI6IDAuNDg1NzE0Mjg1NzE0Mjg1NywgIngyIjogMC41ODgzNDI0NDA4MDE0NTcxLCAieTIiOiAwLjgyMTQyODU3MTQyODU3MTQsICJjb2xvciI6ICIjYjE5NmZmIiwgIndpZHRoIjogMi41LCAidW5pdCI6IDEsICJmaWxsIjogZmFsc2UsICJ0aGVtZSI6ICJjdXN0b20ifSwgeyJ0eXBlIjogIm51bWJlciIsICJ4IjogMC42MDU2NDY2MzAyMzY3OTQyLCAieSI6IDAuNjU3MTQyODU3MTQyODU3MSwgImNvbG9yIjogIiNiMTk2ZmYiLCAidGV4dCI6ICIyIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfV19 */}
+<img src="/images/guide-202612/vi/security.png" alt="Bộ bảo vệ IP và thanh tường lửa bên ngoài" />
+{/* ze:END */}
+</a>
+
+1. Xem lại ngưỡng cho việc đăng nhập không thành công, mã thẩm tra sai và vi phạm quy tắc trong bảo vệ IP. Đặt chu kỳ quan sát và khối riêng.
+2. Dùng thẻ bảo vệ bên ngoài để định tuyến giao thông thông qua ủy nhiệm riêng. Các quy tắc xây dựng hoạt động mà không cần gói riêng.
+
+## Bảo vệ mạng và trò chơi bên ngoài
+
+**WAF** · [Windows](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Windows.zip) · [Linux](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Linux.zip) · [SHA256](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest)
+
+[Đọc hướng dẫn cài đặt dịch vụ](/vi/guides/service-installation)
+
+Hãy kiểm tra xem trình phục vụ Mạng gốc hoạt động trên HTTPS trước khi cài đặt. Hãy đặt địa chỉ IPv4 công cộng của nó trong cấu hình. Đối với cổng ra trò chơi, cũng ghi rõ địa chỉ máy phục vụ trò chơi và cổng.
+
+`setup.json → site` · `origin` · `game_origin` · `game_port`
+
+<a className="zn-doc-figure" href="/images/guide-202612/vi/edge.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi92aS9lZGdlLnBuZyIsICJvcmlnaW5hbFNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi92aS9lZGdlLXNvdXJjZS5wbmciLCAiYWx0IjogIk5hbWUiLCAiaHRtbEltYWdlIjogdHJ1ZSwgImxvY2FsZSI6ICJ2aSIsICJsYXlvdXQiOiB7IndpZHRoIjogNjkyLCAiaGVpZ2h0IjogNDczLCAiaW1hZ2VYIjogMCwgImltYWdlWSI6IDAsICJpbWFnZVdpZHRoIjogNjkyLCAiYmFja2dyb3VuZCI6ICIjMGIxMTFiIiwgInRyYW5zcGFyZW50IjogZmFsc2V9LCAic2hhcGVzIjogW3sidHlwZSI6ICJyZWN0IiwgIngiOiAwLjA3NDQzMzY1Njk1NzkyODgsICJ5IjogMC40NzYzMDMzMTc1MzU1NDUsICJ4MiI6IDAuOTI1NTY2MzQzMDQyMDcxMiwgInkyIjogMC41OTAwNDczOTMzNjQ5MjksICJjb2xvciI6ICIjNjBhNWZhIiwgIndpZHRoIjogMi41LCAidW5pdCI6IDEsICJmaWxsIjogZmFsc2UsICJ0aGVtZSI6ICJjdXN0b20ifSwgeyJ0eXBlIjogIm51bWJlciIsICJ4IjogMC4wNDM2ODkzMjAzODgzNDk1MTYsICJ5IjogMC41MzMxNzUzNTU0NTAyMzcsICJjb2xvciI6ICIjNjBhNWZhIiwgInRleHQiOiAiMSIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX0sIHsidHlwZSI6ICJyZWN0IiwgIngiOiAwLjA3NDQzMzY1Njk1NzkyODgsICJ5IjogMC42NjU4NzY3NzcyNTExODQ5LCAieDIiOiAwLjkyNTU2NjM0MzA0MjA3MTIsICJ5MiI6IDAuNzc5NjIwODUzMDgwNTY4NywgImNvbG9yIjogIiNiMTk2ZmYiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjA0MzY4OTMyMDM4ODM0OTUxNiwgInkiOiAwLjcyMjc0ODgxNTE2NTg3NjcsICJjb2xvciI6ICIjYjE5NmZmIiwgInRleHQiOiAiMiIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX0sIHsidHlwZSI6ICJyZWN0IiwgIngiOiAwLjYxNDg4NjczMTM5MTU4NTgsICJ5IjogMC44MTc1MzU1NDUwMjM2OTY2LCAieDIiOiAwLjgzMTcxNTIxMDM1NTk4NzEsICJ5MiI6IDAuOTE5NDMxMjc5NjIwODUzLCAiY29sb3IiOiAiIzU4ZGJjMSIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuNTg0MTQyMzk0ODIyMDA2NSwgInkiOiAwLjg2OTY2ODI0NjQ0NTQ5NzcsICJjb2xvciI6ICIjNThkYmMxIiwgInRleHQiOiAiMyIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX1dfQ== */}
+<img src="/images/guide-202612/vi/edge.png" alt="Name" />
+{/* ze:END */}
+</a>
+
+1. Hãy nhập địa chỉ quản lý. Đây là trường hợp khác với địa chỉ máy phục vụ gốc.
+2. Hãy nhập khóa quản lý tạo ra trong khi thiết lập.
+3. Kiểm tra kết nối và lưu kết quả thành công. Sau khi thay đổi DNS, nạp vào trang web và kiểm tra bản ghi giao thông.
+
+   `panel.json → waf` · `waf_key`
+
+Nếu bạn bật cổng ra trò chơi, bắt đầu với một người chơi thử. Hãy theo hướng dẫn bao gồm để chuyển tiếp địa chỉ người chơi. Hãy tin cậy chỉ cổng ra riêng của bạn.
+
+`real-ip/SETUP.txt`

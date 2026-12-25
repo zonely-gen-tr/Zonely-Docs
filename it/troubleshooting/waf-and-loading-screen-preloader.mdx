@@ -1,0 +1,57 @@
+---
+title: "Schermo di caricamento e WAF (Preloader)"
+description: "La regola di non chiudere la schermata di carico sul sito, problemi sperimentati quando privato Zonely WAF verifica del browser e chiudere."
+icon: "/images/doc-icons/ui-shield-half.svg"
+---
+
+Zonely è installato nella prima apertura del sito (precaricatore/schermo a schermo), non è un normale effetto di visualizzazione o standby estetico.Questo schermo, **Privato Zonely WAF (Web Application Firewall)** Il motore è uno scudo di sicurezza critico che gestisce la verifica del browser di millisecondi di fondo (sfida del browser) e la protezione del bot di livello 7.
+
+<Warning>
+  **Regola di sicurezza precisa:** Dal pannello di gestione, editor di temi o codici CSS/JS personalizzati (schermo `display: none`load con blocco settico ecc **non deve essere chiuso rigorosamente**. Chiusura di questa schermata porta a bloccare il tuo sito e bloccare visitatori legittimi.
+</Warning>
+
+---
+
+## Che cosa fa lo schermo di carico sul retro?
+
+I seguenti processi vengono presi in background quando il visitatore entra nel tuo sito:
+
+1. **Verifica del browser (JavaScript Challenge):** Se il visitatore è un vero e proprio umano / seer o un robot di attacco automatico, strumento di raschiatura o SQL browser di iniezione, esegue la scansione in 0.2 a 0,5 secondi.
+2. **Produzione di Interruttori di sessione di sicurezza:** Un token di sessione criptato speciale CSRF e WAF (token) viene assegnato alla sessione del visitatore.
+3. **La fornitura di Page Security:** La verifica è riuscita, il momento è caricato sullo schermo stesso scompare e il visitatore accede direttamente al sito.
+
+---
+
+## Che succede se lo schermo caricato è chiuso?
+
+Quando la schermata di carico è nascosta con CSS o disabilitato, questi problemi critici si presentano nel sistema:
+
+<AccordionGroup>
+  <Accordion title="1. 403 Ciclo di induzione proibita e infinita (Challenge Loop)" defaultOpen>
+    * **Problema:** WAF verifica browser cerca di aprire la pagina DOM senza completamento.
+    * **Conclusione:** Il motore di sicurezza rileva la richiesta dall'incoming come traffico di barca sospetto non colpito. L'errore `HTTP 403 Forbidden` viene dato o la pagina entra in loop senza fine ricaricando continuamente.
+  </Accordion>
+
+  <Accordion title="2. Perdita di token sugli acquisti di negozio e moduli di ingresso" defaultOpen>
+    * **Problema:** Logs e token di sicurezza CSRF che devono essere prodotti durante la schermata di caricamento non possono essere prodotti.
+    * **Conclusione:** Quando gli utenti ricevono prodotti dal negozio, caricano il saldo o compilano il modulo di registrazione/ingresso *"La verifica della sicurezza non funziona"* o *"Richiesta richiesta"* errore; il flusso di pagamento e di ordine viene interrotto.
+  </Accordion>
+
+  <Accordion title="3. Difensione contro lo strato 7 attacchi e Bot Blitz" defaultOpen>
+    * **Problema:** Ogni richiesta raw dal server viene inviata direttamente al database e al core PHP come filtro di filtraggio del robot viene saltato.
+    * **Conclusione:** Il server è completamente vulnerabile alle inondazioni HTTP, alle prove di conto con forza bruta e ai robot di spam automatizzati; rallenta o si blocca dal consumo over-source del sito.
+  </Accordion>
+
+  <Accordion title="4. Bianco Page e tema Interfaccia Morsetti">
+    * **Problema:** Le risorse di stile e script del tema sono strutturate per lavorare sincronizzazione con la verifica della sicurezza.
+    * **Conclusione:** Quando lo schermo è forzato, la cache del browser è all'uncinetto con WAF; uno schermo bianco vuoto (schermo bianco) può essere visto contro i visitatori.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Accurate l'uso e la soluzione
+
+* **Come display:** Zonely WAF è caricato schermo è completato non appena uno dei dieci di secondi per utenti legittimi e non influisce negativamente sull'esperienza dell'utente.
+* **Aggiungi CSS personalizzato:** Pannello di gestione -> Impostazioni tematiche -> Campo CSS personalizzato `.preloader { display: none; }` o non aggiungere come codici di nascondino. Se non hai aggiunto questi codici rimuovere immediatamente.
+* **Pulizie di Cache:** Dalla tastiera agli utenti che vivono in gioielli sulla schermata di carico `Ctrl + F5` (Per Mac `Cmd + Shift + R`) Consiglia la pulizia della cache del browser.

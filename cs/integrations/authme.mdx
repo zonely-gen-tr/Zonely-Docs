@@ -1,0 +1,92 @@
+---
+title: "AuthMe"
+description: "Záznamy Minecraft zápas s uživatelskou tabulkou webu."
+icon: "/images/doc-icons/baglantilar--authme.svg"
+---
+
+S AuthMe, můžete se připojit Minecraft a stránky účty do společné uživatelské tabulky. Připojení k účtu AuthMe, pokud produkt přikáže [WebSender](/cs/integrations/websender) nebo [ZonelyCore](/cs/integrations/zonelycore) Zvládneme to.
+
+## Připravte plugin
+
+[AuthMe příspěvky](https://github.com/AuthMe/AuthMeReloaded/releases) Získejte JAR soubor, který odpovídá vaší verzi serveru. **plugs/** Dejte ho do složky a spusťte server za účelem vytvoření souboru. Upravte konfiguraci při zavření serveru.
+
+## Make database match
+
+Zonely panel **Nastavení → Databáze** Otevřete část. Získejte adresu, port, jméno a přístupové informace z vlastní databáze. **Integrační stavitel → AuthMe** Kopírovat příspěvek z sekce. K dispozici **plug-ins/AuthMe/config.yml** ve složce **DataSource** Upravit část.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-03-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLWNzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJWeWJlcnRlIG1vZHVsLCBQcmUtIG5ha29uZmlndXJvdsOhbm8iLCJsb2NhbGUiOiJjcyIsImxheW91dCI6eyJ3aWR0aCI6MTE0OCwiaGVpZ2h0Ijo1MTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQwMDY5Njg2NDExMTQ5ODIsInkiOjAuMTM2MTg2NzcwNDI4MDE1NTUsIngyIjowLjI1NDM1NTQwMDY5Njg2NDEzLCJ5MiI6MC41NDA4NTYwMzExMjg0MDQ2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI2MzA2NjIwMjA5MDU5MjM0LCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzUyNjEzMjQwNDE4MTE4NiwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwieDIiOjAuOTU5OTMwMzEzNTg4ODUwMiwieTIiOjAuODM2NTc1ODc1NDg2MzgxMywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Njg2NDExMTQ5ODI1Nzg0LCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLnBuZyIsImNzIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1jcy5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-03-cs.png" alt="Select the plugin, Pre-configured" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Vyberte modul">Otevřít konfigurační návrh plugin budete připojit.</Card>
+  <Card title="2. Předobchodní nastavení">Kopírovat oddíl vytvořený vlastním odkazem.</Card>
+</CardGroup>
+
+<div className="zn-developer-code">
+
+```yaml title="pluginů / AuthMe / config.yml · příslušný oddíl"
+DataSource:
+  backend: MYSQL
+  caching: false
+  mySQLHost: 'db.example.com'
+  mySQLPort: 3306
+  mySQLDatabase: 'zonely'
+  mySQLUsername: 'zonely_game'
+  mySQLPassword: 'DATABASE_PASSWORD'
+  mySQLTablename: userslist
+  mySQLColumnId: id
+  mySQLColumnName: subname
+  mySQLRealName: nick
+  mySQLColumnPassword: password
+  mySQLColumnSalt: ''
+  mySQLColumnEmail: email
+  mySQLColumnLogged: authme_logged
+  mySQLColumnHasSession: authme_session
+  mySQLtotpKey: totp
+  mySQLColumnIp: ip
+  mySQLColumnLastLogin: authme_lastlogin
+  mySQLColumnRegisterDate: authme_created_at
+  mySQLColumnRegisterIp: authme_regip
+  mySQLlastlocX: x
+  mySQLlastlocY: y
+  mySQLlastlocZ: z
+  mySQLlastlocWorld: world
+  mySQLlastlocYaw: yaw
+  mySQLlastlocPitch: pitch
+  poolSize: 3
+  maxLifetime: 1140000
+```
+
+</div>
+
+Graf účtu v této mapě **Newslist**, přihlašovací jméno **subname**, jméno hráče **nick**, heslo **password** je oblast. Změnit informace o hostiteli a uživateli s vlastní databází. Získejte zálohu databáze před změnou stávající tabulky účtů.
+
+## Srovnat hesla
+
+Váš heslo šifrovací algoritmus stránky v konfiguraci AuthMe **passwordHash** by mělo být stejné jedno-on- one. Z panelu managementu, aby se šifrování typu stejné:
+
+**Settings → System Settings → Cryptographic Encryption**
+
+Zadejte sekci a algoritmus, který je vhodný pro konfiguraci AuthMe (např. **BCRYPT** nebo **SHA256**Select) Alternativně upravte algoritmus na Vašem souboru AuthMe podle aktivního výběru na panelu.
+
+<div className="zn-developer-code">
+
+```yaml title="Příklad pro stránku používající BCRYPT"
+settings:
+  security:
+    passwordHash: BCRYPT
+```
+
+</div>
+
+> [! WARNING]
+> Stávající registrovaná hesla nejsou automaticky přepočítávána při změně šifrovacího algoritmu. Na herním serveru `passwordHash` hodnota na webu `Kriptografik Şifreleme` Pokud jsou uživatelé bezkonkurenční, uživatelé obdrží při přihlášení do hry chybu v heslu.
+
+## Check the input
+
+Restartujte server a zkontrolujte databázový odkaz AuthMe. Pokud není účet nalezen, porovnejte formát tabulky a uživatelské jméno mapování; pokud je heslo zamítnuto, porovnejte formát hash. Nová registrace a změna hesla musí být zapsána do stejného záznamu uživatele.
+
+[AuthMe zdroj konfigurace](https://github.com/AuthMe/AuthMeReloaded) · [Databáze](/cs/guides/database) · [Nastavení systému](/cs/guides/system-settings) · [Spojovací a nástrojové nástroje](/cs/integrations/overview)

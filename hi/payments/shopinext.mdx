@@ -1,0 +1,55 @@
+---
+title: "Shopinext"
+description: "ग्राहक सूचना और स्टोर अधिसूचना पते को कनेक्ट करें।"
+icon: "/images/doc-icons/odemeler--shopinext.png"
+---
+
+<img src="/images/doc-icons/odemeler--shopinext.png" alt="Shopinext logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+ग्राहक सूचना और स्टोर अधिसूचना पते को कनेक्ट करें।
+
+## प्रदाता जानकारी प्राप्त करें
+
+Shopinext पैनल **मेरा खाता जानकारी → API** भाग को खुला। यदि आवश्यक हो तो अपनी साइट के डोमेन नाम और सर्वर आईपी रिकॉर्ड को पूरा करें। अनुमोदित लिंक की क्लाइंट जानकारी प्राप्त करें।
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopinext-4-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGluZXh0LTQtaGkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGluZXh0LTQtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi4KSX4KWN4KSw4KS+4KS54KSVIOCkuOClguCkmuCkqOCkviIsImxvY2FsZSI6ImhpIiwibGF5b3V0Ijp7IndpZHRoIjo1OTYsImhlaWdodCI6MTY0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1NDgsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDUzNjkxMjc1MTY3Nzg1MjM0LCJ5IjowLjE4MjkyNjgyOTI2ODI5MjY4LCJ4MiI6MC45NDYzMDg3MjQ4MzIyMTQ3LCJ5MiI6MC43ODY1ODUzNjU4NTM2NTg2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2MzA4NzI0ODMyMjE0NzYsInkiOjAuMTgyOTI2ODI5MjY4MjkyNjgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waW5leHQtNC5wbmciLCJoaSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waW5leHQtNC1oaS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopinext-4-hi.png" alt="Client Information" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. ग्राहक जानकारी">Client ID और हिडन कुंजी कॉपी आइकनों के साथ।</Card>
+</CardGroup>
+
+## Zonely रिकॉर्ड तैयार करें
+
+प्रबंधन पैनल **स्टोर → भुगतान विधि** भाग को खुला है। **भुगतान विधि** नए पंजीकरण के साथ तैयार करता है; **शीर्षक** उपयोगकर्ता को क्षेत्र में दिखाने के लिए नाम टाइप करता है। बुनियादी ढांचे की सूची **घर** चयन से।
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **ग्राहक ID** | Client_id. |
+| **Client Private Key** | Client_secret, owned by the same link. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-shopinext-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpbmV4dC1oaS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktc2hvcGluZXh0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuCkleCljeCksuCkvuCkh+CkguCknyDgpIbgpIjgpKHgpYAsIOCkleCljeCksuCkvuCkh+CkguCknyDgpLngpL/gpKHgpKgg4KSV4KWB4KSC4KSc4KWAIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjoxNzYsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4xNjQ3NzI3MjcyNzI3MjcyNywieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNDAzNDA5MDkwOTA5MDkwOSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjE2NDc3MjcyNzI3MjcyNzI3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC40NzE1OTA5MDkwOTA5MDkxLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC44MzkwNDQ3NDQzMTgxODE4LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNDcxNTkwOTA5MDkwOTA5MSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1zaG9waW5leHQucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpbmV4dC1oaS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-shopinext-hi.png" alt="Client ID, Client Hidden Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. क्लाइंट आईडी">उसी प्रदाता खाते में Enter क्लाइंट ID।</Card>
+  <Card title="2. क्लाइंट हिडन कुंजी">Enter ग्राहक की गुप्त कुंजी जानकारी उसी प्रदाता खाते पर।</Card>
+</CardGroup>
+
+## नोटिफिकेशन एड्रेस कनेक्ट करें
+
+आपके द्वारा **संपादित करें** रीओपेन में लॉग इन करने के बाद, **कॉलबैक URL** लाइन पर कॉपी बटन के साथ इस स्लिप का पूरा पता प्राप्त करें। इस पते को ट्रांसफर करें, जिसमें प्रदाता, क्वेरी पैरामीटर में अधिसूचना क्षेत्र शामिल है।
+
+इस पंजीकरण के लिए उत्पन्न Callback URL मान को Shopinext में अधिसूचना क्षेत्र में लिखें। जांचें कि प्रमाणीकरण त्रुटि में क्लाइंट की जानकारी और परिभाषित साइट / आईपी जानकारी उसी लिंक से संबंधित है।
+
+## प्रक्रिया का पालन करें
+
+भुगतान **स्टोर → भुगतान** अनुभाग से खुला है। प्रदाता की लेनदेन संख्या, राशि और भुगतान की स्थिति की तुलना संबंधित पंजीकरण के साथ करें। उत्पाद की निगरानी अलग-अलग रिकॉर्डों से की जाती है, जिसमें बैलेंस लोडिंग होता है।
+
+[शॉपिइन्ट स्रोत](https://api.shopinext.com/)· [भुगतान रिकॉर्ड और इतिहास](/hi/guides/payment-gateways)· [भुगतान विधि](/hi/payments/overview)

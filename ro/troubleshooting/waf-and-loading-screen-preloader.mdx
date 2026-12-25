@@ -1,0 +1,57 @@
+---
+title: "Ecranul WAF și de încărcare (Preloader)"
+description: "Regula de a nu închide ecranul de încărcare pe site-ul, probleme experimentate atunci când privat WAF navigator de verificare și închide."
+icon: "/images/doc-icons/ui-shield-half.svg"
+---
+
+Zonely este instalat la prima deschidere a site-ului (preloader/dom screen), nu este o animatie vizuala obisnuita sau efect estetic de standby. Acest ecran, **Private Zonely WAF (Web Application Firewall)** Motorul este un scut de securitate critic care ruleaza verificarea browserului de milisecunde din spate (provocare browser) si protectia la nivelul 7 bot.
+
+<Warning>
+  **Regula de siguranță precisă:** De la panoul de management, editor tematic sau coduri personalizate CSS/JS (`display: none`load ecran cu blocare septică etc. **nu trebuie să fie închis strict**. Închiderea acestui ecran duce la blocarea site-ului dvs. și blocarea vizitatorilor legitimi.
+</Warning>
+
+---
+
+## What Do The Load Screen on the Background?
+
+Următoarele procese sunt luate în fundal atunci când vizitatorul intră pe site-ul dumneavoastră:
+
+1. **Verificarea browser-ului (JavaScript Challenge):** Dacă vizitatorul este un adevărat om / seeer sau un robot de atac automat, instrument de răzuire sau SQL browser de injecție, se scanează în 0,2 - 0,5 secunde.
+2. **Producţia de schimbări de sesiune de securitate:** Un jeton special criptat CSRF și WAF (atenție) este atribuit sesiunii vizitatorilor.
+3. **Asigurarea securității paginilor:** Verificare este de succes, momentul este încărcat pe ecranul însuși dispare și vizitatorul se loghează direct în site-ul.
+
+---
+
+## Ce se întâmplă dacă ecranul încărcat este închis?
+
+Atunci când ecranul de încărcare este ascuns cu CSS special sau dezactivat, aceste probleme critice apar în sistem:
+
+<AccordionGroup>
+  <Accordion title="1. 403 Ciclul interzis și de adăugare infinită (Challenge Loop)" defaultOpen>
+    * **Problemă:** WAF de verificare a browser-ului încearcă să deschidă pagina DOM fără finalizare.
+    * **Concluzie:** Motorul de securitate detectează cererea de la intrare ca trafic suspect barca neafectat. Vizitatorii `HTTP 403 Forbidden` eroare este dat sau pagina intră bucla fără sfârșit prin reîncărcare continuă.
+  </Accordion>
+
+  <Accordion title="2. Pierderea jetoanelor la achiziţiile magazinului şi la formularele de intrare" defaultOpen>
+    * **Problemă:** Logs și jetoane de securitate CSRF care trebuie produse în timpul ecranului de încărcare nu pot fi produse.
+    * **Concluzie:** Când utilizatorii primesc produse din magazin, se încarcă soldul sau se completează formularul de înregistrare/inputare *"Verificarea securităţii eşuează"* sau eroare *"Cerere solicitată"*; plata și fluxul de ordine sunt întrerupte.
+  </Accordion>
+
+  <Accordion title="3. Definitivitatea împotriva layer 7 Atacuri și Bot Blitz" defaultOpen>
+    * **Problemă:** Fiecare cerere brută de pe server este trimisă direct în baza de date și PHP ca filtru de filtrare bot este omis.
+    * **Concluzie:** Serverul dumneavoastră este complet vulnerabil la HTTP inundații, teste de cont brute-forță și roboți spam automatizate; încetinește sau se blochează de la consumul de peste-sursă site-ului.
+  </Accordion>
+
+  <Accordion title="4. Cleme de interfață Pagină albă și temă">
+    * **Problemă:** Style and script actives of theme are structured to work sincronize with security verification.
+    * **Concluzie:** Când ecranul este forţat, cache-ul browser-ului este croşetat cu WAF; un ecran alb (White Screen) poate fi văzut împotriva vizitatorilor.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Use si Solutie exacte
+
+* **Drop as Display:** Zonely WAF este ecran încărcat este finalizat imediat ce unul dintre zecile de secunde pentru utilizatorii legitimi și nu afectează negativ experiența utilizatorilor.
+* **Adaugă personalizat CSS:** Panel de management -> Setări tematice -> Custom CSS câmp `.preloader { display: none; }` sau nu adăugați ca coduri de ascundere. Dacă nu ați adăugat aceste coduri imediat elimina.
+* **Curăţenie cache:** De la tastatură la utilizatorii care trăiesc în bijuterii pe ecranul de încărcare `Ctrl + F5` (For Mac `Cmd + Shift + R`) Recomandăți cache-ul browser-ului de curățare.

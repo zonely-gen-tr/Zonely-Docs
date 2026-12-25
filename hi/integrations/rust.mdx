@@ -1,0 +1,51 @@
+---
+title: "ZonelyCoreRust"
+description: "Rust स्क्रिप्ट को साइट एड्रेस, API कुंजी और सर्वर टोकन से कनेक्ट करें।"
+icon: "/images/doc-icons/baglantilar--rust.svg"
+---
+
+ZonelyCoreRust स्टोर कमांड को जंग सर्वर पर चलाता है जो उन्हें साइट से खींचता है। प्रत्येक गेम सर्वर का मालिक **सर्वर टोकन** है जो मूल्य से अलग है।
+
+## प्लगइन स्थापित करें
+
+[ZonelyCoreRust.cs](https://github.com/zonely-gen-tr/ZonelyCoreRust) फ़ाइल uMod/Oxide अपने सर्वर पर **Pipe/plugins/** इसे फ़ोल्डर में डाल दें। पहले लोड हो रहा है **oxy/config/ZonelyCoreRust.json** में शामिल हैं।
+
+## मैच साइट और स्विच
+
+<div className="zn-developer-code">
+
+```json title="जोनलीकोररस्ट.json · प्रासंगिक फ़ील्ड"
+{
+  "Website URL (e.g. https://example.com)": "https://example.com",
+  "API Key (shared with website)": "YOUR_RUST_API_KEY",
+  "Server Token (unique per Rust server)": "UNIQUE_SERVER_TOKEN"
+}
+```
+
+</div>
+
+**वेबसाइट URL** आपकी साइट HTTPS रूट पता है। **API कुंजी** साइट जंग API विन्यास के साथ आम मूल्य है। **सर्वर टोकन**This Rust सर्वर का टोकन है। निर्मित फ़ाइल में लंबे डोमेन नामों की रक्षा करें।
+
+## पैनल रिकॉर्ड तैयार करें
+
+प्रबंधन पैनल **स्टोर → सर्वर** भाग को खुला है। नया सर्वर जोड़ें या संबंधित रिकॉर्ड संपादित करें। **ZonelyCoreRust** चुनें। **सर्वर टोकन** प्लगइन पर सर्वर टोकन दर्ज करें। यदि आप एकाधिक जंग सर्वर का उपयोग करते हैं तो प्रत्येक को एक अलग टोकन दें।
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-rust-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1ydXN0LWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcnVzdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLgpLjgpLDgpY3gpLXgpLAg4KSf4KWL4KSV4KSoIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjc3MywiaGVpZ2h0IjozODMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjcyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNzU3MTgwMTU2NjU3OTYzNSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjkyNjAzNjIyNzE1NDA0NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjc1NzE4MDE1NjY1Nzk2MzUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXJ1c3QucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1ydXN0LWhpLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-rust-hi.png" alt="Server Token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. सर्वर टोकन">Enter अपने सर्वर विन्यास में प्रतिकार।</Card>
+</CardGroup>
+
+इस सर्वर से उत्पादों को कनेक्ट करें। API कुंजी सर्वर टोकन से अलग है; पैनल के टोकन क्षेत्र में API कुंजी नहीं लिखी।
+
+## पूंछ का पालन करें
+
+प्लगइन, साइट **/api/zcr/pull** अनुप्रयोग और पंजीकृत रिकॉर्ड **/api/zcr/ack** रिपोर्ट। इस API पथ को साइट के किनारे पर सुलभ होना चाहिए। कनेक्शन को जंग सर्वर से साइट तक सही सेट किया गया है।
+
+यदि कतार उपलब्ध नहीं है, तो साइट पते की जांच करें, HTTPS एक्सेस और API कुंजी; टोकन मैच अगर यह गलत सर्वर में संसाधित है। यदि आदेश काम नहीं करता है और अपेक्षित परिणाम नहीं देता है, तो अपने जंग प्लगइन के स्क्रिप्ट प्रारूप की जांच करें।
+
+[वास्तविक विन्यास क्षेत्र](https://github.com/zonely-gen-tr/ZonelyCoreRust/blob/main/ZonelyCoreRust.cs)· [सर्वर](/hi/guides/servers#zonelycorerust)· [कनेक्शन और उपकरण](/hi/integrations/overview)

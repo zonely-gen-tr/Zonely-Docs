@@ -1,0 +1,126 @@
+---
+title: "Coinbase"
+description: "Cryptocurrency-betalinger med Coinbase Commerce: API-nøkkel, webhook-adresse og delt hemmelige installasjonstrinn."
+icon: "/images/doc-icons/odemeler--coinbase.png"
+---
+
+<img src="/images/doc-icons/odemeler--coinbase.png" alt="Coinbase logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Coinbase betalingsmetode, **Coinbase Trading** Ved hjelp av sin infrastruktur, det lar deg laste automatisk balanse med populære kryptomynter som Bitcoin, Ethereum, Litecoin og USDT på nettstedet ditt.
+
+Myntbase betalingsregistrering **Hemmelig nøkkel** og **Webhook Key** Områdene tilhører handelsforbindelsen. Coinbase Business og CDP bruker forskjellige former for API og autentisering.
+
+## Registreringsområder
+
+| Zonely Area | Informasjon å skrive inn |
+| --- | --- |
+| **Secret Key** | API key generated from Coinbase Commerce panel (`Settings → Security`). |
+| **Webhook Key** | Shared secret key used to verify notification signatures (`Webhook Shared Secret`). |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-coinbase-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNvaW5iYXNlLW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jb2luYmFzZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTa2p1bHQgbsO4a2tlbCwgV2ViaG9vayBLZXkiLCJsb2NhbGUiOiJuYiIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjE1NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjE4ODMxMTY4ODMxMTY4ODMyLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC40NjEwMzg5NjEwMzg5NjEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4xODgzMTE2ODgzMTE2ODgzMiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNTM4OTYxMDM4OTYxMDM5LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC44MTE2ODgzMTE2ODgzMTE3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNTM4OTYxMDM4OTYxMDM5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNvaW5iYXNlLnBuZyIsIm5iIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jb2luYmFzZS1uYi5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-coinbase-nb.png" alt="Hidden Key, Webhook Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Skjult nøkkel">Enter API nøkkelen du opprettet på Coinbase Commerce-panelet.Z</Card>
+  <Card title="2. Webhook Key">Skriv inn den Delte hemmelige nøkkelen du mottar for Coinbase varsler.</Card>
+</CardGroup>
+
+## 1. Oppretter API Nøkkel (Gizli Nøkkel)
+
+Logg inn på Coinbase Commerce-panelet og lag API-nøkkelen din:
+
+1. Fra venstre meny eller øvre **Innstillinger** til siden.
+2. Topp faner **Nyheter** Klikk på fanen.
+3. **API-nøkler** ligger til høyre for kortet **Ny API Nøkkel** Klikk på knappen.
+4. Kopier den genererte API Nøkkelen til en trygg plassering og kopier den til din Zonely styringspanel **Hemmelig nøkkel** Lim inn i boksen.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-01-create-api-key-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAxLWNyZWF0ZS1hcGkta2V5LW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMS1jcmVhdGUtYXBpLWtleS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJOeSBBUEkgTsO4a2tlbCAob3BwcmV0dCBueSBBUEkgTsO4a2tlbCkiLCJsb2NhbGUiOiJuYiIsImxheW91dCI6eyJ3aWR0aCI6MjM1MiwiaGVpZ2h0Ijo1NDUsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjIzMDQsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuODE0NjI1ODUwMzQwMTM2LCJ5IjowLjY1NTA0NTg3MTU1OTYzMywieDIiOjAuOTI5ODQ2OTM4Nzc1NTEwMiwieTIiOjAuNzc2MTQ2Nzg4OTkwODI1NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MzQwOTg2Mzk0NTU3ODIzLCJ5IjowLjY1NTA0NTg3MTU1OTYzMywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMS1jcmVhdGUtYXBpLWtleS5wbmciLCJuYiI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDEtY3JlYXRlLWFwaS1rZXktbmIucG5nIn19 */}
+<img src="/images/panel/coinbase-20261028/coinbase-01-create-api-key-nb.png" alt="New API Key (Create New API Key)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Ny API-nøkkel">Klikk på knappen for å produsere en ny handel API Nøkkelen.</Card>
+</CardGroup>
+
+## 2. Legg til Webhook-endepunkt
+
+Et webhook-endepunkt bør defineres for å få øyeblikkelig tilgang til nettstedet ditt:
+
+1. **Innstillinger** Under menyen **Nyheter** Klikk på fanen.
+2. Nederst på siden **Webhook-abonnementer** ligger i delen **Legg til et endepunkt** Klikk på knappen.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-02-add-endpoint-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAyLWFkZC1lbmRwb2ludC1uYi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDItYWRkLWVuZHBvaW50LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkxlZ2cgdGlsIGV0IGVuZGVwdW5rdCAoTGVnZyB0aWwgZW5kZXB1bmt0KSIsImxvY2FsZSI6Im5iIiwibGF5b3V0Ijp7IndpZHRoIjoyMzUyLCJoZWlnaHQiOjExNDMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjIzMDQsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuNzkyNTE3MDA2ODAyNzIxMSwieSI6MC43ODU2NTE3OTM1MjU4MDkzLCJ4MiI6MC45MzI4MjMxMjkyNTE3MDA2LCJ5MiI6MC44NDQyNjk0NjYzMTY3MTA0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkzNzA3NDgyOTkzMTk3MjgsInkiOjAuNzg1NjUxNzkzNTI1ODA5MywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMi1hZGQtZW5kcG9pbnQucG5nIiwibmIiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAyLWFkZC1lbmRwb2ludC1uYi5wbmcifX0= */}
+<img src="/images/panel/coinbase-20261028/coinbase-02-add-endpoint-nb.png" alt="Add an endpoint (Add Endpoint)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Legg til et endepunkt">Klikk for å åpne den nye varslingsadressen sett inn vindu.</Card>
+</CardGroup>
+
+## 3. Webhook-varsling Adresse Definisjon
+
+Lukk **Ny Webhook-abonnement** modalvindu:
+
+1. Skriv inn din nettstedsmyntbase betalingsrute i varslingen URL-feltet:
+   ```txt
+   https://siteniz.com/process/coinbase
+   ```
+2. **Lagre** Bekrefte adressen ved å trykke på knappen.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-03-webhook-url-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAzLXdlYmhvb2stdXJsLW5iLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMy13ZWJob29rLXVybC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJXZWJob29rIHZhcnNsaW5nc2FkcmVzc2UgKGh0dHBzOi8vc2l0ZW5pei5jb20vcHJvY2Vzcy9jb2luYmFzZSksIExhZ3JlIChTYXZlKSIsImxvY2FsZSI6Im5iIiwibGF5b3V0Ijp7IndpZHRoIjoxMTQ4LCJoZWlnaHQiOjQzMCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTEwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNjAxMDQ1Mjk2MTY3MjQ3NCwieSI6MC40NTM0ODgzNzIwOTMwMjMyMywieDIiOjAuOTQyNTA4NzEwODAxMzkzOCwieTIiOjAuNjE4NjA0NjUxMTYyNzkwNywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTEyMTk1MTIxOTUxMjE5LCJ5IjowLjQ1MzQ4ODM3MjA5MzAyMzIzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNjAxMDQ1Mjk2MTY3MjQ3NCwieSI6MC42ODgzNzIwOTMwMjMyNTU5LCJ4MiI6MC45NDI1MDg3MTA4MDEzOTM4LCJ5MiI6MC44NTM0ODgzNzIwOTMwMjMzLCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1MTIxOTUxMjE5NTEyMTksInkiOjAuNjg4MzcyMDkzMDIzMjU1OSwidGV4dCI6IjIiLCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMy13ZWJob29rLXVybC5wbmciLCJuYiI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDMtd2ViaG9vay11cmwtbmIucG5nIn19 */}
+<img src="/images/panel/coinbase-20261028/coinbase-03-webhook-url-nb.png" alt="Webhook Notification Address (https://siteniz.com/process/coinbase), Save (Save)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Varsel adresse">`https://siteniz.com/process/coinbase` Skriv ruten.</Card>
+  <Card title="2. Lagre">Click for å fullføre Webhook registreringen.</Card>
+</CardGroup>
+
+## 4. Motta Webhook skjult nøkkel (delt hemmelighet)
+
+1. Webhook endepunkt vises i listen etter vellykket lagt til.
+2. Topp til høyre på Webhook-abonnementet kort **Vis felles hemmelighet** Klikk på knappen.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-04-show-shared-secret-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA0LXNob3ctc2hhcmVkLXNlY3JldC1uYi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDQtc2hvdy1zaGFyZWQtc2VjcmV0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlZpcyBmZWxsZXMgaGVtbWVsaWdoZXQgKFZpcyBkZW4gc2tqdWx0ZSBuw7hra2VsZW4gc29tIGJsaXIgYmV0YWx0KSIsImxvY2FsZSI6Im5iIiwibGF5b3V0Ijp7IndpZHRoIjoyMjI4LCJoZWlnaHQiOjM2MCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjE4MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC42MzQ2NDk5MTAyMzMzOTMyLCJ5IjowLjE5NDQ0NDQ0NDQ0NDQ0NDQ1LCJ4MiI6MC44MTA1OTI0NTk2MDUwMjY5LCJ5MiI6MC4zOTE2NjY2NjY2NjY2NjY2NiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44MTUwODA3ODk5NDYxNDAxLCJ5IjowLjE5NDQ0NDQ0NDQ0NDQ0NDQ1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA0LXNob3ctc2hhcmVkLXNlY3JldC5wbmciLCJuYiI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDQtc2hvdy1zaGFyZWQtc2VjcmV0LW5iLnBuZyJ9fQ== */}
+<img src="/images/panel/coinbase-20261028/coinbase-04-show-shared-secret-nb.png" alt="Show shared secret (Show The Hidden Key That Be Paid)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Vis felles hemmelighet">Click for å se den skjulte webhook signaturnøkkelen.</Card>
+</CardGroup>
+
+3. Lukk **Webhook Shared Secret** Klikk på kopiknappen ved siden av den skjulte nøkkelen i vinduet.
+4. Verdien du kopierte i din Zonely styringspanel **Webhook Key** Lim den inn i feltet og lagre betalingsmetoden.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-05-copy-shared-secret-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA1LWNvcHktc2hhcmVkLXNlY3JldC1uYi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDUtY29weS1zaGFyZWQtc2VjcmV0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IktvcGllciAoRGVsdCBoZW1tZWxpZyBuw7hra2VsKSIsImxvY2FsZSI6Im5iIiwibGF5b3V0Ijp7IndpZHRoIjoxMTQyLCJoZWlnaHQiOjQ0OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTA5NCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC44ODcwNDAyODAyMTAxNTc2LCJ5IjowLjQ2MjA1MzU3MTQyODU3MTQ1LCJ4MiI6MC45NDkyMTE5MDg5MzE2OTg4LCJ5MiI6MC42MjA1MzU3MTQyODU3MTQzLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1Nzk2ODQ3NjM1NzI2OCwieSI6MC40NjIwNTM1NzE0Mjg1NzE0NSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wNS1jb3B5LXNoYXJlZC1zZWNyZXQucG5nIiwibmIiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA1LWNvcHktc2hhcmVkLXNlY3JldC1uYi5wbmcifX0= */}
+<img src="/images/panel/coinbase-20261028/coinbase-05-copy-shared-secret-nb.png" alt="Copy (Shared Secret Key)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Kopier">Click for å kopiere den delte hemmelige nøkkelen til utklippstavlen.</Card>
+</CardGroup>
+
+## Handels- og forretningsforskjell
+
+Coinbase driver Trading-tjenesten som en separat integrasjon til Business. CDP API nøkkel-ID konverterer ikke lenken til å lime inn JWT nøkkel eller Business webhook abonnement ID i områder. Med API som kontoen din bruker, må du ha det samme produktet på nettstedets betalingslenke.
+
+[Coinbases handel → Bedrifts Migrasjon Beskrivelse](https://help.coinbase.com/nb/transitioning-from-coinbase-commerce-to-coinbase-business)forteller gjeldende trinn om kontoen og transaksjonshistorikken.
+
+## Transaksjonshistorie
+
+Tidligere transaksjoner **Kjøp → Betalinger** Sjekk transaksjonsnummer, beløp og status i seksjonen. Match transaksjonsposten på leverandørsiden med samme nummer.
+
+[Betalingsposter og historie](/nb/guides/payment-gateways) · [Betalingsformer](/nb/payments/overview)

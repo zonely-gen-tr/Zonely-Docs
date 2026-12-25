@@ -1,0 +1,171 @@
+---
+title: "Phòng thu trò chơi nhỏ"
+description: "Chuẩn bị thông tin trò chơi, mã HTML, bộ máy và phần thưởng; kiểm tra xem thử và bàn điều khiển."
+icon: "/images/doc-icons/rehberler--mini-oyunlar.svg"
+---
+
+## Kết nối trò chơi nhiều người chơi
+
+Mở thẻ máy phục vụ trò chơi mini. Gói cài đặt cửa Socket.IO cùng với Redis để lấy dữ liệu trong phòng. Chuẩn bị tập tin trò chơi và quy tắc riêng.
+
+**Minigame** · [Windows](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Windows.zip) · [Linux](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Linux.zip) · [SHA256](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest)
+
+[Đọc hướng dẫn cài đặt dịch vụ](/vi/guides/service-installation)
+
+<a className="zn-doc-figure" href="/images/guide-202612/vi/gateway.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi92aS9nYXRld2F5LnBuZyIsICJvcmlnaW5hbFNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi92aS9nYXRld2F5LXNvdXJjZS5wbmciLCAiYWx0IjogIk5hbWUiLCAiaHRtbEltYWdlIjogdHJ1ZSwgImxvY2FsZSI6ICJ2aSIsICJsYXlvdXQiOiB7IndpZHRoIjogMTAzOSwgImhlaWdodCI6IDQ0OSwgImltYWdlWCI6IDAsICJpbWFnZVkiOiAwLCAiaW1hZ2VXaWR0aCI6IDEwMzksICJiYWNrZ3JvdW5kIjogIiMwYjExMWIiLCAidHJhbnNwYXJlbnQiOiBmYWxzZX0sICJzaGFwZXMiOiBbeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuMDQ5NTY4OTY1NTE3MjQxMzgsICJ5IjogMC42NjgzMjkxNzcwNTczNTY2LCAieDIiOiAwLjk1MDQzMTAzNDQ4Mjc1ODcsICJ5MiI6IDAuNzg4MDI5OTI1MTg3MDMyNCwgImNvbG9yIjogIiM2MGE1ZmEiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjAyOTA5NDgyNzU4NjIwNjg5NiwgInkiOiAwLjcyODE3OTU1MTEyMjE5NDYsICJjb2xvciI6ICIjNjBhNWZhIiwgInRleHQiOiAiMSIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX0sIHsidHlwZSI6ICJyZWN0IiwgIngiOiAwLjc0MzUzNDQ4Mjc1ODYyMDcsICJ5IjogMC44Mjc5MzAxNzQ1NjM1OTEsICJ4MiI6IDAuODg3OTMxMDM0NDgyNzU4NywgInkyIjogMC45MzUxNjIwOTQ3NjMwOTIzLCAiY29sb3IiOiAiI2IxOTZmZiIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuNzIzMDYwMzQ0ODI3NTg2MiwgInkiOiAwLjg4Mjc5MzAxNzQ1NjM1OTEsICJjb2xvciI6ICIjYjE5NmZmIiwgInRleHQiOiAiMiIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX1dfQ== */}
+<img src="/images/guide-202612/vi/gateway.png" alt="Name" />
+{/* ze:END */}
+</a>
+
+1. Chép địa chỉ cửa ra từ tập tin kết nối. Hãy kiểm tra xem miền dịch vụ chỉ tới máy phục vụ đúng.
+2. Kiểm tra kết nối và lưu. Trong khi đăng ký, cửa ra cần phải đến nơi Mạng qua HTTPS.
+
+   `panel.json → game`
+
+## Kiểm tra chi tiết và phòng
+
+Thêm một trò chơi vào thẻ trò chơi. Hãy kiểm tra tên và mục nhập của nó. Hãy dùng tên sự kiện từ phần phát triển. Mở cùng một phòng với hai tài khoản khác nhau. Di chuyển kiểm tra, ghi chú, để lại và nhập lại trên cả hai màn hình.
+
+## Thêm mã trò chơi
+
+**Mã trò chơi nhỏ** Mở ô xem mã của thẻ. Chép tất cả các ví dụ sau và dán nó vào trường này; HTML, CSS và JavaScript được bao gồm trong cùng một mã.
+
+```html title="Săn ánh sáng — Bộ luật chơi nhỏ"
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title></title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090e20}
+canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+</style>
+<canvas tabindex="0" aria-label="Thu thập các bóng đèn và tránh các quả cầu đỏ"></canvas>
+<script>
+const c=document.querySelector('canvas'),g=c.getContext('2d');
+let w,h,p,stars,foes,count,lives,mode,shield,last=0,target=null,elapsed=0;
+const keys=new Set(),goal=12;
+function size(){w=innerWidth;h=innerHeight;c.width=w*devicePixelRatio;c.height=h*devicePixelRatio;g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);reset()}
+function point(){return{x:24+Math.random()*Math.max(1,w-48),y:85+Math.random()*Math.max(1,h-115)}}
+function reset(){p={x:w/2,y:h/2};stars=Array.from({length:7},point);foes=Array.from({length:3},(_,i)=>({x:(i+1)*w/4,y:90,vx:65+i*15,vy:50+i*15}));count=0;lives=3;mode='play';shield=1.5;elapsed=0;target=null;keys.clear()}
+function aim(e){const r=c.getBoundingClientRect();target={x:e.clientX-r.left,y:e.clientY-r.top}}
+c.onpointermove=aim;
+c.onpointerdown=e=>{c.focus();if(mode!=='play')reset();aim(e)};
+c.onkeydown=e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(mode!=='play'&&(e.key===' '||e.key==='Enter'))reset();keys.add(e.key.toLowerCase())};
+c.onkeyup=e=>keys.delete(e.key.toLowerCase());
+onblur=()=>keys.clear();onresize=size;
+function ball(x,y,r,color){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=color;g.fill()}
+function frame(t){const dt=Math.min((t-last)/1000||0,.035);last=t;elapsed+=dt;
+if(mode==='play'){
+ shield=Math.max(0,shield-dt);
+ let dx=0,dy=0;if(keys.has('a')||keys.has('arrowleft'))dx--;if(keys.has('d')||keys.has('arrowright'))dx++;if(keys.has('w')||keys.has('arrowup'))dy--;if(keys.has('s')||keys.has('arrowdown'))dy++;
+ if(dx||dy){target=null;const n=Math.hypot(dx,dy);p.x+=dx/n*280*dt;p.y+=dy/n*280*dt}
+ else if(target){const x=target.x-p.x,y=target.y-p.y,n=Math.hypot(x,y),step=Math.min(n,320*dt);if(n){p.x+=x/n*step;p.y+=y/n*step}}
+ p.x=Math.max(16,Math.min(w-16,p.x));p.y=Math.max(72,Math.min(h-16,p.y));
+ for(let i=0;i<stars.length;i++)if(Math.hypot(p.x-stars[i].x,p.y-stars[i].y)<25){count++;stars[i]=point();if(count>=goal){mode='win';break}}
+ for(const f of foes){f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.x<16||f.x>w-16){f.vx*=-1;f.x=Math.max(16,Math.min(w-16,f.x))}if(f.y<75||f.y>h-16){f.vy*=-1;f.y=Math.max(75,Math.min(h-16,f.y))}if(mode==='play'&&!shield&&Math.hypot(p.x-f.x,p.y-f.y)<29){lives--;shield=1.5;if(!lives)mode='lose'}}
+}
+g.fillStyle='#090e20';g.fillRect(0,0,w,h);
+g.strokeStyle='#17213d';g.lineWidth=1;for(let x=0;x<w;x+=45){g.beginPath();g.moveTo(x,65);g.lineTo(x,h);g.stroke()}for(let y=65;y<h;y+=45){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
+g.fillStyle='#1d2944';g.fillRect(22,27,Math.max(1,w-130),8);g.fillStyle='#54e6c7';g.fillRect(22,27,Math.max(1,w-130)*Math.min(1,count/goal),8);
+for(let i=0;i<3;i++)ball(w-76+i*23,31,6,i<lives?'#fb7185':'#28324c');
+for(const s of stars){ball(s.x,s.y,11+Math.sin(elapsed*3+s.x)*2,'#173a49');ball(s.x,s.y,5,'#69f5d2')}
+for(const f of foes){ball(f.x,f.y,18,'#421d35');ball(f.x,f.y,11,'#fb7185')}
+if(!shield||Math.floor(elapsed*10)%2) {ball(p.x,p.y,21,'#352951');ball(p.x,p.y,13,'#b6a0ff');ball(p.x-4,p.y-4,4,'#f5f1ff')}
+if(mode!=='play'){g.fillStyle='#090e20d9';g.fillRect(0,0,w,h);g.strokeStyle=mode==='win'?'#69f5d2':'#fb7185';g.lineWidth=5;g.beginPath();g.arc(w/2,h/2,45,0,Math.PI*2);g.stroke();g.fillStyle='#ffffff';g.beginPath();g.moveTo(w/2-9,h/2-17);g.lineTo(w/2+18,h/2);g.lineTo(w/2-9,h/2+17);g.closePath();g.fill()}
+requestAnimationFrame(frame)}
+size();requestAnimationFrame(frame);
+</script>
+</html>
+```
+
+Bằng cách di chuyển con chuột, gõ màn hình hay **WASD / with arrow keys** Quản lý cầu màu tím. Thu thập các đèn xanh lá cây và tránh các quả cầu đỏ. Vòng được hoàn thành khi có hai đèn được thu thập; nếu ba có thể kết thúc, các vòng kết thúc. Bắt đầu khởi động lại bằng cách nhấn biểu tượng chơi ở giữa.
+
+## Chỉnh sửa biểu đồ trò chơi
+
+**Biểu đồ Trò chơi** Thêm và kết nối nút trên thẻ. Hãy sửa nút đầu của nút đã chọn từ trường bên phải đến sự kiện, giá trị và chú thích.
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-03-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDMtdmkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDMtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU+G7rWEgZMOybmcgY2jhuqN5IHPhu7Ega2nhu4duIiwibG9jYWxlIjoidmkiLCJsYXlvdXQiOnsid2lkdGgiOjExMjgsImhlaWdodCI6ODMyLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDgwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MDc4MDE0MTg0Mzk3MTYzNSwieSI6MC4yNjIwMTkyMzA3NjkyMzA4LCJ4MiI6MC42OTMyNjI0MTEzNDc1MTc4LCJ5MiI6MC44Njc3ODg0NjE1Mzg0NjE2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjcwMjEyNzY1OTU3NDQ2ODEsInkiOjAuMjYyMDE5MjMwNzY5MjMwOCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvbWluaS1veXVubGFyLTAzLnBuZyIsInZpIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvbWluaS1veXVubGFyLTAzLXZpLnBuZyJ9fQ== */}
+<img src="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-03-vi.png" alt="Edit the event flow" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Hiệu chỉnh dòng sự kiện">Kết nối khởi động và kết thúc nút; chỉnh sự kiện nút đã chọn từ bên phải.</Card>
+</CardGroup>
+
+Tên sự kiện khớp trong trường hợp có mã trò chơi. Bộ điều chỉnh dòng chảy; chuyển động, vẽ và va chạm được chuẩn bị trong mã trò chơi. HTML.
+
+## Tìm ra giải thưởng
+
+**Giải thưởng** Chuẩn bị thẻ tín dụng, sản phẩm hoặc máy chủ so sánh với thẻ tab. **Nhà phát triển** Kết nối trò chơi với cuộc gọi của phần thưởng hiển thị trên thẻ.
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-04-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDQtdmkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDQtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiS2jDs2EgcGjhuqduIHRoxrDhu59uZyIsImxvY2FsZSI6InZpIiwibGF5b3V0Ijp7IndpZHRoIjoxMTI4LCJoZWlnaHQiOjc1MiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTA4MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNzM1ODE1NjAyODM2ODc5NCwieSI6MC4zNTM3MjM0MDQyNTUzMTkyLCJ4MiI6MC45MjY0MTg0Mzk3MTYzMTIxLCJ5MiI6MC41MjY1OTU3NDQ2ODA4NTEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTM1MjgzNjg3OTQzMjYyNCwieSI6MC4zNTM3MjM0MDQyNTUzMTkyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDQucG5nIiwidmkiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDQtdmkucG5nIn19 */}
+<img src="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-04-vi.png" alt="Reward key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1, công tắc giải thưởng.">Khớp phím phần thưởng với phím tương ứng Zonely Gọi mã số game.</Card>
+</CardGroup>
+
+Mẫu Light Hunt cho thấy trò chơi cơ bản. kết nối việc thắng cuộc với điều kiện Zonely kết nối; chuẩn bị kết quả xác nhận kết quả và phần thưởng với máy chủ trò chơi của bạn.
+
+## Xem thử trận đấu
+
+**Thử nghiệm trò chơi** Trên thẻ **Bắt đầu trò chơi** Hãy bấm cái nút, kiểm tra di chuyển, bộ sưu tập ánh sáng, cuộc sống và kết thúc tour, bạn có thể mở vòng mới với biểu tượng trò chơi ở cuối chuyến lưu diễn.
+
+<a className="zn-doc-figure" href="/images/panel/minigame-code-20261028/light-hunt-vi.png" target="_blank" rel="noreferrer">
+<img src="/images/panel/minigame-code-20261028/light-hunt-vi.png" alt="Textless Light Hunting game: purple player, green lights, red obstacles and can icons" />
+</a>
+
+<CardGroup cols={1}>
+  <Card title="Xem thử săn sáng">Thu thập đèn, tránh các quả cầu đỏ và điền vào thanh tiến trình.</Card>
+</CardGroup>
+
+Một trò chơi đơn độc, kết hợp các phòng chung, chuyển động và trò chơi với các liên kết bạn chọn trong khi chuẩn bị trò chơi đa người chơi.
+
+## Theo dõi bàn điều khiển và người dùng hoạt động
+
+**bàn điều khiển** Theo dõi các sự kiện và thông điệp lỗi từ thẻ tab. Sửa đổi vùng chứa tương ứng bằng cách phân biệt lỗi kết nối máy phục vụ với lỗi trong mã trò chơi.
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-06-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDYtdmkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDYtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiYsOgbiDEkWnhu4F1IGtoaeG7g24iLCJsb2NhbGUiOiJ2aSIsImxheW91dCI6eyJ3aWR0aCI6MTEyOCwiaGVpZ2h0Ijo4MzIsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwODAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDU1ODUxMDYzODI5Nzg3MjksInkiOjAuMzA0MDg2NTM4NDYxNTM4NDQsIngyIjowLjcxNDUzOTAwNzA5MjE5ODUsInkyIjowLjk2OTk1MTkyMzA3NjkyMzEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzIzNDA0MjU1MzE5MTQ5LCJ5IjowLjMwNDA4NjUzODQ2MTUzODQ0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDYucG5nIiwidmkiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDYtdmkucG5nIn19 */}
+<img src="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-06-vi.png" alt="console" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1.">Hãy xem các sự kiện và thông điệp lỗi của phiên chạy trực tiếp ở đây. Các sự kiện xuất hiện ở đây khi phiên chạy được mở.</Card>
+</CardGroup>
+
+**Người chơi năng động** Thẻ liệt kê những người dùng đăng nhập vào trò chơi đã lưu. Để làm cho một xem hồ sơ, phiên chạy trò chơi trực tiếp phải được mở.
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-07-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDctdmkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDctc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTmfGsOG7nWkgZMO5bmcgaG/huqF0IMSR4buZbmciLCJsb2NhbGUiOiJ2aSIsImxheW91dCI6eyJ3aWR0aCI6MTEyOCwiaGVpZ2h0Ijo5NjgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwODAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDczNTgxNTYwMjgzNjg3OTQsInkiOjAuNDMzODg0Mjk3NTIwNjYxMTYsIngyIjowLjkyNjQxODQzOTcxNjMxMjEsInkyIjowLjc2MTM2MzYzNjM2MzYzNjQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTM1MjgzNjg3OTQzMjYyNCwieSI6MC40MzM4ODQyOTc1MjA2NjExNiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvbWluaS1veXVubGFyLTA3LnBuZyIsInZpIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvbWluaS1veXVubGFyLTA3LXZpLnBuZyJ9fQ== */}
+<img src="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-07-vi.png" alt="Active users" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Người dùng hoạt động">Trình khách đăng nhập trực tiếp được liệt kê trong trò chơi đã lưu.</Card>
+</CardGroup>
+
+## Xem lại và lưu các phương pháp kết nối
+
+**Nhà phát triển** Bắt đầu, hành động, điểm và kết quả sự kiện từ ví dụ hiện thời trên thẻ. Khớp phương pháp bạn dùng trong mã trò chơi với định dạng liên kết hiển thị ở đây.
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-08-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDgtdmkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDgtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU0RLIGjGsOG7m25nIGThuqtuIHbDoCBsacOqbiBr4bq/dCIsImxvY2FsZSI6InZpIiwibGF5b3V0Ijp7IndpZHRoIjoxMTI4LCJoZWlnaHQiOjEyMjEsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwODAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDgwNjczNzU4ODY1MjQ4MjMsInkiOjAuNTA2MTQyNTA2MTQyNTA2MiwieDIiOjAuOTE5MzI2MjQxMTM0NzUxOCwieTIiOjAuODY2NTAyODY2NTAyODY2NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MjgxOTE0ODkzNjE3MDIxLCJ5IjowLjUwNjE0MjUwNjE0MjUwNjIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvdG9vbHMtaW50ZWdyYXRpb25zLWd1aWRlLTIwMjYxMDI3L21pbmktb3l1bmxhci0wOC5wbmciLCJ2aSI6Ii9pbWFnZXMvcGFuZWwvdG9vbHMtaW50ZWdyYXRpb25zLWd1aWRlLTIwMjYxMDI3L21pbmktb3l1bmxhci0wOC12aS5wbmcifX0= */}
+<img src="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-08-vi.png" alt="SDK and link guide" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. SDK và hướng dẫn liên kết">Hãy có hợp đồng của trò chơi, điểm số và kết quả sự kiện với phương pháp cầu sẵn sàng.</Card>
+</CardGroup>
+
+Danh sách chính **Máy chủ trò chơi nhỏ** Với thẻ này, bạn có thể theo dõi trạng thái cài đặt và thao tác của máy phục vụ riêng. Tải lên thông tin, mã, biểu đồ và phần thưởng, rồi đăng ký trò chơi. Hãy kiểm tra xem có thăm dò một lượt bằng cách mở trò chơi hoạt động bên người dùng.

@@ -1,0 +1,171 @@
+---
+title: "Minigame Studio"
+description: "Prepare game information, HTML code, scheme and rewards; check preview and console."
+icon: "/images/doc-icons/rehberler--mini-oyunlar.svg"
+---
+
+## Connect a multiplayer game
+
+Open the minigame servers tab. The package installs the Socket.IO gateway together with Redis for room data. Prepare the game files and rules separately.
+
+**Minigame** · [Windows](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Windows.zip) · [Linux](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Linux.zip) · [SHA256](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest)
+
+[Read the service installation guide](/en/guides/service-installation)
+
+<a className="zn-doc-figure" href="/images/guide-202612/en/gateway.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9lbi9nYXRld2F5LnBuZyIsICJvcmlnaW5hbFNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9lbi9nYXRld2F5LXNvdXJjZS5wbmciLCAiYWx0IjogIkdhbWUgZ2F0ZXdheSBhZGRyZXNzIGFuZCBjb25uZWN0aW9uIHRlc3QiLCAiaHRtbEltYWdlIjogdHJ1ZSwgImxvY2FsZSI6ICJlbiIsICJsYXlvdXQiOiB7IndpZHRoIjogMTAzOSwgImhlaWdodCI6IDQ0OSwgImltYWdlWCI6IDAsICJpbWFnZVkiOiAwLCAiaW1hZ2VXaWR0aCI6IDEwMzksICJiYWNrZ3JvdW5kIjogIiMwYjExMWIiLCAidHJhbnNwYXJlbnQiOiBmYWxzZX0sICJzaGFwZXMiOiBbeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuMDQ5NTY4OTY1NTE3MjQxMzgsICJ5IjogMC42NjgzMjkxNzcwNTczNTY2LCAieDIiOiAwLjk1MDQzMTAzNDQ4Mjc1ODcsICJ5MiI6IDAuNzg4MDI5OTI1MTg3MDMyNCwgImNvbG9yIjogIiM2MGE1ZmEiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjAyOTA5NDgyNzU4NjIwNjg5NiwgInkiOiAwLjcyODE3OTU1MTEyMjE5NDYsICJjb2xvciI6ICIjNjBhNWZhIiwgInRleHQiOiAiMSIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX0sIHsidHlwZSI6ICJyZWN0IiwgIngiOiAwLjczMzgzNjIwNjg5NjU1MTcsICJ5IjogMC44Mjc5MzAxNzQ1NjM1OTEsICJ4MiI6IDAuODgwMzg3OTMxMDM0NDgyOCwgInkyIjogMC45MzUxNjIwOTQ3NjMwOTIzLCAiY29sb3IiOiAiI2IxOTZmZiIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuNzEzMzYyMDY4OTY1NTE3MiwgInkiOiAwLjg4Mjc5MzAxNzQ1NjM1OTEsICJjb2xvciI6ICIjYjE5NmZmIiwgInRleHQiOiAiMiIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX1dfQ== */}
+<img src="/images/guide-202612/en/gateway.png" alt="Game gateway address and connection test" />
+{/* ze:END */}
+</a>
+
+1. Copy the gateway address from the connection file. Check that the service domain points to the correct server.
+2. Test the connection and save. During registration the gateway needs to reach your site over HTTPS.
+
+   `panel.json → game`
+
+## Game details and room test
+
+Add a game in the games tab. Check its name and entry file. Use the event names from the developer section. Open the same room with two different accounts. Verify movement, scoring, leaving and rejoining on both screens.
+
+## Add game code
+
+**Minigame Codes** Open the code view of the tab. Copy all the following example and paste it into this field; HTML, CSS and JavaScript are included in the same code.
+
+```html title="Light Hunt — Minigame Codes"
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title></title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090e20}
+canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+</style>
+<canvas tabindex="0" aria-label="Collect the lights and avoid the red orbs"></canvas>
+<script>
+const c=document.querySelector('canvas'),g=c.getContext('2d');
+let w,h,p,stars,foes,count,lives,mode,shield,last=0,target=null,elapsed=0;
+const keys=new Set(),goal=12;
+function size(){w=innerWidth;h=innerHeight;c.width=w*devicePixelRatio;c.height=h*devicePixelRatio;g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);reset()}
+function point(){return{x:24+Math.random()*Math.max(1,w-48),y:85+Math.random()*Math.max(1,h-115)}}
+function reset(){p={x:w/2,y:h/2};stars=Array.from({length:7},point);foes=Array.from({length:3},(_,i)=>({x:(i+1)*w/4,y:90,vx:65+i*15,vy:50+i*15}));count=0;lives=3;mode='play';shield=1.5;elapsed=0;target=null;keys.clear()}
+function aim(e){const r=c.getBoundingClientRect();target={x:e.clientX-r.left,y:e.clientY-r.top}}
+c.onpointermove=aim;
+c.onpointerdown=e=>{c.focus();if(mode!=='play')reset();aim(e)};
+c.onkeydown=e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(mode!=='play'&&(e.key===' '||e.key==='Enter'))reset();keys.add(e.key.toLowerCase())};
+c.onkeyup=e=>keys.delete(e.key.toLowerCase());
+onblur=()=>keys.clear();onresize=size;
+function ball(x,y,r,color){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=color;g.fill()}
+function frame(t){const dt=Math.min((t-last)/1000||0,.035);last=t;elapsed+=dt;
+if(mode==='play'){
+ shield=Math.max(0,shield-dt);
+ let dx=0,dy=0;if(keys.has('a')||keys.has('arrowleft'))dx--;if(keys.has('d')||keys.has('arrowright'))dx++;if(keys.has('w')||keys.has('arrowup'))dy--;if(keys.has('s')||keys.has('arrowdown'))dy++;
+ if(dx||dy){target=null;const n=Math.hypot(dx,dy);p.x+=dx/n*280*dt;p.y+=dy/n*280*dt}
+ else if(target){const x=target.x-p.x,y=target.y-p.y,n=Math.hypot(x,y),step=Math.min(n,320*dt);if(n){p.x+=x/n*step;p.y+=y/n*step}}
+ p.x=Math.max(16,Math.min(w-16,p.x));p.y=Math.max(72,Math.min(h-16,p.y));
+ for(let i=0;i<stars.length;i++)if(Math.hypot(p.x-stars[i].x,p.y-stars[i].y)<25){count++;stars[i]=point();if(count>=goal){mode='win';break}}
+ for(const f of foes){f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.x<16||f.x>w-16){f.vx*=-1;f.x=Math.max(16,Math.min(w-16,f.x))}if(f.y<75||f.y>h-16){f.vy*=-1;f.y=Math.max(75,Math.min(h-16,f.y))}if(mode==='play'&&!shield&&Math.hypot(p.x-f.x,p.y-f.y)<29){lives--;shield=1.5;if(!lives)mode='lose'}}
+}
+g.fillStyle='#090e20';g.fillRect(0,0,w,h);
+g.strokeStyle='#17213d';g.lineWidth=1;for(let x=0;x<w;x+=45){g.beginPath();g.moveTo(x,65);g.lineTo(x,h);g.stroke()}for(let y=65;y<h;y+=45){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
+g.fillStyle='#1d2944';g.fillRect(22,27,Math.max(1,w-130),8);g.fillStyle='#54e6c7';g.fillRect(22,27,Math.max(1,w-130)*Math.min(1,count/goal),8);
+for(let i=0;i<3;i++)ball(w-76+i*23,31,6,i<lives?'#fb7185':'#28324c');
+for(const s of stars){ball(s.x,s.y,11+Math.sin(elapsed*3+s.x)*2,'#173a49');ball(s.x,s.y,5,'#69f5d2')}
+for(const f of foes){ball(f.x,f.y,18,'#421d35');ball(f.x,f.y,11,'#fb7185')}
+if(!shield||Math.floor(elapsed*10)%2) {ball(p.x,p.y,21,'#352951');ball(p.x,p.y,13,'#b6a0ff');ball(p.x-4,p.y-4,4,'#f5f1ff')}
+if(mode!=='play'){g.fillStyle='#090e20d9';g.fillRect(0,0,w,h);g.strokeStyle=mode==='win'?'#69f5d2':'#fb7185';g.lineWidth=5;g.beginPath();g.arc(w/2,h/2,45,0,Math.PI*2);g.stroke();g.fillStyle='#ffffff';g.beginPath();g.moveTo(w/2-9,h/2-17);g.lineTo(w/2+18,h/2);g.lineTo(w/2-9,h/2+17);g.closePath();g.fill()}
+requestAnimationFrame(frame)}
+size();requestAnimationFrame(frame);
+</script>
+</html>
+```
+
+By moving the mouse, tapping the screen or **WASD / with arrow keys** Manage purple sphere. Collect green lights and avoid red spheres. The round is completed when two lights are collected; if three can ends, the round ends. Start re-start by pressing the playing icon in the middle.
+
+## Edit game chart
+
+**Game Diagram** Add and connect nodes on the tab. Edit the header of the selected nodes from the field right to the event, value and note.
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-03-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDMtZW4ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDMtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiRWRpdCB0aGUgZXZlbnQgZmxvdyIsImxvY2FsZSI6ImVuIiwibGF5b3V0Ijp7IndpZHRoIjoxMTI4LCJoZWlnaHQiOjgzMiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTA4MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDA3ODAxNDE4NDM5NzE2MzUsInkiOjAuMjYyMDE5MjMwNzY5MjMwOCwieDIiOjAuNjkzMjYyNDExMzQ3NTE3OCwieTIiOjAuODY3Nzg4NDYxNTM4NDYxNiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43MDIxMjc2NTk1NzQ0NjgxLCJ5IjowLjI2MjAxOTIzMDc2OTIzMDgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvdG9vbHMtaW50ZWdyYXRpb25zLWd1aWRlLTIwMjYxMDI3L21pbmktb3l1bmxhci0wMy5wbmciLCJlbiI6Ii9pbWFnZXMvcGFuZWwvdG9vbHMtaW50ZWdyYXRpb25zLWd1aWRlLTIwMjYxMDI3L21pbmktb3l1bmxhci0wMy1lbi5wbmcifX0= */}
+<img src="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-03-en.png" alt="Edit the event flow" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Edit the event flow">Connect start and end nodes; edit the event of selected nodes from right.</Card>
+</CardGroup>
+
+Match event names in the event with the game code. Scheme regulates flow; motion, drawing and collision behavior are prepared in the game code in HTML.
+
+## Identify the Award
+
+**Awards** Prepare the credit, product or server command comparison from the tab. Here’s the reward key, **Developer** Connect your game with the call of the prize shown on the tab.
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-04-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDQtZW4ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDQtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiUmV3YXJkIGtleSIsImxvY2FsZSI6ImVuIiwibGF5b3V0Ijp7IndpZHRoIjoxMTI4LCJoZWlnaHQiOjc1MiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTA4MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNzM1ODE1NjAyODM2ODc5NCwieSI6MC4zNTM3MjM0MDQyNTUzMTkyLCJ4MiI6MC45MjY0MTg0Mzk3MTYzMTIxLCJ5MiI6MC41MjY1OTU3NDQ2ODA4NTEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTM1MjgzNjg3OTQzMjYyNCwieSI6MC4zNTM3MjM0MDQyNTUzMTkyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDQucG5nIiwiZW4iOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDQtZW4ucG5nIn19 */}
+<img src="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-04-en.png" alt="Reward key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Award switch">Match the reward key with the corresponding Zonely call on the game code.</Card>
+</CardGroup>
+
+Light Hunt sample shows basic play. If you want to give prizes, connect the tour winning condition to Zonely connection; prepare the result verification and reward terms with your gaming server.
+
+## Preview the game
+
+**Test the Game** On the tab **Start the game** Use the button. Check the movement, light collection, lives and tour end. You can open new round with the play icon at the end of the tour.
+
+<a className="zn-doc-figure" href="/images/panel/minigame-code-20261028/light-hunt-en.png" target="_blank" rel="noreferrer">
+<img src="/images/panel/minigame-code-20261028/light-hunt-en.png" alt="Textless Light Hunting game: purple player, green lights, red obstacles and can icons" />
+</a>
+
+<CardGroup cols={1}>
+  <Card title="Light Hunt preview">Collect lights, avoid red spheres and fill out the progress bar.</Card>
+</CardGroup>
+
+Sample game is single personality. Match the common room, movement and gaming status with the link infrastructure you choose while preparing a multiplayer game.
+
+## Monitor Console and active users
+
+**console** Follow the session events and error messages from the tab. Fix the corresponding space by distinguishing server connection error with the error in the game code.
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-06-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDYtZW4ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDYtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiY29uc29sZSIsImxvY2FsZSI6ImVuIiwibGF5b3V0Ijp7IndpZHRoIjoxMTI4LCJoZWlnaHQiOjgzMiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTA4MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNTU4NTEwNjM4Mjk3ODcyOSwieSI6MC4zMDQwODY1Mzg0NjE1Mzg0NCwieDIiOjAuNzE0NTM5MDA3MDkyMTk4NSwieTIiOjAuOTY5OTUxOTIzMDc2OTIzMSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43MjM0MDQyNTUzMTkxNDksInkiOjAuMzA0MDg2NTM4NDYxNTM4NDQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvdG9vbHMtaW50ZWdyYXRpb25zLWd1aWRlLTIwMjYxMDI3L21pbmktb3l1bmxhci0wNi5wbmciLCJlbiI6Ii9pbWFnZXMvcGFuZWwvdG9vbHMtaW50ZWdyYXRpb25zLWd1aWRlLTIwMjYxMDI3L21pbmktb3l1bmxhci0wNi1lbi5wbmcifX0= */}
+<img src="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-06-en.png" alt="console" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Console">Check out the events and error messages of the live session here. Events appear here when the session is opened.</Card>
+</CardGroup>
+
+**Active Players** tab lists users who log in in in the saved game. To make a record look, the live game session must be opened.
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-07-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDctZW4ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDctc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQWN0aXZlIHVzZXJzIiwibG9jYWxlIjoiZW4iLCJsYXlvdXQiOnsid2lkdGgiOjExMjgsImhlaWdodCI6OTY4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDgwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA3MzU4MTU2MDI4MzY4Nzk0LCJ5IjowLjQzMzg4NDI5NzUyMDY2MTE2LCJ4MiI6MC45MjY0MTg0Mzk3MTYzMTIxLCJ5MiI6MC43NjEzNjM2MzYzNjM2MzY0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkzNTI4MzY4Nzk0MzI2MjQsInkiOjAuNDMzODg0Mjk3NTIwNjYxMTYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvdG9vbHMtaW50ZWdyYXRpb25zLWd1aWRlLTIwMjYxMDI3L21pbmktb3l1bmxhci0wNy5wbmciLCJlbiI6Ii9pbWFnZXMvcGFuZWwvdG9vbHMtaW50ZWdyYXRpb25zLWd1aWRlLTIwMjYxMDI3L21pbmktb3l1bmxhci0wNy1lbi5wbmcifX0= */}
+<img src="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-07-en.png" alt="Active users" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Active users">Live log-in users are listed in the saved game.</Card>
+</CardGroup>
+
+## Review and save connection methods
+
+**Developer** Get started, action, score and result events from current examples on the tab. Match the methods you use in the game code with the link format shown here.
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-08-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDgtZW4ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDgtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU0RLIGFuZCBsaW5rIGd1aWRlIiwibG9jYWxlIjoiZW4iLCJsYXlvdXQiOnsid2lkdGgiOjExMjgsImhlaWdodCI6MTIyMSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTA4MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wODA2NzM3NTg4NjUyNDgyMywieSI6MC41MDYxNDI1MDYxNDI1MDYyLCJ4MiI6MC45MTkzMjYyNDExMzQ3NTE4LCJ5MiI6MC44NjY1MDI4NjY1MDI4NjY1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkyODE5MTQ4OTM2MTcwMjEsInkiOjAuNTA2MTQyNTA2MTQyNTA2MiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvbWluaS1veXVubGFyLTA4LnBuZyIsImVuIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvbWluaS1veXVubGFyLTA4LWVuLnBuZyJ9fQ== */}
+<img src="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-08-en.png" alt="SDK and link guide" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. SDK and link guide">Get the contract of game, score and result events with ready-to- bridge methods here.</Card>
+</CardGroup>
+
+Main list **Minigame Servers** With the tab you can track the installation and operation status of your own server. Upload your information, code, diagram and rewards and register the game. Check a tour by opening the active game on the user side.

@@ -1,0 +1,29 @@
+---
+title: "Požadovat vzorky"
+description: "Pošlete žádost na existující obchodní adresy s vaším API klíčem."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+## GET · Seznam kategorií
+
+```bash
+curl "https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Products&container=CategoriesListController&start=0&length=20" \
+  --header "X-API-Key: $ZONELY_API_KEY"
+```
+
+## GET THIS WEBSITE
+
+Z běžící aplikace na vašem serveru:
+
+```javascript
+const response = await fetch(
+  "https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Products&container=ProductsListController&start=0&length=10",
+  { headers: { "X-API-Key": process.env.ZONELY_API_KEY } }
+);
+const result = await response.json();
+console.log(result);
+```
+
+## File Post
+
+Odeslat soubory ve formě těla, jako je vizuální produkt. Pole [Například tvorba produktu](/cs/developers/overview) a předkládání souborů jsou zobrazeny společně. JSON v přijatých operacích `Content-Type: application/json` Use.

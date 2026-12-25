@@ -1,0 +1,53 @@
+---
+title: "AdvancedBan"
+description: "AdvancedBan ceza veritabanını bağlayıp panel sağlayıcısını seçin."
+icon: "/images/doc-icons/baglantilar--advancedban.svg"
+---
+
+AdvancedBan ile kaydedilen oyun cezalarını panelde kullanmak için eklenti ve site aynı ceza veritabanına erişmelidir.
+
+## Eklentiyi kurun
+
+[AdvancedBan kurulum kaynağından](https://github.com/DevLeoko/AdvancedBan) sunucu platformunuza uygun dosyayı alın. Eklentiyi kurun ve ilk yapılandırmayı oluşturun. Sunucu kapalıyken **plugins/AdvancedBan/config.yml** dosyasını açın.
+
+## MySQL ayarlarını girin
+
+Zonely panelinde **Ayarlar → Veritabanı** bölümünü açın. Kendi veritabanınızın adresini, portunu, adını ve erişim bilgilerini alın. Mevcut yapılandırmanın ilgili bölümünü düzenleyin:
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/AdvancedBan/config.yml"
+UseMySQL: true
+MySQL:
+  IP: VERITABANI_ADRESI
+  DB-Name: VERITABANI_ADI
+  Username: VERITABANI_KULLANICISI
+  Password: 'VERITABANI_SIFRESI'
+  Port: 3306
+```
+
+</div>
+
+**UseMySQL: true** ile SQL deposunu açın. **MySQL** altında IP, port, veritabanı adı ve erişim bilgilerini eşleştirin. Dosyayı kaydedip oyun sunucusunu yeniden başlatın.
+
+## Panelde sağlayıcıyı seçin
+
+**Eklentiler → Yüklenenler → Ceza Yapılandırması → Seçenekler → Düzenle** yolunu açın. **AdvancedBan** seçeneğini etkinleştirin. Bu ekran ceza kayıtlarında kullanılacak sağlayıcıyı belirler.
+
+<a className="zn-doc-figure" href="/images/panel/community-guides-20261025/p01-ceza-saglayicisi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2kucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2ktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU2lzdGVtLCBBZHZhbmNlZEJhbiwgTGl0ZUJhbnMiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6NTU2LCJoZWlnaHQiOjQ3NSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NTA4LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjExNTEwNzkxMzY2OTA2NDc1LCJ5IjowLjM0ODQyMTA1MjYzMTU3ODk2LCJ4MiI6MC44ODQ4OTIwODYzMzA5MzUzLCJ5MiI6MC40NzA1MjYzMTU3ODk0NzM3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkwNDY3NjI1ODk5MjgwNTgsInkiOjAuMzQ4NDIxMDUyNjMxNTc4OTYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjExNTEwNzkxMzY2OTA2NDc1LCJ5IjowLjQ3MDUyNjMxNTc4OTQ3MzcsIngyIjowLjg4NDg5MjA4NjMzMDkzNTMsInkyIjowLjU5MjYzMTU3ODk0NzM2ODQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTA0Njc2MjU4OTkyODA1OCwieSI6MC40NzA1MjYzMTU3ODk0NzM3LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4xMTUxMDc5MTM2NjkwNjQ3NSwieSI6MC41OTI2MzE1Nzg5NDczNjg0LCJ4MiI6MC44ODQ4OTIwODYzMzA5MzUzLCJ5MiI6MC43MTQ3MzY4NDIxMDUyNjMxLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkwNDY3NjI1ODk5MjgwNTgsInkiOjAuNTkyNjMxNTc4OTQ3MzY4NCwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/community-guides-20261025/p01-ceza-saglayicisi.png" alt="Sistem, AdvancedBan, LiteBans" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Sistem">ZonelyCore ceza kayıtlarını kullanın.</Card>
+  <Card title="2. AdvancedBan">AdvancedBan ceza deposunu seçin.</Card>
+  <Card title="3. LiteBans">LiteBans ceza deposunu seçin.</Card>
+</CardGroup>
+
+## Ceza kayıtlarını inceleyin
+
+**Üye Ayarları → Cezalar** bölümünden ceza türünü seçin. Kullanıcı adıyla arama yapın ve kayıt ayrıntısını açın. Kayıt görünmüyorsa eklentinin doğru veritabanına yazdığını ve panelde aynı sağlayıcının seçildiğini kontrol edin.
+
+[Ceza yapılandırması](/guides/addons/penalty-configuration) · [Cezalar](/guides/blocked-users) · [Bağlantılar ve araçlar](/integrations/overview)

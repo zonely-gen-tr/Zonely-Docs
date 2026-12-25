@@ -1,0 +1,31 @@
+---
+title: "Bedrock, Floodgate en Mobiele Player Problemen"
+description: "De Bedrock (mobiel/consol) spelers kunnen zich niet registreren op de website, de Floodgate gebruikersnaam regex instellingen en UUID matching."
+icon: "/images/doc-icons/ui-smartphone.svg"
+---
+
+Door de deserMC en Floodgate plugins kan Minecraft Java verbinding maken met uw server met mobiele spelers (Bedrock) maar als de website gebruikersnaamfilters geen speciale karakters van mobiele spelers accepteren, zijn er geen registratiefouten.
+
+---
+
+## Meest gestelde problemen en oplossingen
+
+<AccordionGroup>
+  <Accordion title="Bedrock spelers krijgen een ongeldige gebruikersnaamfout en kunnen zich niet registreren">
+    Een frequente onverenigbaarheid in steunverzoeken.
+
+    * **Waarom Root:** De Floodgate plugin voegt een auto prefix per gebruikersnaam toe om Bedrock spelers te scheiden van Java spelers (? is het punt om voorvoegsel: `.PlayerName` of onderste regel: `_PlayerName`). Standaard gebruikersnaam filter op Zonely registratiescherm alleen letters en cijfers (`[a-zA-Z0-9]`Als toegestaan, in de vorm van registratie vanwege het punt of sublijn aan het begin *"Gebruikersnaam bevat ongeldige tekens" * fout wordt gegeven.
+    * **Oplossing:**
+      1. Zonely Management Panel -> **Instellingen → Registratieinstellingen** Ga naar het tabblad.
+      2. **Gebruikersnaam Regex (Uitgegeven expressie)** Update de regel met de volgende verklaring:
+         ```regex title="Aanbevolen Bedrock-compatibel Regex"
+         ^\.?[a-zA-Z0-9_]{3,16}$
+         ```
+      3. Deze regel; een optionele plek aan het begin van de gebruikersnaam (`.`), dan 3 tot 16 tekens lange letters, cijfers en onderste regel (`_`) Hiermee kunt u worden gevonden.
+  </Accordion>
+
+  <Accordion title="De Bedrock speler levert niet aan het spel als het komt uit de winkel">
+    * **Floodgate UUID Scheiding:** De Floodgate creëert een speciaal UUID formaat om niet in conflict te komen met Java spelers van Bedrock.
+    * **Oplossing:** Als een speler naam variabele bij het gebruik van WebSender of ZonelyCore in de winkel commando levering `%player%` Gebruik parameter. Uw Server `Floodgate-Spigot.jar` Zorg ervoor dat de plugin up-to-date is en circuit.
+  </Accordion>
+</AccordionGroup>

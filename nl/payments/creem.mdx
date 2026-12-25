@@ -1,0 +1,206 @@
+---
+title: "Creem"
+description: "Sluit uw Creem-account aan; bereid product, API-sleutel en betalingsmeldingen voor."
+icon: "/images/doc-icons/odemeler--creem.png"
+---
+
+<img src="/images/payments/merchant-providers-20261028/creem.png" alt="Creem logo" width="56" height="56" style={{background: "#fff", borderRadius: "12px", padding: "6px"}} />
+
+[Betaaldienstverleners](/nl/payments/overview)
+
+Creem betalingen **USD** genomen als a. Het bedrag op de geselecteerde valuta op de site wordt vertaald naar USD tijdens de betaling. **Opslaan → Valuta eenheden** Activeer USD in de sectie en controleer conversie rate. [Valutainstellingen](/nl/guides/currencies)
+
+[Creem](https://www.creem.io/terms): Beschikbaarheid en uitbetalingen hangen af van de ondersteunde landen en de goedkeuring van je account door de aanbieder. Controleer vóór de lancering de verificatievereisten en accountvoorwaarden.
+
+## Registratiegebieden
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **API-sleutel** | Live API key that you create from Creem panel. |
+| **Product-ID** | One-time product you prepared `prod_` Starting ID. |
+| **Webhook Secret** | Sign key to the notification link you will create in Creem. |
+| **Milieu** | For actual collection **levend** Select. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-creem-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNyZWVtLW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jcmVlbS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBUEkgS2V5LCBQcm9kdWN0IElELCBXZWJob29rIFNlY3JldCwgT21nZXZpbmciLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjI2MiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjExMDY4NzAyMjkwMDc2MzM2LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC4yNzA5OTIzNjY0MTIyMTM3NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjExMDY4NzAyMjkwMDc2MzM2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4zMTY3OTM4OTMxMjk3NzA5NiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNDc3MDk5MjM2NjQxMjIxNCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjMxNjc5Mzg5MzEyOTc3MDk2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC41MjI5MDA3NjMzNTg3Nzg3LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC42ODMyMDYxMDY4NzAyMjksImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC41MjI5MDA3NjMzNTg3Nzg3LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC43MjkwMDc2MzM1ODc3ODYzLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC44ODkzMTI5NzcwOTkyMzY2LCJjb2xvciI6IiNmYmJmMjQiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNzI5MDA3NjMzNTg3Nzg2MywidGV4dCI6IjQiLCJjb2xvciI6IiNmYmJmMjQiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jcmVlbS5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktY3JlZW0tbmwucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-creem-nl.png" alt="API Key, Product ID, Webhook Secret, Environment" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. API sleutel">Voer de live API sleutel in van het Creem paneel.</Card>
+  <Card title="2. Product ID">Voer de ID in die begint met de prod  van het eenmalige product dat u hebt bereid.</Card>
+  <Card title="3. Webhook geheim">Voer de handtekeningsleutel in van de meldingslink die u hebt gemaakt in Creem.</Card>
+  <Card title="4. Milieu">Select Live voor echte collectie.</Card>
+</CardGroup>
+
+## 1. Het aanmaken van API Key
+
+Produceer uw live API sleutel op Creem paneel:
+
+1. Log in op Creem managementpaneel en onderaan het linker menu **Instellingen** naar de pagina.
+2. Bovenste tabbladen **API-sleutels** Klik op het tabblad.
+3. **+ Nieuwe API-sleutel** Klik op de knop.
+4. Geef een sleutelnaam aan het venster dat opent (bijv. `Server Adresi`), bij de autorisatie **Volledige toegang** Activeer en activeer de optie **Een sleutel aanmaken** Klik op de knop.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-01-new-api-key-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAxLW5ldy1hcGkta2V5LW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wMS1uZXctYXBpLWtleS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTbGV1dGVsbmFhbSBlbiBQZXJtaXNzaW9uKFZvbGxlZGlnZSB0b2VnYW5nKSwgc2xldXRlbCBhYW5tYWtlbiAoS2V5IEdlbmVyYXRlKSIsImxvY2FsZSI6Im5sIiwibGF5b3V0Ijp7IndpZHRoIjo1NjMsImhlaWdodCI6NDczLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1MTUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuMTIsIngyIjowLjk2LCJ5MiI6MC40OSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC4xMiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJyZWN0IiwieCI6MC43LCJ5IjowLjg4LCJ4MiI6MC45NiwieTIiOjAuOTYsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuODgsInRleHQiOiIyIiwiY29sb3IiOiIjMTBiOTgxIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wMS1uZXctYXBpLWtleS5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDEtbmV3LWFwaS1rZXktbmwucG5nIn19 */}
+<img src="/images/panel/creem-20261028/creem-01-new-api-key-nl.png" alt="Key Name and Permission(Full access), Create key (Key Generate)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Belangrijkste informatie">Stel de sleutelnaam en volledige toegang permissie in.</Card>
+  <Card title="2. Sleutel aanmaken">Klik om live API sleutel te produceren.</Card>
+</CardGroup>
+
+5. Van scherm **API sleutel aangemaakt** Kopieer de sleutel in de melding en kopieer de sleutel in uw Zonely managementpaneel **API-sleutel** Plakken in het veld.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-02-api-key-created-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAyLWFwaS1rZXktY3JlYXRlZC1ubC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDItYXBpLWtleS1jcmVhdGVkLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkFQSS1zd2l0Y2gga29wacOrcmVuIChjcmVlbSAuLi4pIiwibG9jYWxlIjoibmwiLCJsYXlvdXQiOnsid2lkdGgiOjYwNSwiaGVpZ2h0IjoyNjgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjU1NywiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNiwieSI6MC40NCwieDIiOjAuOTQsInkyIjowLjY1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0LCJ5IjowLjQ0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDItYXBpLWtleS1jcmVhdGVkLnBuZyIsIm5sIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wMi1hcGkta2V5LWNyZWF0ZWQtbmwucG5nIn19 */}
+<img src="/images/panel/creem-20261028/creem-02-api-key-created-nl.png" alt="Copy API Switch (creem_...)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Kopiëren van API-schakelaar">Home `creem_...` kopieer de sleutel.</Card>
+</CardGroup>
+
+## 2. Webhook Notification Address Definition
+
+Ga direct over op de Webhooks sectie zonder de pagina Instellingen te verlaten:
+
+1. **Instellingen** menu **Webhooks** Klik op het tabblad.
+2. Sluit **Nieuwe webhook** in de vorm:
+   - **Eindpunt URL:** Voer uw site
+     ```txt
+     https://siteniz.com/process/creem
+     ```
+   - **Gebeurtenistypen:** Notificatie-evenementen (in het begin `checkout.completed` Controleer het.
+3. **Webhook aanmaken** Sla de link op door op de knop te drukken.
+4. Het ondertekenen van verborgen sleutel van de aangemaakte webhook (**Webhook Secret**) door Zonely te kopiëren in uw managementpaneel **Webhook Secret** Plakken in het veld.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-03-new-webhook-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAzLW5ldy13ZWJob29rLW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wMy1uZXctd2ViaG9vay1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJFaW5kcHVudCBVUkwgKGh0dHBzOi8vc2l0ZW5pei5jb20vcHJvY2Vzcy9jcmVlbSksIEV2ZW50c2VsZWN0aWUgKHVpdGNoZWNrZW4udm9sdG9vaWQpLCBXZWJob29rIGFhbm1ha2VuIChXZWJob29rIGFhbm1ha2VuKSIsImxvY2FsZSI6Im5sIiwibGF5b3V0Ijp7IndpZHRoIjo1NjMsImhlaWdodCI6NDczLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1MTUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuMTQsIngyIjowLjk2LCJ5MiI6MC4yNCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC4xNCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNCwieSI6MC40LCJ4MiI6MC45NiwieTIiOjAuNTQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuNCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJyZWN0IiwieCI6MC42NSwieSI6MC44OCwieDIiOjAuOTYsInkyIjowLjk2LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjg4LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDMtbmV3LXdlYmhvb2sucG5nIiwibmwiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAzLW5ldy13ZWJob29rLW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/creem-20261028/creem-03-new-webhook-nl.png" alt="Endpoint URL (https://siteniz.com/process/creem), Event Selection (checkout.completed), Create webhook (Webhook Create)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={3}>
+  <Card title="1. Eindpunt URL">`https://siteniz.com/process/creem` Voer de route in.</Card>
+  <Card title="2. Gebeurtenisselectie">`checkout.completed` Selecteer het evenement.</Card>
+  <Card title="3. Maak webhook">Klik om een webhook record te maken.</Card>
+</CardGroup>
+
+## 3. Productcreatie en product-ID-waarde-overname
+
+Er moet een product worden gecreëerd om de betaling te starten in de Creem-infrastructuur en de identificatie van dit product (**Product-ID**) moet worden genomen:
+
+1. Links menu **COMMERCE** Onder de kop **Begin** Klik op het tabblad.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-04-products-menu-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0LXByb2R1Y3RzLW1lbnUtbmwucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0LXByb2R1Y3RzLW1lbnUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQ09NTUVSQ0UgdGl0ZWwtIGVuIHByb2R1Y3R0YWJibGFkIGluIGhldCBsaW5rZXJtZW51IiwibG9jYWxlIjoibmwiLCJsYXlvdXQiOnsid2lkdGgiOjI2OCwiaGVpZ2h0IjoyMDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjIyMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wOCwieSI6MC4yOCwieDIiOjAuODgsInkyIjowLjU2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjg4LCJ5IjowLjI4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDQtcHJvZHVjdHMtbWVudS5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDQtcHJvZHVjdHMtbWVudS1ubC5wbmcifX0= */}
+<img src="/images/panel/creem-20261028/creem-04-products-menu-nl.png" alt="COMMERCE Title and Products Tab in Left Menu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Het menu Producten">Ga naar de productenpagina onder COMMERCE in het linkermenu.</Card>
+</CardGroup>
+
+2. Geplaatst op de rechterbovenhoek **+ Nieuw product** Klik op de knop.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-04b-new-product-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0Yi1uZXctcHJvZHVjdC1ubC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDQtcHJvZHVjdHMtbWVudS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiIrIE5pZXV3IHByb2R1Y3QgVm9lZyBOaWV1dyBQcm9kdWN0IHRvZSBtZXQgS25vcCIsImxvY2FsZSI6Im5sIiwibGF5b3V0Ijp7IndpZHRoIjoyNjMsImhlaWdodCI6MTIzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyMTUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMjgsInkiOjAuMiwieDIiOjAuOTIsInkyIjowLjgsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTIsInkiOjAuMiwidGV4dCI6IjIiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0Yi1uZXctcHJvZHVjdC5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDRiLW5ldy1wcm9kdWN0LW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/creem-20261028/creem-04b-new-product-nl.png" alt="+ New product Add New Product with Button" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="2. + Nieuw product">Open het nieuwe product aanmaakvenster.</Card>
+</CardGroup>
+
+3. In de vorm van productcreatie:
+   - **Naam:** Vul de productnaam in (bv. `Server Kredi`).
+- **Prijzen:** Betaaltype **Eenmaal**, valuta **USD** Select.
+   - **In prijs inbegrepen:** Activeer de optie die aangeeft dat de prijs is inbegrepen in de belasting.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-05-create-product-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA1LWNyZWF0ZS1wcm9kdWN0LW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNS1jcmVhdGUtcHJvZHVjdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJOYWFtIGVuIFByaWp6ZW4gdmFuIGhldCBwcm9kdWN0IChPbmUtdGltZSwgVVNELCBCVFcgaW5iZWdyZXBlbiBpbiBkZSBwcmlqcykiLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6NDgzLCJoZWlnaHQiOjUzOCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NDM1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjE2LCJ4MiI6MC45NiwieTIiOjAuMjcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuMTYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuNTIsIngyIjowLjk2LCJ5MiI6MC45NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC41MiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA1LWNyZWF0ZS1wcm9kdWN0LnBuZyIsIm5sIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNS1jcmVhdGUtcHJvZHVjdC1ubC5wbmcifX0= */}
+<img src="/images/panel/creem-20261028/creem-05-create-product-nl.png" alt="Product Name and Pricing (One-time, USD, Tax included in price)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Productnaam">Productnaam (bv. credit.</Card>
+  <Card title="2. Prijzen">Stel de opties in One-time, USD en Tax.</Card>
+</CardGroup>
+
+4. Gelegen in de abstracte kaart aan de rechterkant **Product aanmaken** Sla het product op door op de knop te drukken.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-05b-summary-create-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA1Yi1zdW1tYXJ5LWNyZWF0ZS1ubC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDUtY3JlYXRlLXByb2R1Y3Qtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU2FtZW52YXR0aW5nIFBhbmVsIGVuIE1hYWsgcHJvZHVjdGtub3AiLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6MjgzLCJoZWlnaHQiOjE4MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjM1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjE2LCJ5IjowLjMyLCJ4MiI6MC43OCwieTIiOjAuNjgsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzgsInkiOjAuMzIsInRleHQiOiIzIiwiY29sb3IiOiIjMTBiOTgxIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNWItc3VtbWFyeS1jcmVhdGUucG5nIiwibmwiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA1Yi1zdW1tYXJ5LWNyZWF0ZS1ubC5wbmcifX0= */}
+<img src="/images/panel/creem-20261028/creem-05b-summary-create-nl.png" alt="Summary Panel and Create product Button" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="3. Maak product">Save het product en vul het samenvattingsformulier in.</Card>
+</CardGroup>
+
+5. Nadat het product is gemaakt, klik op uw product vermeld.Het venster voor productdetail geopend aan de rechterkant **Product-ID** waarde (`prod_` Begin met de unieke ID-knop door op en in Zonely beheerpaneel **Product-ID** Plakken in het veld.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-06-product-id-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA2LXByb2R1Y3QtaWQtbmwucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA2LXByb2R1Y3QtaWQtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQ3JlZGl0IFByb2R1Y3QgRGV0YWlsIGVuIFByb2R1Y3QgSUQgKHByb2QgLi4uKSBLb3Bpw6tyZW4iLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6NTQyLCJoZWlnaHQiOjI3MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NDk0LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjY1LCJ4MiI6MC45NiwieTIiOjAuOTMsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuNjUsInRleHQiOiIxIiwiY29sb3IiOiIjMTBiOTgxIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNi1wcm9kdWN0LWlkLnBuZyIsIm5sIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNi1wcm9kdWN0LWlkLW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/creem-20261028/creem-06-product-id-nl.png" alt="Credit Product Detail and Product ID (prod_...) Copy" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Product ID kopie">Kopiëren van de product-id waarde beginnend met prod .</Card>
+</CardGroup>
+
+## 4. Live Store and Authentication (Identity Verificatie)
+
+Om uw Creem-account te krijgen en live (live) op te slaan en echte betalingen te kunnen accepteren, moet u de authenticatiestap voltooien:
+
+1. Creem bevindt zich op de homepage van het managementpaneel **Pad naar uw eerste betaling** Open de lijst met besturingselementen.
+2. Eerste stap **Voeg uw bedrijfsgegevens toe** (bijvoorbeeld en operationele details) en derde stap **Maak uw product** Na het voltooien (productcreatie), in de controlelijst om de winkel live collectie **Uw identiteit** te openen Vind uw stap.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-07-verify-identity-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA3LXZlcmlmeS1pZGVudGl0eS1ubC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDctdmVyaWZ5LWlkZW50aXR5LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlBhZCBuYWFyIHV3IGVlcnN0ZSBiZXRhbGluZyBsaWpzdCBDb250cm9sZWVyIHV3IGlkZW50aXRlaXQgU3RhcCIsImxvY2FsZSI6Im5sIiwibGF5b3V0Ijp7IndpZHRoIjo1MDgsImhlaWdodCI6MTU4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo0NjAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuMTIsIngyIjowLjk2LCJ5MiI6MC44OCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC4xMiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA3LXZlcmlmeS1pZGVudGl0eS5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDctdmVyaWZ5LWlkZW50aXR5LW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/creem-20261028/creem-07-verify-identity-nl.png" alt="Path to your first payment list Verify your identity Step" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Controleer uw identiteit">Vind de authenticatiestap in de controlelijst.</Card>
+</CardGroup>
+
+3. **Mijn identiteit** Klik op de knop. Voltooi het goedkeuringsproces door het uploaden van uw officiële ID-document (TC ID-kaart, Ehlity of Passport) en een onmiddellijke selfie shot op de drop-down. Na bevestiging, uw winkel begint te betalen in live-omgeving.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-07b-verify-button-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA3Yi12ZXJpZnktYnV0dG9uLW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNy12ZXJpZnktaWRlbnRpdHktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQ29udHJvbGVlciBtaWpuIGlkZW50aXRlaXQgS25vcCB2b29yIExldmVuIiwibG9jYWxlIjoibmwiLCJsYXlvdXQiOnsid2lkdGgiOjI2MywiaGVpZ2h0IjoxNTgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjIxNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4yNCwieSI6MC4yMiwieDIiOjAuOTUsInkyIjowLjc4LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1LCJ5IjowLjIyLCJ0ZXh0IjoiMiIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDdiLXZlcmlmeS1idXR0b24ucG5nIiwibmwiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA3Yi12ZXJpZnktYnV0dG9uLW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/creem-20261028/creem-07b-verify-button-nl.png" alt="Verify my identity Button for Livening" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="2. Controleer mijn identiteit">live uw winkel door het uploaden van uw identiteitsdocument en selfie.</Card>
+</CardGroup>
+
+## 5. Betaaldienstverleners
+
+Controleer de uitbetalingen en kosten bij de aanbieder. Beoordeel uw eigen facturerings- en belastingverplichtingen afzonderlijk.
+
+## Sluit de betalingsbericht
+
+Registratie **Bewerken** met open en **Terugbellen URL** Kopieer het adres. Update het URL-gebied van webhook dat u hebt gemaakt in Creem met dit volledige adres. Adres **Methode=** Gebruik de volledige verbinding inclusief de partitie. Over webhook **Webhook Secret**-waarde moet worden geregistreerd in Zonely.
+
+<Tip>
+Beheerpaneel **Testverbinding** De knop regelt direct de API sleutel die u invoert en het product-ID van Creem API.
+</Tip>
+
+Het bedrag in dit verband wordt bepaald volgens de volgorde in Zonely; het product in Creem **Eenmaal** en **Begin** moet blijven zoals.
+
+[Payments](/nl/guides/payments)

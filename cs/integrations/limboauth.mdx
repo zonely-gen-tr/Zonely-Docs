@@ -1,0 +1,50 @@
+---
+title: "LimboAuthCity in Italy"
+description: "Úvod konfigurace s Zonely účty na Velocity."
+icon: "/images/doc-icons/baglantilar--limboauth.svg"
+---
+
+LimboAuth poskytuje přístup k účtům na webu na Proxy Velocity. Uživatelské jméno mapování **userslist.nick** používá pole.
+
+## Nainstalujte balíčky rychlosti
+
+[Z instalační stránky LimboAuth](https://github.com/zonely-gen-tr/zonely-limboauth/blob/main/docs/KURULUM.md) Vhodné pro velocity verzi, kterou používáte **LimboAuthCity in Italy** a **LimboAPI** Get distributions. Dva soubory JAR jsou Velocity **plugs/** Dejte ji do složky. Java verze Proxy by měla být kompatibilní s balíky, které si vyberete.
+
+## Connect database
+
+Zonely panel **Nastavení → Databáze** otevře část. Získejte adresu, port, jméno a informace o přístupu vaší vlastní databáze. První vytvořená **plug-ins/limboauth/config.yml** Upravit existující sekci databáze v souboru.
+
+<div className="zn-developer-code">
+
+```yaml title="LimboAuth · sekce databáze"
+database:
+  storage-type: MYSQL
+  hostname: 'db.example.com:3306'
+  user: 'zonely_game'
+  password: 'DATABASE_PASSWORD'
+  database: 'zonely'
+```
+
+</div>
+
+**hostname** Hodnota obsahuje adresu a port společně. Jméno účtu **nick**, heslo **password** číst ze sloupce. Používá se pro AuthMe **subname** Nepřenášejte mapu na tento odkaz.
+
+## Upravit možnosti účtu
+
+<div className="zn-developer-code">
+
+```yaml title="Relevantní hlavní možnosti"
+main:
+  protect-website-accounts: true
+  password-change-check-millis: 5000
+```
+
+</div>
+
+**proct- web- účty**podaří se chránit účty stránek před vymazáním ze hry. **hesla-change- check- millis**Rozsah odrazu změny hesla na otevřené sezení. Chraňte svůj stávající formát hesla; bkrypt a staré záznamy AuthMe SHA jsou vysvětleny v add- on dokumentech.
+
+## Refer to the lobby
+
+Rychlost **velocity.toml** Identifikovat svůj vlastní lobby server v souboru. Po restartování proxy, zkontrolujte instalaci plugin a SQL odkaz. Zkontrolujte adresy proxy serveru, pokud přihlášení není úspěšné.
+
+[Úřední zařízení](https://github.com/zonely-gen-tr/zonely-limboauth) · [AuthMe](/cs/integrations/authme) · [Spojovací a nástrojové nástroje](/cs/integrations/overview)

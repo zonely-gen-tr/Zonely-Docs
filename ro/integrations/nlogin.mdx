@@ -1,0 +1,86 @@
+---
+title: "NLogin"
+description: "Se potrivesc coloanele de cont și formatul parolei cu nLogin."
+icon: "/images/doc-icons/baglantilar--nlogin.svg"
+---
+
+Numele de utilizator, parola si zonele auxiliare ale contului sunt setate in functie de aceeasi structura a tabelului in conexiunea nLogin. Zonely **Listă de știri** Pregatiti coloanele de care nLogin are nevoie atunci cand foloseste tabelul.
+
+## Instalează distribuția
+
+[nLogin din ghidul de instalare](https://docs.nickuc.com/nlogin/) Selectaţi pachetul care se potriveşte serverului sau structurii proxy. Opriţi serverul după ce creaţi setările de fişiere. Pe un server **plug-in/nLogin/config.yml** fişier este editabil; pentru proxy layout [instalare proxy](https://docs.nickuc.com/nlogin/proxy/setup/) Follow.
+
+## Conectează tabelul contului
+
+Zonely panou **Configurări → Baza de date** deschide partea. Obțineți adresa, portul, numele și informațiile de acces ale bazei de date proprii. Disponibil **database** Potriviți link-ul și coloanele de tabel din secțiunea:
+
+<div className="zn-developer-code">
+
+```yaml title="nLogin config.yml · baza de date și cartografierea câmpului"
+database:
+  type: MySQL
+  remote:
+    hostname: 'DATABASE_HOST:3306'
+    database: 'DATABASE_NAME'
+    username: 'DATABASE_USER'
+    password: 'DATABASE_PASSWORD'
+    properties:
+      useUnicode: true
+      characterEncoding: 'utf8'
+  pool-settings:
+    maximum-pool-size: 10
+    minimum-idle: 10
+    maximum-lifetime: 1800000
+    connection-timeout: 5000
+  table:
+    account:
+      table-name: 'userslist'
+      columns:
+        ai: 'ai'
+        last-name: 'nick'
+        unique-id: 'unique_id'
+        mojang-id: 'mojang_id'
+        bedrock-id: 'bedrock_id'
+        password: 'password'
+        premium: 'premium'
+        last-ip: 'last_ip'
+        last-seen: 'last_seen'
+        creation-date: 'creation_date'
+        email: 'email'
+        discord: 'discord'
+        settings: 'settings'
+    data:
+      table-name: 'nlogin_data'
+      columns:
+        id: 'id'
+        key: 'key'
+        value: 'value'
+```
+
+</div>
+
+Numele jucătorului **nick**, parola **password** citită din domeniu. Mostră **Ai**The UUID și nLogin coloanele auxiliare ar trebui să fie cu tipurile de plugin preconizate în tabelul dumneavoastră. Dacă structura de tabel este diferită, pregătiți coloanele în conformitate cu schema existentă; nu creați un al doilea grafic în același nume.
+
+## Face setarea parolei
+
+BCRYPT produce bcrifturi standard pe site folosind **M2A** Utilizați opțiunea în structura de configurare a propriei versiuni nLogin.
+
+<div className="zn-developer-code">
+
+```yaml title="Setare pentru versiuni cu o secțiune de parole rădăcină"
+passwords:
+  hashing:
+    algorithm: 'BCRYPT2A'
+    bcrypt:
+      rounds: 10
+```
+
+</div>
+
+Ieșirea SHA256 a unui alt modul cu înregistrările vechi AuthMe SHA ale site-ului nu poate fi la fel. Se potrivește formatului parola în funcție de conturile existente. Salvează configurația și restartează serverul.
+
+## View account flow
+
+Tabel și **Nick** verificați setarea hash în cazul în care harta nu este acceptată. Utilizați înregistrarea, login-ul și modificarea parolei în același aspect al contului.
+
+[nLogin configurare](https://docs.nickuc.com/nlogin/config/template/) · [Baza de date](/ro/guides/database) · [Conexiuni și unelte](/ro/integrations/overview)

@@ -1,0 +1,146 @@
+---
+title: "Shopier OSB"
+description: "Notificarea automată a comenzii și instalarea de vânzare de credite prin crearea de produse din magazinul Shopier."
+icon: "/images/doc-icons/odemeler--shopier-osb.png"
+---
+
+<img src="/images/doc-icons/odemeler--shopier-osb.png" alt="Shopier OSB logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Stagiile de bază de instalare și de notificare automată necesare pentru a face vânzarea de credit prin intermediul Shopier sunt descrise mai jos.
+
+Shopier OSB este integrarea în notificarea comenzii prin crearea de produse direct în magazinul Shopier. [Shopier PAT](/ro/payments/shopier-pat) Diferite produse din metoda sunt deschise în magazinul Shopier.
+
+<Note>
+**Important:** Când modulul Shopier este activat, produsele de credit nu sunt acum gestionate din pachetele de credit locale de pe panou, ci direct din produsele de pe partea Shopier. În acest caz, pachetele de credit clasice rămân dezactivate.
+</Note>
+
+## Cum să calculezi creditul?
+
+Valoarea creditului de sistem se calculează din numărul de produse din denumire:
+
+* **100 Credite** 100 credit este încărcat la utilizator în cazul în care produsul este achiziționat.
+* **250 Credite**, **500 Credite** Valoarea creditului trebuie să fie scrisă clar în numele produselor.
+* Produsul poate fi folosit ca un număr sau de rezervă de preț dacă nu există. Metoda cea mai de garanție este de a scrie suma de credit în numele produsului în mod clar.
+
+## 1. Activați modulul Shopier
+
+Din partea comisiei de gestionare:
+**Settings → Addons → Shopier**
+
+Activați modulul Shopier și conectați-vă la setările.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-3-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMy1yby5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0zLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Ik1hZ2F6aW4gTGlua2ksIFN3aXRjaCBBY2NlcyBQZXJzb25hbCAoUEFUKSwgT1NCIFV0aWxpemF0b3IgJiBQYXJvbMSDIiwibG9jYWxlIjoicm8iLCJsYXlvdXQiOnsid2lkdGgiOjEyNDAsImhlaWdodCI6NDgwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTkyLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjI3NzAxNjEyOTAzMjI1ODEsInkiOjAuMjU2MjUsIngyIjowLjk1MjQxOTM1NDgzODcwOTcsInkyIjowLjM0NzkxNjY2NjY2NjY2NjY1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2MDQ4Mzg3MDk2Nzc0MTksInkiOjAuMjU2MjUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjI3NzAxNjEyOTAzMjI1ODEsInkiOjAuMzgzMzMzMzMzMzMzMzMzMzYsIngyIjowLjk1MjQxOTM1NDgzODcwOTcsInkyIjowLjQ3NSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjA0ODM4NzA5Njc3NDE5LCJ5IjowLjM4MzMzMzMzMzMzMzMzMzM2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzcwMTYxMjkwMzIyNTgxLCJ5IjowLjUxMDQxNjY2NjY2NjY2NjYsIngyIjowLjk1MjQxOTM1NDgzODcwOTcsInkyIjowLjYwMjA4MzMzMzMzMzMzMzMsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYwNDgzODcwOTY3NzQxOSwieSI6MC41MTA0MTY2NjY2NjY2NjY2LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMy5wbmciLCJybyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0zLXJvLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-3-ro.png" alt="Shop Linki, Personal Access Switch (PAT), OSB User Name & Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Link magazin">ENTTER legătura completă a magazinului Shopier.</Card>
+  <Card title="2. Comutator personal de acces (PAT)">ENTTER cheia creat pe panoul Shopier.</Card>
+  <Card title="3. Numele și parola utilizatorului OSB">ENTTER numele de utilizator și parola în câmpul de notificare a comenzii.</Card>
+</CardGroup>
+
+## 2. Obțineți link-ul magazinului Shopier
+
+1. Login contul dvs. Shopier.
+2. Copiați link-ul magazinului.
+3. Panou de management **Link magazin** Lipește-l în domeniu.
+
+Formatul eșantionului:
+`www.shopier.com/magazaadi`
+
+> [!NOTE]
+> Acesta poate lucra numai dacă scrieţi numele magazinului, dar cea mai sănătoasă metodă este de a introduce link-ul magazin complet.
+
+## 3. Creați cheia de acces personal
+
+1. Activați verificarea în două etape pe contul dvs. Shopier.
+2. Meniu **Managementul contului → Comutare acces personal** Introduceți secțiunea.
+3. Crearea unei noi chei de acces personal.
+4. Copiați cheia pe care o creați.
+5. Panou de management **Cheie de acces personal** Lipește-l în domeniu.
+
+> [!NOTE]
+> Dacă vă integraţi pentru contul Shopier, nu trebuie să deschideţi modul developer. Comutatorul personal de acces este suficient.
+
+## 4. OSB nume de utilizator și parola OSB
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-0-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMC1yby5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0wLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Ik1lbml1IEludGVncmFyaSwgTm90aWZpY2FyZSBhdXRvbWF0YSBkZSBjb21hbmRhIChPU0IpIiwibG9jYWxlIjoicm8iLCJsYXlvdXQiOnsid2lkdGgiOjM4OCwiaGVpZ2h0Ijo2NDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjM0MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wOTI3ODM1MDUxNTQ2MzkxOCwieSI6MC40OTUzNzAzNzAzNzAzNzAzNSwieDIiOjAuNzUsInkyIjowLjU1NDAxMjM0NTY3OTAxMjQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzc1NzczMTk1ODc2Mjg4NywieSI6MC40OTUzNzAzNzAzNzAzNzAzNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMTc1MjU3NzMxOTU4NzYyODcsInkiOjAuNjA5NTY3OTAxMjM0NTY3OSwieDIiOjAuNzUsInkyIjowLjY4NjcyODM5NTA2MTcyODQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzc1NzczMTk1ODc2Mjg4NywieSI6MC42MDk1Njc5MDEyMzQ1Njc5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMC5wbmciLCJybyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0wLXJvLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-0-ro.png" alt="Integrations Menu, Automatic Order Notice (OSB)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Meniul integrării">Click pe fila Integrari din meniul din stânga panoului Shopier.</Card>
+  <Card title="2. Aviz de comandă automată (OSB)">Obțineți numele de utilizator și informațiile parolei prin deschiderea OSB Sub meniu.</Card>
+</CardGroup>
+
+1. Shopier cont **Caracteristici suplimentare → Aviz de comandă** Introduceți secțiunea.
+2. Home **Numele de utilizator OSB** și **Parola OSB** Obțineți informații.
+3. Panou de management **OSB Utilizator** și **Parola OSB** Lipește câmpurile.
+
+> [!IMPORTANT]
+> **Important:** OSB este o caracteristică veche de generare a Notificare de comandă automată. Actualul sistem alternativ de webhook. Din nou, este recomandat să completați informații OSB, deoarece aceste zone sunt disponibile pe panoul dumneavoastră.
+
+## 5. Introduceți notificarea URL
+
+Dacă aveți un domeniu care dorește să webhook, notificare sau notificare de comandă URL pe partea Shopier, introduceți următoarea adresă:
+
+```
+https://siteniz.com/process/shopier
+```
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-1-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMS1yby5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0xLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlN0YXJlYSBub3RpZmljxINyaWkgKGFjdGl2KSwgbm90aWZpY2FyZWEgVVJMIChDYWxsYmFjaykiLCJsb2NhbGUiOiJybyIsImxheW91dCI6eyJ3aWR0aCI6MTI4NCwiaGVpZ2h0Ijo0NTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyMzYsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuODY5MjMxODkyNTIzMzY0NSwieSI6MC4xMDY4MjgxOTM4MzI1OTkxMiwieDIiOjAuOTU3MTY1MTA5MDM0MjY3OSwieTIiOjAuMTYxODk0MjczMTI3NzUzMywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjQ5NTMyNzEwMjgwMzc0LCJ5IjowLjEwNjgyODE5MzgzMjU5OTEyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDI4MzQ4OTA5NjU3MzIwODUsInkiOjAuMjk2MjU1NTA2NjA3OTI5NTQsIngyIjowLjgwOTA1NjE3MjExODM4MDEsInkyIjowLjM4NDM2MTIzMzQ4MDE3NjIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuODE2ODQ0MzM0MTEyMTQ5NSwieSI6MC4yOTYyNTU1MDY2MDc5Mjk1NCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNob3BpZXItb3NiLTEucG5nIiwicm8iOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMS1yby5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-1-ro.png" alt="Notification Status (Activ), Notification URL (Callback)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Stare notificare (activ)">Verifică dacă serviciul automat de notificare a comenzii este activ.</Card>
+  <Card title="2. URL- ul notificării (Callback)">https://siteniz.com/process/shopier adresini girin.</Card>
+</CardGroup>
+
+Această adresă permite ca informațiile de comandă să ajungă automat pe site-ul dumneavoastră atunci când plata este finalizată.
+
+## 6. Creați un produs de împrumut
+
+Introduceți următoarea secțiune pe panoul Shopier:
+**Products → Product Listing**
+
+1. **Produs nou** Creare.
+2. Tastaţi denumirea produsului cu cantitatea de credit.
+   * `100 Kredi`
+   * `250 Kredi`
+   * `500 Kredi`
+3. Completați prețul, descrierea, vizual și alte informații de bază.
+4. Salvează și enumeră produsul.
+
+> [!NOTE]
+> Descrierea produsului nu este obligatorie. Pentru sistemul de încărcare a creditului **Notă personalizare comandă** nu este necesară umplerea spaţiului.
+
+## 7. Cum se potrivesc e-mail-ul de lucru?
+
+Sistemul primește adresa de e-mail a clientului introdusă pe ecranul de plată Shopier și se potrivește cu contul de utilizator de pe site.
+
+Deci client:
+* Adresa de e-mail care utilizează pe ecranul de plată Shopier
+* Adresa de e-mail de pe contul site-ului
+
+**should be the same.**
+
+> [!WARNING]
+> **Important:** Dacă clientul plăteşte cu o adresă de email diferită, sistemul nu poate găsi utilizatorul şi creditul nu se încarcă automat.
+
+## 8. Ce să fac pentru testare?
+
+1. Creați un produs de credit de probă scăzut consistent în magazinul dvs. Shopier:
+   * `1 Kredi` sau `10 Kredi`
+2. Testați site-ul dvs. prin efectuarea unei plăți reale cu adresa de e-mail sunteți înregistrat.
+3. Verificaţi dacă creditul este adăugat automat după efectuarea plăţii.
+
+Instalarea este completă. Acum puteți vinde credit prin Shopier și să ofere încărcare automată de credit după plăți.
+
+[Ordine](/ro/guides/orders) · [Prezentare generală a metodelor de plată](/ro/payments/overview) · [Shopier PAT](/ro/payments/shopier-pat)

@@ -1,0 +1,31 @@
+---
+title: "贝德洛克、洪水门和移动玩家问题"
+description: "Bedrock(移动/溶解)玩家无法在网站上注册,Floodgate用户名为regex设置并进行UUID匹配."
+icon: "/images/doc-icons/ui-smartphone.svg"
+---
+
+由于其脱落的MC和"洪水门"插件, Minecraft Java可以通过移动(Bedrock)玩家连接到您的服务器,但是,如果网站用户名过滤器不接受移动玩家的特殊字符,则没有注册错误.
+
+---
+
+## 最常被问到的问题和解决办法
+
+<AccordionGroup>
+  <Accordion title="Bedrock 播放器接收无效的用户名错误, 无法注册">
+    支持请求经常出现不相容的情况。
+
+    * **根因号 :** Floodgate 自动在用户名中添加前缀,以区分 Bedrock 播放器与 Java 播放器(默认前缀是点: `.PlayerName`,或下划线: `_PlayerName`。如果标准 Zonely 注册过滤器只允许字母和数字( Q)`[a-zA-Z0-9]`,主点或下划线导致显示形式 *“用户名包含无效字符”*.
+    * **解决方案 :**
+      1. Zonely 管理小组 - > **设置 – 注册设置** 转到分帐上。
+      2. **用户名 Regex( 编辑表达式)** 以下列声明更新规则:
+         ```regex title="建议的与贝德洛克兼容的Regex"
+         ^\.?[a-zA-Z0-9_]{3,16}$
+         ```
+      3. 本规则;用户名开头的可选点(`.`),然后是3到16个字符的长字母,数字和下行(`_`)允许被找到.
+  </Accordion>
+
+  <Accordion title="贝德洛克玩家从商店来时不会交付给游戏">
+    * **洪水门 UUID 分离 :** 洪水门创建特殊 UUID 格式,用于不与 Bedrock 的 Java 玩家相冲突。
+    * **解决方案 :** 在存储命令发送中使用 WebSender 或 ZonelyCore 时, 作为玩家名称变量 `%player%` 使用参数。 您的服务器 `Floodgate-Spigot.jar` 确保插件是最新的和回路的.
+  </Accordion>
+</AccordionGroup>

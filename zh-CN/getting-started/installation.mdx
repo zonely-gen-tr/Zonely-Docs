@@ -1,0 +1,38 @@
+---
+title: "安装 Zonely"
+icon: "/images/doc-icons/baslangic--kurulum.svg"
+---
+
+使用自己的域名和服务器安装 Zonely。安装程序会自动验证域名，无需创建或关联 Zonely 账户。
+
+## 在上传前
+
+- 将域指向您的网络服务器。 在浏览器中打开地址, 检查HTTPS 证书是否覆盖了该名称 。
+- 请在 PHP 8.2 中启用以下扩展。 **PDO MySQL, Sodium, cURL, OpenSSL, mbstring, fileinfo, GD, ZIP**.
+- 使用编码版安装包时，请启用与网站 PHP 版本兼容的 **ionCube Loader**。确认服务器已应用 `.htaccess` 中的重写规则。
+- 创建一个空的 MySQL 数据库。 给安装者一个用户, 该用户可以创建表格、 更改表格并仅在数据库中写入记录 。
+
+使用一个空目录。 在替换工作站点前, 将文件和数据库一起备份 。
+
+## 准备文档根
+
+将站点文件上传到文档根, 用于域。 下面的条目属于同一级别。 请检查隐藏的文件是否也被复制 。
+
+`index.php` · `.htaccess` · `Files/`
+
+将私有设置和备份保存在公共目录之外。 PHP 需要写入私有目录。 将服务安装器保存在网站文件夹之外 。
+
+## 自动激活
+
+1. 通过 HTTPS 用自己的域名打开网站，选择安装语言。
+2. 点击 **下一步**。安装程序会自动验证域名，无需注册 Zonely 账户，也无需输入域名或许可证密钥。
+
+<a className="zn-doc-figure" href="/images/guide-202612/zh-CN/activation.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL2d1aWRlLTIwMjYxMi96aC1DTi9hY3RpdmF0aW9uLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9ndWlkZS0yMDI2MTIvemgtQ04vYWN0aXZhdGlvbi1zb3VyY2UucG5nIiwiYWx0Ijoi6K+t6KiAIMK3IOS4i+S4gOatpSIsImh0bWxJbWFnZSI6dHJ1ZSwibG9jYWxlIjoiemgtQ04iLCJsYXlvdXQiOnsid2lkdGgiOjE1NjAsImhlaWdodCI6ODEwLCJpbWFnZVgiOjAsImltYWdlWSI6MCwiaW1hZ2VXaWR0aCI6MTU2MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDAxNDQyMzA3NjkyMzA3NywieSI6MC40ODE0ODE0ODE0ODE0ODE0NSwieDIiOjAuNzQwMTQ0MjMwNzY5MjMwNywieTIiOjAuNjI5NjI5NjI5NjI5NjI5NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4wMjE4NzUsInkiOjAuNTU1NTU1NTU1NTU1NTU1NiwiY29sb3IiOiIjNjBhNWZhIiwidGV4dCI6IjEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNzkyODQ4NTU3NjkyMzA3NywieSI6MC44NTE4NTE4NTE4NTE4NTE5LCJ4MiI6MC45Njc4NDg1NTc2OTIzMDc3LCJ5MiI6MC45ODUxODUxODUxODUxODUyLCJjb2xvciI6IiNiMTk2ZmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjg4MDM0ODU1NzY5MjMwNzcsInkiOjAuODE2NjY2NjY2NjY2NjY2NywiY29sb3IiOiIjYjE5NmZmIiwidGV4dCI6IjIiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/guide-202612/zh-CN/activation.png" alt="语言 · 下一步" />
+{/* ze:END */}
+</a>
+
+**相关指南**
+
+[第一个站点设置](/zh-CN/getting-started/initial-site-setup) · [域名与 Zonely 许可证](/zh-CN/getting-started/licenses) · [域和 DNS 类型](/zh-CN/getting-started/domain-and-dns)

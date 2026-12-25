@@ -1,0 +1,58 @@
+---
+title: "Shopier PAT"
+description: "Shopier mağazanızın kişisel erişim anahtarını ödeme kaydına bağlayın."
+icon: "/images/doc-icons/odemeler--shopier-pat.png"
+---
+
+<img src="/images/doc-icons/odemeler--shopier-pat.png" alt="Shopier PAT logosu" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Shopier PAT (Kişisel Erişim Anahtarı), Shopier üzerinden otomatik ödeme almanızı sağlayan yöntemdir. Herhangi bir ürün oluşturmanıza gerek kalmadan, ödeme esnasında Shopier ürünü sistem tarafından otomatik oluşturulur.
+
+## PAT nasıl alınır?
+
+1. Shopier hesabınıza giriş yapın.
+2. Hesabınızda **İki Adımlı Doğrulama** özelliğini etkinleştirin.
+3. Menüden **Hesap Yönetimi → Kişisel Erişim Anahtarı** bölümüne girin.
+4. Yeni bir kişisel erişim anahtarı oluşturun ve güvenli bir yere kaydedin.
+
+<Note>
+Kişisel erişim anahtarı yalnızca oluşturulduğu anda gösterilir. Anahtarı kaybederseniz eskisini silip yenisini oluşturmanız gerekir. Kendi hesabınız için geliştirici modu açmanız gerekmez.
+</Note>
+
+## Ödeme sistemi nasıl çalışır?
+
+Kullanıcı ödeme yöntemini seçtiğinde sistem Shopier üzerinde ödeme ürününü otomatik oluşturur ve kullanıcıyı Shopier ödeme sayfasına yönlendirir. Ödeme tamamlandığında işlem otomatik doğrulanır ve satın alınan kredi kullanıcının hesabına anında eklenir.
+
+## Zonely kaydını hazırlayın
+
+Yönetim panelinde **Mağaza → Ödeme Yöntemleri** bölümünü açın. **Ödeme Yöntemi Ekle** ile yeni kayıt hazırlayın; **Başlık** alanına kullanıcıya gösterilecek adı yazın. Altyapı listesinden **Shopier PAT** seçin.
+
+| Zonely alanı | Girilecek bilgi |
+| --- | --- |
+| **Shopier PAT** | Shopier hesabınızdan oluşturduğunuz kişisel erişim anahtarı. |
+| **Mağaza Kısa Adı** | Shopier mağaza bağlantınızda bulunan kısa ad (isteğe bağlı). |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-shopier.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpZXIucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpZXItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU2hvcGllciBQQVQsIE1hxJ9hemEgS8Sxc2EgQWTEsSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6MjE2LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMTM0MjU5MjU5MjU5MjU5MjcsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjQzMzY2NjA4Nzk2Mjk2Mjk3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMTM0MjU5MjU5MjU5MjU5MjcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjQ4OTIyMTY0MzUxODUxODU1LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC44NjU4MTMwNzg3MDM3MDM3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNDg5MjIxNjQzNTE4NTE4NTUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-shopier.png" alt="Shopier PAT, Mağaza Kısa Adı" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Shopier PAT">Shopier panelinizden aldığınız Kişisel Erişim Anahtarını girin.</Card>
+  <Card title="2. Mağaza Kısa Adı">Shopier dükkan bağlantınızdaki kısa adı girin (isteğe bağlı).</Card>
+</CardGroup>
+
+## Bilmeniz gerekenler
+
+* Eski Sipariş Bildirimi veya OSB ayarı yapmanız gerekmez.
+* Bildirim bağlantısı sistem tarafından otomatik oluşturulur.
+* PAT anahtarınızı kimseyle paylaşmayın; destek talebine, Discord kanalına veya ekran görüntüsüne eklemeyin.
+* Shopier hesabınızın satış yapmaya uygun ve aktif olması gerekir.
+* Yalnızca ödeme sayfasına dönülmesi bakiye yüklemek için yeterli değildir; ödeme Shopier üzerinden doğrulanır.
+
+## İşlemi takip edin
+
+Ödemeyi **Mağaza → Ödemeler** bölümünden açın. Sağlayıcının işlem numarasını, tutarı ve ödeme durumunu ilgili kayıtla karşılaştırın. Bakiye yüklenmesi ile ürün teslimi ayrı kayıtlardan izlenir.
+
+[Ödeme kayıtları ve geçmiş](/guides/payment-gateways) · [Ödeme yöntemleri](/payments/overview)

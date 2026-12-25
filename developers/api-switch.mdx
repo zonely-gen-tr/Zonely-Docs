@@ -1,0 +1,21 @@
+---
+title: "API anahtarı"
+description: "Yönetim panelindeki anahtarla mevcut API işlemlerine erişin."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+Yönetim panelinde **API Anahtarı** sayfasını açın. API durumunu etkinleştirin ve anahtarınızı kopyalayın.
+
+Mevcut GET ve POST adreslerine istek gönderirken şu başlığı ekleyin:
+
+```http
+X-API-Key: ANAHTARINIZ
+```
+
+Ortak controller adresinde `Authorization: Bearer ANAHTARINIZ` de kullanılabilir. İstek adresleri ve işlem parametreleri ilgili referans sayfalarında gösterilir. Anahtarlı istekler için tarayıcı oturumu veya ayrıca form doğrulama alanı göndermeniz gerekmez.
+
+API anahtarı sitenizin yönetim yetkileriyle işlem yapar. Anahtarınızı sunucunuzda saklayın. Yenilerseniz bağlantılarınızı yeni değerle güncelleyin.
+
+## İstek sınırı
+
+Anahtar başına saniyede ortalama 2 istek, kısa süreli yoğunlukta 30 istek kabul edilir. `429` yanıtında `Retry-After` varsa belirtilen saniye kadar bekleyin.

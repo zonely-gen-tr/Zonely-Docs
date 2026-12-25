@@ -1,0 +1,108 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Sunucu oluştur",
+    "version": "1.0",
+    "description": "Sunucu oluştur işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Auctions_AuctionsServersAddController_POST",
+        "summary": "Sunucu oluştur",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Auctions"
+              ],
+              "default": "Auctions"
+            },
+            "example": "Auctions"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "AuctionsServersAddController"
+              ],
+              "default": "AuctionsServersAddController"
+            },
+            "example": "AuctionsServersAddController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "Ad."
+                  },
+                  "content": {
+                    "type": "string",
+                    "description": "İçerik."
+                  },
+                  "image": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Görsel."
+                  },
+                  "zonely": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "server_id": {
+                    "type": "string",
+                    "description": "İlgili kaydın kimliği."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Auctions&container=AuctionsServersAddController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --form 'name=ALAN_DEGERI' \\\n  --form 'content=ALAN_DEGERI' \\\n  --form 'image=@DOSYA_YOLU' \\\n  --form 'zonely=ALAN_DEGERI' \\\n  --form 'server_id=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

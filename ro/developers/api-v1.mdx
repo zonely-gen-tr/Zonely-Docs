@@ -1,0 +1,64 @@
+---
+title: "Referință API v1"
+description: "Această versiune oferă acces la citire. Răspunsurile conțin câmpurile definite mai jos."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+Această versiune oferă acces la citire. Răspunsurile conțin câmpurile definite mai jos.
+
+[Pornire rapidă a API-ului](/ro/developers/overview)
+
+## Starea versiunii
+
+Rutele au fost verificate în versiunea locală de dezvoltare. Instalarea ta necesită actualizarea API v1.
+
+## Autentificare
+
+Folosește adresa site-ului tău Zonely. Activează API-ul din panoul de administrare și păstrează cheia pe server.
+
+`X-API-Key` · `Authorization: Bearer <token>`
+
+## Paginare
+
+Pentru liste, trimite next_offset ca offset în cererea următoare. null indică ultima pagină.
+
+- `limit` (1–100, 20)
+- `offset` (0–1,000,000, 0)
+
+Adaugă `/{id}` la adresa listei pentru a obține o înregistrare.
+
+Prețurile și soldurile sunt șiruri zecimale. Valorile stocate nu calculează totalul la plată sau stocul variantelor.
+
+Curăță câmpurile HTML înainte de a le afișa în altă aplicație.
+
+## Răspunsuri și erori
+
+| HTTP | JSON |
+| --- | --- |
+| 400 | `invalid_pagination` |
+| 401 | `api_key_required` / `status: error` |
+| 404 | `not_found` |
+| 405 | `method_not_allowed` |
+| 429 | `Retry-After` |
+| 503 | `unavailable` / `status: error` |
+
+[Setările site-ului](/ro/developers/api-v1/site) · `GET /api/v1/site`
+
+[Categorii de produse](/ro/developers/api-v1/categories) · `GET /api/v1/categories` · `GET /api/v1/categories/{id}`
+
+[Produse](/ro/developers/api-v1/products) · `GET /api/v1/products` · `GET /api/v1/products/{id}`
+
+[Anunțuri](/ro/developers/api-v1/announcements) · `GET /api/v1/announcements` · `GET /api/v1/announcements/{id}`
+
+[Carusele](/ro/developers/api-v1/sliders) · `GET /api/v1/sliders` · `GET /api/v1/sliders/{id}`
+
+[Pagini personalizate](/ro/developers/api-v1/pages) · `GET /api/v1/pages` · `GET /api/v1/pages/{id}`
+
+[Monede](/ro/developers/api-v1/currencies) · `GET /api/v1/currencies` · `GET /api/v1/currencies/{id}`
+
+[Utilizatori](/ro/developers/api-v1/users) · `GET /api/v1/users` · `GET /api/v1/users/{id}`
+
+[Comenzi](/ro/developers/api-v1/orders) · `GET /api/v1/orders` · `GET /api/v1/orders/{id}`
+
+[Solicitări de asistență](/ro/developers/api-v1/support-tickets) · `GET /api/v1/support-tickets` · `GET /api/v1/support-tickets/{id}`

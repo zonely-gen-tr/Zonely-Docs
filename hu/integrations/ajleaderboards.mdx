@@ -1,0 +1,100 @@
+---
+title: "ajLeaderboard"
+description: "Csatlakoztassa MinecrayLeaderboard adatbázis; állítsa be a szezonrangsorolásokat és opcionális Season Ticket."
+icon: "/images/doc-icons/baglantilar--ajleaderboards.svg"
+---
+
+Az ajLeaderboard egy rangidős plugin, amely a Minecraft szerveren gyűjti a PlaceholderAPI adatokat (mérések, egyenleg, szigeti szint vagy speciális eseménypontok), és a MySQL adatbázison menti meg.
+
+Ez az útmutató hogyan lehet csatlakozni az ajLeaderboard adatbázis Zonely panel, hogyan kell létrehozni élő szezonrangsor és opcionális **Szezon Ticket** Megtalálhatod, hogyan alakíthatod át a fejlődést.
+
+## Telepítsd és add rangsor
+
+A kiszolgáló [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) és [ajLeaderboard](https://www.spigotmc.org/resources/ajleaderboards.85548/) Telepítse a pluginokat.
+
+Beállítja az előételt, amit szeretne, hogy rangsorolja, és a rangsor a játék vagy a szerver konzol:
+
+<div className="zn-developer-code">
+
+```bash title="A kiszolgáló konzol"
+# Példa: játékosölési ranglista hozzáadása
+ajlb add kills %statistic_player_kills%
+
+# Példa: egyenleg- vagy egyedi pontranglista hozzáadása
+ajlb add points %playerpoints_points%
+```
+
+</div>
+
+Miután a rangsor, a plugin elkezd gyűjteni adatokat.
+
+## MySQL beállítások beállítása
+
+A rangsor olvasásához az ajLeaderboardoknak meg kell őrizniük az adatokat MySQLÁllítsa meg a szervert és **plug-in/milkerboards/config.yml** Nyisd meg az aktát.
+
+Zonely panel **Beállítások → Adatbázis** Frissítés konfiguráció azáltal, hogy az adatbázis linkre vonatkozó információk a következő szakaszból:
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/ajLeaderboards/config.yml"
+mysql:
+  enabled: true
+  host: 'DATABASE_HOST'
+  port: 3306
+  database: 'DATABASE_NAME'
+  username: 'DATABASE_USER'
+  password: 'DATABASE_PASSWORD'
+  table_prefix: 'ajlb_'
+  update_interval: 60
+```
+
+</div>
+
+**table_prefix**a táblázatok keverésének mellőzése `ajlb_` a meghatározott módon meghatározva. **update_interval** meghatározza, hogy hány másodperc adatátvitel történik egy adatbázisba (újraszerkesztés: 60 másodperc). Mentse a fájlt és indítsa újra a szervert.
+
+## Beállítás szezonban adatkapcsolat
+
+Irányító testület **Különféle → Szezonok** Megnyitja a részt. Új szezon létrehozása **Szezon hozzáadása** Nyomja meg a gombot, vagy szerkesszen egy aktuális szezont.
+
+**Adatkapcsolat** Egyezik az ajLeaderboard MySQL táblázat és a szükséges oszlopok a lapon:
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/s02-veri-baglantisi-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDItdmVyaS1iYWdsYW50aXNpLWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvczAyLXZlcmktYmFnbGFudGlzaS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNeVNRTCBUw6FibMOhemF0LCBGZWxoYXN6bsOhbMOzIMOpcyByYW5nc29yIiwibG9jYWxlIjoiaHUiLCJsYXlvdXQiOnsid2lkdGgiOjg3NywiaGVpZ2h0Ijo0OTcsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjgyOSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDU2MTAwMzQyMDc1MjU2NiwieSI6MC4zNzAyMjEzMjc5Njc4MDY4LCJ4MiI6MC45NTQzODk5NjU3OTI0NzQ0LCJ5MiI6MC41MjUxNTA5MDU0MzI1OTU2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2NjkzMjcyNTE5OTU0MzksInkiOjAuMzcwMjIxMzI3OTY3ODA2OCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDMxOTI3MDIzOTQ1MjY3OTYsInkiOjAuNTczNDQwNjQzODYzMTc5MSwieDIiOjAuOTY4MDcyOTc2MDU0NzMyMSwieTIiOjAuNzI4MzcwMjIxMzI3OTY3OCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45ODA2MTU3MzU0NjE4MDE2LCJ5IjowLjU3MzQ0MDY0Mzg2MzE3OTEsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L3MwMi12ZXJpLWJhZ2xhbnRpc2kucG5nIiwiaHUiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDItdmVyaS1iYWdsYW50aXNpLWh1LnBuZyJ9fQ== */}
+<img src="/images/panel/participation-seasons-guide-20261025/s02-veri-baglantisi-hu.png" alt="MySQL Table, User and ranking" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. MySQL táblázat">Select a rangsor tábla által létrehozott ajLeaderboards.</Card>
+  <Card title="2. Felhasználói és rangsorolási">Egyezik a felhasználó neve oszlop és a rangsor pontszám.</Card>
+</CardGroup>
+
+| Panel Area | Their |
+| --- | --- |
+| MySQL táblázat | ajLeaderboards table (eg `ajlb_data` or `ajlb_kills`). |
+| User Name Column | Column holding player’s name (`player` or `player_name`). |
+| Rank Column | Numerical score column (which determines ranking)`value` or `score`). |
+| Történelmi oszlop | If the plugin keeps instant total `Kullanılmasın` Select. |
+
+Győződjön meg róla, hogy a felhasználói nevek megfelelnek a felhasználói fiókok az oldalon.
+
+## Opcionális: Szezon Ticket konfiguráció
+
+A Season Ticket (Season Pass) egy opcionális funkció, amely a játékosok átugorhatják a szinteket az ajLeaderboardokon keresztül szerzett pontokkal és díjakat kaphatnak. Ha csak a ranglistát akarják megmutatni, akkor ezt a lépést ki is hagyhatják.
+
+A szezon aktiválásához a jegy:
+
+1. Szezonszerkesztő képernyő **Szezon Ticket** Nyisd ki a számlát.
+2. **A szezon jegye aktiválva** Nyissa ki a lehetőséget.
+3. **Előrehaladás-statisztikák** Válassza ki a rangsort, hogy kapcsolódik az ajLeaderboards.
+4. **Szint hozzáadása** Pontok (pl. 50, 100, 250 pont) és jutalmak (hitel, esetkapcsoló vagy szerver szállítási parancsok).
+
+A játékosok növelni fogják a pontokat, mivel fellépéseket hajtanak végre, majd ajLeaderboards Minecraft, Szezon Jegybárok az oldalon is kap a felhasználói profiljából a jutalmat érdemlik.
+
+## Control and probobleshooting
+
+- **A pontok nem frissülnek:** `config.yml` belül `update_interval` Ellenőrzési idő és MySQL kapcsolat állapota. A plugin kell engedélyezni, hogy írja az adatbázisba.
+- **Nem található felhasználó:** Ha az AuthMe vagy nLogin-t a szervereden használják, győződjön meg arról, hogy a fiók neve az oldalon megegyezik egy-egy felhasználónévvel a játékban.
+- **A helyzet üresnek tűnik:** `ajlb_` Ellenőrizze, hogy vannak-e adatok az asztalokon; a játékosok kaphatnak üres asztalokat, amíg be nem lépnek a szerverbe, és statisztikákat nem készítenek.
+
+[Szezon útmutató](/hu/guides/seasons) · [A jegybeállítások](/hu/guides/season-tickets) · [Adatbázis-kezelés](/hu/guides/database) · [Kapcsolatok és eszközök](/hu/integrations/overview)

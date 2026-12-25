@@ -1,0 +1,127 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kayıt güncelle",
+    "version": "1.0",
+    "description": "Kayıt güncelle işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Pages_PagesUpdateController_POST",
+        "summary": "Kayıt güncelle",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Pages"
+              ],
+              "default": "Pages"
+            },
+            "example": "Pages"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "PagesUpdateController"
+              ],
+              "default": "PagesUpdateController"
+            },
+            "example": "PagesUpdateController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "editorType": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "htmlHeaderAlt": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "htmlGizlilik": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "htmlKayit": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "htmlSatis": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "premiumPage": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "portfolyo": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "whois": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "footerBroadcasts": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "scriptsHome": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Pages&container=PagesUpdateController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --form 'editorType=ALAN_DEGERI' \\\n  --form 'htmlHeaderAlt=ALAN_DEGERI' \\\n  --form 'htmlGizlilik=ALAN_DEGERI' \\\n  --form 'htmlKayit=ALAN_DEGERI' \\\n  --form 'htmlSatis=ALAN_DEGERI' \\\n  --form 'premiumPage=ALAN_DEGERI' \\\n  --form 'portfolyo=ALAN_DEGERI' \\\n  --form 'whois=ALAN_DEGERI' \\\n  --form 'footerBroadcasts=ALAN_DEGERI' \\\n  --form 'scriptsHome=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

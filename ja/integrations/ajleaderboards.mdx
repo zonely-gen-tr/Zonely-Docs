@@ -1,0 +1,100 @@
+---
+title: "ajLeaderboards(アジリーダーボード)"
+description: "Minecraft ajLeaderboards データベースを接続します。シーズンランキングとオプションのSeason Ticketを設定します。"
+icon: "/images/doc-icons/baglantilar--ajleaderboards.svg"
+---
+
+ajLeaderboardsは、プレースホルダーAPIデータを収集するランキングプラグインです(測定、バランス、島レベル、または特別なイベントポイント)。 Minecraft サーバに保存して保存 MySQL データベース。
+
+このガイドは、ajLeaderboardsデータベースをZonelyパネルに接続する方法であり、ライブシーズンのランキングとオプションの**季節券**を作成する方法 変換する方法 進捗状況に。
+
+## ランキングをインストールして追加
+
+サーバ [プレースホルダーAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) と [ajLeaderboards(アジリーダーボード)](https://www.spigotmc.org/resources/ajleaderboards.85548/) プラグインをインストールします。
+
+ランキングを含むアプリのセットと、ゲームやサーバーコンソールからランキングを追加:
+
+<div className="zn-developer-code">
+
+```bash title="サーバーコンソール"
+# 例：プレイヤーキル数のランキングを追加
+ajlb add kills %statistic_player_kills%
+
+# 例：残高またはカスタムポイントのランキングを追加
+ajlb add points %playerpoints_points%
+```
+
+</div>
+
+ランキングを追加した後、プラグインはデータを収集し始めます。
+
+## 設定 MySQL の設定
+
+ウェブパネルのランキングを読んで、ajLeaderboardsはMySQLにデータを保存する必要があります。 サーバーと**plug-in/milkerboards/config.yml**がファイルを開くのは、停止します。
+
+Zonely パネル**設定 → データベース** セクションからデータベースリンク情報を取ることによって更新構成:
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/ajLeaderboards/config.yml"
+mysql:
+  enabled: true
+  host: 'DATABASE_HOST'
+  port: 3306
+  database: 'DATABASE_NAME'
+  username: 'DATABASE_USER'
+  password: 'DATABASE_PASSWORD'
+  table_prefix: 'ajlb_'
+  update_interval: 60
+```
+
+</div>
+
+**table_prefix**toは、決定したように決定されたテーブル`ajlb_`を混合しません。 **update_interval**は、データがデータベースに転送される数秒(推奨:60秒)を決定します。 ファイルを保存し、サーバーを再起動します。
+
+## 季節データリンクの設定
+
+管理パネル **季節別メニュー** は部分を開きます。 新しいシーズンを作成する **季節を盛り込む** ボタンを押し、ボタンを編集するか、現在の季節を編集します。
+
+**データ接続**は、ajLeaderboards MySQLテーブルとタブの必要な列を一致させます。
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/s02-veri-baglantisi-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDItdmVyaS1iYWdsYW50aXNpLWphLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvczAyLXZlcmktYmFnbGFudGlzaS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNeVNRTOODhuODvOODluODq+OAgeODpuODvOOCtuODvOOAgeODqeODs+OCreODs+OCsCIsImxvY2FsZSI6ImphIiwibGF5b3V0Ijp7IndpZHRoIjo4NzcsImhlaWdodCI6NDk3LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo4MjksImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ1NjEwMDM0MjA3NTI1NjYsInkiOjAuMzcwMjIxMzI3OTY3ODA2OCwieDIiOjAuOTU0Mzg5OTY1NzkyNDc0NCwieTIiOjAuNTI1MTUwOTA1NDMyNTk1NiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjY5MzI3MjUxOTk1NDM5LCJ5IjowLjM3MDIyMTMyNzk2NzgwNjgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzMTkyNzAyMzk0NTI2Nzk2LCJ5IjowLjU3MzQ0MDY0Mzg2MzE3OTEsIngyIjowLjk2ODA3Mjk3NjA1NDczMjEsInkyIjowLjcyODM3MDIyMTMyNzk2NzgsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTgwNjE1NzM1NDYxODAxNiwieSI6MC41NzM0NDA2NDM4NjMxNzkxLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDItdmVyaS1iYWdsYW50aXNpLnBuZyIsImphIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvczAyLXZlcmktYmFnbGFudGlzaS1qYS5wbmcifX0= */}
+<img src="/images/panel/participation-seasons-guide-20261025/s02-veri-baglantisi-ja.png" alt="MySQL Table, User and ranking" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. MySQLテーブル">jLeaderboards. が作成したランキングテーブルを選択します。</Card>
+  <Card title="2. 利用者とランキング">Match ユーザー名の列とランキングのスコア。</Card>
+</CardGroup>
+
+| パネルエリア | 彼らの |
+| --- | --- |
+| MySQLテーブル | ajLeaderboardsテーブル(例:`ajlb_data`または`ajlb_kills`) |
+| ユーザー名 コラム | 保有プレーヤー名(`player` または `player_name`)の列 |
+| ランクコラム | 数値スコアコラム(ランキング決定)`value` または `score` 。 |
+| 沿革 コラム | プラグインがすぐに使えるなら `Kullanılmasın` セレクト |
+
+ユーザ名がサイト上のユーザーアカウントにマッチしていることを確認してください。
+
+## オプション:シーズンチケット構成
+
+シーズン券(Season Pass)は、プレイヤーがajLeaderboardsで獲得したポイントでレベルをスキップし、賞金を受け取ることができるオプション機能です。ランキングリストだけを表示したい場合は、この手順をスキップできます。
+
+季節券の有効化のため:
+
+1. 季節編集画面 **季節券** タブを開きます。
+2. **季節限定のチケット** は選択を開けます。
+3. **進捗状況統計** ajLeaderboards からリンクするランキング列を選択します。
+4. **レベルの追加** はスコアの目標(例えば、50, 100, 250 ポイント)を識別し、報酬(クレジット、ケーススイッチまたはサーバー配信コマンド)を識別します。
+
+プレイヤーは、MinecraftのajLeaderboardsのフォローされたアクションを実行し、サイト上のシーズンチケットバーが、彼らが値する報酬のユーザープロフィールから受け取れるポイントを増加させます。
+
+## 制御とトラブルシューティング
+
+- **ポイントの更新はありません。** `config.yml` 内側の `update_interval` 時刻をチェックする MySQL 接続状態。プラグインはデータベースに書き込み権限を付与する必要があります。
+- **ユーザーの見つかりませんでした:** AuthMe または nLogin がサーバーで使用されている場合は、サイト上のアカウント名がゲーム上のユーザー名と一対一一致していることを確認してください。
+- **ソートは空白のように見える:** `ajlb_` テーブルにデータがあるかどうかチェック; プレイヤーは、サーバーを入力するまで空のテーブルを取得でき、統計を作成できます。
+
+[季節ガイド](/ja/guides/seasons)・[季節券の設定](/ja/guides/season-tickets)・[データベース管理](/ja/guides/database)・[接続とツール](/ja/integrations/overview)

@@ -1,0 +1,53 @@
+---
+title: "Garry’s Mod RCON"
+description: "Khớp thiết lập từ xa với đăng ký máy phục vụ."
+icon: "/images/doc-icons/baglantilar--garrysmod-rcon.svg"
+---
+
+Bạn có thể gửi lệnh cửa hàng tới bảng điều khiển của máy chủ trò chơi với Mod của Garry RCON kết nối. Trước máy phục vụ, bàn điều khiển từ xa, chuẩn bị đăng ký trên bảng điều khiển.
+
+## Chỉnh sửa tập tin máy chủ
+
+Dừng lại và dừng máy chủ **g/server.cfg/server.cfg** Mở tập tin. Dùng những thiết lập sau đây trong phần thích hợp sẵn sàng:
+
+<div className="zn-developer-code">
+
+```text title="garrysmod/cfg/server.cfg"
+rcon_password "YOUR_LONG_UNIQUE_RCON_PASSWORD"
+```
+
+</div>
+
+Chuẩn bị lệnh cho chế độ bổ sung hay chế độ trò chơi ULX có định dạng bàn giao tiếp của bổ sung. Hãy khởi động lại trình phục vụ. Hãy sửa đổi bảng tổ chức của bạn từ bảng thiết lập vĩnh viễn nếu nó tái tạo tập tin.
+
+## Thêm bản ghi âm
+
+Bảng quản lý **Lưu các máy phục vụ** mở phần. Thêm máy chủ mới hoặc chỉnh sửa kỷ lục tương ứng. Đăng ký trò chơi của bạn **RCON** Chọn liên kết.
+
+| Panel area | Their |
+| --- | --- |
+| Server address | The game server address accessed from the web server. |
+| RCON Port | External TCP port of RCON service. |
+| RCON Password | rcon_password value. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-rcon-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1yY29uLXZpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcmNvbi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLEkOG7i2EgY2jhu4kgSVAgbcOheSBwaOG7pWMgduG7pSBSQ09OIFBvcnQsIFJDT04gTeG6rXQga2jhuql1IiwibG9jYWxlIjoidmkiLCJsYXlvdXQiOnsid2lkdGgiOjc3MywiaGVpZ2h0IjoyNjIsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjcyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuMzE2NzkzODkzMTI5NzcwOTYsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC40NzcwOTkyMzY2NDEyMjE0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuMzE2NzkzODkzMTI5NzcwOTYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC41MjI5MDA3NjMzNTg3Nzg3LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNjgzMjA2MTA2ODcwMjI5LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNTIyOTAwNzYzMzU4Nzc4NywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjcyOTAwNzYzMzU4Nzc4NjMsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC44ODkzMTI5NzcwOTkyMzY2LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNzI5MDA3NjMzNTg3Nzg2MywidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcmNvbi5wbmciLCJ2aSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXJjb24tdmkucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-rcon-vi.png" alt="Server IP Address, RCON Port, RCON Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Địa chỉ IP máy phục vụ">Hãy nhập độ ngược trong cấu hình máy phục vụ.</Card>
+  <Card title="Cổng 2. RCON">Hãy nhập độ ngược trong cấu hình máy phục vụ.</Card>
+  <Card title="Mật khẩu 3 RCON">Hãy nhập độ ngược trong cấu hình máy phục vụ.</Card>
+</CardGroup>
+
+Chuẩn bị RCON TCP truy cập với UDP Cổng của kết nối trò chơi. 27015 là một ví dụ cổng thường dùng; nhập cổng ngoài của máy phục vụ riêng.
+
+## Kết nối sản phẩm với máy chủ
+
+Chọn trình phục vụ giao hàng này trong việc đăng ký sản phẩm. Hãy gõ lệnh theo cú pháp bàn giao tiếp của trò chơi. Chế độ/ cắm cung cấp mã nhận diện người chơi và câu lệnh cũng nên đúng.
+
+Kiểm tra mật khẩu bàn điều khiển hoạt động trong địa chỉ thời hạn và TCP Truy cập; lỗi thẩm tra. Hãy kiểm tra lệnh của sản phẩm nếu kết nối không hoạt động và giao.
+
+[Nguồn máy phục vụ](https://wiki.facepunch.com/gmod/ConVars_In_Garrysmod)* [Trường RCON chung](/vi/guides/servers#rcon)* [Kết nối và công cụ](/vi/integrations/overview)

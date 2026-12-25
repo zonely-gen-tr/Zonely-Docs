@@ -1,0 +1,47 @@
+---
+title: "Tebex Checkout"
+description: "Connect the ID and Private Key information of the Checkout project."
+icon: "/images/doc-icons/odemeler--tebex-checkout.png"
+---
+
+<img src="/images/doc-icons/odemeler--tebex-checkout.png" alt="Tebex Checkout logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Connect the ID and Private Key information of the Checkout project.
+
+## Get Provider information
+
+Your project in the Tebex Creator panel **Developers → API Keys** Open the page. Used for checkout **Project ID** and the same project **Private Key** Get the value.
+
+
+
+## Prepare Zonely record
+
+Management panel **Store → Payment Methods** open the part. **Add Payment Method** prepare new registration with; **Title** type the name to show the user to the field. From the infrastructure list **Checkout** Select.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **User Name** | Checkout Project ID. |
+| **Ebex Custom Switch** | Private Key value of the same Checkout project. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-tebex-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXRlYmV4LWVuLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS10ZWJleC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUZWJleCBVc2VyIE5hbWUgLCBDaGFsa3ggQ3VzdG9tIEtleSIsImxvY2FsZSI6ImVuIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6MTU0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMTg4MzExNjg4MzExNjg4MzIsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjQ2MTAzODk2MTAzODk2MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjE4ODMxMTY4ODMxMTY4ODMyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC41Mzg5NjEwMzg5NjEwMzksIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjgxMTY4ODMxMTY4ODMxMTcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC41Mzg5NjEwMzg5NjEwMzksInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktdGViZXgucG5nIiwiZW4iOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXRlYmV4LWVuLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-tebex-en.png" alt="Tebex User Name , Chalkx Custom Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. User Name">Enter the Tebex User Name information on the same provider account.</Card>
+  <Card title="2. Chalkx Custom Switch">Enter the Tebex Private Key information on the same provider account.</Card>
+</CardGroup>
+
+## Connect the notification address
+
+After you have logged in **Edit** Reopen with. **Callback URL** Get full address of this slip with the copy button on the line. Transfer this address, including the notification field in the provider, query parameters.
+
+Make webhook settings on the same project. Headless Public Token used to list products from the Tebex store is different from Checkout Project ID area. For product connection [Tebex Store](/en/payments/tebex-store) Go to the guide.
+
+## Follow the process
+
+Payment **Store → Payments** Open from the section. Compare the provider’s transaction number, amount and payment status with the corresponding registration. The product is monitored from separate records with the balance loading.
+
+[Checkout source](https://docs.tebex.io/developers/checkout-api/headers-and-authentication) · [Payment records and history](/en/guides/payment-gateways) · [Payment methods](/en/payments/overview)

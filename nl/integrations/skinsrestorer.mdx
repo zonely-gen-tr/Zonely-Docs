@@ -1,0 +1,56 @@
+---
+title: "Huidrector"
+description: "Bereid de gewone MySQL-opslag en aangepaste skins voor spelersweergaven."
+icon: "/images/doc-icons/baglantilar--skinsrestorer.svg"
+---
+
+SkinsRestorer beheert de weergave van de spelers. Verbind dezelfde MySQL-informatie en tafelprefix om de gewone skin store op meerdere servers te gebruiken.
+
+<Note>
+**Zonely-database compliance:** SkinsRestorer.com database chart is speciaal afgestemd op Zonely; dankzij extra kolommen toegevoegd aan het schema, het systeem werkt veel meer geoptimaliseerd en prestaties. UUID wedstrijden worden automatisch gemaakt via de geregistreerde gebruikersaccount op de site.
+</Note>
+
+## Installeer platformpakket
+
+[HuidenRestor van posten](https://github.com/SkinsRestorer/SkinsRestorer/releases) Haal het pakket dat bij uw eigen platform past. JAR in Paper/Spigot installatie **plugs/** in de map gezet. Proxy netwerk [resmî installatiestappen](https://skinsrestorer.net/docs/installation) Pas beide proxy toe op de backend layout.
+
+## Selecteer de gemeenschappelijke database
+
+Zonely-paneel **Instellingen → Database** opent het onderdeel. Krijg het adres, de poort, de naam en de toegang van uw eigen database. **Integratie Builder → SkinsRestorer** opent het onderdeel. **15.12.6**-opslagtype in configuratie **database.type** geselecteerd door het veld.
+
+<div className="zn-developer-code">
+
+```yaml title="Huidrector 15.12.6 · relevante sectie"
+database:
+  type: MYSQL
+  host: 'db.example.com'
+  port: 3306
+  database: 'zonely'
+  username: 'zonely_game'
+  password: 'DATABASE_PASSWORD'
+  tablePrefix: 'zonely_'
+```
+
+</div>
+
+**TabelVoorvoegsel: zonely** Match de waarde met de gemeenschappelijke verbinding. Gebaseerd op domeinnamen in het bestand dat het aanmaakt als u een andere versie gebruikt. Herstart en herstart; draag ook bestaande huidrecords bij de overgang naar verschillende soorten opslag.
+
+## Aangepaste look toevoegen
+
+U kunt een huid maken die direct wordt genoemd met uw eigen visuele adres dat PNG biedt:
+
+<div className="zn-developer-code">
+
+```text title="Voorbeeld voor een geautoriseerde server of proxy console"
+sr createcustom lobi "https://siteadresin.example/skins/lobi.png" classic
+```
+
+</div>
+
+Wijzig het adres in het monster met je eigen PNG-link. Acteur **/skin set lobi** met de geregistreerde weergave die je kunt kiezen. Maak het proces op de netwerkinstallatie via proxy die de skin store beheert.
+
+## Als het uiterlijk niet verandert
+
+Controleer platform pakket en opslagverbinding eerst. Vergelijk huidnaam, directe PNG-adres en gemeenschappelijke tabelprefix. Merk op dat MySQL registratie kan verschillen met de bestandsopslag.
+
+[Opslaginstellingen](https://skinsrestorer.net/docs/configuration/database) · [Speciale huiden](https://skinsrestorer.net/docs/features/custom-skins) · [Verbindingen en gereedschappen](/nl/integrations/overview)

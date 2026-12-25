@@ -1,0 +1,37 @@
+---
+title: "Unturned RCON"
+description: "Egyezik a megfordítatlan távoli konzol a Source RCON kapcsolat."
+icon: "/images/doc-icons/baglantilar--unturned-rcon.svg"
+---
+
+Állítsa be a távoli konzol protokollját, amikor a Megfordított kiszolgálót csatlakoztatja. Zonely **RCON** A lehetőség a Forrást használja RCON; Rocket tanterven alapuló távirányítója más.
+
+## Válassza ki a konzol infrastruktúráját
+
+Tanulj a tárhelyszolgáltatásról vagy moduldokumentumról, mely modul lett megnyitva a szervereden. **Servers/&lt;server-name&gt;/Server/Commands.dat** a megadott érték alatt helyezkedik el; a távkonzol konfigurációja az alkalmazott modultól függ.
+
+[Rakéta / LDM](https://docs.smartlydressedgames.com/hu/stable/servers/rocket.html) konzol **Tartalom** egy tanterven alapuló TCP szolgáltatás, amely a parancs hitelesítését teszi. A Zonely **Forrás RCON**-ben való használathoz híd vagy kompatibilis modul szükséges.
+
+## Kompatibilis kapcsolat hozzáadása
+
+Irányító testület **Tárolás → Szolgáltatások** Megnyitja a részt. Új szerver hozzáadása vagy a megfelelő rekord szerkesztése. Elfordított regisztráció **RCON** Válassza ki. Adja meg a hozzáférhető címet, TCP a Forrás port- és ellenőrzési jelszava RCON szolgáltatás.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-rcon-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1yY29uLWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcmNvbi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBIGtpc3pvbGfDoWzDsyBJUC1jw61tZSwgUkNPTiBQb3J0LCBSQ09OIEplbHN6w7MiLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6NzczLCJoZWlnaHQiOjI2MiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC4zMTY3OTM4OTMxMjk3NzA5NiwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjQ3NzA5OTIzNjY0MTIyMTQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC4zMTY3OTM4OTMxMjk3NzA5NiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjUyMjkwMDc2MzM1ODc3ODcsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC42ODMyMDYxMDY4NzAyMjksImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC41MjI5MDA3NjMzNTg3Nzg3LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNzI5MDA3NjMzNTg3Nzg2MywieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjg4OTMxMjk3NzA5OTIzNjYsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC43MjkwMDc2MzM1ODc3ODYzLCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1yY29uLnBuZyIsImh1IjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcmNvbi1odS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-rcon-hu.png" alt="Server IP Address, RCON Port, RCON Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. A kiszolgáló IP címe">Ener a szerver konfigurációjában az ellentéte.</Card>
+  <Card title="2. RCON Port">Ener a szerver konfigurációjában az ellentéte.</Card>
+  <Card title="3. RCON jelszó">Ener a szerver konfigurációjában az ellentéte.</Card>
+</CardGroup>
+
+A megfordítatlan parancsokat a saját dokumentumuk szerint kell kitölteni. Egyezik a célpontot a termékek ezzel a szerverrel.
+
+## View link
+
+Első használt modul **Forrás RCON** Hasonlítsa össze a támogatást, majd a címet, TCP port és jelszó. Nem mutatja a Forrás RCON kompatibilitás a Rocket konzolhoz a szöveges klienssel.
+
+[Rocket RCON alkalmazás](https://github.com/SmartlyDressedGames/Legally-Distinct-Missile/blob/master/Rocket/Rocket.Core/RCON/RCONServer.cs) · [Szerver](/hu/guides/servers#rcon) · [Kapcsolatok és eszközök](/hu/integrations/overview)

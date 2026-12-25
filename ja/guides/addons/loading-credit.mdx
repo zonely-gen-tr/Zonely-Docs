@@ -1,0 +1,30 @@
+---
+title: "クレジットの読み込み"
+description: "インストールする金額と支払い方法を選択します。支払い要約を確認し、残高の読み込みフローに進みます。"
+icon: "/images/doc-icons/rehberler--eklentiler--kredi-yukleme.svg"
+---
+
+**アドオン** 画面上の **クレジットの読み込み** レコードを活性化します。 ユーザー **プロフィール → アップロードクレジット** セクションで支払うことによって、アカウントに残高を追加することができます。
+
+## 決済オプションを用意する
+
+管理パネルで使用するために [支払方法](/ja/guides/payment-gateways) 接続します。パッケージ化されたクレジットオプションの名称、価格、ビジュアル、ボーナス [クレジット画面](/ja/guides/credit-screen) セクションから編集します。
+
+## 金額と方法を選択します
+
+<a className="zn-doc-figure" href="/images/panel/addon-guides-20261027/eklentiler--kredi-yukleme-01-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2FkZG9uLWd1aWRlcy0yMDI2MTAyNy9la2xlbnRpbGVyLS1rcmVkaS15dWtsZW1lLTAxLWphLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9hZGRvbi1ndWlkZXMtMjAyNjEwMjcvZWtsZW50aWxlci0ta3JlZGkteXVrbGVtZS0wMS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLjgq/jg6zjgrjjg4Pjg4jjgpLjgqLjg4Pjg5fjg63jg7zjg4njgIHmlK/miZXjgYTmlrnms5UiLCJsb2NhbGUiOiJqYSIsImxheW91dCI6eyJ3aWR0aCI6MTE5MCwiaGVpZ2h0Ijo4MjMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExNDIsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDYxMzQ0NTM3ODE1MTI2MDk2LCJ5IjowLjI5NTI2MTIzOTM2ODE2NTIzLCJ4MiI6MC41NTEyNjA1MDQyMDE2ODA3LCJ5MiI6MC4zOTI0NjY1ODU2NjIyMTE0MywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC41NTk2NjM4NjU1NDYyMTg1LCJ5IjowLjI5NTI2MTIzOTM2ODE2NTIzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNjA1MDQyMDE2ODA2NzIzMiwieSI6MC41OTY1OTc4MTI4Nzk3MDg0LCJ4MiI6MC4wNjIxODQ4NzM5NDk1Nzk4OCwieTIiOjAuNjU0OTIxMDIwNjU2MTM2MSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4wNzA1ODgyMzUyOTQxMTc3LCJ5IjowLjU5NjU5NzgxMjg3OTcwODQsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvYWRkb24tZ3VpZGVzLTIwMjYxMDI3L2VrbGVudGlsZXItLWtyZWRpLXl1a2xlbWUtMDEucG5nIiwiamEiOiIvaW1hZ2VzL3BhbmVsL2FkZG9uLWd1aWRlcy0yMDI2MTAyNy9la2xlbnRpbGVyLS1rcmVkaS15dWtsZW1lLTAxLWphLnBuZyJ9fQ== */}
+<img src="/images/panel/addon-guides-20261027/eklentiler--kredi-yukleme-01-ja.png" alt="Credit to be uploaded, Payment method" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. アップロードするクレジット">Type 数量または既製の数量から選択します。</Card>
+  <Card title="2. 支払方法">サイトのオープン決済方法の1つを選択します。</Card>
+</CardGroup>
+
+ユーザ **アップロードするクレジット** フィールドの量は、作者または準備完了した金額を選択します。 **お支払い** は、セクションのオープンメソッドの1つを決定します。選択したメソッドで必要な通信および請求領域を完了します。
+
+**お支払い方法 要約** セクションの既存の残高は、支払われるクレジットを制御し、考慮されます。手数料やボーナスがある場合、最終的な値はこの要約から読み込まれます。利用規約を確認し、確認します **プロセスをゲット** 支払いの流れをボタンで続けます。
+
+金額を記述すると、アカウントの残高が変更されません。 支払い結果の処理が成功する必要があります。 管理面では、結果[お支払い](/ja/guides/payments)チェックレコードを調べます。

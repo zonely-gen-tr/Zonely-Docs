@@ -1,0 +1,103 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Toplu e-postayı gönder",
+    "version": "1.0",
+    "description": "Toplu e-postayı gönder işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "GoogleMail_google_mail_bulk_send_POST",
+        "summary": "Toplu e-postayı gönder",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "GoogleMail"
+              ],
+              "default": "GoogleMail"
+            },
+            "example": "GoogleMail"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "google_mail_bulk_send"
+              ],
+              "default": "google_mail_bulk_send"
+            },
+            "example": "google_mail_bulk_send"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "offset": {
+                    "type": "string",
+                    "description": "Başlangıç konumu."
+                  },
+                  "limit": {
+                    "type": "string",
+                    "description": "Getirilecek kayıt sayısı."
+                  },
+                  "subject": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "message": {
+                    "type": "string",
+                    "description": "Mesaj metni."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=GoogleMail&container=google_mail_bulk_send\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --header \"Content-Type: application/x-www-form-urlencoded\" \\\n  --data-urlencode 'offset=ALAN_DEGERI' \\\n  --data-urlencode 'limit=ALAN_DEGERI' \\\n  --data-urlencode 'subject=ALAN_DEGERI' \\\n  --data-urlencode 'message=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

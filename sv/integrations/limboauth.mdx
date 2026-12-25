@@ -1,0 +1,50 @@
+---
+title: "LimboAuth"
+description: "Introduktionskonfiguration med Zonely-konton på Velocity."
+icon: "/images/doc-icons/baglantilar--limboauth.svg"
+---
+
+LimboAuth ger tillgång till webbplatskonton på Velocity proxy. Användarnamnskartläggning **userslist.nick** använder fältet.
+
+## Installera hastighetspaket
+
+[Från LimboAuth installationssida](https://github.com/zonely-gen-tr/zonely-limboauth/blob/main/docs/KURULUM.md) Suitable för hastighetsversionen du använder **LimboAuth** och **LimboAPI** Få distributioner. Två JAR filer är Velocity **plugs/** Sätt den i mappen. Java-versionen av Proxy bör vara kompatibel med de paket du väljer.
+
+## Connect-databas
+
+Zonely panel **Inställningar → Databas** öppna delen. Få adressen, porten, namn och åtkomstinformation i din egen databas. Den första bildade **plug-ins/limboauth/config.yml** Redigera den befintliga databasdelen i filen.
+
+<div className="zn-developer-code">
+
+```yaml title="LimboAuth · databassektion"
+database:
+  storage-type: MYSQL
+  hostname: 'db.example.com:3306'
+  user: 'zonely_game'
+  password: 'DATABASE_PASSWORD'
+  database: 'zonely'
+```
+
+</div>
+
+**hostname** Värdet inkluderar adressen och porten tillsammans. Kontonamn **nick**, lösenord **password** läsa från kolumn. Används för AuthMe **subname** Bär inte kartan till denna länk.
+
+## Redigera kontoalternativ
+
+<div className="zn-developer-code">
+
+```yaml title="Relevanta huvudalternativ"
+main:
+  protect-website-accounts: true
+  password-change-check-millis: 5000
+```
+
+</div>
+
+**Skyddswebbplatskonton**manages för att skydda webbplatskonton från att tas bort från spelet. **Lösenordsförändring-check-millis**Reflektionsintervallet av lösenordsändring till öppen session. Skydda ditt befintliga lösenordsformat; Bcrypt och gamla AuthMe SHA-poster förklaras i tilläggsdokumenten.
+
+## Hänvisa till lobbyn
+
+Velocity **velocity.toml** Identifiera din egen lobbyserver i filen. Efter att ha startat om proxy, kontrollera plugin-installationen och SQL-länken. Kontrollera proxyserveradresser om inloggningen inte är framgångsrik.
+
+[Officiell installation](https://github.com/zonely-gen-tr/zonely-limboauth) · [AuthMe](/sv/integrations/authme) · [Anslutningar och verktyg](/sv/integrations/overview)

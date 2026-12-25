@@ -1,0 +1,53 @@
+---
+title: "LiteBans"
+description: "Seleccione la base de datos de lápiz LiteBans y proveedor de panel."
+icon: "/images/doc-icons/baglantilar--litebans.svg"
+---
+
+El add-on y el sitio deben acceder a la misma base de datos de penalización para utilizar las sanciones de juego registradas con LiteBans en el panel.
+
+## Instala el plugin
+
+[LiteBans de la fuente de instalación](https://gitlab.com/ruany/LiteBans/-/wikis/home) Obtener el archivo que se ajuste a su plataforma de servidor. Instalar el plugin y crear la primera configuración. Cuando el servidor esté cerrado **plugs/LiteBans/config.yml** abra el archivo.
+
+## Configuración MySQL
+
+Panel Zonely **Ajustes → Base de datos** abre la parte. Obtener la dirección, puerto, nombre y acceso información de su propia base de datos. Editar la parte relevante de la configuración existente:
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/LiteBans/config.yml"
+sql:
+  driver: MySQL
+  address: DATABASE_HOST:3306
+  database: 'DATABASE_NAME'
+  username: 'DATABASE_USER'
+  password: 'DATABASE_PASSWORD'
+  table_prefix: 'litebans_'
+```
+
+</div>
+
+**table_prefix**Las tablas de LiteBans existentes deben ser las mismas que el prefijo. Nueva instalación por ejemplo **litebans** utilizada. Guardar el archivo y reiniciar el servidor de juego.
+
+## Seleccione el proveedor en el panel
+
+**Add-ons → Subido → Configuración Penal → Opciones → Editar** abre el camino. **LiteBans** Activa la opción. Esta pantalla determina que el proveedor se utiliza en registros penales.
+
+<a className="zn-doc-figure" href="/images/panel/community-guides-20261025/p01-ceza-saglayicisi-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2ktZXMucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2ktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU3lzdGVtLCBBZHZhbmNlZEJhbiwgTGl0ZUJhbnMiLCJsb2NhbGUiOiJlcyIsImxheW91dCI6eyJ3aWR0aCI6NTU2LCJoZWlnaHQiOjQ3NSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NTA4LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjExNTEwNzkxMzY2OTA2NDc1LCJ5IjowLjM0ODQyMTA1MjYzMTU3ODk2LCJ4MiI6MC44ODQ4OTIwODYzMzA5MzUzLCJ5MiI6MC40NzA1MjYzMTU3ODk0NzM3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkwNDY3NjI1ODk5MjgwNTgsInkiOjAuMzQ4NDIxMDUyNjMxNTc4OTYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjExNTEwNzkxMzY2OTA2NDc1LCJ5IjowLjQ3MDUyNjMxNTc4OTQ3MzcsIngyIjowLjg4NDg5MjA4NjMzMDkzNTMsInkyIjowLjU5MjYzMTU3ODk0NzM2ODQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTA0Njc2MjU4OTkyODA1OCwieSI6MC40NzA1MjYzMTU3ODk0NzM3LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4xMTUxMDc5MTM2NjkwNjQ3NSwieSI6MC41OTI2MzE1Nzg5NDczNjg0LCJ4MiI6MC44ODQ4OTIwODYzMzA5MzUzLCJ5MiI6MC43MTQ3MzY4NDIxMDUyNjMxLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkwNDY3NjI1ODk5MjgwNTgsInkiOjAuNTkyNjMxNTc4OTQ3MzY4NCwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb21tdW5pdHktZ3VpZGVzLTIwMjYxMDI1L3AwMS1jZXphLXNhZ2xheWljaXNpLnBuZyIsImVzIjoiL2ltYWdlcy9wYW5lbC9jb21tdW5pdHktZ3VpZGVzLTIwMjYxMDI1L3AwMS1jZXphLXNhZ2xheWljaXNpLWVzLnBuZyJ9fQ== */}
+<img src="/images/panel/community-guides-20261025/p01-ceza-saglayicisi-es.png" alt="System, AdvancedBan, LiteBans" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Sistema">Use ZonelyCore records penalty.</Card>
+  <Card title="2. AdvancedBan">Seleccione la tienda de penalización de AdvancedBan.</Card>
+  <Card title="3. LiteBans">Seleccione la tienda de penalización de LiteBans.</Card>
+</CardGroup>
+
+## Registros de penalización de revisión
+
+**Configuración de miembros → Sanciones** Seleccione el tipo de castigo de la sección. Buscar por nombre de usuario y detalle de registro abierto. Si el registro no aparece, compruebe si el plugin escribe a la base de datos correcta y el mismo proveedor es seleccionado en el panel.
+
+[Configuración de la pena](/es/guides/addons/penalty-configuration) · [Penalidades](/es/guides/blocked-users) · [Conexiones y herramientas](/es/integrations/overview)

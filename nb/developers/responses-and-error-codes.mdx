@@ -1,0 +1,25 @@
+---
+title: "Responser og feilkoder"
+description: "Les transaksjonsresponser og feilmeldinger."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+| HTTP | Beskrivelse |
+| --- | --- |
+| `200` | The process returned to the response. The results are shown in the reference of the process. |
+| `401` | Nøkkel ugyldig eller off API. |
+| `403` | Transaction or registration access was rejected. |
+| `404` | Ingen kilde. |
+| `405` | Forespørselsmetoden støttes ikke. |
+| `413` | Forespørselsgrensen ble overskredet. |
+| `422` | Invalid request areas or JSON body. |
+| `429` | The request limit was exceeded. Assumption `Retry-After` wait until the time. |
+| `503` | The process failed to complete temporarily. |
+
+Returnerer resultatet av prosessen `status`, `success` og `message` Les fra områdene. For eksempel:
+
+```json
+{"status":"success","message":"Produktet ble lagt til."}
+```
+
+Sjekk den tilsvarende listen før du sender dem igjen til en forespørsel som oppretter registrering.

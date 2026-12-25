@@ -1,0 +1,95 @@
+---
+title: "Meldebögen"
+description: "Finden Sie Theme-, Management-Panel- und Sprachdateien; Bearbeiten Sie es im Code-Editor und speichern Sie offene Dateien."
+icon: "/images/doc-icons/rehberler--sablonlar.svg"
+---
+
+## Geben Sie Ihrer Teamdatei Zugriff
+
+Wenn Teammitglieder einen SFTP-Client benötigen, öffnet der Websitebesitzer SFTPGo auf der Seite Vorlagen.
+
+**SFTPGo** · [Windows](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Windows.zip) · [Linux](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Linux.zip) · [SHA256](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest)
+
+[Lesen Sie die Service Installation Guide](/de/guides/service-installation)
+
+PHP und SFTPGo benötigen Zugriff auf denselben Arbeitsbereich. Geben Sie den vollständigen Pfad des sftp-Ordners unter privatem Speicher ein. Teilen Sie nur diesen Ordner. Separate Maschinen erfordern ein gemeinsames Dateisystem und eine private Verwaltungsverbindung.
+
+<a className="zn-doc-figure" href="/images/guide-202612/de/sftp.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9kZS9zZnRwLnBuZyIsICJvcmlnaW5hbFNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9kZS9zZnRwLXNvdXJjZS5wbmciLCAiYWx0IjogIlNjaGFibG9uZW56dWdhbmdzLSB1bmQgLXZlcmJpbmR1bmdzcHLDvGZ1bmciLCAiaHRtbEltYWdlIjogdHJ1ZSwgImxvY2FsZSI6ICJkZSIsICJsYXlvdXQiOiB7IndpZHRoIjogNjkyLCAiaGVpZ2h0IjogNDE0LCAiaW1hZ2VYIjogMCwgImltYWdlWSI6IDAsICJpbWFnZVdpZHRoIjogNjkyLCAiYmFja2dyb3VuZCI6ICIjMGIxMTFiIiwgInRyYW5zcGFyZW50IjogZmFsc2V9LCAic2hhcGVzIjogW3sidHlwZSI6ICJyZWN0IiwgIngiOiAwLjA3NDQzMzY1Njk1NzkyODgsICJ5IjogMC42MTg5MTg5MTg5MTg5MTg5LCAieDIiOiAwLjkyNTU2NjM0MzA0MjA3MTIsICJ5MiI6IDAuNzQ4NjQ4NjQ4NjQ4NjQ4NywgImNvbG9yIjogIiM2MGE1ZmEiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjA0MzY4OTMyMDM4ODM0OTUxNiwgInkiOiAwLjY4Mzc4Mzc4Mzc4Mzc4MzgsICJjb2xvciI6ICIjNjBhNWZhIiwgInRleHQiOiAiMSIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX0sIHsidHlwZSI6ICJyZWN0IiwgIngiOiAwLjUyMjY1MzcyMTY4Mjg0NzgsICJ5IjogMC43OTE4OTE4OTE4OTE4OTE5LCAieDIiOiAwLjc2ODYwODQxNDIzOTQ4MjIsICJ5MiI6IDAuOTA4MTA4MTA4MTA4MTA4MiwgImNvbG9yIjogIiNiMTk2ZmYiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjQ5MTkwOTM4NTExMzI2ODYsICJ5IjogMC44NTEzNTEzNTEzNTEzNTEzLCAiY29sb3IiOiAiI2IxOTZmZiIsICJ0ZXh0IjogIjIiLCAid2lkdGgiOiAyLCAidW5pdCI6IDF9XX0= */}
+<img src="/images/guide-202612/de/sftp.png" alt="Schablonenzugangs- und -verbindungsprüfung" />
+{/* ze:END */}
+</a>
+
+1. Geben Sie den während der Einrichtung generierten Schlüssel ein und geben Sie jedem Teammitglied individuellen Zugriff.
+2. Testen und Speichern der Verbindung: Verwenden Sie ein Testkonto, um zu bestätigen, dass nur der zugewiesene Arbeitsbereich sichtbar ist.
+
+   `connection/sftpgo.json → api_key` · `SFTP 2022`
+
+**Meldebögen**Sie können die Themenseiten, die Verwaltungstafel-Ansichtsdateien und Übersetzungsdateien hier öffnen. [Page Builder](/de/guides/page-builder) Verwenden Sie das Teil.
+
+## Wählen Sie den Arbeitsbereich
+
+Bildschirm **httpdocs** öffnet sich in Position. Wählen Sie den Platz, den Sie aus Ordnern in der Mitte bearbeiten möchten. Die aktuelle Position der Straßenleiste oben zeigt die Verzeichnisse, in denen Sie die linke Partition öffnen.
+
+<a className="zn-doc-figure" href="/images/panel/content-appearance-20261026/tasarim-araclari-black/09-sablon-kokleri-de.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzA5LXNhYmxvbi1rb2tsZXJpLWRlLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8wOS1zYWJsb24ta29rbGVyaS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJWZXJ6ZWljaG5pc2hpc3RvcmllLCBTdWNoZSB1bmQgRXhwb3J0LCBBcmJlaXRzYmVyZWljaGUiLCJsb2NhbGUiOiJkZSIsImxheW91dCI6eyJ3aWR0aCI6MTMzMCwiaGVpZ2h0Ijo3MDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyODIsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDMzODM0NTg2NDY2MTY1NDEsInkiOjAuMDYzNTU5MzIyMDMzODk4MywieDIiOjAuMjI1NTYzOTA5Nzc0NDM2MDgsInkyIjowLjEzNzAwNTY0OTcxNzUxNDEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMjMzODM0NTg2NDY2MTY1NDIsInkiOjAuMDYzNTU5MzIyMDMzODk4MywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNjg4ODg2Mjc4MTk1NDg4OCwieSI6MC4wNjQ5NzE3NTE0MTI0MjkzOCwieDIiOjAuOTY1NDEzNTMzODM0NTg2NSwieTIiOjAuMTI3MTE4NjQ0MDY3Nzk2NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzM2ODQyMTA1MjYzMTU4LCJ5IjowLjA2NDk3MTc1MTQxMjQyOTM4LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yMzc1OTM5ODQ5NjI0MDYwMiwieSI6MC4yMDY5MjA5MDM5NTQ4MDIyNSwieDIiOjAuOTc3NDQzNjA5MDIyNTU2MywieTIiOjAuOTU3NjI3MTE4NjQ0MDY3OCwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45ODU3MTQyODU3MTQyODU4LCJ5IjowLjIwNjkyMDkwMzk1NDgwMjI1LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzA5LXNhYmxvbi1rb2tsZXJpLnBuZyIsImRlIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8wOS1zYWJsb24ta29rbGVyaS1kZS5wbmcifX0= */}
+<img src="/images/panel/content-appearance-20261026/tasarim-araclari-black/09-sablon-kokleri-de.png" alt="Directory history, Search and export, Working areas" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Verzeichnishistorie">Back mit httpdocs auf der linken Seite und Ordnernamen, die Sie öffnen.</Card>
+  <Card title="2. Suche und Ausfuhr">Search im aktuellen Verzeichnis; öffnen Sie die Werkzeuge ZIP oder SFTP, wenn sie auf dem Server verfügbar sind.</Card>
+  <Card title="3. Arbeitsbereiche">Öffnen Sie hier das aktive Theme, Themes, Admin und Sprachen.</Card>
+</CardGroup>
+
+Das im Ordner verwendete Thema, das durch den Namen des aktiven Themas angezeigt wird, **Tags** barrierefreie Themaressourcen, **Nachrichten** für Verwaltungsfelddateien, **Haus** nehmen Sprachdateien auf.
+
+## Find File
+
+Geben Sie den Ordner ein und öffnen Sie das entsprechende Unterverzeichnis. **Suchen** geben Sie einen Teil des Dateinamens in das Feld ein. Die Suche kann keine Namen im aktuellen Verzeichnis finden; sie führt keine Textsuche in allen Unterordnern durch.
+
+<a className="zn-doc-figure" href="/images/panel/content-appearance-20261026/tasarim-araclari-black/10-sablon-dosyalar-de.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzEwLXNhYmxvbi1kb3N5YWxhci1kZS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29udGVudC1hcHBlYXJhbmNlLTIwMjYxMDI2L3Rhc2FyaW0tYXJhY2xhcmktYmxhY2svMTAtc2FibG9uLWRvc3lhbGFyLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkRlciBTcGVpY2hlcm9ydCBkZXIgRGF0ZWksIFN1Y2hlIGltIGFrdHVlbGxlbiBWZXJ6ZWljaG5pcywgw5ZmZm5lbiBkZXIgRGF0ZWkiLCJsb2NhbGUiOiJkZSIsImxheW91dCI6eyJ3aWR0aCI6MTMzMCwiaGVpZ2h0Ijo3MDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyODIsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMjQ5NjI0MDYwMTUwMzc1OTQsInkiOjAuMDc3NjgzNjE1ODE5MjA5MDUsIngyIjowLjQ5MTA0NzkzMjMzMDgyNzA1LCJ5MiI6MC4xMTQ0MDY3Nzk2NjEwMTY5NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC40OTkzMTg2MDkwMjI1NTYzNywieSI6MC4wNzc2ODM2MTU4MTkyMDkwNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNzU3NjgzMjcwNjc2NjkxNywieSI6MC4wNzc2ODM2MTU4MTkyMDkwNSwieDIiOjAuODk5MDM2NjU0MTM1MzM4NCwieTIiOjAuMTE0NDA2Nzc5NjYxMDE2OTUsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTA3MzA3MzMwODI3MDY3NywieSI6MC4wNzc2ODM2MTU4MTkyMDkwNSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjM3NTkzOTg0OTYyNDA2MDIsInkiOjAuMjA2OTIwOTAzOTU0ODAyMjUsIngyIjowLjk3NzQ0MzYwOTAyMjU1NjMsInkyIjowLjMwMTU1MzY3MjMxNjM4NDIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTg1NzE0Mjg1NzE0Mjg1OCwieSI6MC4yMDY5MjA5MDM5NTQ4MDIyNSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8xMC1zYWJsb24tZG9zeWFsYXIucG5nIiwiZGUiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzEwLXNhYmxvbi1kb3N5YWxhci1kZS5wbmcifX0= */}
+<img src="/images/panel/content-appearance-20261026/tasarim-araclari-black/10-sablon-dosyalar-de.png" alt="The location of the file, search on the current directory, open the file" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Aufbewahrungsort der Akte">Die obere Straßenleiste zeigt an, welche in der Ordner.</Card>
+  <Card title="2. Suche im aktuellen Verzeichnis">Type ein Teil des Dateinamens. Diese Suche scannt keine Unterordner.</Card>
+  <Card title="3. Akten öffnen">Print auf den Dateinamen; Öffnen Sie in einem Drei-Punkte-Menü und haben Sie ZIP Optionen.</Card>
+</CardGroup>
+
+Öffnen Sie den Editor, indem Sie auf den Namen der Datei drücken. Verfügbar im Prozessmenü der Zeilen **offen** und **Download ZIP** Werkzeuge. In entsprechenden Dateien mit lokaler Anordnung **Ersetzt** Wissen und **Wiederherstellung** Das Tool ist vor Ort verfügbar.
+
+## Bearbeiten und Speichern von Code
+
+Verifizieren Sie die geöffnete Datei aus dem Editor-Header. Ändern Sie Ihre Änderung im Codefeld. **Formatcode** regelt die Rezession; **Vollbild** vergrößert den Arbeitsbereich. **Streckeninformationen** zeigt die Anzahl der Zeilen mit offenem Inhalt an.
+
+<a className="zn-doc-figure" href="/images/panel/content-appearance-20261026/tasarim-araclari-black/11-sablon-editoru-de.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzExLXNhYmxvbi1lZGl0b3J1LWRlLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8xMS1zYWJsb24tZWRpdG9ydS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJPZmZlbmUgRGF0ZWksIEVkaXRvci1Ub29scywgWmVpbGVuaW5mb3JtYXRpb25lbiwgU3BlaWNoZXJuIiwibG9jYWxlIjoiZGUiLCJsYXlvdXQiOnsid2lkdGgiOjk5MywiaGVpZ2h0Ijo5OTgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjk0NSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDgzMzgzNjg1ODAwNjA0MiwieSI6MC4wNDk1OTkxOTgzOTY3OTM1OSwieDIiOjAuNDAyMjA2MDY3NDcyMzA2MTQsInkyIjowLjA3MzY0NzI5NDU4OTE3ODM2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjQxMzI4MzYxMDI3MTkwMzMsInkiOjAuMDQ5NTk5MTk4Mzk2NzkzNTksInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjgxODczMTExNzgyNDc3MzQsInkiOjAuMDM5MDc4MTU2MzEyNjI1MjUsIngyIjowLjk1NzcwMzkyNzQ5MjQ0NzEsInkyIjowLjA4MTE2MjMyNDY0OTI5ODYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY4NzgxNDcwMjkyMDQ0MywieSI6MC4wMzkwNzgxNTYzMTI2MjUyNSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ4MzM4MzY4NTgwMDYwNDIsInkiOjAuMTA2MjEyNDI0ODQ5Njk5NCwieDIiOjAuMDg1OTc2ODM3ODY1MDU1MzksInkyIjowLjEyMjc0NTQ5MDk4MTk2MzkzLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjA5NzA1NDM4MDY2NDY1MjU2LCJ5IjowLjEwNjIxMjQyNDg0OTY5OTQsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0ODMzODM2ODU4MDA2MDQyLCJ5IjowLjkyOTg1OTcxOTQzODg3NzgsIngyIjowLjExMTY0MDg2MTAyNzE5MDMzLCJ5MiI6MC45NjA5MjE4NDM2ODczNzQ4LCJjb2xvciI6IiNmYmJmMjQiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjEyMjcxODQwMzgyNjc4NzUyLCJ5IjowLjkyOTg1OTcxOTQzODg3NzgsInRleHQiOiI0IiwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY29udGVudC1hcHBlYXJhbmNlLTIwMjYxMDI2L3Rhc2FyaW0tYXJhY2xhcmktYmxhY2svMTEtc2FibG9uLWVkaXRvcnUucG5nIiwiZGUiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzExLXNhYmxvbi1lZGl0b3J1LWRlLnBuZyJ9fQ== */}
+<img src="/images/panel/content-appearance-20261026/tasarim-araclari-black/11-sablon-editoru-de.png" alt="Open file, Editor tools, Line information, Save" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Offene Datei">Verify Dateiname, bevor Sie mit der Bearbeitung beginnen.</Card>
+  <Card title="2. Editor-Tools">Der Code ist formatiert, öffnen Sie den Vollbildbildschirm oder schließen Sie den Editor.</Card>
+  <Card title="3. Streckeninformationen">Gesamtzahl der Zeilen in der Datei erscheint hier.</Card>
+  <Card title="4. Sparen">It speichert Code-Bearbeitung für diese Datei.</Card>
+</CardGroup>
+
+**Sparen** speichert Änderungen in der geöffneten Datei allein. Es ist nicht der Registrierungsprozess, um den Vollbildschirm zu schließen oder die X-Taste des Editors zu drücken.
+
+Nur lesbare Dateien können nicht registriert werden. Dual-Dateien wie visuelle und Schriftart, kein Textcode ist angeordnet. Bereiten und Bereiten Sie Übersetzungen in der PO-Datei [Sprachen](/de/guides/languages) vor, kompilieren Sie MO vom Bildschirm aus.
+
+## Ausfuhrdateien
+
+**Download ZIP** dient der Archivierung des aktuellen Ordners. Verwenden Sie den ZIP-Prozess der Zeile, um eine Datei oder einen Unterordner herunterzuladen.
+
+## Zurück zu ändern oder vergleichen Sie es mit neuen Quelle
+
+**Wiederherstellung**Entfernt die lokale Anpassung der entsprechenden Datei und kehrt zur Quellversion zurück. Holen Sie sich die Kopie, bevor Sie den Code haben, den Sie schützen. Um mehrere Dateien zusammen zu überprüfen, öffnet [Änderungen der Vorlage](/de/guides/template-changes) das Teil.
+
+Für Dateien mit neuer Quellversion nach dem Core-Update [Veraltete Vorlagen](/de/guides/outdated-templates) Gehen Sie zum Abschnitt. Mit der lokalen Änderung, um zurück zu erhalten, ist die Vorlage verschiedene Prozesse, um sie auf die neue Quellversion zu aktualisieren.

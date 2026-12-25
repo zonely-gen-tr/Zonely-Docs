@@ -1,0 +1,31 @@
+---
+title: "Problemas de roca, Floodgate y reproductor móvil"
+description: "Los jugadores de Bedrock (móvil/consol) no pueden registrarse en el sitio web, la configuración del registro de nombres de usuario de Floodgate y la coincidencia UUID."
+icon: "/images/doc-icons/ui-smartphone.svg"
+---
+
+Debido a sus plugins de deserMC y Floodgate, Minecraft Java puede conectarse a su servidor con jugadores móviles (Bedrock). Sin embargo, si los filtros de nombre de usuario del sitio web no aceptan caracteres especiales de los jugadores móviles, no hay errores de registro.
+
+---
+
+## Problemas y soluciones más frecuentes
+
+<AccordionGroup>
+  <Accordion title="Los jugadores de Bedrock reciben un error de nombre de usuario inválido y no pueden registrarse">
+    Una incompatibilidad frecuente en las solicitudes de apoyo.
+
+    * **Causa raíz:** Floodgate añade automáticamente un prefijo a los nombres de usuario para distinguir los jugadores de Bedrock de los jugadores de Java (el prefijo predeterminado es un punto: `.PlayerName`, o un subrayado: `_PlayerName`). Si el estándar Zonely filtro de registro permite sólo letras y dígitos (`[a-zA-Z0-9]`), el punto principal o el subrayado causa la forma de mostrar *"Username contiene caracteres inválidos"*.
+    * **Solución:**
+      1. Panel de Gestión Zonely - maillot **Ajustes → Configuración de registro** Vaya a la pestaña.
+      2. **Nombre del usuario Regex (expresión editada)** Actualizar la regla con la siguiente declaración:
+         ```regex title="Recomendado Bedrock-compatible Regex"
+         ^\.?[a-zA-Z0-9_]{3,16}$
+         ```
+      3. Esta regla; un lugar opcional al comienzo del nombre de usuario (`.`), luego 3 a 16 caracteres de largas letras, dígitos y línea inferior (`_`) permite que se encuentre.
+  </Accordion>
+
+  <Accordion title="El jugador de Bedrock no entrega al juego cuando viene de la tienda">
+    * **Separación de Floodgate UUID:** El Floodgate crea un formato UUID especial para no entrar en conflicto con los jugadores Java de Bedrock.
+    * **Solución:** Como variable nombre de jugador al usar WebSender o ZonelyCore en la entrega de comandos de la tienda `%player%` Use parámetro. Su servidor `Floodgate-Spigot.jar` Asegúrese de que el plugin está actualizado y circuito.
+  </Accordion>
+</AccordionGroup>

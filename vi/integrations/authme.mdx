@@ -1,0 +1,92 @@
+---
+title: "AuthMe"
+description: "Khớp mục khai thác với bảng người dùng của trang web."
+icon: "/images/doc-icons/baglantilar--authme.svg"
+---
+
+Với AuthMe, bạn có thể kết nối Minecraft và nơi Mạng tài khoản cho bảng người dùng chung. Kết nối tài khoản AuthMe nếu lệnh sản xuất [Trình duyệt Mạng](/vi/integrations/websender) hay [ZonelyCore](/vi/integrations/zonelycore) Quản lý.
+
+## Chuẩn bị bổ sung
+
+[AuthMe post](https://github.com/AuthMe/AuthMeReloaded/releases) Được JAR Tập tin khớp với phiên bản máy phục vụ của bạn. **plugs/** Đặt nó vào thư mục và khởi chạy trình phục vụ để tạo tập tin thiết lập. Hãy sửa đổi cấu hình khi máy phục vụ đóng.
+
+## Make Database Match
+
+Zonely bảng điều khiển **Thiết lập co sở dữ liệu  GPS** Mở phần đó ra. Lấy địa chỉ, cổng, tên và thông tin về cơ sở dữ liệu của bạn. **Người xây dựng sự hòa hợp  AuthMe** Chép chứng nhận kết nối từ phần. Có sẵn. **plug-ins/AuthMe/config.yml** trong tập tin **Dữ liệu** Sửa phần đó đi.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-03-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLXZpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJD4bqldSBow6xuaCBz4bq1biBi4buVIHN1bmciLCJsb2NhbGUiOiJ2aSIsImxheW91dCI6eyJ3aWR0aCI6MTE0OCwiaGVpZ2h0Ijo1MTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQwMDY5Njg2NDExMTQ5ODIsInkiOjAuMTM2MTg2NzcwNDI4MDE1NTUsIngyIjowLjI1NDM1NTQwMDY5Njg2NDEzLCJ5MiI6MC41NDA4NTYwMzExMjg0MDQ2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI2MzA2NjIwMjA5MDU5MjM0LCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzUyNjEzMjQwNDE4MTE4NiwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwieDIiOjAuOTU5OTMwMzEzNTg4ODUwMiwieTIiOjAuODM2NTc1ODc1NDg2MzgxMywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Njg2NDExMTQ5ODI1Nzg0LCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLnBuZyIsInZpIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy12aS5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-03-vi.png" alt="Select the plugin, Pre-configured" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Chọn bổ sung">Mở bản nháp của bổ sung bạn sẽ kết nối.</Card>
+  <Card title="2. Sẵn sàng để cấu hình">Sao chép phân vùng được tạo ra bởi chính liên kết của anh.</Card>
+</CardGroup>
+
+<div className="zn-developer-code">
+
+```yaml title="bổ sung/ AuthMe/cong.yml phần thích hợp"
+DataSource:
+  backend: MYSQL
+  caching: false
+  mySQLHost: 'db.example.com'
+  mySQLPort: 3306
+  mySQLDatabase: 'zonely'
+  mySQLUsername: 'zonely_game'
+  mySQLPassword: 'DATABASE_PASSWORD'
+  mySQLTablename: userslist
+  mySQLColumnId: id
+  mySQLColumnName: subname
+  mySQLRealName: nick
+  mySQLColumnPassword: password
+  mySQLColumnSalt: ''
+  mySQLColumnEmail: email
+  mySQLColumnLogged: authme_logged
+  mySQLColumnHasSession: authme_session
+  mySQLtotpKey: totp
+  mySQLColumnIp: ip
+  mySQLColumnLastLogin: authme_lastlogin
+  mySQLColumnRegisterDate: authme_created_at
+  mySQLColumnRegisterIp: authme_regip
+  mySQLlastlocX: x
+  mySQLlastlocY: y
+  mySQLlastlocZ: z
+  mySQLlastlocWorld: world
+  mySQLlastlocYaw: yaw
+  mySQLlastlocPitch: pitch
+  poolSize: 3
+  maxLifetime: 1140000
+```
+
+</div>
+
+Biểu đồ tài khoản trong bản đồ này **Danh sách tin tức**Tên đăng nhập **subname**tên **nick**Mật khẩu **password** là vùng. Thay đổi thông tin máy và người dùng với cơ sở dữ liệu riêng. Hãy lấy bản sao lưu trước khi thay đổi bảng tài khoản đã có.
+
+## Khớp phương pháp mật khẩu
+
+Thuật toán mã hóa mã hoá của nơi Mạng của bạn trong cấu hình AuthMe **passwordHash** Thiết lập nên giống nhau một- trên-một. Từ bảng quản lý để làm cho việc mã hóa loại giống nhau:
+
+**Settings → System Settings → Cryptographic Encryption**
+
+Hãy nhập phần và thuật toán thích hợp với cấu hình AuthMe (v. g. **BCRYPT** hay **SHA256**Chọn) Thay thế sửa đổi thuật toán trên tập tin AuthMe của bạn tùy theo phần chọn được chọn trên bảng.
+
+<div className="zn-developer-code">
+
+```yaml title="Ví dụ cho một trang web sử dụng BCRYPT"
+settings:
+  security:
+    passwordHash: BCRYPT
+```
+
+</div>
+
+> [!WARNING]
+> Các mật khẩu đã đăng ký không tự động được chuyển đổi khi thuật toán mã hoá được thay đổi. Trên máy chủ trò chơi `passwordHash` giá trị trên nơi Mạng `Kriptografik Şifreleme` Nếu người dùng không được so sánh, người dùng sẽ nhận lỗi mật khẩu khi đăng nhập vào trò chơi.
+
+## Kiểm tra đầu vào
+
+Khởi động lại máy phục vụ và xem lại liên kết cơ sở dữ liệu của AuthMe. Nếu tài khoản không được tìm thấy, hãy so sánh định dạng của bảng và bản đồ tên người dùng; nếu mật khẩu bị từ chối, hãy so sánh định dạng của đồng cỏ. Thay đổi đăng ký và mật khẩu mới phải được ghi vào cùng hồ sơ người dùng.
+
+[Nguồn cấu hình AuthMe](https://github.com/AuthMe/AuthMeReloaded) · [Cơ sở dữ liệu](/vi/guides/database) · [Thiết lập hệ thống](/vi/guides/system-settings) · [Kết nối và công cụ](/vi/integrations/overview)

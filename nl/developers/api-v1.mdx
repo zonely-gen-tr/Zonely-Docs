@@ -1,0 +1,64 @@
+---
+title: "API v1-referentie"
+description: "Deze versie biedt leestoegang. Antwoorden bevatten de hieronder vastgelegde velden."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+Deze versie biedt leestoegang. Antwoorden bevatten de hieronder vastgelegde velden.
+
+[Snelstart voor de API](/nl/developers/overview)
+
+## Versiestatus
+
+De routes zijn getest in de lokale ontwikkelversie. Je installatie heeft de API v1-update nodig.
+
+## Authenticatie
+
+Gebruik het adres van je eigen Zonely-site. Zet de API aan in het beheerpaneel en bewaar de sleutel op je server.
+
+`X-API-Key` · `Authorization: Bearer <token>`
+
+## Paginering
+
+Gebruik bij lijsten next_offset als offset voor het volgende verzoek. null geeft de laatste pagina aan.
+
+- `limit` (1–100, 20)
+- `offset` (0–1,000,000, 0)
+
+Voeg `/{id}` toe aan een lijst-URL om één record op te halen.
+
+Prijzen en saldi zijn decimale tekenreeksen. Opgeslagen productwaarden berekenen geen afrekentotalen of variantvoorraad.
+
+Schoon HTML-velden op voordat je ze in een andere toepassing toont.
+
+## Antwoorden en fouten
+
+| HTTP | JSON |
+| --- | --- |
+| 400 | `invalid_pagination` |
+| 401 | `api_key_required` / `status: error` |
+| 404 | `not_found` |
+| 405 | `method_not_allowed` |
+| 429 | `Retry-After` |
+| 503 | `unavailable` / `status: error` |
+
+[Site-instellingen](/nl/developers/api-v1/site) · `GET /api/v1/site`
+
+[Productcategorieën](/nl/developers/api-v1/categories) · `GET /api/v1/categories` · `GET /api/v1/categories/{id}`
+
+[Producten](/nl/developers/api-v1/products) · `GET /api/v1/products` · `GET /api/v1/products/{id}`
+
+[Aankondigingen](/nl/developers/api-v1/announcements) · `GET /api/v1/announcements` · `GET /api/v1/announcements/{id}`
+
+[Carrousels](/nl/developers/api-v1/sliders) · `GET /api/v1/sliders` · `GET /api/v1/sliders/{id}`
+
+[Aangepaste pagina’s](/nl/developers/api-v1/pages) · `GET /api/v1/pages` · `GET /api/v1/pages/{id}`
+
+[Valuta’s](/nl/developers/api-v1/currencies) · `GET /api/v1/currencies` · `GET /api/v1/currencies/{id}`
+
+[Gebruikers](/nl/developers/api-v1/users) · `GET /api/v1/users` · `GET /api/v1/users/{id}`
+
+[Bestellingen](/nl/developers/api-v1/orders) · `GET /api/v1/orders` · `GET /api/v1/orders/{id}`
+
+[Supporttickets](/nl/developers/api-v1/support-tickets) · `GET /api/v1/support-tickets` · `GET /api/v1/support-tickets/{id}`

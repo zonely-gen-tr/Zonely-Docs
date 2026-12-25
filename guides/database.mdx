@@ -1,0 +1,195 @@
+---
+title: "Veritabanı"
+description: "Tabloları inceleyin, kayıtları düzenleyin ve JSON yedekleme ile bakım araçlarını kullanın."
+icon: "/images/doc-icons/rehberler--veritabani.svg"
+---
+
+**Ayarlar → Veritabanı** ekranını açın. Önce çalışacağınız tabloyu seçin; ardından **Genel, Yapı, Ekle, Yedek, İşlemler** ve **Kayıtlar** sekmelerinden ilgili araca geçin.
+
+## Tabloyu açın
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-01.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAxLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJCb3l1dCB2ZSB5b8SfdW5sdWssIFRhYmxveXUgYcOnxLFuIiwibG9jYWxlIjoidHIiLCJsYXlvdXQiOnsid2lkdGgiOjEyOTgsImhlaWdodCI6OTAwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0ODUzNjIwOTU1MzE1ODcsInkiOjAuMjc1NTU1NTU1NTU1NTU1NTUsIngyIjowLjk1MTQ2Mzc5MDQ0Njg0MTMsInkyIjowLjQ5NjY2NjY2NjY2NjY2NjY1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1OTE2Nzk1MDY5MzM3NDUsInkiOjAuMjc1NTU1NTU1NTU1NTU1NTUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0OTMwNjYyNTU3NzgxMjAyLCJ5IjowLjUxMzMzMzMzMzMzMzMzMzQsIngyIjowLjk1MDY5MzM3NDQyMjE4NzksInkyIjowLjgzNTU1NTU1NTU1NTU1NTYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU4Mzk3NTM0NjY4NzIxMSwieSI6MC41MTMzMzMzMzMzMzMzMzM0LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-01.png" alt="Boyut ve yoğunluk, Tabloyu açın" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Boyut ve yoğunluk">En fazla yer kaplayan ve en çok satır içeren tabloları karşılaştırın.</Card>
+  <Card title="2. Tabloyu açın">Bir tablonun Aç düğmesiyle kayıtlarına geçin.</Card>
+</CardGroup>
+
+Üstteki **En büyük tablolar** grafiği kaplanan alanı, **Satır yoğunluğu** ise kayıt sayısını gösterir. Alttaki listeden tablo adını, motorunu, satır sayısını ve boyutunu inceleyin. **Aç** düğmesiyle veya satıra çift tıklayarak tabloya geçin.
+
+Soldaki **Görüntülenen** alanı seçili tabloyu gösterir. **Geçmiş tablolar** listesinden daha önce açtıklarınıza dönebilir, **Tablolara dön** ile bütün listeyi açabilirsiniz. Tablo seçilmeden Yapı ve Ekle araçları kullanılamaz.
+
+## Bağlantı bilgilerini görüntüleyin
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-02.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAyLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJCYcSfbGFudMSxIGJpbGdpbGVyaSwgU3VudWN1IGthcGFzaXRlc2kiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6MTE0OCwiaGVpZ2h0Ijo4MTUsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQwMDY5Njg2NDExMTQ5ODIsInkiOjAuMjAxMjI2OTkzODY1MDMwNjgsIngyIjowLjQ5NDc3MzUxOTE2Mzc2MzA1LCJ5MiI6MC41NzQyMzMxMjg4MzQzNTU4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjUwMzQ4NDMyMDU1NzQ5MTMsInkiOjAuMjAxMjI2OTkzODY1MDMwNjgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjUwNTIyNjQ4MDgzNjIzNjksInkiOjAuMjAxMjI2OTkzODY1MDMwNjgsIngyIjowLjk1OTkzMDMxMzU4ODg1MDIsInkyIjowLjU3NDIzMzEyODgzNDM1NTgsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY4NjQxMTE0OTgyNTc4NCwieSI6MC4yMDEyMjY5OTM4NjUwMzA2OCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-02.png" alt="Bağlantı bilgileri, Sunucu kapasitesi" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Bağlantı bilgileri">Host, port, veritabanı ve kullanıcı bilgilerini buradan alın.</Card>
+  <Card title="2. Sunucu kapasitesi">Bağlantı sayıları ve paket limitini aynı pencerede izleyin.</Card>
+</CardGroup>
+
+**Veritabanı Bilgisi** düğmesine basın. **Host, Port, Veritabanı** ve **Kullanıcı** değerlerini ilgili kopyalama düğmelerinden alın. Parola maskeli gösterilir; gösterme düğmesiyle görünürlüğünü değiştirebilirsiniz.
+
+Bu pencerede bağlantı sınırını, anlık kullanımı, paket boyutu sınırını, zaman aşımı değerlerini ve karakter kümesini görebilirsiniz.
+
+**phpMyAdmin** düğmesinden giriş penceresini açabilir, **phpMyAdmin’e Giriş** bağlantısıyla araca geçebilirsiniz.
+
+## Entegrasyon taslağı oluşturun
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-03.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJFa2xlbnRpeWkgc2XDp2luLCBIYXrEsXIgeWFwxLFsYW5kxLFybWEiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6MTE0OCwiaGVpZ2h0Ijo1MTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQwMDY5Njg2NDExMTQ5ODIsInkiOjAuMTM2MTg2NzcwNDI4MDE1NTUsIngyIjowLjI1NDM1NTQwMDY5Njg2NDEzLCJ5MiI6MC41NDA4NTYwMzExMjg0MDQ2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI2MzA2NjIwMjA5MDU5MjM0LCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzUyNjEzMjQwNDE4MTE4NiwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwieDIiOjAuOTU5OTMwMzEzNTg4ODUwMiwieTIiOjAuODM2NTc1ODc1NDg2MzgxMywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Njg2NDExMTQ5ODI1Nzg0LCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-03.png" alt="Eklentiyi seçin, Hazır yapılandırma" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Eklentiyi seçin">AuthMe, LuckPerms, LimboAuth veya SkinsRestorer taslağını açın.</Card>
+  <Card title="2. Hazır yapılandırma">Bağlantı bilgileriyle oluşan metni kopyalayıp eklentinin ayar dosyasına aktarın.</Card>
+</CardGroup>
+
+**Entegrasyon Oluşturucu** düğmesine basıp soldan **AuthMe, LuckPerms, LimboAuth** veya **SkinsRestorer** seçin. Oluşan metni **Kopyala** ile alın. Bağlantı değerlerini, tablo önekini ve kullandığınız eklenti sürümünün alanlarını karşılaştırarak eklentinin ayar dosyasına aktarın.
+
+Kurulumu ilgili rehberle tamamlayın: [AuthMe](/integrations/authme), [LuckPerms](/integrations/luckperms), [LimboAuth](/integrations/limboauth), [SkinsRestorer](/integrations/skinsrestorer). Oluşturucuda bulunmayan nLogin için [nLogin](/integrations/nlogin) rehberindeki eşlemeleri izleyin.
+
+## Kayıt arayın ve düzenleyin
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-04.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTA0LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wNC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUYWJsbyBpw6dpbmRlIGFyYW1hLCBIw7xjcmUgdmUgc2F0xLFyIGTDvHplbmxlbWUiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6MTI5OCwiaGVpZ2h0Ijo2MDYsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyNTAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMjQ0OTkyMjk1ODM5NzUzNDYsInkiOjAuMjE2MTcxNjE3MTYxNzE2MTgsIngyIjowLjk1MTQ2Mzc5MDQ0Njg0MTMsInkyIjowLjM3MTI4NzEyODcxMjg3MTIzLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1OTE2Nzk1MDY5MzM3NDUsInkiOjAuMjE2MTcxNjE3MTYxNzE2MTgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjI0NTc2MjcxMTg2NDQwNjgsInkiOjAuNDE3NDkxNzQ5MTc0OTE3NSwieDIiOjAuOTUwNjkzMzc0NDIyMTg3OSwieTIiOjAuNzU1Nzc1NTc3NTU3NzU1OCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTgzOTc1MzQ2Njg3MjExLCJ5IjowLjQxNzQ5MTc0OTE3NDkxNzUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-04.png" alt="Tablo içinde arama, Hücre ve satır düzenleme" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Tablo içinde arama">Tabloyu, sütunu ve aranacak değeri seçip Ara’ya basın.</Card>
+  <Card title="2. Hücre ve satır düzenleme">Tek alan için hücreye; tüm kayıt için Düzenle’ye tıklayın.</Card>
+</CardGroup>
+
+**Tablo**, **Sütun** ve **Aranacak veri** alanlarını doldurup **Ara** düğmesine basın. Örneğin `userslist` tablosunun `subname` sütununda `Deniz` arayabilirsiniz. **Tüm sütunlar**, aramayı tek alanla sınırlamadan yapar. **Temizle**, arama ölçütünü kaldırır.
+
+Tek değeri değiştirmek için hücreye tıklayın. Satırın alanlarını birlikte açmak için **Düzenle** düğmesini kullanın. Satır düzenleme ve silme seçenekleri kaydı tanımlayan birincil anahtar bulunan tablolarda sunulur.
+
+### Hücre değişikliğini kaydedin
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-05.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTA1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wNS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJZZW5pIGRlxJ9lciwgw5ZuY2UgdGFzbGHEn2EgYWzEsW7EsXIiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6ODk4LCJoZWlnaHQiOjIzNywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6ODUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA1MTIyNDk0NDMyMDcxMjY5NCwieSI6MC4zOTI0MDUwNjMyOTExMzkyLCJ4MiI6MC45NDg3NzUwNTU2NzkyODczLCJ5MiI6MC41NzgwNTkwNzE3Mjk5NTc5LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1OTkxMDkxMzE0MDMxMTksInkiOjAuMzkyNDA1MDYzMjkxMTM5MiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuODYzMDI4OTUzMjI5Mzk4NywieSI6MC41NzgwNTkwNzE3Mjk5NTc5LCJ4MiI6MC45NDg3NzUwNTU2NzkyODczLCJ5MiI6MC43MzgzOTY2MjQ0NzI1NzM4LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1OTkxMDkxMzE0MDMxMTksInkiOjAuNTc4MDU5MDcxNzI5OTU3OSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-05.png" alt="Yeni değer, Önce taslağa alınır" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Yeni değer">Bu pencere seçili sütunun değerini düzenler.</Card>
+  <Card title="2. Önce taslağa alınır">Hücreyi onaylamak değişikliği bekleyenler listesine ekler.</Card>
+</CardGroup>
+
+Başlıktaki sütun ve tabloyu kontrol edin, yeni değeri yazıp **Uygula** düğmesine basın. Sütun destekliyorsa **NULL** seçebilirsiniz; NULL ile boş metin farklı değerlerdir. Birincil anahtar veya ikili veri gibi düzenlemeye kapalı alanlar salt okunur görünür.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-06.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTA2LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wNi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJCZWtsZXllbiBkw7x6ZW5sZW1lbGVyIiwibG9jYWxlIjoidHIiLCJsYXlvdXQiOnsid2lkdGgiOjEyOTgsImhlaWdodCI6Njg1LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjI0NDk5MjI5NTgzOTc1MzQ2LCJ5IjowLjc5NDE2MDU4Mzk0MTYwNTgsIngyIjowLjk1MTQ2Mzc5MDQ0Njg0MTMsInkyIjowLjg4OTA1MTA5NDg5MDUxMDksImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU5MTY3OTUwNjkzMzc0NSwieSI6MC43OTQxNjA1ODM5NDE2MDU4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-06.png" alt="Bekleyen düzenlemeler" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Bekleyen düzenlemeler">Değişiklikleri Kaydet veritabanına yazar; İptal taslak değişiklikleri siler.</Card>
+</CardGroup>
+
+**Uygula** işleminden sonra değişiklik bekleyenler çubuğuna eklenir. Veritabanına yazmak için **Değişiklikleri Kaydet** düğmesine basın. **İptal**, bekleyen düzenlemeleri kaldırır. Böylece birden fazla hücreyi hazırlayıp son adımda birlikte kaydedebilirsiniz.
+
+## Yapı sekmesini okuyun
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-07.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTA3LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wNy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTw7x0dW4geWFwxLFzxLEsIE9sdcWfdHVybWEgU1FM4oCZaSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjoxMjk4LCJoZWlnaHQiOjYxOSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTI1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4yNTY1NDg1MzYyMDk1NTMxNSwieSI6MC4yODU5NDUwNzI2OTc4OTk4LCJ4MiI6MC42Mzc5MDQ0Njg0MTI5NDMsInkyIjowLjg3Mzk5MDMwNjk0NjY4ODIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNjQ1NjA4NjI4NjU5NDc2MSwieSI6MC4yODU5NDUwNzI2OTc4OTk4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC42Nzk1MDY5MzM3NDQyMjE5LCJ5IjowLjU0MTE5NTQ3NjU3NTEyMTEsIngyIjowLjkzOTkwNzU1MDA3NzA0MTYsInkyIjowLjgwMjkwNzkxNTk5MzUzOCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDc2MTE3MTAzMjM1NzQ3LCJ5IjowLjU0MTE5NTQ3NjU3NTEyMTEsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-07.png" alt="Sütun yapısı, Oluşturma SQL’i" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Sütun yapısı">Tür, NULL, anahtar, varsayılan değer ve AUTO bilgisini okuyun.</Card>
+  <Card title="2. Oluşturma SQL’i">Tablonun mevcut CREATE TABLE tanımını inceleyin.</Card>
+</CardGroup>
+
+Seçili tablonun sütun adları, veri türleri, NULL kabulü, anahtarları ve varsayılan değerleri burada bulunur. **PRI** birincil anahtarı, **UNI** benzersiz anahtarı; **auto_increment** otomatik artan değeri belirtir.
+
+Sağdaki indeksleri ve **CREATE TABLE** tanımını inceleyin. Bu metin alanı tablonun mevcut yapısını gösterir; sorgu çalıştırma aracı değildir.
+
+## Yeni satır ekleyin
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-08.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTA4LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wOC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJZZW5pIHNhdMSxcsSxIGtheWRldG1lLCBTw7x0dW5sYXJhIGfDtnJlIGZvcm0iLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6MTI5OCwiaGVpZ2h0IjoxMDA4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjg5MTM3MTM0MDUyMzg4MjksInkiOjAuMTQ0ODQxMjY5ODQxMjY5ODUsIngyIjowLjkzOTkwNzU1MDA3NzA0MTYsInkyIjowLjE3NTU5NTIzODA5NTIzODA4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0NzYxMTcxMDMyMzU3NDcsInkiOjAuMTQ0ODQxMjY5ODQxMjY5ODUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjI1NjU0ODUzNjIwOTU1MzE1LCJ5IjowLjE5MTQ2ODI1Mzk2ODI1Mzk4LCJ4MiI6MC45Mzk5MDc1NTAwNzcwNDE2LCJ5MiI6MC45MDk3MjIyMjIyMjIyMjIyLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0NzYxMTcxMDMyMzU3NDcsInkiOjAuMTkxNDY4MjUzOTY4MjUzOTgsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-08.png" alt="Yeni satırı kaydetme, Sütunlara göre form" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Yeni satırı kaydetme">Tabloyu ve değerleri kontrol ettikten sonra Kaydet’i kullanın.</Card>
+  <Card title="2. Sütunlara göre form">AUTO alanını boş bırakın; uygun sütunlarda NULL seçebilirsiniz.</Card>
+</CardGroup>
+
+**Ekle** sekmesine geçin. Alanları yanlarındaki tür bilgisine uygun doldurun. Otomatik üretilecek **AUTO** kimlik alanını boş bırakın; NULL kullanmak istediğiniz uygun sütunda ilgili seçeneği işaretleyin. Tabloyu ve değerleri kontrol ederek **Kaydet** düğmesine basın.
+
+<div id="yedekleme-ve-geri-yukleme" />
+
+## Yedek alın ve geri yükleyin
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-09.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTA5LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wOS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUYWJsb2xhcsSxIHNlw6dpbiwgWWVkZcSfaSBnZXJpIHnDvGtsZXlpbiIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjoxMjk4LCJoZWlnaHQiOjYxOCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTI1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4yNTY1NDg1MzYyMDk1NTMxNSwieSI6MC4zMDA5NzA4NzM3ODY0MDc3NCwieDIiOjAuNTc3ODEyMDE4NDg5OTg0NiwieTIiOjAuNjUwNDg1NDM2ODkzMjAzOSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC41ODU1MTYxNzg3MzY1MTc3LCJ5IjowLjMwMDk3MDg3Mzc4NjQwNzc0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC42MDc4NTgyNDM0NTE0NjM4LCJ5IjowLjIxMTk3NDExMDAzMjM2MjQ3LCJ4MiI6MC45NTIyMzQyMDY0NzE0OTQ2LCJ5MiI6MC45NTc5Mjg4MDI1ODg5OTY3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1OTkzODM2NjcxODAyNzcsInkiOjAuMjExOTc0MTEwMDMyMzYyNDcsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-09.png" alt="Tabloları seçin, Yedeği geri yükleyin" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Tabloları seçin">Seçili tabloların yapı ve verilerini JSON olarak dışa aktarın.</Card>
+  <Card title="2. Yedeği geri yükleyin">Zonely JSON dosyası seçin veya JSON içeriğini yapıştırın.</Card>
+</CardGroup>
+
+**Yedek** sekmesinin **JSON Dışarı Aktar** bölümünde tabloları işaretleyin. **Yapı**, tablo tanımını; **Veri**, satırları yedeğe ekler. Kayıtları da almak istiyorsanız Veri seçeneğini açık tutun.
+
+**Tablo başına satır** sınırını kontrol edin. Varsayılan **10000** değeri, bundan büyük tablolarda bütün kayıtların alınmasını sağlamaz. Kapsamı belirleyip **İndir** ile JSON dosyasını alın.
+
+Geri yüklemek için **JSON İçeri Al** bölümünde Zonely yedeğinin dosyasını seçin veya JSON metnini yapıştırın.
+
+| Seçenek | Etkisi |
+| --- | --- |
+| Eksik tablo | Yedekteki tanımlardan bulunmayan tabloları oluşturur. |
+| Önce temizleyin | Hedefteki mevcut satırları içe aktarmadan önce kaldırır. |
+| Satır ekleyin | Yedekteki kayıtları hedef tabloya ekler. |
+
+**Yükle** ile açılan onayda hedefi ve tercihleri kontrol edin. Önce temizleme mevcut veriyi kaldırır; geri yükleme öncesinde güncel yedeğinizi alın. Temizlemeden aynı veriyi yeniden eklemek de anahtar çakışmalarına yol açabilir.
+
+## Tablo işlemlerini kullanın
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-10.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTEwLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0xMC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJCYWvEsW0gdmUgc2lsbWUiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6MTI5OCwiaGVpZ2h0Ijo2MzQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyNTAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMjQ0OTkyMjk1ODM5NzUzNDYsInkiOjAuMjA2NjI0NjA1Njc4MjMzNDMsIngyIjowLjk1MTQ2Mzc5MDQ0Njg0MTMsInkyIjowLjc2MDI1MjM2NTkzMDU5OTQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU5MTY3OTUwNjkzMzc0NSwieSI6MC4yMDY2MjQ2MDU2NzgyMzM0MywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-10.png" alt="Bakım ve silme" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Bakım ve silme">CHECK, ANALYZE, OPTIMIZE ve REPAIR ile; boşaltma ve silme farklı işlemlerdir.</Card>
+</CardGroup>
+
+**İşlemler** sekmesi solda seçili tablo üzerinde çalışır. **CHECK** denetim, **ANALYZE** istatistik analizi, **OPTIMIZE** iyileştirme, **REPAIR** ise destekleyen motorlarda onarım ister. Sonucu aynı bölümde okuyun.
+
+**Boşalt**, tablonun satırlarını kaldırır. **Tabloyu Sil**, yapıyı da kaldırır. Bu işlemlerin onayında tablo adını ve yedeğinizi kontrol edin.
+
+## İşlem kaydını inceleyin
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-11.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTExLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0xMS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLEsMWfbGVtaSBnZXJpeWUgZG/En3J1IGl6bGV5aW4iLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6MTI5OCwiaGVpZ2h0Ijo0MDEsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyNTAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMjQ1NzYyNzExODY0NDA2OCwieSI6MC40NDEzOTY1MDg3MjgxNzk1NCwieDIiOjAuOTUwNjkzMzc0NDIyMTg3OSwieTIiOjAuODQwMzk5MDAyNDkzNzY1NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTgzOTc1MzQ2Njg3MjExLCJ5IjowLjQ0MTM5NjUwODcyODE3OTU0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-11.png" alt="İşlemi geriye doğru izleyin" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. İşlemi geriye doğru izleyin">Eylem, hedef tablo, SQL, IP ve tarih alanlarını birlikte okuyun.</Card>
+</CardGroup>
+
+**Kayıtlar** sekmesinde eylem, hedef, SQL, IP ve tarih bilgilerini birlikte okuyun. **Yenile** ile listeyi tekrar alın. Belirli bir değişikliği araştırırken hedef tabloyu ve zamanı eşleştirin. Diğer yönetim kayıtları için [Geçmişler](/guides/activity-logs) rehberine bakın.

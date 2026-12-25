@@ -1,0 +1,21 @@
+---
+title: "Phương pháp thanh toán và thông báo về các vấn đề về kỹ thuật móc túi"
+description: "Đối chiếu mã đơn hàng, số tiền và loại tiền với dữ liệu của nhà cung cấp. Kiểm tra địa chỉ nhận thông báo và việc xác minh chữ ký. Chỉ giao mỗi đơn hàng một lần."
+icon: "/images/doc-icons/ui-credit-card.svg"
+---
+
+## Kiểm tra thông báo thanh toán
+
+Đối chiếu mã đơn hàng, số tiền và loại tiền với dữ liệu của nhà cung cấp. Kiểm tra địa chỉ nhận thông báo và việc xác minh chữ ký. Chỉ giao mỗi đơn hàng một lần.
+
+[Nhà cung cấp dịch vụ thanh toán](/vi/payments/overview)
+
+<AccordionGroup>
+  <Accordion title="Có gì khác nhau giữa bộ phận chuyển đổi ADI và khách hàng Token?">
+    Pha trộn hai giá trị này trong sự cộng hưởng của Paddle là một sai lầm thường gặp:
+
+    * **Sống API Khóa (`pdl_live_apikey_...`):** Máy phục vụ cung cấp giọng nói bảo mật ở nền với Paddle ADIs. *Bộ chuyển đổi API*nên nhập vào bảng điều khiển.
+    * **Phần mềm khách hàng (tặng)`live_...`):** Trình duyệt của người dùng là chìa khóa chung để kích hoạt cửa sổ thanh toán bật lên (Paddle Trả phòng). *Phần mềm khách hàng* phải được nhập vào hộp.
+    * Khi hai địa điểm chính này thay đổi cửa sổ thanh toán, thì không thể mở hoặc không được chấp thuận.
+  </Accordion>
+</AccordionGroup>

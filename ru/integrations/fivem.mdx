@@ -1,0 +1,61 @@
+---
+title: "ZonelyCoreFiveM"
+description: "Подготовьте пятьM-источник и HTTP-скрипт."
+icon: "/images/doc-icons/baglantilar--fivem.svg"
+---
+
+ZonelyCoreFiveM работает на FiveM-источнике команд, отправляемых через сайт.В записи панелей используется серверный адрес, порт HTTP и общий ключ API.
+
+## Поместите источник
+
+[Проектные файлы](https://github.com/zonely-gen-tr/ZonelyCoreFiveM) **resources/zonelycorefivem/** Поместите его в папку. **ru.lua xmanifest.lua**, **Server.js** и **config.json** должны быть непосредственно в этой папке. Добавить источник для запуска файла:
+
+<div className="zn-developer-code">
+
+```text title="server.cfg · ресурсный стартап"
+ensure zonelycorefivem
+```
+
+</div>
+
+## Редактировать ключи и разрешения
+
+<div className="zn-developer-code">
+
+```json title="fig.json · соответствующие поля"
+{
+  "apiKey": "KENDI_UZUN_BENZERSIZ_ANAHTARIN",
+  "allowedOrigins": ["https://siteadresin.example"],
+  "ipWhitelist": ["203.0.113.10"],
+  "whitelist": ["say", "add_principal", "remove_principal"],
+  "logCommands": true
+}
+```
+
+</div>
+
+**apiKey** Сопоставьте значение с областью ключа API на панели. Адреса сайта **неподчиняющийся**, IP-адрес **ipWhitelist** веб-сервера, **whitelist** определяет разрешенные команды. Используйте IP-информацию своего собственного сервера вместо выборки IP.
+
+## Добавить HTTP
+
+Панель управления **Магазин → Серверы** открывает часть. Добавить новый сервер или отредактировать соответствующую запись. **ZonelyCoreFiveM** Select. Введите порт TCP/HTTP FiveM, доступ к которому осуществляется извне. Источник **SetHttpHandler** использует; порт FiveM в начальной настройке **endpoint_add_tcp** и определяется хостингом перенаправления.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-fivem-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1maXZlbS1ydS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLWZpdmVtLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IklQLdCw0LTRgNC10YEg0YHQtdGA0LLQtdGA0LAsINC/0L7RgNGCINCw0LTQtNC+0L3QsCwg0LrQu9GO0YcgQVBJIiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjc3MywiaGVpZ2h0Ijo0OTEsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjcyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNTkwNjMxMzY0NTYyMTE4MiwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjY3NjE3MTA3OTQyOTczNTIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC41OTA2MzEzNjQ1NjIxMTgyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNzAwNjEwOTk3OTYzMzQwMSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjc4NjE1MDcxMjgzMDk1NzMsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC43MDA2MTA5OTc5NjMzNDAxLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuODEwNTkwNjMxMzY0NTYyMSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjk0MjMwNTI0NDM5OTE4NTMsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC44MTA1OTA2MzEzNjQ1NjIxLCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1maXZlbS5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLWZpdmVtLXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-fivem-ru.png" alt="Server IP Address, Add-on Port, API Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Сервер IP-адрес">Введите счетчик в конфигурацию сервера.</Card>
+  <Card title="2. Добавить порт">Введите счетчик в конфигурацию сервера.</Card>
+  <Card title="3. API Ключ">Введите счетчик в конфигурацию сервера.</Card>
+</CardGroup>
+
+Перезагрузить источник и подключить продукт к соответствующей записи сервера.Первое слово команды продукта должно быть среди команд, разрешенных в источнике.
+
+## Противоположные ошибки
+
+Проверить ключ API и серверные часы в 401 ответе; IP, разрешение на происхождение и команду в 403 ответе. Проверить имя папки источника и начало источника в 404 ответе. См. внешний доступ TCP с течением времени.
+
+[Конфигурация сварки](https://github.com/zonely-gen-tr/ZonelyCoreFiveM/blob/main/config.json) · [Серверы](/ru/guides/servers#zonelycorefivem) · [Соединения и инструменты](/ru/integrations/overview)

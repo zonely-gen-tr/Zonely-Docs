@@ -1,0 +1,27 @@
+---
+title: "Domän och DNS"
+description: "Placera domänen till din server och kontrollera HTTPS innan installationen."
+icon: "/images/doc-icons/baslangic--alan-adi-ve-dns.svg"
+---
+
+## Anslut domänen
+
+1. Lägg till domänen i din webbhotellpanel. Notera dokumentets rot och serveradress.
+2. Använd destinationen som tillhandahålls av din värd för rotdomänen i din DNS-panel. Spela in befintliga värden innan du ändrar en levande webbplats.
+3. Om du använder www, peka det på samma webbplats. Kontrollera att certifikatet täcker de adresser du använder.
+
+## Test före setup
+
+Öppna din HTTPS-adress i webbläsaren. Om du ser en annan webbplats, kontrollera domänkartläggning och dokumentrot. Lös någon certifikatvarning innan du anger referenser.
+
+## Ytterligare tjänster
+
+Peka varje tjänst underdomän till maskinen som kör den. Webbplatsen och dess tjänster kan köras på olika värdar.
+
+`oyun.example.com` · `rtc.example.com` · `afk.example.com` · `waf.example.com`
+
+Dessa adresser är exempel. Om tjänsterna delar en värd bestämmer du vilken ansökan som ska lyssna på portarna 80 och 443 innan du startar dem.
+
+**Relaterade guider**
+
+[Installera Zonely](/sv/getting-started/installation) · [Domänanslutningsproblem](/sv/troubleshooting/domain-and-dns)

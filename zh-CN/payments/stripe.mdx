@@ -1,0 +1,78 @@
+---
+title: "Stripe"
+description: "匹配可公布密钥、 密钥和签名密区 。"
+icon: "/images/doc-icons/odemeler--stripe.png"
+---
+
+<img src="/images/doc-icons/odemeler--stripe.png" alt="Stripe logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+匹配可公布密钥、 密钥和签名密区 。
+
+## 获取提供者信息
+
+Stripe 盘子 **API 密钥** 打开该部分。您的环境 **可公布的密钥** 财务报告和已审计财务报表 **密钥** 获取值。 对于 Webhook , 目标也会被创建; 其密钥不同于 API 开关。
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-stripe-7-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTctemgtQ04ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTctc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi5Y+v5YWs5biD55qE5a+G6ZKlIiwibG9jYWxlIjoiemgtQ04iLCJsYXlvdXQiOnsid2lkdGgiOjYyOCwiaGVpZ2h0IjoxMTMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjU4MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNTg5MTcxOTc0NTIyMjkzLCJ5IjowLjI4MzE4NTg0MDcwNzk2NDYsIngyIjowLjY3Njc1MTU5MjM1NjY4NzksInkyIjowLjYzNzE2ODE0MTU5MjkyMDMsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNjkyNjc1MTU5MjM1NjY4OCwieSI6MC4yODMxODU4NDA3MDc5NjQ2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTcucG5nIiwiemgtQ04iOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTctemgtQ04ucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-stripe-7-zh-CN.png" alt="Publishable key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 可公布的密钥">复制右上方的密钥 API 切换页面。 Stripe API 切换输入 Zonely.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-stripe-12-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTEyLXpoLUNOLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXN0cmlwZS0xMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLliJvlu7rnm67nmoTlnLAiLCJsb2NhbGUiOiJ6aC1DTiIsImxheW91dCI6eyJ3aWR0aCI6Njk4LCJoZWlnaHQiOjc3MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA1MDE0MzI2NjQ3NTY0NDY5NiwieSI6MC40MzA3ODkxMzMyNDcwODkzLCJ4MiI6MC45MzI2NjQ3NTY0NDY5OTE0LCJ5MiI6MC40NzA4OTI2MjYxMzE5NTM0MywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDY5OTE0MDQwMTE0NjEzLCJ5IjowLjQzMDc4OTEzMzI0NzA4OTMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjc1MjE0ODk5NzEzNDY3MDUsInkiOjAuOTE3MjA1NjkyMTA4NjY3NSwieDIiOjAuOTM0MDk3NDIxMjAzNDM4NCwieTIiOjAuOTU2MDE1NTIzOTMyNzI5NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDg0MjQwNjg3Njc5MDgzLCJ5IjowLjkxNzIwNTY5MjEwODY2NzUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zdHJpcGUtMTIucG5nIiwiemgtQ04iOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTEyLXpoLUNOLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-stripe-12-zh-CN.png" alt="Create destination" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 端点URL">复制回调 URL 地址在 Zonely 付款记录。</Card>
+  <Card title="2. 创建目的地">在选择 Webhook 端点并输入地址后保存目标类型 。</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-stripe-13-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTEzLXpoLUNOLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXN0cmlwZS0xMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLnrb7lkI3lr4bpkqUiLCJsb2NhbGUiOiJ6aC1DTiIsImxheW91dCI6eyJ3aWR0aCI6NjU4LCJoZWlnaHQiOjMzMCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjEwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA1OTI3MDUxNjcxNzMyNTIzLCJ5IjowLjc3NTc1NzU3NTc1NzU3NTgsIngyIjowLjkzNzY4OTk2OTYwNDg2MzIsInkyIjowLjg4NDg0ODQ4NDg0ODQ4NDksImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTUyODg3NTM3OTkzOTIxLCJ5IjowLjc3NTc1NzU3NTc1NzU3NTgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zdHJpcGUtMTMucG5nIiwiemgtQ04iOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTEzLXpoLUNOLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-stripe-13-zh-CN.png" alt="Signing secret" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 签名秘密">复制此密钥到概览部分 。 Stripe 输入了 Webhook 切换 Zonely.</Card>
+</CardGroup>
+
+## 准备 Zonely 记录
+
+管理小组 **储存 – 支付方法** 打开部分。 **添加支付方法** 准备新的登记,与; **标题** 键入显示用户的名称到字段。从基础设施列表中 **Stripe** 选择
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **API Key** | Publishable key: value starting with pk_. |
+| **Secret Key** | Secret key: value starting with sk_. |
+| **Webhook Key** | Signing secret value of the Webhook goal: starts with whsec_. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-stripe-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXN0cmlwZS16aC1DTi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktc3RyaXBlLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkFQSSDlr4bpkqXjgIEg6ZqQ6JeP5a+G6ZKl44CBIFdlYmhvb2sg5a+G6ZKlIiwibG9jYWxlIjoiemgtQ04iLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjoyMDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4xMzk0MjMwNzY5MjMwNzY5MywieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuMzQxMzQ2MTUzODQ2MTUzODUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4xMzk0MjMwNzY5MjMwNzY5MywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMzk5MDM4NDYxNTM4NDYxNTYsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjYwMDk2MTUzODQ2MTUzODQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4zOTkwMzg0NjE1Mzg0NjE1NiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNjU4NjUzODQ2MTUzODQ2MSwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuODYwNTc2OTIzMDc2OTIzMSwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjY1ODY1Mzg0NjE1Mzg0NjEsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktc3RyaXBlLnBuZyIsInpoLUNOIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1zdHJpcGUtemgtQ04ucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-stripe-zh-CN.png" alt="API Key, Hidden Key, Webhook Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. API 开关">输入 API 同一供应商账户的关键信息。</Card>
+  <Card title="2. 隐藏密钥">输入同一提供者账户的隐藏密钥信息 。</Card>
+  <Card title="3. 网路密钥">输入同一提供者账户的 Webhook 密钥信息 。</Card>
+</CardGroup>
+
+## 连接通知地址
+
+登入后,你就会知道 **编辑** 重开相相接. **回电 URL** 使用线上复制按钮获取此滑行的全部地址。 传输此地址, 包括提供者中的通知字段, 查询参数 。
+
+在 Stripe 中依次选择 **Workbench → Webhooks → Create destination**，然后填写站点的回调地址。
+
+## 跟着过程
+
+付款 **储存 – 付款** 从该部分打开。 将提供者的交易编号、 金额和付款状况与相应的注册进行对比。 产品由单独的记录与余额加载进行监控。
+
+[条纹源](https://docs.stripe.com/webhooks) · [付款记录和历史](/zh-CN/guides/payment-gateways) · [付款方法](/zh-CN/payments/overview)

@@ -1,0 +1,146 @@
+---
+title: "Shopier OSB"
+description: "Notification automatique de commande et installation de vente de crédit en créant des produits de Shopier Store."
+icon: "/images/doc-icons/odemeler--shopier-osb.png"
+---
+
+<img src="/images/doc-icons/odemeler--shopier-osb.png" alt="Shopier OSB logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Les étapes de base de l'installation et de l'avis de commande automatique nécessaires pour effectuer la vente de crédit via Shopier sont décrites ci-dessous.
+
+Shopier OSB est l'intégration de notification de commande utilisée en créant des produits directement dans votre magasin Shopier. [Magasineur PAT](/fr/payments/shopier-pat) Différents produits de la méthode sont ouverts dans votre magasin Shopier.
+
+<Note>
+**Important:** Lorsque le module Shopier est activé, les produits de crédit sont désormais gérés non pas à partir des paquets de crédit locaux sur le panneau, mais directement à partir des produits du côté Shopier. Dans ce cas, les paquets de crédit classiques restent désactivés.
+</Note>
+
+## Comment calculer le crédit ?
+
+Le montant du crédit du système est tiré du nombre de produits figurant dans le nom:
+
+* **100 crédits** 100 crédit est téléchargé à l'utilisateur si le produit est acheté.
+* **250 crédits**, **500 crédits** Le montant du crédit doit être inscrit clairement dans les noms de produits.
+* Le produit peut être utilisé comme un numéro ou sauvegarde de prix s'il n'y a pas. La méthode la plus garantie est d'écrire le montant de crédit au nom du produit clairement.
+
+## 1. Activer le module Shopier
+
+Du groupe de direction :
+**Settings → Addons → Shopier**
+
+Activez le module Shopier et connectez-vous aux paramètres.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-3-fr.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMy1mci5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0zLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlNob3AgTGlsbGksIGludGVycnVwdGV1ciBkJ2FjY8OocyBwZXJzb25uZWwgKFBBVCksIE9TQiBOb20gZCd1dGlsaXNhdGV1ciBldCBtb3QgZGUgcGFzc2UiLCJsb2NhbGUiOiJmciIsImxheW91dCI6eyJ3aWR0aCI6MTI0MCwiaGVpZ2h0Ijo0ODAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExOTIsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMjc3MDE2MTI5MDMyMjU4MSwieSI6MC4yNTYyNSwieDIiOjAuOTUyNDE5MzU0ODM4NzA5NywieTIiOjAuMzQ3OTE2NjY2NjY2NjY2NjUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYwNDgzODcwOTY3NzQxOSwieSI6MC4yNTYyNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjc3MDE2MTI5MDMyMjU4MSwieSI6MC4zODMzMzMzMzMzMzMzMzMzNiwieDIiOjAuOTUyNDE5MzU0ODM4NzA5NywieTIiOjAuNDc1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2MDQ4Mzg3MDk2Nzc0MTksInkiOjAuMzgzMzMzMzMzMzMzMzMzMzYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjI3NzAxNjEyOTAzMjI1ODEsInkiOjAuNTEwNDE2NjY2NjY2NjY2NiwieDIiOjAuOTUyNDE5MzU0ODM4NzA5NywieTIiOjAuNjAyMDgzMzMzMzMzMzMzMywiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjA0ODM4NzA5Njc3NDE5LCJ5IjowLjUxMDQxNjY2NjY2NjY2NjYsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0zLnBuZyIsImZyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNob3BpZXItb3NiLTMtZnIucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-3-fr.png" alt="Shop Linki, Personal Access Switch (PAT), OSB User Name & Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Lien de magasinage">Entrez le lien complet de votre boutique Shopier.</Card>
+  <Card title="2. Commutateur d'accès personnel (PAT)">Entrez la clé créée sur le panneau Shopier.</Card>
+  <Card title="3. Nom d'utilisateur et mot de passe de OSB">Entrez le nom d'utilisateur et le mot de passe dans le champ de notification de commande.</Card>
+</CardGroup>
+
+## 2. Obtenez le lien de magasin Shopier
+
+1. Connectez-vous à votre compte Shopier.
+2. Copier le lien de votre magasin.
+3. Panneau de gestion **Magasiner le lien** Coller dans le champ.
+
+Format de l'échantillon:
+`www.shopier.com/magazaadi`
+
+> [!NOTE]
+> Il ne peut fonctionner que si vous écrivez le nom du magasin, mais la méthode la plus saine est d'entrer le lien de magasin complet.
+
+## 3. Créer une clé d'accès personnelle
+
+1. Activez la vérification en deux étapes sur votre compte Shopier.
+2. Menu **Gestion de compte → Commutateur d'accès personnel** Entrez la section.
+3. Créer une nouvelle clé d'accès personnel.
+4. Copier la clé que vous créez.
+5. Panneau de gestion **Clé d'accès personnel** Coller dans le champ.
+
+> [!NOTE]
+> Si vous intégrez pour votre propre compte Shopier, vous n'avez pas besoin d'ouvrir le mode développeur.
+
+## 4. Nom d'utilisateur et mot de passe OSB OSB
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-0-fr.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMC1mci5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0wLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Ik1lbnUgSW50w6lncmF0aW9ucywgYXZpcyBkZSBjb21tYW5kZSBhdXRvbWF0aXF1ZSAoT1NCKSIsImxvY2FsZSI6ImZyIiwibGF5b3V0Ijp7IndpZHRoIjozODgsImhlaWdodCI6NjQ4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjozNDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDkyNzgzNTA1MTU0NjM5MTgsInkiOjAuNDk1MzcwMzcwMzcwMzcwMzUsIngyIjowLjc1LCJ5MiI6MC41NTQwMTIzNDU2NzkwMTI0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjc3NTc3MzE5NTg3NjI4ODcsInkiOjAuNDk1MzcwMzcwMzcwMzcwMzUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjE3NTI1NzczMTk1ODc2Mjg3LCJ5IjowLjYwOTU2NzkwMTIzNDU2NzksIngyIjowLjc1LCJ5MiI6MC42ODY3MjgzOTUwNjE3Mjg0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjc3NTc3MzE5NTg3NjI4ODcsInkiOjAuNjA5NTY3OTAxMjM0NTY3OSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNob3BpZXItb3NiLTAucG5nIiwiZnIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMC1mci5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-0-fr.png" alt="Integrations Menu, Automatic Order Notice (OSB)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Menu Intégrations">Cliquez sur l'onglet Intégrations du menu gauche du panneau Shopier.</Card>
+  <Card title="2. Avis de commande automatique (OSB)">Obtenez les informations sur le nom d'utilisateur et le mot de passe en ouvrant le sous-menu OSB.</Card>
+</CardGroup>
+
+1. Compte Shopier **Caractéristiques supplémentaires → Avis de commande** Entrez la section.
+2. Accueil **Nom d'utilisateur OSB** et **Mot de passe OSB** Obtenez des informations.
+3. Panneau de gestion **Nom d'utilisateur OSB** et **Mot de passe OSB** Coller les champs.
+
+> [!IMPORTANT]
+> **Important:** OSB est une fonction ancienne génération de l'Avis de Commande Automatique. Le système webhook alternatif actuel. Encore une fois, il est recommandé de remplir les informations OSB car ces zones sont disponibles sur votre panneau.
+
+## 5. Entrez la notification URL
+
+Si vous avez un domaine qui veut webhook, avis ou notification de commande URL sur le côté Shopier, entrez l'adresse suivante:
+
+```
+https://siteniz.com/process/shopier
+```
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-1-fr.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMS1mci5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0xLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IsOJdGF0IGRlIGxhIG5vdGlmaWNhdGlvbiAoQWN0aXYpLCBub3RpZmljYXRpb24gVVJMIChyZWNvdXJzKSIsImxvY2FsZSI6ImZyIiwibGF5b3V0Ijp7IndpZHRoIjoxMjg0LCJoZWlnaHQiOjQ1NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTIzNiwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC44NjkyMzE4OTI1MjMzNjQ1LCJ5IjowLjEwNjgyODE5MzgzMjU5OTEyLCJ4MiI6MC45NTcxNjUxMDkwMzQyNjc5LCJ5MiI6MC4xNjE4OTQyNzMxMjc3NTMzLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2NDk1MzI3MTAyODAzNzQsInkiOjAuMTA2ODI4MTkzODMyNTk5MTIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MjgzNDg5MDk2NTczMjA4NSwieSI6MC4yOTYyNTU1MDY2MDc5Mjk1NCwieDIiOjAuODA5MDU2MTcyMTE4MzgwMSwieTIiOjAuMzg0MzYxMjMzNDgwMTc2MiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44MTY4NDQzMzQxMTIxNDk1LCJ5IjowLjI5NjI1NTUwNjYwNzkyOTU0LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMS5wbmciLCJmciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0xLWZyLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-1-fr.png" alt="Notification Status (Activ), Notification URL (Callback)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. État de la notification (Activ)">Vérifie que le service de notification automatique de commande est actif.</Card>
+  <Card title="2. URL de notification (requête)">https://siteniz.com/process/shopier adresini girin.</Card>
+</CardGroup>
+
+Cette adresse permet à l'information de commande d'arriver automatiquement sur votre site lorsque le paiement est terminé.
+
+## 6. Créer un produit de prêt
+
+Entrez la section suivante sur le panneau Shopier :
+**Products → Product Listing**
+
+1. **Nouveau produit** Créer.
+2. Tapez le nom du produit avec la quantité de crédit.
+   * `100 Kredi`
+   * `250 Kredi`
+   * `500 Kredi`
+3. Remplissez le prix, la description, les informations visuelles et autres informations de base.
+4. Enregistrer et lister le produit.
+
+> [!NOTE]
+> La description du produit n'est pas obligatoire. Pour le système de chargement de crédit **Note de personnalisation de commande** pas requis pour remplir l'espace.
+
+## 7. Comment fonctionne le jumelage par courriel?
+
+Le système reçoit l'adresse email du client saisie sur l'écran de paiement Shopier et correspond au compte utilisateur du site.
+
+Donc client:
+* Adresse électronique utilisée sur l'écran de paiement Shopier
+* Adresse électronique sur le compte du site
+
+**should be the same.**
+
+> [!WARNING]
+> **Important:** Si le client paie avec une adresse email différente, le système ne peut pas trouver l'utilisateur et le crédit ne se charge pas automatiquement.
+
+## 8. Que faire pour les tests?
+
+1. Créez un produit de crédit d'essai peu cohérent dans votre magasin Shopier :
+   * `1 Kredi` ou `10 Kredi`
+2. Testez votre site Web en effectuant un paiement réel avec votre adresse e-mail que vous êtes enregistré.
+3. Vérifier que le crédit est automatiquement ajouté une fois le paiement terminé.
+
+L'installation est terminée. Vous pouvez maintenant vendre du crédit via Shopier et fournir le chargement automatique du crédit après les paiements.
+
+[Ordonnances](/fr/guides/orders) · [Aperçu des méthodes de paiement](/fr/payments/overview) · [Magasineur PAT](/fr/payments/shopier-pat)

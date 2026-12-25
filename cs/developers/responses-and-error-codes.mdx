@@ -1,0 +1,25 @@
+---
+title: "Odpovědi a kódy chyb"
+description: "Přečtěte si odpovědi na transakce a chybové zprávy."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+| HTTP | Popis |
+| --- | --- |
+| `200` | The process returned to the response. The results are shown in the reference of the process. |
+| `401` | Key invalid or off API. |
+| `403` | Transaction or registration access was rejected. |
+| `404` | No source. |
+| `405` | The request method is not supported. |
+| `413` | The request body limit was exceeded. |
+| `422` | Invalid request areas or JSON body. |
+| `429` | The request limit was exceeded. Assumption `Retry-After` wait until the time. |
+| `503` | The process failed to complete temporarily. |
+
+Vrací výsledek procesu `status`, `success` a `message` Přečtěte si z oblastí. Například:
+
+```json
+{"status":"success","message":"Produkt byl úspěšně přidán."}
+```
+
+Před tím, než je znovu pošlete na žádost, která vytvoří registraci, zkontrolujte příslušný seznam.

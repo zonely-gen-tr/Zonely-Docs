@@ -1,0 +1,58 @@
+---
+title: "Shopier PAT"
+description: "Подключите личный ключ доступа к платежной записи."
+icon: "/images/doc-icons/odemeler--shopier-pat.png"
+---
+
+<img src="/images/doc-icons/odemeler--shopier-pat.png" alt="Shopier PAT logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Shopier PAT (Personal Access Switch) - это метод, который позволяет автоматически платить через Shopier. Он создается автоматически системой продуктов Shopier во время оплаты без необходимости создавать какие-либо продукты.
+
+## Как получить PAT?
+
+1. 1.Войти в свою учетную запись Shopier.
+2. 2.Ваш аккаунт **Двухступенчатая проверка** активирует эту функцию.
+3. Меню **Управление аккаунтами → Коммутатор персонального доступа** Введите раздел.
+4. 4.Создать новый персональный коммутатор доступа и сохранить его в безопасном месте.
+
+<Note>
+Персональный переключатель доступа отображается только в момент его создания. Если вы потеряете ключ, нужно удалить старый и создать новый. Не нужно открывать режим разработчика для собственной учетной записи.
+</Note>
+
+## Как работает система оплаты?
+
+При выборе способа оплаты система автоматически генерирует платежный продукт на Shopier и перенаправляет пользователя на страницу оплаты Shopier.Транзакция автоматически проверяется при завершении платежа и моментально добавляется купленный кредит на счет пользователя.
+
+## Подготовить запись Zonely
+
+Панель управления **Магазин → Способы оплаты** открывает часть. **Добавить способ оплаты** готовит новую регистрацию; **Название** вводят имя, чтобы показать пользователю поле. Из списка инфраструктуры **Shopier PAT** Выберите.
+
+| Zonely Area | Информация для входа |
+| --- | --- |
+| **Shopier PAT** | Your personal access key created from your Shopier account. |
+| **Store Short Name** | Short name (optional) available on your Shopier store connection. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-shopier-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpZXItcnUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpZXItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU2hvcGllciBQQVQsINC60L7RgNC+0YLQutC+0LUg0LjQvNGPIiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjoyMTYsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4xMzQyNTkyNTkyNTkyNTkyNywieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNDMzNjY2MDg3OTYyOTYyOTcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4xMzQyNTkyNTkyNTkyNTkyNywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNDg5MjIxNjQzNTE4NTE4NTUsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjg2NTgxMzA3ODcwMzcwMzcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC40ODkyMjE2NDM1MTg1MTg1NSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1zaG9waWVyLnBuZyIsInJ1IjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1zaG9waWVyLXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-shopier-ru.png" alt="Shopier PAT, Store Short Name" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Шопинговый пат">Enter Your Personal Access Switch from your Shopier panel.</Card>
+  <Card title="2.Магазин короткого названия">Введите короткое имя на своем Shopier Подключение к магазину (необязательно).</Card>
+</CardGroup>
+
+## Что нужно знать
+
+* Вам не нужно делать уведомление о старом заказе или настройку OSB.
+* Ссылка на уведомления создается системой автоматически.
+* Не делитесь своим ключом PAT с кем-либо; не добавляйте запрос поддержки, канал Discord или скриншот.
+* Shopier должен быть подходящим и активным для продажи вашей учетной записи.
+* Недостаточно загрузить баланс только для того, чтобы вернуться на страницу оплаты; платеж проверяется через Shopier.
+
+## Следите за процессом
+
+Оплата **Магазин → Платежи** Открыть из раздела. Сравнить номер транзакции, сумму и статус оплаты провайдера с соответствующей регистрацией. Продукция отслеживается из отдельных записей с загрузкой баланса.
+
+[Платежные записи и история](/ru/guides/payment-gateways) [Методы оплаты](/ru/payments/overview)

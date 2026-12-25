@@ -1,0 +1,25 @@
+---
+title: "答复和错误代码"
+description: "读取交易回复和错误消息 。"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+| HTTP | 说明 |
+| --- | --- |
+| `200` | The process returned to the response. The results are shown in the reference of the process. |
+| `401` | Key invalid or off API. |
+| `403` | Transaction or registration access was rejected. |
+| `404` | No source. |
+| `405` | The request method is not supported. |
+| `413` | The request body limit was exceeded. |
+| `422` | Invalid request areas or JSON body. |
+| `429` | The request limit was exceeded. Assumption `Retry-After` wait until the time. |
+| `503` | The process failed to complete temporarily. |
+
+返回进程结果 `status`, `success` 财务报告和已审计财务报表 `message` 从区域中读取。例如:
+
+```json
+{"status":"success","message":"商品已成功添加。"}
+```
+
+在再次发送到创建注册的请求之前, 请检查相应的列表 。

@@ -1,0 +1,56 @@
+---
+title: "Manuell betaling"
+description: "Forbered værinformasjonen, publisere betalingsbeskrivelsen og følg den innkommende operasjonen."
+icon: "/images/doc-icons/odemeler--manuel-odeme.svg"
+---
+
+<img src="/images/doc-icons/odemeler--manuel-odeme.svg" alt="Manual payment logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Manuell betaling viser informasjonen om innsamlingsrutene du følger, for eksempel bankoverføring. For denne metoden, er ikke leverandøren API nøkkelen angitt.
+
+## Forbered betalingsmetoden
+
+**Betalingsmetoder** åpner delen. **Legg til betalingsmetode** forbereder ny registrering med; **Title** skriver navnet for å vise brukeren til feltet. Fra infrastrukturlisten **Manuell** Velg. For eksempel header **Bankoverføring** Du kan.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-common-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNvbW1vbi1uYi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktY29tbW9uLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlRpdGVsLCBCZXRhbGluZ3NpbmZyYXN0cnVrdHVyIiwibG9jYWxlIjoibmIiLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjoxNTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4xODgzMTE2ODgzMTE2ODgzMiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNDYxMDM4OTYxMDM4OTYxLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMTg4MzExNjg4MzExNjg4MzIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjUzODk2MTAzODk2MTAzOSwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuODExNjg4MzExNjg4MzExNywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjUzODk2MTAzODk2MTAzOSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jb21tb24ucG5nIiwibmIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNvbW1vbi1uYi5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-common-nb.png" alt="Title, Payment infrastructure" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Tittel">Type navnet brukeren vil se i betalingsalternativene.</Card>
+  <Card title="2. Betalingsinfrastruktur">Velg leverandøren du vil koble til.Z</Card>
+</CardGroup>
+
+## Skriv konto og beskrivelsesinformasjon
+
+**Innhold** legger til banknavn, kontoholder og IBAN informasjon til feltet. Oppgi hva brukeren vil skrive til luftbeskrivelsen og hvordan å nå deg etter betaling.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-manual-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LW1hbnVhbC1uYi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktbWFudWFsLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkluZm9ybWFzam9uc2hvZGUsIEJldGFsaW5nc2Jlc2tyaXZlbHNlIiwibG9jYWxlIjoibmIiLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0Ijo3MDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4zMTk0NjUwODE3MjM2MjU1MywieSI6MC4yMDYyMTQ2ODkyNjU1MzY3LCJ4MiI6MC45MzkwNzg3NTE4NTczNTUxLCJ5MiI6MC4yNjU1MzY3MjMxNjM4NDE4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1MzkzNzU5Mjg2Nzc1NjQsInkiOjAuMjA2MjE0Njg5MjY1NTM2NywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMzQ0NzI1MTExNDQxMzA3NiwieSI6MC4zMDM2NzIzMTYzODQxODA4LCJ4MiI6MC45MTM4MTg3MjIxMzk2NzMxLCJ5MiI6MC42NzMwMjI1OTg4NzAwNTY0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkyODY3NzU2MzE1MDA3NDMsInkiOjAuMzAzNjcyMzE2Mzg0MTgwOCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1tYW51YWwucG5nIiwibmIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LW1hbnVhbC1uYi5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-manual-nb.png" alt="Information header, Payment description" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Informasjonshode">Type headeren til betalingsbeskrivelsen.</Card>
+  <Card title="2. Betalingsbeskrivelse">Spesifiser informasjonen og sporingskanalen for å skrive til kontoinformasjonen, beskrivelsesfeltet.</Card>
+</CardGroup>
+
+En kort beskrivelse kan omfatte:
+
+- **Bank og mottaker:** Bank og kontoinnehaver å betale.
+- **IBAN:** Brukeren vil overføre kontoen.
+- **Beskrivelse av luften:** Informasjon som kreves for å matche prosessen med brukeren.
+- **Betalingssporing:** Dato, beløp og transaksjonsnummer som skal deles med forespørselen om støtte.
+
+Lagre informasjon. Brukeren ser beskrivelsen du forberedte når du velger denne metoden under kreditt lasting.
+
+## Komplett innkommende betaling
+
+Match samlingen i kontobevegelser med brukeren, beløpet og transaksjonsnummeret. Deretter fullføre kredittprosessen til den tilsvarende brukeren fra styringspanelet. Skjermen av manuell beskrivelse laster ikke automatisk balanse.
+
+Du kan sende brukeren betalingsstatus via forespørselen. For kredittbevegelser [Brukere](/nb/guides/users)For forhandlinger [Støtteforespørsler](/nb/guides/live-support) Bruk guiden.
+
+[Betalingsposter og historie](/nb/guides/payment-gateways) · [Betalingsformer](/nb/payments/overview)

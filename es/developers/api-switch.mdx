@@ -1,0 +1,21 @@
+---
+title: "API Switch"
+description: "Acceda a las transacciones existentes con la clave en el panel de gestión."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+Panel de administración **API Key** Abra la página. Activar el estado API y copiar su clave.
+
+Añada el encabezado siguiente al enviar solicitudes a las direcciones GET y POST existentes:
+
+```http
+X-API-Key: ANAHTARINIZ
+```
+
+También se puede utilizar el controlador de socio `Authorization: Bearer ANAHTARINIZ`. Las direcciones de solicitud y los parámetros de transacción se muestran en las páginas de referencia. Para solicitudes clave, no es necesario enviar sesión del navegador o verificar la forma.
+
+La clave API procesa la autoridad de gestión de su sitio. Almacene su clave en su servidor. Actualice sus enlaces con nuevo valor si renueva.
+
+## Límite de solicitud
+
+El promedio de 2 solicitudes por segundo por clave son 30 solicitudes en densidad a corto plazo. `429` en respuesta `Retry-After` espera hasta los segundos especificados.

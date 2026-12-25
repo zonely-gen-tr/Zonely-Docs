@@ -1,0 +1,41 @@
+---
+title: "Audit zápisu"
+description: "Správa tureckého auditu na Minecraft chat na základě hráče."
+icon: "/images/doc-icons/baglantilar--yazim-denetimi.svg"
+---
+
+ZonellySpellChecker kontroluje vybrané textové texty hráče s tureckou službou psaní. Audit je otevřen na základě hráče, v prvním případě je uzavřen.
+
+## Nainstalujte plugin
+
+[Z oficiálních publikací](https://github.com/zonely-gen-tr/ZonelySpellChecker/releases/latest) Získat JAR soubor. Server **plugs/** Dejte ji do složky a restartujte ji. Modul musí mít přístup k službě psaní přes HTTPS.
+
+## Open Audit
+
+Hráč si může zvolit režim ve hře:
+
+<div className="zn-developer-code">
+
+```text title="Příkazy přehrávače"
+/spellchecker fast
+/spellchecker full
+/spellchecker status
+/spellchecker off
+```
+
+</div>
+
+**Rychle.** kouzlo, turecké znaky, ukazování a kontrola velkého tvaru písmen. **full**zahrnuje řízení jazykových informací na straně služby. **status** označuje osobní stav; **off** uzavírá ovládání.
+
+## Upravit konfiguraci
+
+**Plugins/ZonelySpellChecker/config.yml** nastavuje timeout, cache a limity požadavku. Volba **data.yml** uložená v UUID. Admin konfigurace **/spellchecker reload** s reloadem.
+
+Vybrané zprávy jsou zaslány externí službě psaní při kontrole je otevřena. Původní zpráva v servisní chyba běží v normálním chatu stream. Plugins pomocí zcela soukromého chatu balíček může přeskočit standardní Bukkit chat událost.
+
+[Příkazy a nastavení](https://github.com/zonely-gen-tr/ZonelySpellChecker) · [Spojovací a nástrojové nástroje](/cs/integrations/overview)
+
+
+<Note>
+Kontrola pravopisu podporuje pouze turecký text. Změna jazyka dokumentace nemění podporované jazyky tohoto nástroje.
+</Note>

@@ -1,0 +1,115 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kayıt oluştur",
+    "version": "1.0",
+    "description": "Kayıt oluştur işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Variants_VariantsAddController_POST",
+        "summary": "Kayıt oluştur",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Variants"
+              ],
+              "default": "Variants"
+            },
+            "example": "Variants"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "VariantsAddController"
+              ],
+              "default": "VariantsAddController"
+            },
+            "example": "VariantsAddController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "identifier": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Ad."
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "Açıklama."
+                  },
+                  "option_name": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "option_value": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "option_price": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Variants&container=VariantsAddController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --header \"Content-Type: application/x-www-form-urlencoded\" \\\n  --data-urlencode 'identifier=ALAN_DEGERI' \\\n  --data-urlencode 'name=ALAN_DEGERI' \\\n  --data-urlencode 'type=ALAN_DEGERI' \\\n  --data-urlencode 'description=ALAN_DEGERI' \\\n  --data-urlencode 'option_name=ALAN_DEGERI' \\\n  --data-urlencode 'option_value=ALAN_DEGERI' \\\n  --data-urlencode 'option_price=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

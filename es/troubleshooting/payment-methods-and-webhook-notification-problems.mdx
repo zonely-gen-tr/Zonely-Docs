@@ -1,0 +1,21 @@
+---
+title: "Métodos de pago y problemas de notificación de Webhook"
+description: "Compara el número de pedido, el importe y la moneda con los datos del proveedor. Revisa la URL de notificación y la verificación de la firma. Entrega cada pedido una sola vez."
+icon: "/images/doc-icons/ui-credit-card.svg"
+---
+
+## Verificar notificaciones de pago
+
+Compara el número de pedido, el importe y la moneda con los datos del proveedor. Revisa la URL de notificación y la verificación de la firma. Entrega cada pedido una sola vez.
+
+[Proveedores de pago](/es/payments/overview)
+
+<AccordionGroup>
+  <Accordion title="¿Cuál es la diferencia entre el Switch de API y el Token de cliente?">
+    Mezcla estos dos valores en particular la integración Paddle es un error común:
+
+    * **Llav de API en vivo (`pdl_live_apikey_...`):** Su servidor proporciona un discurso seguro en el fondo con las API de Paddle. *API Switch*box debe ser introducido en el panel de administración.
+    * **Token lado cliente (`live_...`):** El navegador del usuario es la clave general que activa la ventana de pago pop-up (Paddle Checkout). *Token lateral de la pista* debe ser introducido en la caja.
+    * Cuando estos dos lugares clave cambien la ventana de pago no se abrirá o la compra no puede ser aprobada.
+  </Accordion>
+</AccordionGroup>

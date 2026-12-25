@@ -1,0 +1,53 @@
+---
+title: "CS:GO RCON"
+description: "Correspond aux paramètres distants avec l'enregistrement du serveur."
+icon: "/images/doc-icons/baglantilar--csgo-rcon.svg"
+---
+
+Avec la connexion CS:GO RCON, vous pouvez envoyer les commandes de stockage à la console du serveur de jeu. Avant le serveur, la console distante, puis préparer l'enregistrement sur le panneau.
+
+## Modifier le fichier du serveur
+
+Arrêtez et arrêtez le serveur **ESCOServer.cfg** ouvrir le fichier. Utilisez les paramètres suivants dans la section pertinente disponible:
+
+<div className="zn-developer-code">
+
+```text title="csgo/cfg/server.cfg"
+rcon_password "YOUR_LONG_UNIQUE_RCON_PASSWORD"
+```
+
+</div>
+
+CS:GO prend en charge RCON dans les paramètres initiaux et si nécessaire **-utilisateurcon** Utilisez l'option. Redémarrez le serveur. Modifiez votre panneau d'hébergement à partir du panneau de réglage permanent si le fichier est recréé.
+
+## Ajouter l'enregistrement du panneau
+
+Panneau de gestion **Magasiner → Serveurs** ouvrir la partie. Ajouter un nouveau serveur ou modifier l'enregistrement correspondant. Enregistrer votre jeu **RCON** Sélectionnez le lien.
+
+| Panel area | Their |
+| --- | --- |
+| Server address | The game server address accessed from the web server. |
+| RCON Port | External TCP port of RCON service. |
+| RCON Password | rcon_password value. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-rcon-fr.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1yY29uLWZyLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcmNvbi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBZHJlc3NlIElQIGR1IHNlcnZldXIsIHBvcnQgUkNPTiwgbW90IGRlIHBhc3NlIFJDT04iLCJsb2NhbGUiOiJmciIsImxheW91dCI6eyJ3aWR0aCI6NzczLCJoZWlnaHQiOjI2MiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC4zMTY3OTM4OTMxMjk3NzA5NiwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjQ3NzA5OTIzNjY0MTIyMTQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC4zMTY3OTM4OTMxMjk3NzA5NiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjUyMjkwMDc2MzM1ODc3ODcsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC42ODMyMDYxMDY4NzAyMjksImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC41MjI5MDA3NjMzNTg3Nzg3LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNzI5MDA3NjMzNTg3Nzg2MywieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjg4OTMxMjk3NzA5OTIzNjYsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC43MjkwMDc2MzM1ODc3ODYzLCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1yY29uLnBuZyIsImZyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcmNvbi1mci5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-rcon-fr.png" alt="Server IP Address, RCON Port, RCON Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Adresse IP du serveur">Entrez la contre-efficacité dans la configuration de votre serveur.</Card>
+  <Card title="2. Port RCON">Entrez la contre-efficacité dans la configuration de votre serveur.</Card>
+  <Card title="3. Mot de passe RCON">Entrez la contre-efficacité dans la configuration de votre serveur.</Card>
+</CardGroup>
+
+Préparez l'accès RCON TCP avec le port UDP de la connexion de jeu. 27015 est un exemple de port couramment utilisé; entrez le port externe de votre propre serveur.
+
+## Connectez le produit au serveur
+
+Sélectionnez ce serveur de livraison dans l'enregistrement de produit. Tapez la commande selon la syntaxe console du jeu. Mode/plugins qui fournissent l'ID du lecteur et la commande doivent également être corrects.
+
+Vérifiez le mot de passe de la console active dans l'adresse de sortie et l'accès TCP; erreur de vérification. Vérifiez la commande du produit si la connexion ne fonctionne pas et ne se produit pas.
+
+[Source du serveur](https://developer.valvesoftware.com/wiki/Source_RCON_Protocol) · [Champs RCON communs](/fr/guides/servers#rcon) · [Connexions et outils](/fr/integrations/overview)

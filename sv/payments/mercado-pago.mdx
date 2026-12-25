@@ -1,0 +1,45 @@
+---
+title: "Mercado Pago"
+description: "Anslut åtkomst- och meddelandeinformationen för din Mercado Pago-app."
+icon: "/images/doc-icons/odemeler--mercado-pago.png"
+---
+
+<img src="/images/doc-icons/odemeler--mercado-pago.png" alt="Mercado Pago logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Anslut åtkomst- och meddelandeinformationen för din Mercado Pago-app.
+
+## Förbered kontoinformation
+
+Mercado Pago Developers konto **Dina integrationer** Öppna din app från avsnittet. Din miljö är på Credentials sida **Access Token** Få värdet.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-mercado-pago-1-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEtc3YucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiUHJvZHVrdGlvbnPDpXRrb21zdCB0b2tlbiIsImxvY2FsZSI6InN2IiwibGF5b3V0Ijp7IndpZHRoIjo5NzEsImhlaWdodCI6MTA2LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo5MjMsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDU0NTgyOTA0MjIyNDUxMDgsInkiOjAuMjY0MTUwOTQzMzk2MjI2NCwieDIiOjAuOTMwOTk4OTcwMTMzODgyNiwieTIiOjAuNjQxNTA5NDMzOTYyMjY0MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDEyOTc2MzEzMDc5MywieSI6MC4yNjQxNTA5NDMzOTYyMjY0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEucG5nIiwic3YiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEtc3YucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-mercado-pago-1-sv.png" alt="Production Access token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Produktionsåtkomst token">Copy Access token värdet av produktionsmiljön.</Card>
+</CardGroup>
+
+## Skapa ett betalningsrekord
+
+Ledningspanelen **Store → Betalningsmetoder** öppnar delen. **Lägg till betalningsmetod** förbereder ny registrering med; **Titel** typ namnet för att visa användaren på fältet. Från infrastrukturlistan **Mercado Pago** Välj och fyll i följande information.
+
+| Zonely Area | Information för att ange |
+| --- | --- |
+| **Access Token** | Det specifika Access Token-värdet av appen. |
+| **Country** | Mercado Pago is the country where your account is connected. |
+| **Webhook Secret** | Nyckeln till den signatur som ges i Webhooks-delen av samma applikation. |
+
+## Meddelande och miljöinställningar
+
+Definiera målet för betalningsmeddelande i avsnittet App Webhooks. Använd Callback URL värde i registreringen och Webhook Secret information av samma applikation. Landsvalet bör matcha applikationskontot och insamlingsvalutan.
+
+När du har loggat in **Edit** Reopen med. **Callback URL** Få full adress på denna slip med kopiaknappen på linjen. Överför denna adress, inklusive meddelandefältet i leverantören, frågaparametrar.
+
+## Betalningsspårning
+
+Transaktionsnummer, belopp och betalningsstatus **Store → Betalningar** Följ avsnittet. Zonely registrering bör visa samma operation med leverantörsregistreringen. Kontrollera produktleveransen från beställningen.
+
+[Mercado Pago dokument](https://www.mercadopago.com.br/developers/sv/docs/your-integrations/credentials) · [Betalningsregister och historia](/sv/guides/payment-gateways) · [Betalningsmetoder](/sv/payments/overview)

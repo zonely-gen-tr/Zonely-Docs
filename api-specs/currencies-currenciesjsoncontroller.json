@@ -1,0 +1,186 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Para Birimleri",
+    "version": "2026-10-27",
+    "description": "Para Birimleri işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://example.com",
+      "description": "Örnek alan adı — kendi Zonely kurulumunuzla değiştirin"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "get": {
+        "operationId": "Currencies_CurrenciesJsonController",
+        "summary": "Para Birimleri",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Currencies"
+              ],
+              "default": "Currencies"
+            },
+            "example": "Currencies",
+            "description": "Bu işlemin modülü."
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "CurrenciesJsonController"
+              ],
+              "default": "CurrenciesJsonController"
+            },
+            "example": "CurrenciesJsonController",
+            "description": "Modülle birlikte gönderilecek işlem adı."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Yanıt alanları.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "TRY": {
+                          "type": "object",
+                          "properties": {
+                            "rate": {
+                              "type": "number"
+                            },
+                            "symbol": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "USD": {
+                          "type": "object",
+                          "properties": {
+                            "rate": {
+                              "type": "number"
+                            },
+                            "symbol": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "EUR": {
+                          "type": "object",
+                          "properties": {
+                            "rate": {
+                              "type": "number"
+                            },
+                            "symbol": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "GBP": {
+                          "type": "object",
+                          "properties": {
+                            "rate": {
+                              "type": "number"
+                            },
+                            "symbol": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "JPY": {
+                          "type": "object",
+                          "properties": {
+                            "rate": {
+                              "type": "number"
+                            },
+                            "symbol": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "AUD": {
+                          "type": "object",
+                          "properties": {
+                            "rate": {
+                              "type": "number"
+                            },
+                            "symbol": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "CAD": {
+                          "type": "object",
+                          "properties": {
+                            "rate": {
+                              "type": "number"
+                            },
+                            "symbol": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request GET \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Currencies&container=CurrenciesJsonController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\""
+          }
+        ],
+        "security": [
+          {},
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    }
+  },
+  "x-zonely-evidence": {
+    "verification": "historical-response",
+    "historicalDate": "2026-10-16",
+    "sourceCheckedAt": "2026-10-27",
+    "liveExecuted": false,
+    "sources": [
+      {
+        "file": "Files/Src/MVC/Bridge/Runtime/MainHandlers.payload.php",
+        "line": 438
+      }
+    ]
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

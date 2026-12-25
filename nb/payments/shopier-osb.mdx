@@ -1,0 +1,146 @@
+---
+title: "Shopier OSB"
+description: "Automatisk bestillingsvarsel og kredittsalgsinstallasjon ved å lage produkter fra Shopier-butikken."
+icon: "/images/doc-icons/odemeler--shopier-osb.png"
+---
+
+<img src="/images/doc-icons/odemeler--shopier-osb.png" alt="Shopier OSB logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Grunnleggende installasjon og automatiske ordremeldingstrinn som kreves for å gjøre kredittsalg via Shopier er beskrevet nedenfor.
+
+Shopier OSB er den ordrevarslingsintegrasjonen som brukes ved å lage produkter direkte i din Shopier - Butikk. [Shopier PAT](/nb/payments/shopier-pat) Ulike produkter fra metoden åpnes i din Shopier - Butikk.
+
+<Note>
+**Viktig:** Når Shopier modulen er aktivert, kredittprodukter administreres nå ikke fra de lokale kredittpakkene på panelet, men direkte fra produktene på Shopier side. I dette tilfellet, klassiske kreditt pakker forblir deaktivert.
+</Note>
+
+## Hvordan beregne kreditt?
+
+Systemkredittbeløpet tar fra antall produkter i navnet:
+
+* **100 kreditter** 100 kreditt lastes opp til brukeren hvis produktet kjøpes.
+* **250 kreditter**, **500 kreditter** Kredittbeløpet skal skrives tydelig i produktnavn.
+* Produktet kan brukes som et tall eller pris backup hvis det er nei. Den mest garantimetoden er å skrive mengden kreditt i navnet på produktet tydelig.
+
+## 1. Aktiver Shopier-modulen
+
+Fra ledelsens panel:
+**Settings → Addons → Shopier**
+
+Aktiver Shopier modul og innlogging til innstillinger.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-3-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMy1uYi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0zLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Iktqw7hwIExpbmtpLCBwZXJzb25saWcgdGlsZ2FuZ3Nicnl0ZXIgKFBBVCksIE9TQiBicnVrZXJuYXZuIG9nIHBhc3NvcmQiLCJsb2NhbGUiOiJuYiIsImxheW91dCI6eyJ3aWR0aCI6MTI0MCwiaGVpZ2h0Ijo0ODAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExOTIsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMjc3MDE2MTI5MDMyMjU4MSwieSI6MC4yNTYyNSwieDIiOjAuOTUyNDE5MzU0ODM4NzA5NywieTIiOjAuMzQ3OTE2NjY2NjY2NjY2NjUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYwNDgzODcwOTY3NzQxOSwieSI6MC4yNTYyNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjc3MDE2MTI5MDMyMjU4MSwieSI6MC4zODMzMzMzMzMzMzMzMzMzNiwieDIiOjAuOTUyNDE5MzU0ODM4NzA5NywieTIiOjAuNDc1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2MDQ4Mzg3MDk2Nzc0MTksInkiOjAuMzgzMzMzMzMzMzMzMzMzMzYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjI3NzAxNjEyOTAzMjI1ODEsInkiOjAuNTEwNDE2NjY2NjY2NjY2NiwieDIiOjAuOTUyNDE5MzU0ODM4NzA5NywieTIiOjAuNjAyMDgzMzMzMzMzMzMzMywiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjA0ODM4NzA5Njc3NDE5LCJ5IjowLjUxMDQxNjY2NjY2NjY2NjYsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0zLnBuZyIsIm5iIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNob3BpZXItb3NiLTMtbmIucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-3-nb.png" alt="Shop Linki, Personal Access Switch (PAT), OSB User Name & Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Kjøp Link">Skriv inn hele linken til din Shopier - Butikk.</Card>
+  <Card title="2. Personlig tilgang bryter (PAT)">Enter nøkkelen som er opprettet på Shopier panelet.</Card>
+  <Card title="3. OSB Brukernavn og passord">Skriv inn brukernavn og passord i ordrevarsling feltet.</Card>
+</CardGroup>
+
+## 2. Få Shopier butikk link
+
+1. Logg på din Shopier konto.
+2. Kopier din butikk link.
+3. Ledelsespanel **Shop Link** Lim det inn i feltet.
+
+Prøveformat:
+`www.shopier.com/magazaadi`
+
+> [!NOTE]
+> Det kan bare fungere hvis du skriver varenavnet, men den sunneste metoden er å skrive inn hele butikklenken.
+
+## 3. Opprette personlig tilgangsnøkkel
+
+1. Aktiver to-trinns verifisering på din Shopier-konto.
+2. Menu **Kontoadministrasjon → Personlig tilgangsbryter** Skriv inn delen.
+3. Opprette en ny personlig tilgangsnøkkel.
+4. Kopier nøkkelen du oppretter.
+5. Ledelsespanel **Personlig tilgangsnøkkel** Lim det inn i feltet.
+
+> [!NOTE]
+> Hvis du integrerer for din egen Shopier-konto, trenger du ikke å åpne utviklermodusen. Personlig tilgangsbryter er nok.
+
+## 4. OSB brukernavn og OSB passord
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-0-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMC1uYi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0wLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkludGVncmFzam9uZXIgTWVudSwgQXV0b21hdGlzayBiZXN0aWxsaW5nc2Vya2zDpnJpbmcgKE9TQikiLCJsb2NhbGUiOiJuYiIsImxheW91dCI6eyJ3aWR0aCI6Mzg4LCJoZWlnaHQiOjY0OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MzQwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA5Mjc4MzUwNTE1NDYzOTE4LCJ5IjowLjQ5NTM3MDM3MDM3MDM3MDM1LCJ4MiI6MC43NSwieTIiOjAuNTU0MDEyMzQ1Njc5MDEyNCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43NzU3NzMxOTU4NzYyODg3LCJ5IjowLjQ5NTM3MDM3MDM3MDM3MDM1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4xNzUyNTc3MzE5NTg3NjI4NywieSI6MC42MDk1Njc5MDEyMzQ1Njc5LCJ4MiI6MC43NSwieTIiOjAuNjg2NzI4Mzk1MDYxNzI4NCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43NzU3NzMxOTU4NzYyODg3LCJ5IjowLjYwOTU2NzkwMTIzNDU2NzksInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0wLnBuZyIsIm5iIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNob3BpZXItb3NiLTAtbmIucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-0-nb.png" alt="Integrations Menu, Automatic Order Notice (OSB)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Integrasjon Menu">Klikk på fanen Integrasjoner fra Shopier panel venstre meny.</Card>
+  <Card title="2. Automatisk ordremelding (OSB)">Get brukernavn og passordinformasjon ved å åpne undermenyen OSB.</Card>
+</CardGroup>
+
+1. Shopier-konto **Andre funksjoner → Bestillingserklæring** Skriv inn delen.
+2. Hjem **OSB brukernavn** og **OSB passord** Få informasjon.
+3. Ledelsespanel **OSB Brukernavn** og **OSB Passord** Lim inn feltene.
+
+> [!IMPORTANT]
+> **Viktig:** OSB er en gammel generasjon funksjon av automatisk bestillingserklæring. Det aktuelle alternativet webhook systemet. Igjen anbefales det å fylle OSB informasjon som disse områdene er tilgjengelige på panelet.
+
+## 5. Skriv inn melding URLZ
+
+Hvis du har et domene som ønsker å webhook, varsle eller bestillingsvarsel URL på Shopier Skriv inn følgende adresse:
+
+```
+https://siteniz.com/process/shopier
+```
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-1-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMS1uYi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0xLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlZhcnNlbCBTdGF0dXMgKEFjdGl2ZSksIFZhcnNlbCBVUkwgKENhbGxiYWNrKSIsImxvY2FsZSI6Im5iIiwibGF5b3V0Ijp7IndpZHRoIjoxMjg0LCJoZWlnaHQiOjQ1NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTIzNiwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC44NjkyMzE4OTI1MjMzNjQ1LCJ5IjowLjEwNjgyODE5MzgzMjU5OTEyLCJ4MiI6MC45NTcxNjUxMDkwMzQyNjc5LCJ5MiI6MC4xNjE4OTQyNzMxMjc3NTMzLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2NDk1MzI3MTAyODAzNzQsInkiOjAuMTA2ODI4MTkzODMyNTk5MTIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MjgzNDg5MDk2NTczMjA4NSwieSI6MC4yOTYyNTU1MDY2MDc5Mjk1NCwieDIiOjAuODA5MDU2MTcyMTE4MzgwMSwieTIiOjAuMzg0MzYxMjMzNDgwMTc2MiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44MTY4NDQzMzQxMTIxNDk1LCJ5IjowLjI5NjI1NTUwNjYwNzkyOTU0LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMS5wbmciLCJuYiI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0xLW5iLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-1-nb.png" alt="Notification Status (Activ), Notification URL (Callback)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Varsel Status (aktiv)">Kontroller at automatisk ordrevarslingstjeneste er aktiv.</Card>
+  <Card title="2. Varsel URL (ring tilbake)">https://siteniz.com/process/shopier adresini girin.</Card>
+</CardGroup>
+
+Denne adressen lar ordreinformasjonen automatisk komme på nettstedet ditt når betalingen er fullført.
+
+## 6. Lag et låneprodukt
+
+Skriv inn følgende avsnitt på Shopier-panelet:
+**Products → Product Listing**
+
+1. **Nytt produkt** Opprett.
+2. Skriv inn produktnavnet med kredittmengde.
+   * `100 Kredi`
+   * `250 Kredi`
+   * `500 Kredi`
+3. Fyll ut pris, beskrivelse, visuell og annen grunnleggende informasjon.
+4. Lagre og liste produktet.
+
+> [!NOTE]
+> Produktbeskrivelse er ikke obligatorisk. For kredittlastingssystem **Bestill tilpasningsnotat** ikke nødvendig for å fylle plassen.
+
+## 7. Hvordan fungerer e-post match?
+
+Systemet mottar kundens e-postadresse som er angitt på Shopier-bestillingsskjermen og matcher brukerkontoen på nettstedet.
+
+Kunde:
+* E-postadresse som bruker på Shopier betalingsskjerm
+* E-postadresse på nettstedet konto
+
+**should be the same.**
+
+> [!WARNING]
+> **Viktig:** Hvis kunden betaler med en annen e-postadresse, kan systemet ikke finne brukeren og kreditt ikke lastes automatisk.
+
+## 8 Hva skal jeg gjøre for å teste?
+
+1. Opprett en lav konsistent prøvekredittprodukt i din Shopier-butikk:
+   * `1 Kredi` eller `10 Kredi`
+2. Test nettstedet ved å gjøre en ekte betaling med e-postadressen din du er registrert.
+3. Kontroller at kreditten automatisk legges til etter at betalingen er fullført.
+
+Installasjonen er fullført. Nå kan du selge kreditt via Shopier og gi automatisk lasting av kreditt etter betalinger.
+
+[Bestillinger](/nb/guides/orders) · [Oversikt over betalingsmetoder](/nb/payments/overview) · [Shopier PAT](/nb/payments/shopier-pat)

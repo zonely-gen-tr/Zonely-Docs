@@ -1,0 +1,64 @@
+---
+title: "Referanse for API v1"
+description: "Denne versjonen gir lesetilgang. Svarene inneholder feltene som er angitt nedenfor."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+Denne versjonen gir lesetilgang. Svarene inneholder feltene som er angitt nedenfor.
+
+[Kom i gang med API-et](/nb/developers/overview)
+
+## Versjonsstatus
+
+Rutene er kontrollert i den lokale utviklingsversjonen. Installasjonen din trenger API v1-oppdateringen.
+
+## Autentisering
+
+Bruk adressen til ditt eget Zonely-nettsted. Aktiver API-et i administrasjonspanelet og behold nøkkelen på serveren.
+
+`X-API-Key` · `Authorization: Bearer <token>`
+
+## Paginering
+
+For lister bruker du next_offset som offset i neste forespørsel. null betyr siste side.
+
+- `limit` (1–100, 20)
+- `offset` (0–1,000,000, 0)
+
+Legg til `/{id}` i listeadressen for å hente én post.
+
+Priser og saldoer er desimalstrenger. Lagrede priser og lagertall beregner ikke kassesummer eller variantlager.
+
+Rens HTML-feltene før du viser dem i et annet program.
+
+## Svar og feil
+
+| HTTP | JSON |
+| --- | --- |
+| 400 | `invalid_pagination` |
+| 401 | `api_key_required` / `status: error` |
+| 404 | `not_found` |
+| 405 | `method_not_allowed` |
+| 429 | `Retry-After` |
+| 503 | `unavailable` / `status: error` |
+
+[Nettstedsinnstillinger](/nb/developers/api-v1/site) · `GET /api/v1/site`
+
+[Produktkategorier](/nb/developers/api-v1/categories) · `GET /api/v1/categories` · `GET /api/v1/categories/{id}`
+
+[Produkter](/nb/developers/api-v1/products) · `GET /api/v1/products` · `GET /api/v1/products/{id}`
+
+[Kunngjøringer](/nb/developers/api-v1/announcements) · `GET /api/v1/announcements` · `GET /api/v1/announcements/{id}`
+
+[Karuseller](/nb/developers/api-v1/sliders) · `GET /api/v1/sliders` · `GET /api/v1/sliders/{id}`
+
+[Egendefinerte sider](/nb/developers/api-v1/pages) · `GET /api/v1/pages` · `GET /api/v1/pages/{id}`
+
+[Valutaer](/nb/developers/api-v1/currencies) · `GET /api/v1/currencies` · `GET /api/v1/currencies/{id}`
+
+[Brukere](/nb/developers/api-v1/users) · `GET /api/v1/users` · `GET /api/v1/users/{id}`
+
+[Bestillinger](/nb/developers/api-v1/orders) · `GET /api/v1/orders` · `GET /api/v1/orders/{id}`
+
+[Støttesaker](/nb/developers/api-v1/support-tickets) · `GET /api/v1/support-tickets` · `GET /api/v1/support-tickets/{id}`

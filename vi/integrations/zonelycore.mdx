@@ -1,0 +1,78 @@
+---
+title: "ZonelyCore"
+description: "Kết nối tài khoản Minecraft, cửa hàng và các mô-đun hình phạm tội đến trang web."
+icon: "/images/doc-icons/baglantilar--zonelycore.svg"
+---
+
+ZonelyCore cho phép Minecraft máy chủ dùng tài khoản, cửa hàng và mô- đun hình sự với ZonelyMở mô- đun trong tập tin cấu hình bạn cần.
+
+## Cài đặt bổ sung và phụ thuộc
+
+[Không gian vùng từ hướng dẫn cài đặt](https://github.com/zonely-gen-tr/ZonelyCore/blob/main/docs/KURULUM.md) Lấy gói thích hợp trên phiên bản máy phục vụ của bạn. **Tin tức** và **Bộ giữ chỗ** cài đặt phiên bản. JAR Tập tin **plugs/** Tạo tập tin mới vào thư mục này.
+
+## Kết nối với cơ sở dữ liệu
+
+Zonely bảng điều khiển **Thiết lập co sở dữ liệu  GPS** Mở phần đó ra. Lấy địa chỉ, cổng, tên và thông tin về cơ sở dữ liệu của bạn. **plug-ins/ZonelyCore/config.yml** hiện có trong tập tin **database** Sửa phần đó đi.
+
+<div className="zn-developer-code">
+
+```yaml title="Bổ sung/ZonelyCore/config.yml — co sở dữ liệu"
+database:
+  type: "MySQL"
+  require-mysql: true
+  fail-open: false
+  mysql:
+    hikari: true
+    mariadb: false
+    host: "DATABASE_HOST"
+    port: "3306"
+    name: "DATABASE_NAME"
+    username: "DATABASE_USER"
+    password: "DATABASE_PASSWORD"
+```
+
+</div>
+
+**host**, **name**, **username** và **password** Điền các trường bằng kết nối của riêng bạn. Chọn MySQL hay MariaDB ổ đĩa tùy thích tùy theo cơ sở dữ liệu bạn dùng.
+
+<a id="ceza-sistemi"></a>
+
+## Chuẩn bị chế độ hình phạt
+
+<div className="zn-developer-code">
+
+```yaml title="bổ sung/ZonelyCore/config.yml — hình phạt"
+punishments:
+  enabled: true
+  allow:
+    ban: true
+    mute: true
+    warning: true
+  history:
+    page-size: 10
+  default-reason: "Chưa nêu lý do"
+```
+
+</div>
+
+Bảng **Cấu hình thêm ký tự  BAR Đã tải lên  máy tính hình hình ảnh** Từ **Hệ thống** Chọn nhà cung cấp, cấm đoán, kiện tụng và nhật ký cảnh báo [Bút chì](/vi/guides/blocked-users) Theo hướng đó.
+
+## [Chuyến bay]
+
+Bảng quản lý **Lưu các máy phục vụ** Mở phần. Thêm máy phục vụ mới hoặc sửa đổi mục ghi tương ứng. **ZonelyCore** Chọn liên kết. Giá trị hiệu quả của máy phục vụ này nằm trong thiết lập cửa sổ của bổ sung. **Chạy web** phù hợp với. Những tùy chọn khác của môđun cửa hàng [hướng dẫn cửa hàng](https://github.com/zonely-gen-tr/ZonelyCore/blob/main/docs/MAGAZA.md) Hoàn toàn theo như.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-core-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1jb3JlLXZpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tY29yZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLEkOG7i2EgY2jhu4kgSVAgbcOheSBwaOG7pWMgduG7pSwgY+G7lW5nIGLhu5UgdHLhu6MsIFRva2VuIiwibG9jYWxlIjoidmkiLCJsYXlvdXQiOnsid2lkdGgiOjc3MywiaGVpZ2h0Ijo1MTIsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjcyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNjA3NDIxODc1LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNjg5NDUzMTI1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNjA3NDIxODc1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNzEyODkwNjI1LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNzk0OTIxODc1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNzEyODkwNjI1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuODE4MzU5Mzc1LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuOTQ0NjcxNjMwODU5Mzc1LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuODE4MzU5Mzc1LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1jb3JlLnBuZyIsInZpIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tY29yZS12aS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-core-vi.png" alt="Server IP Address, Add-on Port, Token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Địa chỉ IP máy phục vụ">Hãy nhập độ ngược trong cấu hình máy phục vụ.</Card>
+  <Card title="Cổng 2. Cổng bổ sung">Hãy nhập độ ngược trong cấu hình máy phục vụ.</Card>
+  <Card title="3 độ">Hãy nhập độ ngược trong cấu hình máy phục vụ.</Card>
+</CardGroup>
+
+Hãy chọn việc đăng ký này làm mục tiêu gửi hàng hóa. Sau khi khởi chạy lại máy phục vụ, hãy xem lại SQL liên kết và bắt đầu ghi chép của mô- đun bạn sẽ dùng.
+
+[Các nhà cung cấp tội phạm](/vi/guides/addons/penalty-configuration)* [Máy phục vụ](/vi/guides/servers)* [Kết nối và công cụ](/vi/integrations/overview)

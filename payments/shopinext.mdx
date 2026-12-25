@@ -1,0 +1,55 @@
+---
+title: "Shopinext"
+description: "İstemci bilgilerini ve mağaza bildirim adresini bağlayın."
+icon: "/images/doc-icons/odemeler--shopinext.png"
+---
+
+<img src="/images/doc-icons/odemeler--shopinext.png" alt="Shopinext logosu" width="56" height="56" style={{borderRadius: "12px"}} />
+
+İstemci bilgilerini ve mağaza bildirim adresini bağlayın.
+
+## Sağlayıcı bilgilerini alın
+
+Shopinext panelinde **Hesabım → Hesap Bilgilerim → API** bölümünü açın. Sitenizin alan adı ve gerekiyorsa sunucu IP kaydını tamamlayın. Onaylı bağlantının istemci bilgilerini alın.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopinext-4.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGluZXh0LTQucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGluZXh0LTQtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoixLBzdGVtY2kgYmlsZ2lsZXJpIiwibG9jYWxlIjoidHIiLCJsYXlvdXQiOnsid2lkdGgiOjU5NiwiaGVpZ2h0IjoxNjQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjU0OCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNTM2OTEyNzUxNjc3ODUyMzQsInkiOjAuMTgyOTI2ODI5MjY4MjkyNjgsIngyIjowLjk0NjMwODcyNDgzMjIxNDcsInkyIjowLjc4NjU4NTM2NTg1MzY1ODYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYzMDg3MjQ4MzIyMTQ3NiwieSI6MC4xODI5MjY4MjkyNjgyOTI2OCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopinext-4.png" alt="İstemci bilgileri" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. İstemci bilgileri">İstemci Kimliği ve Gizli Anahtarı, kopyalama simgeleriyle alın.</Card>
+</CardGroup>
+
+## Zonely kaydını hazırlayın
+
+Yönetim panelinde **Mağaza → Ödeme Yöntemleri** bölümünü açın. **Ödeme Yöntemi Ekle** ile yeni kayıt hazırlayın; **Başlık** alanına kullanıcıya gösterilecek adı yazın. Altyapı listesinden **Shopinext** seçin.
+
+| Zonely alanı | Girilecek bilgi |
+| --- | --- |
+| **İstemci Kimliği** | client_id. |
+| **İstemci Gizli Anahtarı** | Aynı bağlantıya ait client_secret. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-shopinext.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpbmV4dC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktc2hvcGluZXh0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IsSwc3RlbWNpIEtpbWxpxJ9pLCDEsHN0ZW1jaSBHaXpsaSBBbmFodGFyxLEiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjE3NiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjE2NDc3MjcyNzI3MjcyNzI3LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC40MDM0MDkwOTA5MDkwOTA5LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMTY0NzcyNzI3MjcyNzI3MjcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjQ3MTU5MDkwOTA5MDkwOTEsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjgzOTA0NDc0NDMxODE4MTgsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC40NzE1OTA5MDkwOTA5MDkxLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-shopinext.png" alt="İstemci Kimliği, İstemci Gizli Anahtarı" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. İstemci Kimliği">Aynı sağlayıcı hesabındaki İstemci Kimliği bilgisini girin.</Card>
+  <Card title="2. İstemci Gizli Anahtarı">Aynı sağlayıcı hesabındaki İstemci Gizli Anahtarı bilgisini girin.</Card>
+</CardGroup>
+
+## Bildirim adresini bağlayın
+
+Kaydı sakladıktan sonra **Düzenle** ile yeniden açın. **Callback URL** satırındaki kopyalama düğmesiyle bu kayda ait tam adresi alın. Sağlayıcıdaki bildirim alanına, sorgu parametreleri dahil, bu adresi aktarın.
+
+Shopinext’teki bildirim alanına bu kayıt için üretilen Callback URL değerini yazın. Kimlik doğrulama hatasında istemci bilgilerinin ve tanımlı site/IP bilgisinin aynı bağlantıya ait olduğunu kontrol edin.
+
+## İşlemi takip edin
+
+Ödemeyi **Mağaza → Ödemeler** bölümünden açın. Sağlayıcının işlem numarasını, tutarı ve ödeme durumunu ilgili kayıtla karşılaştırın. Bakiye yüklenmesi ile ürün teslimi ayrı kayıtlardan izlenir.
+
+[Shopinext kaynağı](https://api.shopinext.com/) · [Ödeme kayıtları ve geçmiş](/guides/payment-gateways) · [Ödeme yöntemleri](/payments/overview)

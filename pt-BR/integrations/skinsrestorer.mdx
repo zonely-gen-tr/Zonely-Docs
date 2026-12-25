@@ -1,0 +1,56 @@
+---
+title: "SkinsRestaurador"
+description: "Prepare uma loja de MySQL e peles personalizadas para ver o jogador."
+icon: "/images/doc-icons/baglantilar--skinsrestorer.svg"
+---
+
+SkinsRestainer gerencia visualizações do jogador, conecta as mesmas informações MySQL e prefixo de mesa para usar loja comum em vários servidores.
+
+<Note>
+**Compliance do banco de dados Zonely:** O mapa de banco de dados do SkinsRestorer é adaptado especificamente com ZonelyGraças a colunas extras adicionadas ao esquema, o sistema funciona muito mais otimizado e desempenho. UUID As partidas são criadas automaticamente através da conta de usuário registrada no site.
+</Note>
+
+## Instale o pacote da plataforma
+
+[SkinsRestaurador de posts](https://github.com/SkinsRestorer/SkinsRestorer/releases) Obtenha o pacote que se encaixa em sua própria plataforma. JAR em instalação de papel/espigote **plugs/** colocado na pasta. Rede de proxy [Passos de instalação de resmî](https://skinsrestorer.net/docs/installation) Aplicar ambos proxy para o layout da infra-estrutura.
+
+## Selecione o banco de dados comum
+
+Zonely Painel **Configurações → Banco de Dados** Pegue o endereço, porta, nome e acesso do seu próprio banco de dados. **Construtor de Integração → SkinsRestaurador** Abra a parte. **15.12.6** Tipo de armazenamento em configuração **banco de dados. tipo** Selecionado pelo campo.
+
+<div className="zn-developer-code">
+
+```yaml title="SkinsRestaurador 15.12.6 · seção relevante"
+database:
+  type: MYSQL
+  host: 'db.example.com'
+  port: 3306
+  database: 'zonely'
+  username: 'zonely_game'
+  password: 'DATABASE_PASSWORD'
+  tablePrefix: 'zonely_'
+```
+
+</div>
+
+**TablePrefix: zona** Combine o valor com a conexão comum baseado em nomes de domínio no arquivo que ele cria se você estiver usando outra versão. Reinicie e reinicie; também carregue registros de pele existentes na transição para diferentes tipos de armazenamento.
+
+## Adicione um visual personalizado
+
+Você pode criar uma pele que é nomeada diretamente com seu próprio endereço visual que oferece PNG:
+
+<div className="zn-developer-code">
+
+```text title="Exemplo para um servidor autorizado ou console proxy"
+sr createcustom lobi "https://siteadresin.example/skins/lobi.png" classic
+```
+
+</div>
+
+Mude o endereço da amostra com seu próprio link PNG. Ator **/skin set lobi** com a visão registrada que você pode escolher.
+
+## Se a aparência não mudar
+
+Veja o pacote de plataforma e a conexão de armazenamento primeiro, compare o nome da pele, endereço PNG direto e prefixo comum da tabela, e observe que o registro MySQL pode ser diferente com o armazenamento de arquivos.
+
+[Configurações de armazenamento](https://skinsrestorer.net/docs/configuration/database) · [Peles especiais.](https://skinsrestorer.net/docs/features/custom-skins) · [Conexões e ferramentas](/pt-BR/integrations/overview)

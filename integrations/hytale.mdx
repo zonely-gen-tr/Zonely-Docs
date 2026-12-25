@@ -1,0 +1,62 @@
+---
+title: "ZonelyCoreHytale"
+description: "Hytale hesap deposunu ve SecureSocket komut bağlantısını hazırlayın."
+icon: "/images/doc-icons/baglantilar--hytale.svg"
+---
+
+ZonelyCoreHytale, Hytale sunucusunda site hesaplarını ve kredi işlemlerini kullanır. Mağaza komutları için ayrıca SecureSocket bağlantısı hazırlanır.
+
+## JAR dosyasını kurun
+
+[Resmî kurulum açıklamasından](https://github.com/zonely-gen-tr/ZonelyCoreHytale) dağıtımı alın. Sunucunun mod dizinine yerleştirin ve eklentinin oluşturduğu **config.yml** dosyasını açın. Proje Java 21 hedefler; sunucunuzun Java gereksinimini de karşılayın.
+
+## Veritabanını bağlayın
+
+Zonely panelinde **Ayarlar → Veritabanı** bölümünü açın. Kendi veritabanınızın adresini, portunu, adını ve erişim bilgilerini alın. Oluşan dosyadaki kök alanları düzenleyin:
+
+<div className="zn-developer-code">
+
+```yaml title="config.yml · veritabanı bölümü"
+host: 'db.siteadresin.example'
+port: '3306'
+name: 'zonely'
+username: 'zonely_game'
+password: 'KENDI_VERITABANI_SIFREN'
+```
+
+</div>
+
+**host**, **port**, **name**, **username** ve **password** aynı site veritabanına bağlanır. Dosyanın diğer seçeneklerini koruyun.
+
+## Komut teslimini açın
+
+<div className="zn-developer-code">
+
+```yaml title="config.yml · komut bağlantısı"
+socket_enabled: true
+socket_port: 5555
+socket_token: 'KENDI_UZUN_BENZERSIZ_TOKENIN'
+```
+
+</div>
+
+**socket_port** için sunucuya ayrılan TCP portunu, **socket_token** için panelle paylaşılacak anahtarı kullanın. Paneldeki ZonelyCore kaydını aynı port ve token ile hazırlayın.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-old-hytale-0.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1vbGQtaHl0YWxlLTAucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1vbGQtaHl0YWxlLTAtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiSHl0YWxlIOKGkiBzb2NrZXRfcG9ydCwgSHl0YWxlIOKGkiBzb2NrZXRfdG9rZW4iLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6NzYzLCJoZWlnaHQiOjE2NywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzE1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjI1OTUwMTk2NTkyMzk4NDMsInkiOjAuMTQ5NzAwNTk4ODAyMzk1MiwieDIiOjAuOTY3MjM0NjAwMjYyMTIzMiwieTIiOjAuMzk1MjA5NTgwODM4MzIzMzYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc3NzE5NTI4MTc4MjQzOCwieSI6MC4xNDk3MDA1OTg4MDIzOTUyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNTk1MDE5NjU5MjM5ODQzLCJ5IjowLjQ2NzA2NTg2ODI2MzQ3MzA3LCJ4MiI6MC43MzM1NzYzNDMzODEzODkyLCJ5MiI6MC43MTg1NjI4NzQyNTE0OTcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzQ2NjgyNTAzMjc2NTQsInkiOjAuNDY3MDY1ODY4MjYzNDczMDcsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-old-hytale-0.png" alt="Hytale → socket_port, Hytale → socket_token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Hytale → socket_port">Hytale config.yml dosyasındaki socket_port değerini girin.</Card>
+  <Card title="2. Hytale → socket_token">Token değerini dosyadaki socket_token ile eşleştir ve socket_enabled: true ayarla.</Card>
+</CardGroup>
+
+Ürünün teslim sunucusunu bu kayıtla eşleştirin. Hesap bağlantısı için SQL erişimi, komut teslimi için SecureSocket erişimi gerekir.
+
+## Sunucu durumunu sorgulama
+
+Oyuncu sayısı ve durum bilgisi için [Hytale WebServer ve Query](/integrations/hytale-webserver-query) kullanılır. Query adresi ile komut teslim portunu ayrı yapılandırın.
+
+[ZonelyCoreHytale kaynağı](https://github.com/zonely-gen-tr/ZonelyCoreHytale) · [Sunucular](/guides/servers) · [Bağlantılar ve araçlar](/integrations/overview)

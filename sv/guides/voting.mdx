@@ -1,0 +1,164 @@
+---
+title: "Betyg"
+description: "Definiera röstningsplatsen, priset och regeln för omtvivel; förbereda användarrankningen."
+icon: "/images/doc-icons/rehberler--oylama.svg"
+---
+
+<Tip>
+**Det finns ingen anledning att installera en Votifier eller liknande väljarplugin.** När priset verifieras, din Zonely webbplats distribuerar kredit, produkt eller bud justering du definierar. Befälhavare priser skickas från serveranslutningen du förberedde på din webbplats i enlighet med spelet du använder.
+
+Separat till varje röstwebbplats **Votifieradress, port eller nyckel** du inte behöver ge. Förbered spelserveranslutningen och utmärkelserna i Zonely; lägg till röstverifieringsinformation till motsvarande omröstning rekord om det krävs av röstlänken av leverantören.
+</Tip>
+
+**Olika röster** öppna och öppna skärmen **Lägg till webbplats** Tryck på knappen. Identifiera webbplatsen, belöning och omröstning regel som användarna röstar.
+
+## Stödda röstleverantörer
+
+Röstleverantörerna är webbplatser som kan lista din server eller gemenskap och öka synligheten med användarnas röster. Du kan förbereda belöningen för väljarna som verifierats genom att lägga till röster på dessa webbplatser i Zonely.
+
+| Leverantör | Vad används för? |
+| --- | --- |
+| [TopG](https://topg.org/) | Server och webbplats notering; du kan få rösterna länk panelen på din server. |
+| [Minecraft-MP](https://minecraft-mp.com/) | Minecraft server ranking erbjuder API som kontrollerar röst status och belöningsintag. |
+| [Minecraft-Server.net](https://minecraft-server.net/) | Lista din Minecraft-server och omdirigera spelare till röstsidan. |
+| [Trackyserver](https://www.trackyserver.com/) | Spelserver och Discord listor; röstverifiering med den typ av identifiering som leverantören stöder. |
+| [MinecraftMobile-Servers](https://minecraftpocket-servers.com/) | Lista och rösta på Minecraft Pocket / Bedrock servrar. |
+| Andra spellistor | Granska leverantörerna nedan för ARK, Rust, Garry's Mod, Team Fortress 2, Unturned, Counter-Strike och Hytale. |
+
+<Accordion title="Alla stödda leverantörer (42)">
+
+- [topg.org](https://topg.org/)
+- [minecraft-mp.com](https://minecraft-mp.com/)
+- [minecraft-server.net](https://minecraft-server.net/)
+- [topminecraft.io](https://topminecraft.io/)
+- [topminecraft.click](https://topminecraft.click/)
+- [trackyserver.com](https://trackyserver.com/)
+- [serveurliste.com](https://serveurliste.com/)
+- [serveur-minecraft-vote.fr](https://serveur-minecraft-vote.fr/)
+- [liste-serv-minecraft.fr](https://liste-serv-minecraft.fr/)
+- [serveurs-minecraft.org](https://serveurs-minecraft.org/)
+- [serveurs-mc.net](https://serveurs-mc.net/)
+- [serveur-minecraft.fr](https://serveur-minecraft.fr/)
+- [serveur-minecraft.com](https://serveur-minecraft.com/)
+- [serveursminecraft.org](https://serveursminecraft.org/)
+- [liste-serveurs.fr](https://liste-serveurs.fr/)
+- [minecraft-italia.net](https://minecraft-italia.net/)
+- [gamemonitoring.ru](https://gamemonitoring.ru/)
+- [minecraft-server.eu](https://minecraft-server.eu/)
+- [minecraftpocket-servers.com](https://minecraftpocket-servers.com/)
+- [discordtop.net](https://discordtop.net/)
+- [hytale-servs.fr](https://hytale-servs.fr/)
+- [hytale-servers.best](https://hytale-servers.best/)
+- [gmod-servers.com](https://gmod-servers.com/)
+- [ark-servers.net](https://ark-servers.net/)
+- [rust-servers.net](https://rust-servers.net/)
+- [tf2-servers.com](https://tf2-servers.com/)
+- [unturned-servers.net](https://unturned-servers.net/)
+- [counter-strike-servers.net](https://counter-strike-servers.net/)
+- [serveur-prive.net](https://serveur-prive.net/)
+- [serveur-prive-impulsion.net](https://serveur-prive-impulsion.net/)
+- [top-serveurs.net](https://top-serveurs.net/)
+- [serveur-hytale.gg](https://serveur-hytale.gg/)
+- [top-games.net](https://top-games.net/)
+- [liste-serveurs-minecraft.org](https://liste-serveurs-minecraft.org/)
+- [playbase.pro](https://playbase.pro/)
+- [mctop.su](https://mctop.su/)
+- [topcraft.club](https://topcraft.club/)
+- [hotmc.ru](https://hotmc.ru/)
+- [mineserv.top](https://mineserv.top/)
+- [minecraftrating.ru](https://minecraftrating.ru/)
+- [gtop100.com](https://gtop100.com/)
+- [xtremetop100.com](https://xtremetop100.com/)
+- [arena-top100.com](https://arena-top100.com/)
+
+</Accordion>
+
+Spara din server eller community innan du väljer. Nästa **Du har speciell röstningslänk** och om nödvändigt, få API-nyckel eller verifieringsinformation från leverantörens panel. Den betygsatta verifieringsmetoden och återtidsperioden varierar beroende på leverantören.
+
+[BallG röstkontroll guide](https://topg.org/voting_check) · [Minecraft-MP API guide](https://minecraft-mp.com/help/api/) · [Trackyserver röstar API](https://www.trackyserver.com/listing/api)
+
+## Lägg till plats och röstlänk
+
+**Webbplatsnamn** och **Beskrivning** fyller i fälten. **Röst URL** typ röstningslänken som leverantören har gett för din server. **Status** Du kan förbereda aktiv eller passiv från domänregistreringen.
+
+<a className="zn-doc-figure" href="/images/panel/event-rewards-rewrite-20261027/oylama-01-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2V2ZW50LXJld2FyZHMtcmV3cml0ZS0yMDI2MTAyNy9veWxhbWEtMDEtc3YucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2V2ZW50LXJld2FyZHMtcmV3cml0ZS0yMDI2MTAyNy9veWxhbWEtMDEtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiUsO2c3RlciBVUkwsIEJlbMO2bmluZ3N0eXAsIFJlLXLDtnN0ZXIiLCJsb2NhbGUiOiJzdiIsImxheW91dCI6eyJ3aWR0aCI6OTQ3LCJoZWlnaHQiOjYyOSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6ODk5LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0NDM1MDU4MDc4MTQxNDkzLCJ5IjowLjQ1NTQ4NDg5NjY2MTM2NzI3LCJ4MiI6MC45NTU2NDk0MTkyMTg1ODUsInkyIjowLjUyMjI1NzU1MTY2OTMxNjQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY2MjA5MDgxMzA5Mzk4MSwieSI6MC40NTU0ODQ4OTY2NjEzNjcyNywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDY5NjkzNzY5Nzk5MzY2NDgsInkiOjAuNjA4OTAzMDIwNjY3NzI2NSwieDIiOjAuMjY1ODM5NDkzMTM2MjE5NjMsInkyIjowLjY3NTY3NTY3NTY3NTY3NTcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMjc2Mzk5MTU1MjI3MDMyNzMsInkiOjAuNjA4OTAzMDIwNjY3NzI2NSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ0MzUwNTgwNzgxNDE0OTMsInkiOjAuNzYyMzIxMTQ0Njc0MDg1OCwieDIiOjAuMjUzMTY3ODk4NjI3MjQzOSwieTIiOjAuODI5MDkzNzk5NjgyMDM1LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI2MzcyNzU2MDcxODA1NzAzLCJ5IjowLjc2MjMyMTE0NDY3NDA4NTgsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvZXZlbnQtcmV3YXJkcy1yZXdyaXRlLTIwMjYxMDI3L295bGFtYS0wMS5wbmciLCJzdiI6Ii9pbWFnZXMvcGFuZWwvZXZlbnQtcmV3YXJkcy1yZXdyaXRlLTIwMjYxMDI3L295bGFtYS0wMS1zdi5wbmcifX0= */}
+<img src="/images/panel/event-rewards-rewrite-20261027/oylama-01-sv.png" alt="Votes URL, Reward type, Re- votes" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="röster URL">Use länkformatet för den verkliga leverantören.</Card>
+  <Card title="2. belöningstyp">Credit, Produkt eller Command.</Card>
+  <Card title="Re-röster">Select tid eller daglig återställning.</Card>
+</CardGroup>
+
+Slutföra server-ID eller användarparametrar som krävs av din egen anslutning. Använd röstadressen på din server istället för den allmänna hemsidan för leverantören.
+
+## Välj Rate
+
+**Pristyp** Välj kredit, produkt eller kommando från listan. Slutföra de områden som öppnats enligt typen.
+
+| Type | Content to be entered |
+| --- | --- |
+| kredit | Belopp av kredit som ska ges. |
+| Produkt Produkt Produkt Produkt | The product to be given and the lower product or variant if necessary. |
+| Kommando | Målserver, kommandon och beskrivningar som kommer att fungera. |
+
+Kommandotyp **Lägg till Server** Välj leveransdestination med. Fyll kommando- och beskrivningslinjerna; lägg till andra kommandon eller servrar om det behövs.
+
+<a className="zn-doc-figure" href="/images/panel/event-rewards-rewrite-20261027/oylama-02-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2V2ZW50LXJld2FyZHMtcmV3cml0ZS0yMDI2MTAyNy9veWxhbWEtMDItc3YucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2V2ZW50LXJld2FyZHMtcmV3cml0ZS0yMDI2MTAyNy9veWxhbWEtMDItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU2VydmVyIG9jaCBrb21tYW5kb24iLCJsb2NhbGUiOiJzdiIsImxheW91dCI6eyJ3aWR0aCI6ODE1LCJoZWlnaHQiOjM0NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzY3LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzMDY3NDg0NjYyNTc2Njg3LCJ5IjowLjA3MjY3NDQxODYwNDY1MTE3LCJ4MiI6MC45NjkzMjUxNTMzNzQyMzMxLCJ5MiI6MC45MjczMjU1ODEzOTUzNDg4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3OTE0MTEwNDI5NDQ3ODUsInkiOjAuMDcyNjc0NDE4NjA0NjUxMTcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvZXZlbnQtcmV3YXJkcy1yZXdyaXRlLTIwMjYxMDI3L295bGFtYS0wMi5wbmciLCJzdiI6Ii9pbWFnZXMvcGFuZWwvZXZlbnQtcmV3YXJkcy1yZXdyaXRlLTIwMjYxMDI3L295bGFtYS0wMi1zdi5wbmcifX0= */}
+<img src="/images/panel/event-rewards-rewrite-20261027/oylama-02-sv.png" alt="Server and commands" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Server och kommandon">Set målservern, kommandon och beskrivningar.</Card>
+</CardGroup>
+
+Skriv skriptformatet och användarvariabeln för att stödja din anslutning. Det är nödvändigt att vara lämplig för röstningsverifiering och serveranslutning för leverans.
+
+## Välj regeln om omröstningar
+
+**Rösta igen** Det finns två metoder inom området:
+
+<Tabs>
+  <Tab title="Efter en viss tidsperiod">
+    **Varaktighet (min)** går in i väntetiden på några minuter. Till exempel i 12 timmar.
+  </Tab>
+  <Tab title="Återställ varje dag">
+    **Återställ tid** Ställ in området. Daglig efterlevnad utvärderas denna gång.
+  </Tab>
+</Tabs>
+
+Matcha din regel med gränsen för att dubbla din leverantör. När områdena är redo **Spara** Tryck på knappen.
+
+## Förbered rankingvy
+
+I listan över röster öppnar **Inställningar** knappen. Välj hur många som kommer att visa från de flesta väljare och om belöningsinformationen kommer att visas.
+
+<a className="zn-doc-figure" href="/images/panel/event-rewards-rewrite-20261027/oylama-03-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2V2ZW50LXJld2FyZHMtcmV3cml0ZS0yMDI2MTAyNy9veWxhbWEtMDMtc3YucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2V2ZW50LXJld2FyZHMtcmV3cml0ZS0yMDI2MTAyNy9veWxhbWEtMDMtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiUmFua2luZyBjb3VudCwgQXdhcmQgaW5mb3JtYXRpb24iLCJsb2NhbGUiOiJzdiIsImxheW91dCI6eyJ3aWR0aCI6NzQ3LCJoZWlnaHQiOjM2MCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6Njk5LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA1NjIyNDg5OTU5ODM5MzY1LCJ5IjowLjM5MzA1NTU1NTU1NTU1NTU1LCJ4MiI6MC45NDM3NzUxMDA0MDE2MDY0LCJ5MiI6MC41MDk3MjIyMjIyMjIyMjIyLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1NzE2MTk4MTI1ODM2NjgsInkiOjAuMzkzMDU1NTU1NTU1NTU1NTUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA1NjIyNDg5OTU5ODM5MzY1LCJ5IjowLjYwODMzMzMzMzMzMzMzMzMsIngyIjowLjEyMzE1OTMwMzg4MjE5NTUyLCJ5MiI6MC42ODYxMTExMTExMTExMTExLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjEzNjU0NjE4NDczODk1NTksInkiOjAuNjA4MzMzMzMzMzMzMzMzMywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9ldmVudC1yZXdhcmRzLXJld3JpdGUtMjAyNjEwMjcvb3lsYW1hLTAzLnBuZyIsInN2IjoiL2ltYWdlcy9wYW5lbC9ldmVudC1yZXdhcmRzLXJld3JpdGUtMjAyNjEwMjcvb3lsYW1hLTAzLXN2LnBuZyJ9fQ== */}
+<img src="/images/panel/event-rewards-rewrite-20261027/oylama-03-sv.png" alt="Ranking count, Award information" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Rank count">Hur många kommer att visas från de mest väljare.</Card>
+  <Card title="2. Award information">Show belöningar på användarskärmen.</Card>
+</CardGroup>
+
+**Show Awards** Alternativet reglerar den information som ges till användaren. Dina preferenser **Spara** Applicera med.
+
+## Hur röstar användaren?
+
+<Steps>
+  <Step title="Välj webbplatsen">Login till ditt konto och öppna röstsidan på din webbplats. Granska priset och vänteinformation.</Step>
+  <Step title="Slutföra röstningen">Go till leverantören med röstknappen och slutföra processen som leverantören vill ha.</Step>
+  <Step title="Kolla in probe">Kontrollera verifieringsstatus, belöna och upprepa användningsinformation.</Step>
+</Steps>
+
+Ingen röstverifiering räknas för att öppna den externa anslutningen ensam. Om resultatet inte visas, kontrollera leverantörsstödet, röstlänken, användarmatchen och omgången.
+
+<Card title="Spelservrar" href="/sv/guides/servers">Prepare serveranslutningen för att skicka kommandot pris.</Card>

@@ -1,0 +1,51 @@
+---
+title: "Quyền không phục vụ"
+description: "Hãy lấy các nhóm may mắn trong một chuỗi dài và vĩnh viễn với người dùng hoặc sản phẩm."
+icon: "/images/doc-icons/baglantilar--luckperms.svg"
+---
+
+Bạn có thể trực tiếp cung cấp một chức năng nơi Mạng mà không cần đợi lệnh bàn điều khiển thông qua vai trò của nhà cầm quyền trò chơi bằng cách kết nối đến nhóm « May mắnPems ». Tính năng này không có chức năng nếu bạn không muốn dùng lệnh bàn phím. [Comment](/vi/integrations/luckperms) làm việc qua kết nối.
+
+<Note>
+**Cấu trúc tham gia:** ZonelyHệ thống chính và bộ da của họ có cấu trúc chung, vì thế có một hệ thống tối ưu hóa mà không cần thêm chi phí bàn hoặc máy chủ tiếp âm. Người chơi được phản ánh trong vai trò và quyền hạn được định nghĩa từ nơi Mạng khi nhập trực tiếp vào máy phục vụ.
+</Note>
+
+## Chuẩn bị kho lưu trữ thông thường
+
+[Comment](/vi/integrations/luckperms) đã hoàn tất. co sở dữ liệu và cơ sở dữ liệu máy chủ trò chơi **Bộ phân vùng** Dùng tiền tố bảng.
+
+## Tạo ra # VIP vai
+
+**Người dùng  Nghề cuộn  Nghề  Nghề** Mở đường. **Trò chơi Authorization → Authorization Quyền hạn** trường **nhóm.vip** Thêm cùng tên trên mặt May mắn **VIP** Vai trò của quyền hạn trong nhóm phải là **Cho phép** Chọn trong thẻ.
+
+## Chọn thời gian
+
+**Thời gian** Để có quyền hạn sử dụng vĩnh viễn trên thẻ **Vô hạn**để cho phép kết thúc **Giới hạn** Chọn. Hãy nhập thời gian vào vai trò hạn chế; ví dụ **30d** 30 ngày, **10mm** tiết kiệm với Rolu.
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r11-sure-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLXZpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUaOG7nWkgZ2lhbiIsImxvY2FsZSI6InZpIiwibGF5b3V0Ijp7IndpZHRoIjo5MzksImhlaWdodCI6Mjk4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo4OTEsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDYzODk3NzYzNTc4Mjc0NzYsInkiOjAuMjg0ODE1NDM2MjQxNjEwNzYsIngyIjowLjkzNjEwMjIzNjQyMTcyNTIsInkyIjowLjQyNTc1NTAzMzU1NzA0Njk3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0NzgxNjgyNjQxMTA3NTYsInkiOjAuMjg0ODE1NDM2MjQxNjEwNzYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA2Mzg5Nzc2MzU3ODI3NDc2LCJ5IjowLjY1MjI2NTEwMDY3MTE0MSwieDIiOjAuOTM2MTAyMjM2NDIxNzI1MiwieTIiOjAuNzk5OTE2MTA3MzgyNTUwNCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDc4MTY4MjY0MTEwNzU2LCJ5IjowLjY1MjI2NTEwMDY3MTE0MSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS5wbmciLCJ2aSI6Ii9pbWFnZXMvcGFuZWwvcm9sZXMtZ3VpZGUtMjAyNjEwMjUvcjExLXN1cmUtdmkucG5nIn19 */}
+<img src="/images/panel/roles-guide-20261025/r11-sure-vi.png" alt="Time Type, Role Time" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Kiểu giờ">Chọn những vai trò có hạn hoặc không giới hạn.</Card>
+  <Card title="2. Nhiệm vụ.">Hãy nhập thời gian để có quyền hạn hạn hạn chế.</Card>
+</CardGroup>
+
+## Kết nối với người dùng hay sản phẩm
+
+<Tabs>
+<Tab title="Người dùng">
+**Vai trò cuộn tròn V** Chọn người dùng và đóng vai trò bạn chuẩn bị trên màn hình. **Đưa** Hoàn thành nhiệm vụ bằng cái nút.
+</Tab>
+<Tab title="Sắp xếp theo sản phẩm">
+Sửa sản phẩm thích hợp. **Chung  Ghóp sẽ được chỉ định** Chọn vai trò trong trường và lưu sản phẩm. Kéo dài, đóng **Thời gian** Nó được xác định trên thẻ.
+</Tab>
+</Tabs>
+
+## See the remaining time
+
+Tìm hồ sơ người dùng trên trang lăn bạn có thể thấy ngày và thời gian còn lại kết thúc bằng cách đi vào biểu tượng đồng hồ cạnh vai trò có niên đại không có thời gian để phản hồi lại vai trò vĩnh viễn
+
+[Hướng dẫn May mắnName](/vi/integrations/luckperms) · [Sản phẩm](/vi/guides/products) · [Thiết lập vai trò](/vi/guides/permissions) · [Kết nối và công cụ](/vi/integrations/overview)

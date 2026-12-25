@@ -1,0 +1,42 @@
+---
+title: "Güvenlik duvarı ve trafik"
+description: "Yerleşik web korumasını ayarlayın. İhtiyacınız varsa harici web ve oyun ağ geçidini bağlayın."
+icon: "/images/doc-icons/rehberler--guvenlik-duvari.svg"
+---
+
+Yerleşik koruma, PHP uygulamasına ulaşan istekleri inceler. Trafik sekmesinde zaman aralığını seçin ve değişimi izleyin. Ülke bilgisi mevcutsa dağılımı da inceleyebilirsiniz.
+
+<a className="zn-doc-figure" href="/images/guide-202612/tr/security.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi90ci9zZWN1cml0eS5wbmciLCAib3JpZ2luYWxTcmMiOiAiL2ltYWdlcy9ndWlkZS0yMDI2MTIvdHIvc2VjdXJpdHktc291cmNlLnBuZyIsICJhbHQiOiAiSVAga29ydW1hc8SxIHZlIGhhcmljaSBnw7x2ZW5saWsgZHV2YXLEsSBzZWttZWxlcmkiLCAiaHRtbEltYWdlIjogdHJ1ZSwgImxvY2FsZSI6ICJ0ciIsICJsYXlvdXQiOiB7IndpZHRoIjogMTIzMCwgImhlaWdodCI6IDE1NywgImltYWdlWCI6IDAsICJpbWFnZVkiOiAwLCAiaW1hZ2VXaWR0aCI6IDEyMzAsICJiYWNrZ3JvdW5kIjogIiMwYjExMWIiLCAidHJhbnNwYXJlbnQiOiBmYWxzZX0sICJzaGFwZXMiOiBbeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuMTA1NjQ2NjMwMjM2Nzk0MTcsICJ5IjogMC40ODU3MTQyODU3MTQyODU3LCAieDIiOiAwLjIxMDM4MjUxMzY2MTIwMjIsICJ5MiI6IDAuODIxNDI4NTcxNDI4NTcxNCwgImNvbG9yIjogIiM2MGE1ZmEiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjAxNTQ4MjY5NTgxMDU2NDY2MywgInkiOiAwLjY1NzE0Mjg1NzE0Mjg1NzEsICJjb2xvciI6ICIjNjBhNWZhIiwgInRleHQiOiAiMSIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX0sIHsidHlwZSI6ICJyZWN0IiwgIngiOiAwLjQzMjYwNDczNTg4MzQyNDQsICJ5IjogMC40ODU3MTQyODU3MTQyODU3LCAieDIiOiAwLjUzMzY5NzYzMjA1ODI4NzgsICJ5MiI6IDAuODIxNDI4NTcxNDI4NTcxNCwgImNvbG9yIjogIiNiMTk2ZmYiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjU1MTAwMTgyMTQ5MzYyNDgsICJ5IjogMC42NTcxNDI4NTcxNDI4NTcxLCAiY29sb3IiOiAiI2IxOTZmZiIsICJ0ZXh0IjogIjIiLCAid2lkdGgiOiAyLCAidW5pdCI6IDF9XX0= */}
+<img src="/images/guide-202612/tr/security.png" alt="IP koruması ve harici güvenlik duvarı sekmeleri" />
+{/* ze:END */}
+</a>
+
+1. IP korumasında hatalı giriş, hatalı doğrulama kodu ve kural ihlali sınırlarını inceleyin. Takip süresi ile engel süresini ayrı ayrı belirleyin.
+2. Harici koruma sekmesi, trafiği kendi ara sunucunuzdan geçirmek istediğinizde kullanılır. Sadece yerleşik kuralları kullanıyorsanız ek paket gerekmez.
+
+## Harici web ve oyun koruması
+
+**WAF** · [Windows](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Windows.zip) · [Linux](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Linux.zip) · [SHA256](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest)
+
+[Hizmetlerin kurulum adımlarını inceleyin](/guides/service-installation)
+
+Kurulumdan önce asıl web sunucunuzun HTTPS üzerinden çalıştığını doğrulayın. Yapılandırmada asıl sunucunun genel IPv4 adresini belirtin. Oyun ağ geçidini kullanacaksanız oyun sunucusunun adresini ve portunu da tanımlayın.
+
+`setup.json → site` · `origin` · `game_origin` · `game_port`
+
+<a className="zn-doc-figure" href="/images/guide-202612/tr/edge.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi90ci9lZGdlLnBuZyIsICJvcmlnaW5hbFNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi90ci9lZGdlLXNvdXJjZS5wbmciLCAiYWx0IjogIkhhcmljaSBrb3J1bWEgYmHEn2xhbnTEsXPEsSIsICJodG1sSW1hZ2UiOiB0cnVlLCAibG9jYWxlIjogInRyIiwgImxheW91dCI6IHsid2lkdGgiOiA2OTIsICJoZWlnaHQiOiA0NzMsICJpbWFnZVgiOiAwLCAiaW1hZ2VZIjogMCwgImltYWdlV2lkdGgiOiA2OTIsICJiYWNrZ3JvdW5kIjogIiMwYjExMWIiLCAidHJhbnNwYXJlbnQiOiBmYWxzZX0sICJzaGFwZXMiOiBbeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuMDc0NDMzNjU2OTU3OTI4OCwgInkiOiAwLjQ3NjMwMzMxNzUzNTU0NSwgIngyIjogMC45MjU1NjYzNDMwNDIwNzEyLCAieTIiOiAwLjU5MDA0NzM5MzM2NDkyOSwgImNvbG9yIjogIiM2MGE1ZmEiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjA0MzY4OTMyMDM4ODM0OTUxNiwgInkiOiAwLjUzMzE3NTM1NTQ1MDIzNywgImNvbG9yIjogIiM2MGE1ZmEiLCAidGV4dCI6ICIxIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfSwgeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuMDc0NDMzNjU2OTU3OTI4OCwgInkiOiAwLjY2NTg3Njc3NzI1MTE4NDksICJ4MiI6IDAuOTI1NTY2MzQzMDQyMDcxMiwgInkyIjogMC43Nzk2MjA4NTMwODA1Njg3LCAiY29sb3IiOiAiI2IxOTZmZiIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuMDQzNjg5MzIwMzg4MzQ5NTE2LCAieSI6IDAuNzIyNzQ4ODE1MTY1ODc2NywgImNvbG9yIjogIiNiMTk2ZmYiLCAidGV4dCI6ICIyIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfSwgeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuNTQwNDUzMDc0NDMzNjU3LCAieSI6IDAuODE3NTM1NTQ1MDIzNjk2NiwgIngyIjogMC44MDA5NzA4NzM3ODY0MDc3LCAieTIiOiAwLjkxOTQzMTI3OTYyMDg1MywgImNvbG9yIjogIiM1OGRiYzEiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjUwOTcwODczNzg2NDA3NzcsICJ5IjogMC44Njk2NjgyNDY0NDU0OTc3LCAiY29sb3IiOiAiIzU4ZGJjMSIsICJ0ZXh0IjogIjMiLCAid2lkdGgiOiAyLCAidW5pdCI6IDF9XX0= */}
+<img src="/images/guide-202612/tr/edge.png" alt="Harici koruma bağlantısı" />
+{/* ze:END */}
+</a>
+
+1. Yönetim adresini girin. Bu adres sitenin asıl sunucu adresinden farklıdır.
+2. Kurulumda üretilen yönetim anahtarını girin.
+3. Bağlantıyı kontrol edin. Başarılı sonucu kaydedin. DNS değişikliğinden sonra siteyi açıp trafik kaydını kontrol edin.
+
+   `panel.json → waf` · `waf_key`
+
+Oyun ağ geçidini etkinleştirdiyseniz önce tek bir oyuncuyla bağlantıyı sınayın. Oyuncu adreslerini aktarmak için paketteki yapılandırma rehberini takip edin. Yalnızca kendi ağ geçidinizi güvenilir olarak tanımlayın.
+
+`real-ip/SETUP.txt`

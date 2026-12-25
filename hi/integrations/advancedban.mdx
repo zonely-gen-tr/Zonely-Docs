@@ -1,0 +1,53 @@
+---
+title: "उन्नत बान"
+description: "AdvancedBan penal डेटाबेस का चयन करें और पैनल प्रदाता का चयन करें।"
+icon: "/images/doc-icons/baglantilar--advancedban.svg"
+---
+
+ऐड-ऑन और साइट को पैनल पर एडवांस्डबैन के साथ रिकॉर्ड किए गए गेम पेनल्टी का उपयोग करने के लिए उसी पेनल्टी डेटाबेस तक पहुंचना चाहिए।
+
+## प्लगइन स्थापित करें
+
+[उन्नतबन स्थापना स्रोत](https://github.com/DevLeoko/AdvancedBan) उस फ़ाइल को प्राप्त करें जो आपके सर्वर प्लेटफॉर्म को फिट बैठता है। प्लगइन स्थापित करें और पहला कॉन्फ़िगरेशन बनाएं। जब सर्वर बंद हो जाता है तो **Plugins/AdvancedBan/config.yml** फ़ाइल को खोलता है।
+
+## MySQL सेटिंग्स को कॉन्फ़िगर करें
+
+Zonely पैनल **सेटिंग्स → डेटाबेस** भाग को खुला। अपने स्वयं के डेटाबेस के पते, बंदरगाह, नाम और एक्सेस जानकारी प्राप्त करें। मौजूदा कॉन्फ़िगरेशन के प्रासंगिक हिस्से को संपादित करें:
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/AdvancedBan/config.yml"
+UseMySQL: true
+MySQL:
+  IP: DATABASE_HOST
+  DB-Name: DATABASE_NAME
+  Username: DATABASE_USER
+  Password: 'DATABASE_PASSWORD'
+  Port: 3306
+```
+
+</div>
+
+**True:** ओपन SQL स्टोरेज के साथ। **MySQL** मैच आईपी, पोर्ट, डेटाबेस का नाम और नीचे की जानकारी तक पहुंचता है। फ़ाइल को सहेजें और गेम सर्वर को पुनः आरंभ करें।
+
+## प्रदाता को पैनल में चुनें
+
+**Add-ons → अपलोड → Penal विन्यास → विकल्प → Edit** ने इस तरह से खुला। **उन्नत बान** विकल्प को सक्रिय करता है। यह स्क्रीन प्रदाता को आपराधिक रिकॉर्ड में इस्तेमाल करने का फैसला करती है।
+
+<a className="zn-doc-figure" href="/images/panel/community-guides-20261025/p01-ceza-saglayicisi-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2ktaGkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2ktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi4KS44KS/4KS44KWN4KSf4KSuLCDgpI/gpKHgpLXgpL7gpILgpLjgpY3gpKHgpKzgpYjgpKgsIOCksuCkvuCkh+Ckn+CkrOCkvuCkqCIsImxvY2FsZSI6ImhpIiwibGF5b3V0Ijp7IndpZHRoIjo1NTYsImhlaWdodCI6NDc1LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1MDgsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMTE1MTA3OTEzNjY5MDY0NzUsInkiOjAuMzQ4NDIxMDUyNjMxNTc4OTYsIngyIjowLjg4NDg5MjA4NjMzMDkzNTMsInkyIjowLjQ3MDUyNjMxNTc4OTQ3MzcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTA0Njc2MjU4OTkyODA1OCwieSI6MC4zNDg0MjEwNTI2MzE1Nzg5NiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMTE1MTA3OTEzNjY5MDY0NzUsInkiOjAuNDcwNTI2MzE1Nzg5NDczNywieDIiOjAuODg0ODkyMDg2MzMwOTM1MywieTIiOjAuNTkyNjMxNTc4OTQ3MzY4NCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MDQ2NzYyNTg5OTI4MDU4LCJ5IjowLjQ3MDUyNjMxNTc4OTQ3MzcsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjExNTEwNzkxMzY2OTA2NDc1LCJ5IjowLjU5MjYzMTU3ODk0NzM2ODQsIngyIjowLjg4NDg5MjA4NjMzMDkzNTMsInkyIjowLjcxNDczNjg0MjEwNTI2MzEsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTA0Njc2MjU4OTkyODA1OCwieSI6MC41OTI2MzE1Nzg5NDczNjg0LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2kucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL2NvbW11bml0eS1ndWlkZXMtMjAyNjEwMjUvcDAxLWNlemEtc2FnbGF5aWNpc2ktaGkucG5nIn19 */}
+<img src="/images/panel/community-guides-20261025/p01-ceza-saglayicisi-hi.png" alt="System, AdvancedBan, LiteBans" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. सिस्टम">Use ZonelyCore दंड रिकॉर्ड।</Card>
+  <Card title="2. उन्नतबन">उन्नतबन दंड स्टोर का चयन करें।</Card>
+  <Card title="3. लाइटबान">LiteBan penal स्टोर का चयन करें।</Card>
+</CardGroup>
+
+## दंड रिकॉर्ड की समीक्षा
+
+**सदस्य सेटिंग्स → जुर्माना** अनुभाग से सजा के प्रकार का चयन करें। उपयोगकर्ता नाम और खुला पंजीकरण विस्तार से खोजें। यदि पंजीकरण नहीं दिखाई देता है, तो जांचें कि क्या प्लगइन सही डेटाबेस पर लिखता है और उसी प्रदाता को पैनल पर चुना गया है।
+
+[पेनल्टी विन्यास](/hi/guides/addons/penalty-configuration)· [दंड](/hi/guides/blocked-users)· [कनेक्शन और उपकरण](/hi/integrations/overview)

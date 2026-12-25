@@ -1,0 +1,206 @@
+---
+title: "Creem"
+description: "Kết nối tài khoản Creem; chuẩn bị sản phẩm, khoá ADI và thông báo thanh toán."
+icon: "/images/doc-icons/odemeler--creem.png"
+---
+
+<img src="/images/payments/merchant-providers-20261028/creem.png" alt="Creem logo" width="56" height="56" style={{background: "#fff", borderRadius: "12px", padding: "6px"}} />
+
+[Nhà cung cấp dịch vụ thanh toán](/vi/payments/overview)
+
+Creem thanh công cụ **USD** Lấy như a. số tiền tệ đã chọn trên trang web được dịch USD trong lúc thanh toán. **Lưu đơn vị tiền tệ** Kích hoạt USD trong khu vực và kiểm tra tốc độ chuyển đổi. [Thiết lập tiền tệ](/vi/guides/currencies)
+
+[Creem](https://www.creem.io/terms): Khả năng sử dụng dịch vụ và nhận tiền phụ thuộc vào quốc gia được hỗ trợ và việc nhà cung cấp phê duyệt tài khoản. Trước khi mở bán, hãy kiểm tra yêu cầu xác minh và điều khoản của tài khoản.
+
+## Khu vực đăng ký
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **API Key** | Live API key that you create from Creem panel. |
+| **Product ID** | One-time product you prepared `prod_` Starting ID. |
+| **Webhook Secret** | Sign key to the notification link you will create in Creem. |
+| **Environment** | For actual collection **live** Select. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-creem-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNyZWVtLXZpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jcmVlbS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBUEkgQ2jDrGEga2jDs2EsIElEIHPhuqNuIHBo4bqpbSwgYsOtIG3huq10IHdlYm9rLCBtw7RpIHRyxrDhu51uZyIsImxvY2FsZSI6InZpIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6MjYyLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMTEwNjg3MDIyOTAwNzYzMzYsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjI3MDk5MjM2NjQxMjIxMzc1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMTEwNjg3MDIyOTAwNzYzMzYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjMxNjc5Mzg5MzEyOTc3MDk2LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC40NzcwOTkyMzY2NDEyMjE0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMzE2NzkzODkzMTI5NzcwOTYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjUyMjkwMDc2MzM1ODc3ODcsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjY4MzIwNjEwNjg3MDIyOSwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjUyMjkwMDc2MzM1ODc3ODcsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjcyOTAwNzYzMzU4Nzc4NjMsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjg4OTMxMjk3NzA5OTIzNjYsImNvbG9yIjoiI2ZiYmYyNCIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC43MjkwMDc2MzM1ODc3ODYzLCJ0ZXh0IjoiNCIsImNvbG9yIjoiI2ZiYmYyNCIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNyZWVtLnBuZyIsInZpIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jcmVlbS12aS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-creem-vi.png" alt="API Key, Product ID, Webhook Secret, Environment" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Khóa ADI">Hãy vào cuộc sống. API Chìa khóa từ Creem bảng điều khiển.</Card>
+  <Card title="ID sản xuất 2.">Hãy nhập ID bắt đầu với phần mềm  sản phẩm một lần bạn chuẩn bị.</Card>
+  <Card title="3 Webok Secret">Hãy nhập khóa chữ ký của liên kết thông báo bạn đã tạo vào Creem.</Card>
+  <Card title="4. Môi trường.">Chọn Sống để thực sự sưu tập.</Card>
+</CardGroup>
+
+## 1. Tạo khóa API
+
+Hãy sống sót API phím trên Creem bảng điều khiển:
+
+1. Đăng nhập vào Creem Bảng quản lý và ở dưới thực đơn trái **Thiết lập** lên trang giấy.
+2. thanh cao **Bí quyết API** Nhấn vào trang đó.
+3. **+ Mới API Khóa:** Ấn vào nút đi.
+4. Hãy đặt tên quan trọng cho cửa sổ mở (v. d.... `Server Adresi`), ở quyền hạn **Quyền truy cập đầy đủ** Kích hoạt và kích hoạt tùy chọn **Tạo một phím** Ấn vào nút đi.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-01-new-api-key-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAxLW5ldy1hcGkta2V5LXZpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wMS1uZXctYXBpLWtleS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUw6puIHbDoCBraG/DoSBQZXJtaXNzaW9uKFRp4bq/bmcgdHJ1eSBj4bqtcCB0b8OgbiBj4bulYyksIHThuqFvIGtow7NhIChLZXkgYm9ybikiLCJsb2NhbGUiOiJ2aSIsImxheW91dCI6eyJ3aWR0aCI6NTYzLCJoZWlnaHQiOjQ3MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NTE1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjEyLCJ4MiI6MC45NiwieTIiOjAuNDksImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuMTIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoicmVjdCIsIngiOjAuNywieSI6MC44OCwieDIiOjAuOTYsInkyIjowLjk2LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjg4LCJ0ZXh0IjoiMiIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDEtbmV3LWFwaS1rZXkucG5nIiwidmkiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAxLW5ldy1hcGkta2V5LXZpLnBuZyJ9fQ== */}
+<img src="/images/panel/creem-20261028/creem-01-new-api-key-vi.png" alt="Key Name and Permission(Full access), Create key (Key Generate)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Thông tin khóa">Đặt tên khóa và quyền truy cập đầy đủ.</Card>
+  <Card title="2. Tạo khóa">Nhấn vào để tạo ra trực tiếp API Chìa khóa.</Card>
+</CardGroup>
+
+5. Từ màn hình **API Đã tạo khóa** Chép chìa khóa vào thông báo và sao chép chìa khóa vào Zonely Bảng quản lý **Khóa API** Dán nó trên cánh đồng.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-02-api-key-created-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAyLWFwaS1rZXktY3JlYXRlZC12aS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDItYXBpLWtleS1jcmVhdGVkLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkNow6lwIEFQSSBDaHV54buDbiAoY3JlZW0gLi4uKSIsImxvY2FsZSI6InZpIiwibGF5b3V0Ijp7IndpZHRoIjo2MDUsImhlaWdodCI6MjY4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1NTcsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDYsInkiOjAuNDQsIngyIjowLjk0LCJ5MiI6MC42NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NCwieSI6MC40NCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAyLWFwaS1rZXktY3JlYXRlZC5wbmciLCJ2aSI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDItYXBpLWtleS1jcmVhdGVkLXZpLnBuZyJ9fQ== */}
+<img src="/images/panel/creem-20261028/creem-02-api-key-created-vi.png" alt="Copy API Switch (creem_...)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Chép bộ chuyển đổi ADI">Nhà `creem_...` Sao chép chìa khóa.</Card>
+</CardGroup>
+
+## Địa chỉ thông báo địa chỉ Webhook
+
+Hãy chuyển trực tiếp sang mục Weboks mà không cần để lại trang thiết lập:
+
+1. **Thiết lập** trình đơn **Các móc** Nhấn vào trang đó.
+2. Đóng **Kết nối Mạng mới** trong hình thức:
+   - **Điểm kết thúc URL:** Nhập địa chỉ thông báo của trang web:
+     ```txt
+     https://siteniz.com/process/creem
+     ```
+   - Các sự kiện thông báo **Kiểu sự kiện:** (trong lúc đầu, `checkout.completed` kiểm tra nó.
+3. **Tạo móc câu** Lưu liên kết bằng cách nhấn nút.
+4. Đang ký khóa ẩn của móc nối đã tạo (**Bí mật kiểu Webok**Bằng cách sao chép Zonely trong bảng quản lý của bạn **Bí mật kiểu Webok** Dán nó trên cánh đồng.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-03-new-webhook-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAzLW5ldy13ZWJob29rLXZpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wMy1uZXctd2ViaG9vay1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLEkGnhu4NtIGvhur90IHRow7pjIFVSTCAoaHR0cHM6Ly9zaXRlbml6LmNvbS9wcm9jZXNzL2NyZWVtKSwgcGjhuqduIGNo4buNbiBz4buxIGtp4buHbiAoYuG7iyBraeG7g20gdHJhLiBob8OgbiB04bqldCksIHThuqFvIHJhIGjhuqF0IGPhuq9tIE3huqFuZyAoIGJp4buHbiBwaMOhcCB04bqhbykiLCJsb2NhbGUiOiJ2aSIsImxheW91dCI6eyJ3aWR0aCI6NTYzLCJoZWlnaHQiOjQ3MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NTE1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjE0LCJ4MiI6MC45NiwieTIiOjAuMjQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuMTQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuNCwieDIiOjAuOTYsInkyIjowLjU0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjQsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoicmVjdCIsIngiOjAuNjUsInkiOjAuODgsIngyIjowLjk2LCJ5MiI6MC45NiwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC44OCwidGV4dCI6IjMiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAzLW5ldy13ZWJob29rLnBuZyIsInZpIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wMy1uZXctd2ViaG9vay12aS5wbmcifX0= */}
+<img src="/images/panel/creem-20261028/creem-03-new-webhook-vi.png" alt="Endpoint URL (https://siteniz.com/process/creem), Event Selection (checkout.completed), Create webhook (Webhook Create)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={3}>
+  <Card title="1. URL điểm cuối">`https://siteniz.com/process/creem` Nhập lộ trình.</Card>
+  <Card title="Chọn sự kiện">`checkout.completed` Chọn sự kiện.</Card>
+  <Card title="3. Tạo ra móc mạng">Nhấn vào để tạo một đĩa nhạc web.</Card>
+</CardGroup>
+
+## Sản phẩm sáng tạo và xác định giá trị sản phẩm
+
+Một sản phẩm nên được tạo ra để bắt đầu thanh toán Creem Cơ sở hạ tầng và ID của sản phẩm này (**ID sản phẩm**Nên được lấy:
+
+1. thực đơn trái **COMMERCE** Dưới đầu trang **Nhà** Nhấn vào trang đó.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-04-products-menu-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0LXByb2R1Y3RzLW1lbnUtdmkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0LXByb2R1Y3RzLW1lbnUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQ09NTUVSQ0UgVGjhursgdGnDqnUgxJHhu4EgdsOgIHPhuqNuIHBo4bqpbSB0cm9uZyB0aOG7sWMgxJHGoW4gdHLDoWkiLCJsb2NhbGUiOiJ2aSIsImxheW91dCI6eyJ3aWR0aCI6MjY4LCJoZWlnaHQiOjIwOCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjIwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA4LCJ5IjowLjI4LCJ4MiI6MC44OCwieTIiOjAuNTYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuODgsInkiOjAuMjgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNC1wcm9kdWN0cy1tZW51LnBuZyIsInZpIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNC1wcm9kdWN0cy1tZW51LXZpLnBuZyJ9fQ== */}
+<img src="/images/panel/creem-20261028/creem-04-products-menu-vi.png" alt="COMMERCE Title and Products Tab in Left Menu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Trình đơn sản xuất">Tới trang sản phẩm bên dưới COMMERCE trong thực đơn bên trái.</Card>
+</CardGroup>
+
+2. Đặt ở góc trên bên phải **+ sản phẩm mới** Ấn vào nút đi.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-04b-new-product-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0Yi1uZXctcHJvZHVjdC12aS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDQtcHJvZHVjdHMtbWVudS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiIrIHPhuqNuIHBo4bqpbSBt4bubaSBUaMOqbSBz4bqjbiBwaOG6qW0gbeG7m2kgduG7m2kgbsO6dCIsImxvY2FsZSI6InZpIiwibGF5b3V0Ijp7IndpZHRoIjoyNjMsImhlaWdodCI6MTIzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyMTUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMjgsInkiOjAuMiwieDIiOjAuOTIsInkyIjowLjgsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTIsInkiOjAuMiwidGV4dCI6IjIiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0Yi1uZXctcHJvZHVjdC5wbmciLCJ2aSI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDRiLW5ldy1wcm9kdWN0LXZpLnBuZyJ9fQ== */}
+<img src="/images/panel/creem-20261028/creem-04b-new-product-vi.png" alt="+ New product Add New Product with Button" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="2. + sản phẩm mới">Mở cửa sổ tạo sản phẩm mới.</Card>
+</CardGroup>
+
+3. Trong hình thức tạo sản phẩm:
+   - **Tên:** Hãy nhập tên sản phẩm (v. d. `Server Kredi`).
+   - **Chạy & tiếp:** Kiểu thanh toán **Một lần**, tiền tệ **USD** Chọn đi.
+   - **Thuế bao gồm cả giá:** Kích hoạt tùy chọn cho thấy giá cả được tính vào thuế.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-05-create-product-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA1LWNyZWF0ZS1wcm9kdWN0LXZpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNS1jcmVhdGUtcHJvZHVjdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUw6puIHPhuqNuIHBo4bqpbSB2w6AgZ2nhuqV5IHbhu4cgc2luaCBVU0QsIGJhbyBn4buTbSB0aHXhur8iLCJsb2NhbGUiOiJ2aSIsImxheW91dCI6eyJ3aWR0aCI6NDgzLCJoZWlnaHQiOjUzOCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NDM1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjE2LCJ4MiI6MC45NiwieTIiOjAuMjcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuMTYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuNTIsIngyIjowLjk2LCJ5MiI6MC45NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC41MiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA1LWNyZWF0ZS1wcm9kdWN0LnBuZyIsInZpIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNS1jcmVhdGUtcHJvZHVjdC12aS5wbmcifX0= */}
+<img src="/images/panel/creem-20261028/creem-05-create-product-vi.png" alt="Product Name and Pricing (One-time, USD, Tax included in price)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Tên sản phẩm">Tên sản phẩm (v. d. Hãy nhập vào công trạng.</Card>
+  <Card title="2. Chạy">Đặt các lựa chọn bao gồm trong một lần, USD và thuế má.</Card>
+</CardGroup>
+
+4. 4 Xác định trong thẻ trừu tượng ở bên phải **Tạo sản phẩm** Lưu sản phẩm bằng cách bấm cái nút.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-05b-summary-create-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA1Yi1zdW1tYXJ5LWNyZWF0ZS12aS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDUtY3JlYXRlLXByb2R1Y3Qtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiVMOzbSB04bqvdCBi4bqjbmcgxJFp4buBdSBraGnhu4NuIHbDoCB04bqhbyBuw7p0IHPhuqNuIHBo4bqpbSIsImxvY2FsZSI6InZpIiwibGF5b3V0Ijp7IndpZHRoIjoyODMsImhlaWdodCI6MTgzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyMzUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMTYsInkiOjAuMzIsIngyIjowLjc4LCJ5MiI6MC42OCwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43OCwieSI6MC4zMiwidGV4dCI6IjMiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA1Yi1zdW1tYXJ5LWNyZWF0ZS5wbmciLCJ2aSI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDViLXN1bW1hcnktY3JlYXRlLXZpLnBuZyJ9fQ== */}
+<img src="/images/panel/creem-20261028/creem-05b-summary-create-vi.png" alt="Summary Panel and Create product Button" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="3. Tạo sản phẩm">Lưu sản phẩm và hoàn thành bản tóm tắt.</Card>
+</CardGroup>
+
+5. Sau khi tạo sản phẩm, hãy nhắp vào danh sách sản phẩm của bạn. Cửa sổ chi tiết sản phẩm được mở bên phải **ID sản phẩm** giá trị (`prod_` Bắt đầu với nút ID độc đáo bằng cách nhấn và in Zonely Bảng quản lý **ID sản phẩm** Dán nó trên cánh đồng.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-06-product-id-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA2LXByb2R1Y3QtaWQtdmkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA2LXByb2R1Y3QtaWQtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiVGjDtG5nIHRpbiB24buBIHPhuqNuIHBo4bqpbSB2w6AgSUQgc+G6o24gcGjhuqltIChwcm9kIC4uLikgQ2jDqXAiLCJsb2NhbGUiOiJ2aSIsImxheW91dCI6eyJ3aWR0aCI6NTQyLCJoZWlnaHQiOjI3MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NDk0LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjY1LCJ4MiI6MC45NiwieTIiOjAuOTMsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuNjUsInRleHQiOiIxIiwiY29sb3IiOiIjMTBiOTgxIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNi1wcm9kdWN0LWlkLnBuZyIsInZpIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNi1wcm9kdWN0LWlkLXZpLnBuZyJ9fQ== */}
+<img src="/images/panel/creem-20261028/creem-06-product-id-vi.png" alt="Credit Product Detail and Product ID (prod_...) Copy" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Bản sao ID sản xuất">Sao chép giá trị ID sản phẩm bắt đầu với prod .</Card>
+</CardGroup>
+
+## Mở và xác thực trực tiếp (Sự xác thực)
+
+Để lấy lại Creem tài khoản và lưu trữ trực tiếp (sống) và có thể chấp nhận các khoản thanh toán thật, bạn cần phải hoàn thành bước xác thực:
+
+1. Creem nằm trên trang chủ của bảng điều khiển **Đường dẫn tới khoản thanh toán đầu tiên** Mở danh sách điều khiển.
+2. Bước đầu tiên **Thêm chi tiết công việc của bạn** (chẳng hạn như chi tiết và hoạt động) và bước thứ ba **Tạo sản phẩm của bạn** Sau khi hoàn tất (sự tạo ra sản phẩm), trong danh sách điều khiển để mở tập hợp sống của cửa hàng **Danh tính của bạn** Đi đi.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-07-verify-identity-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA3LXZlcmlmeS1pZGVudGl0eS12aS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDctdmVyaWZ5LWlkZW50aXR5LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IsSQxrDhu51uZyBk4bqrbiB04bubaSBkYW5oIHPDoWNoIHRoYW5oIHRvw6FuIMSR4bqndSB0acOqbiBraeG7g20gdHJhIGLGsOG7m2Mgbmjhuq1uIGThuqFuZyBj4bunYSBi4bqhbiIsImxvY2FsZSI6InZpIiwibGF5b3V0Ijp7IndpZHRoIjo1MDgsImhlaWdodCI6MTU4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo0NjAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuMTIsIngyIjowLjk2LCJ5MiI6MC44OCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC4xMiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA3LXZlcmlmeS1pZGVudGl0eS5wbmciLCJ2aSI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDctdmVyaWZ5LWlkZW50aXR5LXZpLnBuZyJ9fQ== */}
+<img src="/images/panel/creem-20261028/creem-07-verify-identity-vi.png" alt="Path to your first payment list Verify your identity Step" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. kiểm tra danh tính của bạn">Tìm bước xác thực trong danh sách kiểm soát.</Card>
+</CardGroup>
+
+3. **Nhân dạng của tôi** Nhấn vào nút. Hoàn tất tiến trình chấp thuận bằng cách tải lên tài liệu ID chính thức (TC ID card, Ehliity hay passport) và một cảnh quay tự sướng ngay khi thả xuống. Sau khi xác nhận, cửa hàng của bạn bắt đầu trả tiền trong môi trường sống.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-07b-verify-button-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA3Yi12ZXJpZnktYnV0dG9uLXZpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNy12ZXJpZnktaWRlbnRpdHktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiS2nhu4NtIHRyYSBraHV5IMOhbyBj4bunYSB0w7RpIMSR4buDIHPhu5FuZyIsImxvY2FsZSI6InZpIiwibGF5b3V0Ijp7IndpZHRoIjoyNjMsImhlaWdodCI6MTU4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyMTUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMjQsInkiOjAuMjIsIngyIjowLjk1LCJ5MiI6MC43OCwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NSwieSI6MC4yMiwidGV4dCI6IjIiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA3Yi12ZXJpZnktYnV0dG9uLnBuZyIsInZpIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wN2ItdmVyaWZ5LWJ1dHRvbi12aS5wbmcifX0= */}
+<img src="/images/panel/creem-20261028/creem-07b-verify-button-vi.png" alt="Verify my identity Button for Livening" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="2. Kiểm tra danh tính của tôi">Sống với cửa hàng của mình bằng cách tải lên tài liệu nhân dạng và tự sướng.</Card>
+</CardGroup>
+
+## 5. Nhà cung cấp dịch vụ thanh toán
+
+Kiểm tra lịch chuyển tiền và phí trong bảng điều khiển của nhà cung cấp. Xem xét riêng nghĩa vụ về hóa đơn và thuế của bạn.
+
+## Kết nối thông báo thanh toán
+
+Đăng ký **Sửa** với mở và **Gọi lại URL** Chép địa chỉ. URL Khu vực webk mà bạn tạo ra Creem với địa chỉ đầy đủ này. **Phương pháp=** Dùng toàn bộ kết nối gồm cả phân vùng. Về cây móc **Bí mật kiểu Webok** giá trị phải được đăng ký vào Zonely.
+
+<Tip>
+Bảng quản lý **Kết nối thử ra** Cái nút ngay lập tức điều khiển API Khóa bạn nhập và ID sản phẩm từ Creem API.
+</Tip>
+
+Số lượng trong kết nối này được xác định theo thứ tự trong Zonely; sản phẩm trong Creem **Một lần** và **Nhà** nên ở lại như vậy.
+
+[Payments](/vi/guides/payments)

@@ -1,0 +1,56 @@
+---
+title: "PayWant Mobile"
+description: "Mobil tahsilat kaydını PayWant mağaza bilgileriyle hazırlayın."
+icon: "/images/doc-icons/odemeler--paywant-mobile.png"
+---
+
+<img src="/images/doc-icons/odemeler--paywant-mobile.png" alt="PayWant Mobile logosu" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Mobil tahsilat kaydını PayWant mağaza bilgileriyle hazırlayın.
+
+## Sağlayıcı bilgilerini alın
+
+PayWant mağazanızın **API Bilgileri** bölümünden Api Key ve Api Secret Key değerlerini alın. Mobil ödeme yetkisi ve mağaza ayarlarını PayWant hesabınızdan yönetin.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-paywant-mobile-1.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5d2FudC1tb2JpbGUtMS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1wYXl3YW50LW1vYmlsZS0xLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkFwaSBLZXksIEFwaSBTZWNyZXQgS2V5IiwibG9jYWxlIjoidHIiLCJsYXlvdXQiOnsid2lkdGgiOjExMzcsImhlaWdodCI6MzkxLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDg5LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAyNDYyNjIwOTMyMjc3OTI0NCwieSI6MC4wNzkyODM4ODc0NjgwMzA3LCJ4MiI6MC45NzE4NTU3NjA3NzM5NjY2LCJ5MiI6MC40NTI2ODU0MjE5OTQ4ODQ5MywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45ODA2NTA4MzU1MzIxMDIsInkiOjAuMDc5MjgzODg3NDY4MDMwNywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDI0NjI2MjA5MzIyNzc5MjQ0LCJ5IjowLjU2NTIxNzM5MTMwNDM0NzgsIngyIjowLjk3MTg1NTc2MDc3Mzk2NjYsInkyIjowLjkzNjA2MTM4MTA3NDE2ODgsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTgwNjUwODM1NTMyMTAyLCJ5IjowLjU2NTIxNzM5MTMwNDM0NzgsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-paywant-mobile-1.png" alt="Api Key, Api Secret Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Api Key">Bu değer Zonely API Anahtarı alanına girilir.</Card>
+  <Card title="2. Api Secret Key">Bu değer Zonely Gizli Anahtarı alanına girilir.</Card>
+</CardGroup>
+
+## Zonely kaydını hazırlayın
+
+Yönetim panelinde **Mağaza → Ödeme Yöntemleri** bölümünü açın. **Ödeme Yöntemi Ekle** ile yeni kayıt hazırlayın; **Başlık** alanına kullanıcıya gösterilecek adı yazın. Altyapı listesinden **Paywant Mobile** seçin.
+
+| Zonely alanı | Girilecek bilgi |
+| --- | --- |
+| **Paywant API Anahtarı** | Mobil tahsilatta kullanılacak mağazanın Api Key bilgisi. |
+| **Paywant Gizli Anahtar** | Aynı mağazanın Api Secret Key bilgisi. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-paywant_mobile.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheXdhbnRfbW9iaWxlLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1wYXl3YW50X21vYmlsZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJQYXl3YW50IEFQSSBBbmFodGFyxLEsIFBheXdhbnQgR2l6bGkgQW5haHRhciIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6MTU0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMTg4MzExNjg4MzExNjg4MzIsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjQ2MTAzODk2MTAzODk2MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjE4ODMxMTY4ODMxMTY4ODMyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC41Mzg5NjEwMzg5NjEwMzksIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjgxMTY4ODMxMTY4ODMxMTcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC41Mzg5NjEwMzg5NjEwMzksInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-paywant_mobile.png" alt="Paywant API Anahtarı, Paywant Gizli Anahtar" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Paywant API Anahtarı">Aynı sağlayıcı hesabındaki Paywant API Anahtarı bilgisini girin.</Card>
+  <Card title="2. Paywant Gizli Anahtar">Aynı sağlayıcı hesabındaki Paywant Gizli Anahtar bilgisini girin.</Card>
+</CardGroup>
+
+## Bildirim adresini bağlayın
+
+Kaydı sakladıktan sonra **Düzenle** ile yeniden açın. **Callback URL** satırındaki kopyalama düğmesiyle bu kayda ait tam adresi alın. Sağlayıcıdaki bildirim alanına, sorgu parametreleri dahil, bu adresi aktarın.
+
+Notify adresini mobil ödeme kaydının Callback URL değeriyle eşleştirin. Standart PayWant kaydının adresini otomatik olarak mobil kayda taşımayın.
+
+## İşlemi takip edin
+
+Ödemeyi **Mağaza → Ödemeler** bölümünden açın. Sağlayıcının işlem numarasını, tutarı ve ödeme durumunu ilgili kayıtla karşılaştırın. Bakiye yüklenmesi ile ürün teslimi ayrı kayıtlardan izlenir.
+
+[PayWant Mobile kaynağı](https://www.paywant.com/dosya/Paywant_API_Dokumantasyon_iFrame_v1.1.pdf) · [Ödeme kayıtları ve geçmiş](/guides/payment-gateways) · [Ödeme yöntemleri](/payments/overview)

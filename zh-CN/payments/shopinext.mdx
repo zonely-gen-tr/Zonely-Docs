@@ -1,0 +1,55 @@
+---
+title: "Shopinext"
+description: "连接客户端信息并存储通知地址."
+icon: "/images/doc-icons/odemeler--shopinext.png"
+---
+
+<img src="/images/doc-icons/odemeler--shopinext.png" alt="Shopinext logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+连接客户端信息并存储通知地址.
+
+## 获取提供者信息
+
+商店下个面板 **我的账户信息 – API** 打开该部分。必要时,完成您的网站域名和服务器IP记录。获取已核准的链接的客户端信息。
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopinext-4-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGluZXh0LTQtemgtQ04ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGluZXh0LTQtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi5a6i5oi35L+h5oGvIiwibG9jYWxlIjoiemgtQ04iLCJsYXlvdXQiOnsid2lkdGgiOjU5NiwiaGVpZ2h0IjoxNjQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjU0OCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNTM2OTEyNzUxNjc3ODUyMzQsInkiOjAuMTgyOTI2ODI5MjY4MjkyNjgsIngyIjowLjk0NjMwODcyNDgzMjIxNDcsInkyIjowLjc4NjU4NTM2NTg1MzY1ODYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYzMDg3MjQ4MzIyMTQ3NiwieSI6MC4xODI5MjY4MjkyNjgyOTI2OCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNob3BpbmV4dC00LnBuZyIsInpoLUNOIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNob3BpbmV4dC00LXpoLUNOLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopinext-4-zh-CN.png" alt="Client Information" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 客户信息">客户端ID和有副本图标的隐藏密钥 。</Card>
+</CardGroup>
+
+## 准备 Zonely 记录
+
+管理小组 **储存 – 支付方法** 打开部分。 **添加支付方法** 准备新的登记,与; **标题** 键入显示用户的名称到字段。从基础设施列表中 **ưμ㼯A** 选择
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **客户端身份** | Client_id. |
+| **Client Private Key** | Client_secret, owned by the same link. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-shopinext-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpbmV4dC16aC1DTi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktc2hvcGluZXh0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuWuouaIt+i6q+S7veOAgeWuouaIt+makOiXj+WvhumSpSIsImxvY2FsZSI6InpoLUNOIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6MTc2LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMTY0NzcyNzI3MjcyNzI3MjcsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjQwMzQwOTA5MDkwOTA5MDksImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4xNjQ3NzI3MjcyNzI3MjcyNywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNDcxNTkwOTA5MDkwOTA5MSwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuODM5MDQ0NzQ0MzE4MTgxOCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjQ3MTU5MDkwOTA5MDkwOTEsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktc2hvcGluZXh0LnBuZyIsInpoLUNOIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1zaG9waW5leHQtemgtQ04ucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-shopinext-zh-CN.png" alt="Client ID, Client Hidden Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 客户身份">在同一提供者账户中输入客户端ID。</Card>
+  <Card title="2. 客户隐藏密钥">输入同一提供者账户上的客户端密钥信息。</Card>
+</CardGroup>
+
+## 连接通知地址
+
+登入后,你就会知道 **编辑** 重开相相接. **回电 URL** 使用线上复制按钮获取此滑行的全部地址。 传输此地址, 包括提供者中的通知字段, 查询参数 。
+
+写入回调 URL 正在为此在 Shopinext 通知字段中的注册生成值。请检查客户端信息和认证错误中定义的站点/IP信息是否属于同一链接。
+
+## 跟着过程
+
+付款 **储存 – 付款** 从该部分打开。 将提供者的交易编号、 金额和付款状况与相应的注册进行对比。 产品由单独的记录与余额加载进行监控。
+
+[商店的下个来源](https://api.shopinext.com/) · [付款记录和历史](/zh-CN/guides/payment-gateways) · [付款方法](/zh-CN/payments/overview)

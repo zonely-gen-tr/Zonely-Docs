@@ -1,0 +1,36 @@
+---
+title: "Zonly API"
+description: "Använd GET och POST-operationer tillgängliga med din API-nyckel på panelen."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+Totalt på denna referens **507 API drift** Tillgänglig: **137 GET**, **370 POST**.
+
+
+## Post · Skapa en produkt
+
+```bash
+curl --request POST \
+  "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsAddController" \
+  --header "X-API-Key: $ZONELY_API_KEY" \
+  --form "name=Startpaket" \
+  --form "categoryIDs=1" \
+  --form "details=Paketbeskrivning" \
+  --form "price=149" \
+  --form "image=@product.png"
+```
+
+`example.com` Skriv din webbplatsadress istället. `ZONELY_API_KEY` API växla från ledningspanelen. Produktområden [Skapa produkter](/sv/developers/operations/create-products) plats.
+
+## GET · Lista produkter
+
+```bash
+curl "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsListController&start=0&length=10" \
+  --header "X-API-Key: $ZONELY_API_KEY"
+```
+
+## Skicka förfrågan
+
+Din API-nyckel på panelen är giltig i de befintliga handelsadresserna. Begär header `X-API-Key` tillägg; vid adressen `main` och `container` Få värdena från referensen. Skicka kroppen i JSON eller formulärformat som den visar.
+
+[API Switch](/sv/developers/api-switch) · [Alla transaktioner](/sv/developers/api-operations) · [Begär prover](/sv/developers/request-samples)

@@ -1,0 +1,98 @@
+---
+title: "LuckPerms"
+description: "Sluit de site rollen om groepen te spelen in de gemeenschappelijke MySQL-winkel en geef ongelode machtiging."
+icon: "/images/doc-icons/baglantilar--luckperms.svg"
+---
+
+LuckPerms verbinding laat de rollen op de site te integreren met de machtiging groepen aan de spelzijde.
+
+<Note>
+**Gezamenlijke structuur en nulvertraging:** Zonely
+</Note>
+
+## Installeer LuckPerms
+
+[Van LuckPerms download pagina](https://luckperms.net/download/) Haal het bestand dat past bij uw serverplatform. Droog de plugin en maak het eerste ingestelde bestand. Op de Bukkit **plug-ins/LuckPerms/config.yml** wordt het bestand gebruikt.
+
+## Bereid MySQL opslagruimte voor
+
+Zonely-paneel **Instellingen → Database** opent het onderdeel. Krijg het adres, de poort, de naam en de toegang van uw eigen database. **Integratie Builder → LuckPerms** U kunt de verbinding concept uit de sectie.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-03-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTZWxlY3RlZXIgZGUgcGx1Z2luLCB2b29yZ2Vjb25maWd1cmVlcmQiLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6MTE0OCwiaGVpZ2h0Ijo1MTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQwMDY5Njg2NDExMTQ5ODIsInkiOjAuMTM2MTg2NzcwNDI4MDE1NTUsIngyIjowLjI1NDM1NTQwMDY5Njg2NDEzLCJ5MiI6MC41NDA4NTYwMzExMjg0MDQ2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI2MzA2NjIwMjA5MDU5MjM0LCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzUyNjEzMjQwNDE4MTE4NiwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwieDIiOjAuOTU5OTMwMzEzNTg4ODUwMiwieTIiOjAuODM2NTc1ODc1NDg2MzgxMywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Njg2NDExMTQ5ODI1Nzg0LCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLnBuZyIsIm5sIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1ubC5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-03-nl.png" alt="Select the plugin, Pre-configured" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Selecteer de plugin">Open de configuratie ontwerp van de plugin die u zult verbinden.</Card>
+  <Card title="2. Klaar om te configureren">Kopieer de partitie geproduceerd door uw eigen link.</Card>
+</CardGroup>
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/LuckPerms/config.yml"
+storage-method: mysql
+data:
+  address: db.example.com:3306
+  database: DATABASE_NAME
+  username: DATABASE_USER
+  password: 'DATABASE_PASSWORD'
+  table-prefix: 'zonely_perms_'
+sync-minutes: 1
+```
+
+</div>
+
+**tabel-prefix** waarde **zonegebonden perms** Match as. **sync-minuten: 1**De updates in het magazijn worden genomen met een minuut tussentijd. Sla het bestand op en start de spelserver opnieuw op.
+
+---
+
+## Ongelode autorisatie en rolverdeling
+
+U kunt direct de rol van in-game autorisaties exporteren van console commando of levering zonder te wachten.
+
+### Verbind met de spelgroep met de bal
+
+Zonely in het managementpaneel:
+**Users → Roller → Role Insert**
+
+1. Type rolnaam (bv. `VIP`).
+2. **Spel Authorization → Authorization Toegangsrechten** voegt groep knooppunten toe aan het veld (bijv. `group.vip`). Een zelfde eiland op de LuckPerms zijde `vip` groep moet worden gedefinieerd.
+3. Rol van machtigingen op de site **Vergunningen** Selecteer uit het tabblad.
+
+### 2. Stel de duur van de rol in
+
+**Duur** Selecteer het type geldigheid van de autorisatie op het tabblad:
+* **Onbeperkt:** Definieert permanente autorisatie.
+* **Beperkt:** Het definieert automatische schild autorisatie na een bepaalde tijd (bijv. `30d` = 30 dagen, `10m` = 10 minuten).
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r11-sure-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUaWpkdHlwZSwgcm9sdGlqZCIsImxvY2FsZSI6Im5sIiwibGF5b3V0Ijp7IndpZHRoIjo5MzksImhlaWdodCI6Mjk4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo4OTEsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDYzODk3NzYzNTc4Mjc0NzYsInkiOjAuMjg0ODE1NDM2MjQxNjEwNzYsIngyIjowLjkzNjEwMjIzNjQyMTcyNTIsInkyIjowLjQyNTc1NTAzMzU1NzA0Njk3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0NzgxNjgyNjQxMTA3NTYsInkiOjAuMjg0ODE1NDM2MjQxNjEwNzYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA2Mzg5Nzc2MzU3ODI3NDc2LCJ5IjowLjY1MjI2NTEwMDY3MTE0MSwieDIiOjAuOTM2MTAyMjM2NDIxNzI1MiwieTIiOjAuNzk5OTE2MTA3MzgyNTUwNCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDc4MTY4MjY0MTEwNzU2LCJ5IjowLjY1MjI2NTEwMDY3MTE0MSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvcm9sZXMtZ3VpZGUtMjAyNjEwMjUvcjExLXN1cmUtbmwucG5nIn19 */}
+<img src="/images/panel/roles-guide-20261025/r11-sure-nl.png" alt="Time Type, Role Time" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Tijdtype">Select limited or unlimited role type.</Card>
+  <Card title="2. Roltijd">Voer de geldigheidstijd in voor een beperkte vergunning.</Card>
+</CardGroup>
+
+### 3. Verbind met de gebruiker of het product opslaan
+
+<Tabs>
+<Tab title="Directe toewijzing aan de gebruiker">
+**Roller → Rol Ver** Voer het scherm in. Selecteer de gebruikersnaam en de rol die u aanmaakt. **zonely_perms_** Als u op de knop drukt, wordt de autorisatie direct in de database geschreven. Als de speler in het spel `sync-minutes` zit, wordt het moment waarop het spel op de server is aangesloten, geactiveerd.
+</Tab>
+<Tab title="Automatische afspraak met winkelproduct">
+**Winkel → Producten** Bewerk het product VIP dat in de sectie verkocht moet worden. **Algemeen → Toe te wijzen rol** Selecteer de rol die u vanuit het veld voorbereidt en sla het product op. Wanneer de aankoop voltooid is, wordt de rol en autoriteit direct gedefinieerd zonder levering.
+</Tab>
+</Tabs>
+
+### 4. Volg de resterende tijd
+
+Wanneer u het gebruikersrecord opent op de rollerpagina, kunt u de resterende tijd en de datum van het einde van het klokpictogram naast de duur van de rol weergeven. Wanneer de tijd verstrijkt, beëindigt het systeem automatisch de rol en de rechten van LuckPerms in het spel.
+
+---
+
+[Officiële bron van LuckyPerms](https://github.com/LuckPerms/LuckPerms) · [Rol](/nl/guides/permissions) · [Producten](/nl/guides/products) · [Verbindingen en gereedschappen](/nl/integrations/overview)

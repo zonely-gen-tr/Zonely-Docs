@@ -1,0 +1,56 @@
+---
+title: "Handmatige betaling"
+description: "Bereid de weerinformatie voor, publiceer de betalingsbeschrijving en volg de binnenkomende operaties."
+icon: "/images/doc-icons/odemeler--manuel-odeme.svg"
+---
+
+<img src="/images/doc-icons/odemeler--manuel-odeme.svg" alt="Manual payment logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Handmatige betaling toont de informatie van de inzamelroutes die u volgt, zoals overschrijving. Voor deze methode wordt de provider API sleutel niet ingevoerd.
+
+## Bereid de betaalmethode voor
+
+Beheerpaneel **Store → Betaalmethoden** opent het onderdeel. **Betaalmethode toevoegen** bereidt nieuwe registratie voor met; **Titel** typ de naam om de gebruiker naar het veld te laten zien. Vanaf de infrastructuurlijst **Handleiding** Selecteer. Bijvoorbeeld header **Bankoverschrijving** U kunt.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-common-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNvbW1vbi1ubC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktY29tbW9uLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlRpdGVsLCBCZXRhbGluZ3NpbmZyYXN0cnVjdHV1ciIsImxvY2FsZSI6Im5sIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6MTU0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMTg4MzExNjg4MzExNjg4MzIsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjQ2MTAzODk2MTAzODk2MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjE4ODMxMTY4ODMxMTY4ODMyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC41Mzg5NjEwMzg5NjEwMzksIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjgxMTY4ODMxMTY4ODMxMTcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC41Mzg5NjEwMzg5NjEwMzksInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktY29tbW9uLnBuZyIsIm5sIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jb21tb24tbmwucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-common-nl.png" alt="Title, Payment infrastructure" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Titel">Type de naam die de gebruiker zal zien in de betalingsmogelijkheden.</Card>
+  <Card title="2. Betalingsinfrastructuur">Selecteer de provider die u wilt verbinden.</Card>
+</CardGroup>
+
+## Account en beschrijvingsinformatie schrijven
+
+**Inhoud** voegt banknaam, rekeninghouder en IBAN-informatie toe aan het veld. Geef aan wat de gebruiker zal schrijven naar de luchtbeschrijving en hoe u na betaling te bereiken.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-manual-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LW1hbnVhbC1ubC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktbWFudWFsLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkluZm9ybWF0aWVrb3AsIEJlc2NocmlqdmluZyB2YW4gZGUgYmV0YWxpbmciLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjcwOCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjMxOTQ2NTA4MTcyMzYyNTUzLCJ5IjowLjIwNjIxNDY4OTI2NTUzNjcsIngyIjowLjkzOTA3ODc1MTg1NzM1NTEsInkyIjowLjI2NTUzNjcyMzE2Mzg0MTgsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTUzOTM3NTkyODY3NzU2NCwieSI6MC4yMDYyMTQ2ODkyNjU1MzY3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4zNDQ3MjUxMTE0NDEzMDc2LCJ5IjowLjMwMzY3MjMxNjM4NDE4MDgsIngyIjowLjkxMzgxODcyMjEzOTY3MzEsInkyIjowLjY3MzAyMjU5ODg3MDA1NjQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTI4Njc3NTYzMTUwMDc0MywieSI6MC4zMDM2NzIzMTYzODQxODA4LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LW1hbnVhbC5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktbWFudWFsLW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-manual-nl.png" alt="Information header, Payment description" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Informatiekop">Type de header van de betaling beschrijving.</Card>
+  <Card title="2. Beschrijving van de betaling">Specifieer de informatie en het volgkanaal om naar de accountinformatie, beschrijving veld. te schrijven</Card>
+</CardGroup>
+
+Een korte beschrijving kan het volgende omvatten:
+
+- **Bank en ontvanger:** Bank en rekeninghouder te betalen.
+- **IBAN:** De gebruiker zal het account overdragen.
+- **Beschrijving van de lucht:** Informatie die nodig is om het proces met de gebruiker te matchen.
+- **Betaling volgen:** De datum, het bedrag en het transactienummer die gedeeld moeten worden met het verzoek om ondersteuning.
+
+Informatie opslaan. De gebruiker ziet de beschrijving die u hebt opgesteld wanneer u deze methode selecteert tijdens het laden van credits.
+
+## Inkomende betaling voltooien
+
+Pas de inning in rekeningbewegingen aan met de gebruiker, het bedrag en het transactienummer. Voltooi dan het kredietproces van de betreffende gebruiker vanuit het beheerpaneel. Het tonen van de handmatige beschrijving laadt geen automatische balans.
+
+U kunt de gebruiker de betalingsstatus sturen via het verzoek.Voor kredietbewegingen [Gebruikers](/nl/guides/users)Voor onderhandelingen [Steunverzoeken](/nl/guides/live-support) Gebruik de gids.
+
+[Betalingsgegevens en -geschiedenis](/nl/guides/payment-gateways) · [Betalingsmethoden](/nl/payments/overview)

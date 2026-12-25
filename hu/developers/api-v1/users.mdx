@@ -1,0 +1,33 @@
+---
+title: "Felhasználók"
+description: "GET /api/v1/users"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[API v1 referencia](/hu/developers/api-v1)
+
+`GET /api/v1/users` · `GET /api/v1/users/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/users?limit=20&offset=0"
+```
+
+Listáknál a következő kérés offset értéke legyen next_offset. A null az utolsó oldalt jelzi.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/users/1"
+```
+
+Az árak és egyenlegek decimális karakterláncok. A tárolt értékek nem számolják ki a fizetési összeget vagy a változatok készletét.
+
+## Válaszmezők
+
+| Válaszmezők | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `username` | `string` / `null` |
+| `credit` | `string` / `null` |
+| `created_at` | `string` / `null` |

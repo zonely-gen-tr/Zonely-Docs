@@ -1,0 +1,168 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Duyuru oluştur",
+    "version": "2026-10-27",
+    "description": "Duyuru oluştur işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://example.com",
+      "description": "Örnek alan adı — kendi Zonely kurulumunuzla değiştirin"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "broadcasts_broadcastsAddController",
+        "summary": "Duyuru oluştur",
+        "description": "Kategori kimliği ilgili kurulumdan alınır; örnekteki 1 her sitede geçerli değildir.",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "broadcasts"
+              ],
+              "default": "broadcasts"
+            },
+            "example": "broadcasts",
+            "description": "Bu işlemin modülü."
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "broadcastsAddController"
+              ],
+              "default": "broadcastsAddController"
+            },
+            "example": "broadcastsAddController",
+            "description": "Modülle birlikte gönderilecek işlem adı."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "İstek alanı.",
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "title": "Duyuru oluştur",
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "description": "Başlık"
+                  },
+                  "content": {
+                    "type": "string",
+                    "description": "Duyuru içeriği"
+                  },
+                  "tags": {
+                    "type": "string",
+                    "description": "Etiketler"
+                  },
+                  "category_id": {
+                    "type": "string",
+                    "description": "Mevcut duyuru kategorisinin kimliği"
+                  },
+                  "commentscheck": {
+                    "type": "string",
+                    "description": "Yorumların açık olma durumu; arayüzde 1"
+                  },
+                  "date_timeout": {
+                    "type": "string",
+                    "description": "Yayından kalkma tarihi; panelin ürettiği biçimde"
+                  },
+                  "image": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Duyuru görseli"
+                  }
+                },
+                "required": [],
+                "additionalProperties": true,
+                "examples": [
+                  {
+                    "title": "Yeni sezon duyurusu",
+                    "content": "<p>Yeni sezonumuz açıldı.</p>",
+                    "category_id": "1",
+                    "commentscheck": "1",
+                    "insertbroadcasts": "OTURUM_FORMUNUN_CSRF_DEGERI"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "İşlem controller'ının yanıtı.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "302": {
+            "description": "Oturum veya güvenlik katmanı yönlendirmesi olabilir."
+          },
+          "401": {
+            "description": "Oturum doğrulaması gerekli olabilir."
+          },
+          "403": {
+            "description": "İstek alanı."
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=broadcasts&container=broadcastsAddController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --form 'title=ALAN_DEGERI' \\\n  --form 'content=ALAN_DEGERI' \\\n  --form 'tags=ALAN_DEGERI' \\\n  --form 'category_id=ALAN_DEGERI' \\\n  --form 'commentscheck=ALAN_DEGERI' \\\n  --form 'date_timeout=ALAN_DEGERI' \\\n  --form 'image=@DOSYA_YOLU'"
+          }
+        ],
+        "security": [
+          {},
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    }
+  },
+  "x-zonely-evidence": {
+    "verification": "source-form-historical",
+    "historicalDate": "2026-10-16",
+    "sourceCheckedAt": "2026-10-27",
+    "liveExecuted": false,
+    "sources": [
+      {
+        "file": "Files/Src/MVC/Admin/TemplateRuntime/ScriptSources/Pages/main.news.php",
+        "line": 31
+      },
+      {
+        "file": "Files/Src/MVC/Admin/TemplateRuntime/SourcesReadable/Pages/main.enjector.php",
+        "line": 34
+      }
+    ]
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

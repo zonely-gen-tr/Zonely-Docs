@@ -1,0 +1,59 @@
+---
+title: "टेम्पलेट परिवर्तन"
+description: "स्थानीय फ़ाइल परिवर्तन खोजें, इसे स्रोत के साथ तुलना करें और आवश्यक होने पर केवल फ़ाइल या चयनित कवरेज को पुनर्प्राप्त करें।"
+icon: "/images/doc-icons/rehberler--sablon-degisiklikleri.svg"
+---
+
+**टेम्पलेट परिवर्तन** भाग को खुला। आप यहाँ सोर्स फाइल से विभिन्न स्थानीय अनुकूलनों की समीक्षा कर सकते हैं।
+
+## स्कोप और सेलेक्ट फाइल
+
+**सामान्य टेम्पलेट** साइट view, **व्यवस्थापक** प्रबंधन पैनल का चयन करता है। जब आप दायरे को बदलते हैं तो फ़ाइल को खोज क्षेत्र से ढूंढें; नाम के बगल में रास्ते की जाँच करें।
+
+<a className="zn-doc-figure" href="/images/panel/content-appearance-20261026/tasarim-araclari-black/12-sablon-degisiklikleri-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzEyLXNhYmxvbi1kZWdpc2lrbGlrbGVyaS1oaS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29udGVudC1hcHBlYXJhbmNlLTIwMjYxMDI2L3Rhc2FyaW0tYXJhY2xhcmktYmxhY2svMTItc2FibG9uLWRlZ2lzaWtsaWtsZXJpLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuCkn+Clh+CkruCljeCkquCksuClh+CknyDgpJfgpYHgpILgpJzgpL7gpIfgpLYsIOCkuOCkreClgCDgpJXgpYsg4KSq4KWB4KSo4KSDIOCkquCljeCksOCkvuCkquCljeCkpCDgpJXgpLDgpYfgpIIsIOCkq+CkvOCkvuCkh+CksuCli+CkgiDgpJXgpYsg4KSs4KSm4KSy4KWH4KSCIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjEzMzAsImhlaWdodCI6NDIxLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjgyLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjUwNDI0MTA3MTQyODU3MTQsInkiOjAuMTA5MjYzNjU3OTU3MjQ0NjYsIngyIjowLjcxNDE1NjQ4NDk2MjQwNiwieTIiOjAuMTk5NTI0OTQwNjE3NTc3MiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43MjI0MjcxNjE2NTQxMzUzLCJ5IjowLjEwOTI2MzY1Nzk1NzI0NDY2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC43MjE2NzUyODE5NTQ4ODcyLCJ5IjowLjEwOTI2MzY1Nzk1NzI0NDY2LCJ4MiI6MC45MjQ4MTIwMzAwNzUxODgsInkyIjowLjE5OTUyNDk0MDYxNzU3NzIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTMzMDgyNzA2NzY2OTE3MywieSI6MC4xMDkyNjM2NTc5NTcyNDQ2NiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM0NTg2NDY2MTY1NDEzNTMsInkiOjAuMjU2NTMyMDY2NTA4MzEzNTYsIngyIjowLjk2NTQxMzUzMzgzNDU4NjUsInkyIjowLjcxMDQzNjQ2MDgwNzYwMDksImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTczNjg0MjEwNTI2MzE1OCwieSI6MC4yNTY1MzIwNjY1MDgzMTM1NiwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8xMi1zYWJsb24tZGVnaXNpa2xpa2xlcmkucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzEyLXNhYmxvbi1kZWdpc2lrbGlrbGVyaS1oaS5wbmcifX0= */}
+<img src="/images/panel/content-appearance-20261026/tasarim-araclari-black/12-sablon-degisiklikleri-hi.png" alt="Template scope, Reclaim all, Change files" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. टेम्पलेट गुंजाइश">Normal टेम्पलेट साइट view; AdminCP टेम्पलेट प्रबंधन Panel. का चयन करता है।</Card>
+  <Card title="2. वापस जाओ">Used to get back to the अनुकूलन in the चुनिंदा दायरे. सबसे पहले, अपनी प्रतिलिपि प्राप्त करें.</Card>
+  <Card title="3. फ़ाइलों को बदलें">स्थानीय परिवर्तन यहाँ सूचीबद्ध हैं।</Card>
+</CardGroup>
+
+सूची **Åtemplate**, **प्रकाशन तिथि**, **स्थिति** और **लेनदेन** । स्थिति जानकारी फ़ाइल के स्रोत से संबंधित है; इसका उपयोग घोषणा की एक प्रकाशन स्थिति के रूप में नहीं किया जाता है।
+
+## स्रोत के साथ स्थानीय परिवर्तन की तुलना करें
+
+लाइन **प्रदर्शन** प्रक्रिया को खुला है। तुलना विंडो में फ़ाइल पथ, **स्रोत बदलें** और बदलती रेखाएं दिखाई देती हैं। यदि स्रोत को मान्यता दी जा सकती है, तो संबंधित मॉड्यूल जानकारी अन्य मामले में दिखाया गया है मैनुअल संपादन जानकारी।
+
+<a className="zn-doc-figure" href="/images/panel/content-appearance-20261026/details/d23-sablon-karsilastirma-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi9kZXRhaWxzL2QyMy1zYWJsb24ta2Fyc2lsYXN0aXJtYS1oaS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29udGVudC1hcHBlYXJhbmNlLTIwMjYxMDI2L2RldGFpbHMvZDIzLXNhYmxvbi1rYXJzaWxhc3Rpcm1hLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuCkq+CkvOCkvuCkh+Cksiwg4KS44KWN4KSw4KWL4KSkIOCkrOCkpuCksuClh+Ckgiwg4KSF4KSC4KSk4KSwLCDgpJPgpKrgpKgg4KSr4KS84KS+4KSH4KSyLCBPSyIsImxvY2FsZSI6ImhpIiwibGF5b3V0Ijp7IndpZHRoIjo5NTMsImhlaWdodCI6ODk4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo5MDUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDUwMzY3MjYxMjgwMTY3ODksInkiOjAuMDU2ODk3MjcxNzE0OTIyMDUsIngyIjowLjQ0MDIyMTY2ODQxNTUyOTksInkyIjowLjA4MjI4MzU0Njc3MDYwMTMzLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjQ1MTc2NDE2NTc5MjIzNTA1LCJ5IjowLjA1Njg5NzI3MTcxNDkyMjA1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4xOTExMjM0MjYwMjMwODUsInkiOjAuMTIyNDk0NDMyMDcxMjY5NDksIngyIjowLjMxNDc0NjE5NjIyMjQ1NTQsInkyIjowLjE1MjAwNDQ1NDM0Mjk4NDQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMzI2Mjg4NjkzNTk5MTYwNiwieSI6MC4xMjI0OTQ0MzIwNzEyNjk0OSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDMxNDc5NTM4MzAwMTA0OTMsInkiOjAuMTY1MzY3NDgzMjk2MjEzOCwieDIiOjAuOTc0ODE2MzY5MzU5OTE2LCJ5MiI6MC44OTQyMDkzNTQxMjAyNjczLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4NjM1ODg2NjczNjYyMTIsInkiOjAuMTY1MzY3NDgzMjk2MjEzOCwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNzQ3Njg4MjIxNDA2MDg2LCJ5IjowLjkxMzE0MDMxMTgwNDAwODksIngyIjowLjg1Nzk4MTM3NDYwNjUwNTgsInkyIjowLjk1NTQ1NjU3MDE1NTkwMiwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44Njk1MjM4NzE5ODMyMTA5LCJ5IjowLjkxMzE0MDMxMTgwNDAwODksInRleHQiOiI0IiwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjg3MjY3MTgyNTgxMzIyMTQsInkiOjAuOTEzMTQwMzExODA0MDA4OSwieDIiOjAuOTU1OTI4NjQ2Mzc5ODUzMSwieTIiOjAuOTU1NDU2NTcwMTU1OTAyLCJjb2xvciI6IiNmYjcxODUiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2NzQ3MTE0Mzc1NjU1ODIsInkiOjAuOTEzMTQwMzExODA0MDA4OSwidGV4dCI6IjUiLCJjb2xvciI6IiNmYjcxODUiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvZGV0YWlscy9kMjMtc2FibG9uLWthcnNpbGFzdGlybWEucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi9kZXRhaWxzL2QyMy1zYWJsb24ta2Fyc2lsYXN0aXJtYS1oaS5wbmcifX0= */}
+<img src="/images/panel/content-appearance-20261026/details/d23-sablon-karsilastirma-hi.png" alt="File, Change source, Difference, Open File, OK" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. फ़ाइल">उस फ़ाइल के तरीके की जांच करें जो तुलना में है।</Card>
+  <Card title="2. स्रोत बदलें">मैनुअल संपादन या मान्यता प्राप्त मॉड्यूल जानकारी की जाँच करें।</Card>
+  <Card title="3. अंतर">Compare and add-on line.</Card>
+  <Card title="4. ओपन फाइल">Switch to file संपादक to make the correct.</Card>
+  <Card title="5. ठीक">तुलना को बचाने के बिना बंद हो जाता है।</Card>
+</CardGroup>
+
+लाइन को एक साथ हटाए गए लाइन के साथ जोड़ा गया चेक करें। लाइन नंबर आपको परिवर्तन का स्थान खोजने में मदद करता है। उदाहरण के लिए, यदि अकेले कोने त्रिज्या बदल गया है, तो आप संबंधित शैली लाइन पर ध्यान केंद्रित कर सकते हैं।
+
+**ओपन फाइल**, [टेम्पलेट्स](/hi/guides/templates) संपादक को ले लो। संपादक की शुद्धता आपने यहाँ **सेव** बटन के साथ पूरा किया। **ठीक** या X एकमात्र तुलना विंडो को बंद कर देता है।
+
+## एक फ़ाइल वापस पाने के लिए
+
+कोड की प्रतिलिपि प्राप्त करें जो आप रक्षा करेंगे। संबंधित लाइन **Undo** प्रक्रिया को खोलती है; पुष्टि में फ़ाइल की जांच और पूरा करती है। यह प्रक्रिया स्थानीय अनुकूलन को पुनर्स्थापित करती है। इसका उपयोग संपादन के दौरान एक कीस्ट्रोक वापस पाने या इतिहास के अतीत का चयन करने के लिए नहीं किया जाता है।
+
+संपादक से पहले, जो पंजीकरण में फ़ाइल से संबंधित है जो स्रोत के लिए भुगतान नहीं किया गया है। वापस पाने के बाद सूची और प्रभावित साइट पृष्ठ की जाँच करें।
+
+## चयनित दायरे में सभी परिवर्तनों को वापस प्राप्त करें
+
+**Undo all टेम्पलेट Changes**A सामान्य टेम्पलेट या AdminCP क्षेत्र, जो खुला है करने के लिए लागू किया। पहले आवश्यक फ़ाइलों का निर्यात करें; सही दायरे का चयन करें और अनुमोदन पूरा करें।
+
+यदि परिणाम आंशिक सफलता की सूचना दी जाती है तो शेष फ़ाइलों की जाँच करें। यदि आप नई कर्नेल संस्करण [पुराने टेम्पलेट](/hi/guides/outdated-templates) Go के साथ संगतता के लिए फ़ाइल को अद्यतन करते हैं तो गाइड पर जाएं।

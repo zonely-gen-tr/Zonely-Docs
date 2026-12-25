@@ -1,0 +1,95 @@
+---
+title: "Mẫu"
+description: "Tìm sắc thái, bảng quản lý và ngôn ngữ; soạn thảo nó và lưu tập tin mở."
+icon: "/images/doc-icons/rehberler--sablonlar.svg"
+---
+
+## Cho đội bạn truy cập tập tin
+
+Bạn có khả năng chỉnh sửa mẫu trên bảng điều khiển. Nếu thành viên nhóm cần một trình khách SAP, người sở hữu nơi Mạng sẽ mở SFT Go trên trang mẫu.
+
+**SFTPGo** · [Windows](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Windows.zip) · [Linux](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Linux.zip) · [SHA256](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest)
+
+[Đọc hướng dẫn cài đặt dịch vụ](/vi/guides/service-installation)
+
+Hãy nhập đường dẫn đầy đủ của thư mục sftp dưới thư mục cá nhân. Hãy chia sẻ chỉ thư mục này. Máy riêng cần thiết hệ thống tập tin chung và kết nối quản lý tư nhân.
+
+<a className="zn-doc-figure" href="/images/guide-202612/vi/sftp.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi92aS9zZnRwLnBuZyIsICJvcmlnaW5hbFNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi92aS9zZnRwLXNvdXJjZS5wbmciLCAiYWx0IjogIktp4buDbSB0cmEgdHJ1eSBj4bqtcCBt4bqrdSB2w6Aga+G6v3QgbuG7kWkiLCAiaHRtbEltYWdlIjogdHJ1ZSwgImxvY2FsZSI6ICJ2aSIsICJsYXlvdXQiOiB7IndpZHRoIjogNjkyLCAiaGVpZ2h0IjogNDE0LCAiaW1hZ2VYIjogMCwgImltYWdlWSI6IDAsICJpbWFnZVdpZHRoIjogNjkyLCAiYmFja2dyb3VuZCI6ICIjMGIxMTFiIiwgInRyYW5zcGFyZW50IjogZmFsc2V9LCAic2hhcGVzIjogW3sidHlwZSI6ICJyZWN0IiwgIngiOiAwLjA3NDQzMzY1Njk1NzkyODgsICJ5IjogMC42MTg5MTg5MTg5MTg5MTg5LCAieDIiOiAwLjkyNTU2NjM0MzA0MjA3MTIsICJ5MiI6IDAuNzQ4NjQ4NjQ4NjQ4NjQ4NywgImNvbG9yIjogIiM2MGE1ZmEiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjA0MzY4OTMyMDM4ODM0OTUxNiwgInkiOiAwLjY4Mzc4Mzc4Mzc4Mzc4MzgsICJjb2xvciI6ICIjNjBhNWZhIiwgInRleHQiOiAiMSIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX0sIHsidHlwZSI6ICJyZWN0IiwgIngiOiAwLjYxNDg4NjczMTM5MTU4NTgsICJ5IjogMC43OTE4OTE4OTE4OTE4OTE5LCAieDIiOiAwLjgzMTcxNTIxMDM1NTk4NzEsICJ5MiI6IDAuOTA4MTA4MTA4MTA4MTA4MiwgImNvbG9yIjogIiNiMTk2ZmYiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjU4NDE0MjM5NDgyMjAwNjUsICJ5IjogMC44NTEzNTEzNTEzNTEzNTEzLCAiY29sb3IiOiAiI2IxOTZmZiIsICJ0ZXh0IjogIjIiLCAid2lkdGgiOiAyLCAidW5pdCI6IDF9XX0= */}
+<img src="/images/guide-202612/vi/sftp.png" alt="Kiểm tra truy cập mẫu và kết nối" />
+{/* ze:END */}
+</a>
+
+1. Hãy nhập chìa khóa tạo ra trong khi thiết lập. Cung cấp quyền truy cập riêng cho mỗi thành viên nhóm.
+2. Kiểm tra và lưu kết nối. Hãy dùng tài khoản thử ra để xác nhận chỉ vùng làm việc được chỉ nhìn thấy.
+
+   `connection/sftpgo.json → api_key` · `SFTP 2022`
+
+**Mẫu**là công cụ soạn thảo tập tin và mã của bảng điều khiển. Bạn có thể mở trang chủ đề, quản lý xem tập tin và tập tin dịch thuật ở đây. Để sẵn sàng logo, màu và thiết lập trình đơn [Bộ xây dựng trang](/vi/guides/page-builder) Dùng phần đó đi.
+
+## Chọn khu vực làm việc
+
+Màn hình **httpdocs** mở vị trí. Chọn khoảng trống bạn sẽ sửa đổi từ thư mục ở giữa. Vị trí hiện thời của thanh chỉ trên cùng cho thấy bạn mở vùng bên trái.
+
+<a className="zn-doc-figure" href="/images/panel/content-appearance-20261026/tasarim-araclari-black/09-sablon-kokleri-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzA5LXNhYmxvbi1rb2tsZXJpLXZpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8wOS1zYWJsb24ta29rbGVyaS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJM4buLY2ggc+G7rSB0aMawIG3hu6VjLCB0w6xtIGtp4bq/bSB2w6AgeHXhuqV0IGto4bqpdSwga2h1IHbhu7FjIGzDoG0gdmnhu4djIiwibG9jYWxlIjoidmkiLCJsYXlvdXQiOnsid2lkdGgiOjEzMzAsImhlaWdodCI6NzA4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjgyLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzMzgzNDU4NjQ2NjE2NTQxLCJ5IjowLjA2MzU1OTMyMjAzMzg5ODMsIngyIjowLjIyNTU2MzkwOTc3NDQzNjA4LCJ5MiI6MC4xMzcwMDU2NDk3MTc1MTQxLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjIzMzgzNDU4NjQ2NjE2NTQyLCJ5IjowLjA2MzU1OTMyMjAzMzg5ODMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjY4ODg4NjI3ODE5NTQ4ODgsInkiOjAuMDY0OTcxNzUxNDEyNDI5MzgsIngyIjowLjk2NTQxMzUzMzgzNDU4NjUsInkyIjowLjEyNzExODY0NDA2Nzc5NjYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTczNjg0MjEwNTI2MzE1OCwieSI6MC4wNjQ5NzE3NTE0MTI0MjkzOCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjM3NTkzOTg0OTYyNDA2MDIsInkiOjAuMjA2OTIwOTAzOTU0ODAyMjUsIngyIjowLjk3NzQ0MzYwOTAyMjU1NjMsInkyIjowLjk1NzYyNzExODY0NDA2NzgsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTg1NzE0Mjg1NzE0Mjg1OCwieSI6MC4yMDY5MjA5MDM5NTQ4MDIyNSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8wOS1zYWJsb24ta29rbGVyaS5wbmciLCJ2aSI6Ii9pbWFnZXMvcGFuZWwvY29udGVudC1hcHBlYXJhbmNlLTIwMjYxMDI2L3Rhc2FyaW0tYXJhY2xhcmktYmxhY2svMDktc2FibG9uLWtva2xlcmktdmkucG5nIn19 */}
+<img src="/images/panel/content-appearance-20261026/tasarim-araclari-black/09-sablon-kokleri-vi.png" alt="Directory history, Search and export, Working areas" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Lịch sử thư mục">Trở lại với httpdocs bên trái và tên thư mục bạn mở.</Card>
+  <Card title="2. Tìm kiếm và xuất">Tìm kiếm trong thư mục hiện thời; mở ZIP hay SFTP công cụ nếu nó có trên máy phục vụ.</Card>
+  <Card title="3 Khu vực làm việc">Mở các thư mục chủ đề, sắc thái, Quản trị và Ngôn ngữ ở đây.</Card>
+</CardGroup>
+
+Sắc thái được dùng trong thư mục, mà có tên của sắc thái hoạt động, **Thẻ** Nguồn tài nguyên sắc thái truy cập, **Tin tức** tới bảng điều khiển tập tin, **Nhà** lấy tập tin ngôn ngữ. Kiểm tra đường dẫn thư mục trước khi mở tập tin.
+
+## Tìm tập tin
+
+Hãy nhập thư mục và mở thư mục con tương ứng. **Tìm kiếm** Gõ một phần của tên tập tin vào trường. Tìm kiếm không thể đặt tên trong thư mục hiện thời; không tạo tìm kiếm văn bản trong mọi thư mục con.
+
+<a className="zn-doc-figure" href="/images/panel/content-appearance-20261026/tasarim-araclari-black/10-sablon-dosyalar-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzEwLXNhYmxvbi1kb3N5YWxhci12aS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29udGVudC1hcHBlYXJhbmNlLTIwMjYxMDI2L3Rhc2FyaW0tYXJhY2xhcmktYmxhY2svMTAtc2FibG9uLWRvc3lhbGFyLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Ilbhu4sgdHLDrSBj4bunYSB04bqtcCB0aW4sIHTDrG0ga2nhur9tIHRyw6puIHRoxrAgbeG7pWMgaGnhu4duIHRo4budaSwgbeG7nyB04bqtcCB0aW4iLCJsb2NhbGUiOiJ2aSIsImxheW91dCI6eyJ3aWR0aCI6MTMzMCwiaGVpZ2h0Ijo3MDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyODIsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMjQ5NjI0MDYwMTUwMzc1OTQsInkiOjAuMDc3NjgzNjE1ODE5MjA5MDUsIngyIjowLjQ5MTA0NzkzMjMzMDgyNzA1LCJ5MiI6MC4xMTQ0MDY3Nzk2NjEwMTY5NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC40OTkzMTg2MDkwMjI1NTYzNywieSI6MC4wNzc2ODM2MTU4MTkyMDkwNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNzU3NjgzMjcwNjc2NjkxNywieSI6MC4wNzc2ODM2MTU4MTkyMDkwNSwieDIiOjAuODk5MDM2NjU0MTM1MzM4NCwieTIiOjAuMTE0NDA2Nzc5NjYxMDE2OTUsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTA3MzA3MzMwODI3MDY3NywieSI6MC4wNzc2ODM2MTU4MTkyMDkwNSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjM3NTkzOTg0OTYyNDA2MDIsInkiOjAuMjA2OTIwOTAzOTU0ODAyMjUsIngyIjowLjk3NzQ0MzYwOTAyMjU1NjMsInkyIjowLjMwMTU1MzY3MjMxNjM4NDIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTg1NzE0Mjg1NzE0Mjg1OCwieSI6MC4yMDY5MjA5MDM5NTQ4MDIyNSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8xMC1zYWJsb24tZG9zeWFsYXIucG5nIiwidmkiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzEwLXNhYmxvbi1kb3N5YWxhci12aS5wbmcifX0= */}
+<img src="/images/panel/content-appearance-20261026/tasarim-araclari-black/10-sablon-dosyalar-vi.png" alt="The location of the file, search on the current directory, open the file" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Vị trí của tập tin">Thanh trên đường cho thấy trong thư mục là cái nào.</Card>
+  <Card title="2. Tìm kiếm trong thư mục hiện thời">Gõ một phần của tên tập tin. Tìm kiếm này không quét thư mục con.</Card>
+  <Card title="3. Mở tập tin">In vào tên tập tin; mở trong trình đơn ba điểm và có ZIP lựa chọn.</Card>
+</CardGroup>
+
+Mở trình soạn thảo bằng cách nhấn vào tên của tập tin. Có sẵn trong trình đơn tiến trình của dòng **Mở** và **Tải về ZIP** Công cụ, trong tập tin thích hợp với bộ điều khiển cục bộ **Thay thế** kiến thức và **Phục hồi** Công cụ có sẵn ở đó.
+
+## Sửa và lưu mã #
+
+Kiểm tra tập tin mở từ đầu trang của trình soạn thảo. Thay đổi trường mã. **Mã định dạng** Điều chỉnh khoảng cách tạm thời; **Toàn màn hình** Mở rộng công việc. **Thông tin về đường**hiển thị số dòng nội dung mở.
+
+<a className="zn-doc-figure" href="/images/panel/content-appearance-20261026/tasarim-araclari-black/11-sablon-editoru-vi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzExLXNhYmxvbi1lZGl0b3J1LXZpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8xMS1zYWJsb24tZWRpdG9ydS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJN4bufIHThuq1wIHRpbiwgY8O0bmcgY+G7pSBzb+G6oW4gdGjhuqNvLCB0aMO0bmcgdGluIGTDsm5nLCBMxrB1IiwibG9jYWxlIjoidmkiLCJsYXlvdXQiOnsid2lkdGgiOjk5MywiaGVpZ2h0Ijo5OTgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjk0NSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDgzMzgzNjg1ODAwNjA0MiwieSI6MC4wNDk1OTkxOTgzOTY3OTM1OSwieDIiOjAuNDAyMjA2MDY3NDcyMzA2MTQsInkyIjowLjA3MzY0NzI5NDU4OTE3ODM2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjQxMzI4MzYxMDI3MTkwMzMsInkiOjAuMDQ5NTk5MTk4Mzk2NzkzNTksInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjgxODczMTExNzgyNDc3MzQsInkiOjAuMDM5MDc4MTU2MzEyNjI1MjUsIngyIjowLjk1NzcwMzkyNzQ5MjQ0NzEsInkyIjowLjA4MTE2MjMyNDY0OTI5ODYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY4NzgxNDcwMjkyMDQ0MywieSI6MC4wMzkwNzgxNTYzMTI2MjUyNSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ4MzM4MzY4NTgwMDYwNDIsInkiOjAuMTA2MjEyNDI0ODQ5Njk5NCwieDIiOjAuMDg1OTc2ODM3ODY1MDU1MzksInkyIjowLjEyMjc0NTQ5MDk4MTk2MzkzLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjA5NzA1NDM4MDY2NDY1MjU2LCJ5IjowLjEwNjIxMjQyNDg0OTY5OTQsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0ODMzODM2ODU4MDA2MDQyLCJ5IjowLjkyOTg1OTcxOTQzODg3NzgsIngyIjowLjExMTY0MDg2MTAyNzE5MDMzLCJ5MiI6MC45NjA5MjE4NDM2ODczNzQ4LCJjb2xvciI6IiNmYmJmMjQiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjEyMjcxODQwMzgyNjc4NzUyLCJ5IjowLjkyOTg1OTcxOTQzODg3NzgsInRleHQiOiI0IiwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY29udGVudC1hcHBlYXJhbmNlLTIwMjYxMDI2L3Rhc2FyaW0tYXJhY2xhcmktYmxhY2svMTEtc2FibG9uLWVkaXRvcnUucG5nIiwidmkiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzExLXNhYmxvbi1lZGl0b3J1LXZpLnBuZyJ9fQ== */}
+<img src="/images/panel/content-appearance-20261026/tasarim-araclari-black/11-sablon-editoru-vi.png" alt="Open file, Editor tools, Line information, Save" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Mở tập tin">Kiểm tra tên tập tin trước khi bạn bắt đầu hiệu chỉnh.</Card>
+  <Card title="2. Công cụ biên soạn">Mã đã được định dạng, mở màn hình đầy đủ hoặc đóng trình soạn thảo.</Card>
+  <Card title="Thông tin đường thẳng 3.">Tổng số dòng trong tập tin xuất hiện ở đây.</Card>
+  <Card title="4">Nó lưu mã biên tập tập cho tập tin này.</Card>
+</CardGroup>
+
+**Lưu**chỉ lưu các thay đổi trong tập tin mở. Không phải là tiến trình đăng ký đóng toàn màn hình, hoặc bấm nút X của trình soạn thảo. Sau khi đăng ký, kiểm tra trang Mạng mà tập tin đã ảnh hưởng và kiểm tra kết quả.
+
+Không thể đăng ký chỉ tập tin có khả năng đọc. Tập tin Dual như hình ảnh và phông chữ, không có mã văn bản được sắp xếp. Chuẩn bị và chuẩn bị bản dịch trong tập tin P. p. [Ngôn ngữ](/vi/guides/languages) Sửa MO từ màn hình.
+
+## Xuất tập tin
+
+Trên **Tải về ZIP** là để nén thư mục hiện thời. Hãy dùng ZIP Quá trình dòng để tải về một tập tin hay thư mục con. Bạn có thể cất giữ một bản sao của tập tin đã có trước khi sửa.
+
+## Quay lại để thay đổi hoặc so sánh nó với nguồn mới
+
+**Phục hồi**Gỡ bỏ tùy biến của tập tin riêng và trở về phiên bản nguồn. Hãy lấy bản sao trước khi có mã bạn sẽ bảo vệ. Để cùng nhau xem lại vài tập tin. [Thay đổi mẫu](/vi/guides/template-changes) Mở ra đi.
+
+Cho các tập tin với phiên bản mã nguồn mới sau khi cập nhật lõi [Mẫu đã loại](/vi/guides/outdated-templates) Tới phần. Thay đổi cục bộ để lấy lại mẫu, các tiến trình khác nhau để cập nhật nó với phiên bản nguồn mới.

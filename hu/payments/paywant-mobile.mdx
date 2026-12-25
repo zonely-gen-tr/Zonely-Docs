@@ -1,0 +1,56 @@
+---
+title: "PayWant Mobile"
+description: "Készítse el a mobil gyűjtemény rekordot a PayWant áruházi információkkal."
+icon: "/images/doc-icons/odemeler--paywant-mobile.png"
+---
+
+<img src="/images/doc-icons/odemeler--paywant-mobile.png" alt="PayWant Mobile logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Készítse el a mobil gyűjtemény rekordot a PayWant áruházi információkkal.
+
+## Szerezz Provider információt
+
+A PayWant boltod. **API Tájékoztatás** Szerezd meg az Api Key és az Api Secret Key értékeket a szekcióból. Kezeld a mobil fizetési engedélyt és a PayWant fiókodról a készletbeállításokat.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-paywant-mobile-1-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5d2FudC1tb2JpbGUtMS1odS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1wYXl3YW50LW1vYmlsZS0xLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkFwaSBLZXksIEFwaSBTZWNyZXQgS2V5IiwibG9jYWxlIjoiaHUiLCJsYXlvdXQiOnsid2lkdGgiOjExMzcsImhlaWdodCI6MzkxLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDg5LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAyNDYyNjIwOTMyMjc3OTI0NCwieSI6MC4wNzkyODM4ODc0NjgwMzA3LCJ4MiI6MC45NzE4NTU3NjA3NzM5NjY2LCJ5MiI6MC40NTI2ODU0MjE5OTQ4ODQ5MywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45ODA2NTA4MzU1MzIxMDIsInkiOjAuMDc5MjgzODg3NDY4MDMwNywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDI0NjI2MjA5MzIyNzc5MjQ0LCJ5IjowLjU2NTIxNzM5MTMwNDM0NzgsIngyIjowLjk3MTg1NTc2MDc3Mzk2NjYsInkyIjowLjkzNjA2MTM4MTA3NDE2ODgsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTgwNjUwODM1NTMyMTAyLCJ5IjowLjU2NTIxNzM5MTMwNDM0NzgsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1wYXl3YW50LW1vYmlsZS0xLnBuZyIsImh1IjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXBheXdhbnQtbW9iaWxlLTEtaHUucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-paywant-mobile-1-hu.png" alt="Api Key, Api Secret Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Api kulcsa">Ez az érték be van írva Zonely API Kulcsmező.</Card>
+  <Card title="2. Api titkos kulcs">Ez az érték be van írva Zonely Rejtett Key mező.</Card>
+</CardGroup>
+
+## Készüljetek fel! Zonely rekord
+
+Irányító testület **Store → Fizetési módszerek** Nyisd ki a részt. **Fizetési mód hozzáadása** új nyilvántartásba vételt kell készíteni; **Cím** a név beírása a felhasználó mezőbe. Az infrastruktúra listából **Mobil** Válassz!
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Paywant API Key** | Api Key information of the store to be used in mobile collection. |
+| **Paywant Secret Key** | Api Secret Key information of the same store. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-paywant_mobile-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheXdhbnRfbW9iaWxlLWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1wYXl3YW50X21vYmlsZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJQYXl3YW5DaXR5IG5hbWUgKG9wdGlvbmFsLCBwcm9iYWJseSBkb2VzIG5vdCBuZWVkIGEgdHJhbnNsYXRpb24pIEFQSSBLdWxjcywgUGF5d2FudCBSZWp0ZXR0IEt1bGNzIiwibG9jYWxlIjoiaHUiLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjoxNTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4xODgzMTE2ODgzMTE2ODgzMiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNDYxMDM4OTYxMDM4OTYxLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMTg4MzExNjg4MzExNjg4MzIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjUzODk2MTAzODk2MTAzOSwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuODExNjg4MzExNjg4MzExNywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjUzODk2MTAzODk2MTAzOSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1wYXl3YW50X21vYmlsZS5wbmciLCJodSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGF5d2FudF9tb2JpbGUtaHUucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-paywant_mobile-hu.png" alt="Paywant API Key , Paywant Hidden Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Paywant API kapcsoló">Enter a Paywant API Kulcsinformációk ugyanazon szolgáltató számláján.</Card>
+  <Card title="2. Paywant Rejtett kulcs">Enter a Paywant Rejtett Kulcsinformáció ugyanazon szolgáltató számláján.</Card>
+</CardGroup>
+
+## Csatlakoztassa a bejelentőcímet
+
+Miután bejelentkezett **Szerkesztés** Újra megnyitom. **Visszahívás URL** A másoló gomb segítségével a teljes cím megadásával. Továbbítsa ezt a címet, beleértve a szolgáltató értesítési mezejét, lekérdezési paramétereket.
+
+A Noteify cím egyezése a mobil fizetési rekord Call-back URL értékével. Ne mozgassa automatikusan a szokásos PayWant regisztráció címét.
+
+## Kövesd a folyamatot
+
+Kifizetés **Áruház → Kifizetések** Megnyitás a szakaszból. Hasonlítsa össze a szolgáltató tranzakciós számát, összegét és fizetési státuszát a megfelelő regisztrációval. A termék nyomon követése külön nyilvántartásból történik a mérlegbetöltéssel.
+
+[PayWant Mobil forrás](https://www.paywant.com/dosya/Paywant_API_Dokumantasyon_iFrame_v1.1.pdf) · [Fizetési nyilvántartások és történeti adatok](/hu/guides/payment-gateways) · [Fizetési módszerek](/hu/payments/overview)

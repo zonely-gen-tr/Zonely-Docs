@@ -1,0 +1,42 @@
+---
+title: "Pare-feu et circulation"
+description: "Configurez la protection web intégrée et connectez la passerelle Web et de jeu optionnelle."
+icon: "/images/doc-icons/rehberler--guvenlik-duvari.svg"
+---
+
+Sélectionnez une plage de temps dans l'onglet trafic pour examiner les tendances. Les détails du pays apparaissent lorsque les données de localisation sont disponibles.
+
+<a className="zn-doc-figure" href="/images/guide-202612/fr/security.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9mci9zZWN1cml0eS5wbmciLCAib3JpZ2luYWxTcmMiOiAiL2ltYWdlcy9ndWlkZS0yMDI2MTIvZnIvc2VjdXJpdHktc291cmNlLnBuZyIsICJhbHQiOiAiUHJvdGVjdGlvbiBJUCBldCBvbmdsZXRzIGRlIHBhcmUtZmV1IGV4dGVybmVzIiwgImh0bWxJbWFnZSI6IHRydWUsICJsb2NhbGUiOiAiZnIiLCAibGF5b3V0IjogeyJ3aWR0aCI6IDEyMzAsICJoZWlnaHQiOiAxNTcsICJpbWFnZVgiOiAwLCAiaW1hZ2VZIjogMCwgImltYWdlV2lkdGgiOiAxMjMwLCAiYmFja2dyb3VuZCI6ICIjMGIxMTFiIiwgInRyYW5zcGFyZW50IjogZmFsc2V9LCAic2hhcGVzIjogW3sidHlwZSI6ICJyZWN0IiwgIngiOiAwLjEwNTY0NjYzMDIzNjc5NDE3LCAieSI6IDAuNDg1NzE0Mjg1NzE0Mjg1NywgIngyIjogMC4zNjUyMDk0NzE3NjY4NDg4LCAieTIiOiAwLjgyMTQyODU3MTQyODU3MTQsICJjb2xvciI6ICIjNjBhNWZhIiwgIndpZHRoIjogMi41LCAidW5pdCI6IDEsICJmaWxsIjogZmFsc2UsICJ0aGVtZSI6ICJjdXN0b20ifSwgeyJ0eXBlIjogIm51bWJlciIsICJ4IjogMC4wMTU0ODI2OTU4MTA1NjQ2NjMsICJ5IjogMC42NTcxNDI4NTcxNDI4NTcxLCAiY29sb3IiOiAiIzYwYTVmYSIsICJ0ZXh0IjogIjEiLCAid2lkdGgiOiAyLCAidW5pdCI6IDF9LCB7InR5cGUiOiAicmVjdCIsICJ4IjogMC42NTM5MTYyMTEyOTMyNjA1LCAieSI6IDAuNDg1NzE0Mjg1NzE0Mjg1NywgIngyIjogMC43OTY5MDM0NjA4Mzc4ODcxLCAieTIiOiAwLjgyMTQyODU3MTQyODU3MTQsICJjb2xvciI6ICIjYjE5NmZmIiwgIndpZHRoIjogMi41LCAidW5pdCI6IDEsICJmaWxsIjogZmFsc2UsICJ0aGVtZSI6ICJjdXN0b20ifSwgeyJ0eXBlIjogIm51bWJlciIsICJ4IjogMC44MTQyMDc2NTAyNzMyMjQxLCAieSI6IDAuNjU3MTQyODU3MTQyODU3MSwgImNvbG9yIjogIiNiMTk2ZmYiLCAidGV4dCI6ICIyIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfV19 */}
+<img src="/images/guide-202612/fr/security.png" alt="Protection IP et onglets de pare-feu externes" />
+{/* ze:END */}
+</a>
+
+1. Examiner les seuils pour les connexions défectueuses, les codes de vérification incorrects et les violations des règles dans la protection IP.
+2. Utilisez l'onglet de protection externe pour acheminer le trafic via votre propre proxy. Les règles intégrées fonctionnent sans paquet séparé.
+
+## Protection externe du web et des jeux
+
+**WAF** · [Windows](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Windows.zip) · [Linux](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Linux.zip) · [SHA256](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest)
+
+[Lisez le guide d'installation du service](/fr/guides/service-installation)
+
+Vérifiez que le serveur web d'origine fonctionne sur HTTPS avant l'installation. Définissez son adresse IPv4 publique dans la configuration. Pour la passerelle de jeu, spécifiez également l'adresse et le port du serveur de jeu.
+
+`setup.json → site` · `origin` · `game_origin` · `game_port`
+
+<a className="zn-doc-figure" href="/images/guide-202612/fr/edge.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9mci9lZGdlLnBuZyIsICJvcmlnaW5hbFNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9mci9lZGdlLXNvdXJjZS5wbmciLCAiYWx0IjogIkNvbm5leGlvbiBleHRlcm5lIGF1IHBhcmUtZmV1IiwgImh0bWxJbWFnZSI6IHRydWUsICJsb2NhbGUiOiAiZnIiLCAibGF5b3V0IjogeyJ3aWR0aCI6IDY5MiwgImhlaWdodCI6IDQ3MywgImltYWdlWCI6IDAsICJpbWFnZVkiOiAwLCAiaW1hZ2VXaWR0aCI6IDY5MiwgImJhY2tncm91bmQiOiAiIzBiMTExYiIsICJ0cmFuc3BhcmVudCI6IGZhbHNlfSwgInNoYXBlcyI6IFt7InR5cGUiOiAicmVjdCIsICJ4IjogMC4wNzQ0MzM2NTY5NTc5Mjg4LCAieSI6IDAuNDc2MzAzMzE3NTM1NTQ1LCAieDIiOiAwLjkyNTU2NjM0MzA0MjA3MTIsICJ5MiI6IDAuNTkwMDQ3MzkzMzY0OTI5LCAiY29sb3IiOiAiIzYwYTVmYSIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuMDQzNjg5MzIwMzg4MzQ5NTE2LCAieSI6IDAuNTMzMTc1MzU1NDUwMjM3LCAiY29sb3IiOiAiIzYwYTVmYSIsICJ0ZXh0IjogIjEiLCAid2lkdGgiOiAyLCAidW5pdCI6IDF9LCB7InR5cGUiOiAicmVjdCIsICJ4IjogMC4wNzQ0MzM2NTY5NTc5Mjg4LCAieSI6IDAuNjY1ODc2Nzc3MjUxMTg0OSwgIngyIjogMC45MjU1NjYzNDMwNDIwNzEyLCAieTIiOiAwLjc3OTYyMDg1MzA4MDU2ODcsICJjb2xvciI6ICIjYjE5NmZmIiwgIndpZHRoIjogMi41LCAidW5pdCI6IDEsICJmaWxsIjogZmFsc2UsICJ0aGVtZSI6ICJjdXN0b20ifSwgeyJ0eXBlIjogIm51bWJlciIsICJ4IjogMC4wNDM2ODkzMjAzODgzNDk1MTYsICJ5IjogMC43MjI3NDg4MTUxNjU4NzY3LCAiY29sb3IiOiAiI2IxOTZmZiIsICJ0ZXh0IjogIjIiLCAid2lkdGgiOiAyLCAidW5pdCI6IDF9LCB7InR5cGUiOiAicmVjdCIsICJ4IjogMC41MDMyMzYyNDU5NTQ2OTI1LCAieSI6IDAuODE3NTM1NTQ1MDIzNjk2NiwgIngyIjogMC43NTcyODE1NTMzOTgwNTgyLCAieTIiOiAwLjkxOTQzMTI3OTYyMDg1MywgImNvbG9yIjogIiM1OGRiYzEiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjQ3MjQ5MTkwOTM4NTExMzI2LCAieSI6IDAuODY5NjY4MjQ2NDQ1NDk3NywgImNvbG9yIjogIiM1OGRiYzEiLCAidGV4dCI6ICIzIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfV19 */}
+<img src="/images/guide-202612/fr/edge.png" alt="Connexion externe au pare-feu" />
+{/* ze:END */}
+</a>
+
+1. Saisissez l'adresse de gestion. Ceci est séparé de l'adresse du serveur d'origine.
+2. Saisissez la clé de gestion générée lors de l'installation.
+3. Testez la connexion et enregistrez le résultat réussi. Après avoir modifié DNS, chargez le site et vérifiez le journal du trafic.
+
+   `panel.json → waf` · `waf_key`
+
+Si vous avez activé la passerelle du jeu, commencez par un seul joueur de test. Suivez les instructions incluses pour l'envoi des adresses du joueur.
+
+`real-ip/SETUP.txt`

@@ -1,0 +1,78 @@
+---
+title: "Stripe"
+description: "Сопоставление публикуемого ключа, секретного ключа и подписи секретных областей."
+icon: "/images/doc-icons/odemeler--stripe.png"
+---
+
+<img src="/images/doc-icons/odemeler--stripe.png" alt="Stripe logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Сопоставление публикуемого ключа, секретного ключа и подписи секретных областей.
+
+## Получить информацию о провайдере
+
+Stripe приборная панель **API Ключи** Открой часть. Твоя среда **Опубликуемый ключ** и **Секретный ключ** Для Webhook также создается цель; ее ключ отличается от API переключатели.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-stripe-7-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTctcnUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTctc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi0J7Qv9GD0LHQu9C40LrRg9C10LzRi9C5INC60LvRjtGHIiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjYyOCwiaGVpZ2h0IjoxMTMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjU4MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNTg5MTcxOTc0NTIyMjkzLCJ5IjowLjI4MzE4NTg0MDcwNzk2NDYsIngyIjowLjY3Njc1MTU5MjM1NjY4NzksInkyIjowLjYzNzE2ODE0MTU5MjkyMDMsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNjkyNjc1MTU5MjM1NjY4OCwieSI6MC4yODMxODU4NDA3MDc5NjQ2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTcucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTctcnUucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-stripe-7-ru.png" alt="Publishable key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1.Опубликуемый ключ">Копировать ключ в правой верхней части страницы API Switches. Stripe API Switch вводится в Zonely.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-stripe-12-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTEyLXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXN0cmlwZS0xMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQodC+0LfQtNCw0LXQvCDQv9GD0L3QutGCINC90LDQt9C90LDRh9C10L3QuNGPIiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjY5OCwiaGVpZ2h0Ijo3NzMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjY1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNTAxNDMyNjY0NzU2NDQ2OTYsInkiOjAuNDMwNzg5MTMzMjQ3MDg5MywieDIiOjAuOTMyNjY0NzU2NDQ2OTkxNCwieTIiOjAuNDcwODkyNjI2MTMxOTUzNDMsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ2OTkxNDA0MDExNDYxMywieSI6MC40MzA3ODkxMzMyNDcwODkzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC43NTIxNDg5OTcxMzQ2NzA1LCJ5IjowLjkxNzIwNTY5MjEwODY2NzUsIngyIjowLjkzNDA5NzQyMTIwMzQzODQsInkyIjowLjk1NjAxNTUyMzkzMjcyOTYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ4NDI0MDY4NzY3OTA4MywieSI6MC45MTcyMDU2OTIxMDg2Njc1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTEyLnBuZyIsInJ1IjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXN0cmlwZS0xMi1ydS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-stripe-12-ru.png" alt="Create destination" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Конечный URL">Copy Callback URL адрес Zonely платежный журнал.</Card>
+  <Card title="2.Создать пункт назначения">Сохранить целевой тип после выбора конечной точки Webhook и ввода адреса.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-stripe-13-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTEzLXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXN0cmlwZS0xMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQn9C+0LTQv9C40YHRi9Cy0LDQuSDRgdC10LrRgNC10YIiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6NjU4LCJoZWlnaHQiOjMzMCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjEwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA1OTI3MDUxNjcxNzMyNTIzLCJ5IjowLjc3NTc1NzU3NTc1NzU3NTgsIngyIjowLjkzNzY4OTk2OTYwNDg2MzIsInkyIjowLjg4NDg0ODQ4NDg0ODQ4NDksImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTUyODg3NTM3OTkzOTIxLCJ5IjowLjc3NTc1NzU3NTc1NzU3NTgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zdHJpcGUtMTMucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTEzLXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-stripe-13-ru.png" alt="Signing secret" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1.Подписание секрета">Copy этот ключ в разделе Обзор. Stripe Webhook Switch вводится в Zonely.</Card>
+</CardGroup>
+
+## Подготовить запись Zonely
+
+Панель управления **Магазин → Способы оплаты** открывает часть. **Добавить способ оплаты** готовит новую регистрацию; **Название** вводят имя, чтобы показать пользователю поле. Из списка инфраструктуры **Stripe** Выберите.
+
+| Zonely Area | Информация для входа |
+| --- | --- |
+| **API ключ** | Опубликуемый ключ: значение, начинающееся с pk . |
+| **Секретный ключ** | Секретный ключ: значение, начинающееся с sk . |
+| **Webhook Key** | Signing secret value of the Webhook goal: starts with whsec_. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-stripe-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXN0cmlwZS1ydS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktc3RyaXBlLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkFQSSDQmtC70Y7Rhywg0KHQutGA0YvRgtGL0Lkg0LrQu9GO0YcsINC60LvRjtGHIFdlYmhvb2siLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjIwOCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjEzOTQyMzA3NjkyMzA3NjkzLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC4zNDEzNDYxNTM4NDYxNTM4NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjEzOTQyMzA3NjkyMzA3NjkzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4zOTkwMzg0NjE1Mzg0NjE1NiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNjAwOTYxNTM4NDYxNTM4NCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjM5OTAzODQ2MTUzODQ2MTU2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC42NTg2NTM4NDYxNTM4NDYxLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC44NjA1NzY5MjMwNzY5MjMxLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNjU4NjUzODQ2MTUzODQ2MSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1zdHJpcGUucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXN0cmlwZS1ydS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-stripe-ru.png" alt="API Key, Hidden Key, Webhook Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. API коммутатор">Введите ключ API Ключевую информацию на том же аккаунте провайдера.</Card>
+  <Card title="2.Скрытый ключ">Введите информацию о скрытом ключе в том же аккаунте провайдера.</Card>
+  <Card title="3.Ключ Webhook">Enter Webhook Информация о том же аккаунте провайдера.</Card>
+</CardGroup>
+
+## Подключите адрес уведомления
+
+После того, как вы вошли в **Редактировать** Reopen с. **Обновление URL** Получите полный адрес этого проскальзывания с помощью кнопки копирования на строке. Перенесите этот адрес, включая поле уведомлений в провайдере, параметры запроса.
+
+Stripe **Workbench → Webhooks → Создать пункт назначения** Выберите формат события, где ожидается ваша собственная учетная запись и ожидается интеграция. **Конечная точка URL** введите адрес, который вы скопировали из домена. После того, как вы создали целевое значение **Подписывай секрет** Добавьте значение в поле Webhook Key в Zonely.
+
+## Следите за процессом
+
+Оплата **Магазин → Платежи** Открыть из раздела. Сравнить номер транзакции, сумму и статус оплаты провайдера с соответствующей регистрацией. Продукция отслеживается из отдельных записей с загрузкой баланса.
+
+[Источник Стрип](https://docs.stripe.com/webhooks) · [Платежные записи и история](/ru/guides/payment-gateways) · [Методы оплаты](/ru/payments/overview)

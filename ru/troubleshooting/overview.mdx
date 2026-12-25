@@ -1,0 +1,97 @@
+---
+title: "Решение проблем и часто задаваемые вопросы"
+description: "Быстрое диагностическое руководство, основанное на фактических требованиях к поддержке платформы Zonely, решениях проблем на основе категорий и шагах поддержки."
+icon: "/images/doc-icons/ui-life-buoy.svg"
+---
+
+Необходимо определить правильный компонент перед решением проблемы, с которой вы сталкиваетесь на Zonely. Сайт работает независимо от перенаправления доменных имен, плагина игрового сервера (ZonelyCore/WebSender), базы данных или способов оплаты; не влияет напрямую на другое нарушение в одном.
+
+<Accordion title="Следующий шаг – остаться инвалидом">
+
+Убедитесь, что домен указывает на нужный сервер, а страница установки открывается по HTTPS без перенаправлений.
+
+[Автоматическая активация](/ru/getting-started/licenses) · [Установка Zonely](/ru/getting-started/installation)
+
+</Accordion>
+
+---
+
+## Быстрая диагностическая панель
+
+Сосредоточьтесь на соответствующей области, чтобы обнаружить источник проблемы, которая возникает в вашей системе:
+
+<CardGroup cols={2}>
+  <Card title="WAF и экран загрузки" icon="/images/doc-icons/ui-shield-half.svg" href="/ru/troubleshooting/waf-and-loading-screen-preloader">
+    WAF браузера вызов проверки **Не закрывать экран загрузки строго** Проблемы с правилом и закрытие.
+  </Card>
+  <Card title="WebSender / RCON" icon="/images/doc-icons/ui-terminal.svg" href="/ru/troubleshooting/websender-rcon-and-command-delivery-problems">
+    Если команды не передаются на игровой сервер **TCP 8000**, управление портом и брандмауэром разрешает.
+  </Card>
+  <Card title="Cloudflare и SSL" icon="/images/doc-icons/ui-earth.svg" href="/ru/troubleshooting/domain-and-dns">
+    Сравните записи DNS с адресом, указанным хостинг-провайдером. Убедитесь, что сертификат HTTPS действует для вашего домена.
+  </Card>
+  <Card title="AuthMe и шифрование" icon="/images/doc-icons/ui-key-round.svg" href="/ru/troubleshooting/authme-limboauth-and-registration-problems">
+    Для соответствия паролю игроков, которые регистрируются с сайта **SHA256** Hash и LimboAuth MySQL соединение.
+  </Card>
+  <Card title="Электронная почта и SMTP" icon="/images/doc-icons/ui-mail.svg" href="/ru/troubleshooting/email-smtp-and-discord-bot-problems">
+    Если письма активации не приходят, проверьте настройки SMTP и записи SPF и DKIM.
+  </Card>
+</CardGroup>
+
+---
+
+## Страницы решений проблем по темам
+
+Ниже вы можете обратиться к подробным руководствам, которые составлены из 800 фактических запросов на поддержку клиентов и истории билетов.
+
+<CardGroup cols={2}>
+  <Card title="WAF и экран загрузки" icon="/images/doc-icons/ui-shield-half.svg" href="/ru/troubleshooting/waf-and-loading-screen-preloader">
+    Частная проверка браузера Zonely WAF (вызов), правило закрытия экрана загрузки и проблемы 403/цикла.
+  </Card>
+  <Card title="Доменное имя, DNS и Cloudflare" icon="/images/doc-icons/ui-earth.svg" href="/ru/troubleshooting/domain-and-dns">
+    Если открывается другой сайт или возникает цикл перенаправлений, проверьте адрес в DNS, корневую папку сайта и перенаправления HTTPS.
+  </Card>
+  <Card title="Подключение сервера и адрес входа" icon="/images/doc-icons/ui-server.svg" href="/ru/troubleshooting/server-connection-login-address-and-player-status-problems">
+    Игровой сервер `play/oyna` Обязательный адрес, запись SRV для частных портов, количество живых игроков (Query) и перенаправление IP BungeeCord.
+  </Card>
+  <Card title="AuthMe, LimboAuth и регистрация" icon="/images/doc-icons/ui-key-round.svg" href="/ru/troubleshooting/authme-limboauth-and-registration-problems">
+    Ошибка «Enjoy Password» в входе в игру, соответствие шифрования `SHA256` и удаленные разрешения MySQL (порт 3306).
+  </Card>
+  <Card title="WebSender и командная доставка" icon="/images/doc-icons/ui-terminal.svg" href="/ru/troubleshooting/websender-rcon-and-command-delivery-problems">
+    Отсроченные ошибки подключения, доступ к порту 8000 и предотвращение потери команд при онлайн-появлении игрока.
+  </Card>
+  <Card title="ZonelyCore и лицензия" icon="/images/doc-icons/ui-puzzle.svg" href="/ru/troubleshooting/zonelycore-plugin-and-license-problems">
+    Требования к серверу Spigot/Paper, крючки меню GUI и проверка лицензии внешнего IP-адреса.
+  </Card>
+  <Card title="Способы оплаты и Webhook" icon="/images/doc-icons/ui-credit-card.svg" href="/ru/troubleshooting/payment-methods-and-webhook-notification-problems">
+    Проверка уведомлений об оплате.
+  </Card>
+  <Card title="Дизайн, тема и логотип" icon="/images/doc-icons/ui-palette.svg" href="/ru/troubleshooting/design-theme-and-logo-problems">
+    Никаких изменений в Загруженном логотипе, ограничениях по размеру 90-100 КБ и шагах кэширования браузера `Ctrl + F5`.
+  </Card>
+  <Card title="Bedrock и мобильные игроки" icon="/images/doc-icons/ui-smartphone.svg" href="/ru/troubleshooting/bedrock-floodgate-and-mobile-player-problems">
+    Правило регистрации имени пользователя (для регистрации игроков в игры) `^\.?[a-zA-Z0-9_]{3,16}$`.
+  </Card>
+  <Card title="Электронная почта, SMTP и Discord" icon="/images/doc-icons/ui-mail.svg" href="/ru/troubleshooting/email-smtp-and-discord-bot-problems">
+    Порт 587 (TLS)/465 (SSL) разделение, SPF записи и Discord бота Привилегированные намерения шлюза.
+  </Card>
+</CardGroup>
+
+---
+
+## Информация должна предоставлять запрос поддержки, когда вы хотите
+
+Если ваша проблема все еще продолжается, пожалуйста, свяжитесь с нашей технической командой, чтобы решить вашу проблему в одном ответе, пожалуйста, заполните следующую информацию в своем запросе поддержки:
+
+```text title="Шаблон запроса поддержки"
+1. Домен: play.example.com или example.com
+2. Проблема и точный текст ошибки: сообщение на экране или в консоли
+3. Скриншот / журнал консоли: изображение или ссылка на журнал
+4. Серверное ПО и версия: Paper 1.20.4, Purpur 1.21 и т. п.
+5. Последнее изменение: DNS, обновление плагина и т. п.
+6. Страница или URL с ошибкой: /process/... или /login
+```
+
+<Note>
+  Не сообщайте свой пароль, пароль базы данных или скрытые ключи API (Secret Key) в ваших запросах поддержки. Наша техническая команда никогда не попросит вас о вашем пароле.
+</Note>

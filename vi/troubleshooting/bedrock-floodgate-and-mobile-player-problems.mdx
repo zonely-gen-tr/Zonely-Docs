@@ -1,0 +1,31 @@
+---
+title: "Trò chơi điện tử, đá trải sàn, nước lụt và vấn đề người chơi"
+description: "Các máy chơi Bedrock (mobile/consol) không thể đăng ký trên trang web, thiết lập regex cho Floodgate và UUID."
+icon: "/images/doc-icons/ui-smartphone.svg"
+---
+
+Do nó làm giảm hiệu ứng và bổ sung Floodgate, Minecraft Java có thể kết nối đến máy phục vụ của bạn với máy chơi nhạc (Bedrock). Tuy nhiên, nếu bộ lọc tên người dùng nơi Mạng không chấp nhận ký tự đặc biệt của người chơi di động, không có lỗi đăng ký.
+
+---
+
+## Nhiều người thường xuyên hỏi về các vấn đề và giải pháp
+
+<AccordionGroup>
+  <Accordion title="Người chơi trên bảng thông tin nhận lỗi tên người dùng không hợp lệ và không thể ghi nhớ">
+    Thường xuyên không tương thích với yêu cầu hỗ trợ.
+
+    * **Nguyên nhân gốc:** Floodgate tự động thêm một tiền tố cho tên người dùng để phân biệt cầu thủ Bedrock và người chơi Java (tiền tố mặc định là một chấm: `.PlayerName`hay nhấn mạnh: `_PlayerName`Nếu tiêu chuẩn Zonely Bộ lọc đăng ký chỉ cho phép có chữ cái và chữ số (`[a-zA-Z0-9]`), dấu chấm hay gạch dưới dẫn đầu khiến hình dạng được thể hiện *Tên người dùng chứa ký tự không hợp lệ*.
+    * **Giải pháp:**
+      1. Zonely Bảng quản lý -> **Thiết lập đăng ký  Sổ địa chỉ** Vào hóa đơn đi.
+      2. **Tên người dùng** Cập nhật nguyên tắc bằng câu sau:
+         ```regex title="Bộ điều khiển cân bằng màn hình nền được khuyên"
+         ^\.?[a-zA-Z0-9_]{3,16}$
+         ```
+      3. Quy tắc này; một điểm tùy chọn ở đầu tên người dùng (`.`), sau đó 3 đến 16 ký tự dài, chữ số và điểm cuối (`_`) Cho phép tìm thấy bạn.
+  </Accordion>
+
+  <Accordion title="Người chơi Bedrock không cung cấp cho trò chơi khi nó đến từ cửa hàng">
+    * **Làm ngập cửa sổ UUID Phân cách:** Trận Nước Lụt tạo ra một sự đặc biệt UUID Định dạng không mâu thuẫn với cầu thủ Java của Bedrock.
+    * **Giải pháp:** Là một biến số tên người chơi khi sử dụng WebSender hay ZonelyCore trong lệnh giao hàng `%player%` Dùng tham số. Máy chủ của bạn `Floodgate-Spigot.jar` Đảm bảo rằng bổ sung được cập nhật và mạch điện.
+  </Accordion>
+</AccordionGroup>

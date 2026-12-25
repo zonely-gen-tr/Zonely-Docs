@@ -1,0 +1,36 @@
+---
+title: "Zonely API"
+description: "Paneldeki API anahtarınızla mevcut GET ve POST işlemlerini kullanın."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+Bu referansta toplam **507 API işlemi** bulunur: **137 GET**, **370 POST**.
+
+
+## POST · Ürün oluştur
+
+```bash
+curl --request POST \
+  "https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Products&container=ProductsAddController" \
+  --header "X-API-Key: $ZONELY_API_KEY" \
+  --form "name=Başlangıç Paketi" \
+  --form "categoryIDs=1" \
+  --form "details=Paket açıklaması" \
+  --form "price=149" \
+  --form "image=@urun.png"
+```
+
+`siteadresiniz.example` yerine sitenizin adresini yazın. `ZONELY_API_KEY`, yönetim panelinden aldığınız API anahtarıdır. Ürün alanları [Ürün oluştur](/developers/operations/create-products) yer alır.
+
+## GET · Ürünleri listele
+
+```bash
+curl "https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Products&container=ProductsListController&start=0&length=10" \
+  --header "X-API-Key: $ZONELY_API_KEY"
+```
+
+## İstek gönderme
+
+Paneldeki API anahtarınız mevcut işlem adreslerinde geçerlidir. İstek başlığına `X-API-Key` ekleyin; adresteki `main` ve `container` değerlerini ilgili referanstan alın. Gövdeyi işlemin gösterdiği JSON veya form biçiminde gönderin.
+
+[API anahtarı](/developers/api-switch) · [Tüm işlemler](/developers/api-operations) · [İstek örnekleri](/developers/request-samples)

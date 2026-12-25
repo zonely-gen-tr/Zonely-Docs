@@ -1,0 +1,20 @@
+---
+title: "PayNow"
+description: "Egyenlegfeltöltés a PayNow használatával"
+icon: "/images/payments/paynow.png"
+---
+
+<img src="/images/payments/paynow.png" alt="PayNow" width="56" height="56" />
+
+A játékos megadja az összeget, a rendszer pedig fizetéskor létrehozza a tételt.
+
+## Egyenlegfeltöltés a PayNow használatával
+
+1. Válaszd a PayNow lehetőséget az áruház fizetési módjainál.
+2. Add meg az áruház azonosítóját és az API-kulcsot. **Store ID** · [API Key](https://dashboard.paynow.gg/api-keys)
+3. Másold az értesítési URL-t a PayNow felületére, és válaszd ezt az eseményt. `ON_ORDER_COMPLETED`
+4. Írd be az aláírókulcsot a **Webhook Secret** mezőbe, majd mentsd a beállításokat.
+
+Ellenőrizd az éles üzemmódot és az árfolyamot. A jóváírás a rendelés ellenőrzése után történik.
+
+[PayNow Dashboard](https://dashboard.paynow.gg/) · [PayNow Webhooks](https://docs.paynow.gg/webhooks/events/on-order-completed/)

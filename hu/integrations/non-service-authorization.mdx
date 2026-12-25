@@ -1,0 +1,51 @@
+---
+title: "Szolgáltatáson kívüli engedély"
+description: "Vegyük a LuckPerms csoportok egy tartós és tartós a felhasználó vagy a termék."
+icon: "/images/doc-icons/baglantilar--luckperms.svg"
+---
+
+Közvetlenül adhat egy webhely szerepet anélkül, hogy a konzol parancsra várna a játék hatóságán keresztül, a LuckPerms csoporthoz kapcsolódva. Ez a funkció a [LuckPerms](/hu/integrations/luckperms)-t használja kapcsolaton keresztül.
+
+<Note>
+**Közös struktúra:** ZonelyA fő szereprendszer és a SkinsRestorer asztalok közös szerkezetűek, így van egy optimalizált rendszer, ahol nincs extra asztalköltség vagy relé szerver. A játékos tükröződik a szerepben és a hatóság által meghatározott helyszínen, amikor a szerver közvetlenül a játék.
+</Note>
+
+## Készítsétek elő a közös tárolást
+
+[LuckPerms kapcsolat](/hu/integrations/luckperms) teljes. Adatbázis és játék szerver adatbázis **zonely_perms_** Használj előkezelést.
+
+## VIP szerep létrehozása
+
+**Felhasználók → Roller → Szerepek beszúrása** Megnyitja az utat. Típus szerepnév és **Játék Authorization → Authorization Jogosultságok** mező **group.vip** Hozzáadva. Ugyanaz a név LuckPerms oldalán **VIP** A csoport kell. Szerepe a helyszíni engedélyek **Engedélyezés** Válasszon a fülből.
+
+## Válassza ki az időt
+
+**Időtartam** A lap állandó engedélyezése **Korlátlan**a végű engedély **Korlátozott** Válassza ki. Az időt korlátozott szerepben adja meg; például **30d** 30 nap, **10m** 10 perc, és a Rolu-val spórolsz.
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r11-sure-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJJZMWRdMOtcHVzLCBzemVyZXBpZMWRIiwibG9jYWxlIjoiaHUiLCJsYXlvdXQiOnsid2lkdGgiOjkzOSwiaGVpZ2h0IjoyOTgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjg5MSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNjM4OTc3NjM1NzgyNzQ3NiwieSI6MC4yODQ4MTU0MzYyNDE2MTA3NiwieDIiOjAuOTM2MTAyMjM2NDIxNzI1MiwieTIiOjAuNDI1NzU1MDMzNTU3MDQ2OTcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ3ODE2ODI2NDExMDc1NiwieSI6MC4yODQ4MTU0MzYyNDE2MTA3NiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDYzODk3NzYzNTc4Mjc0NzYsInkiOjAuNjUyMjY1MTAwNjcxMTQxLCJ4MiI6MC45MzYxMDIyMzY0MjE3MjUyLCJ5MiI6MC43OTk5MTYxMDczODI1NTA0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0NzgxNjgyNjQxMTA3NTYsInkiOjAuNjUyMjY1MTAwNjcxMTQxLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLnBuZyIsImh1IjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS1odS5wbmcifX0= */}
+<img src="/images/panel/roles-guide-20261025/r11-sure-hu.png" alt="Time Type, Role Time" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Időtípus">Select korlátozott vagy korlátlan számú rozes.</Card>
+  <Card title="2. A szerepidő">Enter a korlátozott engedélyeztetési idő.</Card>
+</CardGroup>
+
+## Csatlakozás a felhasználóhoz vagy a termékhez
+
+<Tabs>
+<Tab title="Felhasználói kijelölés">
+**Roller → Role Ver** Válassza ki a felhasználó és a szerepet, amit készít a képernyőn. **Add ide!** Töltse ki a feladatot a gombbal.
+</Tab>
+<Tab title="Rendezés termékenként">
+Szerkesztés a vonatkozó termékkel. **Általános → A hengereket kijelölik** Válassza ki a területen betöltött szerepet, és mentse a terméket. Időtartam, szerep **Időtartam** A lapon van meghatározva.
+</Tab>
+</Tabs>
+
+## Lásd a maradék időt
+
+Keresse meg a felhasználói rekord a görgős oldalon. Láthatja a dátum és a fennmaradó idő a befejezés jön az óra ikon mellett a rendszeres szerepet. Nincs időszámláló állandó szerepet.
+
+[LuckPerms útmutató](/hu/integrations/luckperms) · [Termékek](/hu/guides/products) · [A szerepbeállítások](/hu/guides/permissions) · [Kapcsolatok és eszközök](/hu/integrations/overview)

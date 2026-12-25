@@ -1,0 +1,37 @@
+---
+title: "मुद्राएँ"
+description: "GET /api/v1/currencies"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[API v1 संदर्भ](/hi/developers/api-v1)
+
+`GET /api/v1/currencies` · `GET /api/v1/currencies/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/currencies?limit=20&offset=0"
+```
+
+सूचियों की अगली अनुरोध में next_offset को offset के रूप में भेजें। null का मतलब आखिरी पृष्ठ है।
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/currencies/1"
+```
+
+कीमतें और शेष दशमलव स्ट्रिंग हैं। संग्रहित कीमत और स्टॉक से चेकआउट राशि या वेरिएंट स्टॉक नहीं निकाला जाता।
+
+## जवाब के फ़ील्ड
+
+| जवाब के फ़ील्ड | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `code` | `string` / `null` |
+| `symbol` | `string` / `null` |
+| `label` | `string` / `null` |
+| `prefix` | `string` / `null` |
+| `suffix` | `string` / `null` |
+| `rate` | `string` / `null` |
+| `is_default` | `boolean` / `null` |

@@ -1,0 +1,44 @@
+---
+title: "Produits"
+description: "GET /api/v1/products"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[Référence de l’API v1](/fr/developers/api-v1)
+
+`GET /api/v1/products` · `GET /api/v1/products/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/products?limit=20&offset=0"
+```
+
+Pour une liste, transmettez next_offset comme offset à la requête suivante. La valeur null indique la dernière page.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/products/1"
+```
+
+Les prix et soldes sont des chaînes décimales. Les valeurs stockées ne calculent ni le total du panier ni les stocks des variantes.
+
+Assainissez les champs HTML avant de les afficher dans une autre application.
+
+## Champs de réponse
+
+| Champs de réponse | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `category_id` | `integer` / `null` |
+| `name` | `string` / `null` |
+| `slug` | `string` / `null` |
+| `description_html` | `string` / `null` |
+| `type` | `string` / `null` |
+| `stored_price` | `string` / `null` |
+| `stored_discounted_price` | `string` / `null` |
+| `discount_expires_at` | `string` / `null` |
+| `stored_stock` | `integer` / `null` |
+| `image_id` | `string` / `null` |
+| `image_type` | `string` / `null` |
+| `created_at` | `string` / `null` |

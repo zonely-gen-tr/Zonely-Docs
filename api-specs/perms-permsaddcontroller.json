@@ -1,0 +1,147 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kayıt oluştur",
+    "version": "1.0",
+    "description": "Kayıt oluştur işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Perms_PermsAddController_POST",
+        "summary": "Kayıt oluştur",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Perms"
+              ],
+              "default": "Perms"
+            },
+            "example": "Perms"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "PermsAddController"
+              ],
+              "default": "PermsAddController"
+            },
+            "example": "PermsAddController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "perms_web": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "durationStatus": {
+                    "type": "string",
+                    "description": "Durum değeri."
+                  },
+                  "duration": {
+                    "type": "string",
+                    "description": "Süre."
+                  },
+                  "prefix_opts": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "reapply": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "default_role": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "banned_role": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "muted_role": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "avatar_frame_value": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "avatar_frame": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "html_perm": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "prefix_game": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "suffix_game": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "permissions": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "weight": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Perms&container=PermsAddController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --form 'perms_web=ALAN_DEGERI' \\\n  --form 'durationStatus=ALAN_DEGERI' \\\n  --form 'duration=ALAN_DEGERI' \\\n  --form 'prefix_opts=ALAN_DEGERI' \\\n  --form 'reapply=ALAN_DEGERI' \\\n  --form 'default_role=ALAN_DEGERI' \\\n  --form 'banned_role=ALAN_DEGERI' \\\n  --form 'muted_role=ALAN_DEGERI' \\\n  --form 'avatar_frame_value=ALAN_DEGERI' \\\n  --form 'avatar_frame=ALAN_DEGERI' \\\n  --form 'html_perm=ALAN_DEGERI' \\\n  --form 'prefix_game=ALAN_DEGERI' \\\n  --form 'suffix_game=ALAN_DEGERI' \\\n  --form 'permissions=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

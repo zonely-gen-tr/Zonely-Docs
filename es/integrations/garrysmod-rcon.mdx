@@ -1,0 +1,53 @@
+---
+title: "Garry’s Mod RCON"
+description: "Coincide con la configuración remota con el registro del servidor."
+icon: "/images/doc-icons/baglantilar--garrysmod-rcon.svg"
+---
+
+Puede enviar comandos de tienda a la consola del servidor de juegos con la conexión Mod RCON de Garry. Antes del servidor, la consola remota, luego preparar el registro en el panel.
+
+## Editar el archivo servidor
+
+Parar y detener el servidor **g/server.cfg/server.cfg** abra el archivo. Utilice las siguientes configuraciones en la sección relevante disponible:
+
+<div className="zn-developer-code">
+
+```text title="garrysmod/cfg/server.cfg"
+rcon_password "YOUR_LONG_UNIQUE_RCON_PASSWORD"
+```
+
+</div>
+
+Prepare los comandos para add-ons como modo de juego o ULX con el formato de consola del plugin relacionado. reiniciar el servidor. Edite su panel de hosting del panel de configuración permanente si recrea el archivo.
+
+## Add panel record
+
+Panel de administración **Tienda → Servidores** abre la parte. Añadir nuevo servidor o editar el registro correspondiente. Registrar su juego **RCON** Seleccione el enlace.
+
+| Panel area | Their |
+| --- | --- |
+| Server address | The game server address accessed from the web server. |
+| RCON Port | External TCP port of RCON service. |
+| RCON Password | rcon_password value. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-rcon-es.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1yY29uLWVzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcmNvbi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJEaXJlY2Npw7NuIElQIGRlbCBzZXJ2aWRvciwgUkNPTiBQdWVydG8sIFJDT04gQ29udHJhc2XDsWEiLCJsb2NhbGUiOiJlcyIsImxheW91dCI6eyJ3aWR0aCI6NzczLCJoZWlnaHQiOjI2MiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC4zMTY3OTM4OTMxMjk3NzA5NiwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjQ3NzA5OTIzNjY0MTIyMTQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC4zMTY3OTM4OTMxMjk3NzA5NiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjUyMjkwMDc2MzM1ODc3ODcsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC42ODMyMDYxMDY4NzAyMjksImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC41MjI5MDA3NjMzNTg3Nzg3LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNzI5MDA3NjMzNTg3Nzg2MywieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjg4OTMxMjk3NzA5OTIzNjYsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC43MjkwMDc2MzM1ODc3ODYzLCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1yY29uLnBuZyIsImVzIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcmNvbi1lcy5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-rcon-es.png" alt="Server IP Address, RCON Port, RCON Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Dirección IP del servidor">Enter la contrapesca en la configuración del servidor.</Card>
+  <Card title="2. Puerto RCON">Enter la contrapesca en la configuración del servidor.</Card>
+  <Card title="3. RCON Password">Enter la contrapesca en la configuración del servidor.</Card>
+</CardGroup>
+
+Prepare RCON TCP acceso con UDP puerto de la conexión de juego. 27015 es un ejemplo de puerto comúnmente utilizado; introduzca el puerto externo de su propio servidor.
+
+## Conecta el producto al servidor
+
+Seleccione este servidor de entrega en el registro de productos. Introduzca el comando de acuerdo con la sintaxis de consola del juego. Modo/plugins que proporcionan el ID del reproductor y el comando también debe ser correcto.
+
+Compruebe la contraseña de consola activa en la dirección de salida y el acceso TCP; error de verificación. Compruebe el comando del producto si la conexión no está funcionando y entregado.
+
+[Fuente del servidor](https://wiki.facepunch.com/gmod/ConVars_In_Garrysmod) · [Campos comunes de RCON](/es/guides/servers#rcon) · [Conexiones y herramientas](/es/integrations/overview)

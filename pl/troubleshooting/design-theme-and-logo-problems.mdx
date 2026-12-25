@@ -1,0 +1,39 @@
+---
+title: "Problemy z designem, tematem i logo"
+description: "Brak zmiany w wysłanym logo, ograniczenie rozmiaru obrazu 90- 100 KB, Ctrl + F5 cache i ustawienia koloru motywu."
+icon: "/images/doc-icons/ui-palette.svg"
+---
+
+Kiedy wizualne i stylowe dostosowania na tematach Zonely, mogą wystąpić, gdy zmiany nie są natychmiast odzwierciedlone z powodu bufora przeglądarki i ograniczeń wielkości pliku.
+
+---
+
+## Najczęściej zadawane problemy i rozwiązania
+
+<AccordionGroup>
+  <Accordion title="Logomu yournetim panelinden yükledim fakat sitede hala eski logo / 'Zonely' görünüyor">
+    Bilety wsparcia są jednym z najczęstszych tematów (* "Nie mogę dodać mojego logo lub napisać Zonely" *).
+
+    * **1. Przeglądarka i Kasza CDN (Najczęstszy powód):**
+      Nowoczesne przeglądarki i Cloudflare zachować logo, favicon i pliki CSS w lokalnej pamięci, aby poprawić prędkość stron internetowych. Nawet jeśli zmienić plik, przeglądarka nadal pokazuje stare logo.
+      * **Roztwór:** Z klawiatury **+ F5** (Dla Mac `Cmd + Shift + R`) Całkowicie czyste pamięci podręcznej przeglądarki naciskając klawisze i odświeżyć stronę wymuszone. Możesz również sprawdzić z innej przeglądarki lub ukrytej karty.
+
+    * **2. Rozmiar pliku i ograniczenia formatowania:**
+      * Twój plik Logo **90- 100 KB** Jeśli rozmiar jest skończony lub jeśli jest to ogromny plik surowy o bardzo wysokiej rozdzielczości, system może przestać instalować ze względu na bezpieczeństwo i optymalizację prędkości.
+      * Twój Logo [TinyPNG](https://tinypng.com/) zkompilowany z narzędziem optymalizacji i przezroczyste tło **Psy** lub **SVG** ponownie zainstalować w formacie.
+
+    * **3. Dokładny obszar Logo:**
+      W tematach Zonely znajdują się oddzielne obszary logo zarówno dla wyglądu pulpitu jak i mobilnego. Upewnij się, że oba obszary są aktualizowane.
+  </Accordion>
+
+  <Accordion title="Zmieniłem kody kolorów, ale przyciski lub menu zostały złamane.">
+    * **Błąd formatu HEX:** Mówimy na początku przy wpisywaniu kodu kolorów (`#`) Pamiętanie znaku (na przykład `#2563eb` zamiast `2563eb` pisanie) prowadzi do koloru przeglądarki i interfejsu, aby włączyć do domyślnego lub przezroczystego koloru.
+    * **Konflikty CSS:** * Special CSS* w panelu zarządzania jest ozdobiony aparat, który nie został zamknięty w kodzie dodanym do pola (`}`) lub jakiekolwiek CSS zasady po znaku paznokcia mogą być nieprawidłowe. Sprawdzić poprawność składni przy dodawaniu niestandardowych CSS.
+  </Accordion>
+
+  <Accordion title="Zainstalowałem Favicon, ale nie zmieniłem się w zakładce przeglądarki">
+    Pliki favicon są najbardziej agresywnymi aktywami buforowanymi przez przeglądarki.
+
+    * **Roztwór:** Twój ulubiony `32x32` lub `64x64` pikseli rozmiar `.ico` lub `.png` Upewnij się, że jest w formacie. Czysta historia przeglądarki i bufora; zmiana będzie całkowicie siedzieć w ciągu 1-2 godzin w zależności od przeglądarki.
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,55 @@
+---
+title: "Shopinext"
+description: "Anslut kundinformation och lagra meddelandeadress."
+icon: "/images/doc-icons/odemeler--shopinext.png"
+---
+
+<img src="/images/doc-icons/odemeler--shopinext.png" alt="Shopinext logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Anslut kundinformation och lagra meddelandeadress.
+
+## Få leverantörsinformation
+
+Shopinext panel **Min kontoinformation → API** öppnar delen. Slutföra din webbplats domännamn och server IP-post om det behövs. Få klientinformation om den godkända länken.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopinext-4-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGluZXh0LTQtc3YucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGluZXh0LTQtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiS3VuZGluZm9ybWF0aW9uIiwibG9jYWxlIjoic3YiLCJsYXlvdXQiOnsid2lkdGgiOjU5NiwiaGVpZ2h0IjoxNjQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjU0OCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNTM2OTEyNzUxNjc3ODUyMzQsInkiOjAuMTgyOTI2ODI5MjY4MjkyNjgsIngyIjowLjk0NjMwODcyNDgzMjIxNDcsInkyIjowLjc4NjU4NTM2NTg1MzY1ODYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYzMDg3MjQ4MzIyMTQ3NiwieSI6MC4xODI5MjY4MjkyNjgyOTI2OCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNob3BpbmV4dC00LnBuZyIsInN2IjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNob3BpbmV4dC00LXN2LnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopinext-4-sv.png" alt="Client Information" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Kundinformation">Client ID och Hidden Key med kopieringsikoner.</Card>
+</CardGroup>
+
+## Förbered Zonely rekord
+
+Ledningspanelen **Store → Betalningsmetoder** öppnar delen. **Lägg till betalningsmetod** förbereder ny registrering med; **Titel** typ namnet för att visa användaren på fältet. Från infrastrukturlistan **Hem » Hem »** Select.
+
+| Zonely Area | Information för att ange |
+| --- | --- |
+| **Klient ID** | Client_id. |
+| **Client Private Key** | Client_secret, owned by the same link. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-shopinext-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpbmV4dC1zdi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktc2hvcGluZXh0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IktsaWVudCBJRCwga2xpZW50IGRvbGQgbnlja2VsIiwibG9jYWxlIjoic3YiLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjoxNzYsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4xNjQ3NzI3MjcyNzI3MjcyNywieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNDAzNDA5MDkwOTA5MDkwOSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjE2NDc3MjcyNzI3MjcyNzI3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC40NzE1OTA5MDkwOTA5MDkxLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC44MzkwNDQ3NDQzMTgxODE4LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNDcxNTkwOTA5MDkwOTA5MSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1zaG9waW5leHQucG5nIiwic3YiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpbmV4dC1zdi5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-shopinext-sv.png" alt="Client ID, Client Hidden Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Kund ID">Enter Client ID i samma leverantörskonto.</Card>
+  <Card title="Kund dold nyckel">Enter Kundens Hemliga nyckelinformation på samma leverantörskonto.</Card>
+</CardGroup>
+
+## Anslut meddelandeadressen
+
+När du har loggat in **Edit** Reopen med. **Callback URL** Få full adress på denna slip med kopiaknappen på linjen. Överför denna adress, inklusive meddelandefältet i leverantören, frågaparametrar.
+
+Skriv Callback URL-värdet som genereras för denna registrering i meddelandefältet på Shopinext. Kontrollera att kundinformation och definierad webbplats / IP-information i autentiseringsfel tillhör samma länk.
+
+## Följ processen
+
+Betalning **Store → Betalningar** Öppna från avsnittet. Jämför leverantörens transaktionsnummer, belopp och betalningsstatus med motsvarande registrering. Produkten övervakas från separata poster med balansbelastningen.
+
+[Shopinext källa](https://api.shopinext.com/) · [Betalningsregister och historia](/sv/guides/payment-gateways) · [Betalningsmetoder](/sv/payments/overview)

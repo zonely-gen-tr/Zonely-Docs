@@ -1,0 +1,50 @@
+---
+title: "LimboAuth"
+description: "Introduction configuration with Zonely accounts on Velocity."
+icon: "/images/doc-icons/baglantilar--limboauth.svg"
+---
+
+LimboAuth provides access to site accounts on Velocity proxy. User name mapping **userslist.nick** uses the field.
+
+## Install Velocity packages
+
+[From LimboAuth installation page](https://github.com/zonely-gen-tr/zonely-limboauth/blob/main/docs/KURULUM.md) Suitable for the Velocity version you use **LimboAuth** and **LimboAPI** Get distributions. Two JAR files are Velocity **plugs/** Put it in the folder. The Java version of Proxy should be compatible with the packages you choose.
+
+## Connect database
+
+Zonely panel **Settings → Database** open the part. Get the address, port, name and access information of your own database. The first formed **plug-ins/limboauth/config.yml** Edit the existing database section in the file.
+
+<div className="zn-developer-code">
+
+```yaml title="LimboAuth · database section"
+database:
+  storage-type: MYSQL
+  hostname: 'db.example.com:3306'
+  user: 'zonely_game'
+  password: 'DATABASE_PASSWORD'
+  database: 'zonely'
+```
+
+</div>
+
+**hostname** The value includes the address and port together. Account name **nick**, password **password** read from column. Used for AuthMe **subname** Do not carry the map to this link.
+
+## Edit account options
+
+<div className="zn-developer-code">
+
+```yaml title="Relevant main options"
+main:
+  protect-website-accounts: true
+  password-change-check-millis: 5000
+```
+
+</div>
+
+**protect-website-accounts**manages to protect site accounts from being deleted from the game. **password-change-check-millis**The reflection range of password change to open session. Protect your existing password format; bcrypt and old AuthMe SHA records are explained in the add-on documents.
+
+## Refer to the lobby
+
+Velocity **velocity.toml** Identify your own lobby server in the file. After restarting proxy, check the plugin installation and SQL link. Check proxy server addresses if the login is not successful.
+
+[Official installation](https://github.com/zonely-gen-tr/zonely-limboauth) · [AuthMe](/en/integrations/authme) · [Connections and tools](/en/integrations/overview)

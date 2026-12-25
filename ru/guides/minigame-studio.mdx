@@ -1,0 +1,171 @@
+---
+title: "Мини-игровая студия"
+description: "Подготовьте игровую информацию, HTML-код, схему и награды; проверьте предварительный просмотр и консоль."
+icon: "/images/doc-icons/rehberler--mini-oyunlar.svg"
+---
+
+## Подключите многопользовательскую игру
+
+Откройте вкладку серверы мини-игр. Пакет устанавливает шлюз Socket.IO вместе с Redis для данных комнаты. Подготовьте игровые файлы и правила отдельно.
+
+**Minigame** · [Windows](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Windows.zip) · [Linux](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Linux.zip) · [SHA256](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest)
+
+[Прочитайте руководство по установке сервиса](/ru/guides/service-installation)
+
+<a className="zn-doc-figure" href="/images/guide-202612/ru/gateway.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9ydS9nYXRld2F5LnBuZyIsICJvcmlnaW5hbFNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9ydS9nYXRld2F5LXNvdXJjZS5wbmciLCAiYWx0IjogItCQ0LTRgNC10YEg0LjQs9GA0L7QstC+0LPQviDRiNC70Y7Qt9CwINC4INGC0LXRgdGCINC90LAg0YHQvtC10LTQuNC90LXQvdC40LUiLCAiaHRtbEltYWdlIjogdHJ1ZSwgImxvY2FsZSI6ICJydSIsICJsYXlvdXQiOiB7IndpZHRoIjogMTAzOSwgImhlaWdodCI6IDQ0OSwgImltYWdlWCI6IDAsICJpbWFnZVkiOiAwLCAiaW1hZ2VXaWR0aCI6IDEwMzksICJiYWNrZ3JvdW5kIjogIiMwYjExMWIiLCAidHJhbnNwYXJlbnQiOiBmYWxzZX0sICJzaGFwZXMiOiBbeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuMDQ5NTY4OTY1NTE3MjQxMzgsICJ5IjogMC42NjgzMjkxNzcwNTczNTY2LCAieDIiOiAwLjk1MDQzMTAzNDQ4Mjc1ODcsICJ5MiI6IDAuNzg4MDI5OTI1MTg3MDMyNCwgImNvbG9yIjogIiM2MGE1ZmEiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjAyOTA5NDgyNzU4NjIwNjg5NiwgInkiOiAwLjcyODE3OTU1MTEyMjE5NDYsICJjb2xvciI6ICIjNjBhNWZhIiwgInRleHQiOiAiMSIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX0sIHsidHlwZSI6ICJyZWN0IiwgIngiOiAwLjYyOTMxMDM0NDgyNzU4NjIsICJ5IjogMC44Mjc5MzAxNzQ1NjM1OTEsICJ4MiI6IDAuODQxNTk0ODI3NTg2MjA2OSwgInkyIjogMC45MzUxNjIwOTQ3NjMwOTIzLCAiY29sb3IiOiAiI2IxOTZmZiIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuNjA4ODM2MjA2ODk2NTUxNywgInkiOiAwLjg4Mjc5MzAxNzQ1NjM1OTEsICJjb2xvciI6ICIjYjE5NmZmIiwgInRleHQiOiAiMiIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX1dfQ== */}
+<img src="/images/guide-202612/ru/gateway.png" alt="Адрес игрового шлюза и тест на соединение" />
+{/* ze:END */}
+</a>
+
+1. Скопируйте адрес шлюза из файла соединения, проверьте, что домен службы указывает на правильный сервер.
+2. Проверьте соединение и сохраните. Во время регистрации шлюз должен достичь вашего сайта по HTTPS.
+
+   `panel.json → game`
+
+## Подробности игры и тест комнаты
+
+Добавить игру во вкладку игры. Проверьте ее имя и файл ввода. Используйте имена событий из раздела разработчика. Откройте одну комнату с двумя разными учетными записями. Проверьте движение, забив, уходя и воссоединяясь на обоих экранах.
+
+## Добавить код игры
+
+**Мини-игровые коды** Откройте вид кода вкладки. Скопируйте все следующие примеры и вставьте их в это поле; HTML, CSS и JavaScript включены в один и тот же код.
+
+```html title="Light Hunt — мини-игровые коды"
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title></title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090e20}
+canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+</style>
+<canvas tabindex="0" aria-label="Соберите свет и избегайте красных шаров"></canvas>
+<script>
+const c=document.querySelector('canvas'),g=c.getContext('2d');
+let w,h,p,stars,foes,count,lives,mode,shield,last=0,target=null,elapsed=0;
+const keys=new Set(),goal=12;
+function size(){w=innerWidth;h=innerHeight;c.width=w*devicePixelRatio;c.height=h*devicePixelRatio;g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);reset()}
+function point(){return{x:24+Math.random()*Math.max(1,w-48),y:85+Math.random()*Math.max(1,h-115)}}
+function reset(){p={x:w/2,y:h/2};stars=Array.from({length:7},point);foes=Array.from({length:3},(_,i)=>({x:(i+1)*w/4,y:90,vx:65+i*15,vy:50+i*15}));count=0;lives=3;mode='play';shield=1.5;elapsed=0;target=null;keys.clear()}
+function aim(e){const r=c.getBoundingClientRect();target={x:e.clientX-r.left,y:e.clientY-r.top}}
+c.onpointermove=aim;
+c.onpointerdown=e=>{c.focus();if(mode!=='play')reset();aim(e)};
+c.onkeydown=e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(mode!=='play'&&(e.key===' '||e.key==='Enter'))reset();keys.add(e.key.toLowerCase())};
+c.onkeyup=e=>keys.delete(e.key.toLowerCase());
+onblur=()=>keys.clear();onresize=size;
+function ball(x,y,r,color){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=color;g.fill()}
+function frame(t){const dt=Math.min((t-last)/1000||0,.035);last=t;elapsed+=dt;
+if(mode==='play'){
+ shield=Math.max(0,shield-dt);
+ let dx=0,dy=0;if(keys.has('a')||keys.has('arrowleft'))dx--;if(keys.has('d')||keys.has('arrowright'))dx++;if(keys.has('w')||keys.has('arrowup'))dy--;if(keys.has('s')||keys.has('arrowdown'))dy++;
+ if(dx||dy){target=null;const n=Math.hypot(dx,dy);p.x+=dx/n*280*dt;p.y+=dy/n*280*dt}
+ else if(target){const x=target.x-p.x,y=target.y-p.y,n=Math.hypot(x,y),step=Math.min(n,320*dt);if(n){p.x+=x/n*step;p.y+=y/n*step}}
+ p.x=Math.max(16,Math.min(w-16,p.x));p.y=Math.max(72,Math.min(h-16,p.y));
+ for(let i=0;i<stars.length;i++)if(Math.hypot(p.x-stars[i].x,p.y-stars[i].y)<25){count++;stars[i]=point();if(count>=goal){mode='win';break}}
+ for(const f of foes){f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.x<16||f.x>w-16){f.vx*=-1;f.x=Math.max(16,Math.min(w-16,f.x))}if(f.y<75||f.y>h-16){f.vy*=-1;f.y=Math.max(75,Math.min(h-16,f.y))}if(mode==='play'&&!shield&&Math.hypot(p.x-f.x,p.y-f.y)<29){lives--;shield=1.5;if(!lives)mode='lose'}}
+}
+g.fillStyle='#090e20';g.fillRect(0,0,w,h);
+g.strokeStyle='#17213d';g.lineWidth=1;for(let x=0;x<w;x+=45){g.beginPath();g.moveTo(x,65);g.lineTo(x,h);g.stroke()}for(let y=65;y<h;y+=45){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
+g.fillStyle='#1d2944';g.fillRect(22,27,Math.max(1,w-130),8);g.fillStyle='#54e6c7';g.fillRect(22,27,Math.max(1,w-130)*Math.min(1,count/goal),8);
+for(let i=0;i<3;i++)ball(w-76+i*23,31,6,i<lives?'#fb7185':'#28324c');
+for(const s of stars){ball(s.x,s.y,11+Math.sin(elapsed*3+s.x)*2,'#173a49');ball(s.x,s.y,5,'#69f5d2')}
+for(const f of foes){ball(f.x,f.y,18,'#421d35');ball(f.x,f.y,11,'#fb7185')}
+if(!shield||Math.floor(elapsed*10)%2) {ball(p.x,p.y,21,'#352951');ball(p.x,p.y,13,'#b6a0ff');ball(p.x-4,p.y-4,4,'#f5f1ff')}
+if(mode!=='play'){g.fillStyle='#090e20d9';g.fillRect(0,0,w,h);g.strokeStyle=mode==='win'?'#69f5d2':'#fb7185';g.lineWidth=5;g.beginPath();g.arc(w/2,h/2,45,0,Math.PI*2);g.stroke();g.fillStyle='#ffffff';g.beginPath();g.moveTo(w/2-9,h/2-17);g.lineTo(w/2+18,h/2);g.lineTo(w/2-9,h/2+17);g.closePath();g.fill()}
+requestAnimationFrame(frame)}
+size();requestAnimationFrame(frame);
+</script>
+</html>
+```
+
+Передвигая мышь, постукивая по экрану или **WASD / with arrow keys** Управляйте фиолетовой сферой. Собирайте зеленые огни и избегайте красных сфер. Круг завершается при сборе двух огней; если три могут кончаться, то кончается раунд. Начните заново, нажав на иконку воспроизведения посередине.
+
+## Редактировать игровой график
+
+**Игровая диаграмма** Добавить и соединить узлы на вкладке. Отредактировать заголовок выбранных узлов из поля прямо на событие, значение и примечание.
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-03-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDMtcnUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDMtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi0KDQtdC00LDQutGC0LjRgNC+0LLQsNGC0Ywg0L/QvtGC0L7QuiDRgdC+0LHRi9GC0LjQuSIsImxvY2FsZSI6InJ1IiwibGF5b3V0Ijp7IndpZHRoIjoxMTI4LCJoZWlnaHQiOjgzMiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTA4MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDA3ODAxNDE4NDM5NzE2MzUsInkiOjAuMjYyMDE5MjMwNzY5MjMwOCwieDIiOjAuNjkzMjYyNDExMzQ3NTE3OCwieTIiOjAuODY3Nzg4NDYxNTM4NDYxNiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43MDIxMjc2NTk1NzQ0NjgxLCJ5IjowLjI2MjAxOTIzMDc2OTIzMDgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvdG9vbHMtaW50ZWdyYXRpb25zLWd1aWRlLTIwMjYxMDI3L21pbmktb3l1bmxhci0wMy5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvdG9vbHMtaW50ZWdyYXRpb25zLWd1aWRlLTIwMjYxMDI3L21pbmktb3l1bmxhci0wMy1ydS5wbmcifX0= */}
+<img src="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-03-ru.png" alt="Edit the event flow" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Редактировать поток событий">Connect Стартовые и конечные узлы; редактировать событие выбранных узлов справа.</Card>
+</CardGroup>
+
+Схема регулирует поток; движение, рисунок и поведение столкновения готовятся в игровом коде в HTML.
+
+## Определить награду
+
+**Награды** Подготовьте сравнение команд кредита, продукта или сервера со вкладки. Вот ключ вознаграждения **разработчик** Подключите свою игру с помощью вызова приза, показанного на вкладке.
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-04-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDQtcnUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDQtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi0JrQu9GO0Ycg0L7RgiDQvdCw0LPRgNCw0LTRiyIsImxvY2FsZSI6InJ1IiwibGF5b3V0Ijp7IndpZHRoIjoxMTI4LCJoZWlnaHQiOjc1MiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTA4MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNzM1ODE1NjAyODM2ODc5NCwieSI6MC4zNTM3MjM0MDQyNTUzMTkyLCJ4MiI6MC45MjY0MTg0Mzk3MTYzMTIxLCJ5MiI6MC41MjY1OTU3NDQ2ODA4NTEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTM1MjgzNjg3OTQzMjYyNCwieSI6MC4zNTM3MjM0MDQyNTUzMTkyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDQucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDQtcnUucG5nIn19 */}
+<img src="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-04-ru.png" alt="Reward key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1.Премия за переключение">Схватка ключа вознаграждения с соответствующим вызовом Zonely по игровому коду.</Card>
+</CardGroup>
+
+Образец Light Hunt показывает базовую игру. Если вы хотите дать призы, подключите условие выигрыша тура к соединению Zonely; подготовьте условия проверки результата и вознаграждения с вашим игровым сервером.
+
+## Просмотр игры
+
+**Тестировать игру** На вкладке **Начать игру** Используйте кнопку. Проверьте движение, коллекцию света, жизнь и конец тура. Вы можете открыть новый раунд с иконой воспроизведения в конце тура.
+
+<a className="zn-doc-figure" href="/images/panel/minigame-code-20261028/light-hunt-ru.png" target="_blank" rel="noreferrer">
+<img src="/images/panel/minigame-code-20261028/light-hunt-ru.png" alt="Textless Light Hunting game: purple player, green lights, red obstacles and can icons" />
+</a>
+
+<CardGroup cols={1}>
+  <Card title="Light Hunt Preview смотреть">Собирайте свет, избегайте красных сфер и заполняйте планку прогресса.</Card>
+</CardGroup>
+
+Образец игры - это одиночная личность. Сопоставьте общий номер, движение и игровой статус с инфраструктурой ссылок, которую вы выбираете при подготовке многопользовательской игры.
+
+## Консоль мониторинга и активные пользователи
+
+**консоль** Следите за событиями сессии и сообщениями об ошибках со вкладки. Исправьте соответствующее пространство, различив ошибку подключения сервера с ошибкой в коде игры.
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-06-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDYtcnUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDYtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi0LrQvtC90YHQvtC70YwiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6MTEyOCwiaGVpZ2h0Ijo4MzIsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwODAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDU1ODUxMDYzODI5Nzg3MjksInkiOjAuMzA0MDg2NTM4NDYxNTM4NDQsIngyIjowLjcxNDUzOTAwNzA5MjE5ODUsInkyIjowLjk2OTk1MTkyMzA3NjkyMzEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzIzNDA0MjU1MzE5MTQ5LCJ5IjowLjMwNDA4NjUzODQ2MTUzODQ0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDYucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDYtcnUucG5nIn19 */}
+<img src="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-06-ru.png" alt="console" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Консоль">Смотрите события и сообщения об ошибках в режиме реального времени.События появляются здесь при открытии сессии.</Card>
+</CardGroup>
+
+На вкладке **Активные игроки** перечислены пользователи, которые вошли в сохраненную игру. Чтобы сделать запись, сеанс живой игры должен быть открыт.
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-07-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDctcnUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDctc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi0JDQutGC0LjQstC90YvQtSDQv9C+0LvRjNC30L7QstCw0YLQtdC70LgiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6MTEyOCwiaGVpZ2h0Ijo5NjgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwODAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDczNTgxNTYwMjgzNjg3OTQsInkiOjAuNDMzODg0Mjk3NTIwNjYxMTYsIngyIjowLjkyNjQxODQzOTcxNjMxMjEsInkyIjowLjc2MTM2MzYzNjM2MzYzNjQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTM1MjgzNjg3OTQzMjYyNCwieSI6MC40MzM4ODQyOTc1MjA2NjExNiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvbWluaS1veXVubGFyLTA3LnBuZyIsInJ1IjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvbWluaS1veXVubGFyLTA3LXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-07-ru.png" alt="Active users" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1.Активные пользователи">Пользователи Live зарегистрированы в сохраненной игре.</Card>
+</CardGroup>
+
+## Обзор и сохранение методов подключения
+
+**разработчик** Начните, действуйте, оценивайте и выполните события из текущих примеров на вкладке. Сопоставьте методы, которые вы используете в коде игры, с форматом ссылки, показанным здесь.
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-08-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDgtcnUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDgtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU0RLINC4INGA0YPQutC+0LLQvtC00YHRgtCy0L4g0L/QviDRgdGB0YvQu9C60LDQvCIsImxvY2FsZSI6InJ1IiwibGF5b3V0Ijp7IndpZHRoIjoxMTI4LCJoZWlnaHQiOjEyMjEsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwODAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDgwNjczNzU4ODY1MjQ4MjMsInkiOjAuNTA2MTQyNTA2MTQyNTA2MiwieDIiOjAuOTE5MzI2MjQxMTM0NzUxOCwieTIiOjAuODY2NTAyODY2NTAyODY2NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MjgxOTE0ODkzNjE3MDIxLCJ5IjowLjUwNjE0MjUwNjE0MjUwNjIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvdG9vbHMtaW50ZWdyYXRpb25zLWd1aWRlLTIwMjYxMDI3L21pbmktb3l1bmxhci0wOC5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvdG9vbHMtaW50ZWdyYXRpb25zLWd1aWRlLTIwMjYxMDI3L21pbmktb3l1bmxhci0wOC1ydS5wbmcifX0= */}
+<img src="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-08-ru.png" alt="SDK and link guide" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. SDK и руководство по ссылкам">Get контракт игры, счет и результат события с готовыми к мосту методами здесь.</Card>
+</CardGroup>
+
+Основной список **Серверы мини-игр** С помощью вкладки можно отслеживать состояние установки и работы собственного сервера. Загружать свою информацию, код, диаграмму и награды и регистрировать игру. Проверять тур, открывая активную игру на стороне пользователя.

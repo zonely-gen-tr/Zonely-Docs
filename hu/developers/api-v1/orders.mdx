@@ -1,0 +1,35 @@
+---
+title: "Rendelések"
+description: "GET /api/v1/orders"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[API v1 referencia](/hu/developers/api-v1)
+
+`GET /api/v1/orders` · `GET /api/v1/orders/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/orders?limit=20&offset=0"
+```
+
+Listáknál a következő kérés offset értéke legyen next_offset. A null az utolsó oldalt jelzi.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/orders/1"
+```
+
+Az árak és egyenlegek decimális karakterláncok. A tárolt értékek nem számolják ki a fizetési összeget vagy a változatok készletét.
+
+## Válaszmezők
+
+| Válaszmezők | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `user_id` | `integer` / `null` |
+| `subtotal` | `string` / `null` |
+| `discount` | `string` / `null` |
+| `total` | `string` / `null` |
+| `created_at` | `string` / `null` |

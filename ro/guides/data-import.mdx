@@ -1,0 +1,114 @@
+---
+title: "Conversie"
+description: "Transferaţi datele din surse acceptate; pregătiţi conexiunea la resurse şi direcţia de transfer."
+icon: "/images/doc-icons/rehberler--veri-tasima.svg"
+---
+
+## Înainte de a migra un sit existent
+
+Inapoi atat sursa cat si destinatia. Testeaza importul intr-o baza de date goala. Compara contul, produsul si numarul de ordine. Verificati produsul, categoria si relatiile cu contul pe un esantion inregistrat.
+
+Utilizați înregistrările de eșantion pentru teste și capturi de ecran. Păstrați exporturile de baze de date și fișierele temporare de import în afara dosarelor publice.
+
+## Depozitaţi transferul şi importul membrilor
+
+Alegeți un flux de lucru pe sursă. Pentru a muta conturile singur, urmați secțiunea membrilor din pachet. Exclude produsele, comenzile, parolele și permisiunile. Transferul de credit este oprit implicit.
+
+Pentru un transfer de magazin, extrageți arhiva într-un director privat. Urmați comenzile de export și pregătire pentru sursa dvs. în ghidul de pachet. Revizuiți imaginile lipsă, înregistrările omise și cartografierea produselor.
+
+`zonely-migration.zip` · `README.txt` · `bundle/manifest.json`
+
+Verificați mai întâi destinația. Această comandă raportează rezultatele fără inserarea rândurilor de baze de date și creează un punct de control local. Repetați verificarea după schimbarea cartografiilor.
+
+`php zonely.php check-site`
+
+Verificați backup-urile și pune destinația în modul de întreținere. Confirmă sursa, destinația și numără înainte de a rula o dată importul. Revizuiți raportul și setările de livrare a produsului. Plan resetează parola pentru conturile importate.
+
+`php zonely.php import-site`
+
+**Configurări → Conversie** din ecran **date în resurse sprijinite** Puteți transfera la Zonely. Conexiunea de baze de date sau transferul de fișiere este utilizat în funcție de tipul de sursă. Înainte de a începe, luați datele sursă și de backup-ul de instalare Zonely existente.
+
+## Selectaţi sursa şi direcţia de transfer
+
+**Tip software** Selectaţi sursa susţinută din listă. Completaţi gazda, portul, utilizatorul, parola şi numele bazei de date în transferul din baza de date. Pregătiţi fişierul pe care metoda aleasă în fişier transferă suportă.
+
+Legătura sursă este informaţia vechii instalaţii care trebuie primită de către date. Verificaţi dacă sursa dvs. corectă este accesibilă alegerii şi conexiunii dvs.
+
+## Start Transfer
+
+După completarea informațiilor **Tranzacție de pornire** Utilizați butonul. Verificați notificarea rezultatelor și înregistrările transferate. Selectarea fișierelor sau completarea formularului nu începe auto-exploziv.
+
+## Resurse susținute și pași detailat
+
+<Accordion title="Software web sprijinit">
+
+## Enter LeaderOS source
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-01-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMS1yby5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAxLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlNvZnR3YXJlIGRlIHN1ZGFyZSwgY29uZXhpdW5lIHN1ZGFyZSIsImxvY2FsZSI6InJvIiwibGF5b3V0Ijp7IndpZHRoIjoxMTQ4LCJoZWlnaHQiOjc1NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTEwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wODM2MjM2OTMzNzk3OTA5NSwieSI6MC4yNjY1NzgyNDkzMzY4NywieDIiOjAuOTE2Mzc2MzA2NjIwMjA5MSwieTIiOjAuMzI0OTMzNjg3MDAyNjUyNSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MjUwODcxMDgwMTM5MzcyLCJ5IjowLjI2NjU3ODI0OTMzNjg3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNjM1ODg4NTAxNzQyMTYwMywieSI6MC4zODcyNjc5MDQ1MDkyODM4MywieDIiOjAuOTM2NDExMTQ5ODI1Nzg0LCJ5MiI6MC43OTQ0Mjk3MDgyMjI4MTE3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0NTEyMTk1MTIxOTUxMjEsInkiOjAuMzg3MjY3OTA0NTA5MjgzODMsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAxLnBuZyIsInJvIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaS10YXNpbWEtMDEtcm8ucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-01-ro.png" alt="Welding software, Welding connection" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Software de sudare">Select LeaderOS sau Minexon; conexiunea se face în baza de date a software-ului vechi.</Card>
+  <Card title="2. Conexiune sudare">Enter Gazdă, port, utilizator, parolă și numele bazei de date.</Card>
+</CardGroup>
+
+**Tip software** in domeniul **LeaderOS** Select. Completati gazda, portul, utilizatorul, parola si numele bazei de date cu informatiile de legatura ale software-ului vechi. Acestea sunt link-ul sursa la datele care trebuie primite. Verificati daca gazda si portul sunt accesibile de pe acest server.
+
+După verificarea sursei **Tranzacție de pornire** Utilizați butonul. Citiți rezultatul rotativ; nu arată că transferul este complet, care este umplut cu formularul numai.
+
+## Enter Minexon source
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-02-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMi1yby5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAyLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlRyYW5zZmVyIE1pbmV4b24iLCJsb2NhbGUiOiJybyIsImxheW91dCI6eyJ3aWR0aCI6MTE0OCwiaGVpZ2h0Ijo3NTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDgzNjIzNjkzMzc5NzkwOTUsInkiOjAuMjY2NTc4MjQ5MzM2ODcsIngyIjowLjkxNjM3NjMwNjYyMDIwOTEsInkyIjowLjMyNDkzMzY4NzAwMjY1MjUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTI1MDg3MTA4MDEzOTM3MiwieSI6MC4yNjY1NzgyNDkzMzY4NywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaS10YXNpbWEtMDIucG5nIiwicm8iOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMi1yby5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-02-ro.png" alt="Minexon transfer" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Transfer Minexon">Fill aceleaşi zone de conectare pentru baza de date Minexon.</Card>
+</CardGroup>
+
+**Minexon** Aceleaşi zone de conectare sunt folosite pentru această sudură atunci când alegeţi. Tastaţi informaţiile din baza de date veche; verificaţi din nou software-ul corect şi baza de date corectă a fost selectată înainte de proces.
+
+</Accordion>
+
+<Accordion title="Fișiere de cont și instrucțiuni de transfer acceptate">
+
+## Importă fișierul AuthMe
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-03-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMy1yby5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAzLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkZpyJlpZXIgQXV0aE1lIFNRTGl0ZSwgU3RhcnQgdHJhbnNmZXIgaW50ZXJuIiwibG9jYWxlIjoicm8iLCJsYXlvdXQiOnsid2lkdGgiOjExNDgsImhlaWdodCI6NTkwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA4MzYyMzY5MzM3OTc5MDk1LCJ5IjowLjU4MzA1MDg0NzQ1NzYyNzEsIngyIjowLjkxNjM3NjMwNjYyMDIwOTEsInkyIjowLjY1NzYyNzExODY0NDA2NzgsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTI1MDg3MTA4MDEzOTM3MiwieSI6MC41ODMwNTA4NDc0NTc2MjcxLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC44MDU3NDkxMjg5MTk4NjA2LCJ5IjowLjc4ODEzNTU5MzIyMDMzOSwieDIiOjAuOTM2NDExMTQ5ODI1Nzg0LCJ5MiI6MC44NTI1NDIzNzI4ODEzNTU4LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0NTEyMTk1MTIxOTUxMjEsInkiOjAuNzg4MTM1NTkzMjIwMzM5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMy5wbmciLCJybyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAzLXJvLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-03-ro.png" alt="AuthMe SQLite file, In-house transfer start" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Fișier AuthMe SQLite">Select AuthMe .db fișier disponibil; MySQL domenii sunt aproape în acest mod.</Card>
+  <Card title="2. Începe transferul intern">Transfer în cu selectarea fișierului este pași separați.</Card>
+</CardGroup>
+
+**AuthMe.db (Import)** Deschideți opțiunea. Zonele MySQL sunt închise și apare selecția fișierului. Selectați fișierul AuthMe SQLite disponibil; extensiile acceptate **.db, .sqlite, .sqlite3** și **.db3** este în formă. Nu instalați SQL text backup în acest domeniu.
+
+**Alegeți fișierul** pregătește doar fișierul. Transfer **Tranzacție de pornire** Începe cu butonul și verifică notificarea rezultatului.
+
+## Export AuthMe file
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-04-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wNC1yby5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTA0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkNyZWFyZSBBdXRoTWUuZGIsIEdlbmVyYcibaWUgZmnImWllciIsImxvY2FsZSI6InJvIiwibGF5b3V0Ijp7IndpZHRoIjoxMDk4LCJoZWlnaHQiOjQyMywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTA1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wODc0MzE2OTM5ODkwNzEwNCwieSI6MC40NzUxNzczMDQ5NjQ1MzksIngyIjowLjkxMjU2ODMwNjAxMDkyOSwieTIiOjAuNTc5MTk2MjE3NDk0MDg5OCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MjE2NzU3NzQxMzQ3OTA1LCJ5IjowLjQ3NTE3NzMwNDk2NDUzOSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNzk2OTAzNDYwODM3ODg3MSwieSI6MC43MDQ0OTE3MjU3NjgzMjE1LCJ4MiI6MC45MzM1MTU0ODI2OTU4MTA1LCJ5MiI6MC43OTQzMjYyNDExMzQ3NTE4LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0MjYyMjk1MDgxOTY3MjIsInkiOjAuNzA0NDkxNzI1NzY4MzIxNSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaS10YXNpbWEtMDQucG5nIiwicm8iOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wNC1yby5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-04-ro.png" alt="Create AuthMe .db, File generation" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Creați AuthMe.db">Selectează direcția de generare a fișierelor pentru AuthMe din Zonely.</Card>
+  <Card title="2. Generarea fișierului">ZZ Zona de descărcare se deschide atunci când procesul este de succes.</Card>
+</CardGroup>
+
+**Creare AuthMe.db (Export)** Deschide și deschide opțiunea **Tranzacție de pornire** Apăsați butonul. Obțineți fișierul din zona de descărcare de succes rezultat-in-one; verificați informațiile de înregistrare transmise.
+
+Plasați fișierul generat în locația corespunzătoare în instalarea AuthMe. Pentru conexiune și cartografiere domeniu [AuthMe](/ro/integrations/authme)for backup [Baza de date](/ro/guides/database#yedekleme-ve-geri-yukleme) Utilizați ghidul.
+
+</Accordion>

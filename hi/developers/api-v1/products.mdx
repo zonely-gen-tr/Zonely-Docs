@@ -1,0 +1,44 @@
+---
+title: "उत्पाद"
+description: "GET /api/v1/products"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[API v1 संदर्भ](/hi/developers/api-v1)
+
+`GET /api/v1/products` · `GET /api/v1/products/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/products?limit=20&offset=0"
+```
+
+सूचियों की अगली अनुरोध में next_offset को offset के रूप में भेजें। null का मतलब आखिरी पृष्ठ है।
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/products/1"
+```
+
+कीमतें और शेष दशमलव स्ट्रिंग हैं। संग्रहित कीमत और स्टॉक से चेकआउट राशि या वेरिएंट स्टॉक नहीं निकाला जाता।
+
+किसी दूसरे ऐप में दिखाने से पहले HTML फ़ील्ड को साफ़ करें।
+
+## जवाब के फ़ील्ड
+
+| जवाब के फ़ील्ड | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `category_id` | `integer` / `null` |
+| `name` | `string` / `null` |
+| `slug` | `string` / `null` |
+| `description_html` | `string` / `null` |
+| `type` | `string` / `null` |
+| `stored_price` | `string` / `null` |
+| `stored_discounted_price` | `string` / `null` |
+| `discount_expires_at` | `string` / `null` |
+| `stored_stock` | `integer` / `null` |
+| `image_id` | `string` / `null` |
+| `image_type` | `string` / `null` |
+| `created_at` | `string` / `null` |

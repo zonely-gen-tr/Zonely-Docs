@@ -1,0 +1,95 @@
+---
+title: "Шаблоны"
+description: "Найдите тему, панель управления и языковые файлы; отредактируйте его в редакторе кода и сохраните открытый файл."
+icon: "/images/doc-icons/rehberler--sablonlar.svg"
+---
+
+## Дайте доступ к файлам команды
+
+Вы можете редактировать шаблоны в панели. Если членам команды нужен SFTP-клиент, владелец сайта открывает SFTPGo на странице Шаблоны.
+
+**SFTPGo** · [Windows](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Windows.zip) · [Linux](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Linux.zip) · [SHA256](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest)
+
+[Прочитайте руководство по установке сервиса](/ru/guides/service-installation)
+
+PHP и SFTPGo нуждаются в доступе к одному и тому же рабочему пространству. Введите полный путь папки sftp под приватным хранилищем. Поделитесь только этой папкой. Отдельные машины требуют совместно используемой файловой системы и частного соединения управления.
+
+<a className="zn-doc-figure" href="/images/guide-202612/ru/sftp.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9ydS9zZnRwLnBuZyIsICJvcmlnaW5hbFNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9ydS9zZnRwLXNvdXJjZS5wbmciLCAiYWx0IjogItCi0LXRgdGCINC90LAg0LTQvtGB0YLRg9C/INC4INC/0L7QtNC60LvRjtGH0LXQvdC40LUg0YjQsNCx0LvQvtC90L7QsiIsICJodG1sSW1hZ2UiOiB0cnVlLCAibG9jYWxlIjogInJ1IiwgImxheW91dCI6IHsid2lkdGgiOiA2OTIsICJoZWlnaHQiOiA0MTQsICJpbWFnZVgiOiAwLCAiaW1hZ2VZIjogMCwgImltYWdlV2lkdGgiOiA2OTIsICJiYWNrZ3JvdW5kIjogIiMwYjExMWIiLCAidHJhbnNwYXJlbnQiOiBmYWxzZX0sICJzaGFwZXMiOiBbeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuMDc0NDMzNjU2OTU3OTI4OCwgInkiOiAwLjYxODkxODkxODkxODkxODksICJ4MiI6IDAuOTI1NTY2MzQzMDQyMDcxMiwgInkyIjogMC43NDg2NDg2NDg2NDg2NDg3LCAiY29sb3IiOiAiIzYwYTVmYSIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuMDQzNjg5MzIwMzg4MzQ5NTE2LCAieSI6IDAuNjgzNzgzNzgzNzgzNzgzOCwgImNvbG9yIjogIiM2MGE1ZmEiLCAidGV4dCI6ICIxIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfSwgeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuNDQzMzY1Njk1NzkyODgwMjcsICJ5IjogMC43OTE4OTE4OTE4OTE4OTE5LCAieDIiOiAwLjc2MjEzNTkyMjMzMDA5NzEsICJ5MiI6IDAuOTA4MTA4MTA4MTA4MTA4MiwgImNvbG9yIjogIiNiMTk2ZmYiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjQxMjYyMTM1OTIyMzMwMDk1LCAieSI6IDAuODUxMzUxMzUxMzUxMzUxMywgImNvbG9yIjogIiNiMTk2ZmYiLCAidGV4dCI6ICIyIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfV19 */}
+<img src="/images/guide-202612/ru/sftp.png" alt="Тест на доступ и подключение шаблонов" />
+{/* ze:END */}
+</a>
+
+1. Введите ключ, сгенерированный во время настройки. Дайте каждому члену команды индивидуальный доступ.
+2. Тестируйте и сохраняйте соединение. Используйте тестовую учетную запись, чтобы подтвердить, что видно только назначенное рабочее пространство.
+
+   `connection/sftpgo.json → api_key` · `SFTP 2022`
+
+**Шаблоны**is - инструмент редактирования файлов и кода панели. Вы можете открыть тематические страницы, файлы просмотра панели управления и файлы перевода здесь. Для готовых настроек логотипа, цвета и меню [Строитель страниц](/ru/guides/page-builder) Используйте часть.
+
+## Выберите рабочую зону
+
+Экран **httpdocs** открывается в положении. Выберите место, которое вы будете редактировать из папок посередине. Текущее положение дорожной панели в верхней части показывает каталоги, которые вы открываете левый раздел.
+
+<a className="zn-doc-figure" href="/images/panel/content-appearance-20261026/tasarim-araclari-black/09-sablon-kokleri-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzA5LXNhYmxvbi1rb2tsZXJpLXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8wOS1zYWJsb24ta29rbGVyaS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQmNGB0YLQvtGA0LjRjyDQutCw0YLQsNC70L7Qs9C+0LIsINCf0L7QuNGB0Log0Lgg0Y3QutGB0L/QvtGA0YIsINCg0LDQsdC+0YfQuNC1INC+0LHQu9Cw0YHRgtC4IiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjEzMzAsImhlaWdodCI6NzA4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjgyLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzMzgzNDU4NjQ2NjE2NTQxLCJ5IjowLjA2MzU1OTMyMjAzMzg5ODMsIngyIjowLjIyNTU2MzkwOTc3NDQzNjA4LCJ5MiI6MC4xMzcwMDU2NDk3MTc1MTQxLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjIzMzgzNDU4NjQ2NjE2NTQyLCJ5IjowLjA2MzU1OTMyMjAzMzg5ODMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjY4ODg4NjI3ODE5NTQ4ODgsInkiOjAuMDY0OTcxNzUxNDEyNDI5MzgsIngyIjowLjk2NTQxMzUzMzgzNDU4NjUsInkyIjowLjEyNzExODY0NDA2Nzc5NjYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTczNjg0MjEwNTI2MzE1OCwieSI6MC4wNjQ5NzE3NTE0MTI0MjkzOCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjM3NTkzOTg0OTYyNDA2MDIsInkiOjAuMjA2OTIwOTAzOTU0ODAyMjUsIngyIjowLjk3NzQ0MzYwOTAyMjU1NjMsInkyIjowLjk1NzYyNzExODY0NDA2NzgsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTg1NzE0Mjg1NzE0Mjg1OCwieSI6MC4yMDY5MjA5MDM5NTQ4MDIyNSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8wOS1zYWJsb24ta29rbGVyaS5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvY29udGVudC1hcHBlYXJhbmNlLTIwMjYxMDI2L3Rhc2FyaW0tYXJhY2xhcmktYmxhY2svMDktc2FibG9uLWtva2xlcmktcnUucG5nIn19 */}
+<img src="/images/panel/content-appearance-20261026/tasarim-araclari-black/09-sablon-kokleri-ru.png" alt="Directory history, Search and export, Working areas" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. История каталогов">Back с httpdocs слева и именами папок, которые вы открываете.</Card>
+  <Card title="2. Поиск и экспорт">Поиск по текущему каталогу; открыт ZIP или SFTP Инструменты, если они доступны на сервере.</Card>
+  <Card title="3.Рабочие области">O Откройте активную тему, Темы, Админ и Языки папки здесь.</Card>
+</CardGroup>
+
+Используемая в папке тема, которая появляется по названию активной темы, доступные тематические ресурсы **Тэги**, **Новости** для файлов панели управления, **Домой** берут языковые файлы. Проверяйте путь папки перед открытием файла.
+
+## Найти файл
+
+Введите в папку и откройте соответствующую подкаталог. **Поиск** наберите часть имени файла в поле. Поиск не может именоваться в текущей директории; не делает текстовый поиск во всех подпапках.
+
+<a className="zn-doc-figure" href="/images/panel/content-appearance-20261026/tasarim-araclari-black/10-sablon-dosyalar-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzEwLXNhYmxvbi1kb3N5YWxhci1ydS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29udGVudC1hcHBlYXJhbmNlLTIwMjYxMDI2L3Rhc2FyaW0tYXJhY2xhcmktYmxhY2svMTAtc2FibG9uLWRvc3lhbGFyLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6ItCc0LXRgdGC0L7Qv9C+0LvQvtC20LXQvdC40LUg0YTQsNC50LvQsCwg0L/QvtC40YHQuiDQv9C+INGC0LXQutGD0YnQtdC80YMg0LrQsNGC0LDQu9C+0LPRgywg0L7RgtC60YDRi9GC0LjQtSDRhNCw0LnQu9CwIiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjEzMzAsImhlaWdodCI6NzA4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjgyLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjI0OTYyNDA2MDE1MDM3NTk0LCJ5IjowLjA3NzY4MzYxNTgxOTIwOTA1LCJ4MiI6MC40OTEwNDc5MzIzMzA4MjcwNSwieTIiOjAuMTE0NDA2Nzc5NjYxMDE2OTUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNDk5MzE4NjA5MDIyNTU2MzcsInkiOjAuMDc3NjgzNjE1ODE5MjA5MDUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjc1NzY4MzI3MDY3NjY5MTcsInkiOjAuMDc3NjgzNjE1ODE5MjA5MDUsIngyIjowLjg5OTAzNjY1NDEzNTMzODQsInkyIjowLjExNDQwNjc3OTY2MTAxNjk1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkwNzMwNzMzMDgyNzA2NzcsInkiOjAuMDc3NjgzNjE1ODE5MjA5MDUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjIzNzU5Mzk4NDk2MjQwNjAyLCJ5IjowLjIwNjkyMDkwMzk1NDgwMjI1LCJ4MiI6MC45Nzc0NDM2MDkwMjI1NTYzLCJ5MiI6MC4zMDE1NTM2NzIzMTYzODQyLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4NTcxNDI4NTcxNDI4NTgsInkiOjAuMjA2OTIwOTAzOTU0ODAyMjUsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY29udGVudC1hcHBlYXJhbmNlLTIwMjYxMDI2L3Rhc2FyaW0tYXJhY2xhcmktYmxhY2svMTAtc2FibG9uLWRvc3lhbGFyLnBuZyIsInJ1IjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8xMC1zYWJsb24tZG9zeWFsYXItcnUucG5nIn19 */}
+<img src="/images/panel/content-appearance-20261026/tasarim-araclari-black/10-sablon-dosyalar-ru.png" alt="The location of the file, search on the current directory, open the file" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Местонахождение файла">Верхняя дорожная полоса показывает, что в папке.</Card>
+  <Card title="2. поиск в текущем каталоге">Type часть имени файла. Этот поиск не сканирует подпапки.</Card>
+  <Card title="3.Откройте файл">Print на имя файла; Откройте в трехточечном меню и укажите опции ZIP.</Card>
+</CardGroup>
+
+Откройте редактор, нажав на имя файла. Доступен в меню процесса строки **открытый** и **Скачать ZIP** инструменты. В соответствующих файлах с локальным расположением **Замененный** знания и **Восстановление** Инструмент доступен на сайте.
+
+## Редактировать и сохранять код
+
+Проверяйте открытый файл из заголовка редактора. Изменяйте свое изменение в поле кода. **Форматный код** регулирует увольнение; **Полный экран** расширяет рабочее пространство. **Информация по линии**s показывает количество строк открытого контента.
+
+<a className="zn-doc-figure" href="/images/panel/content-appearance-20261026/tasarim-araclari-black/11-sablon-editoru-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzExLXNhYmxvbi1lZGl0b3J1LXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8xMS1zYWJsb24tZWRpdG9ydS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQntGC0LrRgNGL0YLRi9C5INGE0LDQudC7LCDQuNC90YHRgtGA0YPQvNC10L3RgtGLINGA0LXQtNCw0LrRgtC+0YDQsCwg0LjQvdGE0L7RgNC80LDRhtC40Y8g0L4g0YHRgtGA0L7QutC1LCDQodC+0YXRgNCw0L3QuNGC0YwiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6OTkzLCJoZWlnaHQiOjk5OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6OTQ1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0ODMzODM2ODU4MDA2MDQyLCJ5IjowLjA0OTU5OTE5ODM5Njc5MzU5LCJ4MiI6MC40MDIyMDYwNjc0NzIzMDYxNCwieTIiOjAuMDczNjQ3Mjk0NTg5MTc4MzYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNDEzMjgzNjEwMjcxOTAzMywieSI6MC4wNDk1OTkxOTgzOTY3OTM1OSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuODE4NzMxMTE3ODI0NzczNCwieSI6MC4wMzkwNzgxNTYzMTI2MjUyNSwieDIiOjAuOTU3NzAzOTI3NDkyNDQ3MSwieTIiOjAuMDgxMTYyMzI0NjQ5Mjk4NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Njg3ODE0NzAyOTIwNDQzLCJ5IjowLjAzOTA3ODE1NjMxMjYyNTI1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDgzMzgzNjg1ODAwNjA0MiwieSI6MC4xMDYyMTI0MjQ4NDk2OTk0LCJ4MiI6MC4wODU5NzY4Mzc4NjUwNTUzOSwieTIiOjAuMTIyNzQ1NDkwOTgxOTYzOTMsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMDk3MDU0MzgwNjY0NjUyNTYsInkiOjAuMTA2MjEyNDI0ODQ5Njk5NCwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ4MzM4MzY4NTgwMDYwNDIsInkiOjAuOTI5ODU5NzE5NDM4ODc3OCwieDIiOjAuMTExNjQwODYxMDI3MTkwMzMsInkyIjowLjk2MDkyMTg0MzY4NzM3NDgsImNvbG9yIjoiI2ZiYmYyNCIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMTIyNzE4NDAzODI2Nzg3NTIsInkiOjAuOTI5ODU5NzE5NDM4ODc3OCwidGV4dCI6IjQiLCJjb2xvciI6IiNmYmJmMjQiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8xMS1zYWJsb24tZWRpdG9ydS5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvY29udGVudC1hcHBlYXJhbmNlLTIwMjYxMDI2L3Rhc2FyaW0tYXJhY2xhcmktYmxhY2svMTEtc2FibG9uLWVkaXRvcnUtcnUucG5nIn19 */}
+<img src="/images/panel/content-appearance-20261026/tasarim-araclari-black/11-sablon-editoru-ru.png" alt="Open file, Editor tools, Line information, Save" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Открытый файл">Имя файла Verify перед началом редактирования.</Card>
+  <Card title="2.Инструменты редактора">Код отформатирован, открывается полный экран или закрывается редактор.</Card>
+  <Card title="3. информация о линии">Total Количество строк в файле появляется здесь.</Card>
+  <Card title="4.Спасибо.">Сохраняет редактирование кода для этого файла.</Card>
+</CardGroup>
+
+**Спасти**saves изменяет только открытый файл. Процесс регистрации не для закрытия полного экрана или нажатия кнопки X редактора. После регистрации проверьте страницу сайта, на которую повлиял файл, и проверьте результат.
+
+Не могут быть зарегистрированы только читаемые файлы. Двойные файлы, такие как визуальный и шрифт, не устроен текстовый код. Подготовьте и подготовьте переводы в файле PO [Языки](/ru/guides/languages) компиляции MO с экрана.
+
+## Экспорт файлов
+
+Top **Скачать ZIP** предназначен для архивирования текущей папки. Используйте процесс ZIP строки для загрузки файла или подпапки. Перед редактированием можно сохранить копию существующего файла.
+
+## Возвратитесь к изменениям или сравните их с новыми источниками
+
+**Восстановление**Удалит локальную настройку соответствующего файла и вернется в исходную версию. Получите копию до того, как у вас будет код, который вы защитите. Для просмотра нескольких файлов вместе [Изменения шаблонов](/ru/guides/template-changes) откройте часть.
+
+Для файлов с новой исходной версией после основного обновления [Устаревшие шаблоны](/ru/guides/outdated-templates) Перейдите в раздел. С локальным изменением для получения обратно, шаблон представляет собой различные процессы для обновления его до новой исходной версии.

@@ -1,0 +1,95 @@
+---
+title: "Modelos"
+description: "Encontre arquivos de temas, painel de gerenciamento e idioma, edite no editor de código e salve o arquivo aberto."
+icon: "/images/doc-icons/rehberler--sablonlar.svg"
+---
+
+## Dê acesso ao arquivo da sua equipe.
+
+Se os membros da equipe precisarem de um cliente do SFTP, o dono do site abrirá o SFTPGo na página de Modelos.
+
+**SFTPGo** · [Windows](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Windows.zip) · [Linux](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Linux.zip) · [SHA256](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest)
+
+[Leia o guia de instalação do serviço.](/pt-BR/guides/service-installation)
+
+PHP e SFTPGo precisam de acesso à mesma área de trabalho, insira o caminho completo da pasta sftp sob armazenamento privado, compartilhe somente esta pasta, máquinas separadas requerem um sistema de arquivos compartilhado e uma conexão privada de gerenciamento.
+
+<a className="zn-doc-figure" href="/images/guide-202612/pt-BR/sftp.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9wdC1CUi9zZnRwLnBuZyIsICJvcmlnaW5hbFNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9wdC1CUi9zZnRwLXNvdXJjZS5wbmciLCAiYWx0IjogIk1vZGVsbyBkZSBhY2Vzc28gZSB0ZXN0ZSBkZSBjb25leMOjby4iLCAiaHRtbEltYWdlIjogdHJ1ZSwgImxvY2FsZSI6ICJwdC1CUiIsICJsYXlvdXQiOiB7IndpZHRoIjogNjkyLCAiaGVpZ2h0IjogNDE0LCAiaW1hZ2VYIjogMCwgImltYWdlWSI6IDAsICJpbWFnZVdpZHRoIjogNjkyLCAiYmFja2dyb3VuZCI6ICIjMGIxMTFiIiwgInRyYW5zcGFyZW50IjogZmFsc2V9LCAic2hhcGVzIjogW3sidHlwZSI6ICJyZWN0IiwgIngiOiAwLjA3NDQzMzY1Njk1NzkyODgsICJ5IjogMC42MTg5MTg5MTg5MTg5MTg5LCAieDIiOiAwLjkyNTU2NjM0MzA0MjA3MTIsICJ5MiI6IDAuNzQ4NjQ4NjQ4NjQ4NjQ4NywgImNvbG9yIjogIiM2MGE1ZmEiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjA0MzY4OTMyMDM4ODM0OTUxNiwgInkiOiAwLjY4Mzc4Mzc4Mzc4Mzc4MzgsICJjb2xvciI6ICIjNjBhNWZhIiwgInRleHQiOiAiMSIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX0sIHsidHlwZSI6ICJyZWN0IiwgIngiOiAwLjU5Mzg1MTEzMjY4NjA4NDEsICJ5IjogMC43OTE4OTE4OTE4OTE4OTE5LCAieDIiOiAwLjgwNzQ0MzM2NTY5NTc5MjksICJ5MiI6IDAuOTA4MTA4MTA4MTA4MTA4MiwgImNvbG9yIjogIiNiMTk2ZmYiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjU2MzEwNjc5NjExNjUwNDgsICJ5IjogMC44NTEzNTEzNTEzNTEzNTEzLCAiY29sb3IiOiAiI2IxOTZmZiIsICJ0ZXh0IjogIjIiLCAid2lkdGgiOiAyLCAidW5pdCI6IDF9XX0= */}
+<img src="/images/guide-202612/pt-BR/sftp.png" alt="Modelo de acesso e teste de conexão." />
+{/* ze:END */}
+</a>
+
+1. Introduza a chave gerada durante a configuração, dê acesso individual a cada membro da equipe.
+2. Use uma conta de teste para confirmar que só o espaço de trabalho atribuído é visível.
+
+   `connection/sftpgo.json → api_key` · `SFTP 2022`
+
+**Modelos**Você pode abrir as páginas temáticas, arquivos de visualização de painel de gerenciamento e arquivos de tradução aqui. [Construtor de Páginas](/pt-BR/guides/page-builder) Use o papel.
+
+## Selecione a área de trabalho
+
+A tela **httpdocs** abre em posição, selecione o espaço que você editará a partir de pastas no meio, e a posição atual da barra de estrada no topo mostra os diretórios que você abre a partição esquerda.
+
+<a className="zn-doc-figure" href="/images/panel/content-appearance-20261026/tasarim-araclari-black/09-sablon-kokleri-pt-BR.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzA5LXNhYmxvbi1rb2tsZXJpLXB0LUJSLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8wOS1zYWJsb24ta29rbGVyaS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJIaXN0w7NyaWNvIGRlIGRpcmV0w7NyaW9zLCBidXNjYSBlIGV4cG9ydGHDp8Ojbywgw6FyZWFzIGRlIHRyYWJhbGhvIiwibG9jYWxlIjoicHQtQlIiLCJsYXlvdXQiOnsid2lkdGgiOjEzMzAsImhlaWdodCI6NzA4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjgyLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzMzgzNDU4NjQ2NjE2NTQxLCJ5IjowLjA2MzU1OTMyMjAzMzg5ODMsIngyIjowLjIyNTU2MzkwOTc3NDQzNjA4LCJ5MiI6MC4xMzcwMDU2NDk3MTc1MTQxLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjIzMzgzNDU4NjQ2NjE2NTQyLCJ5IjowLjA2MzU1OTMyMjAzMzg5ODMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjY4ODg4NjI3ODE5NTQ4ODgsInkiOjAuMDY0OTcxNzUxNDEyNDI5MzgsIngyIjowLjk2NTQxMzUzMzgzNDU4NjUsInkyIjowLjEyNzExODY0NDA2Nzc5NjYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTczNjg0MjEwNTI2MzE1OCwieSI6MC4wNjQ5NzE3NTE0MTI0MjkzOCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjM3NTkzOTg0OTYyNDA2MDIsInkiOjAuMjA2OTIwOTAzOTU0ODAyMjUsIngyIjowLjk3NzQ0MzYwOTAyMjU1NjMsInkyIjowLjk1NzYyNzExODY0NDA2NzgsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTg1NzE0Mjg1NzE0Mjg1OCwieSI6MC4yMDY5MjA5MDM5NTQ4MDIyNSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8wOS1zYWJsb24ta29rbGVyaS5wbmciLCJwdC1CUiI6Ii9pbWFnZXMvcGFuZWwvY29udGVudC1hcHBlYXJhbmNlLTIwMjYxMDI2L3Rhc2FyaW0tYXJhY2xhcmktYmxhY2svMDktc2FibG9uLWtva2xlcmktcHQtQlIucG5nIn19 */}
+<img src="/images/panel/content-appearance-20261026/tasarim-araclari-black/09-sablon-kokleri-pt-BR.png" alt="Directory history, Search and export, Working areas" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="Histórico do diretório">De volta com httpdocs à esquerda e nomes de pastas que você abre.</Card>
+  <Card title="2. Busca e exportação">Search no diretório atual, abra ZIP ou SFTP ferramentas se estiver disponível no servidor.</Card>
+  <Card title="Áreas de trabalho">Abra as pastas de temas, administradores e idiomas aqui.</Card>
+</CardGroup>
+
+O tema usado na pasta, que aparece pelo nome do tema ativo, **Etiquetas** recursos temáticos acessíveis, **Notícias** para arquivos de painel de gerenciamento, **Casa** pegar arquivos de idioma.
+
+## Encontrar arquivo
+
+Digite a pasta e abra o sub-diretório correspondente. **Busca** digite uma parte do nome do arquivo no campo. A pesquisa não é capaz de nomes no diretório atual; não faz pesquisa de texto em todas as subpastas.
+
+<a className="zn-doc-figure" href="/images/panel/content-appearance-20261026/tasarim-araclari-black/10-sablon-dosyalar-pt-BR.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzEwLXNhYmxvbi1kb3N5YWxhci1wdC1CUi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29udGVudC1hcHBlYXJhbmNlLTIwMjYxMDI2L3Rhc2FyaW0tYXJhY2xhcmktYmxhY2svMTAtc2FibG9uLWRvc3lhbGFyLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkEgbG9jYWxpemHDp8OjbyBkbyBhcnF1aXZvLCBwcm9jdXJlIG5vIGRpcmV0w7NyaW8gYXR1YWwsIGFicmEgbyBhcnF1aXZvIiwibG9jYWxlIjoicHQtQlIiLCJsYXlvdXQiOnsid2lkdGgiOjEzMzAsImhlaWdodCI6NzA4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjgyLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjI0OTYyNDA2MDE1MDM3NTk0LCJ5IjowLjA3NzY4MzYxNTgxOTIwOTA1LCJ4MiI6MC40OTEwNDc5MzIzMzA4MjcwNSwieTIiOjAuMTE0NDA2Nzc5NjYxMDE2OTUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNDk5MzE4NjA5MDIyNTU2MzcsInkiOjAuMDc3NjgzNjE1ODE5MjA5MDUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjc1NzY4MzI3MDY3NjY5MTcsInkiOjAuMDc3NjgzNjE1ODE5MjA5MDUsIngyIjowLjg5OTAzNjY1NDEzNTMzODQsInkyIjowLjExNDQwNjc3OTY2MTAxNjk1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkwNzMwNzMzMDgyNzA2NzcsInkiOjAuMDc3NjgzNjE1ODE5MjA5MDUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjIzNzU5Mzk4NDk2MjQwNjAyLCJ5IjowLjIwNjkyMDkwMzk1NDgwMjI1LCJ4MiI6MC45Nzc0NDM2MDkwMjI1NTYzLCJ5MiI6MC4zMDE1NTM2NzIzMTYzODQyLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4NTcxNDI4NTcxNDI4NTgsInkiOjAuMjA2OTIwOTAzOTU0ODAyMjUsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY29udGVudC1hcHBlYXJhbmNlLTIwMjYxMDI2L3Rhc2FyaW0tYXJhY2xhcmktYmxhY2svMTAtc2FibG9uLWRvc3lhbGFyLnBuZyIsInB0LUJSIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8xMC1zYWJsb24tZG9zeWFsYXItcHQtQlIucG5nIn19 */}
+<img src="/images/panel/content-appearance-20261026/tasarim-araclari-black/10-sablon-dosyalar-pt-BR.png" alt="The location of the file, search on the current directory, open the file" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="A localização do arquivo.">O bar da estrada superior mostra qual na pasta.</Card>
+  <Card title="2. Procure no diretório atual.">Digite uma parte do nome do arquivo.</Card>
+  <Card title="3. Abra o arquivo.">Imprimir no nome do arquivo, abrir no menu de três pontos e ter ZIP Opções.</Card>
+</CardGroup>
+
+Abra o editor pressionando o nome do arquivo disponível no menu de processo da linha **Abra.** e **Baixar ZIP** ferramentas em arquivos apropriados com o arranjo local **Substituído** conhecimento e **Restaure** A ferramenta está disponível no local.
+
+## Edite e salve o código
+
+Verifique o arquivo aberto do cabeçalho do editor, mude sua mudança no campo de código, **Código de formatação.** regula o recesso, **Tela cheia** amplia o espaço de trabalho, **Informação da linha** mostra o número de linhas de conteúdo aberto.
+
+<a className="zn-doc-figure" href="/images/panel/content-appearance-20261026/tasarim-araclari-black/11-sablon-editoru-pt-BR.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzExLXNhYmxvbi1lZGl0b3J1LXB0LUJSLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8xMS1zYWJsb24tZWRpdG9ydS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBYnJpciBhcnF1aXZvLCBmZXJyYW1lbnRhcyBkbyBlZGl0b3IsIGluZm9ybWHDp8O1ZXMgZGEgbGluaGEsIHNhbHZhciIsImxvY2FsZSI6InB0LUJSIiwibGF5b3V0Ijp7IndpZHRoIjo5OTMsImhlaWdodCI6OTk4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo5NDUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ4MzM4MzY4NTgwMDYwNDIsInkiOjAuMDQ5NTk5MTk4Mzk2NzkzNTksIngyIjowLjQwMjIwNjA2NzQ3MjMwNjE0LCJ5MiI6MC4wNzM2NDcyOTQ1ODkxNzgzNiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC40MTMyODM2MTAyNzE5MDMzLCJ5IjowLjA0OTU5OTE5ODM5Njc5MzU5LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC44MTg3MzExMTc4MjQ3NzM0LCJ5IjowLjAzOTA3ODE1NjMxMjYyNTI1LCJ4MiI6MC45NTc3MDM5Mjc0OTI0NDcxLCJ5MiI6MC4wODExNjIzMjQ2NDkyOTg2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2ODc4MTQ3MDI5MjA0NDMsInkiOjAuMDM5MDc4MTU2MzEyNjI1MjUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0ODMzODM2ODU4MDA2MDQyLCJ5IjowLjEwNjIxMjQyNDg0OTY5OTQsIngyIjowLjA4NTk3NjgzNzg2NTA1NTM5LCJ5MiI6MC4xMjI3NDU0OTA5ODE5NjM5MywiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4wOTcwNTQzODA2NjQ2NTI1NiwieSI6MC4xMDYyMTI0MjQ4NDk2OTk0LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDgzMzgzNjg1ODAwNjA0MiwieSI6MC45Mjk4NTk3MTk0Mzg4Nzc4LCJ4MiI6MC4xMTE2NDA4NjEwMjcxOTAzMywieTIiOjAuOTYwOTIxODQzNjg3Mzc0OCwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4xMjI3MTg0MDM4MjY3ODc1MiwieSI6MC45Mjk4NTk3MTk0Mzg4Nzc4LCJ0ZXh0IjoiNCIsImNvbG9yIjoiI2ZiYmYyNCIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzExLXNhYmxvbi1lZGl0b3J1LnBuZyIsInB0LUJSIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8xMS1zYWJsb24tZWRpdG9ydS1wdC1CUi5wbmcifX0= */}
+<img src="/images/panel/content-appearance-20261026/tasarim-araclari-black/11-sablon-editoru-pt-BR.png" alt="Open file, Editor tools, Line information, Save" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="Abra o arquivo.">Verifique o nome do arquivo antes de começar a editar.</Card>
+  <Card title="2. Ferramentas de edição">O código é formatado, abra a tela cheia ou feche o editor.</Card>
+  <Card title="Informações da linha 3.">O número total de linhas no arquivo aparece aqui.</Card>
+  <Card title="4. Salve">Economiza edição de código para este arquivo.</Card>
+</CardGroup>
+
+**Salve** salva as mudanças no arquivo aberto sozinho. Não é o processo de registro para fechar a tela cheia ou pressionar o botão X do editor.
+
+Arquivos duplos, como visual e fonte, não há código de texto, preparem e preparem traduções no arquivo PO [Línguas](/pt-BR/guides/languages) compile MO da tela.
+
+## Exportar arquivos
+
+O **Baixar ZIP** superior é para arquivar a pasta atual. Use o processo ZIP da linha para baixar um arquivo ou subpasta. Você pode armazenar uma cópia do arquivo existente antes da edição.
+
+## Volte para mudar ou compare com nova fonte
+
+**Restaure**Retirar a personalização local do arquivo apropriado e retornar à versão original, pegar a cópia antes de ter o código que protegerá, rever vários arquivos juntos. [Mudanças de Modelo](/pt-BR/guides/template-changes) Abra a parte.
+
+Para arquivos com nova versão de origem após atualização do núcleo [Modelos ultrapassados](/pt-BR/guides/outdated-templates) Vá para a seção.

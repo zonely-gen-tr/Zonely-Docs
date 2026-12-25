@@ -1,0 +1,31 @@
+---
+title: "Bedrock, Floodgate ve Mobil Oyuncu Sorunları"
+description: "Bedrock (mobil/konsol) oyuncularının web sitesine kayıt olamaması, Floodgate kullanıcı adı regex ayarları ve UUID eşleştirmesi."
+icon: "/images/doc-icons/ui-smartphone.svg"
+---
+
+GeyserMC ve Floodgate eklentileri sayesinde Minecraft Java sunucunuza mobil (Bedrock) oyuncuları bağlanabilir. Ancak web sitesi kullanıcı adı filtreleri mobil oyuncuların özel karakterlerini kabul etmezse kayıt hataları yaşanır.
+
+---
+
+## En Sık Karşılaşılan Sorunlar ve Çözümleri
+
+<AccordionGroup>
+  <Accordion title="Bedrock oyuncuları 'Geçersiz Kullanıcı Adı' hatası alıyor ve kayıt olamıyor">
+    Destek taleplerinde sıkça karşılaşılan bir uyumsuzluktur.
+
+    * **Kök Neden:** Floodgate eklentisi Bedrock oyuncularını Java oyuncularından ayırmak için kullanıcı adlarının başına otomatik olarak bir önek ekler (varsayılan önek noktadır: `.OyuncuAdi` veya alt çizgidir: `_OyuncuAdi`). Zonely kayıt ekranında standart kullanıcı adı filtresi yalnızca harf ve rakamlara (`[a-zA-Z0-9]`) izin veriyorsa, başındaki nokta veya alt çizgi nedeniyle kayıt formunda *"Kullanıcı adı geçersiz karakterler içeriyor"* hatası verilir.
+    * **Çözüm:**
+      1. Zonely Yönetim Paneli -> **Ayarlar → Kayıt Ayarları** sekmesine gidin.
+      2. **Kullanıcı Adı Regex (Düzenli İfade)** kuralını şu ifadeyle güncelleyin:
+         ```regex title="Önerilen Bedrock Uyumlu Regex"
+         ^\.?[a-zA-Z0-9_]{3,16}$
+         ```
+      3. Bu kural; kullanıcı adının başında isteğe bağlı bir nokta (`.`) olmasına, ardından 3 ila 16 karakter uzunluğunda harf, rakam ve alt çizgi (`_`) bulunmasına izin verir.
+  </Accordion>
+
+  <Accordion title="Bedrock oyuncusu mağazadan ürün aldığında oyuna teslim edilmiyor">
+    * **Floodgate UUID Ayrımı:** Bedrock oyuncularının Java oyuncularıyla çakışmaması için Floodgate özel bir UUID formatı oluşturur.
+    * **Çözüm:** Mağaza komut teslimatında WebSender veya ZonelyCore kullanırken oyuncu adı değişkeni olarak `%player%` parametresini kullanın. Sunucunuzda `Floodgate-Spigot.jar` eklentisinin güncel ve devrede olduğundan emin olun.
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,51 @@
+---
+title: "Upoważnienie niezwiązane z obsługą"
+description: "Weź grupy LuckPerms w trwały i trwały z użytkownikiem lub produktem."
+icon: "/images/doc-icons/baglantilar--luckperms.svg"
+---
+
+Możesz bezpośrednio nadać rolę strony bez czekania na polecenie konsoli poprzez funkcję organu gry poprzez połączenie z grupą LuckPerms. Ta funkcja [LuckPerms](/pl/integrations/luckperms) działa poprzez połączenie.
+
+<Note>
+**Wspólna struktura:** Zonely główny system rolelny i tabele SkinsRestorer są wspólne, więc istnieje zoptymalizowany system bez dodatkowych kosztów stołowych lub serwera przekaźnika. Gracz jest odzwierciedlony w roli i autorytecie zdefiniowanym z witryny przy wejściu serwera bezpośrednio do gry.
+</Note>
+
+## Przygotuj wspólne przechowywanie
+
+[Link LuckPerms](/pl/integrations/luckperms) zakończone. Baza danych i serwer gier **zonely_perms_** Użyj przedrostka tabeli.
+
+## Stwórz rolę VIP
+
+**Użytkownicy → Roller → Rola Wstaw** otwiera drogę. Nazwa roli i pole **Gry Authorization → Authorization uprawnienia** **group.vip** dodać. Ta sama nazwa na stronie LuckPerms **VIP** grupa musi być. Rola uprawnień w miejscu na miejscu **Zezwolenia** Wybierz z zakładki.
+
+## Wybierz czas
+
+**Czas trwania** Dla stałego autoryzacji na karcie **Nieograniczony**for autoryzacja z końcem **Limited** Select. Wprowadź czas w ograniczonej roli; na przykład **30d** trzydzieści dni, **10m** oznacza dziesięć minut. Zapisz z Rolu.
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r11-sure-pl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLXBsLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUeXAgY3phc3UsIEN6YXMgZHppYcWCYW5pYSIsImxvY2FsZSI6InBsIiwibGF5b3V0Ijp7IndpZHRoIjo5MzksImhlaWdodCI6Mjk4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo4OTEsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDYzODk3NzYzNTc4Mjc0NzYsInkiOjAuMjg0ODE1NDM2MjQxNjEwNzYsIngyIjowLjkzNjEwMjIzNjQyMTcyNTIsInkyIjowLjQyNTc1NTAzMzU1NzA0Njk3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0NzgxNjgyNjQxMTA3NTYsInkiOjAuMjg0ODE1NDM2MjQxNjEwNzYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA2Mzg5Nzc2MzU3ODI3NDc2LCJ5IjowLjY1MjI2NTEwMDY3MTE0MSwieDIiOjAuOTM2MTAyMjM2NDIxNzI1MiwieTIiOjAuNzk5OTE2MTA3MzgyNTUwNCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDc4MTY4MjY0MTEwNzU2LCJ5IjowLjY1MjI2NTEwMDY3MTE0MSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS5wbmciLCJwbCI6Ii9pbWFnZXMvcGFuZWwvcm9sZXMtZ3VpZGUtMjAyNjEwMjUvcjExLXN1cmUtcGwucG5nIn19 */}
+<img src="/images/panel/roles-guide-20261025/r11-sure-pl.png" alt="Time Type, Role Time" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Typ czasu">Select ograniczona lub nieograniczona rolka.</Card>
+  <Card title="2. Czas pełnienia funkcji">Enter czas na ograniczone autoryzacji.</Card>
+</CardGroup>
+
+## Połącz się z użytkownikiem lub produktem
+
+<Tabs>
+<Tab title="Upoważnienie użytkownika">
+**Roller → Rola Ver** Wybierz użytkownika i rolę, którą przygotujesz na ekranie. **Daj** Dokończ zadanie przyciskiem.
+</Tab>
+<Tab title="Sortuj według produktu">
+Edytuj odpowiedni produkt. **Ogólne → Roller do przypisania** Wybierz rolę w polu i zapisać produkt. Czas trwania, rola **Czas trwania** Jest ona zdefiniowana na karcie.
+</Tab>
+</Tabs>
+
+## See the restaurant time
+
+Znajdź rekord użytkownika na stronie rolki. Możesz zobaczyć datę i pozostały czas zakończenia, przychodząc na ikonę zegara obok funkcji periodycznej.
+
+[Przewodnik LuckPerms](/pl/integrations/luckperms) · [Produkty](/pl/guides/products) · [Ustawienia roli](/pl/guides/permissions) · [Połączenia i narzędzia](/pl/integrations/overview)

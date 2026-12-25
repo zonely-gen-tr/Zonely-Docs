@@ -1,0 +1,33 @@
+---
+title: "ZonelyCore: instalace a problémy s připojením"
+description: "ZonelyCore propojuje účty, obchod a další zapnuté moduly Minecraft serveru s webovým panelem Zonely."
+icon: "/images/doc-icons/ui-puzzle.svg"
+---
+
+ZonelyCore propojuje účty, obchod a další zapnuté moduly Minecraft serveru s webovým panelem Zonely.
+
+---
+
+## Nejčastěji kladené problémy a řešení
+
+<AccordionGroup>
+  <Accordion title="ZonelyCord BungeeCord nebo Velocity proxy server nefunguje">
+
+Soubor JAR ZonelyCore vložte do složky `plugins/` herního serveru Spigot/Paper, nikoli na proxy BungeeCord nebo Velocity. Restartujte herní server a zkontrolujte protokol spuštění.
+
+  </Accordion>
+
+  <Accordion title="ZonelyCore se nemůže připojit k databázi panelu">
+
+Zkontrolujte údaje `database.mysql` v souboru `plugins/ZonelyCore/config.yml` a dostupnost databáze. Při používání obchodu musí `web-token` odpovídat tokenu vytvořenému v panelu pro tento herní server. Pro základní instalaci není `web-token` nutný.
+
+  </Accordion>
+
+  <Accordion title="Herní nabídky se neotevírají">
+
+Pro obchod použijte `/store`, pro profil `/webprofile` a pro správu `/zc`. Nainstalujte ProtocolLib a PlaceholderAPI a zapněte potřebný modul v `config.yml`. Restartujte server a v konzoli zkontrolujte chyby načítání.
+
+  </Accordion>
+</AccordionGroup>
+
+[ZonelyCore · SpigotMC](https://www.spigotmc.org/resources/core-zonely-eklentisi-web-paneli-ma%C4%9Faza-hesap-g%C3%BCvenli%C4%9Fi-ve-turnuva-sistemleri.129652/)

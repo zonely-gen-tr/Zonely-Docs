@@ -1,0 +1,45 @@
+---
+title: "Mercado Pago"
+description: "अपने Mercado Pago ऐप की पहुँच और सूचना जानकारी कनेक्ट करें।"
+icon: "/images/doc-icons/odemeler--mercado-pago.png"
+---
+
+<img src="/images/doc-icons/odemeler--mercado-pago.png" alt="Mercado Pago logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+अपने Mercado Pago ऐप की पहुँच और सूचना जानकारी कनेक्ट करें।
+
+## खाता विवरण तैयार करना
+
+Mercado Pago डेवलपर्स खाता **आपका एकीकरण** अनुभाग से अपना ऐप खोलें। आपका पर्यावरण क्रेडेंशियल पेज **Token एक्सेस** में है।
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-mercado-pago-1-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEtaGkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi4KSJ4KSk4KWN4KSq4KS+4KSm4KSoIOCkquCkueClgeCkgeCkmiDgpJ/gpYvgpJXgpKgiLCJsb2NhbGUiOiJoaSIsImxheW91dCI6eyJ3aWR0aCI6OTcxLCJoZWlnaHQiOjEwNiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6OTIzLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA1NDU4MjkwNDIyMjQ1MTA4LCJ5IjowLjI2NDE1MDk0MzM5NjIyNjQsIngyIjowLjkzMDk5ODk3MDEzMzg4MjYsInkyIjowLjY0MTUwOTQzMzk2MjI2NDEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQxMjk3NjMxMzA3OTMsInkiOjAuMjY0MTUwOTQzMzk2MjI2NCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLW1lcmNhZG8tcGFnby0xLnBuZyIsImhpIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLW1lcmNhZG8tcGFnby0xLWhpLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-mercado-pago-1-hi.png" alt="Production Access token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. उत्पादन पहुँच टोकन">Copy उत्पादन वातावरण का एक्सेस टोकन मान।</Card>
+</CardGroup>
+
+## भुगतान रिकॉर्ड बनाएं
+
+प्रबंधन पैनल **स्टोर → भुगतान विधि** भाग को खुला है। **भुगतान विधि** नए पंजीकरण के साथ तैयार करता है; **शीर्षक** उपयोगकर्ता को क्षेत्र में दिखाने के लिए नाम टाइप करता है। बुनियादी ढांचे की सूची से **मर्साडो पगो** चयन करें और निम्नलिखित जानकारी भरें।
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Access Token** | The specific Access Token value of the app. |
+| **Country** | Mercado Pago is the country where your account is connected. |
+| **Webhook Secret** | The key to the signature given in the Webhooks section of the same application. |
+
+## अधिसूचना और पर्यावरण सेटिंग्स
+
+ऐप वेबहुक अनुभाग में भुगतान सूचना के लक्ष्य को परिभाषित करें। पंजीकरण और उसी एप्लिकेशन की वेबहुक गुप्त जानकारी में कॉलबैक URL मान का उपयोग करें। देश विकल्प को आवेदन खाते और संग्रह मुद्रा से मेल खाना चाहिए।
+
+आपके द्वारा **संपादित करें** रीओपेन में लॉग इन करने के बाद, **कॉलबैक URL** लाइन पर कॉपी बटन के साथ इस स्लिप का पूरा पता प्राप्त करें। इस पते को ट्रांसफर करें, जिसमें प्रदाता, क्वेरी पैरामीटर में अधिसूचना क्षेत्र शामिल है।
+
+## भुगतान ट्रैकिंग
+
+लेनदेन संख्या, राशि और भुगतान की स्थिति **स्टोर → भुगतान** अनुभाग का पालन करें। Zonely पंजीकरण प्रदाता पंजीकरण के साथ एक ही ऑपरेशन दिखाना चाहिए। ऑर्डर से उत्पाद वितरण की जांच करें।
+
+[Mercado Pago दस्तावेज](https://www.mercadopago.com.br/developers/hi/docs/your-integrations/credentials)· [भुगतान रिकॉर्ड और इतिहास](/hi/guides/payment-gateways)· [भुगतान विधि](/hi/payments/overview)

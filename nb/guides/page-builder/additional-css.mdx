@@ -1,0 +1,44 @@
+---
+title: "Tilleggs CSS"
+description: "Fullfør utseendet på temaet ditt med ekstra stilregler fra koderedigeringsprogrammet."
+icon: "/images/doc-icons/rehberler--sayfa-yaratici--ek-css.svg"
+---
+
+Side Creative **Ytterligere CSS** Åpne delen. Du kan skrive din egen CSS regler til koderedigeringsprogrammet. Linjenummer hjelper deg å finne plasseringen du har arrangert på en lang fil.
+
+<a className="zn-doc-figure" href="/images/panel/page-builder-guide-20261025/22-ek-css-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZ2UtYnVpbGRlci1ndWlkZS0yMDI2MTAyNS8yMi1lay1jc3MtbmIucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZ2UtYnVpbGRlci1ndWlkZS0yMDI2MTAyNS8yMi1lay1jc3Mtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQ1NTIGVkaXRvciwgTGluZS1udW1yZSIsImxvY2FsZSI6Im5iIiwibGF5b3V0Ijp7IndpZHRoIjoxMTM2LCJoZWlnaHQiOjQ3NywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTA4OCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMjY0MDg0NTA3MDQyMjUzNSwieSI6MC4xODM2MzQ2OTYwMTY3NzE1LCJ4MiI6MC45NzM1OTE1NDkyOTU3NzQ2LCJ5MiI6MC45MzgzNTE2NzcxNDg4NDY5LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4MzI3NDY0Nzg4NzMyNCwieSI6MC4xODM2MzQ2OTYwMTY3NzE1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMjcyODg3MzIzOTQzNjYxOTYsInkiOjAuMTg1NzMxMTMyMDc1NDcxNywieDIiOjAuMDY5NTQyMjUzNTIxMTI2NzcsInkyIjowLjkzNjI1NTI0MTA5MDE0NjgsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMDc5MjI1MzUyMTEyNjc2MDYsInkiOjAuMTg1NzMxMTMyMDc1NDcxNywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYWdlLWJ1aWxkZXItZ3VpZGUtMjAyNjEwMjUvMjItZWstY3NzLnBuZyIsIm5iIjoiL2ltYWdlcy9wYW5lbC9wYWdlLWJ1aWxkZXItZ3VpZGUtMjAyNjEwMjUvMjItZWstY3NzLW5iLnBuZyJ9fQ== */}
+<img src="/images/panel/page-builder-guide-20261025/22-ek-css-nb.png" alt="CSS editor, Line numbers" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. CSS redaktør">Type stilreglene her. I eksempelet, kort hjørner er rullet.</Card>
+  <Card title="2. Linjenummer">Hjelper deg å følge linjen du endrer i lange regler.Z</Card>
+</CardGroup>
+
+## Legg til en stilregel
+
+Først velger du klassen til elementet du vil endre. Følgende regel ruller hjørnene til hjelpekortet på standardtemaet:
+
+```css
+.zn-help-article-card {
+  border-radius: 18px;
+}
+```
+
+Selektiv angir det elementet som skal brukes av regelen; området i de dekorerte krøllene vil endre stilen. Bruk klassen til det aktuelle elementet hvis du arbeider på et annet tema.
+
+## Identifiser domene
+
+`.card` Som en generell velger kan påvirke mange kort i samme klasse. Legg klassen eller beholderen til selektivt i det avsnittet for å endre en bestemt del alene.
+
+Generelt farge, bredde og før skrift [Farger](/nb/guides/page-builder/colors), [Forlik](/nb/guides/page-builder/layout) og [Skrifter](/nb/guides/page-builder/fonts) bruker feltene. Med ekstra CSS kan det hende du må sjekke to steder i de neste reglene hvis du omskriver disse innstillingene.
+
+## Forhåndsvisning og lagring
+
+Etter å ha skrevet regelen, åpne den berørte siden i forhåndsvisning. For eksempel, sjekk en hjelperegel i hjelpartikkelen; på hovedsiden den kan ikke være tilgjengelig.
+
+Lukk vinduet **Lagre alle** Trykk på knappen. Vis den samme siden, åpnings-/deskvisning og telefonvisning på brukersiden.
+
+Hvis resultatet ikke vises, sjekk om de selektive matchene med riktig element, de dekorerte krøllene er stengt, og funksjonen linjer er separert med punktet komma. Du kan finne ut hvilken endring som påvirker utseendet ved å fjerne og sammenligne den siste lagt regelen.

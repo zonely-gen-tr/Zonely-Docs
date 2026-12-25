@@ -1,0 +1,27 @@
+---
+title: "Domein en DNS"
+description: "Wijs het domein naar uw server en controleer HTTPS voordat u gaat installeren."
+icon: "/images/doc-icons/baslangic--alan-adi-ve-dns.svg"
+---
+
+## Het domein verbinden
+
+1. Voeg het domein toe aan uw hostingpaneel. Let op de document root en server adres.
+2. Gebruik de bestemming die door uw host wordt opgegeven voor het root domein in uw DNS-paneel. Neem bestaande waarden op voordat u een live site wijzigt.
+3. Als u www gebruikt, wijs het naar dezelfde site. Controleer of het certificaat betrekking heeft op de adressen die u gebruikt.
+
+## Test vóór installatie
+
+Open uw HTTPS-adres in de browser. Als u een andere site ziet, controleer dan de domeinmapping en document root. Los alle certificaatwaarschuwingen op voordat u uw referenties invoert.
+
+## Aanvullende diensten
+
+Wijs elke dienst subdomein aan de machine die het draait. De site en haar diensten kunnen draaien op verschillende hosts.
+
+`oyun.example.com` · `rtc.example.com` · `afk.example.com` · `waf.example.com`
+
+Deze adressen zijn voorbeelden. Als services een host delen, beslissen welke toepassing luistert op poorten 80 en 443 voordat ze worden gestart.
+
+**Gerelateerde gidsen**
+
+[Zonely installeren](/nl/getting-started/installation) · [Domeinverbindingsproblemen](/nl/troubleshooting/domain-and-dns)

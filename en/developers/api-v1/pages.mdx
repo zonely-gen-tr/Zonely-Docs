@@ -1,0 +1,34 @@
+---
+title: "Custom pages"
+description: "GET /api/v1/pages"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[API v1 reference](/en/developers/api-v1)
+
+`GET /api/v1/pages` · `GET /api/v1/pages/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/pages?limit=20&offset=0"
+```
+
+For lists, pass next_offset as offset on the next request. A null value marks the final page.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/pages/1"
+```
+
+Sanitize HTML fields before rendering them in another application.
+
+## Response fields
+
+| Response fields | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `name` | `string` / `null` |
+| `slug` | `string` / `null` |
+| `content_html` | `string` / `null` |
+| `created_at` | `string` / `null` |

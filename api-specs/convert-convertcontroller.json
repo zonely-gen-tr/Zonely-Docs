@@ -1,0 +1,133 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Dönüştürme işlemi yap",
+    "version": "1.0",
+    "description": "Dönüştürme işlemi yap işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Convert_ConvertController_POST",
+        "summary": "Dönüştürme işlemi yap",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Convert"
+              ],
+              "default": "Convert"
+            },
+            "example": "Convert"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ConvertController"
+              ],
+              "default": "ConvertController"
+            },
+            "example": "ConvertController"
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "required": false,
+            "description": "Yapılacak işlem.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "token",
+            "in": "query",
+            "required": false,
+            "description": "Doğrulama anahtarı.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "softwareType": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "dbHost": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "dbPort": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "dbUser": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "dbPassword": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "dbName": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "authmeDbFile": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Convert&container=ConvertController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --form 'softwareType=ALAN_DEGERI' \\\n  --form 'dbHost=ALAN_DEGERI' \\\n  --form 'dbPort=ALAN_DEGERI' \\\n  --form 'dbUser=ALAN_DEGERI' \\\n  --form 'dbPassword=ALAN_DEGERI' \\\n  --form 'dbName=ALAN_DEGERI' \\\n  --form 'authmeDbFile=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

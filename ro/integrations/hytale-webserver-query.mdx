@@ -1,0 +1,49 @@
+---
+title: "Hytale WebServer și întrebări"
+description: "Faceți informațiile serverului Hytale interogat prin intermediul WebServer."
+icon: "/images/doc-icons/baglantilar--hytale-webserver-query.svg"
+---
+
+WebServer deschide serviciul web în Hytale; Query oferă numele serverului, versiunea și informațiile jucătorului din acest serviciu. Două plugin-uri pentru întrebări ar trebui, de asemenea, să fie instalate.
+
+## Instalează Add-ons
+
+[Nitrado WebServer](https://github.com/nitrado/hytale-plugin-webserver/releases) și [Interogarea nitrado](https://github.com/nitrado/hytale-plugin-query/releases) fișiere **mods/** Pune-l în dosar. Verificați cele două module sunt instalate pe înregistrările de pornire.
+
+## Preparaţi portul web
+
+Portul web implicit este de trei mai mult de portul de joc. De exemplu, portul de joc **5520** portul web **5523** . Setări personalizate **mods/Nitrado_WebServer/config.json** este în fișier.
+
+<div className="zn-developer-code">
+
+```json title="Exemplu limitat la un proxy inversat pe aceeași mașină"
+{
+  "BindHost": "127.0.0.1",
+  "BindPort": 5523
+}
+```
+
+</div>
+
+Acest exemplu utilizează adresa locală de ascultare pentru proxy invers în aceeași mașină. Pregătiți aspectul de acces extern și portul TCP în funcție de propria gazdă. WebServer folosește TLS; contul clientului va fi certificat sau inversat [ghid admin](https://github.com/nitrado/hytale-plugin-webserver/blob/main/docs/admin/admin-guide.md) Configurați în conformitate cu.
+
+## Prepara cererea de interogare
+
+<div className="zn-developer-code">
+
+```http title="Format de cerere API"
+GET /Nitrado/Query HTTP/1.1
+Accept: application/x.hytale.nitrado.query+json;version=1
+```
+
+</div>
+
+Acasă **/Nitrado/Query** în formă. Utilizaţi antetul JSON Accept lansat pe clientul API. Browser-ul poate afişa HTML la aceeaşi adresă.
+
+## Selectaţi informaţiile pentru a vedea
+
+**permissions.json** în interiorul **Grupuri.ANONYMOUS** pentru aspectul de bază **nitrado.query.web.read.basic** Permisiunea poate fi adăugată. Jucătorul are permisiuni separate ale plugin-ului și alte detalii; deschideți informațiile pe care le va oferi singur.
+
+Verificați permisiunile în răspunsul de 401/403, antetul Acceptă în 406, TLS și TCP acces în conexiune eșec.
+
+[Interogare API](https://github.com/nitrado/hytale-plugin-query#api-endpoints) · [Conexiune comandă](/ro/integrations/hytale) · [Conexiuni și unelte](/ro/integrations/overview)

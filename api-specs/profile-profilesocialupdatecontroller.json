@@ -1,0 +1,119 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kayıt güncelle",
+    "version": "1.0",
+    "description": "Kayıt güncelle işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Profile_ProfileSocialUpdateController_POST",
+        "summary": "Kayıt güncelle",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Profile"
+              ],
+              "default": "Profile"
+            },
+            "example": "Profile"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ProfileSocialUpdateController"
+              ],
+              "default": "ProfileSocialUpdateController"
+            },
+            "example": "ProfileSocialUpdateController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "discordNick": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "locationProfile": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "minecraftProfile": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "instagramProfile": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "facebookProfile": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "twitterProfile": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "profileImza": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "profileInfo": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Profile&container=ProfileSocialUpdateController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --header \"Content-Type: application/x-www-form-urlencoded\" \\\n  --data-urlencode 'discordNick=ALAN_DEGERI' \\\n  --data-urlencode 'locationProfile=ALAN_DEGERI' \\\n  --data-urlencode 'minecraftProfile=ALAN_DEGERI' \\\n  --data-urlencode 'instagramProfile=ALAN_DEGERI' \\\n  --data-urlencode 'facebookProfile=ALAN_DEGERI' \\\n  --data-urlencode 'twitterProfile=ALAN_DEGERI' \\\n  --data-urlencode 'profileImza=ALAN_DEGERI' \\\n  --data-urlencode 'profileInfo=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

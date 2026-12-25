@@ -1,0 +1,155 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "DNS kaydını kaydet",
+    "version": "1.0",
+    "description": "DNS kaydını kaydet işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Cloudflare_dns_save_POST",
+        "summary": "DNS kaydını kaydet",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Cloudflare"
+              ],
+              "default": "Cloudflare"
+            },
+            "example": "Cloudflare"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "dns_save"
+              ],
+              "default": "dns_save"
+            },
+            "example": "dns_save"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "zone_id": {
+                    "type": "string",
+                    "description": "İlgili kaydın kimliği."
+                  },
+                  "record_id": {
+                    "type": "string",
+                    "description": "İlgili kaydın kimliği."
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Ad."
+                  },
+                  "content": {
+                    "type": "string",
+                    "description": "İçerik."
+                  },
+                  "ttl": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "priority": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "proxied": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "srv_service": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "srv_proto": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "srv_target": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "target": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "srv_weight": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "srv_port": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "caa_flags": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "caa_tag": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "caa_value": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Cloudflare&container=dns_save\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --header \"Content-Type: application/x-www-form-urlencoded\" \\\n  --data-urlencode 'zone_id=ALAN_DEGERI' \\\n  --data-urlencode 'record_id=ALAN_DEGERI' \\\n  --data-urlencode 'type=ALAN_DEGERI' \\\n  --data-urlencode 'name=ALAN_DEGERI' \\\n  --data-urlencode 'content=ALAN_DEGERI' \\\n  --data-urlencode 'ttl=ALAN_DEGERI' \\\n  --data-urlencode 'priority=ALAN_DEGERI' \\\n  --data-urlencode 'proxied=ALAN_DEGERI' \\\n  --data-urlencode 'srv_service=ALAN_DEGERI' \\\n  --data-urlencode 'srv_proto=ALAN_DEGERI' \\\n  --data-urlencode 'srv_target=ALAN_DEGERI' \\\n  --data-urlencode 'target=ALAN_DEGERI' \\\n  --data-urlencode 'srv_weight=ALAN_DEGERI' \\\n  --data-urlencode 'srv_port=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

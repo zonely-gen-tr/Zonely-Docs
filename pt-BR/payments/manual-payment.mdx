@@ -1,0 +1,56 @@
+---
+title: "Pagamento manual"
+description: "Prepare as informações meteorológicas, publique a descrição do pagamento e siga as operações que estão chegando."
+icon: "/images/doc-icons/odemeler--manuel-odeme.svg"
+---
+
+<img src="/images/doc-icons/odemeler--manuel-odeme.svg" alt="Manual payment logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+O pagamento manual mostra as informações das rotas de coleta que você segue, como transferência bancária. API A chave não está inserida.
+
+## Prepare o método de pagamento
+
+Painel de administração **Loja → Métodos de pagamento** Abra a parte. **Adicionar método de pagamento** Prepare o novo registro com; **Título** Digite o nome para mostrar o usuário para o campo. **Manual** Selecione. Por exemplo, cabeçalho **Transferência Bancária** Você pode.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-common-pt-BR.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNvbW1vbi1wdC1CUi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktY29tbW9uLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlTDrXR1bG8sIGluZnJhZXN0cnV0dXJhIGRlIHBhZ2FtZW50byIsImxvY2FsZSI6InB0LUJSIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6MTU0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMTg4MzExNjg4MzExNjg4MzIsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjQ2MTAzODk2MTAzODk2MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjE4ODMxMTY4ODMxMTY4ODMyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC41Mzg5NjEwMzg5NjEwMzksIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjgxMTY4ODMxMTY4ODMxMTcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC41Mzg5NjEwMzg5NjEwMzksInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktY29tbW9uLnBuZyIsInB0LUJSIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jb21tb24tcHQtQlIucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-common-pt-BR.png" alt="Title, Payment infrastructure" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="Título 1.">Digite o nome que o usuário verá nas opções de pagamento.</Card>
+  <Card title="Infraestrutura de pagamento.">Selecione o provedor que você quer conectar.</Card>
+</CardGroup>
+
+## Escreva a conta e a descrição da informação
+
+**Conteúdo** adicione o nome do banco, titular da conta e informações IBAN ao campo.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-manual-pt-BR.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LW1hbnVhbC1wdC1CUi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktbWFudWFsLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkNhYmXDp2FsaG8gZGUgaW5mb3JtYcOnw6NvLCBkZXNjcmnDp8OjbyBkbyBwYWdhbWVudG8iLCJsb2NhbGUiOiJwdC1CUiIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjcwOCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjMxOTQ2NTA4MTcyMzYyNTUzLCJ5IjowLjIwNjIxNDY4OTI2NTUzNjcsIngyIjowLjkzOTA3ODc1MTg1NzM1NTEsInkyIjowLjI2NTUzNjcyMzE2Mzg0MTgsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTUzOTM3NTkyODY3NzU2NCwieSI6MC4yMDYyMTQ2ODkyNjU1MzY3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4zNDQ3MjUxMTE0NDEzMDc2LCJ5IjowLjMwMzY3MjMxNjM4NDE4MDgsIngyIjowLjkxMzgxODcyMjEzOTY3MzEsInkyIjowLjY3MzAyMjU5ODg3MDA1NjQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTI4Njc3NTYzMTUwMDc0MywieSI6MC4zMDM2NzIzMTYzODQxODA4LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LW1hbnVhbC5wbmciLCJwdC1CUiI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktbWFudWFsLXB0LUJSLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-manual-pt-BR.png" alt="Information header, Payment description" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="- O que é isso?">Digite o cabeçalho da descrição do pagamento.</Card>
+  <Card title="2. Descrição do pagamento">Especifique a informação e o canal de rastreamento para escrever para a informação da conta, campo de descrição.</Card>
+</CardGroup>
+
+Uma breve descrição pode incluir:
+
+- **Banco e receptor:** Banco e titular de conta para pagar.
+- **IBAN:** O usuário vai transferir a conta.
+- **Descrição do ar:** Informações necessárias para combinar o processo com o usuário.
+- **Rastreamento de pagamento:** A data, o valor e o número de transação a serem compartilhados com o pedido de apoio.
+
+O usuário vê a descrição que preparou quando você seleciona este método durante o carregamento de crédito.
+
+## Pagamento completo
+
+A descrição manual não carrega o saldo automático.
+
+Você pode enviar ao usuário o status de pagamento através do pedido para movimentos de crédito [Usuários](/pt-BR/guides/users) para negociações [Pedidos de apoio.](/pt-BR/guides/live-support) use o guia.
+
+[Registros de pagamento e histórico](/pt-BR/guides/payment-gateways) · [Métodos de pagamento](/pt-BR/payments/overview)

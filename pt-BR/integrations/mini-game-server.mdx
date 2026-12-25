@@ -1,0 +1,65 @@
+---
+title: "Mini servidor de jogos"
+description: "Conecte o processo de jogo ao painel de gestão com JSON."
+icon: "/images/doc-icons/baglantilar--mini-oyun-sunucusu.svg"
+---
+
+## Conexão de sala e agente do servidor.
+
+O agente do servidor abaixo é para gerenciar um processo de jogo em sua própria máquina.
+
+**Guias relacionados**
+
+[Minigame Studio](/pt-BR/guides/minigame-studio)
+
+A ferramenta mini servidor de jogos conecta o processo de jogo em sua própria máquina com Zonely Minigame Gateway.
+
+## Prepare o registro de conexão
+
+**Gestão → Mini Games** Crie conexão com o servidor para o jogo correspondente na seção. JSON Este dado contém identidades específicas para o site e servidor.
+
+## Comece a ferramenta
+
+[Pacote oficial.](https://github.com/zonely-gen-tr/zonely-minigame-server) Baixe e mantenha arquivos na mesma pasta. **Node.js 20 ou mais** Execute o lançador do seu sistema.
+
+<Tabs>
+<Tab title="Windows">
+<div className="zn-developer-code">
+
+```bat title="Windows" icon="/images/doc-icons/ui-monitor.svg"
+Zonely-Minigame-Server.bat
+```
+
+</div>
+</Tab>
+<Tab title="Linux">
+<div className="zn-developer-code">
+
+```bash title="Linux" icon="/images/doc-icons/ui-terminal.svg" lines
+chmod +x zonely-minigame-server.sh
+./zonely-minigame-server.sh
+```
+
+</div>
+</Tab>
+</Tabs>
+
+O primeiro **config.json** formado Digite o JSON completo que você obter do painel para o arquivo.
+
+## Selecione o processo de jogo
+
+| Área | Function |
+| --- | --- |
+| process.command | Application to start the game process. |
+| process.args | Start parameters. |
+| process.cwd | Work folder of the process. |
+| process.env | Timely to be given environment values. |
+| auto_start | Automatic start when the connection is installed. |
+
+**connection_key** e proteger outras identificações de conexão na forma de painel produzido.
+
+## Assista do painel
+
+Verifique o comando do processo, parâmetros e pasta de trabalho se o veículo está conectado e o jogo não está iniciado.
+
+[Mini gerenciamento de jogos](/pt-BR/guides/minigame-studio) · [Conexões e ferramentas](/pt-BR/integrations/overview)

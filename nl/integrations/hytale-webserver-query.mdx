@@ -1,0 +1,49 @@
+---
+title: "Hytale WebServer en zoekopdracht"
+description: "Maak Hytale server informatie opgevraagd via WebServer."
+icon: "/images/doc-icons/baglantilar--hytale-webserver-query.svg"
+---
+
+WebServer opent webservice in Hytale; Query biedt servernaam, versie en speler informatie van deze dienst. Twee plugins voor Query moet ook worden geïnstalleerd.
+
+## Installeer Add-ons
+
+[Nitrado WebServer](https://github.com/nitrado/hytale-plugin-webserver/releases) en [Nitrado-zoekopdracht](https://github.com/nitrado/hytale-plugin-query/releases) bestanden **mods/** Plaats het in de map. Controleer of de twee plugins zijn geïnstalleerd op de start records.
+
+## Webpoort voorbereiden
+
+De standaard webpoort is nog drie van de spelpoort. Bijvoorbeeld de spelpoort **5520** webpoort **5523** . Aangepaste instellingen **mods/Nitrado_WebServer/config.json** zit in het bestand.
+
+<div className="zn-developer-code">
+
+```json title="Voorbeeld beperkt tot een omgekeerde proxy op dezelfde machine"
+{
+  "BindHost": "127.0.0.1",
+  "BindPort": 5523
+}
+```
+
+</div>
+
+Dit voorbeeld gebruikt lokaal luisteradres voor omgekeerde proxy in dezelfde machine. Bereid de externe toegang layout en TCP poort volgens uw eigen hosting. WebServer maakt gebruik van TLS; het client .comfort zal worden gecertificeerd of omgekeerd [admin-gids](https://github.com/nitrado/hytale-plugin-webserver/blob/main/docs/admin/admin-guide.md) Configureren volgens.
+
+## Prepareer zoekopdracht
+
+<div className="zn-developer-code">
+
+```http title="API-verzoekformaat"
+GET /Nitrado/Query HTTP/1.1
+Accept: application/x.hytale.nitrado.query+json;version=1
+```
+
+</div>
+
+Home **/Nitrado/Query** in vorm. Gebruik de JSON Accept header die is uitgebracht op de API client. De browser kan HTML weergave op hetzelfde adres weergeven.
+
+## Selecteer de te bekijken informatie
+
+**permissions.json** binnen **Groepen.ANONYMOUS** voor basisuitstraling **nitrado.query.web.read.basic** De toestemming kan worden toegevoegd. De speler heeft aparte machtigingen van de plugin en andere details; open de informatie die u alleen zal aanbieden.
+
+Controleer de permissies in de reactie van 401/403, de Accept header in 406, TLS en TCP toegang in verbinding fout.
+
+[API opvragen](https://github.com/nitrado/hytale-plugin-query#api-endpoints) · [Commandoverbinding](/nl/integrations/hytale) · [Verbindingen en gereedschappen](/nl/integrations/overview)

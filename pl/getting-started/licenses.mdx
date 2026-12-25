@@ -1,0 +1,29 @@
+---
+title: "Domena i licencja Zonely"
+icon: "/images/doc-icons/baslangic--lisans-islemleri.svg"
+---
+
+Bezpłatna licencja jest przypisana do domeny. Ponowna instalacja korzysta z tej samej licencji i nie przywraca zawieszonej ani cofniętej licencji.
+
+Strona i baza danych działają na Twoim serwerze. Zonely centralnie sprawdza licencję. Bot Discord i Zonely AI to opcjonalne usługi centralne.
+
+[Discord](/pl/guides/discord-bot) · [Zonely AI](/pl/guides/zonely-ai) · [LICENSE.md](https://github.com/zonely-gen-tr/Zonely/blob/main/LICENSE.md)
+
+## Jak działa weryfikacja
+
+Do aktywacji licencji Zonely zapisuje domenę, IP serwera, system, architekturę oraz wersje PHP i oprogramowania. Witryna zapisuje podpisaną licencję w prywatnym katalogu serwera. Zonely rejestruje też czas pierwszego i ostatniego połączenia.
+
+Strona sprawdza sygnaturę lokalnie. Zazwyczaj buforuje aktywny status na 15 minut. Pierwsze żądanie po tym interwał uruchamia kolejny test.
+
+Podczas czasowego przestoju ostatni podpisany status może być używany do jego wygaśnięcia, przez maksymalnie 24 godziny od ostatniej weryfikacji. Początkowa instalacja wymaga połączenia.
+
+## Następny krok pozostaje wyłączony
+
+- Sprawdź, czy domena wskazuje właściwy serwer i czy instalator otwiera się przez HTTPS bez przekierowań.
+- Podczas przenoszenia domen, weryfikuj najpierw licencję nowego adresu. Kopiowanie plików strony nie zmienia licencjonowanej domeny.
+
+Licencje na produkty sprzedawane w Twoim sklepie są zarządzane oddzielnie.
+
+**Prowadnice pokrewne**
+
+[Instalacja Zonely](/pl/getting-started/installation) · [Produkty licencjonowane](/pl/guides/licensed-products) · [Pierwsza konfiguracja strony](/pl/getting-started/initial-site-setup)

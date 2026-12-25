@@ -1,0 +1,78 @@
+---
+title: "Stripe"
+description: "Match chiave pubblica, chiave segreta e aree segrete di firma."
+icon: "/images/doc-icons/odemeler--stripe.png"
+---
+
+<img src="/images/doc-icons/odemeler--stripe.png" alt="Stripe logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Match chiave pubblica, chiave segreta e aree segrete di firma.
+
+## Ottieni informazioni sul provider
+
+Stripe Dashboard **API tasti** apri la parte. Il tuo ambiente **Chiave pubblica** e **Chiave segreta** Ottieni valori. Per Webhook viene creato anche un obiettivo; la sua chiave è diversa dagli switch API.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-stripe-7-it.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTctaXQucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTctc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQ2hpYXZlIHB1YmJsaWNhIiwibG9jYWxlIjoiaXQiLCJsYXlvdXQiOnsid2lkdGgiOjYyOCwiaGVpZ2h0IjoxMTMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjU4MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNTg5MTcxOTc0NTIyMjkzLCJ5IjowLjI4MzE4NTg0MDcwNzk2NDYsIngyIjowLjY3Njc1MTU5MjM1NjY4NzksInkyIjowLjYzNzE2ODE0MTU5MjkyMDMsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNjkyNjc1MTU5MjM1NjY4OCwieSI6MC4yODMxODU4NDA3MDc5NjQ2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTcucG5nIiwiaXQiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTctaXQucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-stripe-7-it.png" alt="Publishable key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Chiave pubblica">Copia la chiave nella parte destra della pagina degli interruttori API. Stripe API Switch è inserito in Zonely.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-stripe-12-it.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTEyLWl0LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXN0cmlwZS0xMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJDcmVhcmUgZGVzdGluYXppb25lIiwibG9jYWxlIjoiaXQiLCJsYXlvdXQiOnsid2lkdGgiOjY5OCwiaGVpZ2h0Ijo3NzMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjY1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNTAxNDMyNjY0NzU2NDQ2OTYsInkiOjAuNDMwNzg5MTMzMjQ3MDg5MywieDIiOjAuOTMyNjY0NzU2NDQ2OTkxNCwieTIiOjAuNDcwODkyNjI2MTMxOTUzNDMsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ2OTkxNDA0MDExNDYxMywieSI6MC40MzA3ODkxMzMyNDcwODkzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC43NTIxNDg5OTcxMzQ2NzA1LCJ5IjowLjkxNzIwNTY5MjEwODY2NzUsIngyIjowLjkzNDA5NzQyMTIwMzQzODQsInkyIjowLjk1NjAxNTUyMzkzMjcyOTYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ4NDI0MDY4NzY3OTA4MywieSI6MC45MTcyMDU2OTIxMDg2Njc1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTEyLnBuZyIsIml0IjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXN0cmlwZS0xMi1pdC5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-stripe-12-it.png" alt="Create destination" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. URL di punto di fine">Copy Callback Indirizzo URL nel registro di pagamento Zonely.</Card>
+  <Card title="2. Creare la destinazione">Save il tipo di destinazione dopo aver selezionato il endpoint di Webhook e l'inserimento dell'indirizzo.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-stripe-13-it.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTEzLWl0LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXN0cmlwZS0xMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTZWdyZXRvIGRpIGZpcm1hIiwibG9jYWxlIjoiaXQiLCJsYXlvdXQiOnsid2lkdGgiOjY1OCwiaGVpZ2h0IjozMzAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYxMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNTkyNzA1MTY3MTczMjUyMywieSI6MC43NzU3NTc1NzU3NTc1NzU4LCJ4MiI6MC45Mzc2ODk5Njk2MDQ4NjMyLCJ5MiI6MC44ODQ4NDg0ODQ4NDg0ODQ5LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1Mjg4NzUzNzk5MzkyMSwieSI6MC43NzU3NTc1NzU3NTc1NzU4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3RyaXBlLTEzLnBuZyIsIml0IjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXN0cmlwZS0xMy1pdC5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-stripe-13-it.png" alt="Signing secret" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Segreto di firma">Copia questa chiave nella sezione Panoramica. Stripe Webhook Switch è inserito in Zonely.</Card>
+</CardGroup>
+
+## Preparare il record Zonely
+
+**Conservare → Metodi di pagamento** apri la parte. **Aggiungi metodo di pagamento** prepara la nuova registrazione con; **Titolo** digita il nome per mostrare l'utente al campo. Dalla lista delle infrastrutture **Stripe** Select.
+
+| Zonely Area | Informazioni per l'inserimento |
+| --- | --- |
+| **Chiave API** | Chiave pubblica: valore che inizia con pk . |
+| **Chiave segreta** | Chiave segreta: valore che inizia con sk . |
+| **Chiave di Webhook** | Valore segreto di firma dell'obiettivo Webhook: inizia con whsec . |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-stripe-it.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXN0cmlwZS1pdC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktc3RyaXBlLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkFQSSBjaGlhdmUsIGNoaWF2ZSBuYXNjb3N0YSwgY2hpYXZlIFdlYmhvb2siLCJsb2NhbGUiOiJpdCIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjIwOCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjEzOTQyMzA3NjkyMzA3NjkzLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC4zNDEzNDYxNTM4NDYxNTM4NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjEzOTQyMzA3NjkyMzA3NjkzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4zOTkwMzg0NjE1Mzg0NjE1NiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNjAwOTYxNTM4NDYxNTM4NCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjM5OTAzODQ2MTUzODQ2MTU2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC42NTg2NTM4NDYxNTM4NDYxLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC44NjA1NzY5MjMwNzY5MjMxLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNjU4NjUzODQ2MTUzODQ2MSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1zdHJpcGUucG5nIiwiaXQiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXN0cmlwZS1pdC5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-stripe-it.png" alt="API Key, Hidden Key, Webhook Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Interruttore API">Enter le informazioni chiave API sullo stesso account del fornitore.</Card>
+  <Card title="2. Chiave nascosta">Enter le informazioni chiave nascosta sullo stesso account del fornitore.</Card>
+  <Card title="3. Chiave Webhook">Enter Webhook Informazioni chiave sullo stesso account del fornitore.</Card>
+</CardGroup>
+
+## Collegare l'indirizzo di notifica
+
+Dopo aver effettuato l'accesso a **Modifica** Riaprire con **Richiamata URL** Ottieni l'indirizzo completo di questa scheda con il pulsante di copia sulla riga. Trasferisci questo indirizzo, incluso il campo di notifica nel provider, i parametri di query.
+
+Stripe **Workbench → Webhooks → Creare destinazione** Seguire le fasi. Selezionare il formato dell'evento in cui è previsto il proprio account e l'integrazione è prevista. **Fine della fase URL** digitare l'indirizzo copiato dal dominio. Dopo aver creato il target **Segreto di firma** Aggiungi valore al campo chiave Webhook in Zonely.
+
+## Segui il processo
+
+Pagamento **Negozio → Pagamenti** Aperto dalla sezione. Confronta il numero di transazione del fornitore, lo stato di importo e pagamento con la registrazione corrispondente. Il prodotto viene monitorato da record separati con il carico di bilancio.
+
+[Fonte di striscia](https://docs.stripe.com/webhooks) · [Registrazioni di pagamento e storia](/it/guides/payment-gateways) · [Modalità di pagamento](/it/payments/overview)

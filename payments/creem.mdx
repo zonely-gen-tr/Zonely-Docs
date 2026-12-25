@@ -1,0 +1,204 @@
+---
+title: "Creem"
+description: "Creem hesabınızı bağlayın; ürün, API anahtarı ve ödeme bildirimlerini hazırlayın."
+icon: "/images/doc-icons/odemeler--creem.png"
+---
+
+<img src="/images/payments/merchant-providers-20261028/creem.png" alt="Creem logosu" width="56" height="56" style={{background: "#fff", borderRadius: "12px", padding: "6px"}} />
+
+Bu bağlantı, kendi mağazanız için tek seferlik ödemeleri yapılandırmanızı sağlar. Canlı kullanımdan önce hesabınızın ve ürünlerinizin sağlayıcı tarafından onaylandığını kontrol edin.
+
+Creem ödemeleri **USD** olarak alınır. Sitede seçili para birimindeki tutar, ödeme sırasında USD’ye çevrilir. **Mağaza → Para Birimleri** bölümünde USD’yi etkinleştirip dönüşüm oranını kontrol edin. [Para birimi ayarları](/guides/currencies)
+
+## Kayıttaki alanlar
+
+| Zonely alanı | Girilecek bilgi |
+| --- | --- |
+| **API Key** | Creem panelinden oluşturduğunuz canlı API anahtarı. |
+| **Product ID** | Hazırladığınız tek seferlik ürünün `prod_` ile başlayan kimliği. |
+| **Webhook Secret** | Creem’de oluşturacağınız bildirim bağlantısının imza anahtarı. |
+| **Environment** | Gerçek tahsilat için **Live** seçin. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-creem.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNyZWVtLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jcmVlbS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBUEkgS2V5LCBQcm9kdWN0IElELCBXZWJob29rIFNlY3JldCwgRW52aXJvbm1lbnQiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjI2MiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjExMDY4NzAyMjkwMDc2MzM2LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC4yNzA5OTIzNjY0MTIyMTM3NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjExMDY4NzAyMjkwMDc2MzM2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4zMTY3OTM4OTMxMjk3NzA5NiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNDc3MDk5MjM2NjQxMjIxNCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjMxNjc5Mzg5MzEyOTc3MDk2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC41MjI5MDA3NjMzNTg3Nzg3LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC42ODMyMDYxMDY4NzAyMjksImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC41MjI5MDA3NjMzNTg3Nzg3LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC43MjkwMDc2MzM1ODc3ODYzLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC44ODkzMTI5NzcwOTkyMzY2LCJjb2xvciI6IiNmYmJmMjQiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNzI5MDA3NjMzNTg3Nzg2MywidGV4dCI6IjQiLCJjb2xvciI6IiNmYmJmMjQiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-creem.png" alt="API Key, Product ID, Webhook Secret, Environment" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. API Key">Creem panelinden aldığınız canlı API anahtarını girin.</Card>
+  <Card title="2. Product ID">Hazırladığınız tek seferlik ürünün prod_ ile başlayan kimliğini girin.</Card>
+  <Card title="3. Webhook Secret">Creem’de oluşturduğunuz bildirim bağlantısının imza anahtarını girin.</Card>
+  <Card title="4. Environment">Gerçek tahsilat için Live seçin.</Card>
+</CardGroup>
+
+## 1. API Anahtarı Oluşturma
+
+Creem panelinde canlı API anahtarınızı üretin:
+
+1. Creem yönetim paneline giriş yapın ve sol menünün en altındaki **Settings** sayfasına geçin.
+2. Üst sekmelerden **API keys** sekmesine tıklayın.
+3. **+ New API key** butonuna tıklayın.
+4. Açılan pencerede anahtara bir isim verin (örn. `Server Adresi`), yetki kısmında **Full access** seçeneğini etkinleştirin ve **Create key** butonuna tıklayın.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-01-new-api-key.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAxLW5ldy1hcGkta2V5LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wMS1uZXctYXBpLWtleS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBbmFodGFyIEFkxLEgdmUgxLB6aW4gKEZ1bGwgYWNjZXNzKSwgQ3JlYXRlIGtleSAoQW5haHRhcsSxIMOccmV0KSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjo1NjMsImhlaWdodCI6NDczLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1MTUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuMTIsIngyIjowLjk2LCJ5MiI6MC40OSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC4xMiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJyZWN0IiwieCI6MC43LCJ5IjowLjg4LCJ4MiI6MC45NiwieTIiOjAuOTYsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuODgsInRleHQiOiIyIiwiY29sb3IiOiIjMTBiOTgxIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dfQ== */}
+<img src="/images/panel/creem-20261028/creem-01-new-api-key.png" alt="Anahtar Adı ve İzin (Full access), Create key (Anahtarı Üret)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Anahtar Bilgileri">Anahtar adı ve Full access iznini ayarlayın.</Card>
+  <Card title="2. Create key">Canlı API anahtarını üretmek için tıklayın.</Card>
+</CardGroup>
+
+5. Ekrana gelen **API key created** bildiriminde anahtarı kopyalayın ve Zonely yönetim panelinizdeki **API Key** alanına yapıştırın.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-02-api-key-created.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAyLWFwaS1rZXktY3JlYXRlZC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDItYXBpLWtleS1jcmVhdGVkLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkFQSSBBbmFodGFyxLFuxLEgS29weWFsYSAoY3JlZW1fLi4uKSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjo2MDUsImhlaWdodCI6MjY4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1NTcsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDYsInkiOjAuNDQsIngyIjowLjk0LCJ5MiI6MC42NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NCwieSI6MC40NCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV19 */}
+<img src="/images/panel/creem-20261028/creem-02-api-key-created.png" alt="API Anahtarını Kopyala (creem_...)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. API Anahtarını Kopyala">Oluşturulan `creem_...` anahtarını kopyalayın.</Card>
+</CardGroup>
+
+## 2. Webhook Bildirim Adresini Tanımlama
+
+Settings sayfasından ayrılmadan doğrudan Webhooks bölümüne geçiş sağlayın:
+
+1. **Settings** menüsü içerisindeki **Webhooks** sekmesine tıklayın.
+2. Açılan **New webhook** formunda:
+   - **Endpoint URL:** Sitenizin bildirim adresini girin:
+     ```txt
+     https://siteniz.com/process/creem
+     ```
+   - **Event types:** Bildirim olaylarını (başta `checkout.completed` olmak üzere) işaretleyin.
+3. **Create webhook** butonuna basarak bağlantıyı kaydedin.
+4. Oluşturulan webhook'a ait imzalama gizli anahtarını (**Webhook Secret**) kopyalayarak Zonely yönetim panelinizdeki **Webhook Secret** alanına yapıştırın.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-03-new-webhook.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAzLW5ldy13ZWJob29rLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wMy1uZXctd2ViaG9vay1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJFbmRwb2ludCBVUkwgKGh0dHBzOi8vc2l0ZW5pei5jb20vcHJvY2Vzcy9jcmVlbSksIE9sYXkgU2XDp2ltaSAoY2hlY2tvdXQuY29tcGxldGVkKSwgQ3JlYXRlIHdlYmhvb2sgKFdlYmhvb2sgT2x1xZ90dXIpIiwibG9jYWxlIjoidHIiLCJsYXlvdXQiOnsid2lkdGgiOjU2MywiaGVpZ2h0Ijo0NzMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjUxNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNCwieSI6MC4xNCwieDIiOjAuOTYsInkyIjowLjI0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjE0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjQsIngyIjowLjk2LCJ5MiI6MC41NCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC40LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6InJlY3QiLCJ4IjowLjY1LCJ5IjowLjg4LCJ4MiI6MC45NiwieTIiOjAuOTYsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuODgsInRleHQiOiIzIiwiY29sb3IiOiIjMTBiOTgxIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dfQ== */}
+<img src="/images/panel/creem-20261028/creem-03-new-webhook.png" alt="Endpoint URL (https://siteniz.com/process/creem), Olay Seçimi (checkout.completed), Create webhook (Webhook Oluştur)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={3}>
+  <Card title="1. Endpoint URL">`https://siteniz.com/process/creem` rotasını girin.</Card>
+  <Card title="2. Olay Seçimi">`checkout.completed` olayını seçin.</Card>
+  <Card title="3. Create webhook">Webhook kaydını oluşturmak için tıklayın.</Card>
+</CardGroup>
+
+## 3. Ürün Oluşturma ve Product ID Değerini Alma
+
+Creem altyapısında ödeme başlatabilmek için bir ürün oluşturulmalı ve bu ürünün kimliği (**Product ID**) alınmalıdır:
+
+1. Sol menüdeki **COMMERCE** başlığı altından **Products** sekmesine tıklayın.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-04-products-menu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0LXByb2R1Y3RzLW1lbnUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0LXByb2R1Y3RzLW1lbnUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU29sIE1lbsO8ZGUgQ09NTUVSQ0UgQmHFn2zEscSfxLEgdmUgUHJvZHVjdHMgU2VrbWVzaSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjoyNjgsImhlaWdodCI6MjA4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyMjAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDgsInkiOjAuMjgsIngyIjowLjg4LCJ5MiI6MC41NiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44OCwieSI6MC4yOCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV19 */}
+<img src="/images/panel/creem-20261028/creem-04-products-menu.png" alt="Sol Menüde COMMERCE Başlığı ve Products Sekmesi" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Products Menüsü">Sol menüdeki COMMERCE altından Products sayfasına geçin.</Card>
+</CardGroup>
+
+2. Sağ üst köşede yer alan **+ New product** butonuna tıklayın.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-04b-new-product.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0Yi1uZXctcHJvZHVjdC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDQtcHJvZHVjdHMtbWVudS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiIrIE5ldyBwcm9kdWN0IEJ1dG9udSBpbGUgWWVuaSDDnHLDvG4gRWtsZW1lIiwibG9jYWxlIjoidHIiLCJsYXlvdXQiOnsid2lkdGgiOjI2MywiaGVpZ2h0IjoxMjMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjIxNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4yOCwieSI6MC4yLCJ4MiI6MC45MiwieTIiOjAuOCwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MiwieSI6MC4yLCJ0ZXh0IjoiMiIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XX0= */}
+<img src="/images/panel/creem-20261028/creem-04b-new-product.png" alt="+ New product Butonu ile Yeni Ürün Ekleme" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="2. + New product">Yeni ürün oluşturma penceresini açın.</Card>
+</CardGroup>
+
+3. Ürün oluşturma formunda:
+   - **Name:** Ürün adını girin (örn. `Server Kredi`).
+   - **Pricing:** Ödeme türünü **One-time**, para birimini **USD** seçin.
+   - **Tax included in price:** Fiyata verginin dahil olduğunu belirten seçeneği aktif edin.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-05-create-product.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA1LWNyZWF0ZS1wcm9kdWN0LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNS1jcmVhdGUtcHJvZHVjdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJQcm9kdWN0IE5hbWUgdmUgRml5YXRsYW5kxLFybWEgKE9uZS10aW1lLCBVU0QsIFRheCBpbmNsdWRlZCBpbiBwcmljZSkiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6NDgzLCJoZWlnaHQiOjUzOCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NDM1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjE2LCJ4MiI6MC45NiwieTIiOjAuMjcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuMTYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuNTIsIngyIjowLjk2LCJ5MiI6MC45NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC41MiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV19 */}
+<img src="/images/panel/creem-20261028/creem-05-create-product.png" alt="Product Name ve Fiyatlandırma (One-time, USD, Tax included in price)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Ürün Adı">Ürün adını (örn. Kredi) girin.</Card>
+  <Card title="2. Fiyatlandırma">One-time, USD ve Tax included seçeneklerini ayarlayın.</Card>
+</CardGroup>
+
+4. Sağ taraftaki özet kartında bulunan **Create product** butonuna basarak ürünü kaydedin.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-05b-summary-create.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA1Yi1zdW1tYXJ5LWNyZWF0ZS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDUtY3JlYXRlLXByb2R1Y3Qtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoiw5Z6ZXQgUGFuZWxpIHZlIENyZWF0ZSBwcm9kdWN0IEJ1dG9udSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjoyODMsImhlaWdodCI6MTgzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyMzUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMTYsInkiOjAuMzIsIngyIjowLjc4LCJ5MiI6MC42OCwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43OCwieSI6MC4zMiwidGV4dCI6IjMiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV19 */}
+<img src="/images/panel/creem-20261028/creem-05b-summary-create.png" alt="Özet Paneli ve Create product Butonu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="3. Create product">Ürünü kaydedin ve özet formunu tamamlayın.</Card>
+</CardGroup>
+
+5. Ürün oluşturulduktan sonra listede yer alan ürününüze tıklayın. Sağ tarafta açılan ürün detay penceresinde en alttaki **Product ID** değerini (`prod_` ile başlayan benzersiz kimlik) kopyalama butonuna basarak alın ve Zonely yönetim panelindeki **Product ID** alanına yapıştırın.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-06-product-id.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA2LXByb2R1Y3QtaWQucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA2LXByb2R1Y3QtaWQtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiS3JlZGkgw5xyw7xuIERldGF5xLEgdmUgUHJvZHVjdCBJRCAocHJvZF8uLi4pIEtvcHlhbGFtYSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjo1NDIsImhlaWdodCI6MjczLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo0OTQsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuNjUsIngyIjowLjk2LCJ5MiI6MC45MywiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC42NSwidGV4dCI6IjEiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV19 */}
+<img src="/images/panel/creem-20261028/creem-06-product-id.png" alt="Kredi Ürün Detayı ve Product ID (prod_...) Kopyalama" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Product ID Kopyalama">prod_ ile başlayan Product ID değerini kopyalayın.</Card>
+</CardGroup>
+
+## 4. Mağazayı Canlıya Alma ve Kimlik Doğrulama (Identity Verification)
+
+Creem hesabınızı ve mağazanızı canlıya (live) alıp gerçek ödemeleri kabul edebilmek için kimlik doğrulama adımının tamamlanması gerekir:
+
+1. Creem yönetim paneli ana sayfasında yer alan **Path to your first payment** kontrol listesini açın.
+2. İlk adım olan **Add your business details** (mağaza ve işletme detayları) ve üçüncü adım olan **Create your product** (ürün oluşturma) tamamlandıktan sonra, mağazayı canlı tahsilata açmak için kontrol listesinde **Verify your identity** adımını bulun.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-07-verify-identity.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA3LXZlcmlmeS1pZGVudGl0eS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDctdmVyaWZ5LWlkZW50aXR5LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlBhdGggdG8geW91ciBmaXJzdCBwYXltZW50IExpc3Rlc2luZGUgVmVyaWZ5IHlvdXIgaWRlbnRpdHkgQWTEsW3EsSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjo1MDgsImhlaWdodCI6MTU4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo0NjAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuMTIsIngyIjowLjk2LCJ5MiI6MC44OCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC4xMiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV19 */}
+<img src="/images/panel/creem-20261028/creem-07-verify-identity.png" alt="Path to your first payment Listesinde Verify your identity Adımı" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Verify your identity">Kontrol listesinde kimlik doğrulama adımını bulun.</Card>
+</CardGroup>
+
+3. Sağlayıcı kimlik doğrulaması isterse talebi kendi hesabınızın içinde kontrol edin. Kimlik belgenizi Zonely’ye veya destek görevlilerine göndermeyin.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-07b-verify-button.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA3Yi12ZXJpZnktYnV0dG9uLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNy12ZXJpZnktaWRlbnRpdHktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQ2FubMSxeWEgQWxtYSDEsMOnaW4gVmVyaWZ5IG15IGlkZW50aXR5IEJ1dG9udSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjoyNjMsImhlaWdodCI6MTU4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyMTUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMjQsInkiOjAuMjIsIngyIjowLjk1LCJ5MiI6MC43OCwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NSwieSI6MC4yMiwidGV4dCI6IjIiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV19 */}
+<img src="/images/panel/creem-20261028/creem-07b-verify-button.png" alt="Canlıya Alma İçin Verify my identity Butonu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="2. Verify my identity">Kimlik doğrulamasını yalnızca sağlayıcının resmî panelinde tamamlayın. Belgeleri destek mesajına eklemeyin.</Card>
+</CardGroup>
+
+## 5. Creem ödeme takvimi ve kesintiler
+
+Hesabınızdaki ödeme takvimini ve kesintileri sağlayıcının panelinden kontrol edin. Fatura ve vergi yükümlülüklerinizi ayrıca değerlendirin.
+
+## Ödeme bildirimini bağlayın
+
+Kaydı **Düzenle** ile açıp **Callback URL** adresini kopyalayın. Creem’de oluşturduğunuz webhook’un URL alanını bu tam adresle güncelleyin. Adresteki **method=** bölümü de dahil, bağlantının tamamını kullanın. İlgili webhook’un **Webhook Secret** değeri Zonely’de de kayıtlı olmalıdır.
+
+<Tip>
+Yönetim panelindeki **Bağlantıyı Test Et** butonu, girdiğiniz API anahtarını ve ürün kimliğini Creem API'si üzerinden anlık olarak kontrol eder.
+</Tip>
+
+Bu bağlantıda tutar Zonely’deki siparişe göre belirlenir; Creem’deki ürün **One-time** ve **Inclusive** olarak kalmalıdır.
+
+[Ödemeler](/guides/payments)

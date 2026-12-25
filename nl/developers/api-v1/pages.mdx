@@ -1,0 +1,34 @@
+---
+title: "Aangepaste pagina’s"
+description: "GET /api/v1/pages"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[API v1-referentie](/nl/developers/api-v1)
+
+`GET /api/v1/pages` · `GET /api/v1/pages/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/pages?limit=20&offset=0"
+```
+
+Gebruik bij lijsten next_offset als offset voor het volgende verzoek. null geeft de laatste pagina aan.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/pages/1"
+```
+
+Schoon HTML-velden op voordat je ze in een andere toepassing toont.
+
+## Antwoordvelden
+
+| Antwoordvelden | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `name` | `string` / `null` |
+| `slug` | `string` / `null` |
+| `content_html` | `string` / `null` |
+| `created_at` | `string` / `null` |

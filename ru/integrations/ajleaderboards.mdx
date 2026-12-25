@@ -1,0 +1,100 @@
+---
+title: "ajЛидерборд"
+description: "Подключите базу данных Minecraft ajLeaderboards; настройте рейтинги сезона и дополнительный сезонный билет."
+icon: "/images/doc-icons/baglantilar--ajleaderboards.svg"
+---
+
+ajLeaderboards - это плагин для ранжирования, который собирает данные PlaceholderAPI (измерение, баланс, уровень острова или специальные точки событий) на вашем сервере Minecraft и сохраняет в базе данных MySQL.
+
+Это руководство о том, как подключить базу данных ajLeaderboards к панели Zonely, как создать рейтинги в реальном времени и опциональный **Сезонный билет**.
+
+## Установить и добавить рейтинг
+
+Сервер [Месторасположение](https://www.spigotmc.org/resources/placeholderapi.6245/) и [ajЛидерборд](https://www.spigotmc.org/resources/ajleaderboards.85548/) Установите плагины.
+
+Установите закуски, которые вы хотите включить в рейтинг, и добавьте рейтинг из игры или серверной консоли:
+
+<div className="zn-developer-code">
+
+```bash title="Серверная консоль"
+# Пример: добавить рейтинг убийств игроков
+ajlb add kills %statistic_player_kills%
+
+# Пример: добавить рейтинг баланса или собственных очков
+ajlb add points %playerpoints_points%
+```
+
+</div>
+
+После добавления рейтинга плагин начинает собирать данные.
+
+## Настройка настроек MySQL
+
+Чтобы прочитать рейтинги веб-панели, ajLeaderboards должен сохранить данные в MySQL. Остановите сервер и **plug-in/milkerboards/config.yml** откройте файл.
+
+Панель Zonely **Настройки → База данных** Обновление конфигурации, взяв информацию о вашей базе данных ссылки из раздела:
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/ajLeaderboards/config.yml"
+mysql:
+  enabled: true
+  host: 'DATABASE_HOST'
+  port: 3306
+  database: 'DATABASE_NAME'
+  username: 'DATABASE_USER'
+  password: 'DATABASE_PASSWORD'
+  table_prefix: 'ajlb_'
+  update_interval: 60
+```
+
+</div>
+
+**table_prefix**to не смешивает таблицы `ajlb_`, определенные как определенные. **update_interval** определяет, сколько секунд данных будет передано в базу данных (рекомендуется: 60 секунд). Сохранить файл и перезагрузить сервер.
+
+## Настройка сезонных данных
+
+Панель управления **Различные сезоны** открывает часть. Для создания нового сезона **Добавить сезон** нажмите кнопку или отредактируйте текущий сезон.
+
+**Подключение данных** Сопоставьте таблицу ай-Лидерборды MySQL и необходимые столбцы на вкладке:
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/s02-veri-baglantisi-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDItdmVyaS1iYWdsYW50aXNpLXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvczAyLXZlcmktYmFnbGFudGlzaS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNeVNRTCDQotCw0LHQu9C40YbQsCwg0J/QvtC70YzQt9C+0LLQsNGC0LXQu9GMINC4INGA0LXQudGC0LjQvdCzIiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjg3NywiaGVpZ2h0Ijo0OTcsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjgyOSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDU2MTAwMzQyMDc1MjU2NiwieSI6MC4zNzAyMjEzMjc5Njc4MDY4LCJ4MiI6MC45NTQzODk5NjU3OTI0NzQ0LCJ5MiI6MC41MjUxNTA5MDU0MzI1OTU2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2NjkzMjcyNTE5OTU0MzksInkiOjAuMzcwMjIxMzI3OTY3ODA2OCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDMxOTI3MDIzOTQ1MjY3OTYsInkiOjAuNTczNDQwNjQzODYzMTc5MSwieDIiOjAuOTY4MDcyOTc2MDU0NzMyMSwieTIiOjAuNzI4MzcwMjIxMzI3OTY3OCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45ODA2MTU3MzU0NjE4MDE2LCJ5IjowLjU3MzQ0MDY0Mzg2MzE3OTEsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGFydGljaXBhdGlvbi1zZWFzb25zLWd1aWRlLTIwMjYxMDI1L3MwMi12ZXJpLWJhZ2xhbnRpc2kucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDItdmVyaS1iYWdsYW50aXNpLXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/participation-seasons-guide-20261025/s02-veri-baglantisi-ru.png" alt="MySQL Table, User and ranking" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Таблица MySQL">S Выберите таблицу ранжирования, созданную ajLeaderboards.</Card>
+  <Card title="2. Пользователь и рейтинг">Сборник имен пользователей</Card>
+</CardGroup>
+
+| Panel Area | Their |
+| --- | --- |
+| Таблица MySQL | ajLeaderboards table (eg `ajlb_data` or `ajlb_kills`). |
+| User Name Column | Column holding player’s name (`player` or `player_name`). |
+| Rank Column | Numerical score column (which determines ranking)`value` or `score`). |
+| Колонна истории | If the plugin keeps instant total `Kullanılmasın` Select. |
+
+Убедитесь, что имена пользователей совпадают с учетными записями пользователей на сайте.
+
+## Опциональная конфигурация: Сезонный билет
+
+Сезонный билет (Season Pass) - это опциональная функция, при которой игроки могут пропустить уровни с очками, заработанными через ajLeaderboards, и получить призы.Если вы хотите показать только рейтинговый список, вы можете пропустить этот шаг.
+
+Чтобы активировать сезонный билет:
+
+1. 1.Сезонный экран редактирования **Сезонный билет** Откройте вкладку.
+2. **Активировать сезонный билет** Откройте опцию.
+3. **Статистика прогресса** Выберите колонку рейтинга, которую вы связываете с таблицами лидеров.
+4. **Добавить уровень** Идентифицирует цели оценки (например, 50, 100, 250 баллов) и вознаграждения (команд кредит, коммутатор корпуса или команды доставки сервера).
+
+Игроки будут набирать очки, выполняя действия, за которыми следуют ajLeaderboards на Minecraft, а сезонные билетные батончики на сайте могут получать из профиля пользователя заслуженные награды.
+
+## Контроль и устранение неполадок
+
+- **Очки не обновляются:** `config.yml` в `update_interval` Время проверки и статус соединения MySQL. Плагин должен быть авторизован для записи в базу данных.
+- **Пользователь не найден:** Если AuthMe или nLogin используются на вашем сервере, убедитесь, что имя учетной записи на сайте совпадает один на один с именем пользователя в игре.
+- **Сорт кажется пустым:** `ajlb_` Проверить, есть ли данные на таблицах; игроки могут получать пустые таблицы, пока они не войдут на сервер и не создадут статистику.
+
+[Сезонный гид](/ru/guides/seasons) · [Сезон Билеты Настройки](/ru/guides/season-tickets) · [Управление базами данных](/ru/guides/database) · [Соединения и инструменты](/ru/integrations/overview)

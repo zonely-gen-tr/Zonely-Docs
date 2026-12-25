@@ -1,0 +1,20 @@
+---
+title: "PayNow"
+description: "PayNow で残高をチャージ"
+icon: "/images/payments/paynow.png"
+---
+
+<img src="/images/payments/paynow.png" alt="PayNow" width="56" height="56" />
+
+プレイヤーが入力した金額に合わせて、決済時に システム が商品を作成します。
+
+## PayNow で残高をチャージ
+
+1. ストアの決済方法で PayNow を選択します。
+2. ストア ID と API キーを入力します。 **Store ID** · [API Key](https://dashboard.paynow.gg/api-keys)
+3. 通知 URL を PayNow にコピーし、次のイベントを選択します。 `ON_ORDER_COMPLETED`
+4. 署名用シークレットを **Webhook Secret** に入力して保存します。
+
+ストアが本番モードであることと為替レートを確認してください。注文の確認後に残高が加算されます。
+
+[PayNow Dashboard](https://dashboard.paynow.gg/) · [PayNow Webhooks](https://docs.paynow.gg/webhooks/events/on-order-completed/)

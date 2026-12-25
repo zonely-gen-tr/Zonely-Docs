@@ -1,0 +1,206 @@
+---
+title: "Creem"
+description: "Anslut ditt Creem-konto; förbered produkt, API-nyckel och betalningsmeddelanden."
+icon: "/images/doc-icons/odemeler--creem.png"
+---
+
+<img src="/images/payments/merchant-providers-20261028/creem.png" alt="Creem logo" width="56" height="56" style={{background: "#fff", borderRadius: "12px", padding: "6px"}} />
+
+[Betalningsleverantörer](/sv/payments/overview)
+
+Creem betalningar **USD** tas som en. Beloppet på den valda valutan på webbplatsen översätts till USD under betalningen. **Store → Valutaenheter** Aktivera USD i avsnittet och kontrollera omvandlingsfrekvensen. [Valutainställningar](/sv/guides/currencies)
+
+[Creem](https://www.creem.io/terms): Tillgänglighet och utbetalningar beror på vilka länder som stöds och om leverantören godkänner kontot. Kontrollera verifieringskraven och kontovillkoren före lansering.
+
+## Registreringsområden
+
+| Zonely Area | Information för att ange |
+| --- | --- |
+| **API Key** | Live API nyckel som du skapar från Creem panel. |
+| **Produktid** | Engångsprodukt du förberedde `prod_` Start-ID. |
+| **Webhook Secret** | Signera nyckeln till meddelandelänken du skapar i Creem. |
+| **Environment** | For actual collection **live** Select. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-creem-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNyZWVtLXN2LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jcmVlbS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBUEkgS2V5LCBwcm9kdWt0LUlELCBXZWJob29rIFNlY3JldCwgTWlsasO2IiwibG9jYWxlIjoic3YiLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjoyNjIsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4xMTA2ODcwMjI5MDA3NjMzNiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuMjcwOTkyMzY2NDEyMjEzNzUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4xMTA2ODcwMjI5MDA3NjMzNiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMzE2NzkzODkzMTI5NzcwOTYsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjQ3NzA5OTIzNjY0MTIyMTQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4zMTY3OTM4OTMxMjk3NzA5NiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNTIyOTAwNzYzMzU4Nzc4NywieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNjgzMjA2MTA2ODcwMjI5LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNTIyOTAwNzYzMzU4Nzc4NywidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNzI5MDA3NjMzNTg3Nzg2MywieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuODg5MzEyOTc3MDk5MjM2NiwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjcyOTAwNzYzMzU4Nzc4NjMsInRleHQiOiI0IiwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktY3JlZW0ucG5nIiwic3YiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNyZWVtLXN2LnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-creem-sv.png" alt="API Key, Product ID, Webhook Secret, Environment" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. API Key">Enter den levande API-nyckeln från Creem-panelen.</Card>
+  <Card title="2. Produktid">Enter ID börjar med prod  av engångsprodukten du förberedde.</Card>
+  <Card title="Webhook Secret">Ange signaturnyckeln för meddelandelänken du skapade i Creem.</Card>
+  <Card title="4. Miljö">Select Live för riktig samling.</Card>
+</CardGroup>
+
+## 1. Skapa API nyckel
+
+Producera din live API-nyckel på Creem-panel:
+
+1. Logga in på Creem ledningspanel och längst ner på vänstermenyn **Inställningar** till sidan.
+2. Top flikar **API Keys** Klicka på fliken.
+3. **Ny API Key** Klicka på knappen.
+4. Ge ett nyckelnamn till fönstret som öppnas (t.ex. `Server Adresi`), vid auktorisationen **Full åtkomst** Aktivera och aktivera alternativet **Skapa en nyckel** Klicka på knappen.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-01-new-api-key-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAxLW5ldy1hcGkta2V5LXN2LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wMS1uZXctYXBpLWtleS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJOeWNrZWxuYW1uIG9jaCBQZXJtaXNzaW9uIChGdWxsIGFjY2VzcyksIFNrYXBhIG55Y2tlbCAoS2V5IEdlbmVyYXRlKSIsImxvY2FsZSI6InN2IiwibGF5b3V0Ijp7IndpZHRoIjo1NjMsImhlaWdodCI6NDczLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1MTUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuMTIsIngyIjowLjk2LCJ5MiI6MC40OSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC4xMiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJyZWN0IiwieCI6MC43LCJ5IjowLjg4LCJ4MiI6MC45NiwieTIiOjAuOTYsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuODgsInRleHQiOiIyIiwiY29sb3IiOiIjMTBiOTgxIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wMS1uZXctYXBpLWtleS5wbmciLCJzdiI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDEtbmV3LWFwaS1rZXktc3YucG5nIn19 */}
+<img src="/images/panel/creem-20261028/creem-01-new-api-key-sv.png" alt="Key Name and Permission(Full access), Create key (Key Generate)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Nyckelinformation">Set nyckelnamnet och full åtkomstbehörighet.</Card>
+  <Card title="2. Skapa nyckel">Click för att producera live API key.</Card>
+</CardGroup>
+
+5. Från skärm **API Key skapad** Kopiera nyckeln i meddelandet och kopiera nyckeln i din Zonely ledningspanel **API Key** Paste det i fältet.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-02-api-key-created-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAyLWFwaS1rZXktY3JlYXRlZC1zdi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDItYXBpLWtleS1jcmVhdGVkLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IktvcGllcmEgQVBJIFN3aXRjaCAoY3JlZW0gLi4uKSIsImxvY2FsZSI6InN2IiwibGF5b3V0Ijp7IndpZHRoIjo2MDUsImhlaWdodCI6MjY4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1NTcsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDYsInkiOjAuNDQsIngyIjowLjk0LCJ5MiI6MC42NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NCwieSI6MC40NCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAyLWFwaS1rZXktY3JlYXRlZC5wbmciLCJzdiI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDItYXBpLWtleS1jcmVhdGVkLXN2LnBuZyJ9fQ== */}
+<img src="/images/panel/creem-20261028/creem-02-api-key-created-sv.png" alt="Copy API Switch (creem_...)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="Kopiera API Switch">Home `creem_...` kopiera nyckeln.</Card>
+</CardGroup>
+
+## 2. Webhook Notification Adress Definition
+
+Växla direkt till Webhooks-avsnittet utan att lämna sidan Inställningar:
+
+1. **Inställningar** menyn **Webhooks** Klicka på fliken.
+2. Stäng **Ny webhook** i form:
+   - **Endpoint URL:** Ange din webbplats meddelandeadress:
+     ```txt
+     https://siteniz.com/process/creem
+     ```
+   - **Evenemangstyper:** Notification Event (i början `checkout.completed` Kontrollera det.
+3. **Skapa webhook** Spara länken genom att trycka på knappen.
+4. Signera dold nyckel till den skapade webhook (**Webhook Secret**) genom att kopiera Zonely i din ledningspanel **Webhook Secret** Paste det i fältet.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-03-new-webhook-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAzLW5ldy13ZWJob29rLXN2LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wMy1uZXctd2ViaG9vay1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJFbmRwb2ludCBVUkwgKGh0dHBzOi8vc2l0ZW5pei5jb20vcHJvY2Vzcy9jcmVlbSksIEV2ZW50IFNlbGVjdGlvbiAoY2hlY2tvdXQuY29tcGxldGVkKSwgU2thcGEgd2ViaG9vayAoV2ViaG9vayBDcmVhdGUpIiwibG9jYWxlIjoic3YiLCJsYXlvdXQiOnsid2lkdGgiOjU2MywiaGVpZ2h0Ijo0NzMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjUxNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNCwieSI6MC4xNCwieDIiOjAuOTYsInkyIjowLjI0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjE0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjQsIngyIjowLjk2LCJ5MiI6MC41NCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC40LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6InJlY3QiLCJ4IjowLjY1LCJ5IjowLjg4LCJ4MiI6MC45NiwieTIiOjAuOTYsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuODgsInRleHQiOiIzIiwiY29sb3IiOiIjMTBiOTgxIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wMy1uZXctd2ViaG9vay5wbmciLCJzdiI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDMtbmV3LXdlYmhvb2stc3YucG5nIn19 */}
+<img src="/images/panel/creem-20261028/creem-03-new-webhook-sv.png" alt="Endpoint URL (https://siteniz.com/process/creem), Event Selection (checkout.completed), Create webhook (Webhook Create)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={3}>
+  <Card title="1. Endpoint URL">`https://siteniz.com/process/creem` Ange rutten.</Card>
+  <Card title="2. Event Selection">`checkout.completed` Välj händelsen.</Card>
+  <Card title="Skapa webhook">Click för att skapa en webhook record.</Card>
+</CardGroup>
+
+## 3. Produktskapande och produkt-ID-värdeförvärv
+
+En produkt bör skapas för att starta betalningen i Creem-infrastrukturen och ID för denna produkt (**Produktid**) bör tas:
+
+1. Vänstermeny **COMMERCE** Under rubriken **Hem » Hem »** Klicka på fliken.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-04-products-menu-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0LXByb2R1Y3RzLW1lbnUtc3YucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0LXByb2R1Y3RzLW1lbnUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQ09NTUVSQ0UgVGl0ZWwgb2NoIFByb2R1a3RlciBUYWIgaSBWw6Ruc3Rlcm1lbnkiLCJsb2NhbGUiOiJzdiIsImxheW91dCI6eyJ3aWR0aCI6MjY4LCJoZWlnaHQiOjIwOCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjIwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA4LCJ5IjowLjI4LCJ4MiI6MC44OCwieTIiOjAuNTYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuODgsInkiOjAuMjgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNC1wcm9kdWN0cy1tZW51LnBuZyIsInN2IjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNC1wcm9kdWN0cy1tZW51LXN2LnBuZyJ9fQ== */}
+<img src="/images/panel/creem-20261028/creem-04-products-menu-sv.png" alt="COMMERCE Title and Products Tab in Left Menu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Produkter Meny">Go till sidan Produkter under COMMERCE i vänstra menyn.</Card>
+</CardGroup>
+
+2. Placerad på övre högra hörnet **+ Ny produkt** Klicka på knappen.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-04b-new-product-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0Yi1uZXctcHJvZHVjdC1zdi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDQtcHJvZHVjdHMtbWVudS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJOeSBwcm9kdWt0IEzDpGdnIHRpbGwgbnkgcHJvZHVrdCBtZWQga25hcHAiLCJsb2NhbGUiOiJzdiIsImxheW91dCI6eyJ3aWR0aCI6MjYzLCJoZWlnaHQiOjEyMywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjE1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjI4LCJ5IjowLjIsIngyIjowLjkyLCJ5MiI6MC44LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkyLCJ5IjowLjIsInRleHQiOiIyIiwiY29sb3IiOiIjMTBiOTgxIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNGItbmV3LXByb2R1Y3QucG5nIiwic3YiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0Yi1uZXctcHJvZHVjdC1zdi5wbmcifX0= */}
+<img src="/images/panel/creem-20261028/creem-04b-new-product-sv.png" alt="+ New product Add New Product with Button" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="2.+ Ny produkt">Open den nya produktskapande fönstret.</Card>
+</CardGroup>
+
+3. I form av produktskapande:
+   - **Namn:** Ange produktnamnet (t.ex. `Server Kredi`).
+**Prissättning:** Betalningstyp **Engång**, valuta **USD** Välj.
+   - **Skatt som ingår i priset:** Aktivera alternativet som indikerar att priset ingår i skatten.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-05-create-product-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA1LWNyZWF0ZS1wcm9kdWN0LXN2LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNS1jcmVhdGUtcHJvZHVjdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJQcm9kdWt0bmFtbiBvY2ggcHJpc3PDpHR0bmluZyAoRW5nw6VuZ3N0aWQsIFVTRCwgU2thdHQgc29tIGluZ8OlciBpIHByaXMpIiwibG9jYWxlIjoic3YiLCJsYXlvdXQiOnsid2lkdGgiOjQ4MywiaGVpZ2h0Ijo1MzgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjQzNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNCwieSI6MC4xNiwieDIiOjAuOTYsInkyIjowLjI3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjE2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjUyLCJ4MiI6MC45NiwieTIiOjAuOTYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuNTIsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNS1jcmVhdGUtcHJvZHVjdC5wbmciLCJzdiI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDUtY3JlYXRlLXByb2R1Y3Qtc3YucG5nIn19 */}
+<img src="/images/panel/creem-20261028/creem-05-create-product-sv.png" alt="Product Name and Pricing (One-time, USD, Tax included in price)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Produktnamn">Product-namn (t.ex. Enter credit.</Card>
+  <Card title="2. prissättning">Set alternativen som ingår i engångs, USD och Tax.</Card>
+</CardGroup>
+
+4. Beläget i det abstrakta kortet på höger sida **Skapa produkt** Spara produkten genom att trycka på knappen.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-05b-summary-create-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA1Yi1zdW1tYXJ5LWNyZWF0ZS1zdi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDUtY3JlYXRlLXByb2R1Y3Qtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU2FtbWFuZmF0dG5pbmcgUGFuZWwgb2NoIFNrYXBhIHByb2R1a3RrbmFwcCIsImxvY2FsZSI6InN2IiwibGF5b3V0Ijp7IndpZHRoIjoyODMsImhlaWdodCI6MTgzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyMzUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMTYsInkiOjAuMzIsIngyIjowLjc4LCJ5MiI6MC42OCwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43OCwieSI6MC4zMiwidGV4dCI6IjMiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA1Yi1zdW1tYXJ5LWNyZWF0ZS5wbmciLCJzdiI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDViLXN1bW1hcnktY3JlYXRlLXN2LnBuZyJ9fQ== */}
+<img src="/images/panel/creem-20261028/creem-05b-summary-create-sv.png" alt="Summary Panel and Create product Button" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="3. Skapa produkt">Save produkten och slutföra sammanfattningsformen.</Card>
+</CardGroup>
+
+5. Efter att produkten har skapats, klicka på din produkt listad. Produktdetaljfönstret öppnades på höger sida **Produktid** värde (`prod_` Kom igång med den unika ID-knappen genom att trycka och i Zonely hanteringspanel **Produktid** Paste det i fältet.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-06-product-id-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA2LXByb2R1Y3QtaWQtc3YucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA2LXByb2R1Y3QtaWQtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiS3JlZGl0cHJvZHVrdGRldGFsamVyIG9jaCBwcm9kdWt0LUlEIChwcm9kIC4uLikgS29waWVyYSIsImxvY2FsZSI6InN2IiwibGF5b3V0Ijp7IndpZHRoIjo1NDIsImhlaWdodCI6MjczLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo0OTQsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuNjUsIngyIjowLjk2LCJ5MiI6MC45MywiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC42NSwidGV4dCI6IjEiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA2LXByb2R1Y3QtaWQucG5nIiwic3YiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA2LXByb2R1Y3QtaWQtc3YucG5nIn19 */}
+<img src="/images/panel/creem-20261028/creem-06-product-id-sv.png" alt="Credit Product Detail and Product ID (prod_...) Copy" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Produkt ID-kopiering">Copy Produkt ID-värdet börjar med prod .</Card>
+</CardGroup>
+
+## 4. Live Store och autentisering (identitetsverifiering)
+
+För att få ditt Creem-konto och lagra live (live) och för att kunna acceptera riktiga betalningar måste du slutföra autentiseringssteget:
+
+1. Creem ligger på hemsidan för ledningspanelen **Vägen till din första betalning** Öppna listan över kontroller.
+2. 2 Första steget **Lägg till dina affärsuppgifter** (till exempel och operativa detaljer) och tredje steget **Skapa din produkt** Efter att ha slutfört (produktskapelse), i kontrolllistan för att öppna butikens live-samling **Din identitet** Hitta ditt steg.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-07-verify-identity-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA3LXZlcmlmeS1pZGVudGl0eS1zdi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDctdmVyaWZ5LWlkZW50aXR5LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlbDpGdlbiB0aWxsIGRpbiBmw7Zyc3RhIGJldGFsbmluZ3NsaXN0YSBWZXJpZmllcmEgZGluIGlkZW50aXRldCBTdGVnIiwibG9jYWxlIjoic3YiLCJsYXlvdXQiOnsid2lkdGgiOjUwOCwiaGVpZ2h0IjoxNTgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjQ2MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNCwieSI6MC4xMiwieDIiOjAuOTYsInkyIjowLjg4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjEyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDctdmVyaWZ5LWlkZW50aXR5LnBuZyIsInN2IjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNy12ZXJpZnktaWRlbnRpdHktc3YucG5nIn19 */}
+<img src="/images/panel/creem-20261028/creem-07-verify-identity-sv.png" alt="Path to your first payment list Verify your identity Step" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. verifiera din identitet">Hitta autentiseringssteget i kontrolllistan.</Card>
+</CardGroup>
+
+3. **Min identitet** Klicka på knappen. Slutför godkännandeprocessen genom att ladda upp ditt officiella ID-dokument (TC ID-kort, Ehlity eller Passport) och en omedelbar selfie skott på nedgången. Efter bekräftelse börjar din butik att betala i levande miljö.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-07b-verify-button-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA3Yi12ZXJpZnktYnV0dG9uLXN2LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNy12ZXJpZnktaWRlbnRpdHktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiVmVyaWZpZXJhIG1pbiBpZGVudGl0ZXRza25hcHAgZsO2ciBhdHQgbGV2YSIsImxvY2FsZSI6InN2IiwibGF5b3V0Ijp7IndpZHRoIjoyNjMsImhlaWdodCI6MTU4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyMTUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMjQsInkiOjAuMjIsIngyIjowLjk1LCJ5MiI6MC43OCwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NSwieSI6MC4yMiwidGV4dCI6IjIiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA3Yi12ZXJpZnktYnV0dG9uLnBuZyIsInN2IjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wN2ItdmVyaWZ5LWJ1dHRvbi1zdi5wbmcifX0= */}
+<img src="/images/panel/creem-20261028/creem-07b-verify-button-sv.png" alt="Verify my identity Button for Livening" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="2. verifiera min identitet">Live din butik genom att ladda upp ditt identitetsdokument och selfie.</Card>
+</CardGroup>
+
+## 5. Betalningsleverantörer
+
+Kontrollera utbetalningsdatum och avgifter hos leverantören. Granska dina egna fakturerings- och skattskyldigheter separat.
+
+## Anslut betalningsmeddelandet
+
+Registrering **Edit** med öppen och **Callback URL** Kopiera adressen. Uppdatera URL-området för webhook som du skapade i Creem med denna fullständiga adress. Adress **Metod=** Använd hela anslutningen inklusive partitionen. Om webhook **Webhook Secret**-värdet måste registreras i Zonely.
+
+<Tip>
+Ledningspanelen **Testa anslutning** Knappen styr omedelbart API-nyckeln du anger och produkt-ID från Creem API.
+</Tip>
+
+Beloppet i denna anslutning bestäms enligt ordern i Zonely; produkten i Creem **Engång** och **Hem » Hem »** bör förbli som.
+
+[Payments](/sv/guides/payments)

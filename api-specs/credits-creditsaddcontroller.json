@@ -1,0 +1,135 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kredi oluştur",
+    "version": "1.0",
+    "description": "Kredi oluştur işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Credits_CreditsAddController_POST",
+        "summary": "Kredi oluştur",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Credits"
+              ],
+              "default": "Credits"
+            },
+            "example": "Credits"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "CreditsAddController"
+              ],
+              "default": "CreditsAddController"
+            },
+            "example": "CreditsAddController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "adin": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "soyadin": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "directPurchase": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "directPurchaseData": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "retry_payment_id": {
+                    "type": "string",
+                    "description": "İlgili kaydın kimliği."
+                  },
+                  "credittype": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "price": {
+                    "type": "string",
+                    "description": "Fiyat."
+                  },
+                  "payment": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "adress": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "tcno": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "phone": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "dateCreatedWorldChild": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Credits&container=CreditsAddController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --header \"Content-Type: application/x-www-form-urlencoded\" \\\n  --data-urlencode 'adin=ALAN_DEGERI' \\\n  --data-urlencode 'soyadin=ALAN_DEGERI' \\\n  --data-urlencode 'directPurchase=ALAN_DEGERI' \\\n  --data-urlencode 'directPurchaseData=ALAN_DEGERI' \\\n  --data-urlencode 'retry_payment_id=ALAN_DEGERI' \\\n  --data-urlencode 'credittype=ALAN_DEGERI' \\\n  --data-urlencode 'price=ALAN_DEGERI' \\\n  --data-urlencode 'payment=ALAN_DEGERI' \\\n  --data-urlencode 'adress=ALAN_DEGERI' \\\n  --data-urlencode 'tcno=ALAN_DEGERI' \\\n  --data-urlencode 'phone=ALAN_DEGERI' \\\n  --data-urlencode 'dateCreatedWorldChild=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

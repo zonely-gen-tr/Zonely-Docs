@@ -1,0 +1,251 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "WAF alan adı ayarları",
+    "version": "2026-10-27",
+    "description": "WAF alan adı ayarları işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://example.com",
+      "description": "Örnek alan adı — kendi Zonely kurulumunuzla değiştirin"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "get": {
+        "operationId": "Waf_WafDomainSettingsGetController",
+        "summary": "WAF alan adı ayarları",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Waf"
+              ],
+              "default": "Waf"
+            },
+            "example": "Waf",
+            "description": "Bu işlemin modülü."
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "WafDomainSettingsGetController"
+              ],
+              "default": "WafDomainSettingsGetController"
+            },
+            "example": "WafDomainSettingsGetController",
+            "description": "Modülle birlikte gönderilecek işlem adı."
+          },
+          {
+            "name": "site",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "İsteğe bağlı sorgu parametresi."
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "İsteğe bağlı sorgu parametresi."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Yanıt alanları.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "settings": {
+                      "type": "object",
+                      "properties": {
+                        "loading": {
+                          "type": "object",
+                          "properties": {
+                            "enabled": {
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "message": {
+                              "type": "string"
+                            },
+                            "subtitle": {
+                              "type": "string"
+                            },
+                            "logo_url": {
+                              "type": "string"
+                            },
+                            "bg_color": {
+                              "type": "string"
+                            },
+                            "text_color": {
+                              "type": "string"
+                            },
+                            "accent_color": {
+                              "type": "string"
+                            },
+                            "show_spinner": {
+                              "type": "boolean"
+                            },
+                            "html_enabled": {
+                              "type": "boolean"
+                            },
+                            "html": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "protections": {
+                          "type": "object",
+                          "properties": {
+                            "l7_ddos": {
+                              "type": "boolean"
+                            },
+                            "bot_filter": {
+                              "type": "boolean"
+                            },
+                            "rate_limit": {
+                              "type": "boolean"
+                            },
+                            "js_challenge": {
+                              "type": "boolean"
+                            }
+                          }
+                        },
+                        "routing": {
+                          "type": "object",
+                          "properties": {
+                            "proxy_port": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "notifications": {
+                          "type": "object",
+                          "properties": {
+                            "discord_webhook": {
+                              "type": "string"
+                            },
+                            "discord_interval": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "game": {
+                          "type": "object",
+                          "properties": {
+                            "enabled": {
+                              "type": "boolean"
+                            },
+                            "entries": {
+                              "type": "array",
+                              "items": {
+                                "type": "object"
+                              }
+                            },
+                            "subdomain": {
+                              "type": "string"
+                            },
+                            "origin": {
+                              "type": "string"
+                            },
+                            "origin_host": {
+                              "type": "string"
+                            },
+                            "origin_port": {
+                              "type": "string"
+                            },
+                            "protocol": {
+                              "type": "string"
+                            },
+                            "conn_limit": {
+                              "type": "string"
+                            },
+                            "ip_masking": {
+                              "type": "boolean"
+                            },
+                            "motd_line1": {
+                              "type": "string"
+                            },
+                            "motd_line2": {
+                              "type": "string"
+                            },
+                            "motd_icon": {
+                              "type": "string"
+                            },
+                            "offline_message": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "domain": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request GET \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Waf&container=WafDomainSettingsGetController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\""
+          }
+        ],
+        "security": [
+          {},
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    }
+  },
+  "x-zonely-evidence": {
+    "verification": "historical-response",
+    "historicalDate": "2026-10-16",
+    "sourceCheckedAt": "2026-10-27",
+    "liveExecuted": false,
+    "sources": [
+      {
+        "file": "Files/Src/MVC/Admin/TemplateRuntime/SourcesReadable/Pages/main.waf.php",
+        "line": 33
+      }
+    ]
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

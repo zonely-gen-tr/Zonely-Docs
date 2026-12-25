@@ -1,0 +1,38 @@
+---
+title: "Cài đặt Zonely"
+icon: "/images/doc-icons/baslangic--kurulum.svg"
+---
+
+Cài đặt Zonely trên máy chủ và tên miền của bạn. Trình cài đặt tự động xác minh tên miền. Bạn không cần tạo hoặc liên kết tài khoản Zonely.
+
+## Trước khi tải lên
+
+- Chỉ miền vào máy phục vụ Mạng của bạn. Mở địa chỉ trong trình duyệt và kiểm tra xem chứng nhận HTTPS chứa tên đó.
+- Kiểm tra các tiện ích mở rộng sau của PHP 8.2. **PDO MySQL, Sodium, cURL, OpenSSL, mbstring, fileinfo, GD, ZIP**.
+- Nếu dùng gói đã mã hóa, hãy bật **ionCube Loader** tương thích với phiên bản PHP của trang web. Kiểm tra xem máy chủ có áp dụng các quy tắc viết lại URL trong `.htaccess` hay không.
+- Tạo một cơ sở dữ liệu ICC rỗng. Hãy cung cấp cho bộ cài đặt một người dùng có khả năng tạo bảng, thay đổi chúng và ghi các hồ sơ trong cơ sở dữ liệu đó.
+
+Dùng một thư mục rỗng. Sao lưu các tập tin và cơ sở dữ liệu lại với nhau trước khi thay thế nơi Mạng đang làm việc.
+
+## Chuẩn bị tài liệu gốc
+
+Tải các tập tin nơi Mạng lên gốc tài liệu cho miền. Mục nhập bên dưới thuộc về cùng cấp độ. Hãy kiểm tra xem tập tin bị ẩn cũng được sao chép.
+
+`index.php` · `.htaccess` · `Files/`
+
+Giữ thiết lập cá nhân và bản sao bên ngoài thư mục công cộng. PHP cần phải ghi vào thư mục riêng. Giữ các bộ cài đặt bên ngoài thư viện nơi Mạng.
+
+## Kích hoạt tự động
+
+1. Mở trang web trên tên miền của bạn qua HTTPS và chọn ngôn ngữ cài đặt.
+2. Chọn **Tiếp theo**. Trình cài đặt tự xác minh tên miền. Bạn không cần tạo tài khoản Zonely, nhập tên miền hay nhập khóa giấy phép.
+
+<a className="zn-doc-figure" href="/images/guide-202612/vi/activation.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL2d1aWRlLTIwMjYxMi92aS9hY3RpdmF0aW9uLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9ndWlkZS0yMDI2MTIvdmkvYWN0aXZhdGlvbi1zb3VyY2UucG5nIiwiYWx0IjoiTmfDtG4gbmfhu68gwrcgVGnhur9wIHRoZW8iLCJodG1sSW1hZ2UiOnRydWUsImxvY2FsZSI6InZpIiwibGF5b3V0Ijp7IndpZHRoIjoxNTYwLCJoZWlnaHQiOjgxMCwiaW1hZ2VYIjowLCJpbWFnZVkiOjAsImltYWdlV2lkdGgiOjE1NjAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQwMTQ0MjMwNzY5MjMwNzcsInkiOjAuNDgxNDgxNDgxNDgxNDgxNDUsIngyIjowLjc0MDE0NDIzMDc2OTIzMDcsInkyIjowLjYyOTYyOTYyOTYyOTYyOTcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMDIxODc1LCJ5IjowLjU1NTU1NTU1NTU1NTU1NTYsImNvbG9yIjoiIzYwYTVmYSIsInRleHQiOiIxIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjc5Mjg0ODU1NzY5MjMwNzcsInkiOjAuODUxODUxODUxODUxODUxOSwieDIiOjAuOTY3ODQ4NTU3NjkyMzA3NywieTIiOjAuOTg1MTg1MTg1MTg1MTg1MiwiY29sb3IiOiIjYjE5NmZmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44ODAzNDg1NTc2OTIzMDc3LCJ5IjowLjgxNjY2NjY2NjY2NjY2NjcsImNvbG9yIjoiI2IxOTZmZiIsInRleHQiOiIyIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/guide-202612/vi/activation.png" alt="Ngôn ngữ · Tiếp theo" />
+{/* ze:END */}
+</a>
+
+**Hướng dẫn liên quan**
+
+[Thiết lập nơi Mạng thứ nhất](/vi/getting-started/initial-site-setup) · [Tên miền và giấy phép Zonely](/vi/getting-started/licenses) · [Miền và DNS](/vi/getting-started/domain-and-dns)

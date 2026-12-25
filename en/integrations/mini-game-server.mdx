@@ -1,0 +1,65 @@
+---
+title: "Mini game server"
+description: "Connect the game process to the management panel with JSON."
+icon: "/images/doc-icons/baglantilar--mini-oyun-sunucusu.svg"
+---
+
+## Room connection and server agent
+
+Connect the gateway first so browser players can share a room. The server agent below is for managing a game process on your own machine.
+
+**Related guides**
+
+[Minigame Studio](/en/guides/minigame-studio)
+
+Mini game server tool connects the game process in your own machine to Zonely Minigame Gateway. Connection status from panel, process output and system measurements can be monitored.
+
+## Prepare connection record
+
+**Management → Mini Games** Create server connection for the corresponding game in the section. Get the connection JSON produced by the panel. This data contains specific IDs to the site and server.
+
+## Start the tool
+
+[Official package](https://github.com/zonely-gen-tr/zonely-minigame-server) Download and hold files in the same folder. **Node.js 20 or above** required. Run the launcher of your system:
+
+<Tabs>
+<Tab title="Windows">
+<div className="zn-developer-code">
+
+```bat title="Windows" icon="/images/doc-icons/ui-monitor.svg"
+Zonely-Minigame-Server.bat
+```
+
+</div>
+</Tab>
+<Tab title="Linux">
+<div className="zn-developer-code">
+
+```bash title="Linux" icon="/images/doc-icons/ui-terminal.svg" lines
+chmod +x zonely-minigame-server.sh
+./zonely-minigame-server.sh
+```
+
+</div>
+</Tab>
+</Tabs>
+
+The first formed **config.json** Type the full JSON you get from the panel to the file.
+
+## Select game process
+
+| Area | Function |
+| --- | --- |
+| process.command | Application to start the game process. |
+| process.args | Start parameters. |
+| process.cwd | Work folder of the process. |
+| process.env | Timely to be given environment values. |
+| auto_start | Automatic start when the connection is installed. |
+
+Complete process areas according to your own application and restart the tool. **connection_key** and protect other connection IDs in the form of panel produced.
+
+## Watch from the panel
+
+Open the connection status and log output. Check the process command, parameters and working folder if the vehicle is connected and the game is not started.
+
+[Mini game management](/en/guides/minigame-studio) · [Connections and tools](/en/integrations/overview)

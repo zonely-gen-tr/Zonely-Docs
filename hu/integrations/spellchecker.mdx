@@ -1,0 +1,41 @@
+---
+title: "Ellenőrzés írása"
+description: "Török ellenőrzés kezelése Minecraft chat a játékos alapon."
+icon: "/images/doc-icons/baglantilar--yazim-denetimi.svg"
+---
+
+A ZonelySpellChecker a játékos kiválasztott chat szövegeit törökgépeléssel ellenőrzi. Az audit a játékos alapján nyílik meg; az első esetben le van zárva.
+
+## Telepítsd a plugint
+
+[Hivatalos kiadványok](https://github.com/zonely-gen-tr/ZonelySpellChecker/releases/latest) Szerver JAR fájl. Szerver **plugs/** Tedd a mappába, és indítsa újra. A plugin kell férjen hozzá gépelési szolgáltatás keresztül HTTPS.
+
+## Open Audit
+
+A játékos a mode-t a játékban választhatja:
+
+<div className="zn-developer-code">
+
+```text title="A játékos parancsai"
+/spellchecker fast
+/spellchecker full
+/spellchecker status
+/spellchecker off
+```
+
+</div>
+
+**Gyors** varázslat, török karakterek, rámutatva és ellenőrzése a nagy betű elrendezését. **full** magában foglalja a nyelvi információ ellenőrzése a szolgáltatás oldalon. **status** jelzi személyes státusz; **off** bezárja az ellenőrzést.
+
+## Beállítás szerkesztése
+
+**Plugins/ZonelySpellChecker/config.yml** beállította a kifutási időt, a gyorsítótárat és a kérési korlátokat. A **data.yml**-ben tárolt UUID lejátszó. A **/spellchecker reload** beállítás újratöltéssel admin konfigurációja.
+
+A kiválasztott üzenetek a külső gépelési szolgáltatáshoz kerülnek, miközben a keresés nyitva van. Az eredeti szolgáltatás hiba a normál chat stream-ben fut. A teljesen privát chat csomag segítségével a bővítmények kihagyhatjuk a standard Bukkit chat eseményt.
+
+[Parancsok és beállítások](https://github.com/zonely-gen-tr/ZonelySpellChecker) · [Kapcsolatok és eszközök](/hu/integrations/overview)
+
+
+<Note>
+A helyesírás-ellenőrzés csak török szöveget támogat. A dokumentáció nyelve nem változtatja meg az eszköz nyelvi támogatását.
+</Note>

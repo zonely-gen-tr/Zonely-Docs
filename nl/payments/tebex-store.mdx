@@ -1,0 +1,207 @@
+---
+title: "Tebex Store"
+description: "Preinstallatie van de Tebex Store: projectopening, offline platformselectie, API-schakelaars, webhook en pakketcreatie."
+sidebarTitle: "Tebex Store"
+icon: "/images/doc-icons/odemeler--tebex-store.png"
+---
+
+<img src="/images/doc-icons/odemeler--tebex-store.png" alt="Tebex Store logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Deze pagina legt uit welke stappen nodig zijn om krediet via de Tebex Store op een eenvoudige manier te verkopen. De Tebex Store plugin verbindt product- en saldoverkoop rechtstreeks met de Tebex infrastructuur door het lokale credit loading scherm op uw site te vervangen.
+
+<Note>
+**Belangrijk:** Wanneer de Tebex Store module wordt geactiveerd, blijven de klassieke credit pakketten op het managementpaneel uitgeschakeld en vervangen de Tebex Store. Kredietproducten worden nu beheerd vanuit pakketten aan de zijkant van de Tebex, niet vanuit lokale pakketten.
+</Note>
+
+## Hoe te om krediet te berekenen?
+
+Onze systeemkrediethoeveelheid **Aantal verpakkingen** neemt:
+
+* **100 Credits** Package = **100 krediet**
+* **250 Credits**, **500 Credits** Het kredietbedrag in de pakketnamen moet duidelijk worden aangegeven.
+* Als er geen nummer genoemd pakket, de verkoopprijs van het product kan worden gebruikt als back-up. De meest garantie manier is om een duidelijk nummer op de verpakking naam te schrijven.
+
+---
+
+## 1. Activeer de Tebex Store module in Zonely
+
+Vanuit het managementpanel:
+**Settings → Addons → Puzzle Store**
+
+Activeer de Tebex Store module en schakel over naar het instellingenscherm.
+
+---
+
+## 2. Maak projecten op Tebex.io
+
+1. [Tebex-aanmaakpaneel](https://creator.tebex.io)LOGin naar ' en login naar '**Een project aanmaken** Start (Nieuw Project)
+2. **Projectnaam** Typ uw servernaam in het veld.
+3. **Valuta** standaard valuta van het domein (bijv. Selecteer USD.
+4. **Uw project** Van **Ik speel een spelserver af** Controleer de optie.
+5. Doorgaan met het bevestigen van het gebruikerscontract.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-01-create-project-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAxLWNyZWF0ZS1wcm9qZWN0LW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMS1jcmVhdGUtcHJvamVjdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJQcm9qZWN0bmFhbSwgdmFsdXRhLCBVdyBwcm9qZWN0IChJayB3ZXJrIG9wIGVlbiBnYW1lc2VydmVyKSIsImxvY2FsZSI6Im5sIiwibGF5b3V0Ijp7IndpZHRoIjo4NjgsImhlaWdodCI6ODYzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo4MjAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMTI0NDIzOTYzMTMzNjQwNTYsInkiOjAuMjg3MzY5NjQwNzg3OTQ5LCJ4MiI6MC44NzU1NzYwMzY4NjYzNTk0LCJ5MiI6MC4zMzYwMzcwNzk5NTM2NTAwNiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44ODcwOTY3NzQxOTM1NDg0LCJ5IjowLjI4NzM2OTY0MDc4Nzk0OSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMTI0NDIzOTYzMTMzNjQwNTYsInkiOjAuNDUxOTExOTM1MTEwMDgxMSwieDIiOjAuODc1NTc2MDM2ODY2MzU5NCwieTIiOjAuNTAyODk2ODcxMzc4OTEwOCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44ODcwOTY3NzQxOTM1NDg0LCJ5IjowLjQ1MTkxMTkzNTExMDA4MTEsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjEyNTU3NjAzNjg2NjM1OTQ2LCJ5IjowLjU5MzI3OTI1ODQwMDkyNywieDIiOjAuNDMwODc1NTc2MDM2ODY2NCwieTIiOjAuNjY3NDM5MTY1NzAxMDQyOSwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC40NDIzOTYzMTMzNjQwNTUzLCJ5IjowLjU5MzI3OTI1ODQwMDkyNywidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMS1jcmVhdGUtcHJvamVjdC5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDEtY3JlYXRlLXByb2plY3QtbmwucG5nIn19 */}
+<img src="/images/panel/tebex-store-20261028/tebex-01-create-project-nl.png" alt="Project Name, Currency, Your Project (I operate a game server)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={3}>
+  <Card title="1. Projectnaam">Soort uw servernaam.</Card>
+  <Card title="2. Valuta">Selecteer de reporter en de verkoopvaluta.</Card>
+  <Card title="3. Uw project">Check 'I server a game' optie.</Card>
+</CardGroup>
+
+---
+
+## 3. Spel en platformselectie (Optioneel: Offline modus)
+
+Uit de gamelijst **Minecraft**Selecteer '.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-02-server-selection-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAyLXNlcnZlci1zZWxlY3Rpb24tbmwucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAyLXNlcnZlci1zZWxlY3Rpb24tc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTWluZWNyYWZ0LXNlbGVjdGllIiwibG9jYWxlIjoibmwiLCJsYXlvdXQiOnsid2lkdGgiOjgzMywiaGVpZ2h0Ijo4NDAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjc4NSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4yNjE3MDQ2ODE4NzI3NDkxLCJ5IjowLjE4ODA5NTIzODA5NTIzODEsIngyIjowLjQzMjE3Mjg2OTE0NzY1OTA3LCJ5MiI6MC4zNzE0Mjg1NzE0Mjg1NzE0NCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC40NDQxNzc2NzEwNjg0MjczNywieSI6MC4xODgwOTUyMzgwOTUyMzgxLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAyLXNlcnZlci1zZWxlY3Rpb24ucG5nIiwibmwiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAyLXNlcnZlci1zZWxlY3Rpb24tbmwucG5nIn19 */}
+<img src="/images/panel/tebex-store-20261028/tebex-02-server-selection-nl.png" alt="Minecraft Selection" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Minecraft Selectie">Klik op Minecraft-doos uit de gameserverlijst.</Card>
+</CardGroup>
+
+### Platformselectie: Minecraft Offline
+
+<Warning>
+**Kritische stap:** Noodzakelijk op het serverplatformscherm **Minecraft** moet worden geselecteerd!
+Als de standaard "Minecraft: Java Edition" is geselecteerd, probeert de gebruikersnaam van de Tebex de gebruikersnaam te verifiëren via het originele exemplaar dat is gekocht in Mojang/Microsoft. Als uw spelers geen premium accountverplichting hebben of zich op de site registreren met een andere naam in het spel, zal Tebex de gebruikersnaam niet verifiëren en de betaling zal mislukken.
+**Minecraft** De originele kopieverificatie wordt verwijderd wanneer deze geselecteerd is; alle soorten gebruikersnamen en crossplatform (Bedrock/Geyser) vermeldingen worden als soepel beschouwd.
+</Warning>
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-03-minecraft-offline-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAzLW1pbmVjcmFmdC1vZmZsaW5lLW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMy1taW5lY3JhZnQtb2ZmbGluZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNaW5lY3JhZnQgT2ZmbGluZSBQbGF0Zm9ybSwgRG9vcmdhYW4gbWV0IGtub3AiLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6OTAzLCJoZWlnaHQiOjcwNCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6ODU1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjQ5MTY5NDM1MjE1OTQ2ODQ0LCJ5IjowLjQzMTgxODE4MTgxODE4MTgsIngyIjowLjY2NjY2NjY2NjY2NjY2NjYsInkyIjowLjY3NjEzNjM2MzYzNjM2MzYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNjc3NzQwODYzNzg3Mzc1NCwieSI6MC40MzE4MTgxODE4MTgxODE4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC44MTA2MzEyMjkyMzU4ODA0LCJ5IjowLjg1OTM3NSwieDIiOjAuOTEyNTEzODQyNzQ2NDAwOSwieTIiOjAuOTA2MjUsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTIzNTg4MDM5ODY3MTA5NywieSI6MC44NTkzNzUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDMtbWluZWNyYWZ0LW9mZmxpbmUucG5nIiwibmwiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAzLW1pbmVjcmFmdC1vZmZsaW5lLW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/tebex-store-20261028/tebex-03-minecraft-offline-nl.png" alt="Minecraft Offline Platform, Continue Button" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Minecraft Offline Platform">Check Minecraft Offline optie uit de platformlijst.</Card>
+  <Card title="2. Doorgaan met knop">Klik op de knop Doorgaan om de selectie te bevestigen en door te geven naar de volgende stap.</Card>
+</CardGroup>
+
+---
+
+## 4. Public Token, Secret Key en Webhook URL
+
+Tebex Maker Panel van het linkermenu **Integraties** Open het tabblad.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-04-integrations-menu-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA0LWludGVncmF0aW9ucy1tZW51LW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNC1pbnRlZ3JhdGlvbnMtbWVudS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNZW51IHNsZXV0ZWxzIEFQSSwgV2ViaG9va3MgbWVudSIsImxvY2FsZSI6Im5sIiwibGF5b3V0Ijp7IndpZHRoIjozNDQsImhlaWdodCI6MzU3LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyOTYsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMTEwNDY1MTE2Mjc5MDY5NzcsInkiOjAuNDc2MTkwNDc2MTkwNDc2MTYsIngyIjowLjg4OTUzNDg4MzcyMDkzMDMsInkyIjowLjU3NzAzMDgxMjMyNDkyOTksImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTE4NjA0NjUxMTYyNzkwNywieSI6MC40NzYxOTA0NzYxOTA0NzYxNiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMTEwNDY1MTE2Mjc5MDY5NzcsInkiOjAuNTk2NjM4NjU1NDYyMTg0OSwieDIiOjAuODg5NTM0ODgzNzIwOTMwMywieTIiOjAuNjk3NDc4OTkxNTk2NjM4NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MTg2MDQ2NTExNjI3OTA3LCJ5IjowLjU5NjYzODY1NTQ2MjE4NDksInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDQtaW50ZWdyYXRpb25zLW1lbnUucG5nIiwibmwiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA0LWludGVncmF0aW9ucy1tZW51LW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/tebex-store-20261028/tebex-04-integrations-menu-nl.png" alt="API Keys Menu, Webhooks Menu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. API sleutels menu">Open de API switches sectie.</Card>
+  <Card title="2. Webhooks menu">Manage order notificatiepunten.</Card>
+</CardGroup>
+
+### API-sleutels kopiëren
+
+1. **Integraties → API-toetsen** Voer de sectie in.
+2. **Openbare token** kopieer waarde en kopieer de waarde in Zonely beheerpaneel **Openbare token** Plak het in het veld.
+3. Als er geen sleutel in Private Key veld **Onderneming** Genereer een nieuwe sleutel door op de knop en in Zonely **TEBEX Geheime Sleutel** Plakken het in het veld.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-05-api-keys-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA1LWFwaS1rZXlzLW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNS1hcGkta2V5cy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJQcm9kdWN0aWUgdmFuIHByaXZhdGUgc2xldXRlbHMgKEdlbmVyYXRlKSwgcHVibGlla2UgVG9rZW4gVmFsdWUiLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6MTA3MiwiaGVpZ2h0Ijo0ODUsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwMjQsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuODMzOTU1MjIzODgwNTk3MSwieSI6MC40MzcxMTM0MDIwNjE4NTU2NywieDIiOjAuODk3Mzg4MDU5NzAxNDkyNSwieTIiOjAuNDk0ODQ1MzYwODI0NzQyMywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MDY3MTY0MTc5MTA0NDc4LCJ5IjowLjQzNzExMzQwMjA2MTg1NTY3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC42MDU0MTA0NDc3NjExOTQsInkiOjAuNjQzMjk4OTY5MDcyMTY1LCJ4MiI6MC45NDEyMzEzNDMyODM1ODIsInkyIjowLjcyMTY0OTQ4NDUzNjA4MjUsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTUwNTU5NzAxNDkyNTM3MywieSI6MC42NDMyOTg5NjkwNzIxNjUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDUtYXBpLWtleXMucG5nIiwibmwiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA1LWFwaS1rZXlzLW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/tebex-store-20261028/tebex-05-api-keys-nl.png" alt="Private Key Production (Generate), Public Token Value" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Productie van de particuliere sleutel (Genereren)">Genereer nieuwe sleutel door te klikken op de knop Genereren en Zonely TEBEX Geheime Sleutel veld.</Card>
+  <Card title="2. Openbare Token waarde">Kopieer de Public Token waarde en plak deze in Zonely Public Token veld.</Card>
+</CardGroup>
+
+### Webhook URL definitie
+
+1. In het paneel van de midx **Integraties → Webhooks → Eindpunten → Eindpunt toevoegen** Klik op de knop.
+2. Selecteer alle gebeurtenissen.
+3. **Eindpunt URL** Typ het volgende berichtadres in het gedeelte:
+
+```
+https://siteniz.com/process/tebex_store
+```
+
+4. Registreren. Voer de webhook sectie om de integratie pasvorm te controleren is correct.
+
+> [!WARNING]
+> **Belangrijk:** Webhook heeft geen ordermelding zonder controle. Tebex bevestigt uw siterespons door eerst test webhook te sturen.
+
+---
+
+## 5. Maak kredietpakket
+
+1. In het paneel van de midx **Verpakkingen** Voer de sectie in.
+2. **Nieuw → pakket toevoegen** Klik op de optie.
+3. Typ de naam van de verpakking met de krediethoeveelheid:
+   * `100 Kredi`
+   * `250 Kredi`
+   * `500 Kredi`
+4. Vul prijs, beschrijving, categorie en visuele informatie.
+5. **Aanmaken** Opslaan met.
+
+> [!TIP]
+> U moet het bedrag van het krediet in een duidelijk nummer op de pakketnaam (`100 Kredi` like) schrijven. Het systeem leest automatisch dit nummer en voegt het toe aan het gebruikersaccountkrediet.
+
+---
+
+## 6. Als je een leveringsfout krijgt
+
+Soms bij het aanmaken van een pakket kan **Begin** alert zijn. Deze waarschuwing toont aan dat webhook URL aan de bovenkant nog niet is geverifieerd.
+
+Als u een dergelijke waarschuwing krijgt:
+1. Eerste **API-sleutels** en **Webhook** Complete stappen.
+2. Sla het pakket opnieuw nadat Webhook verificatie succesvol is.
+3. Voor credit loading pakketten, hoeft u niet toe te voegen in-on-game script (leverbaar) op de Tebex kant; systeem automatisch uploadt credit via webhooks.
+
+---
+
+## 7. Live (Live) transitie naar de verkoop en Tebex goedkeuring stappen
+
+Nadat u uw project hebt gemaakt, bevindt zich een waarschuwing aan boord bovenaan het managementpaneel:
+
+![Tebex Onboarding Notice](/images/panel/tebex-store-20261028/tebex-06-onboarding-banner-nl.png)
+
+> **Doorgaan met aan boord gaan:** *U kunt de betaalmethoden alleen gebruiken als uw project wordt opgezet en goedgekeurd door ons Content and Safety team.*
+> Alleen testmethoden zijn actief totdat uw winkel is onderzocht en goedgekeurd door het Tebex Content and Safety team. Om echte betalingen van spelers (naar live mode te gaan) **Voordat je leeft** stappen moeten worden voltooid.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-07-before-you-can-go-live-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA3LWJlZm9yZS15b3UtY2FuLWdvLWxpdmUtbmwucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA3LWJlZm9yZS15b3UtY2FuLWdvLWxpdmUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiUHJvZHVjdGxldmVyaW5nIGNvbmZpZ3VyZXJlbiAoV2ViaG9vayAtIFZvbHRvb2lkKSwgRWVuIHBha2tldCBhYW5tYWtlbiAoQ3JlZGktcGFra2V0IC0gVm9sdG9vaWQpLCBDb250YWN0IGJldmVzdGlnZW4gbWV0IGtsYW50ZW5vbmRlcnN0ZXVuaW5nIChPbmRlcnN0ZXVuaW5nIEUtbWFpbCksIExpbmsgUG9ydGVtb25uZWUgKFdhbGxldC9SZWdpc3RyYXRpZS1hY2NvdW50KSwgVXcgd2lua2VsIGFhbm1ha2VuIChNb3VudCBTaG93Y2FzZSkiLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6MTA3MiwiaGVpZ2h0Ijo0OTcsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwMjQsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM5MTc5MTA0NDc3NjExOTQsInkiOjAuMTkzMTU4OTUzNzIyMzM0LCJ4MiI6MC4yNTQ2NjQxNzkxMDQ0Nzc2NCwieTIiOjAuNTQxMjQ3NDg0OTA5NDU2NywiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNjM5OTI1MzczMTM0MzI4NiwieSI6MC4xOTMxNTg5NTM3MjIzMzQsInRleHQiOiIxIiwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjI3MzMyMDg5NTUyMjM4ODEsInkiOjAuMTkzMTU4OTUzNzIyMzM0LCJ4MiI6MC40ODk3Mzg4MDU5NzAxNDkyNCwieTIiOjAuNTQxMjQ3NDg0OTA5NDU2NywiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC40OTkwNjcxNjQxNzkxMDQ0NiwieSI6MC4xOTMxNTg5NTM3MjIzMzQsInRleHQiOiIyIiwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjUwODM5NTUyMjM4ODA1OTcsInkiOjAuMTkzMTU4OTUzNzIyMzM0LCJ4MiI6MC43MjQ4MTM0MzI4MzU4MjA5LCJ5MiI6MC41NDEyNDc0ODQ5MDk0NTY3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjczNDE0MTc5MTA0NDc3NjIsInkiOjAuMTkzMTU4OTUzNzIyMzM0LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC43NDM0NzAxNDkyNTM3MzEzLCJ5IjowLjE5MzE1ODk1MzcyMjMzNCwieDIiOjAuOTU5ODg4MDU5NzAxNDkyNSwieTIiOjAuNTQxMjQ3NDg0OTA5NDU2NywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjkyMTY0MTc5MTA0NDc4LCJ5IjowLjE5MzE1ODk1MzcyMjMzNCwidGV4dCI6IjQiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM5MTc5MTA0NDc3NjExOTQsInkiOjAuNTgxNDg4OTMzNjAxNjA5NywieDIiOjAuMjU0NjY0MTc5MTA0NDc3NjQsInkyIjowLjg5NzM4NDMwNTgzNTAxLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI2Mzk5MjUzNzMxMzQzMjg2LCJ5IjowLjU4MTQ4ODkzMzYwMTYwOTcsInRleHQiOiI1IiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDctYmVmb3JlLXlvdS1jYW4tZ28tbGl2ZS5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDctYmVmb3JlLXlvdS1jYW4tZ28tbGl2ZS1ubC5wbmcifX0= */}
+<img src="/images/panel/tebex-store-20261028/tebex-07-before-you-can-go-live-nl.png" alt="Configure product delivery (Webhook - Completed), Create a package (Credi Package - Completed), Confirm customer support contact (Support Email), Link Wallet (Wallet/Registration Account), Create your storefront (Mount Showcase)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Configureren levering (Voltooien)">
+    **Al gedaan:** 4. stap in stap `https://siteniz.com/process/tebex_store` De webhook verbinding wordt toegevoegd en de leveringsaanpassing is voltooid.
+  </Card>
+  <Card title="2. Maak pakket aan (Voltooien)">
+    **Al gedaan:** 5. credit packages compatibel met uw site in stap (`100 Kredi` enz.) gemaakt.
+  </Card>
+  <Card title="3. Ondersteuningscontact (Inhoud)">
+    **Ga naar Checkout-instellingen** Klik op de link en verifieer uw officiële support e-mailadres dat uw spelers tot u kunnen toegang hebben.
+  </Card>
+  <Card title="4. Koppeling portemonnee (Waring)">
+    **Koppelingsportemonnee** Sluit uw bank- of betaalportefeuille methode om uw omzet over te dragen door op de knop te drukken.
+  </Card>
+  <Card title="5. Storefront (door) aanmaken">
+    **Ga naar Storefront** Start of sla uw winkeldisplay op met.
+  </Card>
+</CardGroup>
+
+<Note>
+**Goedkeuringsproces:** Wanneer u de ondersteuningsstappen e-mail, portemonnee en weergave volledig uitvoert, wordt uw project ontvangen in de bevestigingswachtrij van het Tebex Content and Safety team. Wanneer de beoordeling is goedgekeurd, wordt de testmoduswaarschuwing bovenaan verwijderd en begint de Tebex Store rechtstreeks te werken als live (Live) met daadwerkelijke betalingen.
+</Note>
+
+Installatie is voltooid. Nu kunt u credits verkopen met de Tebex Store en ervoor zorgen dat bestellingen automatisch worden uitgevoerd.
+
+[Afrekenen](/nl/payments/tebex-checkout) · [Overzicht van de betalingsmethoden](/nl/payments/overview) · [Beschikkingen](/nl/guides/orders)

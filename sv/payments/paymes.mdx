@@ -1,0 +1,47 @@
+---
+title: "Paymes"
+description: "Anslut Public Key och Secret Key-information till betalningsrekord."
+icon: "/images/doc-icons/odemeler--paymes.png"
+---
+
+<img src="/images/doc-icons/odemeler--paymes.png" alt="Paymes logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Anslut Public Key och Secret Key-information till betalningsrekord.
+
+## Få leverantörsinformation
+
+Förbered offentliga nyckel- och hemliga nyckelvärden i integrationsdelen av ditt Paymes-konto.
+
+
+
+## Förbered Zonely rekord
+
+Ledningspanelen **Store → Betalningsmetoder** öppnar delen. **Lägg till betalningsmetod** förbereder ny registrering med; **Titel** typ namnet för att visa användaren på fältet. Från infrastrukturlistan **Taggar** Select.
+
+| Zonely Area | Information för att ange |
+| --- | --- |
+| **Paymes Public Key** | Public Key. |
+| **Paymes Private Key** | Hemlig nyckel. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-paymes-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheW1lcy1zdi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGF5bWVzLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlBheW1lcyBHZW5lcmFsIEtleSwgUGF5bWVzIEhpZGRlbiBLZXkiLCJsb2NhbGUiOiJzdiIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjE1NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjE4ODMxMTY4ODMxMTY4ODMyLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC40NjEwMzg5NjEwMzg5NjEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4xODgzMTE2ODgzMTE2ODgzMiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNTM4OTYxMDM4OTYxMDM5LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC44MTE2ODgzMTE2ODgzMTE3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNTM4OTYxMDM4OTYxMDM5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheW1lcy5wbmciLCJzdiI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGF5bWVzLXN2LnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-paymes-sv.png" alt="Paymes General Key, Paymes Hidden Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Paymes General Key">Ange den allmänna nyckelinformationen för Paymes i samma leverantörskonto.</Card>
+  <Card title="Paymes dold nyckel">Enter den dolda nyckelinformationen på Paymes i samma leverantörskonto.</Card>
+</CardGroup>
+
+## Anslut meddelandeadressen
+
+När du har loggat in **Edit** Reopen med. **Callback URL** Få full adress på denna slip med kopiaknappen på linjen. Överför denna adress, inklusive meddelandefältet i leverantören, frågaparametrar.
+
+Kopiera hela värdet i **Callback URL** för betalningsaviseringar. För mobilbetalningar finns en separat guide för [Paymes Mobile](/sv/payments/paymes-mobile).
+
+## Följ processen
+
+Betalning **Store → Betalningar** Öppna från avsnittet. Jämför leverantörens transaktionsnummer, belopp och betalningsstatus med motsvarande registrering. Produkten övervakas från separata poster med balansbelastningen.
+
+[Sharemes källa](https://paymes.com/) · [Betalningsregister och historia](/sv/guides/payment-gateways) · [Betalningsmetoder](/sv/payments/overview)

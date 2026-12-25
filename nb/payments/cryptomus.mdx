@@ -1,0 +1,45 @@
+---
+title: "Cryptomus"
+description: "Koble til Merchant UUID og betalingsaksept-nøkkelen."
+icon: "/images/doc-icons/odemeler--cryptomus.png"
+---
+
+<img src="/images/doc-icons/odemeler--cryptomus.png" alt="Cryptomus logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Koble til Merchant UUID og betalingsakseptnøkkel.
+
+## Forbered kontodetaljer
+
+Cryptomus konto **Forretning → Merchanter** Åpne abonnementet fra delen. Fullfør informasjon om nettstedet og verifisering av domenenavn; **Merchant ID** og **Betaling API Nøkkel** Få verdier.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-cryptomus-3-nb.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItY3J5cHRvbXVzLTMtbmIucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItY3J5cHRvbXVzLTMtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTWVyY2hhbnQgSUQsIEJldGFsaW5nIEFQSSBuw7hra2VsIiwibG9jYWxlIjoibmIiLCJsYXlvdXQiOnsid2lkdGgiOjExMTMsImhlaWdodCI6MzIxLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDY1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAyNjA1NTcwNTMwMDk4ODMyLCJ5IjowLjA5MDM0MjY3OTEyNzcyNTg3LCJ4MiI6MC45Njk0NTE5MzE3MTYwODI3LCJ5MiI6MC40NTQ4Mjg2NjA0MzYxMzcwNywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Nzg0MzY2NTc2ODE5NDA3LCJ5IjowLjA5MDM0MjY3OTEyNzcyNTg3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMjYwNTU3MDUzMDA5ODgzMiwieSI6MC41MTA5MDM0MjY3OTEyNzcyLCJ4MiI6MC45Njk0NTE5MzE3MTYwODI3LCJ5MiI6MC44NzUzODk0MDgwOTk2ODg1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3ODQzNjY1NzY4MTk0MDcsInkiOjAuNTEwOTAzNDI2NzkxMjc3MiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLWNyeXB0b211cy0zLnBuZyIsIm5iIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLWNyeXB0b211cy0zLW5iLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-cryptomus-3-nb.png" alt="Merchant ID, Payment API key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Merchant ID">Dette er inngått i UUID, Zonely Merchant UUID.</Card>
+  <Card title="2. Betaling API-nøkkel">Sonebetaling API er for nøkkelfelt; utbetalingsbryteren brukes ikke.</Card>
+</CardGroup>
+
+## Opprette betalingspost
+
+Ledelsespanel **Betalingsmetoder** Åpne delen. **Legg til betalingsmetode** forberede ny registrering med; **Title** Skriv navnet for å vise brukeren til feltet. Fra infrastrukturlisten **Cryptomus** Velg og fyll ut følgende informasjon.
+
+| Zonely Area | Informasjon å skrive inn |
+| --- | --- |
+| **Merchant UUID** | Merchant ID / UUID. |
+| **Payment API Key** | Payment API key value of same merchant registration. |
+
+## Varsel og miljøinnstillinger
+
+Betaling for aksept **Betaling API Nøkkel** Bruk; Utbetaling API Nøkkelen er for penge som sender operasjoner. URL er viktig for din egen registrering for betalingsmeldingen.
+
+Etter at du har logget deg på **Rediger** Åpne med. **Tilbaketrekk URL** Få full adresse på denne slipen med kopiknappen på linjen. Overfør denne adressen, inkludert varslingsfeltet i leverandøren, spørringsparametre.
+
+## Betalingssporing
+
+Transaksjonsnummer, beløp og betalingsstatus **Kjøp → Betalinger** Følg delen. Zonely registrering bør vise samme operasjon med leverandørregistreringen. Sjekk produktleveringen fra bestillingen.
+
+[Cryptomus-dokument](https://doc.cryptomus.com/merchant-api/getting-api-keys) · [Betalingsposter og historie](/nb/guides/payment-gateways) · [Betalingsformer](/nb/payments/overview)

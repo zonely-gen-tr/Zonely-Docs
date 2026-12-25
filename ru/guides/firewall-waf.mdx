@@ -1,0 +1,42 @@
+---
+title: "Брандмауэр и трафик"
+description: "Настройте встроенную веб-защиту и подключите дополнительный шлюз для Интернета и игр."
+icon: "/images/doc-icons/rehberler--guvenlik-duvari.svg"
+---
+
+Встроенная защита проверяет запросы, которые достигают приложения PHP. Выберите временной диапазон во вкладке трафика для обзора тенденций. Детали страны появляются при наличии данных о местоположении.
+
+<a className="zn-doc-figure" href="/images/guide-202612/ru/security.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9ydS9zZWN1cml0eS5wbmciLCAib3JpZ2luYWxTcmMiOiAiL2ltYWdlcy9ndWlkZS0yMDI2MTIvcnUvc2VjdXJpdHktc291cmNlLnBuZyIsICJhbHQiOiAi0JfQsNGJ0LjRgtCwIElQINC4INCy0L3QtdGI0L3QuNC1INCy0LrQu9Cw0LTQutC4INCx0YDQsNC90LTQvNCw0YPRjdGA0LAiLCAiaHRtbEltYWdlIjogdHJ1ZSwgImxvY2FsZSI6ICJydSIsICJsYXlvdXQiOiB7IndpZHRoIjogMTIzMCwgImhlaWdodCI6IDE1NywgImltYWdlWCI6IDAsICJpbWFnZVkiOiAwLCAiaW1hZ2VXaWR0aCI6IDEyMzAsICJiYWNrZ3JvdW5kIjogIiMwYjExMWIiLCAidHJhbnNwYXJlbnQiOiBmYWxzZX0sICJzaGFwZXMiOiBbeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuMTE1NjY0ODQ1MTczMDQxODksICJ5IjogMC40ODU3MTQyODU3MTQyODU3LCAieDIiOiAwLjIxMTI5MzI2MDQ3MzU4ODM1LCAieTIiOiAwLjgyMTQyODU3MTQyODU3MTQsICJjb2xvciI6ICIjNjBhNWZhIiwgIndpZHRoIjogMi41LCAidW5pdCI6IDEsICJmaWxsIjogZmFsc2UsICJ0aGVtZSI6ICJjdXN0b20ifSwgeyJ0eXBlIjogIm51bWJlciIsICJ4IjogMC4wMTU0ODI2OTU4MTA1NjQ2NjMsICJ5IjogMC42NTcxNDI4NTcxNDI4NTcxLCAiY29sb3IiOiAiIzYwYTVmYSIsICJ0ZXh0IjogIjEiLCAid2lkdGgiOiAyLCAidW5pdCI6IDF9LCB7InR5cGUiOiAicmVjdCIsICJ4IjogMC40NTcxOTQ4OTk4MTc4NTA2NiwgInkiOiAwLjQ4NTcxNDI4NTcxNDI4NTcsICJ4MiI6IDAuNTc3NDEzNDc5MDUyODIzNCwgInkyIjogMC44MjE0Mjg1NzE0Mjg1NzE0LCAiY29sb3IiOiAiI2IxOTZmZiIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuNTk0NzE3NjY4NDg4MTYwMywgInkiOiAwLjY1NzE0Mjg1NzE0Mjg1NzEsICJjb2xvciI6ICIjYjE5NmZmIiwgInRleHQiOiAiMiIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX1dfQ== */}
+<img src="/images/guide-202612/ru/security.png" alt="Защита IP и внешние вкладки брандмауэра" />
+{/* ze:END */}
+</a>
+
+1. Пороги обзора для неудавшихся логинов, неверных кодов проверки и нарушений правил в защите ИС. Установите период наблюдения и продолжительность блока отдельно.
+2. Используйте вкладку внешней защиты для маршрутизации трафика через собственный прокси.Встроенные правила работают без отдельного пакета.
+
+## Внешняя веб- и игровая защита
+
+**WAF** · [Windows](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Windows.zip) · [Linux](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Linux.zip) · [SHA256](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest)
+
+[Прочитайте руководство по установке сервиса](/ru/guides/service-installation)
+
+Проверьте, что исходный веб-сервер работает по HTTPS перед установкой. Установите его публичный IPv4-адрес в конфигурации. Для игрового шлюза также укажите адрес и порт игрового сервера.
+
+`setup.json → site` · `origin` · `game_origin` · `game_port`
+
+<a className="zn-doc-figure" href="/images/guide-202612/ru/edge.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9ydS9lZGdlLnBuZyIsICJvcmlnaW5hbFNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9ydS9lZGdlLXNvdXJjZS5wbmciLCAiYWx0IjogItCS0L3QtdGI0L3QtdC1INC80LXQttGB0LXRgtC10LLQvtC1INGB0L7QtdC00LjQvdC10L3QuNC1IiwgImh0bWxJbWFnZSI6IHRydWUsICJsb2NhbGUiOiAicnUiLCAibGF5b3V0IjogeyJ3aWR0aCI6IDY5MiwgImhlaWdodCI6IDQ3MywgImltYWdlWCI6IDAsICJpbWFnZVkiOiAwLCAiaW1hZ2VXaWR0aCI6IDY5MiwgImJhY2tncm91bmQiOiAiIzBiMTExYiIsICJ0cmFuc3BhcmVudCI6IGZhbHNlfSwgInNoYXBlcyI6IFt7InR5cGUiOiAicmVjdCIsICJ4IjogMC4wNzQ0MzM2NTY5NTc5Mjg4LCAieSI6IDAuNDc2MzAzMzE3NTM1NTQ1LCAieDIiOiAwLjkyNTU2NjM0MzA0MjA3MTIsICJ5MiI6IDAuNTkwMDQ3MzkzMzY0OTI5LCAiY29sb3IiOiAiIzYwYTVmYSIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuMDQzNjg5MzIwMzg4MzQ5NTE2LCAieSI6IDAuNTMzMTc1MzU1NDUwMjM3LCAiY29sb3IiOiAiIzYwYTVmYSIsICJ0ZXh0IjogIjEiLCAid2lkdGgiOiAyLCAidW5pdCI6IDF9LCB7InR5cGUiOiAicmVjdCIsICJ4IjogMC4wNzQ0MzM2NTY5NTc5Mjg4LCAieSI6IDAuNjY1ODc2Nzc3MjUxMTg0OSwgIngyIjogMC45MjU1NjYzNDMwNDIwNzEyLCAieTIiOiAwLjc3OTYyMDg1MzA4MDU2ODcsICJjb2xvciI6ICIjYjE5NmZmIiwgIndpZHRoIjogMi41LCAidW5pdCI6IDEsICJmaWxsIjogZmFsc2UsICJ0aGVtZSI6ICJjdXN0b20ifSwgeyJ0eXBlIjogIm51bWJlciIsICJ4IjogMC4wNDM2ODkzMjAzODgzNDk1MTYsICJ5IjogMC43MjI3NDg4MTUxNjU4NzY3LCAiY29sb3IiOiAiI2IxOTZmZiIsICJ0ZXh0IjogIjIiLCAid2lkdGgiOiAyLCAidW5pdCI6IDF9LCB7InR5cGUiOiAicmVjdCIsICJ4IjogMC40NDMzNjU2OTU3OTI4ODAyNywgInkiOiAwLjgxNzUzNTU0NTAyMzY5NjYsICJ4MiI6IDAuNzYyMTM1OTIyMzMwMDk3MSwgInkyIjogMC45MTk0MzEyNzk2MjA4NTMsICJjb2xvciI6ICIjNThkYmMxIiwgIndpZHRoIjogMi41LCAidW5pdCI6IDEsICJmaWxsIjogZmFsc2UsICJ0aGVtZSI6ICJjdXN0b20ifSwgeyJ0eXBlIjogIm51bWJlciIsICJ4IjogMC40MTI2MjEzNTkyMjMzMDA5NSwgInkiOiAwLjg2OTY2ODI0NjQ0NTQ5NzcsICJjb2xvciI6ICIjNThkYmMxIiwgInRleHQiOiAiMyIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX1dfQ== */}
+<img src="/images/guide-202612/ru/edge.png" alt="Внешнее межсетевое соединение" />
+{/* ze:END */}
+</a>
+
+1. Введите адрес управления. Он отделен от адреса сервера происхождения.
+2. Введите ключ управления, созданный во время установки.
+3. Проверьте соединение и сохраните успешный результат.После смены DNS загрузите сайт и проверьте журнал трафика.
+
+   `panel.json → waf` · `waf_key`
+
+Если вы включили игровой шлюз, начните с одного тестового игрока. Следуйте включенным инструкциям по переадресации адресов игроков. Доверяйте только своему собственному шлюзу.
+
+`real-ip/SETUP.txt`

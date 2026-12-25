@@ -1,0 +1,88 @@
+---
+title: "Square"
+description: "匹配访问令牌, 位置ID和webhook目标 。"
+icon: "/images/doc-icons/odemeler--square.png"
+---
+
+<img src="/images/doc-icons/odemeler--square.png" alt="Square logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+匹配访问令牌, 位置ID和webhook目标 。
+
+## 获取提供者信息
+
+打开您的应用程序 Square 开发者控制台. **全权证书** 选择该部分的环境 。 **访问令牌** 得到价值。 **地点** 位于同一环境中的 **地点** 复制信息。
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-square-5-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTUtemgtQ04ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi5bqU55So56iL5bqPIElELCDorr/pl67nrKYiLCJsb2NhbGUiOiJ6aC1DTiIsImxheW91dCI6eyJ3aWR0aCI6OTQ1LCJoZWlnaHQiOjI4NSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6ODk3LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzMzg2MjQzMzg2MjQzMzg2NSwieSI6MC4xMDg3NzE5Mjk4MjQ1NjE0MiwieDIiOjAuOTYyOTYyOTYyOTYyOTYyOSwieTIiOjAuNDcwMTc1NDM4NTk2NDkxMjUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTczNTQ0OTczNTQ0OTczNSwieSI6MC4xMDg3NzE5Mjk4MjQ1NjE0MiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDMzODYyNDMzODYyNDMzODY1LCJ5IjowLjU0Mzg1OTY0OTEyMjgwNywieDIiOjAuOTYyOTYyOTYyOTYyOTYyOSwieTIiOjAuOTA4NzcxOTI5ODI0NTYxNSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzM1NDQ5NzM1NDQ5NzM1LCJ5IjowLjU0Mzg1OTY0OTEyMjgwNywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNxdWFyZS01LnBuZyIsInpoLUNOIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNxdWFyZS01LXpoLUNOLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-square-5-zh-CN.png" alt="Application ID, Access token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 申请编号">应用程序 ID。 访问令牌被输入而不是 Zonely 访问开关。</Card>
+  <Card title="2. 访问令牌">从复制图标获取; 输入 Zonely 访问切换字段 。</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-square-7-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTctemgtQ04ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTctc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi5Zyw54K5IiwibG9jYWxlIjoiemgtQ04iLCJsYXlvdXQiOnsid2lkdGgiOjIzMiwiaGVpZ2h0IjoxNzEsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjE4NCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4xMzc5MzEwMzQ0ODI3NTg2MiwieSI6MC4yMDQ2NzgzNjI1NzMwOTk0LCJ4MiI6MC44NjYzNzkzMTAzNDQ4Mjc2LCJ5MiI6MC44MDcwMTc1NDM4NTk2NDkxLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkwOTQ4Mjc1ODYyMDY4OTYsInkiOjAuMjA0Njc4MzYyNTczMDk5NCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNxdWFyZS03LnBuZyIsInpoLUNOIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNxdWFyZS03LXpoLUNOLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-square-7-zh-CN.png" alt="Location" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 地点标识">输入此列中相关位置的值 Zonely 位置识别区。</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-square-12-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTEyLXpoLUNOLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNxdWFyZS0xMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLorqLpmIXlkI3np7DjgIHpgJrnn6UgVVJMLCBBUEkg54mI5pysIiwibG9jYWxlIjoiemgtQ04iLCJsYXlvdXQiOnsid2lkdGgiOjgwMiwiaGVpZ2h0Ijo0MDcsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjc1NCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDIzOTQwMTQ5NjI1OTM1MiwieSI6MC4wODM1MzgwODM1MzgwODM1NCwieDIiOjAuOTU3NjA1OTg1MDM3NDA2NSwieTIiOjAuMjg1MDEyMjg1MDEyMjg1MDQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcwMDc0ODEyOTY3NTgxLCJ5IjowLjA4MzUzODA4MzUzODA4MzU0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDIzOTQwMTQ5NjI1OTM1MiwieSI6MC4zMzE2OTUzMzE2OTUzMzE3LCJ4MiI6MC45NTc2MDU5ODUwMzc0MDY1LCJ5MiI6MC41MzMxNjk1MzMxNjk1MzMyLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MDA3NDgxMjk2NzU4MSwieSI6MC4zMzE2OTUzMzE2OTUzMzE3LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDIzOTQwMTQ5NjI1OTM1MiwieSI6MC42NTYwMTk2NTYwMTk2NTYxLCJ4MiI6MC45NTc2MDU5ODUwMzc0MDY1LCJ5MiI6MC44NTk5NTA4NTk5NTA4NiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzAwNzQ4MTI5Njc1ODEsInkiOjAuNjU2MDE5NjU2MDE5NjU2MSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNxdWFyZS0xMi5wbmciLCJ6aC1DTiI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zcXVhcmUtMTItemgtQ04ucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-square-12-zh-CN.png" alt="Subscription name, Notification URL, API version" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 订阅名称">写一个你所知道的 Zonely.</Card>
+  <Card title="2. 通知地址">输入 Zonely 中显示的完整 Callback URL。</Card>
+  <Card title="3. API版本">选择 API 版本,您的接收器支持。</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-square-13-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTEzLXpoLUNOLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNxdWFyZS0xMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLmlrDpl7siLCJsb2NhbGUiOiJ6aC1DTiIsImxheW91dCI6eyJ3aWR0aCI6ODAyLCJoZWlnaHQiOjI3OSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzU0LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MjM5NDAxNDk2MjU5MzUyLCJ5IjowLjQ1ODc4MTM2MjAwNzE2ODQ2LCJ4MiI6MC45NTg4NTI4Njc4MzA0MjM5LCJ5MiI6MC44NzQ1NTE5NzEzMjYxNjQ5LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTMyMTY5NTc2MDU5ODUsInkiOjAuNDU4NzgxMzYyMDA3MTY4NDYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zcXVhcmUtMTMucG5nIiwiemgtQ04iOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc3F1YXJlLTEzLXpoLUNOLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-square-13-zh-CN.png" alt="News" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 事件">选择收件人的通知事件。</Card>
+</CardGroup>
+
+## 准备 Zonely 记录
+
+管理小组 **储存 – 支付方法** 打开部分。 **添加支付方法** 准备新的登记,与; **标题** 键入显示用户的名称到字段。从基础设施列表中 **旅馆** 选择
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Access Key** | Access token is not the Application ID. |
+| **Location ID** | Location ID; webhook Signature is not key. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-square-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNxdWFyZS16aC1DTi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktc3F1YXJlLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Iuiuv+mXruW8gOWFsywg5L2N572u5qCH6K+GIiwibG9jYWxlIjoiemgtQ04iLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjoxNTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4xODgzMTE2ODgzMTE2ODgzMiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNDYxMDM4OTYxMDM4OTYxLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMTg4MzExNjg4MzExNjg4MzIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjUzODk2MTAzODk2MTAzOSwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuODExNjg4MzExNjg4MzExNywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjUzODk2MTAzODk2MTAzOSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1zcXVhcmUucG5nIiwiemgtQ04iOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNxdWFyZS16aC1DTi5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-square-zh-CN.png" alt="Access Switch, Location ID" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 接入开关">输入同一提供者账户上的 Access 密钥信息。</Card>
+  <Card title="2. 地点识别">输入同一提供者账户上的位置标识信息。</Card>
+</CardGroup>
+
+## 连接通知地址
+
+登入后,你就会知道 **编辑** 重开相相接. **回电 URL** 使用线上复制按钮获取此滑行的全部地址。 传输此地址, 包括提供者中的通知字段, 查询参数 。
+
+应用 **网页用户 + 订阅** 打开该部分。填入通知 URL 区域中,使用“召回” URL ; 选择支付流程使用的事件。订阅的签名密钥值不写为位置ID。
+
+## 跟着过程
+
+付款 **储存 – 付款** 从该部分打开。 将提供者的交易编号、 金额和付款状况与相应的注册进行对比。 产品由单独的记录与余额加载进行监控。
+
+[平面焊接](https://developer.squareup.com/docs/build-basics/access-tokens) · [付款记录和历史](/zh-CN/guides/payment-gateways) · [付款方法](/zh-CN/payments/overview)

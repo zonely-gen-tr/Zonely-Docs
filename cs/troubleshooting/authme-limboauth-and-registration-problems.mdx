@@ -1,0 +1,88 @@
+---
+title: "AuthMe, LimboAuth a Registrační problémy"
+description: "Hráči, kteří jsou registrováni na webových stránkách, nemohou hrát, SHA256 heslo hash compliance a LimboAuth MySQL chyby připojení."
+icon: "/images/doc-icons/ui-key-round.svg"
+---
+
+Synchronizace účtu mezi vaším serverem Minecraft a webovou stránkou Zonely; AuthMe nebo LimboAuth pluginy závisí na souladu s databázovým připojením a šifrováním algoritmu.
+
+---
+
+## Nejčastěji kladené problémy a řešení
+
+<AccordionGroup>
+  <Accordion title="Hráč registrovaný na webu obdrží chybnou hesla ve hře">
+    Žádosti o podporu jsou nejčastěji hlášenou registrační chybou.
+
+    * **Proč Root:** Zonely webový software zabezpečené uživatelská hesla **SHA256** shrnuje s hašišovým algoritmem a ukládá databázi. AuthMe plugin výchozí na vašem Minecraft server `BCRYPT`, `ARGON2` Pokud je k použití ponechán jiný algoritmus, AuthMe nemůže ověřit heslo stejným algoritmem a heslo dává špatný poplach.
+    * **Roztok:**
+      1. Od správce souboru vašeho herního serveru `plugins/AuthMe/config.yml` otevřete soubor.
+      2. `settings.security.passwordHash` Najít řádek a hodnota je nutně **`SHA256`** upravit jako:
+         ```yaml title="plugins/AuthMe/config.yml"
+         settings:
+           security:
+             passwordHash: 'SHA256'
+         ```
+      3. Chcete-li odpovídat oblastem, jako je e-mailová povinnost při registraci hráčů `userslist` Ujistěte se, že používáte tabulku.
+      4. Herní konzole `/authme reload` spusťte příkaz.
+  </Accordion>
+
+  <Accordion title="LimboAuth nebo AuthMe se nemohou připojit do vzdálené databáze MySQL">
+    * "Communications link failure" *, * "Connection revolved" * or * "Host 'x.x.x" is not authorised to connect to this MySQL server "* errors.
+
+    * **1. MariaDB / MySQL Bind Address Configuration:**
+      Váš databázový server pouze lokální připojení (`127.0.0.1`) Pokud je nakonfigurován pro poslech, hra zvenčí přímo odmítá požadavky vašeho serveru.
+      * Váš soubor `/etc/mysql/my.cnf` (nebo `mariadb.conf.d/50-server.cnf`):
+        ```ini title="MySQL konfigurace"
+        bind-address = 0.0.0.0
+        ```
+        Nastavte ji a restartujte službu MySQL.
+
+    * **2. Firewall (Port 3306) Povolení:**
+      TCP na vašem webu hosting nebo VDS poskytovatele firewall `3306` ujistěte se, že port je otevřen pro externí přístup.
+
+    * **3. Vzdálený uživatel Authorization (`GRANT`):**
+      Pouze váš uživatel databáze `localhost` pro i. vaše herní server je externí IP nebo všechny IP na MySQL konzole (`%`) povolení:
+      ```sql title="Příkaz k autorizaci MySQL"
+      GRANT ALL PRIVILEGES ON zonely_db.* TO 'veritabani_kullanici'@'%' IDENTIFIED BY 'guclu_sifreniz';
+      FLUSH PRIVILEGES;
+      ```
+  </Accordion>
+
+  <Accordion title="AuthMe plugin s překrýváním ZonelyCore">
+    Modul ZonelyCore obsahuje interní vstupní / koherentní ověřovací systém.
+
+    * **Proč Root:** Když už jste aktivní AuthMe Reloaded nebo LimboAuth ve vašem serveru, ZonelyCore také posílá více přihlašovacích zpráv, když ověřovací modul vstupuje do hry nebo uzamkne relaci.
+    * **Roztok:**
+      1. `plugins/ZonelyCore/config.yml` otevřít soubor.
+      2. Parametr `auth.enabled` `false` Změna jako:
+         ```yaml title="plugins/ZonelyCore/config.yml"
+         auth:
+           enabled: false
+         ```
+      3. Tímto způsobem je proces ověřování zcela řízen AuthMe, ZonelyCore pouze běží dodávky skladu a GUI menu háky.
+  </Accordion>
+
+  <Accordion title="Jak by měl být LimboAuth šifrování a struktura tabulky?">
+    Upevnění lobby / LimboAuth instalace `settings.conf` Použijte následující parametry pro porovnání nastavení databáze v souboru s Zonely:
+
+    ```hocon title="LimboAuth settings.conf"
+    database {
+      type = "MYSQL"
+      host = "veritabani_host_adresiniz"
+      port = 3306
+      database = "zonely_veritabani_adi"
+      username = "veritabani_kullanici"
+      password = "veritabani_sifresi"
+      table = "userslist"
+      columns {
+        username = "username"
+        password = "password"
+      }
+    }
+    crypto {
+      hash = "SHA256"
+    }
+    ```
+  </Accordion>
+</AccordionGroup>

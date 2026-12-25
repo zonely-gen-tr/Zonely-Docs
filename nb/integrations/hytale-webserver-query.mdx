@@ -1,0 +1,49 @@
+---
+title: "Hytale WebServer og spørring"
+description: "Gjør Hypale serverinformasjonen søkbar via WebServer."
+icon: "/images/doc-icons/baglantilar--hytale-webserver-query.svg"
+---
+
+WebServer åpner webtjeneste i Hytale; Spørring tilbyr servernavn, versjon og spillerinformasjon fra denne tjenesten. To plugins for spørring bør også installeres.
+
+## Installer tillegg
+
+[Nitrado WebServer](https://github.com/nitrado/hytale-plugin-webserver/releases) og [Nitrado-spørsel](https://github.com/nitrado/hytale-plugin-query/releases) filer **mods/** Plasser den i mappen. Kontroller at de to plugins er installert på startlistene.
+
+## Forbered webport
+
+Standard webport er tre flere av spillporten. For eksempel spillport **5520** web port **5523** . Egendefinerte innstillinger **mods/Nitrado_WebServer/config.json** er i filen.
+
+<div className="zn-developer-code">
+
+```json title="Eksempel som er begrenset til en omvendt proxy på den samme maskinen"
+{
+  "BindHost": "127.0.0.1",
+  "BindPort": 5523
+}
+```
+
+</div>
+
+Dette eksemplet bruker lokal lytteadresse for omvendt proxy i samme maskin. Forbered ekstern tilgang layout og TCP port i henhold til din egen hosting. WebServer bruker TLS; klientens tillit vil bli sertifisert eller reversert [admin guide](https://github.com/nitrado/hytale-plugin-webserver/blob/main/docs/admin/admin-guide.md) Konfigurer i henhold til.
+
+## Forbered spørringsforespørsel
+
+<div className="zn-developer-code">
+
+```http title="API-forespørselsformat"
+GET /Nitrado/Query HTTP/1.1
+Accept: application/x.hytale.nitrado.query+json;version=1
+```
+
+</div>
+
+Hjem **/Nitrado/Query** i form. Bruk JSON Accepter header som er utgitt på API klienten. Nettleseren kan vise HTML-visning på samme adresse.
+
+## Velg informasjonen som skal vises
+
+**permissions.json** Innenfor **Grupper.ANONYMOUS** for grunnleggende utseende **nitrado.query.web.read.basic** Tillatelsen kan legges til. Spilleren har separate tillatelser til plugin og andre detaljer; åpne informasjonen du vil tilby alene.
+
+Sjekk tillatelsene i responsen på 401/403, Accept-hodet i 406, TLS og TCP Tilgang i tilkoblingssvikt.
+
+[Spørring API](https://github.com/nitrado/hytale-plugin-query#api-endpoints) · [Kommandotilkobling](/nb/integrations/hytale) · [Tilkoblinger og verktøy](/nb/integrations/overview)

@@ -1,0 +1,31 @@
+---
+title: "Probleme cu pianul, cu poarta de inundare şi cu jucătorul mobil"
+description: "Jucătorii Bedrock (mobil/consol) nu se pot înregistra pe site, numele de utilizator al Portii de inundatii regex setarile si potrivirea UUID."
+icon: "/images/doc-icons/ui-smartphone.svg"
+---
+
+Datorită deserMC și plugin-uri de Floodgate, Minecraft Java se poate conecta la serverul dvs. cu jucători mobili (Bedrock). Cu toate acestea, dacă site-ul de nume filtre de utilizator nu acceptă caractere speciale de jucători mobili, nu există erori de înregistrare.
+
+---
+
+## Cele mai frecvente probleme și soluții
+
+<AccordionGroup>
+  <Accordion title="Jucătorii Bedrock primesc o eroare de utilizator nevalidă și nu se pot înregistra">
+    O incompatibilitate frecventă în cererile de sprijin.
+
+    * **Cauza principală:** Floodgate adaugă automat un prefix la numele de utilizator pentru a distinge jucătorii Bedrock de jucătorii Java (prefixul implicit este un punct: `.PlayerName`, sau un accent: `_PlayerName`). Dacă filtrul standard Zonely de înregistrare permite doar litere și cifre (`[a-zA-Z0-9]`), punctul principal sau sublinierea cauzează forma pentru a arăta *"Username conține caractere invalide"*.
+    * **Soluţie:**
+      1. Zonely Management Panel -> **Configurări → Configurări înregistrare** Du-te la fila.
+      2. **Nume utilizator Regex (Exprimarea editată)** Actualizează regula cu următoarea declarație:
+         ```regex title="Regex compatibil cu Bedrock recomandat"
+         ^\.?[a-zA-Z0-9_]{3,16}$
+         ```
+      3. Această regulă; un loc opţional la începutul numelui de utilizator (`.`), apoi 3 până la 16 caractere litere lungi, cifre şi linia de jos (`_`) Vă permite să fie găsite.
+  </Accordion>
+
+  <Accordion title="Jucătorul Bedrock nu livrează la joc atunci când vine de la magazin">
+    * **Separație de porți UUID:** The Floodgate creează un format UUID special pentru a nu intra în conflict cu jucătorii Java din Bedrock.
+    * **Soluţie:** Ca o variabilă de nume de jucător atunci când utilizați WebSender sau ZonelyCore în magazin comanda livrare `%player%` Utilizați parametrul. Serverul dvs. `Floodgate-Spigot.jar` Asigurați-vă că modulul este actualizat și circuit.
+  </Accordion>
+</AccordionGroup>

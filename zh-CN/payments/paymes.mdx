@@ -1,0 +1,47 @@
+---
+title: "Paymes"
+description: "连接公用钥匙和密钥信息到支付记录."
+icon: "/images/doc-icons/odemeler--paymes.png"
+---
+
+<img src="/images/doc-icons/odemeler--paymes.png" alt="Paymes logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+连接公用钥匙和密钥信息到支付记录.
+
+## 获取提供者信息
+
+在您的 Paymes 账户的整合部分中准备公钥和密钥值 。
+
+
+
+## 准备 Zonely 记录
+
+管理小组 **储存 – 支付方法** 打开部分。 **添加支付方法** 准备新的登记,与; **标题** 键入显示用户的名称到字段。从基础设施列表中 **标记** 选择
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Paymes Public Key** | Public Key. |
+| **Paymes Private Key** | Secret Key. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-paymes-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheW1lcy16aC1DTi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGF5bWVzLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuS7mOi0ueS4gOiIrOWvhumSpSwg6ZqQ6JeP5a+G6ZKlIiwibG9jYWxlIjoiemgtQ04iLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjoxNTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4xODgzMTE2ODgzMTE2ODgzMiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNDYxMDM4OTYxMDM4OTYxLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMTg4MzExNjg4MzExNjg4MzIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjUzODk2MTAzODk2MTAzOSwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuODExNjg4MzExNjg4MzExNywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjUzODk2MTAzODk2MTAzOSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1wYXltZXMucG5nIiwiemgtQ04iOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheW1lcy16aC1DTi5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-paymes-zh-CN.png" alt="Paymes General Key, Paymes Hidden Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 付费一般钥匙">在同一提供者账户中输入Paymes的通用密钥信息。</Card>
+  <Card title="2. 佩梅斯隐藏密钥">在同一提供者账户中输入Paymes的隐藏密钥信息 。</Card>
+</CardGroup>
+
+## 连接通知地址
+
+登入后,你就会知道 **编辑** 重开相相接. **回电 URL** 使用线上复制按钮获取此滑行的全部地址。 传输此地址, 包括提供者中的通知字段, 查询参数 。
+
+使用完整的回调 URL 用于移动支付注册的 [移动](/zh-CN/payments/paymes-mobile) 上向导.
+
+## 跟着过程
+
+付款 **储存 – 付款** 从该部分打开。 将提供者的交易编号、 金额和付款状况与相应的注册进行对比。 产品由单独的记录与余额加载进行监控。
+
+[共享源码](https://paymes.com/) · [付款记录和历史](/zh-CN/guides/payment-gateways) · [付款方法](/zh-CN/payments/overview)

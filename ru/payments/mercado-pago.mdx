@@ -1,0 +1,45 @@
+---
+title: "Mercado Pago"
+description: "Подключите информацию о доступе и уведомлении вашего приложения Mercado Pago."
+icon: "/images/doc-icons/odemeler--mercado-pago.png"
+---
+
+<img src="/images/doc-icons/odemeler--mercado-pago.png" alt="Mercado Pago logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Подключите информацию о доступе и уведомлении вашего приложения Mercado Pago.
+
+## Подготовить подробную информацию
+
+Учетная запись разработчика Mercado Pago **Ваша интеграция** Откройте приложение из раздела.Ваша среда находится на странице Удостоверения **Доступ к маркеру** Получите значение.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-mercado-pago-1-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEtcnUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi0J/RgNC+0LjQt9Cy0L7QtNGB0YLQstC10L3QvdGL0Lkg0LTQvtGB0YLRg9C/INC6INGC0L7QutC10L3RgyIsImxvY2FsZSI6InJ1IiwibGF5b3V0Ijp7IndpZHRoIjo5NzEsImhlaWdodCI6MTA2LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo5MjMsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDU0NTgyOTA0MjIyNDUxMDgsInkiOjAuMjY0MTUwOTQzMzk2MjI2NCwieDIiOjAuOTMwOTk4OTcwMTMzODgyNiwieTIiOjAuNjQxNTA5NDMzOTYyMjY0MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDEyOTc2MzEzMDc5MywieSI6MC4yNjQxNTA5NDMzOTYyMjY0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEtcnUucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-mercado-pago-1-ru.png" alt="Production Access token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1.Текен доступа к производству">Копировать значение токена Access в производственной среде.</Card>
+</CardGroup>
+
+## Создать платежную историю
+
+Панель управления **Магазин → Способы оплаты** открывает часть. **Добавить способ оплаты** готовит новую регистрацию; **Название** вводят имя, чтобы показать пользователю поле. Из списка инфраструктуры **Меркадо Паго** Выберите и заполните следующую информацию.
+
+| Zonely Area | Информация для входа |
+| --- | --- |
+| **Доступ к маркеру** | Удельное значение маркера доступа приложения. |
+| **Country** | Mercado Pago is the country where your account is connected. |
+| **Webhook Secret** | The key to the signature given in the Webhooks section of the same application. |
+
+## Уведомления и настройки окружающей среды
+
+Определить цель платежного уведомления в разделе App Webhooks. Используйте значение Callback URL при регистрации и Webhook Секретная информация одного и того же приложения. Выбор страны должен соответствовать учетной записи приложения и валюте сбора.
+
+После того, как вы вошли в **Редактировать** Reopen с. **Обновление URL** Получите полный адрес этого проскальзывания с помощью кнопки копирования на строке. Перенесите этот адрес, включая поле уведомлений в провайдере, параметры запроса.
+
+## Телефонный поиск
+
+Номер транзакции, сумма и статус оплаты **Магазин → Платежи** Следуйте разделу. Регистрация Zonely должна показывать ту же операцию с регистрацией провайдера. Проверьте доставку продукта из заказа.
+
+[Документация Mercado Pago](https://www.mercadopago.com.br/developers/ru/docs/your-integrations/credentials) · [Платежные записи и история](/ru/guides/payment-gateways) · [Методы оплаты](/ru/payments/overview)

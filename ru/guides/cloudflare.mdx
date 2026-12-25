@@ -1,0 +1,219 @@
+---
+title: "облачная вспышка"
+description: "Подключите учетную запись Cloudflare; используйте доменное имя, Turnstile, DNS, кэш и инструменты безопасности."
+icon: "/images/doc-icons/rehberler--cloudflare.svg"
+---
+
+**Настройки Cloudflare** открывает экран. После резервного копирования аккаунта вы можете использовать средства сводки трафика и управления с вкладок на том же экране.
+
+## Сумка для игры
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-01-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAxLXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJDbG91ZGZsYXJlIC0g0YHQvtC10LTQuNC90LjRgtC1INGI0LDQs9C4IiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjEwOTgsImhlaWdodCI6MzEwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjM2MzM4Nzk3ODE0MjA3NjUsInkiOjAuNTc3NDE5MzU0ODM4NzA5NywieDIiOjAuNTA2Mzc1MjI3Njg2NzAzLCJ5MiI6MC43LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjUxNTQ4MjY5NTgxMDU2NDYsInkiOjAuNTc3NDE5MzU0ODM4NzA5NywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNTE1NDgyNjk1ODEwNTY0NiwieSI6MC41Nzc0MTkzNTQ4Mzg3MDk3LCJ4MiI6MC42MzY2MTIwMjE4NTc5MjM1LCJ5MiI6MC43LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjY0NTcxOTQ4OTk4MTc4NTEsInkiOjAuNTc3NDE5MzU0ODM4NzA5NywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMS5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDEtcnUucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-01-ru.png" alt="With Cloudflare, connect steps" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Матч с Cloudflare">Cloudflare открывает окно создания кода авторизации.</Card>
+  <Card title="2. Шаги соединения">Как создать и войти в панель.</Card>
+</CardGroup>
+
+**Совместим с Cloudflare** Нажмите кнопку. В всплывающем окне Cloudflare войдите в свою учетную запись и заполните шаги по созданию токенов. Кнопка **Как подключиться?** открывает короткое выражение установки на панели.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-02-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAyLXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQn9C+0LvQvdGL0LUg0YDQsNC30YDQtdGI0LXQvdC40Y8iLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6MTA0OCwiaGVpZ2h0IjozNzQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzODkzMTI5NzcwOTkyMzYsInkiOjAuMTg3MTY1Nzc1NDAxMDY5NTIsIngyIjowLjk1NjEwNjg3MDIyOTAwNzYsInkyIjowLjc3MjcyNzI3MjcyNzI3MjcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY1NjQ4ODU0OTYxODMyMSwieSI6MC4xODcxNjU3NzU0MDEwNjk1MiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMi5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDItcnUucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-02-ru.png" alt="Complete permissions" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Полное разрешение">C Создайте код на Cloudflare, затем введите код ссылки Zonely.</Card>
+</CardGroup>
+
+Проверьте разрешения и доступ к токенам в Cloudflare. Копируйте созданный код и возвращайтесь в Zonely. После входа в свою учетную запись вам нужно ввести панель кода.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-03-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAzLXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQmtC+0LQg0L/QvtC00LrQu9GO0YfQtdC90LjRjywg0JfQsNCy0LXRgNGI0LjRgtGMINC80LDRgtGHIiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjk0OCwiaGVpZ2h0IjoyNDEsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjkwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDg1MjMyMDY3NTEwNTQ4NSwieSI6MC40MDI0ODk2MjY1NTYwMTY2LCJ4MiI6MC44NzIzNjI4NjkxOTgzMTIyLCJ5MiI6MC41ODUwNjIyNDA2NjM5MDA0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjg4MjkxMTM5MjQwNTA2MzMsInkiOjAuNDAyNDg5NjI2NTU2MDE2NiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuODkxMzUwMjEwOTcwNDY0MiwieSI6MC41ODUwNjIyNDA2NjM5MDA0LCJ4MiI6MC45NTE0NzY3OTMyNDg5NDUyLCJ5MiI6MC43NDI3Mzg1ODkyMTE2MTgzLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2MjAyNTMxNjQ1NTY5NjIsInkiOjAuNTg1MDYyMjQwNjYzOTAwNCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMy5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDMtcnUucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-03-ru.png" alt="Connection code, Complete the Match" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Кодекс подключения">Paste - токен API, созданный вами в Cloudflare.</Card>
+  <Card title="2. Завершите матч.">Доменное имя  при проверке кода открывает рабочую область.</Card>
+</CardGroup>
+
+API токен **Код подключения** клеить и вставить его в поле **матч** Нажать кнопку. Код показан скрытым; можно проверить кнопкой отображения. Проверить, что в верхней части завершения соединения открывается нужное доменное имя. Если не найден домен, проверить состояние доступа к токену и связанную учетную запись доменного имени сайта.
+
+## Прочитайте обзор
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-04-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA0LXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQktC60LvQsNC00LrQuCwg0YDQtdC30Y7QvNC1INGC0YDQsNGE0LjQutCwIiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjEyOTgsImhlaWdodCI6ODMwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzNTQzOTEzNzEzNDA1MjM5LCJ5IjowLjE0MDk2Mzg1NTQyMTY4Njc0LCJ4MiI6MC45NjQ1NjA4NjI4NjU5NDc3LCJ5MiI6MC4xOTAzNjE0NDU3ODMxMzI1MiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzIyNjUwMjMxMTI0ODA4LCJ5IjowLjE0MDk2Mzg1NTQyMTY4Njc0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzU0MzkxMzcxMzQwNTIzOSwieSI6MC41OTAzNjE0NDU3ODMxMzI1LCJ4MiI6MC45NjQ1NjA4NjI4NjU5NDc3LCJ5MiI6MC44MzEzMjUzMDEyMDQ4MTkzLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MjI2NTAyMzExMjQ4MDgsInkiOjAuNTkwMzYxNDQ1NzgzMTMyNSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNC5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDQtcnUucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-04-ru.png" alt="Tabs, Traffic summary" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Закладки">S Резюме, Turnstile, Игры, DNS, кэш и инструменты безопасности здесь.</Card>
+  <Card title="2. Резюме трафика">Читать пользователя, бота, запрос, блокировку и передачу данных вместе.</Card>
+</CardGroup>
+
+**Генерал** На вкладке есть оценка здоровья, распределение пользователей/ботов, оценка безопасности, запросы, блокировка и передача данных. **освежиться** Воспроизведение данных связанной учетной записи. Оцените количество пользователей индивидуально с общим запросом.
+
+Информация о ожидании на аналитической карте может указывать на то, что она еще не получена. В подразделе **имяхранитель** указаны серверы доменных имен; вам необходимо изменить свое доменное имя в вашей компании.
+
+## Введите поворотные переключатели
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-05-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA1LXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQmtC70Y7RhyDRgdCw0LnRgtCwLCDRgdC10LrRgNC10YLQvdGL0Lkg0LrQu9GO0YciLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6MTE5OCwiaGVpZ2h0Ijo0MzIsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExNTAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDUwOTE4MTk2OTk0OTkxNjUsInkiOjAuNTQzOTgxNDgxNDgxNDgxNCwieDIiOjAuNDk0OTkxNjUyNzU0NTkxLCJ5MiI6MC42MzE5NDQ0NDQ0NDQ0NDQ0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjUwMzMzODg5ODE2MzYwNiwieSI6MC41NDM5ODE0ODE0ODE0ODE0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC41MDUwMDgzNDcyNDU0MDksInkiOjAuNTQzOTgxNDgxNDgxNDgxNCwieDIiOjAuOTQ5MDgxODAzMDA1MDA4MywieTIiOjAuNjMxOTQ0NDQ0NDQ0NDQ0NCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTc0MjkwNDg0MTQwMjMzLCJ5IjowLjU0Mzk4MTQ4MTQ4MTQ4MTQsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDUucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA1LXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-05-ru.png" alt="Site Key, Secret Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Ключ сайта">Введите ключ сайта приложения Cloudflare Turnstile.</Card>
+  <Card title="2 Секретный ключ">Введите скрытый ключ того же приложения и активируйте статус.</Card>
+</CardGroup>
+
+**турникет** Перейдите на вкладку **Открыть в Cloudflare** Откройте экран управления кнопкой. Проверьте доменное имя приложения, которое вы создаете для своего сайта. В то же приложение **Ключ к сайту** и **Секретный ключ** Введите значения в панели, статус **Активный** и выберите **Спасти** Нажмите кнопку.
+
+Он не может быть заполнен прямо в ранее сохраненную область скрытого ключа. Вы можете оставить пустой при сохранении существующего скрытого ключа; обновите два ключа вместе, если вы собираетесь в новое приложение.
+
+## Играй в DNS
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-06-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA2LXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQktGL0LHQtdGA0LjRgtC1INGB0LLQvtGOINC40LPRgNGDLCDRgdC8LiBETlMgdGFzbGEiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6MTI0OCwiaGVpZ2h0Ijo2OTAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM2ODU4OTc0MzU4OTc0MzYsInkiOjAuMjI4OTg1NTA3MjQ2Mzc2OCwieDIiOjAuMjM3MTc5NDg3MTc5NDg3MTcsInkyIjowLjkzMzMzMzMzMzMzMzMzMzMsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMjQ1MTkyMzA3NjkyMzA3NjgsInkiOjAuMjI4OTg1NTA3MjQ2Mzc2OCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjU4ODE0MTAyNTY0MTAyNiwieSI6MC40OTcxMDE0NDkyNzUzNjIzLCJ4MiI6MC45NTExMjE3OTQ4NzE3OTQ4LCJ5MiI6MC44MzA0MzQ3ODI2MDg2OTU2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1OTEzNDYxNTM4NDYxNTQsInkiOjAuNDk3MTAxNDQ5Mjc1MzYyMywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNi5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDYtcnUucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-06-ru.png" alt="Select your game, see DNS tasla" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1 Выберите свою игру">Готовая опция заполняет имя службы, протокол и порт по умолчанию.</Card>
+  <Card title="2. См. резервную копию DNS">Как целевая аудитория сервера и вход порта, A и SRV Проект обновляется.</Card>
+</CardGroup>
+
+**Игровой сервер** Выберите игру слева на вкладке. Готовый выбор приносит сервис, протокол и порт по умолчанию. **Поддомены**, **Сервер IP** и **Порт** Заполните поля согласно собственному серверу. Проверьте черновик справа.
+
+Кнопка **Регистрация DNS** создает записи, подготовленные после подтверждения. Сравните готовый порт с реальным портом сервера. Установка его CNAME при использовании защиты игры Zonely [Firewall и WAF](/ru/guides/firewall-waf) Следуйте руководству.
+
+## Управляйте журналами DNS
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-07-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA3LXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQndC+0LLRi9C5INGA0LXQutC+0YDQtCBETlMsINGB0YPRidC10YHRgtCy0YPRjtGJ0LjQtSDRgNC10LrQvtGA0LTRiyBETlMiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6MTI5OCwiaGVpZ2h0Ijo3NTAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyNTAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuODkyOTEyMTcyNTczMTg5NiwieSI6MC4yMzA2NjY2NjY2NjY2NjY2NiwieDIiOjAuOTUzMDA0NjIyNDk2MTQ3OSwieTIiOjAuMjcxOTk5OTk5OTk5OTk5OTYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYwNzA4NzgyNzQyNjgxLCJ5IjowLjIzMDY2NjY2NjY2NjY2NjY2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDc3NjU3OTM1Mjg1MDUzODYsInkiOjAuMzkwNjY2NjY2NjY2NjY2NjYsIngyIjowLjk1MjIzNDIwNjQ3MTQ5NDYsInkyIjowLjgxMzMzMzMzMzMzMzMzMzQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU5OTM4MzY2NzE4MDI3NywieSI6MC4zOTA2NjY2NjY2NjY2NjY2NiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNy5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDctcnUucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-07-ru.png" alt="New DNS record, existing DNS records" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Новый рекорд DNS">O открывает окно, где доступны соответствующие области.</Card>
+  <Card title="2. Текущие записи DNS">Управление типом, именем, целью, TTL и статусом прокси в этой таблице.</Card>
+</CardGroup>
+
+**DNS** Прочитайте тип, имя, пункт назначения, TTL и статус прокси на вкладке. Загрузки для регистрации **Редактировать**; подтверждение запроса **Исключить**. **Новая регистрация DNS** Откройте новую форму с помощью кнопки.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-08-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA4LXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wOC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQotC40L8g0YDQtdCz0LjRgdGC0YDQsNGG0LjQuCwg0LLRi9Cx0L7RgCDQv9GA0L7QutGB0LgiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6MTA0OCwiaGVpZ2h0IjozOTEsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzODkzMTI5NzcwOTkyMzE1LCJ5IjowLjI0ODA4MTg0MTQzMjIyNTA2LCJ4MiI6MC4yNjMzNTg3Nzg2MjU5NTQyLCJ5MiI6MC4zNjA2MTM4MTA3NDE2ODc5NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNzI5MDA3NjMzNTg3Nzg2LCJ5IjowLjI0ODA4MTg0MTQzMjIyNTA2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzQ4MDkxNjAzMDUzNDM1LCJ5IjowLjM5MTMwNDM0NzgyNjA4NywieDIiOjAuNDk0Mjc0ODA5MTYwMzA1MzYsInkyIjowLjU3Mjg5MDAyNTU3NTQ0NzcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNTAzODE2NzkzODkzMTI5NywieSI6MC4zOTEzMDQzNDc4MjYwODcsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDgucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA4LXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-08-ru.png" alt="Registration type, Proxy choice" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. тип регистрации">Select A,AAA,CNAME, MX, TXT, SRV или CAA.</Card>
+  <Card title="2.Выбор прокси">Потребность в прокси-серверах для веб- и игровых журналов различна.</Card>
+</CardGroup>
+
+| Registration Type | Target to enter |
+| --- | --- |
+| A | IPv4 address. |
+| AAAA | IPv6 address. |
+| CNAME | Целевой домен. не добавляйте путь файла к протоколу или конец per. |
+| MX | Email server and priority. |
+| TXT | Verification or text value provided by the provider. |
+| SRV | Service, protocol, port, priority, weight and target. |
+| CAA | Flag, label and related value. |
+
+Для корневой области **@** Для подполя `www` или `play` введите имя, например. **TTL** и типы, доступные **Прокс** Выберите свои предпочтения. Сравните своего провайдера с типом и местом назначения, которое вы хотите, прежде чем зарегистрироваться.
+
+### SRV поля
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-09-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA5LXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wOS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQodC10YDQstC40YEg0Lgg0L/RgNC+0YLQvtC60L7Quywg0L/QvtGA0YIgVGFyZ2V0IiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjEwOTgsImhlaWdodCI6NDc0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjUwNTQ2NDQ4MDg3NDMxNzEsInkiOjAuMzIyNzg0ODEwMTI2NTgyMywieDIiOjAuNzI2Nzc1OTU2Mjg0MTUzLCJ5MiI6MC40NzI1NzM4Mzk2NjI0NDcyNiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43MzU4ODM0MjQ0MDgwMTQ2LCJ5IjowLjMyMjc4NDgxMDEyNjU4MjMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjI3NDEzNDc5MDUyODIzMzE0LCJ5IjowLjQ5NTc4MDU5MDcxNzI5OTYsIngyIjowLjQ5NTQ0NjI2NTkzODA2OTIzLCJ5MiI6MC42NDU1Njk2MjAyNTMxNjQ2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjUwNDU1MzczNDA2MTkzMDgsInkiOjAuNDk1NzgwNTkwNzE3Mjk5NiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wOS5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDktcnUucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-09-ru.png" alt="Service and protocol, Target port" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Сервис и протокол">U Польза для полей  minecraft и TCP для Minecraft.</Card>
+  <Card title="2.Целевой порт">Введите реальный порт игры с приоритетом и весом.</Card>
+</CardGroup>
+
+Появляются дополнительные области **SRV**. Сервис Minecraft, например `_minecraft`, протокол **TCP**, целевой `play.zonely.example`. Получите порт с собственного игрового сервера; введите приоритет и вес в соответствии с вашей установкой. **Спасти** Эта информация отправляется в Cloudflare.
+
+## Управляйте кэшем
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-10-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEwLXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQo9Cx0L7RgNC60LAgVVJMLCDQv9C+0LLQtdC00LXQvdC40LUg0LrRjdGI0LAiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6MTI0OCwiaGVpZ2h0Ijo0ODAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ4ODc4MjA1MTI4MjA1MTMsInkiOjAuNDg5NTgzMzMzMzMzMzMzMywieDIiOjAuNDk1MTkyMzA3NjkyMzA3NywieTIiOjAuNTY4NzUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNTAzMjA1MTI4MjA1MTI4MiwieSI6MC40ODk1ODMzMzMzMzMzMzMzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDg4NzgyMDUxMjgyMDUxMywieSI6MC43OTM3NSwieDIiOjAuMjY3NjI4MjA1MTI4MjA1MSwieTIiOjAuODcyOTE2NjY2NjY2NjY2NywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNzU2NDEwMjU2NDEwMjU2NiwieSI6MC43OTM3NSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMC5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMTAtcnUucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-10-ru.png" alt="Single URL cleaning, Cache behavior" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Одна URL-чистка">W Напишите полный адрес обновленного файла и очистите его URL.</Card>
+  <Card title="2. Поведение кэша">Режим разработки Set, уровень кэша и время браузера.</Card>
+</CardGroup>
+
+**кэш** Полный адрес для одного файла на вкладке **URL чистка** нажмите соответствующую кнопку очистки. **Очистить все кэши** запрашивает одобрение для всей области.
+
+Из нижнего раздела **Режим разработки**, **Уровень кэша** и **кэш браузера** Выберите настройки. Эти варианты отправляются отдельно при их изменении; не ждите дополнительной кнопки записи партии. Процессы очистки работают с их кнопками.
+
+## Выберите настройки безопасности
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-11-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTExLXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQl9Cw0YnQuNGC0LAg0L7RgiDQsNGC0LDQuiwg0L/RgNC10LTQv9C+0YfRgtC10L3QuNGPIEhUVFBTIiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjExOTgsImhlaWdodCI6NDIxLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzODM5NzMyODg4MTQ2OTExNCwieSI6MC4zNzUyOTY5MTIxMTQwMTQyLCJ4MiI6MC45NjE2MDI2NzExMTg1MzA5LCJ5MiI6MC41NDg2OTM1ODY2OTgzMzczLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2OTk0OTkxNjUyNzU0NTksInkiOjAuMzc1Mjk2OTEyMTE0MDE0MiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNTA1MDA4MzQ3MjQ1NDA5LCJ5IjowLjc2MjQ3MDMwODc4ODU5ODYsIngyIjowLjcyMjAzNjcyNzg3OTc5OTcsInkyIjowLjg1MjczMTU5MTQ0ODkzMTEsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzMwMzgzOTczMjg4ODE0NywieSI6MC43NjI0NzAzMDg3ODg1OTg2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTExLnBuZyIsInJ1IjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMS1ydS5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-11-ru.png" alt="Attack protection, HTTPS preferences" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Защита от нападений">Управление в состоянии атаки с помощью этой кнопки.</Card>
+  <Card title="2. HTTPS предпочтения">Set HTTPS перенаправляет и автоматически исправляет URL отдельно.</Card>
+</CardGroup>
+
+**Безопасность** на вкладке **Защита от атак** Управляет кнопкой Под атакой Предпочтение.Уровень безопасности панели при закрытии этой кнопкой **средний** принимает значение.
+
+Доступны варианты **Уровень безопасности**, **Контроль браузера**, **Всегда HTTPS** и **Автоматическая коррекция HTTPS**. Он применяется при каждом изменении выбора. Проверьте настройки HTTPS с помощью существующего сертификата и установки маршрутизации.
+
+## Подготовить правила
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-12-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEyLXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQn9C+0YDQvtCz0Lgg0L7QsdC90LDRgNGD0LbQtdC90LjRjywg0YHQv9C40YHQvtC6INGC0YDQsNC90LfQsNC60YbQuNC5IElQIiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjEyOTgsImhlaWdodCI6OTg4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0Njk5NTM3NzUwMzg1MjA4LCJ5IjowLjI5NjU1ODcwNDQ1MzQ0MTMsIngyIjowLjI2NjU2Mzk0NDUzMDA0NjIsInkyIjowLjMzNTAyMDI0MjkxNDk3OTgsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMjc0MjY4MTA0Nzc2NTc5MzcsInkiOjAuMjk2NTU4NzA0NDUzNDQxMywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ3NzY1NzkzNTI4NTA1MzksInkiOjAuNjg5MjcxMjU1MDYwNzI4NywieDIiOjAuOTUyMjM0MjA2NDcxNDk0NiwieTIiOjAuODU4Mjk5NTk1MTQxNzAwNCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTk5MzgzNjY3MTgwMjc3LCJ5IjowLjY4OTI3MTI1NTA2MDcyODcsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMTIucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEyLXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-12-ru.png" alt="Detection thresholds, IP transaction list" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Пороговые значения обнаружения">Set безответный вход, форма, API и порог риска вместе.</Card>
+  <Card title="2.Список IP-торговли">Почему, отследить время точек, применяется торговля и финиш.</Card>
+</CardGroup>
+
+**Гвардейский бан** На вкладке **Пассивный, предложение** или **автоматический** Выберите рабочий формат. Установите неответный вход, представление информации, API и пороги риска. **Доверенный IP** и **Никогда не блокируйте** Типы адресов строки в списки.
+
+Карта и список изменений **Спасти** Отправить с. Кнопки режима также отправляют значения этого момента вместе с выбранным режимом. Мониторинг IP, точек, причины, применяемого процесса и времени завершения из нижней таблицы; **Удалить** удаляет соответствующее приложение.
+
+### Ручная IP-операция
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-13-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEzLXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQktGA0LXQvNGPINC4INC+0L/QuNGB0LDQvdC40LUsINC/0YDQvtGG0LXRgdGBLCDQutC+0YLQvtGA0YvQuSDQsdGD0LTQtdGCINC/0YDQuNC80LXQvdGP0YLRjNGB0Y8iLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6MTA0OCwiaGVpZ2h0IjozMjMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuNzM2NjQxMjIxMzc0MDQ1NiwieSI6MC4zMDAzMDk1OTc1MjMyMTk4NCwieDIiOjAuOTU2MTA2ODcwMjI5MDA3NiwieTIiOjAuNDM2NTMyNTA3NzM5OTM4MDcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY1NjQ4ODU0OTYxODMyMSwieSI6MC4zMDAzMDk1OTc1MjMyMTk4NCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNTA1NzI1MTkwODM5Njk0NywieSI6MC41NTQxNzk1NjY1NjM0Njc1LCJ4MiI6MC45NTYxMDY4NzAyMjkwMDc2LCJ5MiI6MC42OTA0MDI0NzY3ODAxODU3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2NTY0ODg1NDk2MTgzMjEsInkiOjAuNTU0MTc5NTY2NTYzNDY3NSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMy5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMTMtcnUucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-13-ru.png" alt="Time and description, Process to be applied" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Время и описание">S Укажите, почему обрабатывается IP и время.</Card>
+  <Card title="2. Процесс, который должен быть применен">S Выберите один из часов, верификацию, блокировку или надежные варианты IP.</Card>
+</CardGroup>
+
+**Ручной** Нажмите кнопку. Заполните IP-адрес, оценку риска, описание и время. **Управляемый вызов, вызов, временный блок, постоянный блок** или **Доверенный IP** Выберите, что подходит для операций **Применять** Отправляйте с.
+
+Варианты времени 5 минут, 15 минут, 1 час, 6 часов, 24 часа и Ручной.Управлять записью в списке для устранения постоянных препятствий; не полагаться на выбор временного времени.

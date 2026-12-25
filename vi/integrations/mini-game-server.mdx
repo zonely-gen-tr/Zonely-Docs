@@ -1,0 +1,65 @@
+---
+title: "Máy chủ trò chơi nhỏ"
+description: "Kết nối quá trình chơi với bảng quản lý với JSON."
+icon: "/images/doc-icons/baglantilar--mini-oyun-sunucusu.svg"
+---
+
+## Name
+
+Kết nối cửa ra trước để người chơi có thể chung phòng. Đặc vụ máy chủ bên dưới là để quản lý một tiến trình trò chơi trên máy tính riêng của bạn.
+
+**Hướng dẫn liên quan**
+
+[Phòng thu trò chơi nhỏ](/vi/guides/minigame-studio)
+
+Công cụ máy chủ trò chơi nhỏ kết nối tiến trình trò chơi với máy tính của riêng bạn Zonely Cổng chơi nhỏ. Trạng thái kết nối từ bảng điều khiển, tiến hành đo lường đầu ra và hệ thống có thể được giám sát.
+
+## Chuẩn bị hồ sơ kết nối
+
+**Quản lý** Tạo kết nối máy phục vụ cho trò chơi tương ứng trong phần. Lấy kết nối JSON @ info/ rich
+
+## Khởi động công cụ
+
+[Gói chính thức](https://github.com/zonely-gen-tr/zonely-minigame-server) Tải về và lưu tập tin cùng một thư mục. **Node.js hay trên** yêu cầu. Chạy trình phóng tên lửa của hệ thống:
+
+<Tabs>
+<Tab title="Windows">
+<div className="zn-developer-code">
+
+```bat title="Windows" icon="/images/doc-icons/ui-monitor.svg"
+Zonely-Minigame-Server.bat
+```
+
+</div>
+</Tab>
+<Tab title="Linux">
+<div className="zn-developer-code">
+
+```bash title="Linux" icon="/images/doc-icons/ui-terminal.svg" lines
+chmod +x zonely-minigame-server.sh
+./zonely-minigame-server.sh
+```
+
+</div>
+</Tab>
+</Tabs>
+
+Hình thành đầu tiên **config.json** Đánh hết JSON Từ bảng điều khiển đến hồ sơ.
+
+## Chọn tiến trình trò chơi
+
+| Vùng | Function |
+| --- | --- |
+| process.command | Application to start the game process. |
+| process.args | Start parameters. |
+| process.cwd | Work folder of the process. |
+| process.env | Timely to be given environment values. |
+| auto_start | Automatic start when the connection is installed. |
+
+Hoàn tất các vùng tiến trình theo ứng dụng của riêng bạn và khởi động lại công cụ. **connection_key** và bảo vệ các ID kết nối khác dưới dạng bảng điều khiển được sản xuất.
+
+## Xem trên bảng
+
+Mở trạng thái kết nối và kết xuất bản ghi. Hãy kiểm tra lệnh tiến trình, tham số và thư mục làm việc nếu phương tiện được kết nối và trò chơi chưa khởi động.
+
+[Quản lý trò chơi nhỏ](/vi/guides/minigame-studio)* [Kết nối và công cụ](/vi/integrations/overview)

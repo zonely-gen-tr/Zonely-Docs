@@ -1,0 +1,115 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kayıt oluştur",
+    "version": "1.0",
+    "description": "Kayıt oluştur işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Packets_PacketsAddController_POST",
+        "summary": "Kayıt oluştur",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Packets"
+              ],
+              "default": "Packets"
+            },
+            "example": "Packets"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "PacketsAddController"
+              ],
+              "default": "PacketsAddController"
+            },
+            "example": "PacketsAddController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "productsStatus": {
+                    "type": "string",
+                    "description": "Durum değeri."
+                  },
+                  "products": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Ad."
+                  },
+                  "price": {
+                    "type": "string",
+                    "description": "Fiyat."
+                  },
+                  "durationStatus": {
+                    "type": "string",
+                    "description": "Durum değeri."
+                  },
+                  "duration": {
+                    "type": "string",
+                    "description": "Süre."
+                  },
+                  "categoryID": {
+                    "type": "string",
+                    "description": "Kategori kimliği."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Packets&container=PacketsAddController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --form 'productsStatus=ALAN_DEGERI' \\\n  --form 'products=ALAN_DEGERI' \\\n  --form 'name=ALAN_DEGERI' \\\n  --form 'price=ALAN_DEGERI' \\\n  --form 'durationStatus=ALAN_DEGERI' \\\n  --form 'duration=ALAN_DEGERI' \\\n  --form 'categoryID=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

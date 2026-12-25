@@ -1,0 +1,70 @@
+---
+title: "iyzico"
+description: "एपीआई स्विच, परीक्षण या लाइव पर्यावरण और भुगतान अधिसूचना सेट करें।"
+icon: "/images/doc-icons/odemeler--iyzico.png"
+---
+
+<img src="/images/doc-icons/odemeler--iyzico.png" alt="iyzico logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+सेट API स्विच, परीक्षण या लाइव पर्यावरण और भुगतान अधिसूचनाएं।
+
+## प्रदाता जानकारी प्राप्त करें
+
+iyzico विक्रेता पैनल में **सेटिंग्स → कंपनी सेटिंग** ओपन API अनुभाग में जानकारी। **API कुंजी** और **गुप्त कुंजी** उसी खाते से मान प्राप्त करें।
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-iyzico-1-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItaXl6aWNvLTEtaGkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItaXl6aWNvLTEtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQVBJIOCkleClgeCkguCknOClgCAoQVBJIOCkleClgeCkguCknOClgCksIOCkuOClgeCksOCkleCljeCkt+CkviDgpJXgpYHgpILgpJzgpYAgKFNlY3JldCDgpJXgpYHgpILgpJzgpYApIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjEzMjgsImhlaWdodCI6NDM1LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjgwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0NzQzOTc1OTAzNjE0NDYyLCJ5IjowLjMwODA0NTk3NzAxMTQ5NDMsIngyIjowLjk1MjU2MDI0MDk2Mzg1NTQsInkyIjowLjQ3MzU2MzIxODM5MDgwNDYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYwMDkwMzYxNDQ1NzgzMSwieSI6MC4zMDgwNDU5NzcwMTE0OTQzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDc0Mzk3NTkwMzYxNDQ2MiwieSI6MC41MTQ5NDI1Mjg3MzU2MzIyLCJ4MiI6MC45NTI1NjAyNDA5NjM4NTU0LCJ5MiI6MC42ODA0NTk3NzAxMTQ5NDI1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2MDA5MDM2MTQ0NTc4MzEsInkiOjAuNTE0OTQyNTI4NzM1NjMyMiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLWl5emljby0xLnBuZyIsImhpIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLWl5emljby0xLWhpLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-iyzico-1-hi.png" alt="API Key (API Key), Security Key (Secret Key)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. एपीआई स्विच (एपीआई कुंजी)">Copy अपने स्टोर के iyzico. पर समग्र आईडी कुंजी</Card>
+  <Card title="2. सुरक्षा कुंजी (सचिव कुंजी)">भुगतान और शेष लेनदेन को Zonely पैनल में ट्रांसफर करता है, जो कि छुपे हुए कुंजी को कॉपी करता है।</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-iyzico-2-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItaXl6aWNvLTItaGkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItaXl6aWNvLTItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi4KST4KSq4KSoIOCkquClh+CkruClh+CkguCknyDgpIXgpKfgpL/gpLjgpYLgpJrgpKjgpL7gpI/gpIIsIOCkteCksOCljeCkleCkquCljeCksuClh+CkuCDgpIXgpKfgpL/gpLjgpYLgpJrgpKjgpL7gpI/gpIIgVVJMLCDgpLjgpYfgpLUiLCJsb2NhbGUiOiJoaSIsImxheW91dCI6eyJ3aWR0aCI6MTMyOCwiaGVpZ2h0IjozNTYsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyODAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ3NDM5NzU5MDM2MTQ0NTgsInkiOjAuMzc3MTA2NzQxNTczMDMzNywieDIiOjAuOTUyNTYwMjQwOTYzODU1NCwieTIiOjAuNDQ0NTIyNDcxOTEwMTEyMzUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYwMDkwMzYxNDQ1NzgzMSwieSI6MC4zNzcxMDY3NDE1NzMwMzM3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDc0Mzk3NTkwMzYxNDQ1OCwieSI6MC41MDA3MDIyNDcxOTEwMTEyLCJ4MiI6MC45NTI1NjAyNDA5NjM4NTU0LCJ5MiI6MC42ODA0Nzc1MjgwODk4ODc2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2MDA5MDM2MTQ0NTc4MzEsInkiOjAuNTAwNzAyMjQ3MTkxMDExMiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ3NDM5NzU5MDM2MTQ0NTgsInkiOjAuNzM2NjU3MzAzMzcwNzg2NSwieDIiOjAuMTE3NDgxNjQ1MzMxMzI1MywieTIiOjAuODM0OTcxOTEwMTEyMzU5NiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4xMjUwMTE3NjU4MTMyNTMwMiwieSI6MC43MzY2NTczMDMzNzA3ODY1LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItaXl6aWNvLTIucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItaXl6aWNvLTItaGkucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-iyzico-2-hi.png" alt="Open Payment Notifications, Workplace Notifications URL, Save" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. ओपन पेमेंट अधिसूचना">भुगतान परिणाम के अपने सर्वर को अधिसूचना सक्रिय करने के लिए।</Card>
+  <Card title="2. कार्य स्थान अधिसूचना यूआरएल">Enter सभी Callback URL पते में अपने Zonely पंजीकरण.</Card>
+  <Card title="3. सेव">Click Changes. लागू करने के लिए बटन सहेजें।</Card>
+</CardGroup>
+
+## Zonely रिकॉर्ड तैयार करें
+
+प्रबंधन पैनल **स्टोर → भुगतान विधि** भाग को खुला है। **भुगतान विधि** नए पंजीकरण के साथ तैयार करता है; **शीर्षक** उपयोगकर्ता को क्षेत्र में दिखाने के लिए नाम टाइप करता है। बुनियादी ढांचे की सूची **इज़ीको** चयन से।
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **API Key** | iyzico API Key. |
+| **Secret Key** | iyzico Secret Key / Security Key. |
+| **Base URL** | Api.iyzipay.com for live account; sandbox-api.iyzipay.com option for sandbox account. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-iyzico-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWl5emljby1oaS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktaXl6aWNvLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkFQSSDgpJXgpYHgpILgpJzgpYAsIOCkueCkv+CkoeCkqCDgpJXgpYHgpILgpJzgpYAsIOCkrOClh+CkuOCkv+CklSBVUkwiLCJsb2NhbGUiOiJoaSIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjIwOCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjEzOTQyMzA3NjkyMzA3NjkzLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC4zNDEzNDYxNTM4NDYxNTM4NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjEzOTQyMzA3NjkyMzA3NjkzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4zOTkwMzg0NjE1Mzg0NjE1NiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNjAwOTYxNTM4NDYxNTM4NCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjM5OTAzODQ2MTUzODQ2MTU2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC42NTg2NTM4NDYxNTM4NDYxLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC44NjA1NzY5MjMwNzY5MjMxLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNjU4NjUzODQ2MTUzODQ2MSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1peXppY28ucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWl5emljby1oaS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-iyzico-hi.png" alt="API Key, Hidden Key, Basic URL" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. एपीआई स्विच">Enter the API उसी प्रदाता खाते पर मुख्य जानकारी।</Card>
+  <Card title="2. हिडन कुंजी">Enter एक ही प्रदाता account. पर हिडन कुंजी जानकारी</Card>
+  <Card title="3. मूल यूआरएल">Enter मूल URL उसी प्रदाता खाते पर जानकारी।</Card>
+</CardGroup>
+
+## नोटिफिकेशन एड्रेस कनेक्ट करें
+
+आपके द्वारा **संपादित करें** रीओपेन में लॉग इन करने के बाद, **कॉलबैक URL** लाइन पर कॉपी बटन के साथ इस स्लिप का पूरा पता प्राप्त करें। इस पते को ट्रांसफर करें, जिसमें प्रदाता, क्वेरी पैरामीटर में अधिसूचना क्षेत्र शामिल है।
+
+iyzico पैनल पर ओपन भुगतान अधिसूचनाएं। **कार्य स्थान अधिसूचना URL** स्थानान्तरण पूर्ण कॉलबैक URL क्षेत्र में Zonely पंजीकरण का मान और परिवर्तन को बचाता है।
+
+## प्रक्रिया का पालन करें
+
+भुगतान **स्टोर → भुगतान** अनुभाग से खुला है। प्रदाता की लेनदेन संख्या, राशि और भुगतान की स्थिति की तुलना संबंधित पंजीकरण के साथ करें। उत्पाद की निगरानी अलग-अलग रिकॉर्डों से की जाती है, जिसमें बैलेंस लोडिंग होता है।
+
+[iyzico स्रोत](https://docs.iyzico.com/)· [भुगतान रिकॉर्ड और इतिहास](/hi/guides/payment-gateways)· [भुगतान विधि](/hi/payments/overview)

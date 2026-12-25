@@ -1,0 +1,95 @@
+---
+title: "Sjablonen"
+description: "Zoek thema, beheerpaneel en taalbestanden; bewerk het in code-editor en sla het bestand open."
+icon: "/images/doc-icons/rehberler--sablonlar.svg"
+---
+
+## Geef uw teambestand toegang
+
+U kunt sjablonen bewerken in het paneel. Als teamleden een SFTP-client nodig hebben, opent de eigenaar van de site SFTPGo op de pagina Templates.
+
+**SFTPGo** · [Windows](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Windows.zip) · [Linux](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Linux.zip) · [SHA256](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest)
+
+[Lees de installatiegids voor service](/nl/guides/service-installation)
+
+PHP en SFTPGo hebben toegang tot dezelfde werkruimte nodig. Voer het volledige pad van de sftp-map in onder privéopslag. Deel alleen deze map. Voor afzonderlijke machines is een gedeeld bestandssysteem en een private beheerverbinding vereist.
+
+<a className="zn-doc-figure" href="/images/guide-202612/nl/sftp.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9ubC9zZnRwLnBuZyIsICJvcmlnaW5hbFNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9ubC9zZnRwLXNvdXJjZS5wbmciLCAiYWx0IjogIlNqYWJsb29udG9lZ2FuZ3MtIGVuIHZlcmJpbmRpbmdzdGVzdCIsICJodG1sSW1hZ2UiOiB0cnVlLCAibG9jYWxlIjogIm5sIiwgImxheW91dCI6IHsid2lkdGgiOiA2OTIsICJoZWlnaHQiOiA0MTQsICJpbWFnZVgiOiAwLCAiaW1hZ2VZIjogMCwgImltYWdlV2lkdGgiOiA2OTIsICJiYWNrZ3JvdW5kIjogIiMwYjExMWIiLCAidHJhbnNwYXJlbnQiOiBmYWxzZX0sICJzaGFwZXMiOiBbeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuMDc0NDMzNjU2OTU3OTI4OCwgInkiOiAwLjYxODkxODkxODkxODkxODksICJ4MiI6IDAuOTI1NTY2MzQzMDQyMDcxMiwgInkyIjogMC43NDg2NDg2NDg2NDg2NDg3LCAiY29sb3IiOiAiIzYwYTVmYSIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuMDQzNjg5MzIwMzg4MzQ5NTE2LCAieSI6IDAuNjgzNzgzNzgzNzgzNzgzOCwgImNvbG9yIjogIiM2MGE1ZmEiLCAidGV4dCI6ICIxIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfSwgeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuNTUwMTYxODEyMjk3NzM0NiwgInkiOiAwLjc5MTg5MTg5MTg5MTg5MTksICJ4MiI6IDAuNzg2NDA3NzY2OTkwMjkxMiwgInkyIjogMC45MDgxMDgxMDgxMDgxMDgyLCAiY29sb3IiOiAiI2IxOTZmZiIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuNTE5NDE3NDc1NzI4MTU1MywgInkiOiAwLjg1MTM1MTM1MTM1MTM1MTMsICJjb2xvciI6ICIjYjE5NmZmIiwgInRleHQiOiAiMiIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX1dfQ== */}
+<img src="/images/guide-202612/nl/sftp.png" alt="Sjabloontoegangs- en verbindingstest" />
+{/* ze:END */}
+</a>
+
+1. Voer de sleutel in die tijdens het instellen is gegenereerd. Geef elk teamlid individuele toegang.
+2. Testen en opslaan van de verbinding. Gebruik een testaccount om te bevestigen dat alleen de toegewezen werkruimte zichtbaar is.
+
+   `connection/sftpgo.json → api_key` · `SFTP 2022`
+
+**Sjablonen**is het bestand en code bewerken gereedschap van het paneel. U kunt de themapagina's, het beheerpaneel bekijken bestanden en vertaalbestanden hier openen. Voor klaar logo, kleur en menu instellingen [Paginabouwer](/nl/guides/page-builder) Gebruik het onderdeel.
+
+## Selecteer het werkgebied
+
+Scherm **httpdocs** opent in positie. Selecteer de ruimte die u uit mappen in het midden zult bewerken. De huidige positie van de roadbar bovenaan toont de mappen die u de linkerpartitie opent.
+
+<a className="zn-doc-figure" href="/images/panel/content-appearance-20261026/tasarim-araclari-black/09-sablon-kokleri-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzA5LXNhYmxvbi1rb2tsZXJpLW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8wOS1zYWJsb24ta29rbGVyaS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNYXBnZXNjaGllZGVuaXMsIFpvZWtlbiBlbiBleHBvcnRlcmVuLCBXZXJrZ2ViaWVkZW4iLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6MTMzMCwiaGVpZ2h0Ijo3MDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyODIsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDMzODM0NTg2NDY2MTY1NDEsInkiOjAuMDYzNTU5MzIyMDMzODk4MywieDIiOjAuMjI1NTYzOTA5Nzc0NDM2MDgsInkyIjowLjEzNzAwNTY0OTcxNzUxNDEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMjMzODM0NTg2NDY2MTY1NDIsInkiOjAuMDYzNTU5MzIyMDMzODk4MywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNjg4ODg2Mjc4MTk1NDg4OCwieSI6MC4wNjQ5NzE3NTE0MTI0MjkzOCwieDIiOjAuOTY1NDEzNTMzODM0NTg2NSwieTIiOjAuMTI3MTE4NjQ0MDY3Nzk2NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzM2ODQyMTA1MjYzMTU4LCJ5IjowLjA2NDk3MTc1MTQxMjQyOTM4LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yMzc1OTM5ODQ5NjI0MDYwMiwieSI6MC4yMDY5MjA5MDM5NTQ4MDIyNSwieDIiOjAuOTc3NDQzNjA5MDIyNTU2MywieTIiOjAuOTU3NjI3MTE4NjQ0MDY3OCwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45ODU3MTQyODU3MTQyODU4LCJ5IjowLjIwNjkyMDkwMzk1NDgwMjI1LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzA5LXNhYmxvbi1rb2tsZXJpLnBuZyIsIm5sIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8wOS1zYWJsb24ta29rbGVyaS1ubC5wbmcifX0= */}
+<img src="/images/panel/content-appearance-20261026/tasarim-araclari-black/09-sablon-kokleri-nl.png" alt="Directory history, Search and export, Working areas" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Mapgeschiedenis">Terug met httpdocs aan de linkerkant en mapnamen die u opent.</Card>
+  <Card title="2. Zoeken en exporteren">ZZoek op de huidige directory; open ZIP of SFTP-tools als deze beschikbaar zijn op de server.</Card>
+  <Card title="3. Werkgebieden">Open het actieve thema, Thema's, Beheerders en Talen mappen hier.</Card>
+</CardGroup>
+
+Het thema dat in de map wordt gebruikt, dat verschijnt onder de naam van het actieve thema, **Tags** toegankelijke themabronnen, **Nieuws** aan het beheer van panelbestanden, **Begin** nemen taalbestanden. Controleer het mappad voordat het bestand wordt geopend.
+
+## Bestand zoeken
+
+Voer de map in en open de bijbehorende submap. **Zoeken** typt een deel van de bestandsnaam in het veld. Zoeken kan geen namen in de huidige map vinden; maakt geen tekstzoekopdracht in alle submappen.
+
+<a className="zn-doc-figure" href="/images/panel/content-appearance-20261026/tasarim-araclari-black/10-sablon-dosyalar-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzEwLXNhYmxvbi1kb3N5YWxhci1ubC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29udGVudC1hcHBlYXJhbmNlLTIwMjYxMDI2L3Rhc2FyaW0tYXJhY2xhcmktYmxhY2svMTAtc2FibG9uLWRvc3lhbGFyLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkRlIGxvY2F0aWUgdmFuIGhldCBiZXN0YW5kLCB6b2VrIGluIGRlIGh1aWRpZ2UgbWFwLCBvcGVuIGhldCBiZXN0YW5kIiwibG9jYWxlIjoibmwiLCJsYXlvdXQiOnsid2lkdGgiOjEzMzAsImhlaWdodCI6NzA4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjgyLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjI0OTYyNDA2MDE1MDM3NTk0LCJ5IjowLjA3NzY4MzYxNTgxOTIwOTA1LCJ4MiI6MC40OTEwNDc5MzIzMzA4MjcwNSwieTIiOjAuMTE0NDA2Nzc5NjYxMDE2OTUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNDk5MzE4NjA5MDIyNTU2MzcsInkiOjAuMDc3NjgzNjE1ODE5MjA5MDUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjc1NzY4MzI3MDY3NjY5MTcsInkiOjAuMDc3NjgzNjE1ODE5MjA5MDUsIngyIjowLjg5OTAzNjY1NDEzNTMzODQsInkyIjowLjExNDQwNjc3OTY2MTAxNjk1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkwNzMwNzMzMDgyNzA2NzcsInkiOjAuMDc3NjgzNjE1ODE5MjA5MDUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjIzNzU5Mzk4NDk2MjQwNjAyLCJ5IjowLjIwNjkyMDkwMzk1NDgwMjI1LCJ4MiI6MC45Nzc0NDM2MDkwMjI1NTYzLCJ5MiI6MC4zMDE1NTM2NzIzMTYzODQyLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4NTcxNDI4NTcxNDI4NTgsInkiOjAuMjA2OTIwOTAzOTU0ODAyMjUsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY29udGVudC1hcHBlYXJhbmNlLTIwMjYxMDI2L3Rhc2FyaW0tYXJhY2xhcmktYmxhY2svMTAtc2FibG9uLWRvc3lhbGFyLnBuZyIsIm5sIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8xMC1zYWJsb24tZG9zeWFsYXItbmwucG5nIn19 */}
+<img src="/images/panel/content-appearance-20261026/tasarim-araclari-black/10-sablon-dosyalar-nl.png" alt="The location of the file, search on the current directory, open the file" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. De locatie van het bestand">De bovenste wegbalk toont welke in de map.</Card>
+  <Card title="2. Zoek in de huidige map">Type een deel van de bestandsnaam.Deze zoekopdracht scant geen submappen.</Card>
+  <Card title="3. Open het bestand">Print op de bestandsnaam; Open in drie puntenmenu en heb ZIP opties.</Card>
+</CardGroup>
+
+Open de editor door op de naam van het bestand te drukken. Beschikbaar in het procesmenu van de lijn **open** en **ZIP downloaden** tools. In passende bestanden met lokale arrangement **Vervangen** kennis en **Herstellen** De tool is beschikbaar op de site.
+
+## Bewerken en opslaan van code
+
+Controleer het bestand met de hoofdmap van de editor. Wijzig uw wijziging in het codeveld. **Formaatcode** regelt de recessie; **Volledig scherm** vergroot werkblad. **Lijninformatie** toont het aantal regels van open inhoud.
+
+<a className="zn-doc-figure" href="/images/panel/content-appearance-20261026/tasarim-araclari-black/11-sablon-editoru-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvbnRlbnQtYXBwZWFyYW5jZS0yMDI2MTAyNi90YXNhcmltLWFyYWNsYXJpLWJsYWNrLzExLXNhYmxvbi1lZGl0b3J1LW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8xMS1zYWJsb24tZWRpdG9ydS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJCZXN0YW5kIG9wZW5lbiwgRWRpdG9yIHRvb2xzLCBMaW5lLWluZm9ybWF0aWUsIE9wc2xhYW4iLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6OTkzLCJoZWlnaHQiOjk5OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6OTQ1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0ODMzODM2ODU4MDA2MDQyLCJ5IjowLjA0OTU5OTE5ODM5Njc5MzU5LCJ4MiI6MC40MDIyMDYwNjc0NzIzMDYxNCwieTIiOjAuMDczNjQ3Mjk0NTg5MTc4MzYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNDEzMjgzNjEwMjcxOTAzMywieSI6MC4wNDk1OTkxOTgzOTY3OTM1OSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuODE4NzMxMTE3ODI0NzczNCwieSI6MC4wMzkwNzgxNTYzMTI2MjUyNSwieDIiOjAuOTU3NzAzOTI3NDkyNDQ3MSwieTIiOjAuMDgxMTYyMzI0NjQ5Mjk4NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Njg3ODE0NzAyOTIwNDQzLCJ5IjowLjAzOTA3ODE1NjMxMjYyNTI1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDgzMzgzNjg1ODAwNjA0MiwieSI6MC4xMDYyMTI0MjQ4NDk2OTk0LCJ4MiI6MC4wODU5NzY4Mzc4NjUwNTUzOSwieTIiOjAuMTIyNzQ1NDkwOTgxOTYzOTMsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMDk3MDU0MzgwNjY0NjUyNTYsInkiOjAuMTA2MjEyNDI0ODQ5Njk5NCwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ4MzM4MzY4NTgwMDYwNDIsInkiOjAuOTI5ODU5NzE5NDM4ODc3OCwieDIiOjAuMTExNjQwODYxMDI3MTkwMzMsInkyIjowLjk2MDkyMTg0MzY4NzM3NDgsImNvbG9yIjoiI2ZiYmYyNCIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMTIyNzE4NDAzODI2Nzg3NTIsInkiOjAuOTI5ODU5NzE5NDM4ODc3OCwidGV4dCI6IjQiLCJjb2xvciI6IiNmYmJmMjQiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb250ZW50LWFwcGVhcmFuY2UtMjAyNjEwMjYvdGFzYXJpbS1hcmFjbGFyaS1ibGFjay8xMS1zYWJsb24tZWRpdG9ydS5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvY29udGVudC1hcHBlYXJhbmNlLTIwMjYxMDI2L3Rhc2FyaW0tYXJhY2xhcmktYmxhY2svMTEtc2FibG9uLWVkaXRvcnUtbmwucG5nIn19 */}
+<img src="/images/panel/content-appearance-20261026/tasarim-araclari-black/11-sablon-editoru-nl.png" alt="Open file, Editor tools, Line information, Save" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Bestand openen">Verifieer bestandsnaam voordat u begint met bewerken.</Card>
+  <Card title="2. Editor tools">De code is geformatteerd, open het volledige scherm of sluit de editor.</Card>
+  <Card title="3. Lijninformatie">Totaal aantal regels in het bestand verschijnt hier.</Card>
+  <Card title="4. Opslaan">It slaat codebewerking op voor dit bestand.</Card>
+</CardGroup>
+
+**Opslaan**saves veranderingen in het geopende bestand alleen. Het is niet het registratieproces om het volledige scherm te sluiten of druk op de X-knop van de editor. Na het registreren, controleer de site pagina die het bestand heeft beïnvloed en controleer het resultaat.
+
+Alleen leesbare bestanden kunnen niet worden geregistreerd. Dubbele bestanden zoals visual en font, geen tekstcode is geregeld. Bereid vertalingen in PO-bestand [Talen](/nl/guides/languages) compileren MO vanaf het scherm voor en bereid vertalingen voor.
+
+## Bestanden exporteren
+
+De bovenste **ZIP downloaden** is voor het archiveren van de huidige map. Gebruik het ZIP-proces van de regel om een bestand of submap te downloaden. U kunt een kopie van het bestaande bestand opslaan voordat het wordt bewerkt.
+
+## Ga terug om te veranderen of te vergelijken met nieuwe bron
+
+**Herstellen**Verwijdert de lokale aanpassing van het juiste bestand en keert terug naar de bronversie. Haal de kopie voordat u de code die u beschermt. Om verschillende bestanden samen te bekijken [Sjabloonwijzigingen](/nl/guides/template-changes) openen het onderdeel.
+
+Voor bestanden met nieuwe bronversie na core update [Overgewaardeerde sjablonen](/nl/guides/outdated-templates) Ga naar de sectie. Met de lokale verandering om terug te krijgen, is het sjabloon verschillende processen om het te updaten naar de nieuwe bronversie.

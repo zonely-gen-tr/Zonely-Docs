@@ -1,0 +1,97 @@
+---
+title: "Solution de problème et questions fréquentes"
+description: "Guide de diagnostic rapide basé sur les exigences réelles de support sur la plateforme Zonely, les solutions de problèmes de catégorie et les étapes de support."
+icon: "/images/doc-icons/ui-life-buoy.svg"
+---
+
+Il est nécessaire de détecter le bon composant avant de résoudre un problème que vous rencontrez sur Zonely. Le site fonctionne indépendamment des redirections de nom de domaine, plugin serveur de jeu (ZonelyCore/WebSender), base de données ou méthodes de paiement; n'affecte pas directement l'autre de la perturbation dans un.
+
+<Accordion title="La prochaine étape reste désactivée">
+
+Vérifiez que le domaine pointe vers le bon serveur et que la page d’installation est accessible en HTTPS sans redirection.
+
+[Activation automatique](/fr/getting-started/licenses) · [Installer Zonely](/fr/getting-started/installation)
+
+</Accordion>
+
+---
+
+## Tableau de diagnostic rapide
+
+Concentrez-vous sur le champ pertinent pour détecter la source du problème qui se produit directement dans votre système :
+
+<CardGroup cols={2}>
+  <Card title="WAF & Écran de chargement" icon="/images/doc-icons/ui-shield-half.svg" href="/fr/troubleshooting/waf-and-loading-screen-preloader">
+    WAF navigateur défi vérification **ne pas fermer strictement l'écran de chargement** Problèmes avec la règle et la fermeture.
+  </Card>
+  <Card title="WebSender / RCON" icon="/images/doc-icons/ui-terminal.svg" href="/fr/troubleshooting/websender-rcon-and-command-delivery-problems">
+    Si les commandes ne sont pas transmises au serveur de jeu **TCP 8000** contrôle des autorisations de port et de pare-feu.
+  </Card>
+  <Card title="Cloudflare & SSL" icon="/images/doc-icons/ui-earth.svg" href="/fr/troubleshooting/domain-and-dns">
+    Comparez les enregistrements DNS à la cible fournie par votre hébergeur. Vérifiez que le certificat HTTPS couvre votre domaine.
+  </Card>
+  <Card title="AuthMe & Chiffrement" icon="/images/doc-icons/ui-key-round.svg" href="/fr/troubleshooting/authme-limboauth-and-registration-problems">
+    Pour la conformité de mot de passe des joueurs qui s'inscrivent à partir du site **SHA256** Hash et LimboAuth MySQL connexion.
+  </Card>
+  <Card title="Courriel & SMTP" icon="/images/doc-icons/ui-mail.svg" href="/fr/troubleshooting/email-smtp-and-discord-bot-problems">
+    Si les e-mails d’activation n’arrivent pas, vérifiez les paramètres SMTP et les enregistrements SPF et DKIM.
+  </Card>
+</CardGroup>
+
+---
+
+## Problèmes Solution Pages par sujets
+
+Vous pouvez contacter ci-dessous des guides détaillés, qui sont compilés à partir de 800 demandes d'assistance client et l'historique des billets:
+
+<CardGroup cols={2}>
+  <Card title="WAF et écran de chargement" icon="/images/doc-icons/ui-shield-half.svg" href="/fr/troubleshooting/waf-and-loading-screen-preloader">
+    Privé Zonely WAF vérification du navigateur (challenge), la règle de fermeture de l'écran de chargement et 403/cycle problèmes.
+  </Card>
+  <Card title="Nom de domaine, DNS et Cloudflare" icon="/images/doc-icons/ui-earth.svg" href="/fr/troubleshooting/domain-and-dns">
+    Si un autre site apparaît ou si les redirections tournent en boucle, vérifiez la cible DNS, le répertoire racine et les redirections HTTPS.
+  </Card>
+  <Card title="Connexion du serveur et adresse de connexion" icon="/images/doc-icons/ui-server.svg" href="/fr/troubleshooting/server-connection-login-address-and-player-status-problems">
+    Serveur de jeu `play/oyna` Reliure d'adresse, enregistrement SRV pour ports privés, nombre de joueurs en direct (Query) et redirection IP BungeeCord.
+  </Card>
+  <Card title="AuthMe, LimboAuth et Inscription" icon="/images/doc-icons/ui-key-round.svg" href="/fr/troubleshooting/authme-limboauth-and-registration-problems">
+    Erreur de «joy Password» dans l'entrée du jeu, cryptage `SHA256` correspondant et permissions MySQL (Port 3306) à distance.
+  </Card>
+  <Card title="Livraison WebSender et commande" icon="/images/doc-icons/ui-terminal.svg" href="/fr/troubleshooting/websender-rcon-and-command-delivery-problems">
+    Connexion chronométrée erreurs, accès Port 8000 et empêcher les commandes d'être perdues lorsque le lecteur est en ligne.
+  </Card>
+  <Card title="Zones et licences" icon="/images/doc-icons/ui-puzzle.svg" href="/fr/troubleshooting/zonelycore-plugin-and-license-problems">
+    Besoin de serveur Spigot/Paper, crochet de menu de cas GUI et vérification de licence d'adresse IP externe.
+  </Card>
+  <Card title="Modes de paiement et Webhook" icon="/images/doc-icons/ui-credit-card.svg" href="/fr/troubleshooting/payment-methods-and-webhook-notification-problems">
+    Vérifier les notifications de paiement.
+  </Card>
+  <Card title="Design, thème et logo" icon="/images/doc-icons/ui-palette.svg" href="/fr/troubleshooting/design-theme-and-logo-problems">
+    Aucun changement de logo téléchargé, limites de 90-100 KB et étapes de nettoyage de cache de navigateur `Ctrl + F5`.
+  </Card>
+  <Card title="Les lecteurs de rock et de mobile" icon="/images/doc-icons/ui-smartphone.svg" href="/fr/troubleshooting/bedrock-floodgate-and-mobile-player-problems">
+    Règle de regex du nom d'utilisateur (pour l'enregistrement des joueurs de cerf/floodgate)`^\.?[a-zA-Z0-9_]{3,16}$`).
+  </Card>
+  <Card title="Courriel, SMTP et discorde" icon="/images/doc-icons/ui-mail.svg" href="/fr/troubleshooting/email-smtp-and-discord-bot-problems">
+    Séparation du port 587 (TLS)/465 (SSL), enregistrement SPF et configuration des objets de la passerelle privilégiée Discord bot.
+  </Card>
+</CardGroup>
+
+---
+
+## Informations nécessaires pour fournir une demande de soutien lorsque vous voulez
+
+Si votre problème continue, veuillez contacter notre équipe technique pour résoudre votre problème en une seule réponse, veuillez remplir les informations suivantes dans votre demande de support:
+
+```text title="Modèle de demande de support"
+1. Domaine : play.example.com ou example.com
+2. Problème et erreur exacte : message affiché à l’écran ou dans la console
+3. Capture d’écran / journal de console : image ou lien vers le journal
+4. Logiciel serveur et version : Paper 1.20.4, Purpur 1.21, etc.
+5. Dernière modification : DNS, mise à jour d’un plugin, etc.
+6. Page ou URL concernée : /process/... ou /login
+```
+
+<Note>
+  Ne partagez pas votre mot de passe, mot de passe de base de données ou clés cachées API (Secret Key) dans vos demandes de support. Notre équipe technique ne vous demandera jamais votre mot de passe.
+</Note>

@@ -1,0 +1,58 @@
+---
+title: "Shopier PAT"
+description: "Csatlakoztassa a vásárló személyes hozzáférési kulcsát a fizetési rekordhoz."
+icon: "/images/doc-icons/odemeler--shopier-pat.png"
+---
+
+<img src="/images/doc-icons/odemeler--shopier-pat.png" alt="Shopier PAT logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Shopier PAT (Személyes hozzáférés kapcsoló) az a módszer, amely lehetővé teszi, hogy automatikusan fizet Shopier. Ez automatikusan létre a Shopier a termék rendszer fizetés közben anélkül, hogy bármilyen terméket kellene létrehozni.
+
+## How to get PAT?
+
+1. Bejelentkezés a Shopier számla.
+2. Számla **Kétlépcsős ellenőrzés** Aktiválja a funkciót.
+3. Menü **Számlakezelés → Személyes hozzáférés kapcsolója** Adja meg a részt.
+4. Hozzon létre egy új személyes hozzáférési kapcsolót, és mentse el egy biztonságos helyre.
+
+<Note>
+A személyi hozzáférés kapcsolója csak akkor jelenik meg, amikor az létrejön. Ha elveszti a kulcsot, törölnie kell a régit, és létre kell hoznia az újat. Nem kell megnyitni a fejlesztő módot a saját számlájára.
+</Note>
+
+## Hogy működik a fizetési rendszer?
+
+Amikor a felhasználó kiválasztja a fizetési módot, a rendszer automatikusan létrehozza a fizetési terméket Shopier és átirányítja a felhasználó a Shopier fizetési oldal. A tranzakció automatikusan ellenőrizhető, ha a fizetés befejeződött, és a megvásárolt hitel azonnal hozzáadódik a felhasználó számlájához.
+
+## Készüljetek fel! Zonely rekord
+
+Irányító testület **Store → Fizetési módszerek** Nyisd ki a részt. **Fizetési mód hozzáadása** új nyilvántartásba vételt kell készíteni; **Cím** a név beírása a felhasználó mezőbe. Az infrastruktúra listából **Shopier PAT** Válassz!
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Shopier PAT** | Your personal access key created from your Shopier account. |
+| **Store Short Name** | Short name (optional) available on your Shopier store connection. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-shopier-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpZXItaHUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpZXItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU2hvcGllciBQQVQsIFN0b3JlIFNob3J0IE5hbWUiLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjIxNiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjEzNDI1OTI1OTI1OTI1OTI3LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC40MzM2NjYwODc5NjI5NjI5NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjEzNDI1OTI1OTI1OTI1OTI3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC40ODkyMjE2NDM1MTg1MTg1NSwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuODY1ODEzMDc4NzAzNzAzNywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjQ4OTIyMTY0MzUxODUxODU1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpZXIucG5nIiwiaHUiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpZXItaHUucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-shopier-hu.png" alt="Shopier PAT, Store Short Name" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Shopier PAT">Ener Személyes hozzáférés kapcsoló a Shopier panel.</Card>
+  <Card title="2. Tárolja rövid név">Ener a Shopier üzletkapcsolatán található rövidített név (nem kötelező) .</Card>
+</CardGroup>
+
+## What You Need to Know
+
+* Nem kell, hogy a régi megrendelés értesítést vagy OSB beállítás.
+* A bejelentőlinket automatikusan a rendszer hozza létre.
+* Ne ossza meg PAT kulcs bárkivel; ne adjon hozzá támogató kérelmet, Discord csatorna vagy képernyőkép.
+* Shopier kell, hogy megfelelő és aktív eladni a számlát.
+* Nem elég, hogy feltöltse egyenlege csak a visszatérés a fizetési oldalra; a fizetés ellenőrzése Shopier.
+
+## Kövesd a folyamatot
+
+Kifizetés **Áruház → Kifizetések** Megnyitás a szakaszból. Hasonlítsa össze a szolgáltató tranzakciós számát, összegét és fizetési státuszát a megfelelő regisztrációval. A termék nyomon követése külön nyilvántartásból történik a mérlegbetöltéssel.
+
+[Fizetési nyilvántartások és történeti adatok](/hu/guides/payment-gateways) · [Fizetési módszerek](/hu/payments/overview)

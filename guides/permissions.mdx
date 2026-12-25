@@ -1,0 +1,340 @@
+---
+title: "Roller"
+description: "Rol görünümünü, panel izinlerini, süreyi, oyun yetkilerini ve Discord rol eşlemesini düzenleyin; kullanıcılara rol verin veya geri alın."
+icon: "/images/doc-icons/rehberler--yetkiler.svg"
+---
+
+**Yönetim paneli → Üye Ayarları → Roller** bölümünden kullanıcıların rollerini ve rol tanımlarını yönetin. Bir rolün sitedeki görünümünü, yönetim izinlerini, süresini, oyun yetkilerini ve Discord karşılığını aynı ekranda hazırlayabilirsiniz.
+
+## Roller ekranını tanıyın
+
+Soldaki aramayla kullanıcıyı bulun. Sağdaki listede tanımlı roller yer alır. Rolü kullanıcının kartındaki rol alanına **sürükleyip bırakarak** atayabilirsiniz.
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r01-rol-listesi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IwMS1yb2wtbGlzdGVzaS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcm9sZXMtZ3VpZGUtMjAyNjEwMjUvcjAxLXJvbC1saXN0ZXNpLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Ikt1bGxhbsSxY8SxIGthcnRsYXLEsSwgVGFuxLFtbMSxIHJvbGxlciIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjoxMTUyLCJoZWlnaHQiOjM2MSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTEwNCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzIxMTgwNTU1NTU1NTU1NSwieSI6MC4zMDc0NzkyMjQzNzY3MzEzLCJ4MiI6MC42Mjk5MjM1MDI2MDQxNjY2LCJ5MiI6MC43MTE5MTEzNTczNDA3MjAyLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjYzOTQ3MjExMzcxNTI3NzgsInkiOjAuMzA3NDc5MjI0Mzc2NzMxMywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNjU5NDM3MzkxNDkzMDU1NiwieSI6MC4yMjk5MTY4OTc1MDY5MjUyLCJ4MiI6MC45NzQ4MjYzODg4ODg4ODg4LCJ5MiI6MC41NTEyNDY1MzczOTYxMjE4LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4NDM3NSwieSI6MC4yMjk5MTY4OTc1MDY5MjUyLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/roles-guide-20261025/r01-rol-listesi.png" alt="Kullanıcı kartları, Tanımlı roller" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Kullanıcı kartları">Hesabı bulun ve atanmış rollerini kontrol edin.</Card>
+  <Card title="2. Tanımlı roller">Rolü kullanıcıya sürükleyin; düzenleme ve kopyalama işlemlerini listeden açın.</Card>
+</CardGroup>
+
+| İşlem | Ne yapar? |
+| --- | --- |
+| Kullanıcı kartındaki rolün **×** düğmesi | Atanmış rolü o kullanıcıdan kaldırır. |
+| Rol listesindeki **Düzenle** | Seçili rolün ayarlarını açar. |
+| Rol listesindeki **Kopyala** | Mevcut rolün ayarlarını temel alan yeni rol ekranını açar. |
+| Rol listesindeki **Sil** | Rol tanımının silme işlemini açar. |
+| Rolü listede sürükleme | Rol sırasını düzenler. |
+
+Üstteki **Rol Ver**, **Herkese Rol Ver** ve **Herkesten Rol Al** düğmeleri mevcut rolleri kullanıcılara atamak veya geri almak içindir. Yeni bir rol hazırlamak için **Rol Ekle** düğmesine basın.
+
+## Rolün adını ve görünümünü hazırlayın
+
+**Rol Ekle** ekranında **Görünüm, İzinler, Süre, Oyun Yetkisi, Discord ve HTML** sekmeleri bulunur. Önce **Görünüm** sekmesindeki önizlemede rol adına tıklayın ve örneğin **Rehber** yazın. Yanındaki kullanıcı adı, yaptığınız değişikliklerin nasıl görüneceğini gösterir.
+
+### Önek rengi ve stili
+
+**Önek Stili**, kullanıcı adının yanındaki rol etiketini biçimlendirir. Paletten hazır bir renk seçin veya **damla** düğmesiyle özel renk belirleyin. **Tik** düğmesi varsayılan renge döndürür.
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r02-onek.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IwMi1vbmVrLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMDItb25lay1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLDlm5layByZW5naSwgw5ZuZWsgc3RpbGkiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6OTM5LCJoZWlnaHQiOjQwNiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6ODkxLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA1MDA1MzI0ODEzNjMxNTIzLCJ5IjowLjU3MDE5NzA0NDMzNDk3NTQsIngyIjowLjQ3MTI0NjAwNjM4OTc3NjQsInkyIjowLjcxMzA1NDE4NzE5MjExODIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNDgyOTYwNTk2Mzc5MTI2NzUsInkiOjAuNTcwMTk3MDQ0MzM0OTc1NCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDUwMDUzMjQ4MTM2MzE1MjMsInkiOjAuNzg2OTQ1ODEyODA3ODgxOCwieDIiOjAuNDcxMjQ2MDA2Mzg5Nzc2NCwieTIiOjAuODg1NDY3OTgwMjk1NTY2NSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC40ODI5NjA1OTYzNzkxMjY3NSwieSI6MC43ODY5NDU4MTI4MDc4ODE4LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/roles-guide-20261025/r02-onek.png" alt="Önek rengi, Önek stili" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Önek rengi">Rol etiketi için hazır veya özel renk seçin.</Card>
+  <Card title="2. Önek stili">Katı, Yumuşak, Çizgili veya Gradyan görünümünü seçin.</Card>
+</CardGroup>
+
+| Stil | Görünüm |
+| --- | --- |
+| **Katı** | Seçilen renkle dolu bir etiket zemini kullanır. |
+| **Yumuşak** | Hafif renkli zemin, renkli yazı ve kenarlık kullanır. |
+| **Çizgili** | Saydam zemin üzerinde renkli yazı ve kenarlık gösterir. |
+| **Gradyan** | Etiketin zemininde seçilen renkten türetilen bir renk geçişi oluşturur. |
+
+Renk ve stil değiştikçe üstteki önizleme yenilenir. Rol adını değiştirmek için önizlemedeki etikete tekrar tıklayın.
+
+### Kullanıcı adı için tek renk seçin
+
+**Kullanıcı Adı Stili → Katı**, hesap adını tek renkle gösterir. Hazır palet, damla ve varsayılan renk düğmeleri bu alandaki kullanıcı adı rengini değiştirir.
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r03-kullanici-adi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IwMy1rdWxsYW5pY2ktYWRpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMDMta3VsbGFuaWNpLWFkaS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJLdWxsYW7EsWPEsSBhZMSxIHJlbmdpIiwibG9jYWxlIjoidHIiLCJsYXlvdXQiOnsid2lkdGgiOjQ4OSwiaGVpZ2h0IjozMTAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjQ0MSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wOTYxMTQ1MTk0Mjc0MDI4NiwieSI6MC40MzcwOTY3NzQxOTM1NDgzNywieDIiOjAuOTA0OTA3OTc1NDYwMTIyNywieTIiOjAuODA0ODM4NzA5Njc3NDE5MywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Mjc0MDI4NjI5ODU2ODUxLCJ5IjowLjQzNzA5Njc3NDE5MzU0ODM3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/roles-guide-20261025/r03-kullanici-adi.png" alt="Kullanıcı adı rengi" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Kullanıcı adı rengi">Katı stilde hesap adı için tek renk belirleyin.</Card>
+</CardGroup>
+
+### İki renkli geçiş oluşturun
+
+**Gradyan** seçildiğinde iki renkli hazır geçişler açılır. Bir hazır geçiş seçebilir veya iki damla düğmesiyle başlangıç ve bitiş renklerini ayrı ayrı belirleyebilirsiniz.
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r04-gradyan.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IwNC1ncmFkeWFuLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMDQtZ3JhZHlhbi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLEsGtpIHJlbmtsaSBnZcOnacWfLCBBbmltYXN5b24gaMSxesSxIiwibG9jYWxlIjoidHIiLCJsYXlvdXQiOnsid2lkdGgiOjQ4OSwiaGVpZ2h0Ijo0NTMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjQ0MSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wOTYxMTQ1MTk0Mjc0MDI4NiwieSI6MC4yNjM3OTY5MDk0OTIyNzM3NSwieDIiOjAuOTA0OTA3OTc1NDYwMTIyNywieTIiOjAuNzQwNjE4MTAxNTQ1MjUzOSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Mjc0MDI4NjI5ODU2ODUxLCJ5IjowLjI2Mzc5NjkwOTQ5MjI3Mzc1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wOTYxMTQ1MTk0Mjc0MDI4NiwieSI6MC43NzU5MzgxODk4NDU0NzQ2LCJ4MiI6MC45MDQ5MDc5NzU0NjAxMjI3LCJ5MiI6MC44OTcwNzUwNTUxODc2MzgsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTI3NDAyODYyOTg1Njg1MSwieSI6MC43NzU5MzgxODk4NDU0NzQ2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/roles-guide-20261025/r04-gradyan.png" alt="İki renkli geçiş, Animasyon hızı" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. İki renkli geçiş">Hazır geçişi veya başlangıç ve bitiş renklerini seçin.</Card>
+  <Card title="2. Animasyon hızı">Saniye arttıkça geçiş yavaşlar; 0 hareketi durdurur.</Card>
+</CardGroup>
+
+### Holografik görünümü ayarlayın
+
+**Holografik**, kullanıcı adında üç renk durağı kullanır. Her durağın rengini kendi damla düğmesinden değiştirin ve sonucu önizlemeden kontrol edin.
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r05-holografik.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IwNS1ob2xvZ3JhZmlrLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMDUtaG9sb2dyYWZpay1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJIb2xvZ3JhZmlrIGfDtnLDvG7DvG0sIEhhcmVrZXQgc8O8cmVzaSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjo0ODksImhlaWdodCI6MzEwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo0NDEsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDk2MTE0NTE5NDI3NDAyODYsInkiOjAuMzg1NDgzODcwOTY3NzQxOTUsIngyIjowLjkwNDkwNzk3NTQ2MDEyMjcsInkyIjowLjYxNzc0MTkzNTQ4Mzg3MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Mjc0MDI4NjI5ODU2ODUxLCJ5IjowLjM4NTQ4Mzg3MDk2Nzc0MTk1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wOTYxMTQ1MTk0Mjc0MDI4NiwieSI6MC42NjkzNTQ4Mzg3MDk2Nzc0LCJ4MiI6MC45MDQ5MDc5NzU0NjAxMjI3LCJ5MiI6MC44NDYzNzA5Njc3NDE5MzU0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkyNzQwMjg2Mjk4NTY4NTEsInkiOjAuNjY5MzU0ODM4NzA5Njc3NCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/roles-guide-20261025/r05-holografik.png" alt="Holografik görünüm, Hareket süresi" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Holografik görünüm">Üç renk durağını ayrı ayrı belirleyin.</Card>
+  <Card title="2. Hareket süresi">Çok renkli geçişin hızını bu alandan ayarlayın.</Card>
+</CardGroup>
+
+**Animasyon Hızı** kaydırıcısı, Gradyan ve Holografik stillerde görünür. Değer saniye cinsindedir: **0**, hareketi durdurur; süre arttıkça renk geçişi yavaşlar.
+
+## Rozet ve açılır mesaj ekleyin
+
+**Rozet**, kullanıcı adının yanında gösterilen resimdir. Görsel alanına veya yükleme simgesine basıp dosyanızı seçin. Dosya seçimiyle yükleme başlar; ilerlemeyi görsel üzerindeki yüzdeden takip edebilirsiniz. **×** düğmesi mevcut rozet seçimini kaldırır.
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r06-rozet.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IwNi1yb3pldC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcm9sZXMtZ3VpZGUtMjAyNjEwMjUvcjA2LXJvemV0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlJvemV0IGfDtnJzZWxpLCBBw6fEsWzEsXIgbWVzYWoiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6OTM5LCJoZWlnaHQiOjI3MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6ODkxLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA1MDA1MzI0ODEzNjMxNTIzLCJ5IjowLjI4NzU0NTc4NzU0NTc4NzUsIngyIjowLjIwNzY2NzczMTYyOTM5Mjk4LCJ5MiI6MC44Mjk2NzAzMjk2NzAzMjk3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjIxOTM4MjMyMTYxODc0MzM1LCJ5IjowLjI4NzU0NTc4NzU0NTc4NzUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjI0NDk0MTQyNzA1MDA1MzI2LCJ5IjowLjUyMjg5Mzc3Mjg5Mzc3MjksIngyIjowLjkzMzk3MjMxMDk2OTExNiwieTIiOjAuNjkxMzkxOTQxMzkxOTQxNCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDU2ODY5MDA5NTg0NjY0LCJ5IjowLjUyMjg5Mzc3Mjg5Mzc3MjksInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/roles-guide-20261025/r06-rozet.png" alt="Rozet görseli, Açılır mesaj" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Rozet görseli">Kullanıcı adının yanında gösterilecek resmi seçin.</Card>
+  <Card title="2. Açılır mesaj">Rozetin üzerine gelindiğinde gösterilecek açıklamayı yazın.</Card>
+</CardGroup>
+
+**Açılır Mesaj** alanına, rozetin üzerine gelindiğinde gösterilecek kısa açıklamayı yazın. Örneğin Rehber rolü için **Oyunculara yardım eden ekip** açıklamasını kullanabilirsiniz.
+
+## Avatar çerçevesi seçin
+
+**Avatar Çerçevesi** alanını açın ve listeden istediğiniz çerçeveyi seçin. **Çerçevesiz** seçeneği çerçeveyi kaldırır. Seçimin küçük resmi ve adı alanda görünür; üstteki önizleme de güncellenir.
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r07-avatar-cercevesi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IwNy1hdmF0YXItY2VyY2V2ZXNpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMDctYXZhdGFyLWNlcmNldmVzaS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBdmF0YXIgw6dlcsOnZXZlc2kiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6NjYzLCJoZWlnaHQiOjMwNiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjE1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MjIzMjI3NzUyNjM5NTE3NiwieSI6MC4yNjc5NzM4NTYyMDkxNTAzLCJ4MiI6MC44NDAzMDkyMDA2MDMzMTgzLCJ5MiI6MC45MDg0OTY3MzIwMjYxNDM4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjg1NjkwMDQ1MjQ4ODY4NzcsInkiOjAuMjY3OTczODU2MjA5MTUwMywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/roles-guide-20261025/r07-avatar-cercevesi.png" alt="Avatar çerçevesi" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Avatar çerçevesi">Bir çerçeve seçin; Çerçevesiz ile seçimi kaldırın.</Card>
+</CardGroup>
+
+## Sıra ve rol seçeneklerini belirleyin
+
+**Sıra**, rolün sayısal sıralama ağırlığıdır. Ana listedeki rolleri sürükleyerek de sıralamayı değiştirebilirsiniz. Yönetim paneline erişim, **İzinler** sekmesindeki seçimlerle belirlenir.
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r08-sira-ve-davranis.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IwOC1zaXJhLXZlLWRhdnJhbmlzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMDgtc2lyYS12ZS1kYXZyYW5pcy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTxLFyYSwgUm9sIHNlw6dlbmVrbGVyaSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjo5MzksImhlaWdodCI6Mzc3LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo4OTEsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuNzQyMjc5MDIwMjM0MjkxOCwieSI6MC4xOTAzMTgzMDIzODcyNjc5LCJ4MiI6MC45NTMxNDE2NDAwNDI1OTg1LCJ5MiI6MC4zMTc2MzkyNTcyOTQ0Mjk3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2NDg1NjIzMDAzMTk0ODksInkiOjAuMTkwMzE4MzAyMzg3MjY3OSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDI5ODE4OTU2MzM2NTI4MjIzLCJ5IjowLjM5NzIxNDg1NDExMTQwNTg0LCJ4MiI6MC45NzAxODEwNDM2NjM0NzE4LCJ5MiI6MC45Mjc3MTg4MzI4OTEyNDY3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4MTg5NTYzMzY1MjgyMjIsInkiOjAuMzk3MjE0ODU0MTExNDA1ODQsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/roles-guide-20261025/r08-sira-ve-davranis.png" alt="Sıra, Rol seçenekleri" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Sıra">Rolün sayısal sıralama ağırlığını belirleyin.</Card>
+  <Card title="2. Rol seçenekleri">Ayrı gösterim, varsayılan, yasaklı ve susturulan üye seçeneklerini rolün amacına göre ayarlayın.</Card>
+</CardGroup>
+
+| Seçenek | Kullanımı |
+| --- | --- |
+| **Role sahip üyeleri geri kalan üyelerden ayrı göster.** | Bu role sahip hesapların diğer üyelerden ayrı gösterilmesini belirler. |
+| **Herkes için varsayılan rol mü olacak?** | Rolü varsayılan üye rolü olarak işaretler. Bütün hesaplara rol atamak için **Herkese Rol Ver** işlemini kullanın. |
+| **Bu bir yasaklı üye rolü mü olacak?** | Yasaklı üyeler için kullanılacak rol türünü belirler. |
+| **Bu bir susturulan üye rolü mü olacak?** | Susturulan üyeler için kullanılacak rol türünü belirler. |
+
+## Yönetim paneli izinlerini seçin
+
+**İzinler** sekmesindeki aramaya yönetilecek alanı yazın ve ilgili kutuları işaretleyin. Örneğin destek ekibi için **Destek** araması yapıp **Canlı Destek Yönetebilir** iznini seçebilirsiniz.
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r09-izinler.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IwOS1pemlubGVyLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMDktaXppbmxlci1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLEsHppbiBhcmFtYSwgxLB6aW4gc2XDp2ltaSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjo5MzksImhlaWdodCI6MzU1LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo4OTEsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuNjAwNjM4OTc3NjM1NzgyOCwieSI6MC4xMjM5NDM2NjE5NzE4MzA5OSwieDIiOjAuOTUyMDc2Njc3MzE2Mjk0LCJ5MiI6MC4yNDc4ODczMjM5NDM2NjE5NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjM3OTEyNjczMDU2NDQ0LCJ5IjowLjEyMzk0MzY2MTk3MTgzMDk5LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDI1OTg1MDkwNTIxODMxNzQsInkiOjAuNDU2MzM4MDI4MTY5MDE0MSwieDIiOjAuOTQ2NzUxODYzNjg0NzcxLCJ5MiI6MC44NzMyMzk0MzY2MTk3MTgzLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1ODQ2NjQ1MzY3NDEyMTQsInkiOjAuNDU2MzM4MDI4MTY5MDE0MSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/roles-guide-20261025/r09-izinler.png" alt="İzin arama, İzin seçimi" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. İzin arama">Yönetilecek alanı adıyla bulun.</Card>
+  <Card title="2. İzin seçimi">Rolün erişmesi gereken yönetim alanlarını işaretleyin.</Card>
+</CardGroup>
+
+**Görünenleri seç**, arama sonucunda görünen izinleri birlikte işaretler. **Temizle**, izin seçimini temizler. Rolün yöneteceği alanları bu düğmelerle veya tek tek kutulardan belirleyin.
+
+### Süper Yönetici
+
+**Süper Yönetici** açıldığında mevcut yönetim izinlerinin tamamı seçilir. Bütün yönetim alanlarını kullanacak rol için bu seçeneği açabilirsiniz.
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r10-super-yonetici.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMC1zdXBlci15b25ldGljaS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcm9sZXMtZ3VpZGUtMjAyNjEwMjUvcjEwLXN1cGVyLXlvbmV0aWNpLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlPDvHBlciBZw7ZuZXRpY2kiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6NDU0LCJoZWlnaHQiOjEwNiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NDA2LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA5MjUxMTAxMzIxNTg1OTAzLCJ5IjowLjM5NjE2OTk4NjM2NDk3NjQsIngyIjowLjE0MDk2OTE2Mjk5NTU5NDczLCJ5MiI6MC42MDM3MTcxNTYxNzYyOTcyLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjE2NTE5ODIzNzg4NTQ2MjU2LCJ5IjowLjM5NjE2OTk4NjM2NDk3NjQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/roles-guide-20261025/r10-super-yonetici.png" alt="Süper Yönetici" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Süper Yönetici">Mevcut yönetim izinlerinin tamamını seçer.</Card>
+</CardGroup>
+
+Oyun sunucusundaki yetkileri bir sonraki **Oyun Yetkisi** bölümünde ayrıca tanımlayın.
+
+## Rol süresini belirleyin
+
+**Süre** sekmesinde **Sınırsız** veya **Sınırlı** seçin. Sınırlı seçeneğinde açılan alana süreyi yazın. Örneğin **10m**, 10 dakika anlamına gelir.
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r11-sure.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTw7xyZSB0w7xyw7wsIFJvbCBzw7xyZXNpIiwibG9jYWxlIjoidHIiLCJsYXlvdXQiOnsid2lkdGgiOjkzOSwiaGVpZ2h0IjoyOTgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjg5MSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNjM4OTc3NjM1NzgyNzQ3NiwieSI6MC4yODQ4MTU0MzYyNDE2MTA3NiwieDIiOjAuOTM2MTAyMjM2NDIxNzI1MiwieTIiOjAuNDI1NzU1MDMzNTU3MDQ2OTcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ3ODE2ODI2NDExMDc1NiwieSI6MC4yODQ4MTU0MzYyNDE2MTA3NiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDYzODk3NzYzNTc4Mjc0NzYsInkiOjAuNjUyMjY1MTAwNjcxMTQxLCJ4MiI6MC45MzYxMDIyMzY0MjE3MjUyLCJ5MiI6MC43OTk5MTYxMDczODI1NTA0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0NzgxNjgyNjQxMTA3NTYsInkiOjAuNjUyMjY1MTAwNjcxMTQxLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/roles-guide-20261025/r11-sure.png" alt="Süre türü, Rol süresi" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Süre türü">Sınırsız veya Sınırlı seçin.</Card>
+  <Card title="2. Rol süresi">Sınırlı rol için süreyi yazın; 10m, 10 dakika anlamına gelir.</Card>
+</CardGroup>
+
+## Oyun yetkilerini hazırlayın
+
+Oyun rollerini siteyle birlikte kullanmak için önce [LuckPerms bağlantısını](/integrations/luckperms) hazırlayın. Site ve oyun sunucusunun aynı veritabanına, doğru tablo önekiyle bağlandığını kontrol edin.
+
+**Oyun Yetkisi** sekmesindeki **Önek Stili** ve **Kullanıcı Adı Stili** alanlarına Minecraft biçimlendirmesini yazın. Örneğin önek için **&amp;a[Rehber]**, kullanıcı adı için **&amp;r** kullanabilirsiniz. Sonucu alanların altındaki önizlemede görün.
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r12-oyun-yetkisi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMi1veXVuLXlldGtpc2kucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMi1veXVuLXlldGtpc2ktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiT3l1biDDtm5la2ksIFlldGtpIGl6aW5sZXJpIiwibG9jYWxlIjoidHIiLCJsYXlvdXQiOnsid2lkdGgiOjkzOSwiaGVpZ2h0IjozODksImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjg5MSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDc5MjMzMjI2ODM3MDYwNywieSI6MC4xNzYwOTI1NDQ5ODcxNDY1MiwieDIiOjAuNDk0Njc1MTg2MzY4NDc3MSwieTIiOjAuMjg5MjAzMDg0ODMyOTA0OSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC41MDYzODk3NzYzNTc4Mjc0LCJ5IjowLjE3NjA5MjU0NDk4NzE0NjUyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4xMDY0OTYyNzI2MzA0NTc5NCwieSI6MC43NzU3ODcyNzUwNjQyNjc0LCJ4MiI6MC42MzQ4NTA5MDUyMTgzMTczLCJ5MiI6MC44NzQwMzU5ODk3MTcyMjM2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjY0NjU2NTQ5NTIwNzY2NzcsInkiOjAuNzc1Nzg3Mjc1MDY0MjY3NCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/roles-guide-20261025/r12-oyun-yetkisi.png" alt="Oyun öneki, Yetki izinleri" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Oyun öneki">Minecraft biçimlendirmesiyle rolün önekini yazın.</Card>
+  <Card title="2. Yetki izinleri">LuckPerms düğümünü ve geçerli olacağı kapsamı belirleyin.</Card>
+</CardGroup>
+
+**Yetki İzinleri** alanına LuckPerms düğümünü yazın. Örneğin **group.rehber**, oyun sunucunuzdaki **rehber** grubunun üyeliğini ifade eder; bu grubun sunucuda önceden tanımlanmış olması gerekir.
+
+**+ İzin Ekle** ile başka düğümler ekleyin. Satırın kapsam listesinden **global** veya listelenen sunucuyu seçin. Bir düğümü kaldırmak için aynı satırdaki silme düğmesini kullanın.
+
+<a id="discord-rol-esleme"></a>
+
+## Site rolünü Discord rolüne bağlayın
+
+Discord rol eşlemesini kullanmak için **Discord Bot** bağlantısını hazırlayın ve **Eklentiler → Discord Eşleme** eklentisini etkinleştirin. Bot Discord sunucunuzu siteye bağlar; hesap eşleme ise üyeyi kendi Discord hesabıyla ilişkilendirir.
+
+1. [Discord Bot rehberindeki](/guides/discord-bot) adımlarla botu sunucunuza ekleyin ve **Link Token → /esle** bağlantısını tamamlayın.
+2. [Discord hesap eşleme adımlarını](/guides/linked-accounts#discord-hesabi-esleme) izleyerek eklentiyi etkinleştirin ve kullanıcının kendi hesabını nasıl bağlayacağını inceleyin.
+3. Rolün **Discord** sekmesini açın. **Discord Rolü** listesinden bu site rolünün bağlı sunucudaki karşılığını seçin.
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r13-discord-rolu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMy1kaXNjb3JkLXJvbHUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMy1kaXNjb3JkLXJvbHUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiRGlzY29yZCByb2zDvCwgS3VsbGFuxLFjxLEgYWTEsW7EsSBlxZ9pdGxleWluLCBFxZ9sZW5tacWfIGhlc2FwIGtvxZ91bHUiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6OTM5LCJoZWlnaHQiOjMwNywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6ODkxLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MjU5ODUwOTA1MjE4MzE3NCwieSI6MC4yMDg0NjkwNTUzNzQ1OTI4NCwieDIiOjAuOTU3NDAxNDkwOTQ3ODE2OCwieTIiOjAuNTMwOTQ0NjI1NDA3MTY2MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjkxMTYwODA5MzcxNjcyLCJ5IjowLjIwODQ2OTA1NTM3NDU5Mjg0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNjI4MzI4MDA4NTE5NzAxOCwieSI6MC42OTM4MTEwNzQ5MTg1NjY4LCJ4MiI6MC4xMTYwODA5MzcxNjcxOTkxNSwieTIiOjAuNzg1MDE2Mjg2NjQ0OTUxMiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4xMjc3OTU1MjcxNTY1NDk1MiwieSI6MC42OTM4MTEwNzQ5MTg1NjY4LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC41MjAyMzQyOTE3OTk3ODcsInkiOjAuNjkzODExMDc0OTE4NTY2OCwieDIiOjAuNTczNDgyNDI4MTE1MDE1OSwieTIiOjAuNzg1MDE2Mjg2NjQ0OTUxMiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC41ODUxOTcwMTgxMDQzNjYzLCJ5IjowLjY5MzgxMTA3NDkxODU2NjgsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/roles-guide-20261025/r13-discord-rolu.png" alt="Discord rolü, Kullanıcı adını eşitleyin, Eşlenmiş hesap koşulu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Discord rolü">Site rolünün Discord sunucusundaki karşılığını seçin.</Card>
+  <Card title="2. Kullanıcı adını eşitleyin">Site kullanıcı adının Discord adı olarak kullanılmasını seçin.</Card>
+  <Card title="3. Eşlenmiş hesap koşulu">Rol için kişisel Discord hesabının eşleştirilmesini şart koşun.</Card>
+</CardGroup>
+
+| Alan | Ne yapar? |
+| --- | --- |
+| **Discord Rolü** | Site rolünün bağlı Discord sunucusundaki karşılığını belirler. Örneğin site Rehber rolünü Discord Rehber rolüne bağlayabilirsiniz. |
+| **Kullanıcı adı discord ismi olarak görünsün** | Sitedeki kullanıcı adının Discord sunucusundaki isim olarak kullanılmasını sağlar. |
+| **Sadece Discord hesabı eşli kullanıcılara verilsin** | Bu site rolünün verilebilmesi için kullanıcının Discord hesabını eşleştirmiş olmasını şart koşar. |
+
+Kullanıcının bağlı Discord sunucusunda da üye olması gerekir. Liste boşsa botun doğru sunucuyla bağlantısını kontrol edin. Rol görünmesine rağmen verilemiyorsa [Discord Bot rehberindeki kontrolleri](/guides/discord-bot) inceleyin.
+
+## HTML görünümünü düzenleyin ve kaydedin
+
+**HTML** sekmesinde rolün sitedeki özel HTML sunumunu düzenleyebilirsiniz. Kodun sonucunu üstteki önizlemeden kontrol edin. **Geri Yükle**, Görünüm sekmesindeki mevcut ayarlardan HTML kodunu yeniden oluşturur.
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r14-html.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxNC1odG1sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTQtaHRtbC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJIVE1MIGfDtnLDvG7DvG3DvCwgR2VyaSBZw7xrbGUiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6OTM5LCJoZWlnaHQiOjYyMywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6ODkxLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0ODk4ODI4NTQxMDAxMDY1LCJ5IjowLjM0ODMxNDYwNjc0MTU3MzA1LCJ4MiI6MC45NDAzNjIwODczMjY5NDM2LCJ5MiI6MC45MjYxNjM3MjM5MTY1MzI5LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1MjA3NjY3NzMxNjI5NCwieSI6MC4zNDgzMTQ2MDY3NDE1NzMwNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuODU1MDQ4NTg4OTI0Mzg3NiwieSI6MC4yMDA2NDIwNTQ1NzQ2Mzg4NSwieDIiOjAuOTQxNDI3MDUwMDUzMjQ4MSwieTIiOjAuMjUwNDAxMjg0MTA5MTQ5MywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTMxNDE2NDAwNDI1OTg1LCJ5IjowLjIwMDY0MjA1NDU3NDYzODg1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/roles-guide-20261025/r14-html.png" alt="HTML görünümü, Geri Yükle" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. HTML görünümü">Rolün özel HTML sunumunu düzenleyip önizlemesini kontrol edin.</Card>
+  <Card title="2. Geri Yükle">Görünümü yeniden oluşturmak için bu düğmeyi kullanın.</Card>
+</CardGroup>
+
+Bütün sekmeleri tamamladıktan sonra ekranın altındaki **Yayınla** düğmesiyle yeni rolü oluşturun. Mevcut bir rolü düzenliyorsanız **Güncelle** düğmesiyle kaydedin.
+
+## Bir kullanıcıya rol verin
+
+Ana ekrandaki **Rol Ver** düğmesine basın. Kullanıcıyı arayıp seçin; ardından verilecek bir veya birden fazla rolü belirleyin. **Ver** düğmesi seçilen rolleri bu hesaba atar.
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r15-kullaniciya-rol.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxNS1rdWxsYW5pY2l5YS1yb2wucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxNS1rdWxsYW5pY2l5YS1yb2wtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiS3VsbGFuxLFjxLEsIFZlcmlsZWNlayByb2xsZXIiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6NzAxLCJoZWlnaHQiOjI4MSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjUzLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzOTk0MjkzODY1OTA1ODQ4NiwieSI6MC4wOTk2NDQxMjgxMTM4NzksIngyIjowLjk2MDA1NzA2MTM0MDk0MTUsInkyIjowLjI0OTExMDMyMDI4NDY5NzUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NzQ4OTMwMDk5ODU3MywieSI6MC4wOTk2NDQxMjgxMTM4NzksInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzOTk0MjkzODY1OTA1ODQ4NiwieSI6MC4zMTMxNjcyNTk3ODY0NzY4NiwieDIiOjAuOTYwMDU3MDYxMzQwOTQxNSwieTIiOjAuOTAwMzU1ODcxODg2MTIxLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTc0ODkzMDA5OTg1NzMsInkiOjAuMzEzMTY3MjU5Nzg2NDc2ODYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/roles-guide-20261025/r15-kullaniciya-rol.png" alt="Kullanıcı, Verilecek roller" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Kullanıcı">Rol verilecek hesabı seçin.</Card>
+  <Card title="2. Verilecek roller">Bir veya birden fazla rol seçip Ver ile hesaba atayın.</Card>
+</CardGroup>
+
+Seçilen rolün yanındaki **×**, rolü henüz gönderilmemiş seçimden çıkarır. Bu ekrandaki **Tümünü Seç**, seçtiğiniz kullanıcıya verilecek bütün rolleri işaretler; işlem seçili hesaba uygulanır.
+
+## Bütün kullanıcılara rol verin
+
+**Herkese Rol Ver** düğmesini açın ve atanacak rolleri seçin. **Tümünü Seç** bütün rolleri işaretler; **Seçimi Temizle** seçilen rolleri kaldırır. **Uygula** düğmesi seçtiğiniz rolleri bütün hesaplara verir.
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r16-herkese-rol.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxNi1oZXJrZXNlLXJvbC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcm9sZXMtZ3VpZGUtMjAyNjEwMjUvcjE2LWhlcmtlc2Utcm9sLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Ikhlcmtlc2UgUm9sIFZlciIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjo3MDYsImhlaWdodCI6MzE0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2NTgsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDc1MDcwODIxNTI5NzQ1MDUsInkiOjAuMjgwMjU0Nzc3MDcwMDYzNywieDIiOjAuOTI0OTI5MTc4NDcwMjU0OSwieTIiOjAuNjQ2NTk2MzM3NTc5NjE3OSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDA1MDk5MTUwMTQxNjQzLCJ5IjowLjI4MDI1NDc3NzA3MDA2MzcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/roles-guide-20261025/r16-herkese-rol.png" alt="Herkese Rol Ver" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Herkese Rol Ver">Seçtiğiniz roller Uygula ile bütün kullanıcılara verilir.</Card>
+</CardGroup>
+
+## Bütün kullanıcılardan rol alın
+
+**Herkesten Rol Al** düğmesini açın ve geri alınacak rolleri seçin. **Kaldır** düğmesi seçili rolleri bütün kullanıcılardan kaldırır. **Vazgeç**, işlemi uygulamadan pencereyi kapatır.
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r17-herkesten-rol.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxNy1oZXJrZXN0ZW4tcm9sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTctaGVya2VzdGVuLXJvbC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJIZXJrZXN0ZW4gUm9sIEFsIiwibG9jYWxlIjoidHIiLCJsYXlvdXQiOnsid2lkdGgiOjcwNiwiaGVpZ2h0IjozMTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjY1OCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNzUwNzA4MjE1Mjk3NDUwNSwieSI6MC4yODAyNTQ3NzcwNzAwNjM3LCJ4MiI6MC45MjQ5MjkxNzg0NzAyNTQ5LCJ5MiI6MC42NDY1OTYzMzc1Nzk2MTc5LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0MDUwOTkxNTAxNDE2NDMsInkiOjAuMjgwMjU0Nzc3MDcwMDYzNywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/roles-guide-20261025/r17-herkesten-rol.png" alt="Herkesten Rol Al" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Herkesten Rol Al">Seçtiğiniz roller Kaldır ile bütün kullanıcılardan kaldırılır.</Card>
+</CardGroup>
+
+Rol tanımını silmek için sağdaki ana rol listesinin **Sil** işlemini kullanın.
+
+## Kullanıcının kalan rol süresini görün
+
+Ana ekranda kullanıcı kartını bulun. Süreli bir rolün yanındaki **saat simgesinin üzerine gelin**. Açılan bilgi kutusunda **Bitiş** tarihi ve **Kalan** süre görünür. Süresiz rollerde bu süre göstergesi bulunmaz.
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r18-sureli-rol.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxOC1zdXJlbGktcm9sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTgtc3VyZWxpLXJvbC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJLYWxhbiByb2wgc8O8cmVzaSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjoyODcsImhlaWdodCI6MTc4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyMzksImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuNDc0NzM4Njc1OTU4MTg4MTQsInkiOjAuNjE3OTc3NTI4MDg5ODg3NiwieDIiOjAuNjM5MTAwNjA5NzU2MDk3NiwieTIiOjAuNjk2NjI5MjEzNDgzMTQ2MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC42Nzc0MjgxMzU4ODg1MDE3LCJ5IjowLjYxNzk3NzUyODA4OTg4NzYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/roles-guide-20261025/r18-sureli-rol.png" alt="Kalan rol süresi" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Kalan rol süresi">Saat simgesinin üzerine gelerek bitiş tarihini ve kalan süreyi görün.</Card>
+</CardGroup>
+
+[Kullanıcının hesabını, ürünlerini ve geçmişini yönetin →](/guides/users)
+
+<Card title="Teslimatsız yetki" icon="/images/doc-icons/ui-shield.svg" href="/integrations/non-service-authorization">LuckPerms ile süreli veya süresiz oyun yetkisi verin ve kullanıcıdaki kalan süreyi takip edin.</Card>

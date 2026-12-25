@@ -1,0 +1,78 @@
+---
+title: "ZonelyCore"
+description: "Minecraft खाते, स्टोर और आपराधिक मॉड्यूल को साइट पर कनेक्ट करें।"
+icon: "/images/doc-icons/baglantilar--zonelycore.svg"
+---
+
+ZonelyCore अनुमति देता है Minecraft सर्वर खाते, स्टोर और आपराधिक मॉड्यूल के साथ उपयोग करने के लिए ZonelyThe file of the code of the file, which is the file is the code of the code.
+
+## प्लगइन और निर्भरता स्थापित करें
+
+[Zonelyकॉर स्थापना गाइड से](https://github.com/zonely-gen-tr/ZonelyCore/blob/main/docs/KURULUM.md) अपने सर्वर संस्करण पर उपयुक्त पैकेज प्राप्त करें। आवश्यक **समाचार** और **PlaceholderAPI** संस्करण स्थापित करते हैं। JAR फ़ाइलें **plugs/** फ़ोल्डर में सेट फाइलें बनाएं।
+
+## साइट डेटाबेस से कनेक्ट करें
+
+Zonely पैनल **सेटिंग्स → डेटाबेस** भाग को खुला। अपने स्वयं के डेटाबेस का पता, बंदरगाह, नाम और एक्सेस जानकारी प्राप्त करें। **plug-ins/ZonelyCore/config.yml** फ़ाइल में उपलब्ध है **database** भाग को संपादित करें।
+
+<div className="zn-developer-code">
+
+```yaml title="प्लगइन्स/ZonelyCore/config.yml — डेटाबेस"
+database:
+  type: "MySQL"
+  require-mysql: true
+  fail-open: false
+  mysql:
+    hikari: true
+    mariadb: false
+    host: "DATABASE_HOST"
+    port: "3306"
+    name: "DATABASE_NAME"
+    username: "DATABASE_USER"
+    password: "DATABASE_PASSWORD"
+```
+
+</div>
+
+**host**, **name**, **username** और **password** अपने स्वयं के कनेक्शन के साथ फ़ील्ड भरें। अपने द्वारा उपयोग किए गए डेटाबेस के अनुसार MySQL या MariaDB ड्राइव वरीयता चुनें।
+
+<a id="ceza-sistemi"></a>
+
+## सजा मॉड्यूल तैयार करें
+
+<div className="zn-developer-code">
+
+```yaml title="प्लगइन्स/ZonelyCore/config.yml — सजा"
+punishments:
+  enabled: true
+  allow:
+    ban: true
+    mute: true
+    warning: true
+  history:
+    page-size: 10
+  default-reason: "कोई कारण नहीं दिया गया"
+```
+
+</div>
+
+**Add-ons → अपलोड → Penal कॉन्फ़िगरेशन → Edit** से पैनल **प्रणाली** प्रदाता का चयन करें। निषिद्ध, सुस्टुरमा और अलर्ट लॉग [दंड](/hi/guides/blocked-users) अनुभाग का अनुसरण करें।
+
+## स्टोर सर्वर कनेक्ट करें
+
+प्रबंधन पैनल **स्टोर → सर्वर** भाग को खुला है। नया सर्वर जोड़ें या संबंधित रिकॉर्ड संपादित करें। **ZonelyCore** लिंक का चयन करें। इस सर्वर का टोकन मूल्य प्लगइन **वेब टोकन** मैच की स्टोर सेटिंग में है। स्टोर मॉड्यूल के अन्य विकल्प [स्टोर गाइड](https://github.com/zonely-gen-tr/ZonelyCore/blob/main/docs/MAGAZA.md) के अनुसार पूरा करें।
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-core-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1jb3JlLWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tY29yZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLgpLjgpLDgpY3gpLXgpLAg4KSG4KSI4KSq4KWAIOCkj+CkoeCljeCksOClh+CkuCwg4KSQ4KShLeCkkeCkqCDgpKrgpYvgpLDgpY3gpJ8sIOCkn+Cli+CkleCkqCIsImxvY2FsZSI6ImhpIiwibGF5b3V0Ijp7IndpZHRoIjo3NzMsImhlaWdodCI6NTEyLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo3MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjYwNzQyMTg3NSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjY4OTQ1MzEyNSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjYwNzQyMTg3NSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjcxMjg5MDYyNSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjc5NDkyMTg3NSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjcxMjg5MDYyNSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjgxODM1OTM3NSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjk0NDY3MTYzMDg1OTM3NSwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjgxODM1OTM3NSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tY29yZS5wbmciLCJoaSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLWNvcmUtaGkucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-core-hi.png" alt="Server IP Address, Add-on Port, Token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. सर्वर आईपी पता">Enter अपने सर्वर विन्यास में प्रतिकार।</Card>
+  <Card title="2. ऐड-ऑन पोर्ट">Enter अपने सर्वर विन्यास में प्रतिकार।</Card>
+  <Card title="3. टोकन">Enter अपने सर्वर विन्यास में प्रतिकार।</Card>
+</CardGroup>
+
+इस पंजीकरण को उत्पाद के वितरण लक्ष्य के रूप में चुनें। सर्वर को पुनः आरंभ करने के बाद, SQL लिंक और आपके द्वारा उपयोग किए जाने वाले मॉड्यूल के आरंभ रिकॉर्ड की समीक्षा करें।
+
+[आपराधिक प्रदाता](/hi/guides/addons/penalty-configuration)· [सर्वर](/hi/guides/servers)· [कनेक्शन और उपकरण](/hi/integrations/overview)

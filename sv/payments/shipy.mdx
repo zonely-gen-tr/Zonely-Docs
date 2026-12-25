@@ -1,0 +1,45 @@
+---
+title: "Shipy"
+description: "Lägg till Shipy API-nyckel till betalningsrekord."
+icon: "/images/doc-icons/odemeler--shipy.svg"
+---
+
+<img src="/images/doc-icons/odemeler--shipy.svg" alt="Shipy logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Lägg till Shipy API nyckel till betalningsrekord.
+
+## Få leverantörsinformation
+
+Förbered API-nyckeln för betalningsintegration i Shipy-medlemspanel.
+
+
+
+## Förbered Zonely rekord
+
+Ledningspanelen **Store → Betalningsmetoder** öppnar delen. **Lägg till betalningsmetod** förbereder ny registrering med; **Titel** typ namnet för att visa användaren på fältet. Från infrastrukturlistan **Shipy** Select.
+
+| Zonely Area | Information för att ange |
+| --- | --- |
+| **Shipy Password** | Fartygsbetalning API nyckel; Använd integreringsnyckeln istället för kontoinloggningslösenord. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-shipy-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNoaXB5LXN2LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1zaGlweS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTaGlweSBQYXNzd29yZCIsImxvY2FsZSI6InN2IiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6MTAwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMjksIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjcxLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMjksInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktc2hpcHkucG5nIiwic3YiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNoaXB5LXN2LnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-shipy-sv.png" alt="Shipy Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Shipy Password">Enter Shipy Password information på samma leverantörskonto.</Card>
+</CardGroup>
+
+## Anslut meddelandeadressen
+
+När du har loggat in **Edit** Reopen med. **Callback URL** Få full adress på denna slip med kopiaknappen på linjen. Överför denna adress, inklusive meddelandefältet i leverantören, frågaparametrar.
+
+Match Shipy-meddelandeområde med Callback URL-värdet av detta rekord. Uppdatera betalningsrekordet när du ändrar nyckeln.
+
+## Följ processen
+
+Betalning **Store → Betalningar** Öppna från avsnittet. Jämför leverantörens transaktionsnummer, belopp och betalningsstatus med motsvarande registrering. Produkten övervakas från separata poster med balansbelastningen.
+
+[Shipy leverans](https://www.shipy.net/) · [Betalningsregister och historia](/sv/guides/payment-gateways) · [Betalningsmetoder](/sv/payments/overview)

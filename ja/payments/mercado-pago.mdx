@@ -1,0 +1,45 @@
+---
+title: "Mercado Pago"
+description: "メルカードのパゴアプリのアクセスと通知情報を接続します。"
+icon: "/images/doc-icons/odemeler--mercado-pago.png"
+---
+
+<img src="/images/doc-icons/odemeler--mercado-pago.png" alt="Mercado Pago logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+メルカードのパゴアプリのアクセスと通知情報を接続します。
+
+## 口座の詳細情報を用意する
+
+Mercado Pago Developersは、**統合の仕組み** セクションからアプリを開きます。 あなたの環境は、認証情報ページ **アクセストークン** 値を取得します。
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-mercado-pago-1-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEtamEucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi55Sf55Sj44Ki44Kv44K744K544OI44O844Kv44OzIiwibG9jYWxlIjoiamEiLCJsYXlvdXQiOnsid2lkdGgiOjk3MSwiaGVpZ2h0IjoxMDYsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjkyMywiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNTQ1ODI5MDQyMjI0NTEwOCwieSI6MC4yNjQxNTA5NDMzOTYyMjY0LCJ4MiI6MC45MzA5OTg5NzAxMzM4ODI2LCJ5MiI6MC42NDE1MDk0MzM5NjIyNjQxLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0MTI5NzYzMTMwNzkzLCJ5IjowLjI2NDE1MDk0MzM5NjIyNjQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1tZXJjYWRvLXBhZ28tMS5wbmciLCJqYSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1tZXJjYWRvLXBhZ28tMS1qYS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-mercado-pago-1-ja.png" alt="Production Access token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 生産アクセストークン">Copy 生産環境のアクセストークン値。</Card>
+</CardGroup>
+
+## 支払い記録を作成する
+
+管理パネル **ストア → 支払い方法** は、その部分を開きます。 **支払い方法を追加** は、新規登録の準備をします。 **タイトル** は、ユーザーにフィールドに表示する名前を入力します。 インフラストラクチャリストから **メルカードパゴ** 選択し、次の情報を入力します。
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **アクセストークン** | アプリの特定アクセストークン値 |
+| **カントリー** | メルマド・パゴはお客様のアカウントが接続されている国です |
+| **Webhook シークレット** | 同じアプリケーションのWebhooksセクションで与えられた署名の鍵 |
+
+## 通知と環境設定
+
+App Webhooks セクションで支払い通知の対象を定義します。同じアプリケーションの登録と Webhook シークレット情報でコールバック URL 値を使用します。国の選択は、アプリケーションアカウントとコレクション通貨に一致する必要があります。
+
+**編集** でリオープンしたあと。**コールバック URL** 行のコピーボタンでこのスリップのアドレスをフル取得します。このアドレスをプロバイダの通知フィールド、クエリパラメータを含む転送します。
+
+## 支払追跡
+
+取引番号、金額、支払い状況 **ストア → お支払い** セクションに従ってください。 Zonely の登録は、プロバイダ登録と同じ操作が表示されます。 注文から製品配送を確認してください。
+
+[メルカードのパゴ文書](https://www.mercadopago.com.br/developers/ja/docs/your-integrations/credentials) · [支払い記録と履歴](/ja/guides/payment-gateways) · [支払い方法](/ja/payments/overview)

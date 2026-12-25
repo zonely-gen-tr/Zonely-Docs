@@ -1,0 +1,98 @@
+---
+title: "LuckPerms"
+description: "Conecte os papéis do site para jogar em grupos na loja comum MySQL e dar autorização sem chumbo."
+icon: "/images/doc-icons/baglantilar--luckperms.svg"
+---
+
+A conexão da LuckyPerms permite que os papéis no site se integrem com os grupos de permissão do lado do jogo.
+
+<Note>
+**Estrutura conjunta e atraso zero:** Zonely é o principal sistema de papel e tabelas SkinsRstorer estão em estrutura comum. Este é um sistema muito mais otimizado sem custo de mesa extra ou um servidor de relé externo.
+</Note>
+
+## Instale o LuckyPerms
+
+[Página de download da LuckPerms](https://luckperms.net/download/) Obtenha o arquivo que se encaixa na plataforma do servidor, seque o plugin e crie o primeiro arquivo definido, no Bukkit **plug-ins/LuckPerms/config.yml** o arquivo é usado.
+
+## Prepare o armazenamento MySQL
+
+Zonely Painel **Configurações → Banco de Dados** Pegue o endereço, porta, nome e acesso do seu próprio banco de dados. **Construtor de Integração → LuckPerms** Você pode obter o rascunho de conexão da seção.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-03-pt-BR.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLXB0LUJSLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTZWxlY2lvbmUgbyBwbHVnaW4sIHByw6ktY29uZmlndXJhZG8iLCJsb2NhbGUiOiJwdC1CUiIsImxheW91dCI6eyJ3aWR0aCI6MTE0OCwiaGVpZ2h0Ijo1MTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQwMDY5Njg2NDExMTQ5ODIsInkiOjAuMTM2MTg2NzcwNDI4MDE1NTUsIngyIjowLjI1NDM1NTQwMDY5Njg2NDEzLCJ5MiI6MC41NDA4NTYwMzExMjg0MDQ2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI2MzA2NjIwMjA5MDU5MjM0LCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzUyNjEzMjQwNDE4MTE4NiwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwieDIiOjAuOTU5OTMwMzEzNTg4ODUwMiwieTIiOjAuODM2NTc1ODc1NDg2MzgxMywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Njg2NDExMTQ5ODI1Nzg0LCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLnBuZyIsInB0LUJSIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1wdC1CUi5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-03-pt-BR.png" alt="Select the plugin, Pre-configured" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Selecione o plugin">Abra o rascunho de configuração do plugin que você vai conectar.</Card>
+  <Card title="2. Pronto para a confusão.">Copiar a partição produzida por seu próprio link.</Card>
+</CardGroup>
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/LuckPerms/config.yml"
+storage-method: mysql
+data:
+  address: db.example.com:3306
+  database: DATABASE_NAME
+  username: DATABASE_USER
+  password: 'DATABASE_PASSWORD'
+  table-prefix: 'zonely_perms_'
+sync-minutes: 1
+```
+
+</div>
+
+**mesa-prefixo** valor **- Não, não, não.** igual a **1** as atualizações no armazém são tomadas em intervalos de um minuto.
+
+---
+
+## Autorização e atribuição de papéis sem liderança
+
+Você pode exportar diretamente o papel das autorizações do jogo do comando do console ou entrega sem esperar.
+
+### Conecte-se ao grupo de jogo com a bola
+
+Zonely no painel de gestão:
+**Users → Roller → Role Insert**
+
+1. Nome do tipo (por exemplo, `VIP`).
+2. **Authorization → Authorization Permissões** adicionam nós de grupo ao campo (por exemplo, `group.vip`) uma mesma ilha no lado da LuckPerms `vip` grupo deve ser definido.
+3. Papel das permissões no site **Licenças** Selecione na aba.
+
+### 2. Definir a duração do papel
+
+**Duração** Selecione o tipo de validade da autorização na aba:
+* **Ilimitado:** define autorização permanente.
+* **Limitado:** define autorização automática de escudo após um determinado tempo (por exemplo, `30d` = 30 dias, `10m` = 10 minutos).
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r11-sure-pt-BR.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLXB0LUJSLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUaXBvIGRlIHRlbXBvLCB0ZW1wbyBkZSBwYXBlbCIsImxvY2FsZSI6InB0LUJSIiwibGF5b3V0Ijp7IndpZHRoIjo5MzksImhlaWdodCI6Mjk4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo4OTEsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDYzODk3NzYzNTc4Mjc0NzYsInkiOjAuMjg0ODE1NDM2MjQxNjEwNzYsIngyIjowLjkzNjEwMjIzNjQyMTcyNTIsInkyIjowLjQyNTc1NTAzMzU1NzA0Njk3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0NzgxNjgyNjQxMTA3NTYsInkiOjAuMjg0ODE1NDM2MjQxNjEwNzYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA2Mzg5Nzc2MzU3ODI3NDc2LCJ5IjowLjY1MjI2NTEwMDY3MTE0MSwieDIiOjAuOTM2MTAyMjM2NDIxNzI1MiwieTIiOjAuNzk5OTE2MTA3MzgyNTUwNCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDc4MTY4MjY0MTEwNzU2LCJ5IjowLjY1MjI2NTEwMDY3MTE0MSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS5wbmciLCJwdC1CUiI6Ii9pbWFnZXMvcGFuZWwvcm9sZXMtZ3VpZGUtMjAyNjEwMjUvcjExLXN1cmUtcHQtQlIucG5nIn19 */}
+<img src="/images/panel/roles-guide-20261025/r11-sure-pt-BR.png" alt="Time Type, Role Time" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="Tipo de tempo 1.">Selecione o tipo de papel limitado ou ilimitado.</Card>
+  <Card title="2 - Hora do papel">Enter o tempo de validade para autorização limitada.</Card>
+</CardGroup>
+
+### 3. Conecte-se ao usuário ou armazene o produto
+
+<Tabs>
+<Tab title="Tarefa direta para o usuário.">
+**Rolo → Role Ver** Digite a tela. Selecione o nome de usuário e o papel que você cria. **zonely_perms_** Quando você pressiona o botão, a autorização é escrita no banco de dados instantaneamente. Se o jogador está no jogo `sync-minutes` No período, o momento em que o jogo está conectado ao servidor é ativado.
+</Tab>
+<Tab title="Marcação automática com produto de loja">
+**Loja → Produtos** Edita o produto VIP que será vendido na seção. **General → Roller a ser designado** Seleciona o papel que você prepara do campo e salva o produto.
+</Tab>
+</Tabs>
+
+### 4. Siga o tempo restante
+
+Quando você abre o registro do usuário na página do rolo, você pode ver o tempo restante e a data do fim do ícone do relógio, próximo à duração da função de duração.
+
+---
+
+[SortePerms fonte oficial](https://github.com/LuckPerms/LuckPerms) · [Papel](/pt-BR/guides/permissions) · [Produtos](/pt-BR/guides/products) · [Conexões e ferramentas](/pt-BR/integrations/overview)

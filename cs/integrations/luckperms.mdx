@@ -1,0 +1,98 @@
+---
+title: "LuckPerms"
+description: "Připojte stránky rolí hrát skupiny ve společném MySQL obchodě a dát bezolovnaté oprávnění."
+icon: "/images/doc-icons/baglantilar--luckperms.svg"
+---
+
+Spojení LuckPerms umožňuje integrovat role na webu s povolenými skupinami na straně hry.
+
+<Note>
+**Společná struktura a nulová prodleva:** ZonelyHlavní systém rolí a tabulky SkinsRestorer jsou ve společné struktuře. Jedná se o mnohem optimalizovanější systém bez dodatečných nákladů na stůl nebo externí relé server. Hráč se odráží v roli a autoritu definované z webu při vstupu na server přímo do hry.
+</Note>
+
+## Instalovat LuckPerms
+
+[Od stránky ke stažení LuckPerms](https://luckperms.net/download/) Získejte soubor, který vyhovuje platformě vašeho serveru. Vysušte plugin a vytvořte první soubor. Na Bukkit **plug-ins/LuckPerms/config.yml** je soubor použit.
+
+## Připravte sklad MySQL
+
+Zonely panel **Nastavení → Databáze** otevře část. Získejte adresu, port, jméno a informace o přístupu do vaší databáze. **Integrační stavitel → LuckPerms** Můžete získat návrh připojení z sekce.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-03-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLWNzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJWeWJlcnRlIG1vZHVsLCBQcmUtIG5ha29uZmlndXJvdsOhbm8iLCJsb2NhbGUiOiJjcyIsImxheW91dCI6eyJ3aWR0aCI6MTE0OCwiaGVpZ2h0Ijo1MTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQwMDY5Njg2NDExMTQ5ODIsInkiOjAuMTM2MTg2NzcwNDI4MDE1NTUsIngyIjowLjI1NDM1NTQwMDY5Njg2NDEzLCJ5MiI6MC41NDA4NTYwMzExMjg0MDQ2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI2MzA2NjIwMjA5MDU5MjM0LCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzUyNjEzMjQwNDE4MTE4NiwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwieDIiOjAuOTU5OTMwMzEzNTg4ODUwMiwieTIiOjAuODM2NTc1ODc1NDg2MzgxMywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Njg2NDExMTQ5ODI1Nzg0LCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLnBuZyIsImNzIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1jcy5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-03-cs.png" alt="Select the plugin, Pre-configured" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Vyberte modul">Otevřít konfigurační návrh plugin budete připojit.</Card>
+  <Card title="2. Předobchodní nastavení">Kopírovat oddíl vytvořený vlastním odkazem.</Card>
+</CardGroup>
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/LuckPerms/config.yml"
+storage-method: mysql
+data:
+  address: db.example.com:3306
+  database: DATABASE_NAME
+  username: DATABASE_USER
+  password: 'DATABASE_PASSWORD'
+  table-prefix: 'zonely_perms_'
+sync-minutes: 1
+```
+
+</div>
+
+**tabulková prefix** hodnota **- To je v pořádku.** Match jako. **Sync-minutes: 1**Aktualizace ve skladu jsou přijímány v minutových intervalech. Uložit soubor a restartovat herní server.
+
+---
+
+## Bezolovnatý autorizace a role zadání
+
+Můžete přímo exportovat roli in- game autorizací z příkazu konzole nebo doručení bez čekání.
+
+### 1. Připojte se ke skupině s míčem
+
+Zonely v řídícím panelu:
+**Users → Roller → Role Insert**
+
+1. Typ názvu role (např. `VIP`).
+2. **Hra Authorization → Authorization oprávnění** přidat skupinové uzly do pole (např. `group.vip`). Stejný ostrov na straně LuckPerms `vip` skupiny by měl být definován.
+3. Úloha oprávnění na místě **Povolení** Vyberte si z karty.
+
+### 2. Nastavit délku role
+
+**Doba trvání** Vyberte typ platnosti oprávnění na záložce:
+* **Neomezené:** Definuje trvalé povolení.
+* **Omezeno:** Definuje automatickou autorizaci štítů po určité době (např.... `30d` = 30 dní, `10m` = 10 minut).
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r11-sure-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLWNzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUeXAgxI1hc3UsIMSNYXMgcm9sZSIsImxvY2FsZSI6ImNzIiwibGF5b3V0Ijp7IndpZHRoIjo5MzksImhlaWdodCI6Mjk4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo4OTEsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDYzODk3NzYzNTc4Mjc0NzYsInkiOjAuMjg0ODE1NDM2MjQxNjEwNzYsIngyIjowLjkzNjEwMjIzNjQyMTcyNTIsInkyIjowLjQyNTc1NTAzMzU1NzA0Njk3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0NzgxNjgyNjQxMTA3NTYsInkiOjAuMjg0ODE1NDM2MjQxNjEwNzYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA2Mzg5Nzc2MzU3ODI3NDc2LCJ5IjowLjY1MjI2NTEwMDY3MTE0MSwieDIiOjAuOTM2MTAyMjM2NDIxNzI1MiwieTIiOjAuNzk5OTE2MTA3MzgyNTUwNCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDc4MTY4MjY0MTEwNzU2LCJ5IjowLjY1MjI2NTEwMDY3MTE0MSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS5wbmciLCJjcyI6Ii9pbWFnZXMvcGFuZWwvcm9sZXMtZ3VpZGUtMjAyNjEwMjUvcjExLXN1cmUtY3MucG5nIn19 */}
+<img src="/images/panel/roles-guide-20261025/r11-sure-cs.png" alt="Time Type, Role Time" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Typ času">Vyberte omezený nebo neomezený typ role.</Card>
+  <Card title="2. Čas na roli">Zadejte dobu platnosti omezeného povolení.</Card>
+</CardGroup>
+
+### 3. Připojte se k uživateli nebo produktu pro obchod
+
+<Tabs>
+<Tab title="Přímé přiřazení uživateli">
+**Roller → Role Ver** Zadejte obrazovku. Vyberte uživatelské jméno a roli, kterou vytvoříte. **zonely_perms_** Když stisknete tlačítko, autorizace je zapsána v databázi okamžitě. Pokud je hráč ve hře `sync-minutes` V období, kdy je hra připojena k serveru, je aktivován okamžik.
+</Tab>
+<Tab title="Automatické domlouvání s produktem pro obchod">
+**Skladovat → Produkty** Upravit produkt VIP, který má být prodán v sekci. **Obecné → Válec, který má být přidělen** Vyberte si roli, kterou připravíte z pole a uložit produkt. Po dokončení nákupu je funkce a autorita definována okamžitě bez dodání.
+</Tab>
+</Tabs>
+
+### 4. Následujte zbývající čas
+
+Když otevřete uživatelský záznam na stránce válečku, můžete si zobrazit zbývající čas a datum konce ikony hodin vedle doby trvání role. Když vyprší čas, systém automaticky ukončí roli a in- game LuckPerms oprávnění.
+
+---
+
+[Oficiální zdroj LuckPerms](https://github.com/LuckPerms/LuckPerms) · [Role](/cs/guides/permissions) · [Produkty](/cs/guides/products) · [Spojovací a nástrojové nástroje](/cs/integrations/overview)

@@ -1,0 +1,86 @@
+---
+title: "НЛОГИН"
+description: "Сопоставьте столбцы учетных записей и формат пароля с nLogin."
+icon: "/images/doc-icons/baglantilar--nlogin.svg"
+---
+
+Имя пользователя, пароль и вспомогательные области учетной записи устанавливаются в соответствии с той же структурой таблицы в соединении nLogin. Zonely **новостной список** Подготовьте столбцы, которые нужны nLogin при использовании таблицы.
+
+## Установить дистрибуцию
+
+[nLogin из руководства по установке](https://docs.nickuc.com/nlogin/) Выберите пакет, который подходит вашему серверу или прокси-структуре. Остановите сервер после создания файлов настроек. На одном сервере файл **plug-in/nLogin/config.yml** редактируется; для прокси-версии [Прокси-инсталляция](https://docs.nickuc.com/nlogin/proxy/setup/) Следуйте.
+
+## Подключите таблицу счетов
+
+Панель Zonely **Настройки → База данных** открывают часть. Получите адрес, порт, имя и информацию доступа собственной базы данных. Доступный **database** Сопоставьте ссылку и столбцы таблиц в разделе:
+
+<div className="zn-developer-code">
+
+```yaml title="nLogin config.yml · база данных и отображение полей"
+database:
+  type: MySQL
+  remote:
+    hostname: 'DATABASE_HOST:3306'
+    database: 'DATABASE_NAME'
+    username: 'DATABASE_USER'
+    password: 'DATABASE_PASSWORD'
+    properties:
+      useUnicode: true
+      characterEncoding: 'utf8'
+  pool-settings:
+    maximum-pool-size: 10
+    minimum-idle: 10
+    maximum-lifetime: 1800000
+    connection-timeout: 5000
+  table:
+    account:
+      table-name: 'userslist'
+      columns:
+        ai: 'ai'
+        last-name: 'nick'
+        unique-id: 'unique_id'
+        mojang-id: 'mojang_id'
+        bedrock-id: 'bedrock_id'
+        password: 'password'
+        premium: 'premium'
+        last-ip: 'last_ip'
+        last-seen: 'last_seen'
+        creation-date: 'creation_date'
+        email: 'email'
+        discord: 'discord'
+        settings: 'settings'
+    data:
+      table-name: 'nlogin_data'
+      columns:
+        id: 'id'
+        key: 'key'
+        value: 'value'
+```
+
+</div>
+
+Имя плеера **nick**, пароль **password** см. Образец **ай**Вспомогательные столбцы UUID и nLogin должны быть с типами плагина, ожидаемыми в вашей таблице.Если структура таблицы отличается, подготовьте столбцы по существующей схеме; не создавайте вторую диаграмму с таким же названием.
+
+## Создайте пароль
+
+BCRYPT производит стандартный bcrypt на сайте с использованием **M2A** Используйте опцию в структуре конфигурации собственной версии nLogin.
+
+<div className="zn-developer-code">
+
+```yaml title="Настройка версий с разделом root-паролей"
+passwords:
+  hashing:
+    algorithm: 'BCRYPT2A'
+    bcrypt:
+      rounds: 10
+```
+
+</div>
+
+Выход SHA256 другого плагина со старыми записями сайта AuthMe SHA может быть неодинаков. Сопоставьте формат пароля с существующими учетными записями. Сохраните конфигурацию и перезагрузите сервер.
+
+## Поток просмотров
+
+Таблица и **ник** проверяют хеш-настройку, если карта не принята. Используйте регистрацию, логин и изменение пароля в одном макете аккаунта.
+
+[nLogin конфигурация](https://docs.nickuc.com/nlogin/config/template/) · [База данных](/ru/guides/database) · [Соединения и инструменты](/ru/integrations/overview)

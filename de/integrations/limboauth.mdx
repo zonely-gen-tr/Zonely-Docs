@@ -1,0 +1,50 @@
+---
+title: "LimboAuthth"
+description: "Einführungskonfiguration mit Zonely-Konten auf Velocity."
+icon: "/images/doc-icons/baglantilar--limboauth.svg"
+---
+
+LimboAuth bietet Zugriff auf Site-Accounts auf Velocity Proxy. Benutzername Zuordnung **userslist.nick** verwendet das Feld.
+
+## Velocity Packages installieren
+
+[Von LimboAuth Installationsseite](https://github.com/zonely-gen-tr/zonely-limboauth/blob/main/docs/KURULUM.md) Geeignet für die Velocity-Version, die Sie verwenden **LimboAuthth** und **LimboAPI** Get-Distributionen. Zwei JAR-Dateien sind Velocity **plugs/** Legen Sie es in den Ordner. Die Java-Version von Proxy sollte mit den von Ihnen ausgewählten Paketen kompatibel sein.
+
+## Connect Datenbank
+
+Zonely Platte **Einstellungen → Datenbank** Die erste Formation ist eine Formation, die die erste Formation ist. **plug-ins/limboauth/config.yml** Bearbeiten Sie den vorhandenen Datenbankabschnitt in der Datei.
+
+<div className="zn-developer-code">
+
+```yaml title="LimboAuth · Datenbankabschnitt"
+database:
+  storage-type: MYSQL
+  hostname: 'db.example.com:3306'
+  user: 'zonely_game'
+  password: 'DATABASE_PASSWORD'
+  database: 'zonely'
+```
+
+</div>
+
+**hostname** Der Wert enthält die Adresse und den Port zusammen. Kontoname **nick**, Passwort **password** aus der Spalte gelesen. Verwendet für AuthMe **subname** Tragen Sie die Karte nicht zu diesem Link.
+
+## Kontooptionen bearbeiten
+
+<div className="zn-developer-code">
+
+```yaml title="Relevante Hauptoptionen"
+main:
+  protect-website-accounts: true
+  password-change-check-millis: 5000
+```
+
+</div>
+
+**Protect-Website-Accounts** verwaltet, um Site-Accounts vor dem Löschen aus dem Spiel zu schützen. **Passwortänderungs-Prüfung**Der Reflexionsbereich der Passwortänderung in offene Sitzung. Schützen Sie Ihr vorhandenes Passwortformat; bcrypt und alte AuthMe SHA-Einträge werden in den Add-on-Dokumenten erklärt.
+
+## Beziehen Sie sich auf die Lobby
+
+Velocity **velocity.toml** Identifizieren Sie Ihren eigenen Lobby-Server in der Datei. Nach dem Neustart des Proxys überprüfen Sie die Plugin-Installation und den SQL-Link. Überprüfen Sie die Proxy-Server-Adressen, wenn die Anmeldung nicht erfolgreich ist.
+
+[Amtliche Installation](https://github.com/zonely-gen-tr/zonely-limboauth) · [Authme](/de/integrations/authme) · [Verbindungen und Werkzeuge](/de/integrations/overview)

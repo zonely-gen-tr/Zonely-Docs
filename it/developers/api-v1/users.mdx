@@ -1,0 +1,33 @@
+---
+title: "Utenti"
+description: "GET /api/v1/users"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[Riferimento API v1](/it/developers/api-v1)
+
+`GET /api/v1/users` · `GET /api/v1/users/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/users?limit=20&offset=0"
+```
+
+Per le liste, passa next_offset come offset nella richiesta successiva. null indica l’ultima pagina.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/users/1"
+```
+
+Prezzi e saldi sono stringhe decimali. I valori memorizzati non calcolano i totali al pagamento o le scorte delle varianti.
+
+## Campi di risposta
+
+| Campi di risposta | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `username` | `string` / `null` |
+| `credit` | `string` / `null` |
+| `created_at` | `string` / `null` |

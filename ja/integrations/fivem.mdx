@@ -1,0 +1,61 @@
+---
+title: "ZonelyCoreFiveM"
+description: "FiveM ソースと HTTP スクリプト接続を用意します。"
+icon: "/images/doc-icons/baglantilar--fivem.svg"
+---
+
+ZonelyCoreFiveM は、サイトを通じて送信されたコマンドの 5M ソースで動作します。 サーバーアドレス、HTTP ポート、および共通 API キーは、パネル録画で使用されます。
+
+## ソースを配置する
+
+[プロジェクトファイル](https://github.com/zonely-gen-tr/ZonelyCoreFiveM) **resources/zonelycorefivem/** フォルダに置く。 **フリックスマニフェスト.ルーア**、**Server.js** と **config.json** は、このフォルダに直接する必要があります。 ソースを追加して、ファイルを開始します。
+
+<div className="zn-developer-code">
+
+```text title="server.cfg・リソース起動"
+ensure zonelycorefivem
+```
+
+</div>
+
+## キーと権限の編集
+
+<div className="zn-developer-code">
+
+```json title="config.json と関連フィールド"
+{
+  "apiKey": "KENDI_UZUN_BENZERSIZ_ANAHTARIN",
+  "allowedOrigins": ["https://siteadresin.example"],
+  "ipWhitelist": ["203.0.113.10"],
+  "whitelist": ["say", "add_principal", "remove_principal"],
+  "logCommands": true
+}
+```
+
+</div>
+
+**apiKey**は、パネルのAPIキー領域で値に一致させます。 **免責事項**サイトアドレス、Webサーバーの**ipWhitelist** IPアドレス、**whitelist**は、許可されたコマンドを決定します。 サンプルIPではなく、独自のサーバーのIP情報を使用してください。
+
+## HTTPリンクを追加
+
+管理パネル **ストア → サーバー** は、その部分を開きます。 新しいサーバーを追加したり、対応するレコードを編集したりします。 **ゾーンリーコアFiveM** 選択します。 外部からアクセスされた FiveM の TCP/HTTP ポートを入力します。 ソース **設定HttpHandler** を使用します。 初期設定のポート FiveM **endpoint_add_tcp** とリダイレクトをホスティングすることによって決定されます。
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-fivem-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1maXZlbS1qYS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLWZpdmVtLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuOCteODvOODkOODvElQ44Ki44OJ44Os44K544CB44Ki44OJ44Kq44Oz44Od44O844OI44CBQVBJ44Kt44O8IiwibG9jYWxlIjoiamEiLCJsYXlvdXQiOnsid2lkdGgiOjc3MywiaGVpZ2h0Ijo0OTEsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjcyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNTkwNjMxMzY0NTYyMTE4MiwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjY3NjE3MTA3OTQyOTczNTIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC41OTA2MzEzNjQ1NjIxMTgyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNzAwNjEwOTk3OTYzMzQwMSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjc4NjE1MDcxMjgzMDk1NzMsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC43MDA2MTA5OTc5NjMzNDAxLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuODEwNTkwNjMxMzY0NTYyMSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjk0MjMwNTI0NDM5OTE4NTMsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc1NDIwNDM5ODQ0NzYwNywieSI6MC44MTA1OTA2MzEzNjQ1NjIxLCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1maXZlbS5wbmciLCJqYSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLWZpdmVtLWphLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-fivem-ja.png" alt="Server IP Address, Add-on Port, API Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. サーバーIPアドレス">サーバ設定のカウンターネスを入力します。</Card>
+  <Card title="2. アドオンポート">サーバ設定のカウンターネスを入力します。</Card>
+  <Card title="3. APIキー">サーバ設定のカウンターネスを入力します。</Card>
+</CardGroup>
+
+ソースを再起動し、対応するサーバーレコードに製品を接続します。製品コマンドの最初の単語は、ソースで許可されているコマンドの中であるはずです。
+
+## エラーを取ら
+
+401 応答で API キーとサーバークロックをチェックします。 IP、原点、コマンドのパーミッションは 403 応答でチェックします。 ソースフォルダー名とソースは 404 応答で始まります。 外部の TCP へのアクセスを参照してください。
+
+[溶接構成](https://github.com/zonely-gen-tr/ZonelyCoreFiveM/blob/main/config.json) · [サーバー](/ja/guides/servers#zonelycorefivem) · [接続とツール](/ja/integrations/overview)

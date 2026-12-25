@@ -1,0 +1,56 @@
+---
+title: "ARK RCON"
+description: "Uzak konsol ayarlarını sunucu kaydıyla eşleştirin."
+icon: "/images/doc-icons/baglantilar--ark-rcon.svg"
+---
+
+ARK RCON bağlantısıyla mağaza komutlarını oyun sunucusunun konsoluna gönderebilirsiniz. Önce sunucuda uzak konsolu, ardından paneldeki kaydı hazırlayın.
+
+## Sunucu dosyasını düzenleyin
+
+Sunucuyu durdurup Windows için **ShooterGame/Saved/Config/WindowsServer/** veya Linux için **LinuxServer/** dizinindeki **GameUserSettings.ini** dosyasını açın. Mevcut ilgili bölümde şu ayarları kullanın:
+
+<div className="zn-developer-code">
+
+```ini title="GameUserSettings.ini · ilgili bölüm"
+[ServerSettings]
+RCONEnabled=True
+RCONPort=27020
+ServerAdminPassword=KENDI_UZUN_BENZERSIZ_ADMIN_SIFREN
+```
+
+</div>
+
+Linux ASE kurulumunda dosya **LinuxServer** dizinindedir. Survival Ascended kullanıyorsanız dağıtımın gerçek yapılandırma konumunu esas alın. Kaydedip sunucuyu yeniden başlatın. Hosting paneliniz dosyayı yeniden oluşturuyorsa kalıcı ayarı panelden de düzenleyin.
+
+## Panel kaydını ekleyin
+
+Yönetim panelinde **Mağaza → Sunucular** bölümünü açın. Yeni sunucu ekleyin veya ilgili kaydı düzenleyin. Oyununuza ait kayıtta **RCON** bağlantısını seçin.
+
+| Panel alanı | Karşılığı |
+| --- | --- |
+| Sunucu adresi | Web sunucusundan erişilen oyun sunucusu adresi. |
+| RCON Portu | RCON hizmetinin dış TCP portu. |
+| RCON Şifresi | ServerAdminPassword değeri. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-rcon.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1yY29uLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcmNvbi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTdW51Y3UgSVAgQWRyZXNpLCBSQ09OIFBvcnR1LCBSQ09OIMWeaWZyZXNpIiwibG9jYWxlIjoidHIiLCJsYXlvdXQiOnsid2lkdGgiOjc3MywiaGVpZ2h0IjoyNjIsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjcyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuMzE2NzkzODkzMTI5NzcwOTYsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC40NzcwOTkyMzY2NDEyMjE0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuMzE2NzkzODkzMTI5NzcwOTYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC41MjI5MDA3NjMzNTg3Nzg3LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNjgzMjA2MTA2ODcwMjI5LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNTIyOTAwNzYzMzU4Nzc4NywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjcyOTAwNzYzMzU4Nzc4NjMsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC44ODkzMTI5NzcwOTkyMzY2LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNzI5MDA3NjMzNTg3Nzg2MywidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-rcon.png" alt="Sunucu IP Adresi, RCON Portu, RCON Şifresi" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Sunucu IP Adresi">Sunucu yapılandırmanızdaki karşılığını girin.</Card>
+  <Card title="2. RCON Portu">Sunucu yapılandırmanızdaki karşılığını girin.</Card>
+  <Card title="3. RCON Şifresi">Sunucu yapılandırmanızdaki karşılığını girin.</Card>
+</CardGroup>
+
+Oyun bağlantısının UDP portu ile RCON TCP erişimini ayrı hazırlayın. Örnekteki 27020 yerine hostingin ayırdığı RCON portunu kullanın.
+
+## Ürünü sunucuya bağlayın
+
+Ürün kaydında bu teslim sunucusunu seçin. Komutu oyunun konsol sözdizimine göre yazın. Oyuncu kimliği ve komutu sağlayan mod/eklenti de doğru olmalıdır.
+
+Zaman aşımında adres ve TCP erişimini; doğrulama hatasında aktif konsol şifresini inceleyin. Bağlantı çalışıp teslim gerçekleşmiyorsa ürünün komutunu kontrol edin.
+
+[Sunucu kaynağı](https://ark.wiki.gg/wiki/Dedicated_Server_Setup) · [Ortak RCON alanları](/guides/servers#rcon) · [Bağlantılar ve araçlar](/integrations/overview)

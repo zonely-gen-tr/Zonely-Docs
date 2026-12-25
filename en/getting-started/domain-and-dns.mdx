@@ -1,0 +1,27 @@
+---
+title: "Domain and DNS"
+description: "Point the domain to your server and check HTTPS before installation."
+icon: "/images/doc-icons/baslangic--alan-adi-ve-dns.svg"
+---
+
+## Connect the domain
+
+1. Add the domain to your hosting panel. Note the document root and server address.
+2. Use the destination supplied by your host for the root domain in your DNS panel. Record existing values before changing a live site.
+3. If you use www, point it to the same site. Verify that the certificate covers the addresses you use.
+
+## Test before setup
+
+Open your HTTPS address in the browser. If you see another site, check the domain mapping and document root. Resolve any certificate warning before entering credentials.
+
+## Additional services
+
+Point each service subdomain to the machine that runs it. The site and its services can run on different hosts.
+
+`oyun.example.com` · `rtc.example.com` · `afk.example.com` · `waf.example.com`
+
+These addresses are examples. If services share a host, decide which application will listen on ports 80 and 443 before starting them.
+
+**Related guides**
+
+[Install Zonely](/en/getting-started/installation) · [Domain connection problems](/en/troubleshooting/domain-and-dns)

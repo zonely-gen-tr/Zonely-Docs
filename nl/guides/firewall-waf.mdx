@@ -1,0 +1,42 @@
+---
+title: "Firewall en verkeer"
+description: "Configureer de ingebouwde webbeveiliging en sluit het optionele web- en spelgateway aan."
+icon: "/images/doc-icons/rehberler--guvenlik-duvari.svg"
+---
+
+Ingebouwde beschermingscontroles verzoeken die de PHP-toepassing bereiken. Selecteer een tijdbereik in het tabblad verkeer om trends te bekijken. Land details verschijnen wanneer locatiegegevens beschikbaar zijn.
+
+<a className="zn-doc-figure" href="/images/guide-202612/nl/security.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9ubC9zZWN1cml0eS5wbmciLCAib3JpZ2luYWxTcmMiOiAiL2ltYWdlcy9ndWlkZS0yMDI2MTIvbmwvc2VjdXJpdHktc291cmNlLnBuZyIsICJhbHQiOiAiSVAgYmVzY2hlcm1pbmcgZW4gZXh0ZXJuZSBmaXJld2FsbCB0YWJzIiwgImh0bWxJbWFnZSI6IHRydWUsICJsb2NhbGUiOiAibmwiLCAibGF5b3V0IjogeyJ3aWR0aCI6IDEyMzAsICJoZWlnaHQiOiAxNTcsICJpbWFnZVgiOiAwLCAiaW1hZ2VZIjogMCwgImltYWdlV2lkdGgiOiAxMjMwLCAiYmFja2dyb3VuZCI6ICIjMGIxMTFiIiwgInRyYW5zcGFyZW50IjogZmFsc2V9LCAic2hhcGVzIjogW3sidHlwZSI6ICJyZWN0IiwgIngiOiAwLjExNjU3NTU5MTk4NTQyODA1LCAieSI6IDAuNDg1NzE0Mjg1NzE0Mjg1NywgIngyIjogMC4yNDQ5OTA4OTI1MzE4NzYxNCwgInkyIjogMC44MjE0Mjg1NzE0Mjg1NzE0LCAiY29sb3IiOiAiIzYwYTVmYSIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuMDE1NDgyNjk1ODEwNTY0NjYzLCAieSI6IDAuNjU3MTQyODU3MTQyODU3MSwgImNvbG9yIjogIiM2MGE1ZmEiLCAidGV4dCI6ICIxIiwgIndpZHRoIjogMiwgInVuaXQiOiAxfSwgeyJ0eXBlIjogInJlY3QiLCAieCI6IDAuNTAxODIxNDkzNjI0NzcyNCwgInkiOiAwLjQ4NTcxNDI4NTcxNDI4NTcsICJ4MiI6IDAuNjE0NzU0MDk4MzYwNjU1OCwgInkyIjogMC44MjE0Mjg1NzE0Mjg1NzE0LCAiY29sb3IiOiAiI2IxOTZmZiIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuNjMyMDU4Mjg3Nzk1OTkyNywgInkiOiAwLjY1NzE0Mjg1NzE0Mjg1NzEsICJjb2xvciI6ICIjYjE5NmZmIiwgInRleHQiOiAiMiIsICJ3aWR0aCI6IDIsICJ1bml0IjogMX1dfQ== */}
+<img src="/images/guide-202612/nl/security.png" alt="IP bescherming en externe firewall tabs" />
+{/* ze:END */}
+</a>
+
+1. Beoordelen drempels voor mislukte logins, onjuiste verificatiecodes en regelovertredingen in IP-bescherming. Stel de observatieperiode en blokduur apart in.
+2. Gebruik het externe beschermingstabblad om verkeer te routeren via uw eigen proxy. Ingebouwde regels werken zonder een apart pakket.
+
+## Externe bescherming van web- en spellen
+
+**WAF** · [Windows](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Windows.zip) · [Linux](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Linux.zip) · [SHA256](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest)
+
+[Lees de installatiegids voor service](/nl/guides/service-installation)
+
+Controleer of de origin webserver werkt via HTTPS voor installatie. Stel het publieke IPv4-adres in in de configuratie. Voor de game gateway, geef ook het adres en de poort van de spelserver op.
+
+`setup.json → site` · `origin` · `game_origin` · `game_port`
+
+<a className="zn-doc-figure" href="/images/guide-202612/nl/edge.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9ubC9lZGdlLnBuZyIsICJvcmlnaW5hbFNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9ubC9lZGdlLXNvdXJjZS5wbmciLCAiYWx0IjogIkV4dGVybmUgZmlyZXdhbGx2ZXJiaW5kaW5nIiwgImh0bWxJbWFnZSI6IHRydWUsICJsb2NhbGUiOiAibmwiLCAibGF5b3V0IjogeyJ3aWR0aCI6IDY5MiwgImhlaWdodCI6IDQ3MywgImltYWdlWCI6IDAsICJpbWFnZVkiOiAwLCAiaW1hZ2VXaWR0aCI6IDY5MiwgImJhY2tncm91bmQiOiAiIzBiMTExYiIsICJ0cmFuc3BhcmVudCI6IGZhbHNlfSwgInNoYXBlcyI6IFt7InR5cGUiOiAicmVjdCIsICJ4IjogMC4wNzQ0MzM2NTY5NTc5Mjg4LCAieSI6IDAuNDc2MzAzMzE3NTM1NTQ1LCAieDIiOiAwLjkyNTU2NjM0MzA0MjA3MTIsICJ5MiI6IDAuNTkwMDQ3MzkzMzY0OTI5LCAiY29sb3IiOiAiIzYwYTVmYSIsICJ3aWR0aCI6IDIuNSwgInVuaXQiOiAxLCAiZmlsbCI6IGZhbHNlLCAidGhlbWUiOiAiY3VzdG9tIn0sIHsidHlwZSI6ICJudW1iZXIiLCAieCI6IDAuMDQzNjg5MzIwMzg4MzQ5NTE2LCAieSI6IDAuNTMzMTc1MzU1NDUwMjM3LCAiY29sb3IiOiAiIzYwYTVmYSIsICJ0ZXh0IjogIjEiLCAid2lkdGgiOiAyLCAidW5pdCI6IDF9LCB7InR5cGUiOiAicmVjdCIsICJ4IjogMC4wNzQ0MzM2NTY5NTc5Mjg4LCAieSI6IDAuNjY1ODc2Nzc3MjUxMTg0OSwgIngyIjogMC45MjU1NjYzNDMwNDIwNzEyLCAieTIiOiAwLjc3OTYyMDg1MzA4MDU2ODcsICJjb2xvciI6ICIjYjE5NmZmIiwgIndpZHRoIjogMi41LCAidW5pdCI6IDEsICJmaWxsIjogZmFsc2UsICJ0aGVtZSI6ICJjdXN0b20ifSwgeyJ0eXBlIjogIm51bWJlciIsICJ4IjogMC4wNDM2ODkzMjAzODgzNDk1MTYsICJ5IjogMC43MjI3NDg4MTUxNjU4NzY3LCAiY29sb3IiOiAiI2IxOTZmZiIsICJ0ZXh0IjogIjIiLCAid2lkdGgiOiAyLCAidW5pdCI6IDF9LCB7InR5cGUiOiAicmVjdCIsICJ4IjogMC41NTAxNjE4MTIyOTc3MzQ2LCAieSI6IDAuODE3NTM1NTQ1MDIzNjk2NiwgIngyIjogMC43ODY0MDc3NjY5OTAyOTEyLCAieTIiOiAwLjkxOTQzMTI3OTYyMDg1MywgImNvbG9yIjogIiM1OGRiYzEiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjUxOTQxNzQ3NTcyODE1NTMsICJ5IjogMC44Njk2NjgyNDY0NDU0OTc3LCAiY29sb3IiOiAiIzU4ZGJjMSIsICJ0ZXh0IjogIjMiLCAid2lkdGgiOiAyLCAidW5pdCI6IDF9XX0= */}
+<img src="/images/guide-202612/nl/edge.png" alt="Externe firewallverbinding" />
+{/* ze:END */}
+</a>
+
+1. Voer het beheeradres in. Dit is gescheiden van het origin server adres.
+2. Voer de beheersleutel in die tijdens het instellen is gegenereerd.
+3. Test de verbinding en sla het succesvolle resultaat op. Na het veranderen van DNS, laad de site en controleer het logboek.
+
+   `panel.json → waf` · `waf_key`
+
+Als u de spelgateway hebt ingeschakeld, start dan met één testspeler. Volg de meegeleverde instructies voor het doorsturen van spelersadressen. Vertrouw alleen op uw eigen gateway.
+
+`real-ip/SETUP.txt`

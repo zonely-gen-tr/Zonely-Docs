@@ -1,0 +1,51 @@
+---
+title: "Neautorizace služby"
+description: "Vezměte skupiny LuckPerms v trvalém a trvalém s uživatelem nebo výrobek."
+icon: "/images/doc-icons/baglantilar--luckperms.svg"
+---
+
+Můžete přímo dát místo roli, aniž byste čekali na příkaz konzole prostřednictvím role herní autority připojením ke skupině LuckPerms. Tato funkce [LuckPerms](/cs/integrations/luckperms) funguje přes připojení.
+
+<Note>
+**Společná struktura:** ZonelyHlavní systém rolí a tabulky SkinsRestorer jsou ve společné struktuře, takže je optimalizován systém bez dodatečných nákladů na stůl nebo relé server. Hráč se odráží v roli a autoritě definované z webu při vstupu na server přímo do hry.
+</Note>
+
+## Připravte společné skladování
+
+[Odkaz na LuckPerms](/cs/integrations/luckperms) kompletní databáze a herní server databáze **zonely_perms_** Použijte předčíslí tabulky.
+
+## Vytvořit roli VIP
+
+**Uživatelé → Roller → Vložit roli** Otevřete cestu. Typ název role a **Hra Authorization → Authorization oprávnění** pole **group.vip** přidat. Stejné jméno na straně LuckPerms **VIP** skupina musí být. Úloha in- site oprávnění **Povolení** Vyberte si z karty.
+
+## Select the time
+
+**Doba trvání** Pro trvalé povolení na kartě **Neomezené**pro autorizaci s koncem **Omezeno** Select. Zadejte čas v omezené roli, například **30d** třicet dní, **10m** znamená deset minut. Uložte pomocí Rolu.
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r11-sure-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLWNzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUeXAgxI1hc3UsIMSNYXMgcm9sZSIsImxvY2FsZSI6ImNzIiwibGF5b3V0Ijp7IndpZHRoIjo5MzksImhlaWdodCI6Mjk4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo4OTEsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDYzODk3NzYzNTc4Mjc0NzYsInkiOjAuMjg0ODE1NDM2MjQxNjEwNzYsIngyIjowLjkzNjEwMjIzNjQyMTcyNTIsInkyIjowLjQyNTc1NTAzMzU1NzA0Njk3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0NzgxNjgyNjQxMTA3NTYsInkiOjAuMjg0ODE1NDM2MjQxNjEwNzYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA2Mzg5Nzc2MzU3ODI3NDc2LCJ5IjowLjY1MjI2NTEwMDY3MTE0MSwieDIiOjAuOTM2MTAyMjM2NDIxNzI1MiwieTIiOjAuNzk5OTE2MTA3MzgyNTUwNCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDc4MTY4MjY0MTEwNzU2LCJ5IjowLjY1MjI2NTEwMDY3MTE0MSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS5wbmciLCJjcyI6Ii9pbWFnZXMvcGFuZWwvcm9sZXMtZ3VpZGUtMjAyNjEwMjUvcjExLXN1cmUtY3MucG5nIn19 */}
+<img src="/images/panel/roles-guide-20261025/r11-sure-cs.png" alt="Time Type, Role Time" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Typ času">Vyberte omezené nebo neomezené role.</Card>
+  <Card title="2. Čas na roli">Zadejte čas pro omezené povolení.</Card>
+</CardGroup>
+
+## Connect to the usser or the product
+
+<Tabs>
+<Tab title="Uživatelské jmenování">
+**Roller → Role Ver** Vyberte uživatele a roli, kterou na obrazovce připravujete. **Dej** Dokončete zadání tlačítkem.
+</Tab>
+<Tab title="Setřídit podle produktu">
+Upravit příslušný produkt. **Obecné → Válec, který má být přidělen** Vyberte roli v poli a uložit produkt. Trvání, role **Doba trvání** Je definován na záložce.
+</Tab>
+</Tabs>
+
+## See the realing time
+
+Najděte si uživatelský záznam na stránce válečku. Datum a zbývající čas dokončení můžete vidět na ikonu hodin vedle periodické role.
+
+[Průvodce LuckPerms](/cs/integrations/luckperms) · [Produkty](/cs/guides/products) · [Nastavení role](/cs/guides/permissions) · [Spojovací a nástrojové nástroje](/cs/integrations/overview)

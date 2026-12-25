@@ -1,0 +1,219 @@
+---
+title: "Wolkvlokken"
+description: "Verbind Cloudflare-account; gebruik domeinnaam, Turnstile, DNS, cache en beveiligingstools."
+icon: "/images/doc-icons/rehberler--cloudflare.svg"
+---
+
+**Instellingen → Cloudflare** opent het scherm. Zodra u een back-up van uw account hebt gemaakt, kunt u de verkeersoverzichts- en beheertools van tabbladen op hetzelfde scherm gebruiken.
+
+## Match account
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-01-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAxLW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNZXQgQ2xvdWRmbGFyZSwgc2x1aXQgc3RhcHBlbiIsImxvY2FsZSI6Im5sIiwibGF5b3V0Ijp7IndpZHRoIjoxMDk4LCJoZWlnaHQiOjMxMCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTA1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4zNjMzODc5NzgxNDIwNzY1LCJ5IjowLjU3NzQxOTM1NDgzODcwOTcsIngyIjowLjUwNjM3NTIyNzY4NjcwMywieTIiOjAuNywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC41MTU0ODI2OTU4MTA1NjQ2LCJ5IjowLjU3NzQxOTM1NDgzODcwOTcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjUxNTQ4MjY5NTgxMDU2NDYsInkiOjAuNTc3NDE5MzU0ODM4NzA5NywieDIiOjAuNjM2NjEyMDIxODU3OTIzNSwieTIiOjAuNywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC42NDU3MTk0ODk5ODE3ODUxLCJ5IjowLjU3NzQxOTM1NDgzODcwOTcsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDEucG5nIiwibmwiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAxLW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-01-nl.png" alt="With Cloudflare, connect steps" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Match met Cloudflare">Cloudflare opent het aanmaakvenster autorisatiecode.</Card>
+  <Card title="2. Verbindingsstappen">Hoe het paneel te maken en in te voeren.</Card>
+</CardGroup>
+
+**Paar met Cloudflare** Druk op de knop. In het pop-up Cloudflare venster, log in op uw account en voltooi de stappen van het maken van tokens. **Hoe verbinding te maken?** knop opent korte installatie expressie op het paneel.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-02-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAyLW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJWb2xsZWRpZ2UgbWFjaHRpZ2luZ2VuIiwibG9jYWxlIjoibmwiLCJsYXlvdXQiOnsid2lkdGgiOjEwNDgsImhlaWdodCI6Mzc0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0Mzg5MzEyOTc3MDk5MjM2LCJ5IjowLjE4NzE2NTc3NTQwMTA2OTUyLCJ4MiI6MC45NTYxMDY4NzAyMjkwMDc2LCJ5MiI6MC43NzI3MjcyNzI3MjcyNzI3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2NTY0ODg1NDk2MTgzMjEsInkiOjAuMTg3MTY1Nzc1NDAxMDY5NTIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDIucG5nIiwibmwiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAyLW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-02-nl.png" alt="Complete permissions" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Volledige machtigingen">Creëer code op Cloudflare, voer dan de linkcode Zonely. in</Card>
+</CardGroup>
+
+Controleer de toegangsrechten en toegang van tokens in Cloudflare. Kopieer de aangemaakte code en keer terug naar Zonely. Nadat u zich hebt aangemeld bij uw account, moet u het codepaneel invoeren.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-03-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAzLW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJWZXJiaW5kaW5nc2NvZGUsIFZvbHRvb2kgZGUgb3ZlcmVlbmtvbXN0IiwibG9jYWxlIjoibmwiLCJsYXlvdXQiOnsid2lkdGgiOjk0OCwiaGVpZ2h0IjoyNDEsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjkwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDg1MjMyMDY3NTEwNTQ4NSwieSI6MC40MDI0ODk2MjY1NTYwMTY2LCJ4MiI6MC44NzIzNjI4NjkxOTgzMTIyLCJ5MiI6MC41ODUwNjIyNDA2NjM5MDA0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjg4MjkxMTM5MjQwNTA2MzMsInkiOjAuNDAyNDg5NjI2NTU2MDE2NiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuODkxMzUwMjEwOTcwNDY0MiwieSI6MC41ODUwNjIyNDA2NjM5MDA0LCJ4MiI6MC45NTE0NzY3OTMyNDg5NDUyLCJ5MiI6MC43NDI3Mzg1ODkyMTE2MTgzLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2MjAyNTMxNjQ1NTY5NjIsInkiOjAuNTg1MDYyMjQwNjYzOTAwNCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMy5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDMtbmwucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-03-nl.png" alt="Connection code, Complete the Match" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Verbindingscode">Plakken van de API token die u in Cloudflare. hebt gemaakt</Card>
+  <Card title="2. Voltooi de wedstrijd">De domeinnaam wanneer de code wordt geverifieerd opent het werkgebied.</Card>
+</CardGroup>
+
+API token **Verbindingscode** lijm en plak het in het veld **overeenkomst** Druk op de knop. Code wordt verborgen getoond; u kunt controleren met de displayknop. Controleer of de juiste domeinnaam is geopend aan de bovenkant van de verbinding. Indien het domein niet gevonden is, controleer dan de status van de tokentoegang en de gekoppelde account van de site domeinnaam.
+
+## Lees het overzicht
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-04-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA0LW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUYWJibGFkZW4sIHNhbWVudmF0dGluZyB2YW4gaGV0IHZlcmtlZXIiLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6MTI5OCwiaGVpZ2h0Ijo4MzAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyNTAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM1NDM5MTM3MTM0MDUyMzksInkiOjAuMTQwOTYzODU1NDIxNjg2NzQsIngyIjowLjk2NDU2MDg2Mjg2NTk0NzcsInkyIjowLjE5MDM2MTQ0NTc4MzEzMjUyLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MjI2NTAyMzExMjQ4MDgsInkiOjAuMTQwOTYzODU1NDIxNjg2NzQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNTQzOTEzNzEzNDA1MjM5LCJ5IjowLjU5MDM2MTQ0NTc4MzEzMjUsIngyIjowLjk2NDU2MDg2Mjg2NTk0NzcsInkyIjowLjgzMTMyNTMwMTIwNDgxOTMsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcyMjY1MDIzMTEyNDgwOCwieSI6MC41OTAzNjE0NDU3ODMxMzI1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA0LnBuZyIsIm5sIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNC1ubC5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-04-nl.png" alt="Tabs, Traffic summary" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Tabbladen">Samenvatting, Turnstile, Games, DNS, cache en beveiligingstools hier.</Card>
+  <Card title="2. Overzicht van het verkeer">Lees samen de gebruiker, bot, aanvraag, blokkering en gegevensoverdracht.</Card>
+</CardGroup>
+
+**Algemeen** Op het tabblad staat een gezondheidsscore, gebruikers/bot distributie, veiligheidsscore, verzoeken, blokkering en gegevensoverdracht. **Verversen** Geeft de gegevens van de gekoppelde account terug. Schatting van het aantal gebruikers individueel met een totaal verzoek.
+
+De wachtinformatie op de analytische kaart kan aangeven dat het nog geen gegevens ontvangen is. Onderafdeling **nameserver** geeft domein toegewezen naamservers aan; u moet uw domeinnaam wijzigen in uw bedrijf.
+
+## Voer draaihendelschakelaars in
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-05-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA1LW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTaXRlIEtleSwgU2VjcmV0IEtleSIsImxvY2FsZSI6Im5sIiwibGF5b3V0Ijp7IndpZHRoIjoxMTk4LCJoZWlnaHQiOjQzMiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTE1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNTA5MTgxOTY5OTQ5OTE2NSwieSI6MC41NDM5ODE0ODE0ODE0ODE0LCJ4MiI6MC40OTQ5OTE2NTI3NTQ1OTEsInkyIjowLjYzMTk0NDQ0NDQ0NDQ0NDQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNTAzMzM4ODk4MTYzNjA2LCJ5IjowLjU0Mzk4MTQ4MTQ4MTQ4MTQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjUwNTAwODM0NzI0NTQwOSwieSI6MC41NDM5ODE0ODE0ODE0ODE0LCJ4MiI6MC45NDkwODE4MDMwMDUwMDgzLCJ5MiI6MC42MzE5NDQ0NDQ0NDQ0NDQ0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1NzQyOTA0ODQxNDAyMzMsInkiOjAuNTQzOTgxNDgxNDgxNDgxNCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNS5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDUtbmwucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-05-nl.png" alt="Site Key, Secret Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Site Key">Voer de sitesleutel in van uw Cloudflare Turnstile app.</Card>
+  <Card title="2. Geheime sleutel">Voer de verborgen sleutel van dezelfde toepassing in en activeer de status.</Card>
+</CardGroup>
+
+**draaipunt** Ga naar het tabblad **Openen in Cloudflare** Open het beheerscherm met de knop. Controleer de domeinnaam van de app die u voor uw site maakt. Dezelfde toepassing **Sitesleutel** en **Geheime sleutel** Geef de waarden in het paneel, status **Actief** en selecteer **Opslaan** Druk op de knop.
+
+Het kan niet direct terug worden gevuld naar het eerder opgeslagen verborgen sleutelgebied. U kunt leeg laten tijdens het onderhouden van de bestaande verborgen sleutel; twee sleutels samen bijwerken als u naar de nieuwe app gaat.
+
+## DNS draft afspelen
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-06-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA2LW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTZWxlY3RlZXIgdXcgc3BlbCwgemllIEROUyB0YXNsYSIsImxvY2FsZSI6Im5sIiwibGF5b3V0Ijp7IndpZHRoIjoxMjQ4LCJoZWlnaHQiOjY5MCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTIwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzY4NTg5NzQzNTg5NzQzNiwieSI6MC4yMjg5ODU1MDcyNDYzNzY4LCJ4MiI6MC4yMzcxNzk0ODcxNzk0ODcxNywieTIiOjAuOTMzMzMzMzMzMzMzMzMzMywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNDUxOTIzMDc2OTIzMDc2OCwieSI6MC4yMjg5ODU1MDcyNDYzNzY4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNTg4MTQxMDI1NjQxMDI2LCJ5IjowLjQ5NzEwMTQ0OTI3NTM2MjMsIngyIjowLjk1MTEyMTc5NDg3MTc5NDgsInkyIjowLjgzMDQzNDc4MjYwODY5NTYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU5MTM0NjE1Mzg0NjE1NCwieSI6MC40OTcxMDE0NDkyNzUzNjIzLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA2LnBuZyIsIm5sIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNi1ubC5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-06-nl.png" alt="Select your game, see DNS tasla" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Selecteer uw spel">De kant-en-klare optie vult de servicenaam, het protocol en de standaardpoort.</Card>
+  <Card title="2. Zie DNS back-up">A is de server target en poort input, de A en SRV concept is bijgewerkt.</Card>
+</CardGroup>
+
+**Spelserver** Selecteer het spel links op het tabblad. Klaarmaken voor de service, protocol en standaard poort. **Subdomeinen**, **Server-IP** en **Haven** Vul de velden in volgens uw eigen server. Controleer de ontwerp rechts.
+
+**DNS-registratie aanmaken** De knop maakt de records klaargemaakt na bevestiging. Vergelijk de kant-en-klare poort met de echte serverpoort. De installatie van de CNAME als u Zonely spelbeveiliging [Firewall & WAF](/nl/guides/firewall-waf) gebruikt Volg de gids.
+
+## DNS-logboeken beheren
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-07-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA3LW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJOaWV1d2UgRE5TIHJlY29yZCwgYmVzdGFhbmRlIEROUyByZWNvcmRzIiwibG9jYWxlIjoibmwiLCJsYXlvdXQiOnsid2lkdGgiOjEyOTgsImhlaWdodCI6NzUwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjg5MjkxMjE3MjU3MzE4OTYsInkiOjAuMjMwNjY2NjY2NjY2NjY2NjYsIngyIjowLjk1MzAwNDYyMjQ5NjE0NzksInkyIjowLjI3MTk5OTk5OTk5OTk5OTk2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2MDcwODc4Mjc0MjY4MSwieSI6MC4yMzA2NjY2NjY2NjY2NjY2NiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ3NzY1NzkzNTI4NTA1Mzg2LCJ5IjowLjM5MDY2NjY2NjY2NjY2NjY2LCJ4MiI6MC45NTIyMzQyMDY0NzE0OTQ2LCJ5MiI6MC44MTMzMzMzMzMzMzMzMzM0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1OTkzODM2NjcxODAyNzcsInkiOjAuMzkwNjY2NjY2NjY2NjY2NjYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDcucG5nIiwibmwiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA3LW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-07-nl.png" alt="New DNS record, existing DNS records" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Nieuwe DNS record">Opens het venster waar de juiste gebieden beschikbaar zijn.</Card>
+  <Card title="2. Huidige DNS records">Manage het type, de naam, het doel, TTL en de proxystatus in deze tabel.</Card>
+</CardGroup>
+
+**DNS** Lees het type, naam, bestemming, TTL en proxystatus op het tabblad. **Bewerken** registratie forma belastingen; **Verwijderen** aanvraagbevestiging. **Nieuwe DNS registratie** Open nieuw formulier met de knop.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-08-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA4LW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wOC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJSZWdpc3RyYXRpZXR5cGUsIFByb3h5a2V1emUiLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6MTA0OCwiaGVpZ2h0IjozOTEsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzODkzMTI5NzcwOTkyMzE1LCJ5IjowLjI0ODA4MTg0MTQzMjIyNTA2LCJ4MiI6MC4yNjMzNTg3Nzg2MjU5NTQyLCJ5MiI6MC4zNjA2MTM4MTA3NDE2ODc5NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNzI5MDA3NjMzNTg3Nzg2LCJ5IjowLjI0ODA4MTg0MTQzMjIyNTA2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzQ4MDkxNjAzMDUzNDM1LCJ5IjowLjM5MTMwNDM0NzgyNjA4NywieDIiOjAuNDk0Mjc0ODA5MTYwMzA1MzYsInkyIjowLjU3Mjg5MDAyNTU3NTQ0NzcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNTAzODE2NzkzODkzMTI5NywieSI6MC4zOTEzMDQzNDc4MjYwODcsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDgucG5nIiwibmwiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA4LW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-08-nl.png" alt="Registration type, Proxy choice" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Registratietype">Selecteer A,AAA,CNAME, MX, TXT, SRV of CAA.</Card>
+  <Card title="2. Proxy keuze">De behoefte aan proxy van web- en game logs is anders.</Card>
+</CardGroup>
+
+| Registration Type | Target to enter |
+| --- | --- |
+| A | IPv4 address. |
+| AAAA | IPv6 address. |
+| CNAME | Target domain name. Do not add file path to the protocol or end per. |
+| MX | Email server and priority. |
+| TXT | Verification or text value provided by the provider. |
+| SRV | Service, protocol, port, priority, weight and target. |
+| CAA | Flag, label and related value. |
+
+Voor root area **@**Voor subfield `www` of `play` voer de naam in zoals. **TTL** en de beschikbare types **Prox** Selecteer uw voorkeur. Vergelijk uw provider met het type en de bestemming die u wilt voordat u zich registreert.
+
+### SRV-velden
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-09-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA5LW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wOS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTZXJ2aWNlIGVuIHByb3RvY29sLCBEb2VscG9vcnQiLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6MTA5OCwiaGVpZ2h0Ijo0NzQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwNTAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuNTA1NDY0NDgwODc0MzE3MSwieSI6MC4zMjI3ODQ4MTAxMjY1ODIzLCJ4MiI6MC43MjY3NzU5NTYyODQxNTMsInkyIjowLjQ3MjU3MzgzOTY2MjQ0NzI2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjczNTg4MzQyNDQwODAxNDYsInkiOjAuMzIyNzg0ODEwMTI2NTgyMywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjc0MTM0NzkwNTI4MjMzMTQsInkiOjAuNDk1NzgwNTkwNzE3Mjk5NiwieDIiOjAuNDk1NDQ2MjY1OTM4MDY5MjMsInkyIjowLjY0NTU2OTYyMDI1MzE2NDYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNTA0NTUzNzM0MDYxOTMwOCwieSI6MC40OTU3ODA1OTA3MTcyOTk2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA5LnBuZyIsIm5sIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wOS1ubC5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-09-nl.png" alt="Service and protocol, Target port" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Dienst en protocol">Gebruik de  mijnbouw en TCP velden voor Minecraft.</Card>
+  <Card title="2. Doelpoort">Enter the real port of the game with priority and weight.</Card>
+</CardGroup>
+
+Type **SRV** extra gebieden verschijnen. Minecraft service bijvoorbeeld `_minecraft`, protocol **TCP**, target `play.zonely.example` . Haal poort van uw eigen gaming server; voer de prioriteit en het gewicht in volgens uw installatie. **Opslaan** Deze informatie stuurt naar Cloudflare.
+
+## Beheer cache
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-10-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEwLW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJFbmtlbHZvdWRpZ2UgVVJMIHJlaW5pZ2luZywgQ2FjaGUgZ2VkcmFnIiwibG9jYWxlIjoibmwiLCJsYXlvdXQiOnsid2lkdGgiOjEyNDgsImhlaWdodCI6NDgwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0ODg3ODIwNTEyODIwNTEzLCJ5IjowLjQ4OTU4MzMzMzMzMzMzMzMsIngyIjowLjQ5NTE5MjMwNzY5MjMwNzcsInkyIjowLjU2ODc1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjUwMzIwNTEyODIwNTEyODIsInkiOjAuNDg5NTgzMzMzMzMzMzMzMywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ4ODc4MjA1MTI4MjA1MTMsInkiOjAuNzkzNzUsIngyIjowLjI2NzYyODIwNTEyODIwNTEsInkyIjowLjg3MjkxNjY2NjY2NjY2NjcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMjc1NjQxMDI1NjQxMDI1NjYsInkiOjAuNzkzNzUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMTAucG5nIiwibmwiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEwLW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-10-nl.png" alt="Single URL cleaning, Cache behavior" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Een enkele URL-reiniging">Schrijf het volledige adres van het bijgewerkte bestand en wis deze URL.</Card>
+  <Card title="2. Cache gedrag">Set ontwikkeling mode, cache niveau en browser tijd.</Card>
+</CardGroup>
+
+**cache** Volledig adres voor een enkel bestand op het tabblad **URL reiniging** druk op de bijbehorende reinigingsknop. **Alle cache wissen** vraagt om goedkeuring voor het hele gebied.
+
+Vanuit de onderste sectie **Ontwikkelingsvorm**, **Cacheniveau** en **Browsercache** Selecteer voorkeuren. Deze keuzes worden afzonderlijk verzonden wanneer ze veranderen; wacht niet op een extra batch record knop. Reinigingsprocessen werken met hun knoppen.
+
+## Selecteer beveiligingsvoorkeuren
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-11-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTExLW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBYW52YWxzYmV2ZWlsaWdpbmcsIEhUVFBTIHZvb3JrZXVyZW4iLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6MTE5OCwiaGVpZ2h0Ijo0MjEsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExNTAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM4Mzk3MzI4ODgxNDY5MTE0LCJ5IjowLjM3NTI5NjkxMjExNDAxNDIsIngyIjowLjk2MTYwMjY3MTExODUzMDksInkyIjowLjU0ODY5MzU4NjY5ODMzNzMsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY5OTQ5OTE2NTI3NTQ1OSwieSI6MC4zNzUyOTY5MTIxMTQwMTQyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC41MDUwMDgzNDcyNDU0MDksInkiOjAuNzYyNDcwMzA4Nzg4NTk4NiwieDIiOjAuNzIyMDM2NzI3ODc5Nzk5NywieTIiOjAuODUyNzMxNTkxNDQ4OTMxMSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43MzAzODM5NzMyODg4MTQ3LCJ5IjowLjc2MjQ3MDMwODc4ODU5ODYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMTEucG5nIiwibmwiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTExLW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-11-nl.png" alt="Attack protection, HTTPS preferences" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Aanvalsbescherming">Manage Onder Aanval status met deze knop.</Card>
+  <Card title="2. HTTPS voorkeuren">Set HTTPS redirect en automatische URL correctie apart.</Card>
+</CardGroup>
+
+**Beveiliging** op het tabblad **Aanvalsbescherming** Beheert de knop Onder Aanval voorkeur. Het veiligheidsniveau van het paneel wanneer gesloten met deze knop **medium** neemt waarde.
+
+Onderafdeling **Beveiligingsniveau**, **Controle van de browser**, **Altijd HTTPS** en **Automatische HTTPS-correctie** opties zijn beschikbaar. Het wordt toegepast wanneer elke selectie verandert. Controleer de HTTPS voorkeuren met uw bestaande certificaat en routering installatie.
+
+## Bereid GuardBan regels voor
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-12-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEyLW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJEZXRlY3RpZWRyZW1wZWxzLCBsaWpzdCB2YW4gSVAtdHJhbnNhY3RpZXMiLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6MTI5OCwiaGVpZ2h0Ijo5ODgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyNTAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ2OTk1Mzc3NTAzODUyMDgsInkiOjAuMjk2NTU4NzA0NDUzNDQxMywieDIiOjAuMjY2NTYzOTQ0NTMwMDQ2MiwieTIiOjAuMzM1MDIwMjQyOTE0OTc5OCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNzQyNjgxMDQ3NzY1NzkzNywieSI6MC4yOTY1NTg3MDQ0NTM0NDEzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDc3NjU3OTM1Mjg1MDUzOSwieSI6MC42ODkyNzEyNTUwNjA3Mjg3LCJ4MiI6MC45NTIyMzQyMDY0NzE0OTQ2LCJ5MiI6MC44NTgyOTk1OTUxNDE3MDA0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1OTkzODM2NjcxODAyNzcsInkiOjAuNjg5MjcxMjU1MDYwNzI4NywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMi5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMTItbmwucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-12-nl.png" alt="Detection thresholds, IP transaction list" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Detectiedrempels">Set ongerequired input, form, API en risicodrempel samen.</Card>
+  <Card title="2. Lijst van transacties in IP's">Waarom, volg de tijd van de punten, toegepaste trading en afwerking.</Card>
+</CardGroup>
+
+**GuardBanCity in New Jersey USA** Op het tabblad **Passief, suggestief** of **automatisch** Selecteer het werkformaat. Stel ongerequired invoer, informatie-inzending, API en risicodrempels in. **Vertrouwd IP** en **Nooit blokkeren** Typ de adreslijnen in op lijsten.
+
+Kaart en lijst wijzigingen **Opslaan** Verzenden met. Modusknoppen sturen ook de waarden van dat moment samen met de geselecteerde modus. Monitor IP, punten, oorzaak, toegepast proces en finishtijd van de onderste tabel; **Verwijderen** verwijdert de relevante toepassing.
+
+### Handmatige IP-bewerking
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-13-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEzLW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUaWpkIGVuIGJlc2NocmlqdmluZywgdG9lIHRlIHBhc3NlbiBwcm9jZXMiLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6MTA0OCwiaGVpZ2h0IjozMjMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuNzM2NjQxMjIxMzc0MDQ1NiwieSI6MC4zMDAzMDk1OTc1MjMyMTk4NCwieDIiOjAuOTU2MTA2ODcwMjI5MDA3NiwieTIiOjAuNDM2NTMyNTA3NzM5OTM4MDcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY1NjQ4ODU0OTYxODMyMSwieSI6MC4zMDAzMDk1OTc1MjMyMTk4NCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNTA1NzI1MTkwODM5Njk0NywieSI6MC41NTQxNzk1NjY1NjM0Njc1LCJ4MiI6MC45NTYxMDY4NzAyMjkwMDc2LCJ5MiI6MC42OTA0MDI0NzY3ODAxODU3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2NTY0ODg1NDk2MTgzMjEsInkiOjAuNTU0MTc5NTY2NTYzNDY3NSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMy5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMTMtbmwucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-13-nl.png" alt="Time and description, Process to be applied" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Tijd en beschrijving">Specifeer waarom IP wordt verwerkt en tijd.</Card>
+  <Card title="2. Proces dat moet worden toegepast">Selecteer een van de horloge-, verificatie-, blokkerings- of betrouwbare IP-opties.</Card>
+</CardGroup>
+
+**Handleiding** Druk op de knop. Vul het IP-adres, de risicoscore, de beschrijving en de tijd in. **Kijken, Managed Challenge, Uitdaging, Tijdelijk Blok, Permanent Blok** of **Vertrouwd IP** Selecteer wat geschikt is voor operaties **Toepassen** Verzenden met.
+
+Tijd opties zijn 5 minuten, 15 minuten, 1 uur, 6 uur, 24 uur en Handleiding. Beheer record op de lijst om hardnekkige obstakels te verwijderen; niet afhankelijk van de keuze van de tijdelijke tijd.

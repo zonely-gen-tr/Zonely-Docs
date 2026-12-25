@@ -1,0 +1,146 @@
+---
+title: "Shopier OSB"
+description: "दुकानदार स्टोर से उत्पादों को बनाकर स्वचालित ऑर्डर अधिसूचना और क्रेडिट बिक्री स्थापना।"
+icon: "/images/doc-icons/odemeler--shopier-osb.png"
+---
+
+<img src="/images/doc-icons/odemeler--shopier-osb.png" alt="Shopier OSB logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Shopier के माध्यम से क्रेडिट बिक्री करने के लिए आवश्यक बुनियादी स्थापना और स्वचालित आदेश नोटिस चरण नीचे वर्णित हैं।
+
+Shopier OSB अपने Shopier स्टोर में सीधे उत्पादों को बनाने के द्वारा उपयोग किए जाने वाले आदेश अधिसूचना एकीकरण है। [दुकानदार PAT](/hi/payments/shopier-pat) विधि से विभिन्न उत्पाद आपके Shopier दुकान में खुल जाते हैं।
+
+<Note>
+**महत्वपूर्ण:** जब Shopier मॉड्यूल सक्रिय हो जाता है, तो क्रेडिट उत्पाद अब पैनल पर स्थानीय क्रेडिट पैकेज से नहीं प्रबंधित होते हैं, लेकिन सीधे Shopier पक्ष पर उत्पादों से। इस मामले में, क्लासिक क्रेडिट पैकेज अक्षम रहते हैं।
+</Note>
+
+## क्रेडिट की गणना कैसे करें?
+
+सिस्टम क्रेडिट राशि नाम में उत्पादों की संख्या से लेता है:
+
+* **100 क्रेडिट** 100 क्रेडिट उपयोगकर्ता को अपलोड किया जाता है यदि उत्पाद खरीदा जाता है।
+* **250 क्रेडिट**, **500 क्रेडिट** उत्पाद नामों में स्पष्ट रूप से क्रेडिट की राशि को लिखा जाना चाहिए।
+* यदि उत्पाद नहीं है तो उत्पाद को नंबर या मूल्य बैकअप के रूप में इस्तेमाल किया जा सकता है। सबसे गारंटी विधि उत्पाद के नाम पर स्पष्ट रूप से क्रेडिट की राशि लिखना है।
+
+## 1. सक्रिय दुकानदार मॉड्यूल
+
+प्रबंधन पैनल से:
+**Settings → Addons → Shopier**
+
+Shopier मॉड्यूल को सक्रिय करें और सेटिंग्स में लॉगिन करें।
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-3-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMy1oaS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0zLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuCktuClieCkqiDgpLLgpL/gpILgpJXgpYAsIOCkquCksOCljeCkuOCkqOCksiDgpI/gpJXgpY3gpLjgpYfgpLgg4KS44KWN4KS14KS/4KSaIChQQVQpLCBPU0Ig4KSJ4KSq4KSv4KWL4KSX4KSV4KSw4KWN4KSk4KS+IOCkleCkviDgpKjgpL7gpK4g4KSU4KSwIOCkquCkvuCkuOCkteCksOCljeCkoSIsImxvY2FsZSI6ImhpIiwibGF5b3V0Ijp7IndpZHRoIjoxMjQwLCJoZWlnaHQiOjQ4MCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTE5MiwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4yNzcwMTYxMjkwMzIyNTgxLCJ5IjowLjI1NjI1LCJ4MiI6MC45NTI0MTkzNTQ4Mzg3MDk3LCJ5MiI6MC4zNDc5MTY2NjY2NjY2NjY2NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjA0ODM4NzA5Njc3NDE5LCJ5IjowLjI1NjI1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzcwMTYxMjkwMzIyNTgxLCJ5IjowLjM4MzMzMzMzMzMzMzMzMzM2LCJ4MiI6MC45NTI0MTkzNTQ4Mzg3MDk3LCJ5MiI6MC40NzUsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYwNDgzODcwOTY3NzQxOSwieSI6MC4zODMzMzMzMzMzMzMzMzMzNiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjc3MDE2MTI5MDMyMjU4MSwieSI6MC41MTA0MTY2NjY2NjY2NjY2LCJ4MiI6MC45NTI0MTkzNTQ4Mzg3MDk3LCJ5MiI6MC42MDIwODMzMzMzMzMzMzMzLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2MDQ4Mzg3MDk2Nzc0MTksInkiOjAuNTEwNDE2NjY2NjY2NjY2NiwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNob3BpZXItb3NiLTMucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMy1oaS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-3-hi.png" alt="Shop Linki, Personal Access Switch (PAT), OSB User Name & Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. शॉप लिंक">Enter अपने Shopier स्टोर का पूरा लिंक।</Card>
+  <Card title="2. व्यक्तिगत एक्सेस स्विच (PAT)">Enter कुंजी Shopier पैनल. पर बनाया गया है।</Card>
+  <Card title="3. OSB उपयोगकर्ता का नाम और पासवर्ड">Enter उपयोगकर्ता नाम और पासवर्ड आदेश अधिसूचना क्षेत्र में।</Card>
+</CardGroup>
+
+## 2. दुकानदार दुकानदार लिंक प्राप्त करें
+
+1. अपने Shopier खाते में लॉगिन करें।
+2. अपने स्टोर लिंक को कॉपी करें।
+3. प्रबंधन पैनल **दुकान लिंक** इसे क्षेत्र में पेस्ट करें।
+
+नमूना प्रारूप:
+`www.shopier.com/magazaadi`
+
+> [!]NOTE]
+> यह तभी काम कर सकता है जब आप स्टोर का नाम लिखते हैं, लेकिन सबसे स्वस्थ विधि पूर्ण दुकान लिंक में प्रवेश करना है।
+
+## 3. व्यक्तिगत एक्सेस कुंजी बनाएं
+
+1. अपने Shopier खाते पर दो-चरण सत्यापन को सक्रिय करें।
+2. मेनू **खाता प्रबंधन → व्यक्तिगत एक्सेस स्विच** अनुभाग दर्ज करें।
+3. एक नया व्यक्तिगत एक्सेस कुंजी बनाएं।
+4. आप बनाने की कुंजी कॉपी करें।
+5. प्रबंधन पैनल **व्यक्तिगत एक्सेस कुंजी** इसे क्षेत्र में चिपका देता है।
+
+> [!]NOTE]
+> यदि आप अपने स्वयं के Shopier खाते के लिए एकीकृत कर रहे हैं, तो आपको डेवलपर मोड खोलने की आवश्यकता नहीं है। व्यक्तिगत एक्सेस स्विच पर्याप्त है।
+
+## 4. OSB यूज़रनेम और OSB पासवर्ड
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-0-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMC1oaS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0wLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuCkj+CkleClgOCkleCksOCkoyDgpK7gpYfgpKjgpYIsIOCkuOCljeCkteCkmuCkvuCksuCkv+CkpCDgpIbgpKbgpYfgpLYg4KSo4KWL4KSf4KS/4KS4IChPU0IpIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjM4OCwiaGVpZ2h0Ijo2NDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjM0MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wOTI3ODM1MDUxNTQ2MzkxOCwieSI6MC40OTUzNzAzNzAzNzAzNzAzNSwieDIiOjAuNzUsInkyIjowLjU1NDAxMjM0NTY3OTAxMjQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzc1NzczMTk1ODc2Mjg4NywieSI6MC40OTUzNzAzNzAzNzAzNzAzNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMTc1MjU3NzMxOTU4NzYyODcsInkiOjAuNjA5NTY3OTAxMjM0NTY3OSwieDIiOjAuNzUsInkyIjowLjY4NjcyODM5NTA2MTcyODQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzc1NzczMTk1ODc2Mjg4NywieSI6MC42MDk1Njc5MDEyMzQ1Njc5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMC5wbmciLCJoaSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0wLWhpLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-0-hi.png" alt="Integrations Menu, Automatic Order Notice (OSB)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. एकीकरण मेनू">एकीकरण टैब पर क्लिक करें Shopier पैनल बाएं मेनू।</Card>
+  <Card title="2. स्वचालित आदेश सूचना (OSB)">Get उपयोगकर्ता नाम और पासवर्ड जानकारी को OSB उप मेनू को खोलकर।</Card>
+</CardGroup>
+
+1. Shopier खाता **अतिरिक्त सुविधाएँ → ऑर्डर नोटिस** अनुभाग में प्रवेश करें।
+2. होम **OSB उपयोगकर्ता का नाम** और **OSB पासवर्ड** जानकारी प्राप्त करें।
+3. प्रबंधन पैनल **OSB उपयोगकर्ता का नाम** और **OSB पासवर्ड** फ़ील्ड चिपकाएँ।
+
+> [!]IMPORTANT]
+> **महत्वपूर्ण:** OSB स्वचालित ऑर्डर नोटिस की एक पुरानी पीढ़ी की विशेषता है। वर्तमान वैकल्पिक वेबहुक प्रणाली। फिर, OSB जानकारी को भरने की सिफारिश की जाती है क्योंकि ये क्षेत्र आपके पैनल पर उपलब्ध हैं।
+
+## 5. अधिसूचना URL दर्ज करें
+
+यदि आपके पास एक डोमेन है जो वेबहुक, नोटिस या ऑर्डर अधिसूचना चाहता है URL पर Shopier पक्ष, निम्नलिखित पते दर्ज करें:
+
+```
+https://siteniz.com/process/shopier
+```
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-1-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMS1oaS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0xLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuCkheCkp+Ckv+CkuOClguCkmuCkqOCkviDgpLjgpY3gpKXgpL/gpKTgpL8gKEFjdGl2KSwg4KSF4KSn4KS/4KS44KWC4KSa4KSo4KS+IFVSTCAoQ2FsbGJhY2spIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjEyODQsImhlaWdodCI6NDU0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjM2LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjg2OTIzMTg5MjUyMzM2NDUsInkiOjAuMTA2ODI4MTkzODMyNTk5MTIsIngyIjowLjk1NzE2NTEwOTAzNDI2NzksInkyIjowLjE2MTg5NDI3MzEyNzc1MzMsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY0OTUzMjcxMDI4MDM3NCwieSI6MC4xMDY4MjgxOTM4MzI1OTkxMiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQyODM0ODkwOTY1NzMyMDg1LCJ5IjowLjI5NjI1NTUwNjYwNzkyOTU0LCJ4MiI6MC44MDkwNTYxNzIxMTgzODAxLCJ5MiI6MC4zODQzNjEyMzM0ODAxNzYyLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjgxNjg0NDMzNDExMjE0OTUsInkiOjAuMjk2MjU1NTA2NjA3OTI5NTQsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0xLnBuZyIsImhpIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNob3BpZXItb3NiLTEtaGkucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-1-hi.png" alt="Notification Status (Activ), Notification URL (Callback)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. अधिसूचना स्थिति (Activ)">Verify कि स्वचालित आदेश अधिसूचना सेवा सक्रिय है।</Card>
+  <Card title="2. अधिसूचना यूआरएल (कैलबैक)">https://siteniz.com/process/shopier एड्रेसिनी girin.</Card>
+</CardGroup>
+
+यह पता भुगतान पूरा होने पर स्वचालित रूप से आपकी साइट पर पहुंचने के लिए ऑर्डर की जानकारी की अनुमति देता है।
+
+## 6. एक ऋण उत्पाद बनाएं
+
+Shopier पैनल पर निम्नलिखित अनुभाग दर्ज करें:
+**Products → Product Listing**
+
+1. **नया उत्पाद** बनाएँ।
+2. उत्पाद का नाम क्रेडिट मात्रा के साथ टाइप करें।
+   * `100 Kredi`
+   * `250 Kredi`
+   * `500 Kredi`
+3. मूल्य, विवरण, दृश्य और अन्य बुनियादी जानकारी भरें।
+4. उत्पाद को सहेजें और सूचीबद्ध करें।
+
+> [!]NOTE]
+> उत्पाद विवरण अनिवार्य नहीं है क्रेडिट लोडिंग सिस्टम के लिए **आदेश अनुकूलन नोट** को अंतरिक्ष को भरने की आवश्यकता नहीं है।
+
+## 7. ईमेल मैच कैसे काम करता है?
+
+सिस्टम को Shopier भुगतान स्क्रीन पर दर्ज ग्राहक ईमेल पता प्राप्त होता है और साइट पर उपयोगकर्ता खाते से मेल खाता है।
+
+इसलिए ग्राहक:
+* ईमेल पता जो Shopier भुगतान स्क्रीन पर उपयोग करता है
+* साइट खाते पर ईमेल पता
+
+**should be the same.**
+
+> [!]WARNING]
+> **महत्वपूर्ण:** यदि ग्राहक एक अलग ईमेल पते के साथ भुगतान करता है, तो सिस्टम उपयोगकर्ता को नहीं मिल सकता है और क्रेडिट स्वचालित रूप से लोड नहीं होता है।
+
+## 8. परीक्षण के लिए क्या करना है?
+
+1. अपने Shopier स्टोर में एक कम सुसंगत परीक्षण क्रेडिट उत्पाद बनाएँ:
+   * `1 Kredi` या `10 Kredi`
+2. अपने ईमेल पते के साथ वास्तविक भुगतान करके अपनी वेबसाइट का परीक्षण करें जिसे आप पंजीकृत कर रहे हैं।
+3. सत्यापित करें कि भुगतान पूरा होने के बाद क्रेडिट स्वचालित रूप से जोड़ा जाता है।
+
+स्थापना पूरी हो गई है। अब आप Shopier के माध्यम से क्रेडिट बेच सकते हैं और भुगतान के बाद क्रेडिट की स्वचालित लोडिंग प्रदान कर सकते हैं।
+
+[आदेश](/hi/guides/orders)· [भुगतान विधि अवलोकन](/hi/payments/overview)· [दुकानदार PAT](/hi/payments/shopier-pat)

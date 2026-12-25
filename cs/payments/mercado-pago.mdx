@@ -1,0 +1,45 @@
+---
+title: "Mercado Pago"
+description: "Připojte informace o přístupu a oznámení vaší aplikace Mercado Pago."
+icon: "/images/doc-icons/odemeler--mercado-pago.png"
+---
+
+<img src="/images/doc-icons/odemeler--mercado-pago.png" alt="Mercado Pago logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Připojte informace o přístupu a oznámení vaší aplikace Mercado Pago.
+
+## Připravte detaily účtu
+
+Mercado Pago Developers účet **Vaše integrace** Otevřete aplikaci z sekce. Vaše prostředí je v záložce Kreditní **Přístup Token** Získejte hodnotu.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-mercado-pago-1-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEtY3MucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiUMWZw61zdHVwb3bDvSBzeW1ib2wgdsO9cm9ieSIsImxvY2FsZSI6ImNzIiwibGF5b3V0Ijp7IndpZHRoIjo5NzEsImhlaWdodCI6MTA2LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo5MjMsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDU0NTgyOTA0MjIyNDUxMDgsInkiOjAuMjY0MTUwOTQzMzk2MjI2NCwieDIiOjAuOTMwOTk4OTcwMTMzODgyNiwieTIiOjAuNjQxNTA5NDMzOTYyMjY0MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDEyOTc2MzEzMDc5MywieSI6MC4yNjQxNTA5NDMzOTYyMjY0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEucG5nIiwiY3MiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEtY3MucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-mercado-pago-1-cs.png" alt="Production Access token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Přístupový symbol výroby">Kopírovat symbolickou hodnotu přístupu výrobního prostředí.</Card>
+</CardGroup>
+
+## Vytvořit záznam platby
+
+Řídící panel **Store → Platební metody** otevře část. **Přidat platební metodu** připraví novou registraci s; **Název** typ názvu ukázat uživatele do pole. Ze seznamu infrastruktury **Mercado Pago** Vyberte a vyplňte následující informace.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Access Token** | The specific Access Token value of the app. |
+| **Country** | Mercado Pago is the country where your account is connected. |
+| **Webhook Secret** | The key to the signature given in the Webhooks section of the same application. |
+
+## Oznámení a nastavení prostředí
+
+Definujte cíl oznámení o platbě v sekci App Webhags. Použijte hodnotu Callback URL v registraci a Webhack Tajné informace o stejné aplikaci. Volba země by měla odpovídat účtu aplikace a sběrné měny.
+
+Po přihlášení **Upravit** Reopen. **Callback URL** Získejte plnou adresu tohoto slipu s tlačítkem kopírování na řádku. Přeneste tuto adresu, včetně pole oznámení v poskytovateli, parametry dotazu.
+
+## Sledování plateb
+
+Číslo transakce, částka a platební stav **Skladujte → Platby** Sledujte sekci. Registrace Zonely by měla ukázat stejnou operaci s registrací poskytovatele. Zkontrolujte dodání produktu z objednávky.
+
+[Dokument Mercado Pago](https://www.mercadopago.com.br/developers/cs/docs/your-integrations/credentials) · [Záznamy o platbách a historie](/cs/guides/payment-gateways) · [Platební metody](/cs/payments/overview)

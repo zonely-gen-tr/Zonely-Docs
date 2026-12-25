@@ -1,0 +1,207 @@
+---
+title: "Tebex Store"
+description: "Preinstallation of the Tebex Store: project opening, offline platform selection, API switches, webhook and package creation."
+sidebarTitle: "Tebex Store"
+icon: "/images/doc-icons/odemeler--tebex-store.png"
+---
+
+<img src="/images/doc-icons/odemeler--tebex-store.png" alt="Tebex Store logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+This page explains the steps needed to sell credit through the Tebex Store in a simple way. The Tebex Store plugin connects product and balance sales directly to the Tebex infrastructure by replacing the local credit loading screen on your site.
+
+<Note>
+**Important:** When the Tebex Store module is activated, the classic credit packages on the management panel remain disabled and replaces the Tebex Store. Credit products are now managed from packages on the side of the Tebex, not from local packages.
+</Note>
+
+## How to calculate credit?
+
+Our system credit quantity **Number of packages** takes:
+
+* **100 Credits** Package = **100 credit**
+* **250 Credits**, **500 Credits** The amount of credit in the package names should be clearly indicated.
+* If there is no number named package, the sale price of the product can be used as backup. The most guarantee way is to write a clear number on the package name.
+
+---
+
+## 1. Activate the Tebex Store module in Zonely
+
+From the management panel:
+**Settings → Addons → Puzzle Store**
+
+Activate the Tebex Store module and switch to settings screen.
+
+---
+
+## 2. Create projects on Tebex.io
+
+1. [Tebex Creator Panel](https://creator.tebex.io)Login to ' and login to ' **Create a Project** Start (New Project)
+2. **Project Name** Type your server name in the field.
+3. **Currency** default currency from the domain (e.g.. Select USD.
+4. **Your Project** From **I Play a game server** Check the option.
+5. Continue by confirming the user contract.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-01-create-project-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAxLWNyZWF0ZS1wcm9qZWN0LWVuLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMS1jcmVhdGUtcHJvamVjdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJQcm9qZWN0IE5hbWUsIEN1cnJlbmN5LCBZb3VyIFByb2plY3QgKEkgb3BlcmF0ZSBhIGdhbWUgc2VydmVyKSIsImxvY2FsZSI6ImVuIiwibGF5b3V0Ijp7IndpZHRoIjo4NjgsImhlaWdodCI6ODYzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo4MjAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMTI0NDIzOTYzMTMzNjQwNTYsInkiOjAuMjg3MzY5NjQwNzg3OTQ5LCJ4MiI6MC44NzU1NzYwMzY4NjYzNTk0LCJ5MiI6MC4zMzYwMzcwNzk5NTM2NTAwNiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44ODcwOTY3NzQxOTM1NDg0LCJ5IjowLjI4NzM2OTY0MDc4Nzk0OSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMTI0NDIzOTYzMTMzNjQwNTYsInkiOjAuNDUxOTExOTM1MTEwMDgxMSwieDIiOjAuODc1NTc2MDM2ODY2MzU5NCwieTIiOjAuNTAyODk2ODcxMzc4OTEwOCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44ODcwOTY3NzQxOTM1NDg0LCJ5IjowLjQ1MTkxMTkzNTExMDA4MTEsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjEyNTU3NjAzNjg2NjM1OTQ2LCJ5IjowLjU5MzI3OTI1ODQwMDkyNywieDIiOjAuNDMwODc1NTc2MDM2ODY2NCwieTIiOjAuNjY3NDM5MTY1NzAxMDQyOSwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC40NDIzOTYzMTMzNjQwNTUzLCJ5IjowLjU5MzI3OTI1ODQwMDkyNywidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMS1jcmVhdGUtcHJvamVjdC5wbmciLCJlbiI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDEtY3JlYXRlLXByb2plY3QtZW4ucG5nIn19 */}
+<img src="/images/panel/tebex-store-20261028/tebex-01-create-project-en.png" alt="Project Name, Currency, Your Project (I operate a game server)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={3}>
+  <Card title="1. Project Name">Type your server name.</Card>
+  <Card title="2. Currency">Select the reporter and the sales currency.</Card>
+  <Card title="3. Your Project">Check 'I operate a game server' option.</Card>
+</CardGroup>
+
+---
+
+## 3. Game and platform selection (Optional: Offline Mode)
+
+From the game list **Minecraft**Select '.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-02-server-selection-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAyLXNlcnZlci1zZWxlY3Rpb24tZW4ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAyLXNlcnZlci1zZWxlY3Rpb24tc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTWluZWNyYWZ0IFNlbGVjdGlvbiIsImxvY2FsZSI6ImVuIiwibGF5b3V0Ijp7IndpZHRoIjo4MzMsImhlaWdodCI6ODQwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo3ODUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMjYxNzA0NjgxODcyNzQ5MSwieSI6MC4xODgwOTUyMzgwOTUyMzgxLCJ4MiI6MC40MzIxNzI4NjkxNDc2NTkwNywieTIiOjAuMzcxNDI4NTcxNDI4NTcxNDQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNDQ0MTc3NjcxMDY4NDI3MzcsInkiOjAuMTg4MDk1MjM4MDk1MjM4MSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMi1zZXJ2ZXItc2VsZWN0aW9uLnBuZyIsImVuIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMi1zZXJ2ZXItc2VsZWN0aW9uLWVuLnBuZyJ9fQ== */}
+<img src="/images/panel/tebex-store-20261028/tebex-02-server-selection-en.png" alt="Minecraft Selection" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Minecraft Selection">Click on Minecraft box from the game server list.</Card>
+</CardGroup>
+
+### Platform selection: Minecraft Offline
+
+<Warning>
+**Critical Step:** Necessarily on the server platform screen **Minecraft** must be selected!
+If the standard "Minecraft: Java Edition" is selected, the user name of the Tebex tries to verify the user name via the original copy purchased in Mojang/Microsoft. If your players have no premium account obligation or register on the site with a different name in the game, Tebex will not verify the username and the payment will fail.
+**Minecraft** The original copy verification is removed when selected; all types of user names and cross platform (Bedrock/Geyser) entries are considered smoothly.
+</Warning>
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-03-minecraft-offline-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAzLW1pbmVjcmFmdC1vZmZsaW5lLWVuLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMy1taW5lY3JhZnQtb2ZmbGluZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNaW5lY3JhZnQgT2ZmbGluZSBQbGF0Zm9ybSwgQ29udGludWUgQnV0dG9uIiwibG9jYWxlIjoiZW4iLCJsYXlvdXQiOnsid2lkdGgiOjkwMywiaGVpZ2h0Ijo3MDQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjg1NSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC40OTE2OTQzNTIxNTk0Njg0NCwieSI6MC40MzE4MTgxODE4MTgxODE4LCJ4MiI6MC42NjY2NjY2NjY2NjY2NjY2LCJ5MiI6MC42NzYxMzYzNjM2MzYzNjM2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjY3Nzc0MDg2Mzc4NzM3NTQsInkiOjAuNDMxODE4MTgxODE4MTgxOCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuODEwNjMxMjI5MjM1ODgwNCwieSI6MC44NTkzNzUsIngyIjowLjkxMjUxMzg0Mjc0NjQwMDksInkyIjowLjkwNjI1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkyMzU4ODAzOTg2NzEwOTcsInkiOjAuODU5Mzc1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAzLW1pbmVjcmFmdC1vZmZsaW5lLnBuZyIsImVuIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMy1taW5lY3JhZnQtb2ZmbGluZS1lbi5wbmcifX0= */}
+<img src="/images/panel/tebex-store-20261028/tebex-03-minecraft-offline-en.png" alt="Minecraft Offline Platform, Continue Button" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Minecraft Offline Platform">Check Minecraft Offline option from the platform list.</Card>
+  <Card title="2. Continue Button">Click Continue button to confirm the selection and pass to the next step.</Card>
+</CardGroup>
+
+---
+
+## 4. Public Token, Secret Key and Webhook URL
+
+Tebex Creator Panel from left menu **Integrations** Open the tab.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-04-integrations-menu-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA0LWludGVncmF0aW9ucy1tZW51LWVuLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNC1pbnRlZ3JhdGlvbnMtbWVudS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBUEkgS2V5cyBNZW51LCBXZWJob29rcyBNZW51IiwibG9jYWxlIjoiZW4iLCJsYXlvdXQiOnsid2lkdGgiOjM0NCwiaGVpZ2h0IjozNTcsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjI5NiwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4xMTA0NjUxMTYyNzkwNjk3NywieSI6MC40NzYxOTA0NzYxOTA0NzYxNiwieDIiOjAuODg5NTM0ODgzNzIwOTMwMywieTIiOjAuNTc3MDMwODEyMzI0OTI5OSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MTg2MDQ2NTExNjI3OTA3LCJ5IjowLjQ3NjE5MDQ3NjE5MDQ3NjE2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4xMTA0NjUxMTYyNzkwNjk3NywieSI6MC41OTY2Mzg2NTU0NjIxODQ5LCJ4MiI6MC44ODk1MzQ4ODM3MjA5MzAzLCJ5MiI6MC42OTc0Nzg5OTE1OTY2Mzg2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkxODYwNDY1MTE2Mjc5MDcsInkiOjAuNTk2NjM4NjU1NDYyMTg0OSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNC1pbnRlZ3JhdGlvbnMtbWVudS5wbmciLCJlbiI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDQtaW50ZWdyYXRpb25zLW1lbnUtZW4ucG5nIn19 */}
+<img src="/images/panel/tebex-store-20261028/tebex-04-integrations-menu-en.png" alt="API Keys Menu, Webhooks Menu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. API Keys Menu">Open the API switches section.</Card>
+  <Card title="2. Webhooks Menu">Manage order notification points.</Card>
+</CardGroup>
+
+### Copy API keys
+
+1. **Integrations → API Keys** Enter the section.
+2. **Public Token** copy value and copy the value in Zonely management panel **Public Token** Paste it in the field.
+3. If there is no key in Private Key field **Company** Generate a new key by pressing the button and in Zonely **TEBEX Secret Key** Paste it in the field.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-05-api-keys-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA1LWFwaS1rZXlzLWVuLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNS1hcGkta2V5cy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJQcml2YXRlIEtleSBQcm9kdWN0aW9uIChHZW5lcmF0ZSksIFB1YmxpYyBUb2tlbiBWYWx1ZSIsImxvY2FsZSI6ImVuIiwibGF5b3V0Ijp7IndpZHRoIjoxMDcyLCJoZWlnaHQiOjQ4NSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTAyNCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC44MzM5NTUyMjM4ODA1OTcxLCJ5IjowLjQzNzExMzQwMjA2MTg1NTY3LCJ4MiI6MC44OTczODgwNTk3MDE0OTI1LCJ5MiI6MC40OTQ4NDUzNjA4MjQ3NDIzLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkwNjcxNjQxNzkxMDQ0NzgsInkiOjAuNDM3MTEzNDAyMDYxODU1NjcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjYwNTQxMDQ0Nzc2MTE5NCwieSI6MC42NDMyOTg5NjkwNzIxNjUsIngyIjowLjk0MTIzMTM0MzI4MzU4MiwieTIiOjAuNzIxNjQ5NDg0NTM2MDgyNSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTA1NTk3MDE0OTI1MzczLCJ5IjowLjY0MzI5ODk2OTA3MjE2NSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNS1hcGkta2V5cy5wbmciLCJlbiI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDUtYXBpLWtleXMtZW4ucG5nIn19 */}
+<img src="/images/panel/tebex-store-20261028/tebex-05-api-keys-en.png" alt="Private Key Production (Generate), Public Token Value" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Private Key Production (Generate)">Generate new key by clicking Generate button and enter Zonely TEBEX Secret Key field.</Card>
+  <Card title="2. Public Token Value">Copy the Public Token value and paste it in Zonely Public Token field.</Card>
+</CardGroup>
+
+### Webhook URL definition
+
+1. In the panel of the midx **Integrations → Webhooks → Endpoints → Add Endpoint** Click on the button.
+2. Select all events.
+3. **Endpoint URL** Type the following notice address in the section:
+
+```
+https://siteniz.com/process/tebex_store
+```
+
+4. Register. Enter the webhook section to check the integration fit is correct.
+
+> [!WARNING]
+> **Important:** Webhook does not have a order notification without verifying. Tebex confirms your site’s response by sending test webhook first.
+
+---
+
+## 5. Create credit pack
+
+1. In the panel of the midx **Packages** Enter the section.
+2. **Add New → Package** Click the option.
+3. Type the package name with credit quantity:
+   * `100 Kredi`
+   * `250 Kredi`
+   * `500 Kredi`
+4. Fill out price, description, category and visual information.
+5. **Create a** Save with.
+
+> [!TIP]
+> You must write the amount of credit in a clear number on the package name (`100 Kredi` like). The system automatically reads this number and adds it to the user account credit.
+
+---
+
+## 6. If you receive deliveryable error
+
+Sometimes when creating a package **Home** can give alert. This alert shows that webhook URL on the top is not yet verified.
+
+If you receive such a warning:
+1. First **API Keys** and **Webhook** Complete steps.
+2. Save the package again after Webhook verification is successful.
+3. For credit loading packages, you don’t need to add in-on-game script (deliverable) on the Tebex side; system automatically uploads credit via webhooks.
+
+---
+
+## 7. Live (Live) transition to sale and Tebex approval steps
+
+After you have created your project, a onboarding alert notification is located at the top of the management panel:
+
+![Tebex Onboarding Notice](/images/panel/tebex-store-20261028/tebex-06-onboarding-banner-en.png)
+
+> **Continue onboarding:** *You can only use the payment methods as your project is setup & approved by our Content and Safety team.*
+> Only test methods are active until your store is examined and approved by the Tebex Content and Safety team. To get real player payments (to go to live mode) **Before you live** steps must be completed.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-07-before-you-can-go-live-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA3LWJlZm9yZS15b3UtY2FuLWdvLWxpdmUtZW4ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA3LWJlZm9yZS15b3UtY2FuLWdvLWxpdmUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQ29uZmlndXJlIHByb2R1Y3QgZGVsaXZlcnkgKFdlYmhvb2sgLSBDb21wbGV0ZWQpLCBDcmVhdGUgYSBwYWNrYWdlIChDcmVkaSBQYWNrYWdlIC0gQ29tcGxldGVkKSwgQ29uZmlybSBjdXN0b21lciBzdXBwb3J0IGNvbnRhY3QgKFN1cHBvcnQgRW1haWwpLCBMaW5rIFdhbGxldCAoV2FsbGV0L1JlZ2lzdHJhdGlvbiBBY2NvdW50KSwgQ3JlYXRlIHlvdXIgc3RvcmVmcm9udCAoTW91bnQgU2hvd2Nhc2UpIiwibG9jYWxlIjoiZW4iLCJsYXlvdXQiOnsid2lkdGgiOjEwNzIsImhlaWdodCI6NDk3LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDI0LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzOTE3OTEwNDQ3NzYxMTk0LCJ5IjowLjE5MzE1ODk1MzcyMjMzNCwieDIiOjAuMjU0NjY0MTc5MTA0NDc3NjQsInkyIjowLjU0MTI0NzQ4NDkwOTQ1NjcsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMjYzOTkyNTM3MzEzNDMyODYsInkiOjAuMTkzMTU4OTUzNzIyMzM0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzMzMjA4OTU1MjIzODgxLCJ5IjowLjE5MzE1ODk1MzcyMjMzNCwieDIiOjAuNDg5NzM4ODA1OTcwMTQ5MjQsInkyIjowLjU0MTI0NzQ4NDkwOTQ1NjcsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNDk5MDY3MTY0MTc5MTA0NDYsInkiOjAuMTkzMTU4OTUzNzIyMzM0LCJ0ZXh0IjoiMiIsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC41MDgzOTU1MjIzODgwNTk3LCJ5IjowLjE5MzE1ODk1MzcyMjMzNCwieDIiOjAuNzI0ODEzNDMyODM1ODIwOSwieTIiOjAuNTQxMjQ3NDg0OTA5NDU2NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43MzQxNDE3OTEwNDQ3NzYyLCJ5IjowLjE5MzE1ODk1MzcyMjMzNCwidGV4dCI6IjMiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNzQzNDcwMTQ5MjUzNzMxMywieSI6MC4xOTMxNTg5NTM3MjIzMzQsIngyIjowLjk1OTg4ODA1OTcwMTQ5MjUsInkyIjowLjU0MTI0NzQ4NDkwOTQ1NjcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY5MjE2NDE3OTEwNDQ3OCwieSI6MC4xOTMxNTg5NTM3MjIzMzQsInRleHQiOiI0IiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzOTE3OTEwNDQ3NzYxMTk0LCJ5IjowLjU4MTQ4ODkzMzYwMTYwOTcsIngyIjowLjI1NDY2NDE3OTEwNDQ3NzY0LCJ5MiI6MC44OTczODQzMDU4MzUwMSwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNjM5OTI1MzczMTM0MzI4NiwieSI6MC41ODE0ODg5MzM2MDE2MDk3LCJ0ZXh0IjoiNSIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA3LWJlZm9yZS15b3UtY2FuLWdvLWxpdmUucG5nIiwiZW4iOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA3LWJlZm9yZS15b3UtY2FuLWdvLWxpdmUtZW4ucG5nIn19 */}
+<img src="/images/panel/tebex-store-20261028/tebex-07-before-you-can-go-live-en.png" alt="Configure product delivery (Webhook - Completed), Create a package (Credi Package - Completed), Confirm customer support contact (Support Email), Link Wallet (Wallet/Registration Account), Create your storefront (Mount Showcase)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Configure delivery (Complete)">
+    **Already done:** 4. step in step `https://siteniz.com/process/tebex_store` The webhook connection is added and the delivery adjustment is completed.
+  </Card>
+  <Card title="2. Create package (Complete)">
+    **Already done:** 5. credit packages compatible with your site in step (`100 Kredi` etc.) created.
+  </Card>
+  <Card title="3. Support Contact (Content)">
+    **Go to Checkout Settings** Click on the link and verify your official support email address that your players can access to you.
+  </Card>
+  <Card title="4. Link Wallet (Waring)">
+    **Link Wallet** Connect your bank or payment wallet method to transfer your sales revenue by pressing the button.
+  </Card>
+  <Card title="5. Create Storefront (By)">
+    **Go to Storefront** Start or save your store display with.
+  </Card>
+</CardGroup>
+
+<Note>
+**Approval Process:** When you complete support email, wallet and display steps, your project will be received at the confirmation queue of the Tebex Content and Safety team. When the review is approved, the test mode alert on the top is removed and the Tebex Store starts to work as live (Live) directly with actual payments.
+</Note>
+
+Installation is complete. Now you can make credit sale with the Tebex Store and ensure that orders are completed automatically.
+
+[Checkout](/en/payments/tebex-checkout) · [Payment methods overview](/en/payments/overview) · [Orders](/en/guides/orders)

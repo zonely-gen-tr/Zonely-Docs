@@ -1,0 +1,21 @@
+---
+title: "API kapcsoló"
+description: "Hozzáférés a meglévő API-tranzakciókhoz a vezetőség kulcsával."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+**API Kulcs** Management panel Nyissa meg az oldalt. Aktiválja a API státuszt és másolja le a kulcsot.
+
+A meglévő GET és POST címek elküldésekor a következő fejléceket kell hozzáadni:
+
+```http
+X-API-Key: ANAHTARINIZ
+```
+
+A `Authorization: Bearer ANAHTARINIZ` partnervezérlő is használható. A kérések címei és tranzakciós paraméterei a referencia-oldalakon láthatók. A legfontosabb kérésekhez nem kell böngészési munkamenetet vagy űrlapot küldeni.
+
+A API kulcsfeldolgozza a webhely irányítási hatósága. Tárolja a kulcsot a szerveren. Frissítse a linkeket új értékkel, ha megújítja.
+
+## Kérj limit
+
+Az átlagos 2 kérés másodpercenként és kulcsonként 30 kérés rövid távú sűrűségben. `429` válaszként `Retry-After` a megadott másodpercekig vár.

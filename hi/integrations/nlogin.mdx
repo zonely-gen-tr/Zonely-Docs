@@ -1,0 +1,86 @@
+---
+title: "न्युग्मिन"
+description: "nLogin के साथ खाता कॉलम और पासवर्ड प्रारूप मिलान करें।"
+icon: "/images/doc-icons/baglantilar--nlogin.svg"
+---
+
+उपयोगकर्ता का नाम, पासवर्ड और सहायक खाता क्षेत्र nLogin कनेक्शन में उसी तालिका संरचना के अनुसार निर्धारित किए गए हैं। Zonely **समाचार** उस स्तंभ को तैयार करते हैं जो तालिका का उपयोग करते समय nLogin की जरूरत होती है।
+
+## वितरण स्थापित करें
+
+[nLogin in the इंस्टालेशन गाइड](https://docs.nickuc.com/nlogin/) उस पैकेज का चयन करें जो आपके सर्वर या प्रॉक्सी संरचना को फिट करता है। सेटिंग्स फ़ाइलों को बनाने के बाद सर्वर को रोकें। एक सर्वर पर **plug-in/nLogin/config.yml** फ़ाइल संपादन योग्य है; प्रॉक्सी लेआउट [प्रॉक्सी स्थापना](https://docs.nickuc.com/nlogin/proxy/setup/) फ़ॉलो के लिए।
+
+## खाता तालिका कनेक्ट करें
+
+Zonely पैनल **सेटिंग्स → डेटाबेस** भाग को खुला। अपने स्वयं के डेटाबेस का पता, बंदरगाह, नाम और एक्सेस जानकारी प्राप्त करें। उपलब्ध **database** अनुभाग में लिंक और टेबल कॉलम का मिलान करें:
+
+<div className="zn-developer-code">
+
+```yaml title="nLogin config.yml · डेटाबेस और क्षेत्र मानचित्रण"
+database:
+  type: MySQL
+  remote:
+    hostname: 'DATABASE_HOST:3306'
+    database: 'DATABASE_NAME'
+    username: 'DATABASE_USER'
+    password: 'DATABASE_PASSWORD'
+    properties:
+      useUnicode: true
+      characterEncoding: 'utf8'
+  pool-settings:
+    maximum-pool-size: 10
+    minimum-idle: 10
+    maximum-lifetime: 1800000
+    connection-timeout: 5000
+  table:
+    account:
+      table-name: 'userslist'
+      columns:
+        ai: 'ai'
+        last-name: 'nick'
+        unique-id: 'unique_id'
+        mojang-id: 'mojang_id'
+        bedrock-id: 'bedrock_id'
+        password: 'password'
+        premium: 'premium'
+        last-ip: 'last_ip'
+        last-seen: 'last_seen'
+        creation-date: 'creation_date'
+        email: 'email'
+        discord: 'discord'
+        settings: 'settings'
+    data:
+      table-name: 'nlogin_data'
+      columns:
+        id: 'id'
+        key: 'key'
+        value: 'value'
+```
+
+</div>
+
+प्लेयर का नाम **nick**, पासवर्ड **password** क्षेत्र से पढ़ा गया। नमूना **Ai**H UUID और nLogin सहायक कॉलम आपकी तालिका में अपेक्षित प्लगइन के प्रकारों के साथ होना चाहिए। यदि तालिका संरचना अलग है, तो अपनी मौजूदा योजना के अनुसार स्तंभ तैयार करें; उसी नाम में एक दूसरा चार्ट नहीं बनायें।
+
+## पासवर्ड सेटिंग
+
+BCRYPT साइट पर मानक bcrypt का उत्पादन करता है जिसका उपयोग **M2A** द्वारा किया जाता है।
+
+<div className="zn-developer-code">
+
+```yaml title="रूट पासवर्ड अनुभाग के साथ संस्करणों के लिए सेटिंग"
+passwords:
+  hashing:
+    algorithm: 'BCRYPT2A'
+    bcrypt:
+      rounds: 10
+```
+
+</div>
+
+AuthMe के पुराने रिकॉर्ड और दूसरे प्लगइन के रिकॉर्ड अलग प्रारूप में हो सकते हैं। मौजूदा खातों के अनुरूप पासवर्ड प्रारूप चुनें। सेटिंग सहेजकर सर्वर दोबारा शुरू करें।
+
+## खाता प्रवाह देखें
+
+टेबल और **हिन्दी** मानचित्र स्वीकार नहीं किया जाता है तो हैश सेटिंग की जांच करें। उसी खाते लेआउट में पंजीकरण, लॉगिन और पासवर्ड परिवर्तन का उपयोग करें।
+
+[nLogin विन्यास](https://docs.nickuc.com/nlogin/config/template/)· [डेटाबेस](/hi/guides/database)· [कनेक्शन और उपकरण](/hi/integrations/overview)

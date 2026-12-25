@@ -1,0 +1,57 @@
+---
+title: "WAF y pantalla de carga (Preloader)"
+description: "La regla de no cerrar la pantalla de carga en el sitio, problemas experimentados cuando la verificación privada del navegador de la FAM Zonal y cerrar."
+icon: "/images/doc-icons/ui-shield-half.svg"
+---
+
+Zonely está instalado en la primera apertura de su sitio (preloader/dom screen), no es un efecto de animación visual o estética de reserva. Esta pantalla, **Zonely WAF (Incendio de aplicaciones web)** El motor es un escudo de seguridad crítico que ejecuta la verificación del navegador de milisegundos traseros (retos de navegador) y la protección de bot Layer 7.
+
+<Warning>
+  **Regla de seguridad exacta:** Desde el panel de gestión, editor de temas o códigos personalizados CSS/JS (`display: none`load screen con bloqueo séptico etc. **no debe cerrarse estrictamente**. Cerrar esta pantalla lleva a bloquear su sitio y bloquear visitantes legítimos.
+</Warning>
+
+---
+
+## ¿Qué es la pantalla de carga en el fondo?
+
+Los siguientes procesos se toman en el fondo cuando el visitante entra en su sitio:
+
+1. **Verificación del navegador (JavaScript Challenge):** Si el visitante es un verdadero humano/siervo o un bot de ataque automático, herramienta de raspado o el navegador de inyección SQL, se escanea en 0,2 a 0,5 segundos.
+2. **Producción de interruptores de sesión de seguridad:** Se asigna a la sesión del visitante un símbolo especial encriptado CSRF y WAF (token).
+3. **La provisión de Seguridad de la Página:** La verificación es exitosa, el momento está cargado en la pantalla misma desaparece y el visitante se conecta directamente al sitio.
+
+---
+
+## ¿Qué pasa si la pantalla subida está cerrada?
+
+Cuando la pantalla de carga se oculta con CSS especial o deshabilitada, estos problemas críticos surgen en el sistema:
+
+<AccordionGroup>
+  <Accordion title="1. 403 Ciclo de Adiciones Forzadas e Infinitas (Ciclo de Insuficiencia)" defaultOpen>
+    * **Problema:** WAF verificación del navegador intenta abrir la página DOM sin completarla.
+    * **Conclusión:** El motor de seguridad detecta la solicitud de la entrada como tráfico de barcos sospechosos no afectados. Visitantes Se da el error `HTTP 403 Forbidden` o la página entra en un bucle sin fin por recarga continua.
+  </Accordion>
+
+  <Accordion title="2. Perdencias de Token en las compras de la tienda y los formularios de entrada" defaultOpen>
+    * **Problema:** Logs y CSRF tokens de seguridad que deben producirse durante la pantalla de carga no pueden ser producidos.
+    * **Conclusión:** Cuando los usuarios reciben productos de la tienda, suben el saldo o completen el formulario de registro/input *"La verificación de seguridad falla"* o *"Solicitud requerida"* error; el pago y el flujo de pedido se interrumpen.
+  </Accordion>
+
+  <Accordion title="3. Definitividad contra la capa 7 Ataques y Bot Blitz" defaultOpen>
+    * **Problema:** Cada solicitud prima del servidor se envía directamente a la base de datos y el núcleo PHP como filtro de filtro de bot se salta.
+    * **Conclusión:** Su servidor es completamente vulnerable a HTTP inundación, pruebas de cuenta de fuerza bruta y bots de spam automatizados; ralentiza o se bloquea del consumo de recursos extras del sitio.
+  </Accordion>
+
+  <Accordion title="4. Página blanca y temas de interfase de los sellos">
+    * **Problema:** Los activos de estilo y script del tema están estructurados para trabajar sincronizados con la verificación de seguridad.
+    * **Conclusión:** Cuando la pantalla es forzada, el caché del navegador está ganchillo con WAF; una pantalla blanca en blanco (White Screen) se puede ver en contra de los visitantes.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Uso y solución precisas
+
+* **Suelta como muestra:** Zonely WAF se completa la pantalla tan pronto como una de las decenas de segundos para usuarios legítimos y no afecta negativamente la experiencia del usuario.
+* Panel de gestión **Añadir Custom CSS:** - Confeccionar configuración de tema - Indumentario CSS campo `.preloader { display: none; }` o no añadir como códigos de ocultación. Si no ha añadido estos códigos inmediatamente eliminar.
+* **Cache Cleanness:** Desde el teclado a tus usuarios que viven en joyas en la pantalla de carga `Ctrl + F5` (Para Mac `Cmd + Shift + R`) Recomendar limpieza de caché del navegador.

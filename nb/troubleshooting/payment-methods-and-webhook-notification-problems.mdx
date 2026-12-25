@@ -1,0 +1,21 @@
+---
+title: "Betalingsmetoder og Webhook-varselproblemer"
+description: "Sammenlign ordrenummer, beløp og valuta med leverandørens opplysninger. Kontroller varslingsadressen og signaturen. Lever hver ordre bare én gang."
+icon: "/images/doc-icons/ui-credit-card.svg"
+---
+
+## Kontroller betalingsvarsler
+
+Sammenlign ordrenummer, beløp og valuta med leverandørens opplysninger. Kontroller varslingsadressen og signaturen. Lever hver ordre bare én gang.
+
+[Betalingsleverandører](/nb/payments/overview)
+
+<AccordionGroup>
+  <Accordion title="Hva er forskjellen mellom API Switch og Client-side Token?">
+    Å blande disse to verdiene i spesielt Paddle-integrasjon er en vanlig feil:
+
+    * **Live API Nøkkel (`pdl_live_apikey_...`):** Serveren din gir sikker tale i bakgrunnen med Paddle APIs. *API Bytt * boks bør angis i styringspanelet.
+    * **Kundeside Token (`live_...`):** Brukerens nettleser er den generelle nøkkelen som utløser pop-up betalingsvinduet (Paddle Checkout). *Client-side Token* må tas inn i boksen.
+    * Når disse to nøkkelstedene endrer betalingsvinduet vil ikke bli åpnet eller kjøpet ikke kan godkjennes.
+  </Accordion>
+</AccordionGroup>

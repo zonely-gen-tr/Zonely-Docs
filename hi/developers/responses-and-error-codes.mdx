@@ -1,0 +1,25 @@
+---
+title: "प्रतिक्रियाएं और त्रुटि कोड"
+description: "लेनदेन की प्रतिक्रिया और त्रुटि संदेश पढ़ें।"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+| HTTP | विवरण |
+| --- | --- |
+| `200` | The process returned to the response. The results are shown in the reference of the process. |
+| `401` | Key invalid or off API. |
+| `403` | Transaction or registration access was rejected. |
+| `404` | No source. |
+| `405` | The request method is not supported. |
+| `413` | The request body limit was exceeded. |
+| `422` | Invalid request areas or JSON body. |
+| `429` | The request limit was exceeded. Assumption `Retry-After` wait until the time. |
+| `503` | The process failed to complete temporarily. |
+
+प्रक्रिया के परिणाम को वापस करता है `status`, `success` और `message` क्षेत्रों से पढ़ें। उदाहरण के लिए:
+
+```json
+{"status":"success","message":"उत्पाद सफलतापूर्वक जोड़ा गया।"}
+```
+
+उन्हें फिर से एक अनुरोध पर भेजने से पहले संबंधित सूची की जांच करें जो पंजीकरण बनाता है।

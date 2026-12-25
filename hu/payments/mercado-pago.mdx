@@ -1,0 +1,45 @@
+---
+title: "Mercado Pago"
+description: "Csatlakoztassa a Mercado Pago app hozzáférési és értesítési adatait."
+icon: "/images/doc-icons/odemeler--mercado-pago.png"
+---
+
+<img src="/images/doc-icons/odemeler--mercado-pago.png" alt="Mercado Pago logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Csatlakoztassa a Mercado Pago app hozzáférési és értesítési adatait.
+
+## Készítsd elő a számlaadatokat!
+
+Mercado Pago fejlesztők számla **Az integrációd** Nyissa meg az alkalmazást a szakaszból. A környezet a Credents oldalon **Hozzáférés Token** Szerezd meg az értéket.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-mercado-pago-1-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEtaHUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiR3nDoXJ0w6FzaSBob3p6w6Fmw6lyw6lzIGplbHbDqW55IiwibG9jYWxlIjoiaHUiLCJsYXlvdXQiOnsid2lkdGgiOjk3MSwiaGVpZ2h0IjoxMDYsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjkyMywiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNTQ1ODI5MDQyMjI0NTEwOCwieSI6MC4yNjQxNTA5NDMzOTYyMjY0LCJ4MiI6MC45MzA5OTg5NzAxMzM4ODI2LCJ5MiI6MC42NDE1MDk0MzM5NjIyNjQxLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0MTI5NzYzMTMwNzkzLCJ5IjowLjI2NDE1MDk0MzM5NjIyNjQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1tZXJjYWRvLXBhZ28tMS5wbmciLCJodSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1tZXJjYWRvLXBhZ28tMS1odS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-mercado-pago-1-hu.png" alt="Production Access token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. A gyártás hozzáférése">Cope a termék környezeti jelképe.</Card>
+</CardGroup>
+
+## Készíts egy fizetési rekordot.
+
+Irányító testület **Store → Fizetési módszerek** Nyisd ki a részt. **Fizetési mód hozzáadása** új nyilvántartásba vételt kell készíteni; **Cím** a név beírása a felhasználó mezőbe. Az infrastruktúra listából **Mercado Pago** Válassza ki és töltse ki a következő információkat.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Access Token** | The specific Access Token value of the app. |
+| **Country** | Mercado Pago is the country where your account is connected. |
+| **Webhook Secret** | The key to the signature given in the Webhooks section of the same application. |
+
+## Értesítés és környezet beállítások
+
+Határozza meg a cél fizetési értesítés az App Webhows részben. URL az azonos alkalmazás regisztrációjában és a Webhook Titkos információiban szereplő érték. Az országválasztásnak egyeznie kell az igénylési számlával és a beszedési pénznemgel.
+
+Miután bejelentkezett **Szerkesztés** Újra megnyitom. **Visszahívás URL** A másoló gomb segítségével a teljes cím megadásával. Továbbítsa ezt a címet, beleértve a szolgáltató értesítési mezejét, lekérdezési paramétereket.
+
+## Fizetési nyomkövetés
+
+A **Áruház → Kifizetések** tranzakciós szám, összeg és fizetési állapot Kövesse a szakaszt. A Zonely regisztrációnak ugyanazt a műveletet kell mutatnia a szolgáltató regisztrációjával. Ellenőrizze a termék rendelésből történő kiszállítását.
+
+[Mercado Pago dokumentum](https://www.mercadopago.com.br/developers/hu/docs/your-integrations/credentials) · [Fizetési nyilvántartások és történeti adatok](/hu/guides/payment-gateways) · [Fizetési módszerek](/hu/payments/overview)

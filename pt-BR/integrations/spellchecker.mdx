@@ -1,0 +1,41 @@
+---
+title: "- Escrita de auditoria."
+description: "Gerencie a auditoria turca no bate-papo de Minecraft na base do jogador."
+icon: "/images/doc-icons/baglantilar--yazim-denetimi.svg"
+---
+
+ZonelySpellChecker verifica os textos de bate-papo selecionados do jogador com o serviço de digitação turco.
+
+## Instale o plugin
+
+[Das publicações oficiais](https://github.com/zonely-gen-tr/ZonelySpellChecker/releases/latest) Obter arquivo JAR Servidor **plugs/** Coloque na pasta e reinicie-a. O plugin deve acessar o serviço de digitação via HTTPS.
+
+## Audição aberta
+
+O jogador pode escolher o modo de jogo:
+
+<div className="zn-developer-code">
+
+```text title="Comandos do jogador"
+/spellchecker fast
+/spellchecker full
+/spellchecker status
+/spellchecker off
+```
+
+</div>
+
+**Rápido.** Feitiço, personagens turcos, apontando e verificando o layout de letras grandes. **full**inclui controle de informações linguísticas do lado do serviço. **status** indica status pessoal; **off** Fecha o controle.
+
+## Editar configuração
+
+**Plugins/ZonelySpellChecker/config.yml** Escolha do jogador **data.yml** Armazenados em UUID. Configuração do administrador **/spellchecker reload** com recarga.
+
+As mensagens selecionadas são enviadas para o serviço de digitação externo enquanto a verificação está aberta. A mensagem original no serviço é executada em um fluxo de bate-papo normal. Plugins usando um pacote de bate-papo completamente privado podem pular o evento padrão de bate-papo Bukkit.
+
+[Comandos e configurações](https://github.com/zonely-gen-tr/ZonelySpellChecker) · [Conexões e ferramentas](/pt-BR/integrations/overview)
+
+
+<Note>
+A revisão ortográfica oferece suporte apenas a textos em turco. Alterar o idioma da documentação não modifica os idiomas aceitos pela ferramenta.
+</Note>

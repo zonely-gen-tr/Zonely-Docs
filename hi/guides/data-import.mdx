@@ -1,0 +1,114 @@
+---
+title: "रूपांतरण"
+description: "अपने डेटा को समर्थित स्रोतों से ट्रांसफर करें; संसाधन कनेक्शन और स्थानांतरण दिशा तैयार करें।"
+icon: "/images/doc-icons/rehberler--veri-tasima.svg"
+---
+
+## किसी मौजूदा साइट को माइग्रेट करने से पहले
+
+दोनों स्रोत और गंतव्य पर वापस जाएं। एक खाली डेटाबेस पर आयात का परीक्षण करें। खाते, उत्पाद और ऑर्डर की गणना की तुलना करें। नमूना रिकॉर्ड पर उत्पाद, श्रेणी और खाता संबंध की जांच करें।
+
+परीक्षण और स्क्रीनशॉट के लिए नमूना रिकॉर्ड का उपयोग करें। सार्वजनिक फ़ोल्डरों के बाहर डेटाबेस निर्यात और अस्थायी आयात फ़ाइलों को रखें।
+
+## स्टोर ट्रांसफर और सदस्य आयात
+
+प्रति स्रोत एक वर्कफ़्लो चुनें। अकेले खातों को स्थानांतरित करने के लिए, पैकेज में सदस्यों के अनुभाग का पालन करें। यह उत्पादों, आदेशों, पासवर्ड और अनुमतियों को बाहर करता है। क्रेडिट ट्रांसफर डिफ़ॉल्ट रूप से बंद है।
+
+एक स्टोर ट्रांसफर के लिए, एक निजी डायरेक्टरी में संग्रह निकालें। पैकेज गाइड में अपने स्रोत के लिए निर्यात और तैयारी आदेश का पालन करें। लापता छवियों की समीक्षा करें, रिकॉर्ड छोड़ें और उत्पाद मानचित्रण।
+
+`zonely-migration.zip` · `README.txt` · `bundle/manifest.json`
+
+पहले गंतव्य की जाँच करें। यह कमांड डेटाबेस पंक्तियों को सम्मिलित किए बिना परिणाम करता है और स्थानीय चेकपॉइंट बनाता है। मैपिंग बदलने के बाद चेक दोहराएं।
+
+`php zonely.php check-site`
+
+बैकअप सत्यापित करें और गंतव्य को रखरखाव मोड में डाल दें। एक बार आयात करने से पहले स्रोत, गंतव्य और गिनती की पुष्टि करें। रिपोर्ट और उत्पाद वितरण सेटिंग्स की समीक्षा करें। आयातित खातों के लिए योजना पासवर्ड रीसेट करें।
+
+`php zonely.php import-site`
+
+स्क्रीन **समर्थित संसाधनों में डेटा** से **सेटिंग्स → कन्वर्ट** आप Zonely में स्थानांतरित कर सकते हैं। डेटाबेस कनेक्शन या फ़ाइल स्थानांतरण का उपयोग स्रोत के प्रकार के अनुसार किया जाता है। शुरू करने से पहले, स्रोत डेटा और मौजूदा Zonely स्थापना बैकअप लें।
+
+## स्रोत और हस्तांतरण दिशा का चयन करें
+
+**सॉफ्टवेयर प्रकार** सूची से समर्थित स्रोत का चयन करें। डेटाबेस से स्थानांतरण में होस्ट, पोर्ट, उपयोगकर्ता, पासवर्ड और डेटाबेस नाम भरें। फ़ाइल ट्रांसफर समर्थन में अपनी चुनी हुई विधि तैयार करें।
+
+स्रोत लिंक डेटा द्वारा प्राप्त होने वाली पुरानी स्थापना की जानकारी है। जांचें कि आपका अधिकार स्रोत आपकी पसंद और कनेक्शन के लिए सुलभ है।
+
+## स्थानांतरण प्रारंभ करें
+
+जानकारी को पूरा करने के बाद **लेनदेन शुरू करना** बटन का उपयोग करें। परिणाम अधिसूचना और हस्तांतरित रिकॉर्ड की जाँच करें। फ़ाइलों का चयन करना या फॉर्म भरना स्वयं विस्फोटक शुरू नहीं होता है।
+
+## समर्थित संसाधन और विस्तृत कदम
+
+<Accordion title="समर्थित वेब सॉफ्टवेयर">
+
+## लीडरोस स्रोत दर्ज करें
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-01-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMS1oaS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAxLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuCkteClh+CksuCljeCkoeCkv+CkguCklyDgpLjgpYngpKvgpY3gpJ/gpLXgpYfgpK/gpLAsIOCkteClh+CksuCljeCkoeCkv+CkguCklyDgpJXgpKjgpYfgpJXgpY3gpLbgpKgiLCJsb2NhbGUiOiJoaSIsImxheW91dCI6eyJ3aWR0aCI6MTE0OCwiaGVpZ2h0Ijo3NTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDgzNjIzNjkzMzc5NzkwOTUsInkiOjAuMjY2NTc4MjQ5MzM2ODcsIngyIjowLjkxNjM3NjMwNjYyMDIwOTEsInkyIjowLjMyNDkzMzY4NzAwMjY1MjUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTI1MDg3MTA4MDEzOTM3MiwieSI6MC4yNjY1NzgyNDkzMzY4NywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDYzNTg4ODUwMTc0MjE2MDMsInkiOjAuMzg3MjY3OTA0NTA5MjgzODMsIngyIjowLjkzNjQxMTE0OTgyNTc4NCwieTIiOjAuNzk0NDI5NzA4MjIyODExNywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDUxMjE5NTEyMTk1MTIxLCJ5IjowLjM4NzI2NzkwNDUwOTI4MzgzLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMS5wbmciLCJoaSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAxLWhpLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-01-hi.png" alt="Welding software, Welding connection" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. वेल्डिंग सॉफ्टवेयर">चुन लीडरOS या मिनेक्सोन; कनेक्शन पुराने सॉफ्टवेयर के डेटाबेस पर किया जाता है।</Card>
+  <Card title="2. वेल्डिंग कनेक्शन">Enter होस्ट, पोर्ट, उपयोगकर्ता, पासवर्ड और डेटाबेस का नाम।</Card>
+</CardGroup>
+
+**सॉफ्टवेयर प्रकार** क्षेत्र में **लीडर** Select. पुराने सॉफ्टवेयर की लिंक जानकारी के साथ होस्ट, पोर्ट, उपयोगकर्ता, पासवर्ड और डेटाबेस नाम भरें। ये डेटा को प्राप्त करने के लिए स्रोत लिंक हैं। जाँच करें कि होस्ट और पोर्ट इस सर्वर से सुलभ हैं।
+
+स्रोत **लेनदेन शुरू करना** को सत्यापित करने के बाद बटन का उपयोग करें। घूर्णन परिणाम पढ़ें; यह नहीं दिखाता कि स्थानांतरण पूरा हो गया है, जो अकेले फॉर्म से भरा हुआ है।
+
+## मिनेक्सन स्रोत दर्ज करें
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-02-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMi1oaS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAyLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuCkruCkv+CkqOClh+CkleCljeCkuOCkqCDgpLjgpY3gpKXgpL7gpKjgpL7gpILgpKTgpLDgpKMiLCJsb2NhbGUiOiJoaSIsImxheW91dCI6eyJ3aWR0aCI6MTE0OCwiaGVpZ2h0Ijo3NTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDgzNjIzNjkzMzc5NzkwOTUsInkiOjAuMjY2NTc4MjQ5MzM2ODcsIngyIjowLjkxNjM3NjMwNjYyMDIwOTEsInkyIjowLjMyNDkzMzY4NzAwMjY1MjUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTI1MDg3MTA4MDEzOTM3MiwieSI6MC4yNjY1NzgyNDkzMzY4NywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaS10YXNpbWEtMDIucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMi1oaS5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-02-hi.png" alt="Minexon transfer" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. मिनेक्सन स्थानांतरण">Fill Minexon डेटाबेस के लिए एक ही कनेक्शन क्षेत्र।</Card>
+</CardGroup>
+
+**मिनेक्सन** उसी कनेक्शन क्षेत्रों का उपयोग इस वेल्डिंग के लिए किया जाता है जब आप चुनते हैं। पुराने डेटाबेस की जानकारी टाइप करें; फिर से सही सॉफ्टवेयर की जांच करें और प्रक्रिया से पहले सही डेटाबेस का चयन किया गया है।
+
+</Accordion>
+
+<Accordion title="समर्थित खाता फाइलें और स्थानांतरण दिशा">
+
+## AuthMe फ़ाइल आयात करें
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-03-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMy1oaS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAzLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkF1dGhNZSBTUUxpdGUg4KSr4KS84KS+4KSH4KSyLCDgpJjgpLAg4KSu4KWH4KSCIOCkuOCljeCkpeCkvuCkqOCkvuCkguCkpOCksOCkoyDgpLbgpYHgpLDgpYIiLCJsb2NhbGUiOiJoaSIsImxheW91dCI6eyJ3aWR0aCI6MTE0OCwiaGVpZ2h0Ijo1OTAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDgzNjIzNjkzMzc5NzkwOTUsInkiOjAuNTgzMDUwODQ3NDU3NjI3MSwieDIiOjAuOTE2Mzc2MzA2NjIwMjA5MSwieTIiOjAuNjU3NjI3MTE4NjQ0MDY3OCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MjUwODcxMDgwMTM5MzcyLCJ5IjowLjU4MzA1MDg0NzQ1NzYyNzEsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjgwNTc0OTEyODkxOTg2MDYsInkiOjAuNzg4MTM1NTkzMjIwMzM5LCJ4MiI6MC45MzY0MTExNDk4MjU3ODQsInkyIjowLjg1MjU0MjM3Mjg4MTM1NTgsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ1MTIxOTUxMjE5NTEyMSwieSI6MC43ODgxMzU1OTMyMjAzMzksInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAzLnBuZyIsImhpIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaS10YXNpbWEtMDMtaGkucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-03-hi.png" alt="AuthMe SQLite file, In-house transfer start" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. AuthMe SQLite फ़ाइल">चुन AuthMe .db फ़ाइल उपलब्ध; MySQL डोमेन इस मोड में करीब हैं।</Card>
+  <Card title="2. घर में स्थानांतरण शुरू">फ़ाइल चयन के साथ Transfer अलग-अलग चरणों है।</Card>
+</CardGroup>
+
+**AuthMe .db (Import)** विकल्प को खोलें। MySQL क्षेत्र बंद हो गए हैं और फ़ाइल चयन दिखाई देता है। AuthMe SQLite फ़ाइल उपलब्ध चुनें; समर्थित एक्सटेंशन **.db, .sqlite, .sqlite3** और **.db3** आकार में है। इस क्षेत्र में SQL टेक्स्ट बैकअप स्थापित न करें।
+
+**फ़ाइल का चयन करें** केवल फाइल तैयार करता है। **लेनदेन शुरू करना** बटन के साथ शुरू करें और परिणाम अधिसूचना की जांच करें।
+
+## AuthMe फाइल निर्यात करें
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-04-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wNC1oaS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTA0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkF1dGhNZSAuZGIsIOCkq+CkvOCkvuCkh+CksiDgpJzgpKjgpLDgpYfgpLbgpKgg4KSs4KSo4KS+4KSP4KSBIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjEwOTgsImhlaWdodCI6NDIzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA4NzQzMTY5Mzk4OTA3MTA0LCJ5IjowLjQ3NTE3NzMwNDk2NDUzOSwieDIiOjAuOTEyNTY4MzA2MDEwOTI5LCJ5MiI6MC41NzkxOTYyMTc0OTQwODk4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkyMTY3NTc3NDEzNDc5MDUsInkiOjAuNDc1MTc3MzA0OTY0NTM5LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC43OTY5MDM0NjA4Mzc4ODcxLCJ5IjowLjcwNDQ5MTcyNTc2ODMyMTUsIngyIjowLjkzMzUxNTQ4MjY5NTgxMDUsInkyIjowLjc5NDMyNjI0MTEzNDc1MTgsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQyNjIyOTUwODE5NjcyMiwieSI6MC43MDQ0OTE3MjU3NjgzMjE1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wNC5wbmciLCJoaSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTA0LWhpLnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-04-hi.png" alt="Create AuthMe .db, File generation" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. AuthMe .db बनाएं">Zonely. से AuthMe के लिए फ़ाइल पीढ़ी की दिशा का चयन करें</Card>
+  <Card title="2. फ़ाइल निर्माण">इस डाउनलोड क्षेत्र को खुला जब प्रक्रिया सफल हो जाती है।</Card>
+</CardGroup>
+
+**AuthMe .db (Export)** ओपन और विकल्प खोलें **लेनदेन शुरू करना** बटन दबाएं। सफल परिणाम-इन-वन डाउनलोड क्षेत्र से फ़ाइल प्राप्त करें; प्रेषित पंजीकरण जानकारी की जांच करें।
+
+अपनी AuthMe स्थापना में संबंधित स्थान पर उत्पन्न फ़ाइल को रखें। कनेक्शन और डोमेन मैपिंग के लिए [AuthMe](/hi/integrations/authme)for बैकअप [डेटाबेस](/hi/guides/database#yedekleme-ve-geri-yukleme) गाइड का उपयोग करें।
+
+</Accordion>

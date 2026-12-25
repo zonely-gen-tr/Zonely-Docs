@@ -1,0 +1,61 @@
+---
+title: "ZonelyCoreFiveM"
+description: "Készítse el a FiveM forráskódját és a HTTP szkript csatlakozását."
+icon: "/images/doc-icons/baglantilar--fivem.svg"
+---
+
+A ZonelyCoreFiveM a weboldalon keresztül küldött FiveM parancsok forrásán dolgozik. A panel felvételéhez a kiszolgáló címet, a HTTP portot és a közös API kulcsot használjuk.
+
+## Helyezze el a forrást
+
+[Projektfájlok](https://github.com/zonely-gen-tr/ZonelyCoreFiveM) **resources/zonelycorefivem/** Tedd a mappába. **fxpathist.lua**, **Server.js** és **config.json** közvetlenül ebben a mappában kell lennie. A fájl elindításához a forrás hozzáadása:
+
+<div className="zn-developer-code">
+
+```text title="server.cfg · erőforrás indítása"
+ensure zonelycorefivem
+```
+
+</div>
+
+## A kulcsok és engedélyek szerkesztése
+
+<div className="zn-developer-code">
+
+```json title="konfigur.json · releváns mezők"
+{
+  "apiKey": "KENDI_UZUN_BENZERSIZ_ANAHTARIN",
+  "allowedOrigins": ["https://siteadresin.example"],
+  "ipWhitelist": ["203.0.113.10"],
+  "whitelist": ["say", "add_principal", "remove_principal"],
+  "logCommands": true
+}
+```
+
+</div>
+
+**apiKey** Mérje össze az értéket a API kulcsterület a panel. **nem benyújtó** webhely címei, **ipWhitelist** IP-címe a webszerver, **whitelist** határozza meg a megengedett parancsokat. Használja az IP-információkat a saját szerveren helyett a minta IP.
+
+## Add HTTP kapcsolat
+
+Irányító testület **Tárolás → Szolgáltatások** Megnyitja a részt. Új kiszolgáló hozzáadása vagy a megfelelő rekord szerkesztése. **ZonelyCoreFiveM** Válassza ki. Adja meg az Övem 's TCP/HTTP porthoz, ami kívülről érhető el. **SetHttpHandler** felhasználások; port Fivem az eredeti beállítás **endpoint_add_tcp** és meghatározza hosting átirányítás.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-fivem-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1maXZlbS1odS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLWZpdmVtLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlN6ZXJ2ZXIgSVAgY8OtbSwgUG9ydC1pIGtpZWfDqXN6w610w6lzLCBBUEkgS3VsY3MiLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6NzczLCJoZWlnaHQiOjQ5MSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC41OTA2MzEzNjQ1NjIxMTgyLCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNjc2MTcxMDc5NDI5NzM1MiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjU5MDYzMTM2NDU2MjExODIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC43MDA2MTA5OTc5NjMzNDAxLCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNzg2MTUwNzEyODMwOTU3MywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjcwMDYxMDk5Nzk2MzM0MDEsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC44MTA1OTA2MzEzNjQ1NjIxLCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuOTQyMzA1MjQ0Mzk5MTg1MywiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjgxMDU5MDYzMTM2NDU2MjEsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLWZpdmVtLnBuZyIsImh1IjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tZml2ZW0taHUucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-fivem-hu.png" alt="Server IP Address, Add-on Port, API Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. A kiszolgáló IP címe">Ener a szerver konfigurációjában az ellentéte.</Card>
+  <Card title="2. Port-i kiegészítés">Ener a szerver konfigurációjában az ellentéte.</Card>
+  <Card title="3. API kulcs">Ener a szerver konfigurációjában az ellentéte.</Card>
+</CardGroup>
+
+A forrás újraindítása és a termék csatlakoztatása a megfelelő szerverrekordhoz. A termék parancs első szava a forrásban engedélyezett parancsok között kell, hogy legyen.
+
+## Take fillers
+
+Ellenőrizze a API billentyűt és a szerver órát 401 válaszban; IP, származás és parancs engedélyek 403 válaszban. Ellenőrizze a forrásmappa nevét és forrásindítását 404 válaszban. Lásd a külső TCP hozzáférést idővel.
+
+[Hegesztési konfiguráció](https://github.com/zonely-gen-tr/ZonelyCoreFiveM/blob/main/config.json) · [Szerver](/hu/guides/servers#zonelycorefivem) · [Kapcsolatok és eszközök](/hu/integrations/overview)

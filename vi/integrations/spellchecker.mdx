@@ -1,0 +1,41 @@
+---
+title: "Viết kiểm toán"
+description: "Quản lý kiểm toán của Thổ Nhĩ Kỳ về việc trò chuyện Minecraft trên cơ sở máy chơi."
+icon: "/images/doc-icons/baglantilar--yazim-denetimi.svg"
+---
+
+ZonelySpellChecker kiểm tra các tin nhắn trò chuyện đã chọn của người chơi với dịch vụ gõ chữ của Thổ Nhĩ Kỳ. Bản kiểm tra được mở dựa trên cơ sở máy chơi; trong trường hợp đầu tiên đóng lại.
+
+## Cài đặt bổ sung
+
+[Từ các ấn phẩm chính thức](https://github.com/zonely-gen-tr/ZonelySpellChecker/releases/latest) Được JAR File. Server **plugs/** Bỏ nó vào thư mục rồi khởi chạy lại nó. Phần bổ sung cần phải truy cập dịch vụ gõ qua HTTPS.
+
+## Mở cửa ra
+
+Người chơi có thể chọn chế độ trong trò chơi:
+
+<div className="zn-developer-code">
+
+```text title="Lệnh máy chơi"
+/spellchecker fast
+/spellchecker full
+/spellchecker status
+/spellchecker off
+```
+
+</div>
+
+**Nhanh** chính tả, các ký tự Thổ Nhĩ Kỳ, chỉ và kiểm tra bố trí chữ cái lớn. **full**bao gồm cả việc kiểm soát thông tin ngôn ngữ ở phía dịch vụ. **status** cho thấy tình trạng cá nhân; **off** Đóng cửa kiểm soát.
+
+## Cấu hình
+
+**Plugins/ZonelySpellChecker/config.yml** đặt thời hạn, bộ nhớ tạm và yêu cầu giới hạn qua nó. **data.yml** cất vào UUIDCấu hình Quản trị **/spellchecker reload** với việc nạp đạn.
+
+Các tin nhắn đã chọn được gửi đến dịch vụ gõ bên ngoài khi mở. Thông điệp gốc bị lỗi chạy trong luồng chat thông thường. Bổ sung dùng gói chat hoàn toàn riêng có thể bỏ qua sự kiện trò chuyện Bukkit chuẩn.
+
+[Lệnh và thiết lập](https://github.com/zonely-gen-tr/ZonelySpellChecker)* [Kết nối và công cụ](/vi/integrations/overview)
+
+
+<Note>
+Công cụ kiểm tra chính tả chỉ hỗ trợ văn bản tiếng Thổ Nhĩ Kỳ. Thay đổi ngôn ngữ tài liệu không thay đổi các ngôn ngữ được công cụ hỗ trợ.
+</Note>

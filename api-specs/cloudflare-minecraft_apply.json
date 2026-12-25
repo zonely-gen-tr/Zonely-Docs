@@ -1,0 +1,119 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Oyun bağlantı ayarlarını uygula",
+    "version": "1.0",
+    "description": "Oyun bağlantı ayarlarını uygula işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Cloudflare_minecraft_apply_POST",
+        "summary": "Oyun bağlantı ayarlarını uygula",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Cloudflare"
+              ],
+              "default": "Cloudflare"
+            },
+            "example": "Cloudflare"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "minecraft_apply"
+              ],
+              "default": "minecraft_apply"
+            },
+            "example": "minecraft_apply"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "zone_id": {
+                    "type": "string",
+                    "description": "İlgili kaydın kimliği."
+                  },
+                  "game": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "service": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "protocol": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "host": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "target": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "port": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "create_srv": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Cloudflare&container=minecraft_apply\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --header \"Content-Type: application/x-www-form-urlencoded\" \\\n  --data-urlencode 'zone_id=ALAN_DEGERI' \\\n  --data-urlencode 'game=ALAN_DEGERI' \\\n  --data-urlencode 'service=ALAN_DEGERI' \\\n  --data-urlencode 'protocol=ALAN_DEGERI' \\\n  --data-urlencode 'host=ALAN_DEGERI' \\\n  --data-urlencode 'target=ALAN_DEGERI' \\\n  --data-urlencode 'port=ALAN_DEGERI' \\\n  --data-urlencode 'create_srv=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

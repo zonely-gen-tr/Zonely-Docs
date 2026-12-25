@@ -1,0 +1,98 @@
+---
+title: "LuckPerms"
+description: "Anslut webbplatsrollerna för att spela grupper i den gemensamma MySQL-butiken och ge olämplig auktorisation."
+icon: "/images/doc-icons/baglantilar--luckperms.svg"
+---
+
+LuckPerms-anslutningen gör det möjligt för rollerna på webbplatsen att integrera med de tillåtna grupperna på spelsidan.
+
+<Note>
+**Gemensam struktur och noll fördröjning:** Zonely huvudrollsystem och SkinsRestorer tabeller är i gemensam struktur. Detta är ett mycket mer optimerat system utan extra bordskostnad eller en extern reläserver. Spelaren återspeglas i rollen och myndigheten definieras från webbplatsen när du går in på servern direkt i spelet.
+</Note>
+
+## Installera LuckPerms
+
+[Från LuckPerms nedladdningssida](https://luckperms.net/download/) Få filen som passar din serverplattform. Torka plugin och skapa den första inställda filen. På Bukkit **plug-ins/LuckPerms/config.yml** används filen.
+
+## Förbered MySQL lagring
+
+Zonely panel **Inställningar → Databas** öppna delen. Få adress, port, namn och åtkomst information i din egen databas. **Integrationsbyggare - LuckPerms** Du kan få anslutningsutkastet från avsnittet.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-03-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLXN2LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJWw6RsaiBwbHVnaW4sIGbDtnJrb25maWd1cmVyYWQiLCJsb2NhbGUiOiJzdiIsImxheW91dCI6eyJ3aWR0aCI6MTE0OCwiaGVpZ2h0Ijo1MTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQwMDY5Njg2NDExMTQ5ODIsInkiOjAuMTM2MTg2NzcwNDI4MDE1NTUsIngyIjowLjI1NDM1NTQwMDY5Njg2NDEzLCJ5MiI6MC41NDA4NTYwMzExMjg0MDQ2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI2MzA2NjIwMjA5MDU5MjM0LCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzUyNjEzMjQwNDE4MTE4NiwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwieDIiOjAuOTU5OTMwMzEzNTg4ODUwMiwieTIiOjAuODM2NTc1ODc1NDg2MzgxMywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Njg2NDExMTQ5ODI1Nzg0LCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLnBuZyIsInN2IjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1zdi5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-03-sv.png" alt="Select the plugin, Pre-configured" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Välj plugin">Open konfigurationsutkastet till pluginet du kommer att ansluta.</Card>
+  <Card title="2. Ready-to-configure">Copy den partition som produceras av din egen länk.</Card>
+</CardGroup>
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/LuckPerms/config.yml"
+storage-method: mysql
+data:
+  address: db.example.com:3306
+  database: DATABASE_NAME
+  username: DATABASE_USER
+  password: 'DATABASE_PASSWORD'
+  table-prefix: 'zonely_perms_'
+sync-minutes: 1
+```
+
+</div>
+
+**Tabell-prefix** värde **zonely perms** Match som. **synkroniseringsminuter: 1**D-uppdateringarna i lagret tas med en minuts intervaller. Spara filen och starta om spelservern.
+
+---
+
+## Okänd auktorisation och rolluppdrag
+
+Du kan direkt exportera rollen som speltillstånd från konsolkommando eller leverans utan att vänta.
+
+### 1. Anslut till spelgruppen med bollen
+
+Zonely i ledningspanelen:
+**Users → Roller → Role Insert**
+
+1. Typrollnamn (t.ex. `VIP`).
+2. **Spel Authorization → Authorization behörigheter** lägga till gruppnoder på fältet (t.ex. `group.vip`). En samma ö på LuckPerms sida `vip` gruppen bör definieras.
+3. Roll av behörigheter på webbplatsen **Tillstånd** Välj från fliken.
+
+### 2. Ställ in varaktigheten av rollen
+
+**Varaktighet** Välj typ av giltighet av auktorisationen på fliken:
+* **Obegränsad:** definierar permanent tillstånd.
+* **Begränsad:** Den definierar automatisk sköldtillstånd efter en viss tid (t.ex. `30d` = 30 dagar, `10m` = 10 minuter).
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r11-sure-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLXN2LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUaWRzdHlwLCBSb2xlIFRpbWUiLCJsb2NhbGUiOiJzdiIsImxheW91dCI6eyJ3aWR0aCI6OTM5LCJoZWlnaHQiOjI5OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6ODkxLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA2Mzg5Nzc2MzU3ODI3NDc2LCJ5IjowLjI4NDgxNTQzNjI0MTYxMDc2LCJ4MiI6MC45MzYxMDIyMzY0MjE3MjUyLCJ5MiI6MC40MjU3NTUwMzM1NTcwNDY5NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDc4MTY4MjY0MTEwNzU2LCJ5IjowLjI4NDgxNTQzNjI0MTYxMDc2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNjM4OTc3NjM1NzgyNzQ3NiwieSI6MC42NTIyNjUxMDA2NzExNDEsIngyIjowLjkzNjEwMjIzNjQyMTcyNTIsInkyIjowLjc5OTkxNjEwNzM4MjU1MDQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ3ODE2ODI2NDExMDc1NiwieSI6MC42NTIyNjUxMDA2NzExNDEsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcm9sZXMtZ3VpZGUtMjAyNjEwMjUvcjExLXN1cmUucG5nIiwic3YiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLXN2LnBuZyJ9fQ== */}
+<img src="/images/panel/roles-guide-20261025/r11-sure-sv.png" alt="Time Type, Role Time" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Tidstyp">Select begränsad eller obegränsad rolltyp.</Card>
+  <Card title="2. Rolltid">Enter giltighetstiden för begränsad auktorisation.</Card>
+</CardGroup>
+
+### 3. Anslut till användaren eller lagra produkten
+
+<Tabs>
+<Tab title="Direkt uppdrag till användaren">
+**Roller - Roller Ver** Ange skärmen. Välj användarnamnet och den roll du skapar. **zonely_perms_** När du trycker på knappen skrivs auktorisationen direkt i databasen. Om spelaren är i spelet `sync-minutes` I perioden, är det ögonblick då spelet är anslutet till servern aktiverat.
+</Tab>
+<Tab title="Automatisk möte med butiksprodukt">
+**Store → Produkter** Redigera VIP-produkten som ska säljas i avsnittet. **General → Roller som ska tilldelas** Välj den roll du förbereder från fältet och spara produkten. När du köper är klar definieras rollen och myndigheten omedelbart utan leverans.
+</Tab>
+</Tabs>
+
+### 4. Följ resterande tid
+
+När du öppnar användarrekord på rullsidan kan du visa den återstående tiden och datumet för slutet av klockikonen bredvid varaktigheten av varaktighetsrollen. När tiden går ut avslutar systemet automatiskt rollen och LuckPerms-behörigheterna i spelet.
+
+---
+
+[LuckPerms officiella källa](https://github.com/LuckPerms/LuckPerms) · [Roller](/sv/guides/permissions) · [Produkter](/sv/guides/products) · [Anslutningar och verktyg](/sv/integrations/overview)

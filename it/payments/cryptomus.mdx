@@ -1,0 +1,45 @@
+---
+title: "Cryptomus"
+description: "Collegare il Merchant UUID e la chiave di accettazione del pagamento."
+icon: "/images/doc-icons/odemeler--cryptomus.png"
+---
+
+<img src="/images/doc-icons/odemeler--cryptomus.png" alt="Cryptomus logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Collegare il Merchant UUID e la chiave di accettazione del pagamento.
+
+## Preparare i dettagli del conto
+
+Cryptomus account **Affari → Mercanti** Apri l'abbonamento dalla sezione. Verifica completa dei nomi del sito e dei nomi di dominio; **ID Merchant** e **Pagamento API chiave** Ottieni valori.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-cryptomus-3-it.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItY3J5cHRvbXVzLTMtaXQucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItY3J5cHRvbXVzLTMtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiSUQgTWVyY2hhbnQsIGNoaWF2ZSBkaSBwYWdhbWVudG8gQVBJIiwibG9jYWxlIjoiaXQiLCJsYXlvdXQiOnsid2lkdGgiOjExMTMsImhlaWdodCI6MzIxLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDY1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAyNjA1NTcwNTMwMDk4ODMyLCJ5IjowLjA5MDM0MjY3OTEyNzcyNTg3LCJ4MiI6MC45Njk0NTE5MzE3MTYwODI3LCJ5MiI6MC40NTQ4Mjg2NjA0MzYxMzcwNywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45Nzg0MzY2NTc2ODE5NDA3LCJ5IjowLjA5MDM0MjY3OTEyNzcyNTg3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMjYwNTU3MDUzMDA5ODgzMiwieSI6MC41MTA5MDM0MjY3OTEyNzcyLCJ4MiI6MC45Njk0NTE5MzE3MTYwODI3LCJ5MiI6MC44NzUzODk0MDgwOTk2ODg1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3ODQzNjY1NzY4MTk0MDcsInkiOjAuNTEwOTAzNDI2NzkxMjc3MiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLWNyeXB0b211cy0zLnBuZyIsIml0IjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLWNyeXB0b211cy0zLWl0LnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-cryptomus-3-it.png" alt="Merchant ID, Payment API key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. ID di Merchant">Questo è inserito in UUID, Zonely Merchant UUID.</Card>
+  <Card title="2. Chiave API di pagamento">Zonely Pagamento API è per il campo chiave; l'interruttore di pagamento non è utilizzato.</Card>
+</CardGroup>
+
+## Crea un record di pagamento
+
+**Conservare → Metodi di pagamento** apri la parte. **Aggiungi metodo di pagamento** prepara la nuova registrazione con; **Titolo** digita il nome per mostrare l'utente al campo. Dalla lista delle infrastrutture **Cryptomus** Selezionare e riempire le seguenti informazioni.
+
+| Zonely Area | Informazioni per l'inserimento |
+| --- | --- |
+| **Merchant UUID** | Merchant ID / UUID. |
+| **Payment API Key** | Payment API key value of same merchant registration. |
+
+## Notifica e impostazioni dell'ambiente
+
+Pagamento per l'accettazione **Pagamento API chiave** Usa; Payout API chiave è per le operazioni di invio di denaro. Registrazione di negozio. Callback URL è essenziale per la vostra registrazione per la propria notifica di pagamento.
+
+Dopo aver effettuato l'accesso a **Modifica** Riaprire con **Richiamata URL** Ottieni l'indirizzo completo di questa scheda con il pulsante di copia sulla riga. Trasferisci questo indirizzo, incluso il campo di notifica nel provider, i parametri di query.
+
+## Il monitoraggio dei pagamenti
+
+Numero di transazione, importo e stato di pagamento **Negozio → Pagamenti** Seguire la sezione. La registrazione Zonely dovrebbe mostrare la stessa operazione con la registrazione del fornitore.
+
+[Documento di Cryptomus](https://doc.cryptomus.com/merchant-api/getting-api-keys) · [Registrazioni di pagamento e storia](/it/guides/payment-gateways) · [Modalità di pagamento](/it/payments/overview)

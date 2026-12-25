@@ -1,0 +1,88 @@
+---
+title: "AuthMe, LimboAuth y Problemas de Registro"
+description: "Los jugadores que están registrados en el sitio web no se permiten reproducir, SHA256 contraseña hash compliance y errores de conexión LimboAuth MySQL."
+icon: "/images/doc-icons/ui-key-round.svg"
+---
+
+Sincronización de la cuenta entre su servidor Minecraft y el sitio web Zonely; los plugins AuthMe o LimboAuth dependen de la conexión de la base de datos y el cumplimiento del algoritmo de cifrado.
+
+---
+
+## Problemas y soluciones más frecuentes
+
+<AccordionGroup>
+  <Accordion title="Un jugador registrado en el sitio recibe un error de contraseña incorrecta en el juego">
+    Las solicitudes de apoyo son la mayoría de los errores de registro notificados.
+
+    * **¿Por qué Root?** Zonely software web seguro contraseñas de usuario **SHA256** resume con el algoritmo hash y guarda la base de datos. AuthMe plugin predeterminado en su servidor Minecraft `BCRYPT`, `ARGON2` Si se deja un algoritmo diferente para usar, AuthMe no puede verificar la contraseña con el mismo algoritmo y
+    * **Solución:**
+      1. Desde el administrador de archivos de su servidor de juegos `plugins/AuthMe/config.yml` abrir el archivo.
+      2. `settings.security.passwordHash` Encuentra la línea y el valor es necesariamente **`SHA256`** ajustar como:
+         ```yaml title="plugins/AuthMe/config.yml"
+         settings:
+           security:
+             passwordHash: 'SHA256'
+         ```
+      3. Para que coincida con las áreas como obligación de correo electrónico al registrar los jugadores `userslist` Asegúrese de utilizar la tabla.
+      4. Consola de juego `/authme reload` ejecutar el comando.
+  </Accordion>
+
+  <Accordion title="LimboAuth o AuthMe no pueden conectarse a la remota base de datos MySQL">
+    *"Insuficiencia de enlace de comunicaciones"*, *"Connection refused"* o *"Host 'x.x.x' no se permite conectarse a este servidor MySQL"* errores.
+
+    * **1. MariaDB / MySQL Bind Address Configuration:**
+      Su servidor de bases de datos sólo conexiones locales (`127.0.0.1`) Si está configurado para escuchar, el juego desde fuera rechaza directamente las solicitudes de su servidor.
+      * Su archivo `/etc/mysql/my.cnf` (o `mariadb.conf.d/50-server.cnf`) del servidor:
+        ```ini title="Configuración MySQL"
+        bind-address = 0.0.0.0
+        ```
+        Establecelo y reinicia el servicio MySQL.
+
+    * **2. Firewall (Port 3306) Permiso:**
+      TCP en su alojamiento web o VDS cortafuegos del proveedor `3306` asegúrese de que el puerto está abierto a acceso externo.
+
+    * **3. Usuario remoto Authorization (`GRANT`):**
+Su usuario de base de datos puede ser autorizado sólo para `localhost`. En la consola MySQL, conceda acceso a la IP externa de su servidor de juegos o a todos los IPs (`%`):
+      ```sql title="Comando de Autorización de MySQL"
+      GRANT ALL PRIVILEGES ON zonely_db.* TO 'veritabani_kullanici'@'%' IDENTIFIED BY 'guclu_sifreniz';
+      FLUSH PRIVILEGES;
+      ```
+  </Accordion>
+
+  <Accordion title="plugin AuthMe con solapas ZonelyCore">
+    El plugin ZonelyCore incluye un sistema de verificación de entrada/coherente interno.
+
+    * **¿Por qué Root?** Cuando ya estás activo AuthMe Reloaded o LimboAuth en tu servidor, ZonelyCore también envía varios mensajes de login cuando el módulo de autenticación entra en el juego o bloquea la sesión.
+    * **Solución:**
+      1. `plugins/ZonelyCore/config.yml` abrir el archivo.
+      2. `auth.enabled` parámetro `false` Cambiar como:
+         ```yaml title="plugins/ZonelyCore/config.yml"
+         auth:
+           enabled: false
+         ```
+      3. De esta manera, el proceso de autenticación es gestionado por completo por AuthMe, ZonelyCore solo ejecuta la entrega de la tienda y los ganchos de menú GUI.
+  </Accordion>
+
+  <Accordion title="¿Cómo debería LimboAuth ser encriptación y estructura de mesa?">
+    Instalación de fijación / LimboAuth `settings.conf` Utilice los siguientes parámetros para ajustar la configuración de la base de datos en el archivo con Zonely:
+
+    ```hocon title="LimboAuth settings.conf"
+    database {
+      type = "MYSQL"
+      host = "veritabani_host_adresiniz"
+      port = 3306
+      database = "zonely_veritabani_adi"
+      username = "veritabani_kullanici"
+      password = "veritabani_sifresi"
+      table = "userslist"
+      columns {
+        username = "username"
+        password = "password"
+      }
+    }
+    crypto {
+      hash = "SHA256"
+    }
+    ```
+  </Accordion>
+</AccordionGroup>

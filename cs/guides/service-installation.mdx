@@ -1,0 +1,40 @@
+---
+title: "Instalovat služby na svůj vlastní server"
+icon: "/images/doc-icons/ui-server.svg"
+description: "Stáhněte si balíky Windows nebo Linux, spusťte nastavení a otestujte spojení na příslušné admin stránce."
+---
+
+Stáhnout pouze služby, které potřebujete. Hlavní webové stránky běží nezávisle. Discord bot a Zonely MCP pracovat bez místní instalace služeb.
+
+## Vyberte balíček
+
+| Ke stažení | Windows | Linux | SHA256 |
+| --- | --- | --- | --- |
+| LiveKit | [Windows](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest/download/Zonely-LiveKit-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest/download/Zonely-LiveKit-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest) |
+| Minigame | [Windows](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest) |
+| AFK | [Windows](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest/download/Zonely-AFK-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest/download/Zonely-AFK-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest) |
+| SFTPGo | [Windows](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest) |
+| WAF | [Windows](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest) |
+
+## Windows nebo Linux
+
+1. Stáhněte si ZIP pro Váš operační systém. Porovnejte kontrolní součet se souborem ve stejné verzi. Vyjměte archiv do samostatného adresáře mimo kořen webu.
+
+   `SHA256SUMS.txt`
+2. Zadejte svou doménu v poli stránky konfiguračního souboru. Vypusťte protokol, cestu a whw prefix. Připravte DNS záznam pro službu.
+
+   `setup.json → site → example.com`
+3. Na Windows 10 nebo 11 vyberte Linux kontejnery v Docker Desktop. Pro Windows Server, postupujte podle Linuxových kroků ve virtuálním Linuxu.
+
+   `Setup-Windows.cmd`
+4. Použijte Docker Engine a Compose v2 na Linux. Spusťte tento příkaz z extrahovaného adresáře.
+
+   `bash setup-linux.sh`
+
+## Ověřte spojení
+
+Po spuštění otevřete nastavení pro tuto službu. Otestujte spojení před uložením. Udržujte soubory připojení, proměnné prostředí a klíče z veřejného adresáře, úložišť a podpůrných zpráv.
+
+**Související pokyny**
+
+[Schůze](/cs/guides/meeting) · [Minigame Studio](/cs/guides/minigame-studio) · [Minecraft AFK Bot](/cs/guides/minecraft-afk-bot) · [Šablony](/cs/guides/templates) · [Firewall a provoz](/cs/guides/firewall-waf)

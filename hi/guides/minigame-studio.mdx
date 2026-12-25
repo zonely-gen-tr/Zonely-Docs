@@ -1,0 +1,171 @@
+---
+title: "मिनिमल स्टूडियो"
+description: "खेल जानकारी, एचटीएमएल कोड, योजना और पुरस्कार तैयार करें; पूर्वावलोकन और कंसोल की जांच करें।"
+icon: "/images/doc-icons/rehberler--mini-oyunlar.svg"
+---
+
+## मल्टीप्लेयर गेम कनेक्ट करें
+
+मिनीगेम सर्वर टैब खोलें। पैकेज कमरे के डेटा के लिए रेडिस के साथ सॉकेट.आईओ गेटवे को स्थापित करता है। गेम फ़ाइलों और नियमों को अलग से तैयार करें।
+
+**Minigame** · [Windows](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Windows.zip) · [Linux](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Linux.zip) · [SHA256](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest)
+
+[सेवा स्थापना गाइड पढ़ें](/hi/guides/service-installation)
+
+<a className="zn-doc-figure" href="/images/guide-202612/hi/gateway.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjogImltYWdlIiwgInNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9oaS9nYXRld2F5LnBuZyIsICJvcmlnaW5hbFNyYyI6ICIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9oaS9nYXRld2F5LXNvdXJjZS5wbmciLCAiYWx0IjogIuCkl+Clh+CkriDgpJfgpYfgpJ/gpLXgpYcg4KSP4KSh4KWN4KSw4KWH4KS4IOCklOCksCDgpJXgpKjgpYfgpJXgpY3gpLbgpKgg4KSf4KWH4KS44KWN4KSfIiwgImh0bWxJbWFnZSI6IHRydWUsICJsb2NhbGUiOiAiaGkiLCAibGF5b3V0IjogeyJ3aWR0aCI6IDEwMzksICJoZWlnaHQiOiA0NDksICJpbWFnZVgiOiAwLCAiaW1hZ2VZIjogMCwgImltYWdlV2lkdGgiOiAxMDM5LCAiYmFja2dyb3VuZCI6ICIjMGIxMTFiIiwgInRyYW5zcGFyZW50IjogZmFsc2V9LCAic2hhcGVzIjogW3sidHlwZSI6ICJyZWN0IiwgIngiOiAwLjA0OTU2ODk2NTUxNzI0MTM4LCAieSI6IDAuNjY4MzI5MTc3MDU3MzU2NiwgIngyIjogMC45NTA0MzEwMzQ0ODI3NTg3LCAieTIiOiAwLjc4ODAyOTkyNTE4NzAzMjQsICJjb2xvciI6ICIjNjBhNWZhIiwgIndpZHRoIjogMi41LCAidW5pdCI6IDEsICJmaWxsIjogZmFsc2UsICJ0aGVtZSI6ICJjdXN0b20ifSwgeyJ0eXBlIjogIm51bWJlciIsICJ4IjogMC4wMjkwOTQ4Mjc1ODYyMDY4OTYsICJ5IjogMC43MjgxNzk1NTExMjIxOTQ2LCAiY29sb3IiOiAiIzYwYTVmYSIsICJ0ZXh0IjogIjEiLCAid2lkdGgiOiAyLCAidW5pdCI6IDF9LCB7InR5cGUiOiAicmVjdCIsICJ4IjogMC43NjUwODYyMDY4OTY1NTE3LCAieSI6IDAuODI3OTMwMTc0NTYzNTkxLCAieDIiOiAwLjg4MjU0MzEwMzQ0ODI3NTksICJ5MiI6IDAuOTM1MTYyMDk0NzYzMDkyMywgImNvbG9yIjogIiNiMTk2ZmYiLCAid2lkdGgiOiAyLjUsICJ1bml0IjogMSwgImZpbGwiOiBmYWxzZSwgInRoZW1lIjogImN1c3RvbSJ9LCB7InR5cGUiOiAibnVtYmVyIiwgIngiOiAwLjc0NDYxMjA2ODk2NTUxNzIsICJ5IjogMC44ODI3OTMwMTc0NTYzNTkxLCAiY29sb3IiOiAiI2IxOTZmZiIsICJ0ZXh0IjogIjIiLCAid2lkdGgiOiAyLCAidW5pdCI6IDF9XX0= */}
+<img src="/images/guide-202612/hi/gateway.png" alt="गेम गेटवे एड्रेस और कनेक्शन टेस्ट" />
+{/* ze:END */}
+</a>
+
+1. कनेक्शन फ़ाइल से गेटवे पते की प्रतिलिपि बनाएँ। जांचें कि सेवा डोमेन सही सर्वर पर इंगित करता है।
+2. कनेक्शन का परीक्षण करें और सहेजें। पंजीकरण के दौरान प्रवेश द्वार को आपकी साइट तक पहुंचने की आवश्यकता होती है।
+
+   `panel.json → game`
+
+## खेल विवरण और कमरे का परीक्षण
+
+गेम टैब में एक गेम जोड़ें। इसके नाम और प्रविष्टि फ़ाइल की जाँच करें। डेवलपर सेक्शन से इवेंट नामों का उपयोग करें। दो अलग-अलग खातों के साथ उसी कमरे को खोलें। दोनों स्क्रीन पर मूवमेंट, स्कोरिंग, छोड़ने और फिर से जुड़ने का निर्देश दें।
+
+## गेम कोड जोड़ें
+
+**मिनिमल गाम कोड** टैब के कोड दृश्य को खोलें। निम्नलिखित सभी उदाहरणों को कॉपी करें और इसे इस क्षेत्र में पेस्ट करें; HTML, CSS और JavaScript को उसी कोड में शामिल किया गया है।
+
+```html title="लाइट हंट - मिनिमगेम कोड"
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title></title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090e20}
+canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+</style>
+<canvas tabindex="0" aria-label="रोशनी इकट्ठा करने और लाल orbs से बचने"></canvas>
+<script>
+const c=document.querySelector('canvas'),g=c.getContext('2d');
+let w,h,p,stars,foes,count,lives,mode,shield,last=0,target=null,elapsed=0;
+const keys=new Set(),goal=12;
+function size(){w=innerWidth;h=innerHeight;c.width=w*devicePixelRatio;c.height=h*devicePixelRatio;g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);reset()}
+function point(){return{x:24+Math.random()*Math.max(1,w-48),y:85+Math.random()*Math.max(1,h-115)}}
+function reset(){p={x:w/2,y:h/2};stars=Array.from({length:7},point);foes=Array.from({length:3},(_,i)=>({x:(i+1)*w/4,y:90,vx:65+i*15,vy:50+i*15}));count=0;lives=3;mode='play';shield=1.5;elapsed=0;target=null;keys.clear()}
+function aim(e){const r=c.getBoundingClientRect();target={x:e.clientX-r.left,y:e.clientY-r.top}}
+c.onpointermove=aim;
+c.onpointerdown=e=>{c.focus();if(mode!=='play')reset();aim(e)};
+c.onkeydown=e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(mode!=='play'&&(e.key===' '||e.key==='Enter'))reset();keys.add(e.key.toLowerCase())};
+c.onkeyup=e=>keys.delete(e.key.toLowerCase());
+onblur=()=>keys.clear();onresize=size;
+function ball(x,y,r,color){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=color;g.fill()}
+function frame(t){const dt=Math.min((t-last)/1000||0,.035);last=t;elapsed+=dt;
+if(mode==='play'){
+ shield=Math.max(0,shield-dt);
+ let dx=0,dy=0;if(keys.has('a')||keys.has('arrowleft'))dx--;if(keys.has('d')||keys.has('arrowright'))dx++;if(keys.has('w')||keys.has('arrowup'))dy--;if(keys.has('s')||keys.has('arrowdown'))dy++;
+ if(dx||dy){target=null;const n=Math.hypot(dx,dy);p.x+=dx/n*280*dt;p.y+=dy/n*280*dt}
+ else if(target){const x=target.x-p.x,y=target.y-p.y,n=Math.hypot(x,y),step=Math.min(n,320*dt);if(n){p.x+=x/n*step;p.y+=y/n*step}}
+ p.x=Math.max(16,Math.min(w-16,p.x));p.y=Math.max(72,Math.min(h-16,p.y));
+ for(let i=0;i<stars.length;i++)if(Math.hypot(p.x-stars[i].x,p.y-stars[i].y)<25){count++;stars[i]=point();if(count>=goal){mode='win';break}}
+ for(const f of foes){f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.x<16||f.x>w-16){f.vx*=-1;f.x=Math.max(16,Math.min(w-16,f.x))}if(f.y<75||f.y>h-16){f.vy*=-1;f.y=Math.max(75,Math.min(h-16,f.y))}if(mode==='play'&&!shield&&Math.hypot(p.x-f.x,p.y-f.y)<29){lives--;shield=1.5;if(!lives)mode='lose'}}
+}
+g.fillStyle='#090e20';g.fillRect(0,0,w,h);
+g.strokeStyle='#17213d';g.lineWidth=1;for(let x=0;x<w;x+=45){g.beginPath();g.moveTo(x,65);g.lineTo(x,h);g.stroke()}for(let y=65;y<h;y+=45){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
+g.fillStyle='#1d2944';g.fillRect(22,27,Math.max(1,w-130),8);g.fillStyle='#54e6c7';g.fillRect(22,27,Math.max(1,w-130)*Math.min(1,count/goal),8);
+for(let i=0;i<3;i++)ball(w-76+i*23,31,6,i<lives?'#fb7185':'#28324c');
+for(const s of stars){ball(s.x,s.y,11+Math.sin(elapsed*3+s.x)*2,'#173a49');ball(s.x,s.y,5,'#69f5d2')}
+for(const f of foes){ball(f.x,f.y,18,'#421d35');ball(f.x,f.y,11,'#fb7185')}
+if(!shield||Math.floor(elapsed*10)%2) {ball(p.x,p.y,21,'#352951');ball(p.x,p.y,13,'#b6a0ff');ball(p.x-4,p.y-4,4,'#f5f1ff')}
+if(mode!=='play'){g.fillStyle='#090e20d9';g.fillRect(0,0,w,h);g.strokeStyle=mode==='win'?'#69f5d2':'#fb7185';g.lineWidth=5;g.beginPath();g.arc(w/2,h/2,45,0,Math.PI*2);g.stroke();g.fillStyle='#ffffff';g.beginPath();g.moveTo(w/2-9,h/2-17);g.lineTo(w/2+18,h/2);g.lineTo(w/2-9,h/2+17);g.closePath();g.fill()}
+requestAnimationFrame(frame)}
+size();requestAnimationFrame(frame);
+</script>
+</html>
+```
+
+माउस को आगे बढ़ने से स्क्रीन को टैप करना या **WASD / with arrow keys** प्रबंधित बैंगनी क्षेत्र। हरे रंग की रोशनी इकट्ठा करें और लाल क्षेत्रों से बचें। जब दो रोशनी एकत्र की जाती है तो गोल पूरा हो जाता है; यदि तीन समाप्त हो सकते हैं, तो राउंड समाप्त होता है। बीच में प्लेइंग आइकन दबाकर फिर से शुरू करें।
+
+## खेल चार्ट संपादित करें
+
+**गेम आरेख** टैब पर नोड्स को जोड़ने और जोड़ने के लिए। घटना, मूल्य और नोट के लिए क्षेत्र से चयनित नोड्स के शीर्षलेख को संपादित करें।
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-03-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDMtaGkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDMtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi4KSY4KSf4KSo4KS+IOCkquCljeCksOCkteCkvuCkuSDgpLjgpILgpKrgpL7gpKbgpL/gpKQg4KSV4KSw4KWH4KSCIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjExMjgsImhlaWdodCI6ODMyLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDgwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MDc4MDE0MTg0Mzk3MTYzNSwieSI6MC4yNjIwMTkyMzA3NjkyMzA4LCJ4MiI6MC42OTMyNjI0MTEzNDc1MTc4LCJ5MiI6MC44Njc3ODg0NjE1Mzg0NjE2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjcwMjEyNzY1OTU3NDQ2ODEsInkiOjAuMjYyMDE5MjMwNzY5MjMwOCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvbWluaS1veXVubGFyLTAzLnBuZyIsImhpIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvbWluaS1veXVubGFyLTAzLWhpLnBuZyJ9fQ== */}
+<img src="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-03-hi.png" alt="Edit the event flow" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. घटना प्रवाह संपादित करें">Connect शुरू और अंत नोड्स; सही से चयनित नोड्स की घटना को संपादित करें।</Card>
+</CardGroup>
+
+खेल कोड के साथ घटना में मैच इवेंट नाम। योजना प्रवाह को नियंत्रित करती है; गति, ड्राइंग और टकराव व्यवहार HTML में गेम कोड में तैयार किए जाते हैं।
+
+## पुरस्कार की पहचान करें
+
+**पुरस्कार** टैब से क्रेडिट, उत्पाद या सर्वर कमांड तुलना तैयार करें। यहां इनाम कुंजी है, **डेवलपर** टैब पर दिखाए गए पुरस्कार के कॉल के साथ अपने खेल को कनेक्ट करें।
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-04-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDQtaGkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDQtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi4KSH4KSo4KS+4KSuIOCkleClgeCkguCknOClgCIsImxvY2FsZSI6ImhpIiwibGF5b3V0Ijp7IndpZHRoIjoxMTI4LCJoZWlnaHQiOjc1MiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTA4MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNzM1ODE1NjAyODM2ODc5NCwieSI6MC4zNTM3MjM0MDQyNTUzMTkyLCJ4MiI6MC45MjY0MTg0Mzk3MTYzMTIxLCJ5MiI6MC41MjY1OTU3NDQ2ODA4NTEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTM1MjgzNjg3OTQzMjYyNCwieSI6MC4zNTM3MjM0MDQyNTUzMTkyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDQucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDQtaGkucG5nIn19 */}
+<img src="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-04-hi.png" alt="Reward key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. पुरस्कार स्विच">Match the इनाम key with the same Zonely call on the game code.</Card>
+</CardGroup>
+
+लाइट हंट नमूना मूल नाटक दिखाता है। यदि आप पुरस्कार देना चाहते हैं, तो दौरे को जीतने की स्थिति को Zonely कनेक्शन से कनेक्ट करें; अपने गेमिंग सर्वर के साथ परिणाम सत्यापन और इनाम की शर्तें तैयार करें।
+
+## खेल का पूर्वावलोकन करें
+
+**खेल का परीक्षण** टैब पर **खेल प्रारंभ करें** बटन का प्रयोग करें। आंदोलन, प्रकाश संग्रह, जीवन और दौरे के अंत की जाँच करें। आप दौरे के अंत में प्ले आइकन के साथ नए दौर खोल सकते हैं।
+
+<a className="zn-doc-figure" href="/images/panel/minigame-code-20261028/light-hunt-hi.png" target="_blank" rel="noreferrer">
+<img src="/images/panel/minigame-code-20261028/light-hunt-hi.png" alt="Textless Light Hunting game: purple player, green lights, red obstacles and can icons" />
+</a>
+
+<CardGroup cols={1}>
+  <Card title="लाइट हंट पूर्वावलोकन">Collect रोशनी, लाल क्षेत्रों से बचने और प्रगति बार को भरने से बचें।</Card>
+</CardGroup>
+
+नमूना खेल एकल व्यक्तित्व है। मल्टीप्लेयर गेम तैयार करते समय चुने गए लिंक अवसंरचना के साथ आम कमरे, आंदोलन और गेमिंग स्थिति से मिलान करें।
+
+## मॉनिटर कंसोल और सक्रिय उपयोगकर्ताओं
+
+**कंसोल** टैब से सत्र की घटनाओं और त्रुटि संदेशों का पालन करें। गेम कोड में त्रुटि के साथ सर्वर कनेक्शन त्रुटि को अलग करके संबंधित स्थान को ठीक करें।
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-06-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDYtaGkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDYtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi4KSV4KSC4KS44KWL4KSyIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjExMjgsImhlaWdodCI6ODMyLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDgwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA1NTg1MTA2MzgyOTc4NzI5LCJ5IjowLjMwNDA4NjUzODQ2MTUzODQ0LCJ4MiI6MC43MTQ1MzkwMDcwOTIxOTg1LCJ5MiI6MC45Njk5NTE5MjMwNzY5MjMxLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjcyMzQwNDI1NTMxOTE0OSwieSI6MC4zMDQwODY1Mzg0NjE1Mzg0NCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvbWluaS1veXVubGFyLTA2LnBuZyIsImhpIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvbWluaS1veXVubGFyLTA2LWhpLnBuZyJ9fQ== */}
+<img src="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-06-hi.png" alt="console" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. कंसोल">यहां लाइव सत्र के घटनाओं और त्रुटि संदेशों को बाहर निकालने के लिए यहां क्लिक करें। सत्र खुलने पर घटनाओं को यहां दिखाई दिया।</Card>
+</CardGroup>
+
+**सक्रिय खिलाड़ी** टैब उन उपयोगकर्ताओं को सूचीबद्ध करता है जो बचाया खेल में लॉग इन करते हैं। रिकॉर्ड लुक बनाने के लिए, लाइव गेम सत्र खोला जाना चाहिए।
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-07-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDctaGkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDctc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi4KS44KSV4KWN4KSw4KS/4KSvIOCkieCkquCkr+Cli+Ckl+CkleCksOCljeCkpOCkvuCkk+CkgiIsImxvY2FsZSI6ImhpIiwibGF5b3V0Ijp7IndpZHRoIjoxMTI4LCJoZWlnaHQiOjk2OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTA4MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNzM1ODE1NjAyODM2ODc5NCwieSI6MC40MzM4ODQyOTc1MjA2NjExNiwieDIiOjAuOTI2NDE4NDM5NzE2MzEyMSwieTIiOjAuNzYxMzYzNjM2MzYzNjM2NCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MzUyODM2ODc5NDMyNjI0LCJ5IjowLjQzMzg4NDI5NzUyMDY2MTE2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDcucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDctaGkucG5nIn19 */}
+<img src="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-07-hi.png" alt="Active users" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. सक्रिय उपयोगकर्ताओं">Live log-in उपयोगकर्ताओं को बचाया game. में सूचीबद्ध किया गया है।</Card>
+</CardGroup>
+
+## कनेक्शन विधियों की समीक्षा और सहेजना
+
+**डेवलपर** टैब पर वर्तमान उदाहरणों से शुरू, एक्शन, स्कोर और परिणाम इवेंट्स प्राप्त करें। उस तरीके से मिलान करें जिसका आप यहाँ दिखाए गए लिंक प्रारूप के साथ गेम कोड में उपयोग करते हैं।
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-08-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDgtaGkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy9taW5pLW95dW5sYXItMDgtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU0RLIOCklOCksCDgpLLgpL/gpILgpJUg4KSX4KS+4KSH4KShIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjExMjgsImhlaWdodCI6MTIyMSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTA4MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wODA2NzM3NTg4NjUyNDgyMywieSI6MC41MDYxNDI1MDYxNDI1MDYyLCJ4MiI6MC45MTkzMjYyNDExMzQ3NTE4LCJ5MiI6MC44NjY1MDI4NjY1MDI4NjY1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkyODE5MTQ4OTM2MTcwMjEsInkiOjAuNTA2MTQyNTA2MTQyNTA2MiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvbWluaS1veXVubGFyLTA4LnBuZyIsImhpIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvbWluaS1veXVubGFyLTA4LWhpLnBuZyJ9fQ== */}
+<img src="/images/panel/tools-integrations-guide-20261027/mini-oyunlar-08-hi.png" alt="SDK and link guide" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. SDK और लिंक गाइड">Get खेल का अनुबंध, स्कोर और परिणाम की घटनाओं के साथ तैयार करने के लिए पुल विधियों यहाँ.</Card>
+</CardGroup>
+
+मुख्य सूची **मिनीगेम सर्वर** टैब के साथ आप अपने सर्वर की स्थापना और संचालन स्थिति को ट्रैक कर सकते हैं। अपनी जानकारी, कोड, आरेख और इनाम अपलोड करें और गेम को पंजीकृत करें। उपयोगकर्ता पक्ष पर सक्रिय गेम को खोलने के द्वारा एक टूर चेक करें।

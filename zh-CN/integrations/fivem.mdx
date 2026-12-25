@@ -1,0 +1,61 @@
+---
+title: "ZonelyCoreFiveM"
+description: "准备 FiveM 源和 HTTP 脚本连接 。"
+icon: "/images/doc-icons/baglantilar--fivem.svg"
+---
+
+ZonelyCoreFiveM 在 FiveM 资源中处理由网站发送的命令。面板记录使用服务器地址、HTTP 端口和共享 API Key。
+
+## 放置源
+
+[项目文件](https://github.com/zonely-gen-tr/ZonelyCoreFiveM) **resources/zonelycorefivem/** 把它放进文件夹里 **单曲**, **Server.js** 财务报告和已审计财务报表 **config.json** 创建文件源
+
+<div className="zn-developer-code">
+
+```text title="服务器.cfg \ 资源启动"
+ensure zonelycorefivem
+```
+
+</div>
+
+## 编辑密钥和权限
+
+<div className="zn-developer-code">
+
+```json title="配置.json —— 相关字段"
+{
+  "apiKey": "KENDI_UZUN_BENZERSIZ_ANAHTARIN",
+  "allowedOrigins": ["https://siteadresin.example"],
+  "ipWhitelist": ["203.0.113.10"],
+  "whitelist": ["say", "add_principal", "remove_principal"],
+  "logCommands": true
+}
+```
+
+</div>
+
+**apiKey** 将数值与 API 板上的关键区域。 **未提交** 地址, 地址, 地址, 地址, **ipWhitelist** 网络服务器的IP地址, **whitelist** 确定允许的命令。使用您自己的服务器的IP信息,而不是IP样本。
+
+## 添加( Y) HTTP 链接
+
+在管理面板中打开 **商店 → 服务器**。添加新服务器或编辑对应记录，选择 **ZonelyCoreFiveM**。输入可从外部访问的 FiveM TCP/HTTP 端口。资源使用 **SetHttpHandler**；端口由 FiveM 启动配置中的 **endpoint_add_tcp** 和主机转发规则决定。
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-fivem-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1maXZlbS16aC1DTi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLWZpdmVtLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuacjeWKoeWZqCBJUCDlnLDlnYAsIOa3u+WKoOWIsOerr+WPoywgQVBJIOmUriIsImxvY2FsZSI6InpoLUNOIiwibGF5b3V0Ijp7IndpZHRoIjo3NzMsImhlaWdodCI6NDkxLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo3MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjU5MDYzMTM2NDU2MjExODIsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC42NzYxNzEwNzk0Mjk3MzUyLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNTkwNjMxMzY0NTYyMTE4MiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjcwMDYxMDk5Nzk2MzM0MDEsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC43ODYxNTA3MTI4MzA5NTczLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNzAwNjEwOTk3OTYzMzQwMSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjgxMDU5MDYzMTM2NDU2MjEsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC45NDIzMDUyNDQzOTkxODUzLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuODEwNTkwNjMxMzY0NTYyMSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tZml2ZW0ucG5nIiwiemgtQ04iOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1maXZlbS16aC1DTi5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-fivem-zh-CN.png" alt="Server IP Address, Add-on Port, API Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 服务器IP地址">在服务器配置中输入计数器。</Card>
+  <Card title="2. 加装入港">在服务器配置中输入计数器。</Card>
+  <Card title="3. API 密钥">在服务器配置中输入计数器。</Card>
+</CardGroup>
+
+重新启动源并连接产品到相应的服务器记录。产品命令的第一个字应该属于源允许的命令。
+
+## ∮ 错却我∮
+
+检查 API 401 响应中的密钥和服务器时钟; 403 响应中的 IP, 来源和命令权限。 请检查源文件夹名称和源头是否从 404 响应中开始 。 请参见外部 TCP 时间。
+
+[焊接配置](https://github.com/zonely-gen-tr/ZonelyCoreFiveM/blob/main/config.json) · [服务器](/zh-CN/guides/servers#zonelycorefivem) · [连接和工具](/zh-CN/integrations/overview)

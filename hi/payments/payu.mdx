@@ -1,0 +1,47 @@
+---
+title: "PayU India"
+description: "व्यापारी कुंजी, नमक v1 और पर्यावरण जानकारी से मेल खाता है।"
+icon: "/images/doc-icons/odemeler--payu.png"
+---
+
+<img src="/images/doc-icons/odemeler--payu.png" alt="PayU India logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+व्यापारी कुंजी, नमक v1 और पर्यावरण जानकारी से मेल खाता है।
+
+## खाता विवरण तैयार करना
+
+पेयू इंडिया मर्चेंट पैनल **डेवलपर → API विवरण** ने भाग खोला। आपका पसंदीदा वातावरण **कुंजी** और **साल्ट v1** मान प्राप्त करें।
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-payu-2-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dS0yLWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXBheXUtMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBUEkg4KSV4KWB4KSC4KSc4KWALCDgpJXgpYHgpILgpJzgpYAgLyDgpKHgpYfgpLIg4KSV4KWB4KSC4KSc4KWALCDgpKjgpK7gpJUgLyDgpKHgpYfgpLIg4KSo4KSu4KSVIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjE1NTksImhlaWdodCI6MzY3LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxNTExLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAxNjAzNTkyMDQ2MTgzNDUxLCJ5IjowLjA3OTAxOTA3MzU2OTQ4MjI5LCJ4MiI6MC4wODg1MTgyODA5NDkzMjY1LCJ5MiI6MC4xODI1NjEzMDc5MDE5MDczNiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4wOTQ5MzI2NDkxMzQwNjAzLCJ5IjowLjA3OTAxOTA3MzU2OTQ4MjI5LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMTg2MDE2Njc3MzU3MjgwMywieSI6MC41NzQ5MzE4ODAxMDg5OTE5LCJ4MiI6MC45NzQ5ODM5NjQwNzk1MzgsInkyIjowLjczMDI0NTIzMTYwNzYyOTQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTgxMzk4MzMyMjY0MjcxOSwieSI6MC41NzQ5MzE4ODAxMDg5OTE5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMTg2MDE2Njc3MzU3MjgwMywieSI6MC43Mzg0MTk2MTg1Mjg2MTA0LCJ4MiI6MC45NzQ5ODM5NjQwNzk1MzgsInkyIjowLjkxMjgwNjUzOTUwOTUzNjgsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTgxMzk4MzMyMjY0MjcxOSwieSI6MC43Mzg0MTk2MTg1Mjg2MTA0LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dS0yLnBuZyIsImhpIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXBheXUtMi1oaS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-payu-2-hi.png" alt="API Keys, Key/Delete Key, Salt/Dele Salt" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. एपीआई कुंजी">C चयन API कुंजी अनुभाग ऊपरी टैब से.</Card>
+  <Card title="2. कुंजी / डेल कुंजी">इस लाइन Zonely व्यापारी कुंजी क्षेत्र के बराबर है।</Card>
+  <Card title="3. नमक / प्रति नमक">Use v1 नमक मूल्य Zonely व्यापारी नमक (v1) क्षेत्र में समान वातावरण का।</Card>
+</CardGroup>
+
+## भुगतान रिकॉर्ड बनाएं
+
+प्रबंधन पैनल **स्टोर → भुगतान विधि** भाग को खुला है। **भुगतान विधि** नए पंजीकरण के साथ तैयार करता है; **शीर्षक** उपयोगकर्ता को क्षेत्र में दिखाने के लिए नाम टाइप करता है। बुनियादी ढांचे की सूची से **भारत** चयन करें और निम्नलिखित जानकारी भरें।
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Merchant Key** | Key value of the selected environment. |
+| **Merchant Salt (v1)** | Salt v1 value of the same account. |
+| **Environment** | Test or Live; select the environment that switches belong to. |
+
+## अधिसूचना और पर्यावरण सेटिंग्स
+
+इस लिंक के लिए **भारत**। व्यापारी कुंजी के साथ नमक v1 उसी वातावरण के स्वामित्व में होना चाहिए। अपने खुद के Callback URL मान का प्रयोग करें; इन क्षेत्रों में किसी अन्य PayU क्षेत्र की API जानकारी नहीं ले लो।
+
+आपके द्वारा **संपादित करें** रीओपेन में लॉग इन करने के बाद, **कॉलबैक URL** लाइन पर कॉपी बटन के साथ इस स्लिप का पूरा पता प्राप्त करें। इस पते को ट्रांसफर करें, जिसमें प्रदाता, क्वेरी पैरामीटर में अधिसूचना क्षेत्र शामिल है।
+
+## भुगतान ट्रैकिंग
+
+लेनदेन संख्या, राशि और भुगतान की स्थिति **स्टोर → भुगतान** अनुभाग का पालन करें। Zonely पंजीकरण प्रदाता पंजीकरण के साथ एक ही ऑपरेशन दिखाना चाहिए। ऑर्डर से उत्पाद वितरण की जांच करें।
+
+[पेयू इंडिया दस्तावेज़](https://docs.payu.in/docs/generate-merchant-key-and-salt-on-payu-dashboard)· [भुगतान रिकॉर्ड और इतिहास](/hi/guides/payment-gateways)· [भुगतान विधि](/hi/payments/overview)

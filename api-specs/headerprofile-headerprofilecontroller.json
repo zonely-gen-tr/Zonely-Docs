@@ -1,0 +1,134 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Profil üst menü bilgileri",
+    "version": "2026-10-27",
+    "description": "Profil üst menü bilgileri işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://example.com",
+      "description": "Örnek alan adı — kendi Zonely kurulumunuzla değiştirin"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "get": {
+        "operationId": "HeaderProfile_HeaderProfileController",
+        "summary": "Profil üst menü bilgileri",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "HeaderProfile"
+              ],
+              "default": "HeaderProfile"
+            },
+            "example": "HeaderProfile",
+            "description": "Bu işlemin modülü."
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "HeaderProfileController"
+              ],
+              "default": "HeaderProfileController"
+            },
+            "example": "HeaderProfileController",
+            "description": "Modülle birlikte gönderilecek işlem adı."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Yanıt alanları.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "avatar": {
+                      "type": "string"
+                    },
+                    "frame": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string",
+                      "format": "html"
+                    },
+                    "permissions_html": {
+                      "type": "string",
+                      "format": "html"
+                    },
+                    "show_header": {
+                      "type": "boolean"
+                    },
+                    "show_user_toggle": {
+                      "type": "boolean"
+                    },
+                    "show_activities": {
+                      "type": "boolean"
+                    },
+                    "hide_currency_switcher": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request GET \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=HeaderProfile&container=HeaderProfileController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\""
+          }
+        ],
+        "security": [
+          {},
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    }
+  },
+  "x-zonely-evidence": {
+    "verification": "historical-response",
+    "historicalDate": "2026-10-16",
+    "sourceCheckedAt": "2026-10-27",
+    "liveExecuted": false,
+    "sources": [
+      {
+        "file": "Files/Src/MVC/Bridge/Runtime/AdminHandlers.payload.php",
+        "line": 2460
+      },
+      {
+        "file": "Files/Src/MVC/TemplateRuntime/ScriptConfigs/navigations_scripts_login_form.php",
+        "line": 11
+      }
+    ]
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

@@ -1,0 +1,100 @@
+---
+title: "AjLeaderboards"
+description: "Conecte o banco de dados de Minecraft ajLeaderboards, configure rankings de temporada e opcionais Bilhetes da temporada."
+icon: "/images/doc-icons/baglantilar--ajleaderboards.svg"
+---
+
+AjLeaderboards é um plugin de classificação que coleta dados de PlaceholderAPI (medida, equilíbrio, nível ilha ou pontos especiais de eventos) em seu servidor Minecraft e salva no banco de dados MySQL.
+
+Este guia é como conectar o banco de dados de ajLeaderboards ao painel Zonely, como criar rankings de temporada ao vivo e opcional **Bilhete da temporada** Você pode encontrar como convertê-lo para o progresso.
+
+## Instale e adicione classificação
+
+Seus plugins de instalação [- O que é isso?](https://www.spigotmc.org/resources/placeholderapi.6245/) e [AjLeaderboards](https://www.spigotmc.org/resources/ajleaderboards.85548/) do servidor.
+
+Defina o aperitivo que você quer incluir rankings e adicione rankings do jogo ou console servidor:
+
+<div className="zn-developer-code">
+
+```bash title="Console do servidor"
+# Exemplo: adicionar um ranking de eliminações de jogadores
+ajlb add kills %statistic_player_kills%
+
+# Exemplo: adicionar um ranking de saldo ou pontos personalizados
+ajlb add points %playerpoints_points%
+```
+
+</div>
+
+Depois de adicionar classificação, o plugin começa a coletar dados.
+
+## Configura as configurações do MySQL
+
+Para ler os rankings do painel web, os painéis AjLeader devem salvar dados para MySQLPare o servidor e **plug-in/milkerboards/config.yml** Abra o arquivo.
+
+Zonely painel **Configurações → Banco de Dados** atualização configuração, tomando o seu banco de dados informações link da seção:
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/ajLeaderboards/config.yml"
+mysql:
+  enabled: true
+  host: 'DATABASE_HOST'
+  port: 3306
+  database: 'DATABASE_NAME'
+  username: 'DATABASE_USER'
+  password: 'DATABASE_PASSWORD'
+  table_prefix: 'ajlb_'
+  update_interval: 60
+```
+
+</div>
+
+**table_prefix**to não mistura tabelas `ajlb_` determinado como determinado **update_interval** determina quantos segundos de dados serão transferidos para um banco de dados (recomposto: 60 segundos).
+
+## Prepare a estação de dados
+
+Painel de gestão **Várias temporadas →** abra a peça para criar nova temporada **Adicionar estação** Pressione o botão ou edite uma temporada atual.
+
+**Conexão de Dados** Combine a tabela MySQL com as colunas necessárias na aba:
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/s02-veri-baglantisi-pt-BR.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDItdmVyaS1iYWdsYW50aXNpLXB0LUJSLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvczAyLXZlcmktYmFnbGFudGlzaS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNeVNRTCBUYWJlbGEsIHVzdcOhcmlvIGUgcmFua2luZyIsImxvY2FsZSI6InB0LUJSIiwibGF5b3V0Ijp7IndpZHRoIjo4NzcsImhlaWdodCI6NDk3LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo4MjksImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ1NjEwMDM0MjA3NTI1NjYsInkiOjAuMzcwMjIxMzI3OTY3ODA2OCwieDIiOjAuOTU0Mzg5OTY1NzkyNDc0NCwieTIiOjAuNTI1MTUwOTA1NDMyNTk1NiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjY5MzI3MjUxOTk1NDM5LCJ5IjowLjM3MDIyMTMyNzk2NzgwNjgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzMTkyNzAyMzk0NTI2Nzk2LCJ5IjowLjU3MzQ0MDY0Mzg2MzE3OTEsIngyIjowLjk2ODA3Mjk3NjA1NDczMjEsInkyIjowLjcyODM3MDIyMTMyNzk2NzgsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTgwNjE1NzM1NDYxODAxNiwieSI6MC41NzM0NDA2NDM4NjMxNzkxLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDItdmVyaS1iYWdsYW50aXNpLnBuZyIsInB0LUJSIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvczAyLXZlcmktYmFnbGFudGlzaS1wdC1CUi5wbmcifX0= */}
+<img src="/images/panel/participation-seasons-guide-20261025/s02-veri-baglantisi-pt-BR.png" alt="MySQL Table, User and ranking" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="Tabela MySQL">Selecione a tabela de classificação criada por ajLeaderboards.</Card>
+  <Card title="Usuário e ranking">Match coluna de nome de usuário e pontuação de ranking.</Card>
+</CardGroup>
+
+| Panel Area | Their |
+| --- | --- |
+| Tabela MySQL | ajLeaderboards table (eg `ajlb_data` or `ajlb_kills`). |
+| User Name Column | Column holding player’s name (`player` or `player_name`). |
+| Rank Column | Numerical score column (which determines ranking)`value` or `score`). |
+| Coluna do Histórico | If the plugin keeps instant total `Kullanılmasın` Select. |
+
+Certifique-se de que os nomes de usuário combinam com as contas de usuário no site.
+
+## Opcional: configuração do bilhete da temporada
+
+Se quiser mostrar apenas a lista de classificação, pode pular essa etapa.
+
+Para ativar o Bilhete da Temporada:
+
+1. Tela de edição da temporada **Bilhete da temporada** Abra a aba.
+2. **Ativar o bilhete da temporada** Abra a opção.
+3. **Estatísticas de progresso** Selecione a coluna de classificação que você liga de ajLeaderboards.
+4. **Adicionar o Nível** Identificar alvos de pontuação (por exemplo, 50, 100, 250 pontos) e recompensas (crédito, troca de caso ou comandos de entrega do servidor).
+
+Os jogadores aumentarão os pontos ao executarem ações seguidas de ajLeaderboards em Minecraft, as barras de ingressos da temporada no site podem receber do perfil de usuário das recompensas que merecem.
+
+## Controle e solução de problemas
+
+- **Os pontos não são atualizados:** `config.yml` dentro `update_interval` Verifique o tempo e o status da conexão MySQL.
+- **Usuário não encontrado:** Se AuthMe ou nLogin forem usados em seu servidor, certifique-se que o nome da conta no site combine um-a-um com o nome de usuário no jogo.
+- **O tipo parece em branco.** `ajlb_` Verifique se há dados nas tabelas, os jogadores podem obter tabelas vazias até que entrem no servidor e criem estatísticas.
+
+[Guia da Temporada](/pt-BR/guides/seasons) · [Cenário da temporada](/pt-BR/guides/season-tickets) · [Gestão de Bancos de Dados](/pt-BR/guides/database) · [Conexões e ferramentas](/pt-BR/integrations/overview)

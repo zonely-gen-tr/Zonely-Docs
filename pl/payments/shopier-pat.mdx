@@ -1,0 +1,58 @@
+---
+title: "Shopier PAT"
+description: "Podłącz swój klucz dostępu do konta."
+icon: "/images/doc-icons/odemeler--shopier-pat.png"
+---
+
+<img src="/images/doc-icons/odemeler--shopier-pat.png" alt="Shopier PAT logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Shopier PAT (Personal Access Switch) to metoda, która pozwala na automatyczne płacenie za pośrednictwem Shopier. Jest ona tworzona automatycznie przez system produktów Shopier podczas płatności bez konieczności tworzenia jakichkolwiek produktów.
+
+## Jak zdobyć PAT?
+
+1. Zaloguj się na swoje konto Shopier.
+2. Konto **Weryfikacja dwuetapowa** aktywuje funkcję.
+3. Menu **Zarządzanie kontem → Osobisty przełącznik dostępu** Wprowadź sekcję.
+4. Utwórz nowy osobisty przełącznik dostępu i zapisz go w bezpiecznym miejscu.
+
+<Note>
+Osobisty przełącznik dostępu jest pokazywany tylko w momencie jego utworzenia. Jeśli zgubisz klucz, musisz usunąć stary i utworzyć nowy. Nie musisz otwierać trybu deweloperskiego na własne konto.
+</Note>
+
+## Jak działa system płatności?
+
+Kiedy użytkownik wybiera metodę płatności, system automatycznie generuje produkt płatniczy na Shopier i przekierowuje użytkownika na stronę płatności Shopier. Transakcja jest automatycznie weryfikowana po zakończeniu płatności i nabyte kredyt jest natychmiast dodawany do konta użytkownika.
+
+## Przygotuj rekord Zonely
+
+Panel zarządzający **Przechowywanie → Metody płatności** otwiera część. **Dodaj metodę płatności** przygotować nową rejestrację z; **Tytuł** wpisać nazwę, aby pokazać użytkownikowi pole. Z listy infrastruktury **Shopier PAT** Select.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Shopier PAT** | Your personal access key created from your Shopier account. |
+| **Store Short Name** | Short name (optional) available on your Shopier store connection. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-shopier-pl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpZXItcGwucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpZXItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU2hvcGllciBQQVQsIFN0b3JlIFNob3J0IE5hbWUiLCJsb2NhbGUiOiJwbCIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjIxNiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjEzNDI1OTI1OTI1OTI1OTI3LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC40MzM2NjYwODc5NjI5NjI5NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjEzNDI1OTI1OTI1OTI1OTI3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC40ODkyMjE2NDM1MTg1MTg1NSwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuODY1ODEzMDc4NzAzNzAzNywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjQ4OTIyMTY0MzUxODUxODU1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpZXIucG5nIiwicGwiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpZXItcGwucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-shopier-pl.png" alt="Shopier PAT, Store Short Name" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Skupiacz PAT">Wprowadź swój osobisty przełączanie dostępu z Twojego Shopier Panel.</Card>
+  <Card title="2. Przechowuj krótką nazwę">Wpisz skróconą nazwę na swoim Shopier połączenie ze sklepem (opcjonalne).</Card>
+</CardGroup>
+
+## What You Need to Know
+
+* Nie trzeba dokonać starego ogłoszenia zamówienia lub ustawienia OSB.
+* Link do powiadomienia jest tworzony automatycznie przez system.
+* Nie udostępniaj nikomu swojego klucza PAT; nie dodawaj prośby o wsparcie, kanału Discord lub screenshot.
+* Shopier musi być odpowiedni i aktywny, aby sprzedać swoje konto.
+* Nie wystarczy przesłać saldo tylko do strony płatności; płatność jest weryfikowana za pośrednictwem Shopier.
+
+## Follow the process
+
+Płatności **Przechowuj → Płatności** Otwórz z sekcji. Porównaj numer transakcji, kwotę i status płatności dostawcy z odpowiednią rejestracją. Produkt jest monitorowany z osobnych rekordów z załadunku salda.
+
+[Rejestry płatności i historia](/pl/guides/payment-gateways) · [Metody płatności](/pl/payments/overview)

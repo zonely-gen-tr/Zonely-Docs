@@ -1,0 +1,21 @@
+---
+title: "Platební metody a problémy s oznámením Webhooku"
+description: "Porovnejte číslo objednávky, částku a měnu se záznamem poskytovatele. Zkontrolujte adresu pro oznámení a ověření podpisu. Objednávku vyřiďte pouze jednou."
+icon: "/images/doc-icons/ui-credit-card.svg"
+---
+
+## Kontrola oznámení o platbě
+
+Porovnejte číslo objednávky, částku a měnu se záznamem poskytovatele. Zkontrolujte adresu pro oznámení a ověření podpisu. Objednávku vyřiďte pouze jednou.
+
+[Poskytovatelé plateb](/cs/payments/overview)
+
+<AccordionGroup>
+  <Accordion title="Jaký je rozdíl mezi API Switch a Klient- side Token?">
+    Míchání těchto dvou hodnot v zejména integraci Paddle je častá chyba:
+
+    * **Živý API klíč (`pdl_live_apikey_...`):** Váš server poskytuje v pozadí zabezpečenou řeč s API Paddle. * API Switch * box by měl být zadán do panelu managementu.
+    * **Klient- side Token (`live_...`):** Uživatelský prohlížeč je obecný klíč, který spouští okno platby pop-up (Paddle checkout). * Klient- side Token * musí být zadán do pole.
+    * Pokud se tyto dvě klíčové lokality změní, platební okno nebude otevřeno nebo nákup nebude možné schválit.
+  </Accordion>
+</AccordionGroup>

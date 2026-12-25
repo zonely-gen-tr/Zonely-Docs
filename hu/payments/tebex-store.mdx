@@ -1,0 +1,207 @@
+---
+title: "Tebex Store"
+description: "A Tebex Store elõtelepítése: projekt nyitás, offline platform kiválasztása, API kapcsolók, webhook és csomag létrehozása."
+sidebarTitle: "Tebex Store"
+icon: "/images/doc-icons/odemeler--tebex-store.png"
+---
+
+<img src="/images/doc-icons/odemeler--tebex-store.png" alt="Tebex Store logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Ez az oldal a hitelezés eladásához szükséges lépéseket magyarázza a Tebex Egyszerű módon tároljuk. Tebex Store plugin csatlakozik a termék és az egyensúly értékesítés közvetlenül a Tebex infrastruktúra a helyi hitelbetöltő képernyő felváltásával az Ön oldalán.
+
+<Note>
+**Fontos:** Amikor a Tebex A tároló modul aktiválódik, a vezérkari panel klasszikus hitelcsomagjai nem kapcsolhatók, és a Tebex Tárolás. A hiteltermékeket most a TebexNem helyi csomagokból.
+</Note>
+
+## Hogy számoljam a hiteleket?
+
+Rendszerünk hitelmennyisége **Csomagok száma** a következő szövegeket tartalmazza:
+
+* **100 hitel** csomag = **100 hitel**
+* **250 hitel**, **500 hitel** A csomagolás neveiben szereplő hitel összegét egyértelműen fel kell tüntetni.
+* Ha nincs szám nevű csomag, az eladási ára a termék lehet használni biztonsági. A legtöbb garancia módja, hogy írjon egy világos számot a csomag nevét.
+
+---
+
+## 1. Aktiválja a Tebex Tárolási modul Zonely
+
+A vezetőségi testület:
+**Settings → Addons → Puzzle Store**
+
+Aktiválja a Tebex Tárolja a modult és kapcsoljon a beállítások képernyőre.
+
+---
+
+## 2. Projektek létrehozása Tebex.io
+
+1. [Tebex Teremtő Panel](https://creator.tebex.io)Login 'és bejelentkezés a' **Projekt létrehozása** Start (Új projekt)
+2. **Projekt neve** Írja be a kiszolgáló nevét a mezőben.
+3. **Pénznem** alapértelmezett pénznem a domain (pl.. Válassza USD.
+4. **A projekt** A **Játék szerver** Ellenőrizze a lehetőséget.
+5. Folytassuk a felhasználói szerződés megerősítésével.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-01-create-project-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAxLWNyZWF0ZS1wcm9qZWN0LWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMS1jcmVhdGUtcHJvamVjdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJQcm9qZWt0IG5ldmUsIFDDqW56bmVtLCBQcm9qZWt0ICjDiW4gZWd5IGrDoXTDqWsgc3plcnZlcikiLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6ODY4LCJoZWlnaHQiOjg2MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6ODIwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjEyNDQyMzk2MzEzMzY0MDU2LCJ5IjowLjI4NzM2OTY0MDc4Nzk0OSwieDIiOjAuODc1NTc2MDM2ODY2MzU5NCwieTIiOjAuMzM2MDM3MDc5OTUzNjUwMDYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuODg3MDk2Nzc0MTkzNTQ4NCwieSI6MC4yODczNjk2NDA3ODc5NDksInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjEyNDQyMzk2MzEzMzY0MDU2LCJ5IjowLjQ1MTkxMTkzNTExMDA4MTEsIngyIjowLjg3NTU3NjAzNjg2NjM1OTQsInkyIjowLjUwMjg5Njg3MTM3ODkxMDgsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuODg3MDk2Nzc0MTkzNTQ4NCwieSI6MC40NTE5MTE5MzUxMTAwODExLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4xMjU1NzYwMzY4NjYzNTk0NiwieSI6MC41OTMyNzkyNTg0MDA5MjcsIngyIjowLjQzMDg3NTU3NjAzNjg2NjQsInkyIjowLjY2NzQzOTE2NTcwMTA0MjksImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNDQyMzk2MzEzMzY0MDU1MywieSI6MC41OTMyNzkyNTg0MDA5MjcsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDEtY3JlYXRlLXByb2plY3QucG5nIiwiaHUiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAxLWNyZWF0ZS1wcm9qZWN0LWh1LnBuZyJ9fQ== */}
+<img src="/images/panel/tebex-store-20261028/tebex-01-create-project-hu.png" alt="Project Name, Currency, Your Project (I operate a game server)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={3}>
+  <Card title="1. A projekt neve">Type a szerver neve.</Card>
+  <Card title="2. Pénznem">Select a riporter és az értékesítési aktuális</Card>
+  <Card title="3. A projekt">Check 'I operating a game server' option.</Card>
+</CardGroup>
+
+---
+
+## 3. Játék és platform kiválasztása (nem kötelező: Offline Mode)
+
+A **Minecraft**Select 'játéklistából.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-02-server-selection-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAyLXNlcnZlci1zZWxlY3Rpb24taHUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAyLXNlcnZlci1zZWxlY3Rpb24tc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTWluZWNyYWZ0IEtpdsOhbGFzenTDoXMiLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6ODMzLCJoZWlnaHQiOjg0MCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6Nzg1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjI2MTcwNDY4MTg3Mjc0OTEsInkiOjAuMTg4MDk1MjM4MDk1MjM4MSwieDIiOjAuNDMyMTcyODY5MTQ3NjU5MDcsInkyIjowLjM3MTQyODU3MTQyODU3MTQ0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjQ0NDE3NzY3MTA2ODQyNzM3LCJ5IjowLjE4ODA5NTIzODA5NTIzODEsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDItc2VydmVyLXNlbGVjdGlvbi5wbmciLCJodSI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDItc2VydmVyLXNlbGVjdGlvbi1odS5wbmcifX0= */}
+<img src="/images/panel/tebex-store-20261028/tebex-02-server-selection-hu.png" alt="Minecraft Selection" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Minimális kijelölés">Kattintson ide Minecraft box a játék szerver listájáról.</Card>
+</CardGroup>
+
+### Platform kiválasztás: Minecraft Offline
+
+<Warning>
+**Kritikus lépés:** Szükséges a kiszolgáló platform képernyőn **Minecraft** kell választani!
+Ha a szabvány "Minecraft: Java Edition "a felhasználó neve Tebex próbálja ellenőrizni a felhasználó nevét az eredeti másolat megvásárolt Mojang / Microsoft. Ha a játékosok nem rendelkezik prémium számla kötelezettség vagy regisztrálni az oldalon egy másik nevet a játékban, Tebex nem ellenőrzi a felhasználónevet, és a fizetés nem sikerül.
+**Minecraft** Az eredeti másolat hitelesítése a kiválasztáskor eltávolításra kerül; a felhasználónevek és a keresztplatformok (Bedrock / Geyser) valamennyi típusa zökkenőmentesnek tekinthető.
+</Warning>
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-03-minecraft-offline-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAzLW1pbmVjcmFmdC1vZmZsaW5lLWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMy1taW5lY3JhZnQtb2ZmbGluZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNaW5lY3JhZnQgT2ZmbGluZSBQbGF0Zm9ybSwgQ29udGludWUgR29tYm9uIiwibG9jYWxlIjoiaHUiLCJsYXlvdXQiOnsid2lkdGgiOjkwMywiaGVpZ2h0Ijo3MDQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjg1NSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC40OTE2OTQzNTIxNTk0Njg0NCwieSI6MC40MzE4MTgxODE4MTgxODE4LCJ4MiI6MC42NjY2NjY2NjY2NjY2NjY2LCJ5MiI6MC42NzYxMzYzNjM2MzYzNjM2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjY3Nzc0MDg2Mzc4NzM3NTQsInkiOjAuNDMxODE4MTgxODE4MTgxOCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuODEwNjMxMjI5MjM1ODgwNCwieSI6MC44NTkzNzUsIngyIjowLjkxMjUxMzg0Mjc0NjQwMDksInkyIjowLjkwNjI1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkyMzU4ODAzOTg2NzEwOTcsInkiOjAuODU5Mzc1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAzLW1pbmVjcmFmdC1vZmZsaW5lLnBuZyIsImh1IjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMy1taW5lY3JhZnQtb2ZmbGluZS1odS5wbmcifX0= */}
+<img src="/images/panel/tebex-store-20261028/tebex-03-minecraft-offline-hu.png" alt="Minecraft Offline Platform, Continue Button" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Minecraft Offline Platform">Check Minecraft Offline opció a platformról list.</Card>
+  <Card title="2. Folytatás gomb">Click Folytatás gomb a választás megerősítéséhez és a következő lépéshez.</Card>
+</CardGroup>
+
+---
+
+## 4. Nyilvános Token, Titkos Kulcs és Webhook URL
+
+Tebex A Teremtő Panel a bal oldali menüből **Integráció** Nyisd ki a számlát.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-04-integrations-menu-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA0LWludGVncmF0aW9ucy1tZW51LWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNC1pbnRlZ3JhdGlvbnMtbWVudS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBUEkgS2V5cyBNZW51LCBXZWJob3JvZyBNZW51IiwibG9jYWxlIjoiaHUiLCJsYXlvdXQiOnsid2lkdGgiOjM0NCwiaGVpZ2h0IjozNTcsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjI5NiwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4xMTA0NjUxMTYyNzkwNjk3NywieSI6MC40NzYxOTA0NzYxOTA0NzYxNiwieDIiOjAuODg5NTM0ODgzNzIwOTMwMywieTIiOjAuNTc3MDMwODEyMzI0OTI5OSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MTg2MDQ2NTExNjI3OTA3LCJ5IjowLjQ3NjE5MDQ3NjE5MDQ3NjE2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4xMTA0NjUxMTYyNzkwNjk3NywieSI6MC41OTY2Mzg2NTU0NjIxODQ5LCJ4MiI6MC44ODk1MzQ4ODM3MjA5MzAzLCJ5MiI6MC42OTc0Nzg5OTE1OTY2Mzg2LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkxODYwNDY1MTE2Mjc5MDcsInkiOjAuNTk2NjM4NjU1NDYyMTg0OSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNC1pbnRlZ3JhdGlvbnMtbWVudS5wbmciLCJodSI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDQtaW50ZWdyYXRpb25zLW1lbnUtaHUucG5nIn19 */}
+<img src="/images/panel/tebex-store-20261028/tebex-04-integrations-menu-hu.png" alt="API Keys Menu, Webhooks Menu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. API billentyűmenü">Open a API kapcsolók szektion.</Card>
+  <Card title="2. Webhorog menü">Manage megrendelési pontok.</Card>
+</CardGroup>
+
+### Másold API billentyűket
+
+1. **Integráció → API Kulcsok** Adja meg a részt.
+2. **Nyilvános Token** másolat értéke és másolja az értéket Zonely kezelő panel **Nyilvános Token** Paste azt a területen.
+3. Ha nincs kulcs a privát kulcs mezőben **Vállalat** Új kulcs létrehozása a gomb megnyomásával és a Zonely **TEBEX titkos kulcs** Pástétom a mezőn.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-05-api-keys-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA1LWFwaS1rZXlzLWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNS1hcGkta2V5cy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJQcml2w6F0IGt1bGNzZ3nDoXJ0w6FzIChHZW5lcmF0ZSksIFB1YmxpYyBUb2tlbiBWYWx1ZSIsImxvY2FsZSI6Imh1IiwibGF5b3V0Ijp7IndpZHRoIjoxMDcyLCJoZWlnaHQiOjQ4NSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTAyNCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC44MzM5NTUyMjM4ODA1OTcxLCJ5IjowLjQzNzExMzQwMjA2MTg1NTY3LCJ4MiI6MC44OTczODgwNTk3MDE0OTI1LCJ5MiI6MC40OTQ4NDUzNjA4MjQ3NDIzLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkwNjcxNjQxNzkxMDQ0NzgsInkiOjAuNDM3MTEzNDAyMDYxODU1NjcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjYwNTQxMDQ0Nzc2MTE5NCwieSI6MC42NDMyOTg5NjkwNzIxNjUsIngyIjowLjk0MTIzMTM0MzI4MzU4MiwieTIiOjAuNzIxNjQ5NDg0NTM2MDgyNSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTA1NTk3MDE0OTI1MzczLCJ5IjowLjY0MzI5ODk2OTA3MjE2NSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNS1hcGkta2V5cy5wbmciLCJodSI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDUtYXBpLWtleXMtaHUucG5nIn19 */}
+<img src="/images/panel/tebex-store-20261028/tebex-05-api-keys-hu.png" alt="Private Key Production (Generate), Public Token Value" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Privát kulcsgyártás (Generate)">Generate új kulcs kattintásával Generate gomb és adja meg Zonely TEBEX titkos kulcs field.</Card>
+  <Card title="2. Nyilvános Token érték">Cope a nyilvános Token érték és ragassza be a Zonely Public Token field.</Card>
+</CardGroup>
+
+### Webhook URL definíció
+
+1. A panel a midx **Integráció → Webhook → Endpoints → Endpoint hozzáadása** Kattintson a gombra.
+2. Válassza ki az összes eseményt.
+3. **Végpont URL** Írja be a következő értesítési címet a szakaszban:
+
+```
+https://siteniz.com/process/tebex_store
+```
+
+4. Regisztrálás. Adja meg a webhorog részt, hogy ellenőrizze a beilleszkedési illeszkedés helyes.
+
+> [!WARNING]
+> **Fontos:** Webhook nem rendelkezik megrendelés értesítés nélkül ellenőrzés. Tebex megerősíti a webhely válaszát, ha először a teszt webhorog-ot küldi.
+
+---
+
+## 5. Készíts hitelcsomagot
+
+1. A középpont paneljében **Csomagok** Adja meg a részt.
+2. **Új → csomag hozzáadása** Kattintson az opcióra.
+3. A csomag nevét írja be hitelmennyiséggel:
+   * `100 Kredi`
+   * `250 Kredi`
+   * `500 Kredi`
+4. Töltse ki az ár, leírás, kategória és vizuális információk.
+5. **A** Ments meg.
+
+> [!TIP]
+> A hitel összegét a csomag nevére kell beírni (`100 Kredi` A rendszer automatikusan elolvassa ezt a számot, és hozzáadja a felhasználói fiókhoz.
+
+---
+
+## 6. Ha a kiadatható hibát kapod
+
+Néha, amikor egy csomagot hoz létre **Tartalom** Ez a figyelmeztetés azt mutatja, hogy a webhook URL A tetején még nem ellenőrizték.
+
+Ha ilyen figyelmeztetést kap:
+1. Első **API Kulcsok** és **Webhorog** Teljes lépésekben.
+2. Mentse el a csomagot újra, miután a Webhook ellenőrzés sikeres.
+3. Hitelbetöltő csomagok esetén nem kell a játék in- on szkriptjét (átadható) hozzáadni Tebex oldalsó; rendszer automatikusan feltöltik a hiteleket webhorog.
+
+---
+
+## 7. Élő (Élő) átmenet az értékesítés és Tebex jóváhagyási lépések
+
+Miután létrehozta projektjét, a fedélzeti riasztási értesítés a vezetőség tetején található:
+
+![Tebex Onboarding Notice](/images/panel/tebex-store-20261028/tebex-06-onboarding-banner-hu.png)
+
+> **Folytassuk a beszállítást:** * Csak a fizetési módszereket használhatja, mivel a projektjét a Tartalom- és Biztonsági Csapat hagyja jóvá. *
+> Csak a vizsgálati módszerek működnek, amíg a Tebex Tartalom- és Biztonsági csapat meg nem vizsgálja és jóvá nem hagyja a boltját. Ahhoz, hogy valódi játékosi fizetést kapjunk (élő módba) **Mielőtt élsz.** lépéseket kell végrehajtani.
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-07-before-you-can-go-live-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA3LWJlZm9yZS15b3UtY2FuLWdvLWxpdmUtaHUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA3LWJlZm9yZS15b3UtY2FuLWdvLWxpdmUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQSB0ZXJtw6lrIGxlc3rDoWxsw610w6Fzw6FuYWsgYmXDoWxsw610w6FzYSAoV2ViaG9vayAtIEJlZmVqZXpldHQpLCBDc29tYWdvayBsw6l0cmVob3rDoXNhIChDcmVkaSBjc29tYWcgLSBUZWxqZXPDrXRldHQpLCDDvGd5ZsOpbHN6b2xnw6FsYXRpIGthcGNzb2xhdCBtZWdlcsWRc8OtdMOpc2UgKFN1cHBvcnQgRW1haWwpLCBMaW5rIFDDqW56dMOhcmNhIChXYWxsZXQgLyBSZWdpc3p0csOhY2nDs3Mgc3rDoW1sYSksIEVsaGVseWV6a2Vkw6lzIGzDqXRyZWhvesOhc2EgKE1vdW50IFNob3djYXNlKSIsImxvY2FsZSI6Imh1IiwibGF5b3V0Ijp7IndpZHRoIjoxMDcyLCJoZWlnaHQiOjQ5NywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTAyNCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzkxNzkxMDQ0Nzc2MTE5NCwieSI6MC4xOTMxNTg5NTM3MjIzMzQsIngyIjowLjI1NDY2NDE3OTEwNDQ3NzY0LCJ5MiI6MC41NDEyNDc0ODQ5MDk0NTY3LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI2Mzk5MjUzNzMxMzQzMjg2LCJ5IjowLjE5MzE1ODk1MzcyMjMzNCwidGV4dCI6IjEiLCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjczMzIwODk1NTIyMzg4MSwieSI6MC4xOTMxNTg5NTM3MjIzMzQsIngyIjowLjQ4OTczODgwNTk3MDE0OTI0LCJ5MiI6MC41NDEyNDc0ODQ5MDk0NTY3LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjQ5OTA2NzE2NDE3OTEwNDQ2LCJ5IjowLjE5MzE1ODk1MzcyMjMzNCwidGV4dCI6IjIiLCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNTA4Mzk1NTIyMzg4MDU5NywieSI6MC4xOTMxNTg5NTM3MjIzMzQsIngyIjowLjcyNDgxMzQzMjgzNTgyMDksInkyIjowLjU0MTI0NzQ4NDkwOTQ1NjcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzM0MTQxNzkxMDQ0Nzc2MiwieSI6MC4xOTMxNTg5NTM3MjIzMzQsInRleHQiOiIzIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjc0MzQ3MDE0OTI1MzczMTMsInkiOjAuMTkzMTU4OTUzNzIyMzM0LCJ4MiI6MC45NTk4ODgwNTk3MDE0OTI1LCJ5MiI6MC41NDEyNDc0ODQ5MDk0NTY3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2OTIxNjQxNzkxMDQ0NzgsInkiOjAuMTkzMTU4OTUzNzIyMzM0LCJ0ZXh0IjoiNCIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzkxNzkxMDQ0Nzc2MTE5NCwieSI6MC41ODE0ODg5MzM2MDE2MDk3LCJ4MiI6MC4yNTQ2NjQxNzkxMDQ0Nzc2NCwieTIiOjAuODk3Mzg0MzA1ODM1MDEsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMjYzOTkyNTM3MzEzNDMyODYsInkiOjAuNTgxNDg4OTMzNjAxNjA5NywidGV4dCI6IjUiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNy1iZWZvcmUteW91LWNhbi1nby1saXZlLnBuZyIsImh1IjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNy1iZWZvcmUteW91LWNhbi1nby1saXZlLWh1LnBuZyJ9fQ== */}
+<img src="/images/panel/tebex-store-20261028/tebex-07-before-you-can-go-live-hu.png" alt="Configure product delivery (Webhook - Completed), Create a package (Credi Package - Completed), Confirm customer support contact (Support Email), Link Wallet (Wallet/Registration Account), Create your storefront (Mount Showcase)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. A szállítás beállítása (teljes)">
+    **Már kész:** 4. lépés lépésben `https://siteniz.com/process/tebex_store` A webhorog kapcsolat hozzáadódik, és a szállítási beállítás befejeződött.
+  </Card>
+  <Card title="2. Hozzon létre csomagot (teljes)">
+    **Már kész:** 5. hitelcsomagok kompatibilis a webhely lépésben (`100 Kredi` stb.) létrehozva.
+  </Card>
+  <Card title="3. Támogatás kapcsolat (Tartalom)">
+    **Ugrás a Checkout beállításokra** Kattintson a linkre, és ellenőrizze a hivatalos támogatási e-mail címet, hogy a játékosok hozzáférhetnek az Ön számára.
+  </Card>
+  <Card title="4. Link tárcája (Waring)">
+    **Tárca** Csatlakoztassa bank- vagy fizetési pénztárca módját, hogy az értékesítési bevételt a gomb megnyomásával utalja át.
+  </Card>
+  <Card title="5. Készítsd el a kirakatot (By)">
+    **Menj a Storearre-be.** A bolt megjelenítésének indítása vagy mentése.
+  </Card>
+</CardGroup>
+
+<Note>
+**Jóváhagyási eljárás:** Amikor befejezi a támogatási e-mail, pénztárca és megjelenítési lépéseket, a projekt megkapja a visszaigazoló sorban a Tebex A vizsgálat jóváhagyásakor a vizsgálati üzemmód jelzését el kell távolítani, és a Tebex A bolt elkezd dolgozni, mint élő (Live) közvetlenül a tényleges kifizetések.
+</Note>
+
+Telepítés befejeződött. Most már a hitel eladás a Tebex A rendelések automatikus kitöltése és tárolása.
+
+[Kijelentkezés](/hu/payments/tebex-checkout) · [A fizetési módszerek áttekintése](/hu/payments/overview) · [Rendelések](/hu/guides/orders)

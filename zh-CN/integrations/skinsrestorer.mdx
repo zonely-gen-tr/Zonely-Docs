@@ -1,0 +1,56 @@
+---
+title: "皮肤修复器"
+description: "准备常见的 MySQL 商店和自定义的外观供玩家查看 。"
+icon: "/images/doc-icons/baglantilar--skinsrestorer.svg"
+---
+
+Skins Restorer 管理玩家视图。 连接相同 MySQL 信息和表前缀,用于在多服务器上使用常见的皮肤商店.
+
+<Note>
+**Zonely 数据库合规性 :** 皮肤修复师的数据库图是专门设计的 Zonely;由于计划增加了额外的一栏,系统的工作效果更加优化,性能更加强. UUID 匹配通过网站注册用户账户自动创建。
+</Note>
+
+## 安装平台软件包
+
+[员额的回收员](https://github.com/SkinsRestorer/SkinsRestorer/releases) 得到符合你自己平台的包裹. JAR 纸张/相片安装 **plugs/** 输入文件夹。代理网络 [安装步骤](https://skinsrestorer.net/docs/installation) 将两个代理应用到后端布局中 。
+
+## 选择共同数据库
+
+Zonely 面板 **设置 ~ 数据库** 打开该部分。获取您数据库的地址、端口、名称和访问信息。 **整合构建器 – 皮肤修复器** 打开部分。 **15.12.6** 配置中的存储类型 **数据库。类型** 字段选择。
+
+<div className="zn-developer-code">
+
+```yaml title="皮肤修复器 15.12.6 相关科室"
+database:
+  type: MYSQL
+  host: 'db.example.com'
+  port: 3306
+  database: 'zonely'
+  username: 'zonely_game'
+  password: 'DATABASE_PASSWORD'
+  tablePrefix: 'zonely_'
+```
+
+</div>
+
+**表格前缀: 区位** 匹配该值与普通连接。 依据它如果使用另一个版本而创建的文件的域名。 重新启动并重新启动; 并携带向不同类型存储过渡时已有的皮肤记录 。
+
+## 添加自定义外观
+
+您可以创建直接用您自己的视觉地址命名的皮肤, 提供 PNG:
+
+<div className="zn-developer-code">
+
+```text title="授权服务器或代理控制台示例"
+sr createcustom lobi "https://siteadresin.example/skins/lobi.png" classic
+```
+
+</div>
+
+用自己的地址更改样本中的地址 PNG 链接。 **/skin set lobi** 。通过管理皮肤商店的代理服务器,在网络安装上创建进程。
+
+## 如果外表没有改变 #
+
+检查平台软件包和存储连接。比较皮肤名称,直接 PNG 地址和常见表格前缀。请注意 MySQL 与文件存储不同的登记。
+
+[存储设置](https://skinsrestorer.net/docs/configuration/database) · [特殊皮肤](https://skinsrestorer.net/docs/features/custom-skins) · [连接和工具](/zh-CN/integrations/overview)

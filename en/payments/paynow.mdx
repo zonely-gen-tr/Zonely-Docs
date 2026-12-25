@@ -1,0 +1,20 @@
+---
+title: "PayNow"
+description: "Credit top-ups with PayNow"
+icon: "/images/payments/paynow.png"
+---
+
+<img src="/images/payments/paynow.png" alt="PayNow" width="56" height="56" />
+
+Players enter the amount. The system creates a checkout item for that amount without a fixed credit package.
+
+## Credit top-ups with PayNow
+
+1. In Store → Payment methods → Add payment method, select PayNow.
+2. Enter your PayNow store ID and API key. **Store ID** · [API Key](https://dashboard.paynow.gg/api-keys)
+3. Copy the callback URL into PayNow and select the event below. `ON_ORDER_COMPLETED`
+4. Enter the signing secret in **Webhook Secret** and save.
+
+Check that the store is live and the exchange rate is configured. Credit is added after order verification.
+
+[PayNow Dashboard](https://dashboard.paynow.gg/) · [PayNow Webhooks](https://docs.paynow.gg/webhooks/events/on-order-completed/)

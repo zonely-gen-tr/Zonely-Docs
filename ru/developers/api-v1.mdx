@@ -1,0 +1,64 @@
+---
+title: "Справочник API v1"
+description: "Эта версия поддерживает чтение. Ответ содержит поля, описанные ниже."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+Эта версия поддерживает чтение. Ответ содержит поля, описанные ниже.
+
+[Быстрый старт API](/ru/developers/overview)
+
+## Статус версии
+
+Маршруты проверены в локальной сборке для разработки. Для вашей установки требуется обновление API v1.
+
+## Аутентификация
+
+Используйте адрес своего сайта Zonely. Включите API в панели управления и храните ключ на сервере.
+
+`X-API-Key` · `Authorization: Bearer <token>`
+
+## Пагинация
+
+Для списков передайте next_offset как offset в следующем запросе. null обозначает последнюю страницу.
+
+- `limit` (1–100, 20)
+- `offset` (0–1,000,000, 0)
+
+Добавьте `/{id}` к URL списка, чтобы получить одну запись.
+
+Цены и балансы передаются в виде десятичных строк. Сохранённые значения не вычисляют сумму оплаты и остатки вариантов.
+
+Очищайте поля HTML перед отображением в другом приложении.
+
+## Ответы и ошибки
+
+| HTTP | JSON |
+| --- | --- |
+| 400 | `invalid_pagination` |
+| 401 | `api_key_required` / `status: error` |
+| 404 | `not_found` |
+| 405 | `method_not_allowed` |
+| 429 | `Retry-After` |
+| 503 | `unavailable` / `status: error` |
+
+[Настройки сайта](/ru/developers/api-v1/site) · `GET /api/v1/site`
+
+[Категории товаров](/ru/developers/api-v1/categories) · `GET /api/v1/categories` · `GET /api/v1/categories/{id}`
+
+[Товары](/ru/developers/api-v1/products) · `GET /api/v1/products` · `GET /api/v1/products/{id}`
+
+[Объявления](/ru/developers/api-v1/announcements) · `GET /api/v1/announcements` · `GET /api/v1/announcements/{id}`
+
+[Слайдеры](/ru/developers/api-v1/sliders) · `GET /api/v1/sliders` · `GET /api/v1/sliders/{id}`
+
+[Пользовательские страницы](/ru/developers/api-v1/pages) · `GET /api/v1/pages` · `GET /api/v1/pages/{id}`
+
+[Валюты](/ru/developers/api-v1/currencies) · `GET /api/v1/currencies` · `GET /api/v1/currencies/{id}`
+
+[Пользователи](/ru/developers/api-v1/users) · `GET /api/v1/users` · `GET /api/v1/users/{id}`
+
+[Заказы](/ru/developers/api-v1/orders) · `GET /api/v1/orders` · `GET /api/v1/orders/{id}`
+
+[Запросы поддержки](/ru/developers/api-v1/support-tickets) · `GET /api/v1/support-tickets` · `GET /api/v1/support-tickets/{id}`

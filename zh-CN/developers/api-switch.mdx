@@ -1,0 +1,21 @@
+---
+title: "API 开关"
+description: "访问管理面板中已有的 API 交易 。"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+管理小组 **API 键** 打开页面。激活 API 状态并复制您的密钥。
+
+向已有发送请求时添加以下标题 GET 财务报告和已审计财务报表 POST 地址:
+
+```http
+X-API-Key: ANAHTARINIZ
+```
+
+伙伴控制器 `Authorization: Bearer ANAHTARINIZ` 也可以使用。请求地址和交易参数在参考页上显示。对于关键请求,您不需要发送浏览器会话或窗体校验。
+
+电话 API 键处理您的网站管理权限。将您的密钥存储在您的服务器上。如果您更新,请用新值更新您的链接。
+
+## 请求限制
+
+每把钥匙平均2个请求,短期密度为30个请求。 `429` 答复 `Retry-After` 等待到指定的秒。

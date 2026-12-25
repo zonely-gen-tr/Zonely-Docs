@@ -1,0 +1,207 @@
+---
+title: "Tebex Store"
+description: "Tebex Storeのプリインストール:プロジェクトオープン、オフラインプラットフォーム選択、APIスイッチ、Webhook、パッケージ作成。"
+sidebarTitle: "Tebex Store"
+icon: "/images/doc-icons/odemeler--tebex-store.png"
+---
+
+<img src="/images/doc-icons/odemeler--tebex-store.png" alt="Tebex Store logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+このページでは、Tebexストアを簡単な方法で販売するために必要な手順について説明します。 Tebexストアプラグインは、あなたのサイト上のローカルクレジットロード画面を置き換えることにより、製品とバランスの販売を直接Tebexインフラストラクチャに接続します。
+
+<Note>
+**重要:** が Tebex ストア モジュールがアクティブになっていると、管理パネルの古典的なクレジットパッケージは無効になり、Tebex ストアを置き換えます。 クレジット製品は、ローカルパッケージではなく、Tebex の側にパッケージから管理されています。
+</Note>
+
+## クレジットの計算方法は?
+
+弊社のシステムクレジット数量 **パッケージの数** は、以下のとおりです。
+
+* **100クレジット**のパッケージ= **100クレジット**
+* ※ **250クレジット**、**500クレジット** パッケージ名でのクレジットの金額は明示的に示します。
+* ※パッケージ名がない場合、商品の販売価格はバックアップとして使用できます。パッケージ名にクリア番号を記述する方が最も保証されます。
+
+---
+
+## 1. アクティブ化 Tebex 保存モジュール Zonely
+
+管理パネルから:
+**Settings → Addons → Puzzle Store**
+
+Tebexストアモジュールをアクティブ化し、設定画面に切り替えます。
+
+---
+
+## 2. Tebex.ioでプロジェクトを作成する
+
+1. [Tebexクリエイターパネル](https://creator.tebex.io)Login に ' および ' **プロジェクトを作成する** の開始へのログイン (新しいプロジェクト)
+2. **作品名称** フィールドにサーバー名を入力します。
+3. ドメインから **通貨** のデフォルト通貨 (例: USD を選択します。
+4. **Your Project** で **I operate a game server** を選択します。
+5. 利用者の契約の確認により継続
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-01-create-project-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAxLWNyZWF0ZS1wcm9qZWN0LWphLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMS1jcmVhdGUtcHJvamVjdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLjg5fjg63jgrjjgqfjgq/jg4jlkI3jgIHpgJrosqjjgIHjg5fjg63jgrjjgqfjgq/jg4go44Ky44O844Og44K144O844OQ44KS6YGL55SoKSIsImxvY2FsZSI6ImphIiwibGF5b3V0Ijp7IndpZHRoIjo4NjgsImhlaWdodCI6ODYzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo4MjAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMTI0NDIzOTYzMTMzNjQwNTYsInkiOjAuMjg3MzY5NjQwNzg3OTQ5LCJ4MiI6MC44NzU1NzYwMzY4NjYzNTk0LCJ5MiI6MC4zMzYwMzcwNzk5NTM2NTAwNiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44ODcwOTY3NzQxOTM1NDg0LCJ5IjowLjI4NzM2OTY0MDc4Nzk0OSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMTI0NDIzOTYzMTMzNjQwNTYsInkiOjAuNDUxOTExOTM1MTEwMDgxMSwieDIiOjAuODc1NTc2MDM2ODY2MzU5NCwieTIiOjAuNTAyODk2ODcxMzc4OTEwOCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44ODcwOTY3NzQxOTM1NDg0LCJ5IjowLjQ1MTkxMTkzNTExMDA4MTEsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjEyNTU3NjAzNjg2NjM1OTQ2LCJ5IjowLjU5MzI3OTI1ODQwMDkyNywieDIiOjAuNDMwODc1NTc2MDM2ODY2NCwieTIiOjAuNjY3NDM5MTY1NzAxMDQyOSwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC40NDIzOTYzMTMzNjQwNTUzLCJ5IjowLjU5MzI3OTI1ODQwMDkyNywidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMS1jcmVhdGUtcHJvamVjdC5wbmciLCJqYSI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDEtY3JlYXRlLXByb2plY3QtamEucG5nIn19 */}
+<img src="/images/panel/tebex-store-20261028/tebex-01-create-project-ja.png" alt="Project Name, Currency, Your Project (I operate a game server)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={3}>
+  <Card title="1. プロジェクト名">サーバ名を入力します。</Card>
+  <Card title="2. 通貨">レポートと販売通貨を選択します。</Card>
+  <Card title="3. あなたのプロジェクト">Check '私はゲームサーバのオプションを操作します。</Card>
+</CardGroup>
+
+---
+
+## 3. ゲームとプラットフォームの選択(オプション:オフラインモード)
+
+' のゲームリストから **Minecraft**Select ' を選択します。
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-02-server-selection-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAyLXNlcnZlci1zZWxlY3Rpb24tamEucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAyLXNlcnZlci1zZWxlY3Rpb24tc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTWluZWNyYWZ0IOmBuOaKniIsImxvY2FsZSI6ImphIiwibGF5b3V0Ijp7IndpZHRoIjo4MzMsImhlaWdodCI6ODQwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo3ODUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMjYxNzA0NjgxODcyNzQ5MSwieSI6MC4xODgwOTUyMzgwOTUyMzgxLCJ4MiI6MC40MzIxNzI4NjkxNDc2NTkwNywieTIiOjAuMzcxNDI4NTcxNDI4NTcxNDQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNDQ0MTc3NjcxMDY4NDI3MzcsInkiOjAuMTg4MDk1MjM4MDk1MjM4MSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMi1zZXJ2ZXItc2VsZWN0aW9uLnBuZyIsImphIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMi1zZXJ2ZXItc2VsZWN0aW9uLWphLnBuZyJ9fQ== */}
+<img src="/images/panel/tebex-store-20261028/tebex-02-server-selection-ja.png" alt="Minecraft Selection" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. 鉱山工芸品の選択">クリックして Minecraft ゲームサーバーリストからボックスをオンにします。</Card>
+</CardGroup>
+
+### プラットフォーム選択: Minecraft オフライン
+
+<Warning>
+**重要なステップ:** サーバプラットフォーム画面に必要とされている **Minecraft** を選択する必要があります!
+標準的な「Minecraft:Java Edition」が選択されている場合、Tebexのユーザー名は、Mojang/Microsoftで購入した元のコピーを介してユーザー名を検証しようとします。あなたのプレーヤーがプレミアムアカウントの義務を持っていないか、ゲーム内の異なる名前でサイトに登録している場合は、Tebexはユーザー名を検証し、支払いが失敗します。
+**Minecraft** 選択時に元のコピー検証が削除されます。すべてのタイプのユーザー名とクロスプラットフォーム(Bedrock/Geyser)エントリは滑らかに見なされます。
+</Warning>
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-03-minecraft-offline-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAzLW1pbmVjcmFmdC1vZmZsaW5lLWphLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wMy1taW5lY3JhZnQtb2ZmbGluZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNaW5lY3JhZnTjgqrjg5Xjg6njgqTjg7Pjg5fjg6njg4Pjg4jjg5Xjgqnjg7zjg6DjgIHntprooYzjg5zjgr/jg7MiLCJsb2NhbGUiOiJqYSIsImxheW91dCI6eyJ3aWR0aCI6OTAzLCJoZWlnaHQiOjcwNCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6ODU1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjQ5MTY5NDM1MjE1OTQ2ODQ0LCJ5IjowLjQzMTgxODE4MTgxODE4MTgsIngyIjowLjY2NjY2NjY2NjY2NjY2NjYsInkyIjowLjY3NjEzNjM2MzYzNjM2MzYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNjc3NzQwODYzNzg3Mzc1NCwieSI6MC40MzE4MTgxODE4MTgxODE4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC44MTA2MzEyMjkyMzU4ODA0LCJ5IjowLjg1OTM3NSwieDIiOjAuOTEyNTEzODQyNzQ2NDAwOSwieTIiOjAuOTA2MjUsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTIzNTg4MDM5ODY3MTA5NywieSI6MC44NTkzNzUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDMtbWluZWNyYWZ0LW9mZmxpbmUucG5nIiwiamEiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTAzLW1pbmVjcmFmdC1vZmZsaW5lLWphLnBuZyJ9fQ== */}
+<img src="/images/panel/tebex-store-20261028/tebex-03-minecraft-offline-ja.png" alt="Minecraft Offline Platform, Continue Button" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 鉱山クラフトのオフライン プラットフォーム">Check Minecraft プラットフォームリストからオフラインオプション。</Card>
+  <Card title="2. ボタンを続けて下さい">Click 選択を確認し、次のステップに渡るボタンを続けて続行します。</Card>
+</CardGroup>
+
+---
+
+## 4。 パブリックトークン、秘密キー、Webhook URL
+
+Tebex クリエイターパネル左メニューから **統合** タブを開きます。
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-04-integrations-menu-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA0LWludGVncmF0aW9ucy1tZW51LWphLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNC1pbnRlZ3JhdGlvbnMtbWVudS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBUEnjga7jgq3jg7wg44Oh44OL44Ol44O844CBV2ViaG9va3Pjg6Hjg4vjg6Xjg7wiLCJsb2NhbGUiOiJqYSIsImxheW91dCI6eyJ3aWR0aCI6MzQ0LCJoZWlnaHQiOjM1NywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6Mjk2LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjExMDQ2NTExNjI3OTA2OTc3LCJ5IjowLjQ3NjE5MDQ3NjE5MDQ3NjE2LCJ4MiI6MC44ODk1MzQ4ODM3MjA5MzAzLCJ5MiI6MC41NzcwMzA4MTIzMjQ5Mjk5LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkxODYwNDY1MTE2Mjc5MDcsInkiOjAuNDc2MTkwNDc2MTkwNDc2MTYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjExMDQ2NTExNjI3OTA2OTc3LCJ5IjowLjU5NjYzODY1NTQ2MjE4NDksIngyIjowLjg4OTUzNDg4MzcyMDkzMDMsInkyIjowLjY5NzQ3ODk5MTU5NjYzODYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTE4NjA0NjUxMTYyNzkwNywieSI6MC41OTY2Mzg2NTU0NjIxODQ5LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA0LWludGVncmF0aW9ucy1tZW51LnBuZyIsImphIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNC1pbnRlZ3JhdGlvbnMtbWVudS1qYS5wbmcifX0= */}
+<img src="/images/panel/tebex-store-20261028/tebex-04-integrations-menu-ja.png" alt="API Keys Menu, Webhooks Menu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. APIキーメニュー">ZZAPIスイッチセクションを開きます。</Card>
+  <Card title="2. ウェビオクメニュー">Manageの発注の通知ポイント。</Card>
+</CardGroup>
+
+### コピーAPIキー
+
+1. **統合 → API 鍵** セクションを入力します。
+2. **パブリックトークン** のコピー価値は Zonely 管理パネル **パブリックトークン** のコピーし、それを分野のコピーします。
+3. プライベートキーフィールド**営業品目**にキーがないと、ボタンを押して新しいキーを生成し、Zonely **TEBEXの秘密のキー**フィールドに貼り付けます。
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-05-api-keys-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA1LWFwaS1rZXlzLWphLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNS1hcGkta2V5cy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLjg5fjg6njgqTjg5njg7zjg4jjgq3jg7zliLbkvZwo55Sf5oiQKeOAgeODkeODluODquODg+OCr+ODiOODvOOCr+ODs+WApCIsImxvY2FsZSI6ImphIiwibGF5b3V0Ijp7IndpZHRoIjoxMDcyLCJoZWlnaHQiOjQ4NSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTAyNCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC44MzM5NTUyMjM4ODA1OTcxLCJ5IjowLjQzNzExMzQwMjA2MTg1NTY3LCJ4MiI6MC44OTczODgwNTk3MDE0OTI1LCJ5MiI6MC40OTQ4NDUzNjA4MjQ3NDIzLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkwNjcxNjQxNzkxMDQ0NzgsInkiOjAuNDM3MTEzNDAyMDYxODU1NjcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjYwNTQxMDQ0Nzc2MTE5NCwieSI6MC42NDMyOTg5NjkwNzIxNjUsIngyIjowLjk0MTIzMTM0MzI4MzU4MiwieTIiOjAuNzIxNjQ5NDg0NTM2MDgyNSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTA1NTk3MDE0OTI1MzczLCJ5IjowLjY0MzI5ODk2OTA3MjE2NSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNS1hcGkta2V5cy5wbmciLCJqYSI6Ii9pbWFnZXMvcGFuZWwvdGViZXgtc3RvcmUtMjAyNjEwMjgvdGViZXgtMDUtYXBpLWtleXMtamEucG5nIn19 */}
+<img src="/images/panel/tebex-store-20261028/tebex-05-api-keys-ja.png" alt="Private Key Production (Generate), Public Token Value" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 秘密鍵制作(生成)">Generateボタンをクリックし、Zonely TEBEXの秘密のキーフィールドを入力します。</Card>
+  <Card title="2. パブリックトークン値">Copy トークンの値をコピーして、Zonely パブリックトークンフィールドに貼り付けます。</Card>
+</CardGroup>
+
+### Webhook URLの定義
+
+1. 中間部のパネルで **統合 → Webhooks →エンドポイント → Endpoint の追加** ボタンをクリック.
+2. イベント情報をすべて選択
+3. **エンドポイント URL** セクションの次の通知アドレスを入力します。
+
+```
+https://siteniz.com/process/tebex_store
+```
+
+4. 登録。統合の適合を点検するためにwebhookセクションを書き入れて下さい正しいです。
+
+> [!WARNING]
+> **重要:** Webhookは、検証せずに注文通知を持っていません。 Tebexは、テストWebhookを最初に送信することにより、サイトの応答を確認します。
+
+---
+
+## 5. クレジットパックを作成する
+
+1. 中間部のパネルでは **パッケージ** セクションを書き入れます。
+2. **新規追加 → パッケージ** クリックオプション.
+3. クレジット数量とパッケージ名を入力します。
+   * `100 Kredi`
+   * `250 Kredi`
+   * `500 Kredi`
+4. 価格、記述、カテゴリおよび視覚情報を満たして下さい。
+5. **作成する** 保存と.
+
+> [!TIP]
+> パッケージ名(`100 Kredi` など)のクリアな番号でクレジットの量を記述する必要があります。この番号を自動的に読み、ユーザアカウントのクレジットに加算します。
+
+---
+
+## 6. 配達可能なエラーを受信した場合
+
+時には、パッケージ**ふりがな**を作成するときにアラートを与えることができます。 このアラートは、トップのWebhook URLがまだ検証されていないことを示しています。
+
+こんな警告を受け取った場合:
+1. ファースト**APIのキー**および**ウェビオック**の完全なステップ。
+2. Webhook の検証が成功した後にパッケージを再び保存します。
+3. クレジットロードパッケージの場合、Tebex側でゲーム内スクリプト(配信可能)を追加する必要はありません。システムは自動的にWebhook経由でクレジットをアップロードします。
+
+---
+
+## 7. ライブ(ライブ)販売とTebex承認手順への移行
+
+プロジェクトを作成したら、オンボーディングのアラート通知は管理パネルの一番上に位置します。
+
+![Tebex Onboarding Notice](/images/panel/tebex-store-20261028/tebex-06-onboarding-banner-ja.png)
+
+> **船上を続けて下さい:** *プロジェクトがコンテンツと安全チームによってセットアップ&承認されるため、決済方法のみを使用できます。*
+> Tebexコンテンツと安全チームによって、店舗が審査され承認されるまで、テスト方法のみが有効です。実際のプレイヤーの支払い(ライブモードに行く)を取得するには、**ライブ前に**の手順が完了する必要があります。
+
+<a className="zn-doc-figure" href="/images/panel/tebex-store-20261028/tebex-07-before-you-can-go-live-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA3LWJlZm9yZS15b3UtY2FuLWdvLWxpdmUtamEucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3RlYmV4LXN0b3JlLTIwMjYxMDI4L3RlYmV4LTA3LWJlZm9yZS15b3UtY2FuLWdvLWxpdmUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi6KO95ZOB6YWN6YCBKFdlYmhvb2sgLSDlrozkuoYp44Gu6Kit5a6a44CB44OR44OD44Kx44O844K4KENyZWRpIFBhY2thZ2UgLSBDb21wbGV0ZWQp44Gu5L2c5oiQ44CB44Kr44K544K/44Oe44O844K144Od44O844OI44Gu6YCj57Wh5YWIKOOCteODneODvOODiOODoeODvOODqynjgIHjg6rjg7Pjgq/jgqbjgqnjg6zjg4Pjg4go44Km44Kp44Os44OD44OIL+eZu+mMsuOCouOCq+OCpuODs+ODiCnjga7norroqo3jgIHjgrnjg4jjgqLjg5Xjg63jg7Pjg4go44Oe44Km44Oz44OI44K344On44O844Kx44O844K5KeOBruS9nOaIkCIsImxvY2FsZSI6ImphIiwibGF5b3V0Ijp7IndpZHRoIjoxMDcyLCJoZWlnaHQiOjQ5NywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTAyNCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzkxNzkxMDQ0Nzc2MTE5NCwieSI6MC4xOTMxNTg5NTM3MjIzMzQsIngyIjowLjI1NDY2NDE3OTEwNDQ3NzY0LCJ5MiI6MC41NDEyNDc0ODQ5MDk0NTY3LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI2Mzk5MjUzNzMxMzQzMjg2LCJ5IjowLjE5MzE1ODk1MzcyMjMzNCwidGV4dCI6IjEiLCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjczMzIwODk1NTIyMzg4MSwieSI6MC4xOTMxNTg5NTM3MjIzMzQsIngyIjowLjQ4OTczODgwNTk3MDE0OTI0LCJ5MiI6MC41NDEyNDc0ODQ5MDk0NTY3LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjQ5OTA2NzE2NDE3OTEwNDQ2LCJ5IjowLjE5MzE1ODk1MzcyMjMzNCwidGV4dCI6IjIiLCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNTA4Mzk1NTIyMzg4MDU5NywieSI6MC4xOTMxNTg5NTM3MjIzMzQsIngyIjowLjcyNDgxMzQzMjgzNTgyMDksInkyIjowLjU0MTI0NzQ4NDkwOTQ1NjcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzM0MTQxNzkxMDQ0Nzc2MiwieSI6MC4xOTMxNTg5NTM3MjIzMzQsInRleHQiOiIzIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjc0MzQ3MDE0OTI1MzczMTMsInkiOjAuMTkzMTU4OTUzNzIyMzM0LCJ4MiI6MC45NTk4ODgwNTk3MDE0OTI1LCJ5MiI6MC41NDEyNDc0ODQ5MDk0NTY3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2OTIxNjQxNzkxMDQ0NzgsInkiOjAuMTkzMTU4OTUzNzIyMzM0LCJ0ZXh0IjoiNCIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzkxNzkxMDQ0Nzc2MTE5NCwieSI6MC41ODE0ODg5MzM2MDE2MDk3LCJ4MiI6MC4yNTQ2NjQxNzkxMDQ0Nzc2NCwieTIiOjAuODk3Mzg0MzA1ODM1MDEsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMjYzOTkyNTM3MzEzNDMyODYsInkiOjAuNTgxNDg4OTMzNjAxNjA5NywidGV4dCI6IjUiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNy1iZWZvcmUteW91LWNhbi1nby1saXZlLnBuZyIsImphIjoiL2ltYWdlcy9wYW5lbC90ZWJleC1zdG9yZS0yMDI2MTAyOC90ZWJleC0wNy1iZWZvcmUteW91LWNhbi1nby1saXZlLWphLnBuZyJ9fQ== */}
+<img src="/images/panel/tebex-store-20261028/tebex-07-before-you-can-go-live-ja.png" alt="Configure product delivery (Webhook - Completed), Create a package (Credi Package - Completed), Confirm customer support contact (Support Email), Link Wallet (Wallet/Registration Account), Create your storefront (Mount Showcase)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 配達の構成(完了)">
+    **すでに完了しました:** 4. ステップのステップ`https://siteniz.com/process/tebex_store` Webhookの接続は加えられ、配達調節は完了します。
+  </Card>
+  <Card title="2. パッケージの作成(完了)">
+    **すでに完了しました:** 5. クレジットパッケージは、サイトとステップで互換性があります (`100 Kredi`など) 作成.
+  </Card>
+  <Card title="3. サポート問い合わせ(内容)">
+    **チェックアウト設定に移動** リンクをクリックし、プレーヤーがアクセスできる公式サポートメールアドレスを確認します。
+  </Card>
+  <Card title="4. リンクウォレット(ウェアリング)">
+    **リンクウォレット** 銀行または決済ウォレットの方法で、売上収益をボタンを押しながら転送します。
+  </Card>
+  <Card title="5. ストアフロントの作成(By)">
+    **ストアフロントへ** ストアの表示を始動または保存します。
+  </Card>
+</CardGroup>
+
+<Note>
+**承認プロセス:** サポートメール、ウォレット、表示手順が完了すると、Tebexコンテンツと安全チームの確認キューでプロジェクトが届きます。レビューが承認されると、トップのテストモードのアラートが削除され、Tebexストアは実際の支払いと直接ライブ(ライブ)として動作し始めます。
+</Note>
+
+インストールが完了します。. 今、あなたは、Tebexストアでクレジット販売を作ることができ、注文が自動的に完了していることを確認します.
+
+[チェックアウト](/ja/payments/tebex-checkout) · [支払い方法の概要](/ja/payments/overview) · [注文](/ja/guides/orders)

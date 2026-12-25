@@ -1,0 +1,29 @@
+---
+title: "Domene og Zonely-lisens"
+icon: "/images/doc-icons/baslangic--lisans-islemleri.svg"
+---
+
+Gratislisensen gjelder domenet ditt. En ny installasjon bruker samme lisens. Suspenderte og tilbakekalte lisenser aktiveres ikke på nytt.
+
+Nettstedet og databasen kjører på din server. Zonely kontrollerer lisensen sentralt. Discord-boten og Zonely AI er valgfrie sentrale tjenester.
+
+[Discord](/nb/guides/discord-bot) · [Zonely AI](/nb/guides/zonely-ai) · [LICENSE.md](https://github.com/zonely-gen-tr/Zonely/blob/main/LICENSE.md)
+
+## Hvordan verifisering fungerer
+
+For automatisk lisensiering lagrer Zonely domenet, serverens IP, operativsystem, arkitektur samt PHP- og programvareversjon. Nettstedet lagrer den signerte lisensen i en privat mappe på serveren. Zonely registrerer også tidspunktet for første og siste kontakt.
+
+Nettstedet kontrollerer signaturen lokalt. Det vanligvis caches en aktiv status i 15 minutter. Den første forespørselen etter det intervallet utløser en annen sjekk.
+
+I løpet av en midlertidig utløp kan den siste signerte statusen brukes til det utløper, i de fleste 24 timer fra forrige verifisering. Den første installasjonen krever en forbindelse.
+
+## Neste trinn er deaktivert
+
+- Kontroller at domenet peker til riktig server og at installasjonssiden åpnes via HTTPS uten omdirigering.
+- Når du flytter domener, verifiser lisensen for den nye adressen først. Kopiering av nettstedsfiler endrer ikke det lisensierte domenet.
+
+Lisenser for produkter som selges i butikken din administreres separat.
+
+**Relaterte guider**
+
+[Installer Zonely](/nb/getting-started/installation) · [Lisensierte produkter](/nb/guides/licensed-products) · [Første side oppsett](/nb/getting-started/initial-site-setup)

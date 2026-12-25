@@ -1,0 +1,254 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Cloudflare bağlantı durumu",
+    "version": "2026-10-27",
+    "description": "Cloudflare bağlantı durumu işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://example.com",
+      "description": "Örnek alan adı — kendi Zonely kurulumunuzla değiştirin"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "get": {
+        "operationId": "Cloudflare_status",
+        "summary": "Cloudflare bağlantı durumu",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Cloudflare"
+              ],
+              "default": "Cloudflare"
+            },
+            "example": "Cloudflare",
+            "description": "Bu işlemin modülü."
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "status"
+              ],
+              "default": "status"
+            },
+            "example": "status",
+            "description": "Modülle birlikte gönderilecek işlem adı."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Yanıt alanları.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "connected": {
+                          "type": "boolean"
+                        },
+                        "account": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "type": "string"
+                            },
+                            "status_label": {
+                              "type": "string"
+                            },
+                            "token_status": {
+                              "type": "string"
+                            },
+                            "token_id": {
+                              "type": "string"
+                            },
+                            "last_sync_at": {
+                              "type": "string"
+                            },
+                            "last_error": {
+                              "type": "string"
+                            },
+                            "updated_at": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "summary": {
+                          "type": "object",
+                          "properties": {
+                            "total_zones": {
+                              "type": "number"
+                            },
+                            "total_dns_records": {
+                              "type": "number"
+                            },
+                            "proxied_records": {
+                              "type": "number"
+                            },
+                            "last_sync_at": {
+                              "type": "string"
+                            },
+                            "token_status": {
+                              "type": "string"
+                            },
+                            "last_error": {
+                              "type": "string"
+                            },
+                            "active_security_mode": {
+                              "type": "string"
+                            },
+                            "cache_status": {
+                              "type": "string"
+                            },
+                            "risk_score": {
+                              "type": "number"
+                            },
+                            "dns_health_score": {
+                              "type": "number"
+                            },
+                            "recommendation_count": {
+                              "type": "number"
+                            },
+                            "guardban_status": {
+                              "type": "string"
+                            },
+                            "active_security_actions": {
+                              "type": "number"
+                            }
+                          }
+                        },
+                        "zones": {
+                          "type": "array"
+                        },
+                        "guardban": {
+                          "type": "object",
+                          "properties": {
+                            "settings": {
+                              "type": "object",
+                              "properties": {
+                                "mode": {
+                                  "type": "string"
+                                },
+                                "failed_login_threshold": {
+                                  "type": "number"
+                                },
+                                "form_threshold": {
+                                  "type": "number"
+                                },
+                                "api_threshold": {
+                                  "type": "number"
+                                },
+                                "endpoint_threshold": {
+                                  "type": "number"
+                                },
+                                "risk_threshold": {
+                                  "type": "number"
+                                },
+                                "default_action": {
+                                  "type": "string"
+                                },
+                                "default_duration": {
+                                  "type": "string"
+                                },
+                                "trusted_ips": {
+                                  "type": "array"
+                                },
+                                "never_block_ips": {
+                                  "type": "array"
+                                },
+                                "auto_remove": {
+                                  "type": "boolean"
+                                },
+                                "notifications": {
+                                  "type": "boolean"
+                                }
+                              }
+                            },
+                            "items": {
+                              "type": "array"
+                            },
+                            "active_count": {
+                              "type": "number"
+                            }
+                          }
+                        },
+                        "turnstile": {
+                          "type": "object",
+                          "properties": {
+                            "enabled": {
+                              "type": "boolean"
+                            },
+                            "site_key": {
+                              "type": "string"
+                            },
+                            "has_secret": {
+                              "type": "boolean"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request GET \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Cloudflare&container=status\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\""
+          }
+        ],
+        "security": [
+          {},
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    }
+  },
+  "x-zonely-evidence": {
+    "verification": "historical-response",
+    "historicalDate": "2026-10-16",
+    "sourceCheckedAt": "2026-10-27",
+    "liveExecuted": false,
+    "sources": [
+      {
+        "file": "Files/Src/MVC/Admin/TemplateRuntime/SourcesReadable/Pages/main.cloudflare.php",
+        "line": 35
+      }
+    ]
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

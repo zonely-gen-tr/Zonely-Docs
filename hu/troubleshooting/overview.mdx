@@ -1,0 +1,97 @@
+---
+title: "Probléma megoldás és gyakran ismételt kérdések"
+description: "Gyors diagnosztikai útmutató a tényleges támogatási igények Zonely platform, kategorizált problémamegoldások és támogatási lépések."
+icon: "/images/doc-icons/ui-life-buoy.svg"
+---
+
+Meg kell találni a megfelelő komponens előtt megoldani a problémát, hogy szembe Zonely. A honlap fut függetlenül domain név átirányítja, játék szerver plugin (ZonelyCore / WebSender), adatbázis vagy fizetési módszerek; nem közvetlenül érinti a másik a zavar az egyik.
+
+<Accordion title="A következő lépés tiltva marad">
+
+Ellenőrizze, hogy a domain a megfelelő szerverre mutat, és a telepítő HTTPS-en átirányítás nélkül elérhető.
+
+[Automatikus aktiválás](/hu/getting-started/licenses) · [A Zonely telepítése](/hu/getting-started/installation)
+
+</Accordion>
+
+---
+
+## Gyors diagnosztikai panel
+
+Fókuszálj az adott mezőre, hogy felismerd a probléma forrását, ami közvetlenül a rendszeredben történik:
+
+<CardGroup cols={2}>
+  <Card title="WAF & betöltése képernyő" icon="/images/doc-icons/ui-shield-half.svg" href="/hu/troubleshooting/waf-and-loading-screen-preloader">
+    WAF böngésző kihívás ellenőrzése **nem zárja be a terhelésjelző szigorúan** Problémák a szabállyal és a zárással.
+  </Card>
+  <Card title="WebSender / RCON" icon="/images/doc-icons/ui-terminal.svg" href="/hu/troubleshooting/websender-rcon-and-command-delivery-problems">
+    Ha a parancsok nem kerülnek továbbításra a játék szerverére **TCP 8000** a kikötői és tűzfali engedélyek ellenőrzése.
+  </Card>
+  <Card title="Felhőkitörés és SSL" icon="/images/doc-icons/ui-earth.svg" href="/hu/troubleshooting/domain-and-dns">
+    Hasonlítsa össze a DNS-rekordokat a tárhelyszolgáltató által megadott címmel. Ellenőrizze, hogy a HTTPS-tanúsítvány érvényes-e a domainre.
+  </Card>
+  <Card title="AuthMe & titkosítás" icon="/images/doc-icons/ui-key-round.svg" href="/hu/troubleshooting/authme-limboauth-and-registration-problems">
+    A jelszó megfelelése a játékosok, akik regisztrálnak az oldalon **SHA256** Hash és LimboAuth MySQL kapcsolat.
+  </Card>
+  <Card title="E-mail & SMTP" icon="/images/doc-icons/ui-mail.svg" href="/hu/troubleshooting/email-smtp-and-discord-bot-problems">
+    Ha nem érkeznek meg az aktiváló e-mailek, ellenőrizze az SMTP-beállításokat, valamint az SPF- és DKIM-rekordokat.
+  </Card>
+</CardGroup>
+
+---
+
+## Problémák Megoldási oldalak Topics
+
+Az alábbiakban részletes útmutatókkal lehet kapcsolatba lépni, amelyeket 800 tényleges ügyfélszolgálati kérelemből és jegyelőzményből állítanak össze:
+
+<CardGroup cols={2}>
+  <Card title="WAF és betöltő képernyő" icon="/images/doc-icons/ui-shield-half.svg" href="/hu/troubleshooting/waf-and-loading-screen-preloader">
+    Privát Zonely WAF böngésző ellenőrzése (kihívás), a szabály, hogy zárja le a betöltési képernyő és 403 / ciklus kérdések.
+  </Card>
+  <Card title="Domain név, DNS és Cloudflaur" icon="/images/doc-icons/ui-earth.svg" href="/hu/troubleshooting/domain-and-dns">
+    Ha másik oldal jelenik meg vagy átirányítási hurok alakul ki, ellenőrizze a DNS-célt, a gyökérkönyvtárat és a HTTPS-átirányításokat.
+  </Card>
+  <Card title="A kiszolgáló kapcsolat- és bejelentkezési címe" icon="/images/doc-icons/ui-server.svg" href="/hu/troubleshooting/server-connection-login-address-and-player-status-problems">
+    Játék szerver `play/oyna` Cím kötés, SRV felvétel a magán portok, száma élő játékosok (Query) és BungeeCord IP átirányítani.
+  </Card>
+  <Card title="AuthMe, LimboAuth és Regisztráció" icon="/images/doc-icons/ui-key-round.svg" href="/hu/troubleshooting/authme-limboauth-and-registration-problems">
+    "Élvezze jelszó" hiba a játék bejegyzés, `SHA256` titkosítási egyezés és távoli MySQL (Port 3306) engedélyek.
+  </Card>
+  <Card title="Webfeladó és parancsküldő" icon="/images/doc-icons/ui-terminal.svg" href="/hu/troubleshooting/websender-rcon-and-command-delivery-problems">
+    A kapcsolat időzített hibák, Port 8000 hozzáférés és megakadályozza a parancsok elvesztését, amikor a játékos online.
+  </Card>
+  <Card title="ZonelyCore és License" icon="/images/doc-icons/ui-puzzle.svg" href="/hu/troubleshooting/zonelycore-plugin-and-license-problems">
+    Spigot / Paper szerver követelmény, GUI az ügy menü horgok és külső IP-cím engedély hitelesítése.
+  </Card>
+  <Card title="Fizetési módszerek és Webhook" icon="/images/doc-icons/ui-credit-card.svg" href="/hu/troubleshooting/payment-methods-and-webhook-notification-problems">
+    Fizetési értesítések ellenőrzése.
+  </Card>
+  <Card title="Design, Téma és Logo" icon="/images/doc-icons/ui-palette.svg" href="/hu/troubleshooting/design-theme-and-logo-problems">
+    A feltölthető logó, a 90- 100 KB mérethatárok és `Ctrl + F5` böngésző cache tisztítási lépések.
+  </Card>
+  <Card title="Bedrock és Mobile Players" icon="/images/doc-icons/ui-smartphone.svg" href="/hu/troubleshooting/bedrock-floodgate-and-mobile-player-problems">
+    Felhasználónév regex szabály (a regisztráció szarvasok / árapálykapu játékosok)`^\.?[a-zA-Z0-9_]{3,16}$`).
+  </Card>
+  <Card title="E-mail, SMTP és Discord" icon="/images/doc-icons/ui-mail.svg" href="/hu/troubleshooting/email-smtp-and-discord-bot-problems">
+    Port 587 (TLS)/465 (SSL) szétválasztás, SPF nyilvántartások és Discord A robot kiváltságos kapuja Incents konfiguráció.
+  </Card>
+</CardGroup>
+
+---
+
+## Információ, hogy támogatást kérjenek, ha azt akarják
+
+Ha a probléma továbbra is folytatódik, kérjük, forduljon technikai csapatunkhoz, hogy egy válaszban megoldja a problémát, kérjük, töltse ki a következő információkat a támogatási kérelmében:
+
+```text title="Support Request sablon"
+1. Domain: play.example.com vagy example.com
+2. Probléma és pontos hibaüzenet: a képernyőn vagy konzolon megjelenő üzenet
+3. Képernyőkép / konzolnapló: kép vagy a napló hivatkozása
+4. Szerverszoftver és verzió: Paper 1.20.4, Purpur 1.21 stb.
+5. Legutóbbi változtatás: DNS, bővítményfrissítés stb.
+6. Érintett oldal vagy URL: /process/... vagy /login
+```
+
+<Note>
+  Ne ossza meg jelszavát, adatbázisát vagy jelszavát API rejtett kulcsok (titkos kulcs) a támogatási kéréseidben. Technikai csapatunk soha nem fogja kérni a jelszavadat.
+</Note>

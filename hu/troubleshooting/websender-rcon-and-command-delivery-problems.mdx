@@ -1,0 +1,54 @@
+---
+title: "Webfeladó, RCON és parancsküldő problémák"
+description: "A termékekből kapott weboldalon nem szállítanak a játék, WebSender 8000 port és konzol szkriptek."
+icon: "/images/doc-icons/ui-terminal.svg"
+---
+
+Ha vásárol egy terméket vagy egyensúlyt az Ön Zonely tárolja, a parancs átvitel a megfelelő játék szerver keresztül a WebSender vagy RCON Protokol.
+
+---
+
+## A leggyakrabban feltett problémák és megoldások
+
+<AccordionGroup>
+  <Accordion title="WebSender jelentések A kapcsolat időzítése vagy a kapcsolat elutasítása">
+    Ön kap ez a hiba, amikor a honlap nem férhet hozzá a WebSender plugin on TCP A játék szerveren.
+
+    * **1. Biztonsági fal (Port 8000) szabály:**
+      WebSender alapértelmezett **TCP 8000** hallgat port. Ha a játék szerver zárva van a gép (Windows Firewall vagy Linux) 8000 port külső kapcsolatok, Zonely szerver kapcsolat nem állítható be.
+      * **Linux (UFW):**
+        ```bash title="Szolgáltató terminál"
+        sudo ufw allow 8000/tcp
+        sudo ufw reload
+        ```
+      * **Windows kiszolgáló:** Windows Defender Tűzfal - > * Alapértelmezés szerint (Bejövő szabályok - >) * Új szabály - > * Port * TCP 8000 - > * Link engedélyezése *.
+      * **Hosting Panel:** Megerősítve, hogy a WebSender port nyitott a "Port Management" vagy "Security Wall" fülek a játék szerver panelek, mint Keyubu, Batihost vagy Rabisu.
+
+    * **2. Cloudflare Narancssárga felhőhiba:**
+      WebSender címére `websender.alanadiniz.com` Ha aldomain-t használ, ez a bejegyzés a Cloudflare **Narancssárga felhő (Proxied)** nem, szükségszerűen **Szürke Felhő (DNS Csak)** kell lennie.
+  </Accordion>
+
+  <Accordion title="WebSender úgy tűnik, hogy kapcsolódik, de parancsok esnek a játékkonzol">
+    Ha a csatlakozási teszt nem működik a sikeres áthaladás ellenére:
+
+    * **Jelszó és hash algoritmus vita:**
+      Zonely a vezetőségi testületben **Szerverek → Szerkesztés → WebSender jelszó** a játék szerverével `plugins/WebSender/config.yml` az aktában `password` a betűvel azonos terület. Török karakter a jelszó (`ş`, `ı`, `ğ`) vagy ne használj teret.
+    * **Változtatható formátum a parancsban:**
+      A játékos nevéhez a parancssablonokban `%player%`A pcs-hez `%amount%` Felhasználás Zonely standard változók, mint. False- post változók (pl `{player}` vagy `%username%`) szintaxis hibához vezet a szerveren.
+  </Accordion>
+
+  <Accordion title="A játékos nem szállít vagy eltűnik, ha nincs a játékban">
+    Néhány Minecraft parancsok (pl.: `/give %player% ...` vagy `/eco give %player% ...`) előírja, hogy a játékos aktív bejelentkezéssel rendelkezzen a szerveren.
+
+    * **Miért Root:** Ha a játékos nem szerepel a játékban, amikor a weboldalon vásárol, a szerver parancsa fut * "A játékos jegye talált" * (Nincs játékos talált) hiba, és a termék eltűnhet anélkül, hogy a földre esne.
+    * **Oldatos injekció:**
+      1. Zonely Vezetői testület - > **Áruház → Termékek** Menj a részleghez.
+      2. Szerkesztés és **"Szállítsuk le a játék közben" (Online szükséges)** aktiválja a lehetőséget.
+      3. Ha ez az opció nyitva van, Zonely a terméket a kvantumhoz viszi; a játékos automatikusan elindítja a WebSender vagy a ZonelyCore parancsot, amikor bejelentkezik a szerverbe.
+  </Accordion>
+
+  <Accordion title="Mi a különbség a RCON és a WebSender között, melyiket válasszam?">
+    * **Webfeladó (szükséges):** Minecraft egy speciálisan kifejlesztett plugin. Titkosított hash hitelesítést, könnyű súly és működik stabil nagy szervereken.
+    * **RCON:** Minecraft kiszolgáló `server.properties` a protokoll található a fájlban. További plugin nem igényel, de a titkosítás és a port biztonsága `rcon.password` a terület nagyon erős megtartása, és `rcon.port` biztonságosan ki kell nyitni a kikötő külső megközelítésére.
+  </Accordion>
+</AccordionGroup>

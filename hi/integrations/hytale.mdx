@@ -1,0 +1,62 @@
+---
+title: "ZonelyCoreHytale"
+description: "Hytale खाता स्टोर और SecureSocket कमांड लिंक तैयार करें।"
+icon: "/images/doc-icons/baglantilar--hytale.svg"
+---
+
+ZonelyCoreHytale हाइटेल सर्वर पर साइट खातों और क्रेडिट लेनदेन का उपयोग करता है। सुरक्षित सॉकेट कनेक्शन स्टोर कमांड के लिए तैयार किया जाता है।
+
+## JAR फ़ाइल स्थापित करें
+
+[आधिकारिक स्थापना विवरण से](https://github.com/zonely-gen-tr/ZonelyCoreHytale) वितरण प्राप्त करें। सर्वर को मॉड डायरेक्टरी में रखें और प्लगइन **config.yml** को फाइल खोलें। प्रोजेक्ट जावा 21 लक्ष्य; अपने सर्वर की जावा आवश्यकता को पूरा करें।
+
+## डेटाबेस कनेक्ट करें
+
+Zonely पैनल **सेटिंग्स → डेटाबेस** भाग को खुला। अपने स्वयं के डेटाबेस का पता, बंदरगाह, नाम और एक्सेस जानकारी प्राप्त करें। निर्मित फ़ाइल में रूट क्षेत्रों को संपादित करें:
+
+<div className="zn-developer-code">
+
+```yaml title="config.yml · डेटाबेस अनुभाग"
+host: 'db.example.com'
+port: '3306'
+name: 'zonely'
+username: 'zonely_game'
+password: 'DATABASE_PASSWORD'
+```
+
+</div>
+
+**host**, **बंदरगाह**, **name**, **username** और **password** एक ही साइट डेटाबेस से जुड़ता है। फ़ाइल के अन्य विकल्पों को सुरक्षित रखें।
+
+## ओपन कमांड डिलीवरी
+
+<div className="zn-developer-code">
+
+```yaml title="config.yml · कमांड कनेक्शन"
+socket_enabled: true
+socket_port: 5555
+socket_token: 'YOUR_LONG_UNIQUE_TOKEN'
+```
+
+</div>
+
+**socket_port** TCP पोर्ट सर्वर को आवंटित किया गया, **socket_token** पैनल के साथ साझा करने की कुंजी का उपयोग करें। उसी पोर्ट और टोकन के साथ पैनल पर ZonelyCore रिकॉर्ड तैयार करें।
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-old-hytale-0-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1vbGQtaHl0YWxlLTAtaGkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1vbGQtaHl0YWxlLTAtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiSHl0YWxlIOKGkiBzb2NrZXRfcG9ydCwgSHl0YWxlIOKGkiBzb2NrZXRfdG9rZW4iLCJsb2NhbGUiOiJoaSIsImxheW91dCI6eyJ3aWR0aCI6NzYzLCJoZWlnaHQiOjE2NywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzE1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjI1OTUwMTk2NTkyMzk4NDMsInkiOjAuMTQ5NzAwNTk4ODAyMzk1MiwieDIiOjAuOTY3MjM0NjAwMjYyMTIzMiwieTIiOjAuMzk1MjA5NTgwODM4MzIzMzYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc3NzE5NTI4MTc4MjQzOCwieSI6MC4xNDk3MDA1OTg4MDIzOTUyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNTk1MDE5NjU5MjM5ODQzLCJ5IjowLjQ2NzA2NTg2ODI2MzQ3MzA3LCJ4MiI6MC43MzM1NzYzNDMzODEzODkyLCJ5MiI6MC43MTg1NjI4NzQyNTE0OTcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzQ2NjgyNTAzMjc2NTQsInkiOjAuNDY3MDY1ODY4MjYzNDczMDcsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLW9sZC1oeXRhbGUtMC5wbmciLCJoaSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLW9sZC1oeXRhbGUtMC1oaS5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-old-hytale-0-hi.png" alt="Hytale → socket_port, Hytale → socket_token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Hytale → socket port">Enter the socket_port value in the Hytale config.yml file.</Card>
+  <Card title="2. Hytale → socket token">Match the token value with socket_token on the file and socket_enabled: real set.</Card>
+</CardGroup>
+
+इस पंजीकरण के साथ उत्पाद के वितरण सर्वर से मिलान करें। खाते के कनेक्शन के लिए SQL एक्सेस, आपको डिलीवरी के लिए सुरक्षित सॉकेट एक्सेस की आवश्यकता है।
+
+## पूछताछ सर्वर स्थिति
+
+प्लेयर संख्या और स्थिति की जानकारी [Hytale WebServer and Query](/hi/integrations/hytale-webserver-query) का इस्तेमाल किया गया। Query पते के साथ अलग से कमांड डिलीवरी पोर्ट को कॉन्फ़िगर करें।
+
+[ZonelyCoreहैटल स्रोत](https://github.com/zonely-gen-tr/ZonelyCoreHytale)· [सर्वर](/hi/guides/servers)· [कनेक्शन और उपकरण](/hi/integrations/overview)

@@ -1,0 +1,42 @@
+---
+title: "Alan adı ve Zonely lisansı"
+icon: "/images/doc-icons/baslangic--lisans-islemleri.svg"
+---
+
+Ücretsiz lisans sitenizin alan adına bağlıdır. Yeniden kurulumda aynı lisans kullanılır. Askıya alınan veya iptal edilen lisans yeniden etkinleşmez.
+
+[Çekirdek yazılımın lisansı](https://github.com/zonely-gen-tr/Zonely/blob/main/LICENSE.md) ücretsiz kullanıma izin verir. Yazılımı başkalarına dağıtma hakkı vermez. [ZonelyCore](https://github.com/zonely-gen-tr/ZonelyCore) gibi açık kaynak bileşenler için ilgili deponun lisans koşulları geçerlidir.
+
+## Lisans ve kod koruması
+
+Çekirdek dosyalarını şifrelemek, kaynak kodunu izinsiz okumayı ve değiştirmeyi zorlaştırır. Şifrelenmiş bir dosya da kopyalanabilir. Dosyayı kopyalamak, başka bir alan adı için geçerli bir lisans oluşturmaz.
+
+## Doğrulama nasıl çalışır?
+
+Otomatik lisanslama için alan adı, sunucu IP’si, işletim sistemi, mimari, PHP ve yazılım sürümü Zonely’ye kaydedilir. Siteniz imzalı lisansı sunucunuzdaki özel dizine kaydeder. Zonely ilk ve son bağlantı zamanını da kaydeder.
+
+Kurulum, alan adını doğrulamak için sitenizdeki geçici bir kodu HTTPS üzerinden kontrol eder. Adresin başında www olsa da aynı lisans kullanılır. Yönetici ve veritabanı parolaları lisans isteğine eklenmez.
+
+Siteniz imzayı kendi sunucunuzda kontrol eder. Merkezi doğrulama için alan adını ve imzalı lisans bilgisini Zonely’ye gönderir. Etkin lisansın durumu normalde 15 dakika önbellekte kalır. Ardından lisans kontrolü gerektiren ilk istekte durum yeniden sorgulanır.
+
+Merkez geçici olarak erişilemezse son imzalı durum, geçerlilik süresinin sonuna kadar kullanılabilir. Bu süre son doğrulamadan itibaren en fazla 24 saattir. İlk kurulum için merkeze erişim gerekir.
+
+## Hangi hizmetler merkeze bağlanır?
+
+Siteniz ve veritabanınız kendi sunucunuzda çalışır. Kurulum ve dönemsel lisans kontrolü için Zonely’ye erişim gerekir. Aşağıdaki iki bağlantı isteğe bağlıdır.
+
+- **[Discord botu](/guides/discord-bot)** Zonely tarafından çalıştırılır. Botu kendi Discord sunucunuza davet eder, izinlerini ve rol eşleştirmelerini siz belirlersiniz.
+- **[Zonely AI](/guides/zonely-ai)** ile çalışırken isteğiniz ve yanıt için gereken sohbet içeriği merkezi hizmete gönderilir. Parola, API anahtarı veya gerçek müşteri kaydı paylaşmayın.
+
+Mağazanızın [ödeme hesabını](/guides/payment-gateways) kendiniz bağlarsınız. Lisans doğrulaması mağaza ödemelerini işlemek için kullanılmaz.
+
+## Sonraki adım açılmıyor
+
+- Alan adınızın doğru sunucuya yöneldiğini ve kurulum adresinin HTTPS üzerinden yönlendirmesiz açıldığını kontrol edin.
+- Alan adı değişiyorsa önce yeni adresin lisansını doğrulayın. Dosyaları kopyalamak lisansın bağlı olduğu alan adını değiştirmez.
+
+Mağazanızda sattığınız yazılımların ürün lisansları ayrı yönetilir.
+
+**İlgili rehberler**
+
+[Zonely nasıl kurulur?](/getting-started/installation) · [Lisanslı ürünler](/guides/licensed-products) · [İlk site kurulumu](/getting-started/initial-site-setup)

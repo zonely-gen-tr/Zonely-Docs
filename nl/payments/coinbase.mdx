@@ -1,0 +1,126 @@
+---
+title: "Coinbase"
+description: "Cryptocurrency betalingen met Coinbase Commerce: API sleutel, webhook URL en gedeelde geheime installatie stappen."
+icon: "/images/doc-icons/odemeler--coinbase.png"
+---
+
+<img src="/images/doc-icons/odemeler--coinbase.png" alt="Coinbase logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Coinbase betaalmethode, **Coinbase Trading** Met behulp van zijn infrastructuur, kunt u automatisch saldo met populaire crypto munten zoals Bitcoin, Ethereum, Litecoin en USDT op uw website laden.
+
+Coinbase betaalregistratie **Geheime sleutel** en **Webhook-sleutel** De gebieden behoren tot de Commerce-verbinding. Coinbase Business en CDP gebruiken verschillende vormen van API en authenticatie.
+
+## Registratiegebieden
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Geheime sleutel** | API key generated from Coinbase Commerce panel (`Settings → Security`). |
+| **Webhook-sleutel** | Shared secret key used to verify notification signatures (`Webhook Shared Secret`). |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-coinbase-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNvaW5iYXNlLW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jb2luYmFzZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJWZXJib3JnZW4gU2xldXRlbCwgV2ViaG9vayBTbGV1dGVsIiwibG9jYWxlIjoibmwiLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjoxNTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4xODgzMTE2ODgzMTE2ODgzMiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNDYxMDM4OTYxMDM4OTYxLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMTg4MzExNjg4MzExNjg4MzIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjUzODk2MTAzODk2MTAzOSwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuODExNjg4MzExNjg4MzExNywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjUzODk2MTAzODk2MTAzOSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jb2luYmFzZS5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktY29pbmJhc2UtbmwucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-coinbase-nl.png" alt="Hidden Key, Webhook Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Verborgen Sleutel">Voer de API sleutel in die u hebt gemaakt op het Coinbase Commerce paneel.</Card>
+  <Card title="2. Webhook sleutel">Voer de Shared Secret sleutel in die u ontvangt voor Coinbase meldingen.</Card>
+</CardGroup>
+
+## 1. Het aanmaken van API sleutel (Gizli sleutel)
+
+Meld u aan bij Coinbase Commerce paneel en maak uw API sleutel:
+
+1. Van links menu of hoger **Instellingen** naar de pagina.
+2. Bovenste tabbladen **Nieuws** Klik op het tabblad.
+3. **API-sleutels** gelegen rechts van de kaart **Nieuwe API-sleutel** Klik op de knop.
+4. Kopieer de gegenereerde API sleutel naar een veilige locatie en kopieer deze naar uw Zonely managementpaneel **Geheime sleutel** Plakken in het vak.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-01-create-api-key-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAxLWNyZWF0ZS1hcGkta2V5LW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMS1jcmVhdGUtYXBpLWtleS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJOaWV1d2UgQVBJIHNsZXV0ZWwgKE5pZXV3ZSBBUEkgc2xldXRlbCBtYWtlbikiLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6MjM1MiwiaGVpZ2h0Ijo1NDUsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjIzMDQsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuODE0NjI1ODUwMzQwMTM2LCJ5IjowLjY1NTA0NTg3MTU1OTYzMywieDIiOjAuOTI5ODQ2OTM4Nzc1NTEwMiwieTIiOjAuNzc2MTQ2Nzg4OTkwODI1NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MzQwOTg2Mzk0NTU3ODIzLCJ5IjowLjY1NTA0NTg3MTU1OTYzMywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMS1jcmVhdGUtYXBpLWtleS5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDEtY3JlYXRlLWFwaS1rZXktbmwucG5nIn19 */}
+<img src="/images/panel/coinbase-20261028/coinbase-01-create-api-key-nl.png" alt="New API Key (Create New API Key)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Nieuwe API sleutel">Klik op de knop om een nieuwe Commerce API sleutel te produceren.</Card>
+</CardGroup>
+
+## 2. Webhook eindpunt toevoegen
+
+Er moet een webhook eindpunt worden gedefinieerd om direct toegang te krijgen tot uw website:
+
+1. **Instellingen** Onder menu **Nieuws** Klik op het tabblad.
+2. Onderaan de pagina **Webhook abonnementen** gelegen in de sectie **Een eindpunt toevoegen** Klik op de knop.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-02-add-endpoint-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAyLWFkZC1lbmRwb2ludC1ubC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDItYWRkLWVuZHBvaW50LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkVlbiBlaW5kcHVudCB0b2V2b2VnZW4gKGVpbmRwdW50IHRvZXZvZWdlbikiLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6MjM1MiwiaGVpZ2h0IjoxMTQzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyMzA0LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjc5MjUxNzAwNjgwMjcyMTEsInkiOjAuNzg1NjUxNzkzNTI1ODA5MywieDIiOjAuOTMyODIzMTI5MjUxNzAwNiwieTIiOjAuODQ0MjY5NDY2MzE2NzEwNCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MzcwNzQ4Mjk5MzE5NzI4LCJ5IjowLjc4NTY1MTc5MzUyNTgwOTMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDItYWRkLWVuZHBvaW50LnBuZyIsIm5sIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMi1hZGQtZW5kcG9pbnQtbmwucG5nIn19 */}
+<img src="/images/panel/coinbase-20261028/coinbase-02-add-endpoint-nl.png" alt="Add an endpoint (Add Endpoint)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Voeg een eindpunt toe">Klik om het nieuwe meldingsadres invoegvenster te openen.</Card>
+</CardGroup>
+
+## 3. Webhook Notification Address Definition
+
+**Nieuw Webhook-abonnement**-modale venster sluiten:
+
+1. Voer uw site Coinbase betaling route in de kennisgeving URL veld:
+   ```txt
+   https://siteniz.com/process/coinbase
+   ```
+2. **Opslaan** Bevestig het adres door op de knop te drukken.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-03-webhook-url-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTAzLXdlYmhvb2stdXJsLW5sLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMy13ZWJob29rLXVybC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJXZWJob29rIE5vdGlmaWNhdGlvbiBBZGRyZXNzIChodHRwczovL3NpdGVuaXouY29tL3Byb2Nlc3MvY29pbmJhc2UpLCBTYXZlIChTYXZlKSIsImxvY2FsZSI6Im5sIiwibGF5b3V0Ijp7IndpZHRoIjoxMTQ4LCJoZWlnaHQiOjQzMCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTEwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNjAxMDQ1Mjk2MTY3MjQ3NCwieSI6MC40NTM0ODgzNzIwOTMwMjMyMywieDIiOjAuOTQyNTA4NzEwODAxMzkzOCwieTIiOjAuNjE4NjA0NjUxMTYyNzkwNywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTEyMTk1MTIxOTUxMjE5LCJ5IjowLjQ1MzQ4ODM3MjA5MzAyMzIzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNjAxMDQ1Mjk2MTY3MjQ3NCwieSI6MC42ODgzNzIwOTMwMjMyNTU5LCJ4MiI6MC45NDI1MDg3MTA4MDEzOTM4LCJ5MiI6MC44NTM0ODgzNzIwOTMwMjMzLCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1MTIxOTUxMjE5NTEyMTksInkiOjAuNjg4MzcyMDkzMDIzMjU1OSwidGV4dCI6IjIiLCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wMy13ZWJob29rLXVybC5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDMtd2ViaG9vay11cmwtbmwucG5nIn19 */}
+<img src="/images/panel/coinbase-20261028/coinbase-03-webhook-url-nl.png" alt="Webhook Notification Address (https://siteniz.com/process/coinbase), Save (Save)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Adres van de kennisgeving">`https://siteniz.com/process/coinbase` Typ de route.</Card>
+  <Card title="2. Opslaan">Klik om de Webhook registratie te voltooien.</Card>
+</CardGroup>
+
+## 4. Webhook verborgen sleutel ontvangen (gedeeld geheim)
+
+1. Webhook eindpunt verschijnt in de lijst na succesvol toegevoegd.
+2. Rechtsboven op de Webhook abonnementenkaart **Gedeeld geheim tonen** Klik op de knop.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-04-show-shared-secret-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA0LXNob3ctc2hhcmVkLXNlY3JldC1ubC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDQtc2hvdy1zaGFyZWQtc2VjcmV0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkdlZGVlbGQgZ2VoZWltIHRvbmVuIChEZSB2ZXJib3JnZW4gc2xldXRlbCB0b25lbiBkaWUgd29yZHQgYmV0YWFsZCkiLCJsb2NhbGUiOiJubCIsImxheW91dCI6eyJ3aWR0aCI6MjIyOCwiaGVpZ2h0IjozNjAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjIxODAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuNjM0NjQ5OTEwMjMzMzkzMiwieSI6MC4xOTQ0NDQ0NDQ0NDQ0NDQ0NSwieDIiOjAuODEwNTkyNDU5NjA1MDI2OSwieTIiOjAuMzkxNjY2NjY2NjY2NjY2NjYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuODE1MDgwNzg5OTQ2MTQwMSwieSI6MC4xOTQ0NDQ0NDQ0NDQ0NDQ0NSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wNC1zaG93LXNoYXJlZC1zZWNyZXQucG5nIiwibmwiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA0LXNob3ctc2hhcmVkLXNlY3JldC1ubC5wbmcifX0= */}
+<img src="/images/panel/coinbase-20261028/coinbase-04-show-shared-secret-nl.png" alt="Show shared secret (Show The Hidden Key That Be Paid)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Het gedeelde geheim tonen">Klik om de verborgen webhook handtekening sleutel te bekijken.</Card>
+</CardGroup>
+
+3. Sluit **Webhook gedeeld geheim** Klik op de kopieerknop naast de verborgen sleutel in het venster.
+4. De waarde die u kopieerde in uw Zonely managementpaneel **Webhook-sleutel** Plak het in het veld en sla de betaalmethode op.
+
+<a className="zn-doc-figure" href="/images/panel/coinbase-20261028/coinbase-05-copy-shared-secret-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA1LWNvcHktc2hhcmVkLXNlY3JldC1ubC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY29pbmJhc2UtMjAyNjEwMjgvY29pbmJhc2UtMDUtY29weS1zaGFyZWQtc2VjcmV0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IktvcGnDq3JlbiAoR2VkZWVsZGUgZ2VoZWltZSBzbGV1dGVsKSIsImxvY2FsZSI6Im5sIiwibGF5b3V0Ijp7IndpZHRoIjoxMTQyLCJoZWlnaHQiOjQ0OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTA5NCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC44ODcwNDAyODAyMTAxNTc2LCJ5IjowLjQ2MjA1MzU3MTQyODU3MTQ1LCJ4MiI6MC45NDkyMTE5MDg5MzE2OTg4LCJ5MiI6MC42MjA1MzU3MTQyODU3MTQzLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1Nzk2ODQ3NjM1NzI2OCwieSI6MC40NjIwNTM1NzE0Mjg1NzE0NSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jb2luYmFzZS0yMDI2MTAyOC9jb2luYmFzZS0wNS1jb3B5LXNoYXJlZC1zZWNyZXQucG5nIiwibmwiOiIvaW1hZ2VzL3BhbmVsL2NvaW5iYXNlLTIwMjYxMDI4L2NvaW5iYXNlLTA1LWNvcHktc2hhcmVkLXNlY3JldC1ubC5wbmcifX0= */}
+<img src="/images/panel/coinbase-20261028/coinbase-05-copy-shared-secret-nl.png" alt="Copy (Shared Secret Key)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Kopiëren">Klik om de gedeelde geheime sleutel naar het klembord te kopiëren.</Card>
+</CardGroup>
+
+## Handel en zakenverschil
+
+Coinbase draait de Trading service als een aparte integratie naar Business. CDP API sleutel ID niet de link naar JWT sleutel of Business webhook abonnement ID converteren naar gebieden. Met de API die uw account gebruikt, moet u hetzelfde product op de site te hebben .
+
+[Coinbase](https://help.coinbase.com/nl/transitioning-from-coinbase-commerce-to-coinbase-business)telt de huidige stappen over de account en transactiegeschiedenis.
+
+## Transactiegeschiedenis
+
+Vorige transacties **Store → Betalingen** Controleer het transactienummer, het bedrag en de status in de sectie. Pas het transactierecord aan de aanbiederzijde aan met hetzelfde nummer.
+
+[Betalingsgegevens en -geschiedenis](/nl/guides/payment-gateways) · [Betalingsmethoden](/nl/payments/overview)

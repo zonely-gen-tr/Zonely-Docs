@@ -1,0 +1,29 @@
+---
+title: "Domaine et licence Zonely"
+icon: "/images/doc-icons/baslangic--lisans-islemleri.svg"
+---
+
+La licence gratuite est liée au domaine. Une réinstallation réutilise la licence existante sans réactiver une licence suspendue ou révoquée.
+
+Votre site et sa base de données fonctionnent sur votre serveur. Zonely vérifie la licence de manière centralisée. Le bot Discord et Zonely AI sont des services centralisés facultatifs.
+
+[Discord](/fr/guides/discord-bot) · [Zonely AI](/fr/guides/zonely-ai) · [LICENSE.md](https://github.com/zonely-gen-tr/Zonely/blob/main/LICENSE.md)
+
+## Comment fonctionne la vérification
+
+Pour activer la licence, Zonely enregistre le domaine, l’IP du serveur, le système, l’architecture et les versions de PHP et du logiciel. Votre site conserve la licence signée dans un répertoire privé du serveur. Zonely enregistre également les dates de première et de dernière connexion.
+
+Le site vérifie la signature localement. Il cache normalement un état actif pendant 15 minutes. La première requête après cet intervalle déclenche une autre vérification.
+
+Lors d'une panne temporaire, le dernier état signé peut être utilisé jusqu'à son expiration, pendant au plus 24 heures à partir de la dernière vérification. L'installation initiale nécessite une connexion.
+
+## La prochaine étape reste désactivée
+
+- Vérifiez que le domaine pointe vers le bon serveur et que la page d’installation est accessible en HTTPS sans redirection.
+- Lorsque vous déplacez des domaines, vérifiez d'abord la licence de la nouvelle adresse. Copier les fichiers du site ne change pas le domaine sous licence.
+
+Les licences pour les produits vendus dans votre magasin sont gérées séparément.
+
+**Guides connexes**
+
+[Installer Zonely](/fr/getting-started/installation) · [Produits sous licence](/fr/guides/licensed-products) · [Première configuration du site](/fr/getting-started/initial-site-setup)

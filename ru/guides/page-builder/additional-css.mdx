@@ -1,0 +1,44 @@
+---
+title: "Дополнительный CSS"
+description: "Заполните внешний вид темы дополнительными правилами стиля из редактора кода."
+icon: "/images/doc-icons/rehberler--sayfa-yaratici--ek-css.svg"
+---
+
+Откройте страницу Creative **Дополнительные CSS**. Вы можете написать свои собственные правила CSS редактору кода. Номера строк помогут вам найти местоположение, которое вы разместили в длинном файле.
+
+<a className="zn-doc-figure" href="/images/panel/page-builder-guide-20261025/22-ek-css-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZ2UtYnVpbGRlci1ndWlkZS0yMDI2MTAyNS8yMi1lay1jc3MtcnUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BhZ2UtYnVpbGRlci1ndWlkZS0yMDI2MTAyNS8yMi1lay1jc3Mtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQ1NTINGA0LXQtNCw0LrRgtC+0YAsINCb0LjQvdC10LnQvdGL0LUg0L3QvtC80LXRgNCwIiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjExMzYsImhlaWdodCI6NDc3LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMDg4LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAyNjQwODQ1MDcwNDIyNTM1LCJ5IjowLjE4MzYzNDY5NjAxNjc3MTUsIngyIjowLjk3MzU5MTU0OTI5NTc3NDYsInkyIjowLjkzODM1MTY3NzE0ODg0NjksImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTgzMjc0NjQ3ODg3MzI0LCJ5IjowLjE4MzYzNDY5NjAxNjc3MTUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAyNzI4ODczMjM5NDM2NjE5NiwieSI6MC4xODU3MzExMzIwNzU0NzE3LCJ4MiI6MC4wNjk1NDIyNTM1MjExMjY3NywieTIiOjAuOTM2MjU1MjQxMDkwMTQ2OCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4wNzkyMjUzNTIxMTI2NzYwNiwieSI6MC4xODU3MzExMzIwNzU0NzE3LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhZ2UtYnVpbGRlci1ndWlkZS0yMDI2MTAyNS8yMi1lay1jc3MucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL3BhZ2UtYnVpbGRlci1ndWlkZS0yMDI2MTAyNS8yMi1lay1jc3MtcnUucG5nIn19 */}
+<img src="/images/panel/page-builder-guide-20261025/22-ek-css-ru.png" alt="CSS editor, Line numbers" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. редактор CSS">Type правила стиля здесь. В примере уголки карт перекатывается.</Card>
+  <Card title="2. Номера линий.">Помогает вам следовать линии, которую вы меняете в длинных правилах.</Card>
+</CardGroup>
+
+## Добавить правило стиля
+
+Сначала выберите класс элемента, который вы хотите изменить. Следующее правило - переворачивать углы карты почерка по теме по умолчанию:
+
+```css
+.zn-help-article-card {
+  border-radius: 18px;
+}
+```
+
+Выборочный определяет предмет, который будет применяться по правилу; область в декорированных брекетах изменит стиль. Используйте класс соответствующего предмета, если вы работаете над другой темой.
+
+## Идентифицировать домен
+
+`.card` Как и общий селектор, может влиять на многие карты одного класса. Добавить класс или контейнер выборочно в этот раздел, чтобы изменить конкретную часть в одиночку.
+
+Общий цвет, ширина и шрифт [Цвета](/ru/guides/page-builder/colors), [урегулирование](/ru/guides/page-builder/layout) и [Шрифты](/ru/guides/page-builder/fonts) используют поля.С дополнительными CSS вам может потребоваться проверить два места в следующих правилах, если вы перепишете эти настройки.
+
+## Просмотр и сохранение
+
+После написания правила откройте затронутую страницу в предварительном просмотре. Например, проверьте правило карты помощи в справочной статье; на главной странице оно может быть недоступно.
+
+Закройте окно **Спаси всех** Нажмите кнопку. Просмотр одной и той же страницы, вид с открытой/наружной стороны и дисплей телефона на стороне пользователя.
+
+Если результат не появляется, проверьте, совпадает ли выборочный пункт с нужным, закрываются декорированные брекеты, а линии признаков разделяются заостренной запятой. Вы можете узнать, какое изменение влияет на внешний вид, удалив и сравнив последнее добавленное правило.

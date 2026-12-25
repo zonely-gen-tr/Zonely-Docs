@@ -1,0 +1,38 @@
+---
+title: "Instalarea Zonely"
+icon: "/images/doc-icons/baslangic--kurulum.svg"
+---
+
+Instalează Zonely pe propriul server, folosind domeniul tău. Programul de instalare verifică automat domeniul. Nu trebuie să creezi sau să conectezi un cont Zonely.
+
+## Înainte de a încărca
+
+- Îndreaptă domeniul către serverul tău web. Deschide adresa într-un browser și verifică dacă certificatul HTTPS acoperă acest nume.
+- Verifică dacă ai activat următoarele extensii pentru PHP 8.2. **PDO MySQL, Sodium, cURL, OpenSSL, mbstring, fileinfo, GD, ZIP**.
+- Pentru pachetul codificat, activează **ionCube Loader** pentru versiunea PHP a site-ului. Verifică dacă serverul aplică regulile de rescriere din `.htaccess`.
+- Creați o bază de date MySQL goală. Daţi instalatorului un utilizator care poate crea tabele, le poate modifica și scrie înregistrări numai în această bază de date.
+
+Utilizați un director gol. Back up fișierele și baza de date împreună înainte de a înlocui un site de lucru.
+
+## Pregătește rădăcina documentului
+
+Încărcați fișierele site-ului la rădăcina documentului pentru domeniu. Inscrierile de mai jos aparțin la același nivel. Verificați dacă fișierele ascunse au fost copiate prea.
+
+`index.php` · `.htaccess` · `Files/`
+
+Păstrați setările private și backup-uri în afara directorului public. PHP trebuie să scrie acces la directorul privat. Păstrați instalatorii de servicii din afara dosarului site-ului.
+
+## Activare automată
+
+1. Deschide site-ul pe domeniul tău prin HTTPS și alege limba de instalare.
+2. Apasă pe **Înainte**. Programul de instalare verifică automat domeniul. Nu trebuie să creezi un cont Zonely sau să introduci domeniul ori o cheie de licență.
+
+<a className="zn-doc-figure" href="/images/guide-202612/ro/activation.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL2d1aWRlLTIwMjYxMi9yby9hY3RpdmF0aW9uLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9ndWlkZS0yMDI2MTIvcm8vYWN0aXZhdGlvbi1zb3VyY2UucG5nIiwiYWx0IjoiTGltYmkgwrcgw45uYWludGUiLCJodG1sSW1hZ2UiOnRydWUsImxvY2FsZSI6InJvIiwibGF5b3V0Ijp7IndpZHRoIjoxNTYwLCJoZWlnaHQiOjgxMCwiaW1hZ2VYIjowLCJpbWFnZVkiOjAsImltYWdlV2lkdGgiOjE1NjAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQwMTQ0MjMwNzY5MjMwNzcsInkiOjAuNDgxNDgxNDgxNDgxNDgxNDUsIngyIjowLjc0MDE0NDIzMDc2OTIzMDcsInkyIjowLjYyOTYyOTYyOTYyOTYyOTcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMDIxODc1LCJ5IjowLjU1NTU1NTU1NTU1NTU1NTYsImNvbG9yIjoiIzYwYTVmYSIsInRleHQiOiIxIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjc5Mjg0ODU1NzY5MjMwNzcsInkiOjAuODUxODUxODUxODUxODUxOSwieDIiOjAuOTY3ODQ4NTU3NjkyMzA3NywieTIiOjAuOTg1MTg1MTg1MTg1MTg1MiwiY29sb3IiOiIjYjE5NmZmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44ODAzNDg1NTc2OTIzMDc3LCJ5IjowLjgxNjY2NjY2NjY2NjY2NjcsImNvbG9yIjoiI2IxOTZmZiIsInRleHQiOiIyIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/guide-202612/ro/activation.png" alt="Limbi · Înainte" />
+{/* ze:END */}
+</a>
+
+**Ghiduri conexe**
+
+[Prima configurare a site-ului](/ro/getting-started/initial-site-setup) · [Domeniu și licență Zonely](/ro/getting-started/licenses) · [Domeniu și DNS](/ro/getting-started/domain-and-dns)

@@ -1,0 +1,54 @@
+---
+title: "WebSender, RCON și probleme de comandă de livrare"
+description: "Produsele primite de pe site nu sunt livrate în joc, WebSender 8000 scripturi port și consolă."
+icon: "/images/doc-icons/ui-terminal.svg"
+---
+
+La achiziționarea unui produs sau a unui echilibru de la magazinul Zonely, transmisia comenzii către serverul de jocuri corespunzător se realizează prin intermediul protocolului WebSender sau RCON.
+
+---
+
+## Cele mai frecvente probleme și soluții
+
+<AccordionGroup>
+  <Accordion title="Raportează WebSender Conexiune cronometrată sau Conexiune refuzată">
+    Obții această eroare atunci când site-ul tău nu poate accesa plugin-ul WebSender pe TCP pe serverul de jocuri.
+
+    * **1. Zidul de siguranţă (Port 8000) Regula:**
+WebSender ascultă pe **TCP 8000** implicit. Dacă portul 8000 este închis la conexiuni externe pe serverul de joc gazdă (Windows Firewall sau Linux UFW), serverul Zonely nu poate stabili conexiunea.
+      * **Linux (UFW):**
+        ```bash title="Terminal server"
+        sudo ufw allow 8000/tcp
+        sudo ufw reload
+        ```
+      * **Serverul ferestrelor:** Windows Defender Firewall -> *În funcție de normele implicite (Reguli de intrare ->)* Noua regulă -> * Port * TCP 8000 -> * Permiteți link *.
+      * **Panou de găzduire:** Confirmă că portul WebSender este deschis pe tab-urile "Port Management" sau "Security Wall" pe panourile serverului de joc precum Keyubu, Batihost sau Rabisu.
+
+    * **2. Cloudflare Orange Cloud Eroare:**
+      Pentru adresa dvs. WebSender `websender.alanadiniz.com` Dacă utilizați un subdomeniu, această înregistrare este pe Cloudflare **Nor portocaliu (proxiat)** nu, în mod necesar **Nor gri (numai DNS)** trebuie să fie.
+  </Accordion>
+
+  <Accordion title="WebSender pare conectat, dar comenzile cad în consola de jocuri de noroc.">
+    Dacă încercarea de conectare nu funcționează după cumpărare, în ciuda succesului:
+
+    * **Parola și disputa Hash Algoritm:**
+      Zonely în panoul de management **Servere → Editare → Parolă WebSender** cu serverul de joc `plugins/WebSender/config.yml` în fișierul `password` asigurați-vă că zona este aceeași cu litera. Caracterul turcesc în parolă (`ş`, `ı`, `ğ`) sau nu utilizați spațiu.
+    * **Format variabil în comandă:**
+      Pentru numele jucătorului în șabloane standard `%player%`For bucs `%amount%` Utilizați Zonely variabile standard precum. Variabile false post (ex. `{player}` sau `%username%`) duce la eroare de sintaxă pe server.
+  </Accordion>
+
+  <Accordion title="Jucătorul nu livrează sau dispare atunci când nu este în joc">
+    Unele comenzi Minecraft (ex. `/give %player% ...` sau `/eco give %player% ...`) necesită ca jucătorul să fie conectat activ pe server.
+
+    * **De ce rădăcină:** Dacă jucătorul nu este în joc atunci când cumpără de pe site-ul, comanda serverului rulează *"Notă de jucător găsită"* (Nici un jucător găsit) eroare și elementul poate dispărea fără a cădea la sol.
+    * **Soluţie:**
+      1. Zonely Management Panel -> **Stochează → Produse** Du-te la secțiunea.
+      2. Editare și **"Livrează în timp ce în joc" (Online Necesar)** activează opțiunea.
+      3. Când această opțiune este deschisă, Zonely duce produsul la cuantic; jucătorul declanşează automat comanda WebSender sau ZonelyCore atunci când se conectează în server.
+  </Accordion>
+
+  <Accordion title="Care este diferenţa dintre RCON şi WebSender, pe care ar trebui să o aleg?">
+    * **WebSender (required):** Minecraft este un modul special dezvoltat. Acesta utilizează verificarea hash criptate, greutatea ușoară și funcționează stabil pe servere mari.
+    * **RCON:** Minecraft server `server.properties` este protocolul situat în fișier. Modul suplimentar nu necesită, ci în ceea ce privește criptarea și securitatea portului `rcon.password` foarte puternică reținere a zonei și `rcon.port` trebuie să fie deschis în siguranță la accesul extern al portului.
+  </Accordion>
+</AccordionGroup>

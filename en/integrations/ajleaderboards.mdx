@@ -1,0 +1,100 @@
+---
+title: "ajLeaderboards"
+description: "Connect Minecraft ajLeaderboards database; configure season rankings and optional Season Ticket."
+icon: "/images/doc-icons/baglantilar--ajleaderboards.svg"
+---
+
+ajLeaderboards is a ranking plugin that collects PlaceholderAPI data (measure, balance, island level or special event points) on your Minecraft server and saves on MySQL database.
+
+This guide is how to connect the ajLeaderboards database to Zonely panel, how to create live season rankings and optional **Season Ticket** You can find how to convert it to progress.
+
+## Install and add ranking
+
+Your Server [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) and [ajLeaderboards](https://www.spigotmc.org/resources/ajleaderboards.85548/) Install plugins.
+
+Set the appetizer you want to include rankings and add ranking from the game or server console:
+
+<div className="zn-developer-code">
+
+```bash title="Server console"
+# Example: add a player kill leaderboard
+ajlb add kills %statistic_player_kills%
+
+# Example: add a balance or custom points leaderboard
+ajlb add points %playerpoints_points%
+```
+
+</div>
+
+After adding ranking, the plugin starts to collect data.
+
+## Configure MySQL settings
+
+To read the rankings of the web panel, ajLeaderboards should save data to MySQL. Stop the server and **plug-in/milkerboards/config.yml** open the file.
+
+Zonely panel **Settings → Database** Update configuration by taking your database link information from the section:
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/ajLeaderboards/config.yml"
+mysql:
+  enabled: true
+  host: 'DATABASE_HOST'
+  port: 3306
+  database: 'DATABASE_NAME'
+  username: 'DATABASE_USER'
+  password: 'DATABASE_PASSWORD'
+  table_prefix: 'ajlb_'
+  update_interval: 60
+```
+
+</div>
+
+**table_prefix**to not mix tables `ajlb_` determined as determined. **update_interval** determines how many seconds of data will be transferred to a database (recomposed: 60 seconds). Save the file and restart the server.
+
+## Set up season data link
+
+Management panel **Various → Seasons** open the part. To create new season **Add Season** Press the button or edit a current season.
+
+**Data Connection** Match the ajLeaderboards MySQL table and the necessary columns on the tab:
+
+<a className="zn-doc-figure" href="/images/panel/participation-seasons-guide-20261025/s02-veri-baglantisi-en.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDItdmVyaS1iYWdsYW50aXNpLWVuLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvczAyLXZlcmktYmFnbGFudGlzaS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJNeVNRTCBUYWJsZSwgVXNlciBhbmQgcmFua2luZyIsImxvY2FsZSI6ImVuIiwibGF5b3V0Ijp7IndpZHRoIjo4NzcsImhlaWdodCI6NDk3LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo4MjksImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ1NjEwMDM0MjA3NTI1NjYsInkiOjAuMzcwMjIxMzI3OTY3ODA2OCwieDIiOjAuOTU0Mzg5OTY1NzkyNDc0NCwieTIiOjAuNTI1MTUwOTA1NDMyNTk1NiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjY5MzI3MjUxOTk1NDM5LCJ5IjowLjM3MDIyMTMyNzk2NzgwNjgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzMTkyNzAyMzk0NTI2Nzk2LCJ5IjowLjU3MzQ0MDY0Mzg2MzE3OTEsIngyIjowLjk2ODA3Mjk3NjA1NDczMjEsInkyIjowLjcyODM3MDIyMTMyNzk2NzgsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTgwNjE1NzM1NDYxODAxNiwieSI6MC41NzM0NDA2NDM4NjMxNzkxLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BhcnRpY2lwYXRpb24tc2Vhc29ucy1ndWlkZS0yMDI2MTAyNS9zMDItdmVyaS1iYWdsYW50aXNpLnBuZyIsImVuIjoiL2ltYWdlcy9wYW5lbC9wYXJ0aWNpcGF0aW9uLXNlYXNvbnMtZ3VpZGUtMjAyNjEwMjUvczAyLXZlcmktYmFnbGFudGlzaS1lbi5wbmcifX0= */}
+<img src="/images/panel/participation-seasons-guide-20261025/s02-veri-baglantisi-en.png" alt="MySQL Table, User and ranking" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. MySQL Table">Select the ranking table created by ajLeaderboards.</Card>
+  <Card title="2. User and ranking">Match user name column and ranking score.</Card>
+</CardGroup>
+
+| Panel Area | Their |
+| --- | --- |
+| MySQL Table | ajLeaderboards table (eg `ajlb_data` or `ajlb_kills`). |
+| User Name Column | Column holding player’s name (`player` or `player_name`). |
+| Rank Column | Numerical score column (which determines ranking)`value` or `score`). |
+| History Column | If the plugin keeps instant total `Kullanılmasın` Select. |
+
+Make sure user names match user accounts on the site.
+
+## Optional: Season Ticket configuration
+
+Season Ticket (Season Pass) is a optional feature that players can skip levels with points earned via ajLeaderboards and receive prizes. If you want to show only the ranking list, you can skip this step.
+
+To activate Season Ticket:
+
+1. Season editing screen **Season Ticket** Open the tab.
+2. **Activate Season Ticket** Open the option.
+3. **Progress Statistics** Select the ranking column that you link from ajLeaderboards.
+4. **Add Level** Identify score targets (e.g. 50, 100, 250 points) and rewards (credit, case switch or server delivery commands).
+
+Players will increase points as they perform actions followed by ajLeaderboards on Minecraft, Season Ticket bars on the site can receive from the user profile of the rewards they deserve.
+
+## Control and troubleshooting
+
+- **Points are not updated:** `config.yml` inside `update_interval` Check time and MySQL connection status. The plugin must be authorized to write to the database.
+- **User Not Found:** If AuthMe or nLogin are used on your server, make sure the account name on the site matches one-on-one with the username on the game.
+- **Sort seems blank:** `ajlb_` Check whether there is data on tables; players can get empty tables until they enter the server and create statistics.
+
+[Season Guide](/en/guides/seasons) · [Season Ticket settings](/en/guides/season-tickets) · [Database management](/en/guides/database) · [Connections and tools](/en/integrations/overview)

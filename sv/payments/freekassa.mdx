@@ -1,0 +1,60 @@
+---
+title: "FreeKassa"
+description: "Överföringsbutik ID och två separata signaturnycklar till betalningsrekord."
+icon: "/images/doc-icons/odemeler--freekassa.png"
+---
+
+<img src="/images/doc-icons/odemeler--freekassa.png" alt="FreeKassa logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Överföringsbutik ID och två separata signaturnycklar till betalningsrekord.
+
+## Få leverantörsinformation
+
+Välj din butik på FreeKassa Merchant-panelen. **SECRET WORD 1** och **SECRET WORD 2** Prepare-värden som separata områden; få API-nyckelinformationen i butiken.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-freekassa-2-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItZnJlZWthc3NhLTItc3YucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItZnJlZWthc3NhLTItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU0VDUkVUIFdPUkQgMSwgU0VDUkVUIFdPUkQgMiIsImxvY2FsZSI6InN2IiwibGF5b3V0Ijp7IndpZHRoIjo1ODcsImhlaWdodCI6MzAzLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1MzksImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ1OTk2NTkyODQ0OTc0NDUsInkiOjAuMzY5NjM2OTYzNjk2MzY5NjcsIngyIjowLjkzMTg1Njg5OTQ4ODkyNjksInkyIjowLjU3NzU1Nzc1NTc3NTU3NzYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ4ODkyNjc0NjE2Njk1MiwieSI6MC4zNjk2MzY5NjM2OTYzNjk2NywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ1OTk2NTkyODQ0OTc0NDUsInkiOjAuNjUzNDY1MzQ2NTM0NjUzNSwieDIiOjAuNjkxNjUyNDcwMTg3MzkzNSwieTIiOjAuODk0Mzg5NDM4OTQzODk0NCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43MDg2ODgyNDUzMTUxNjE4LCJ5IjowLjY1MzQ2NTM0NjUzNDY1MzUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1mcmVla2Fzc2EtMi5wbmciLCJzdiI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1mcmVla2Fzc2EtMi1zdi5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-freekassa-2-sv.png" alt="SECRET WORD 1, SECRET WORD 2" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="SECRET WORD 1">Det första hemliga värdet som används i underskriften av betalningsformuläret.</Card>
+  <Card title="2.Secret World 2">Det andra hemliga värdet som används för att verifiera betalningsmeddelandet.</Card>
+</CardGroup>
+
+## Förbered Zonely rekord
+
+Öppna **Butik → Betalningsmetoder**. Lägg till en betalningsmetod, ange ett namn och välj **FreeKassa**.
+
+| Zonely Area | Information för att ange |
+| --- | --- |
+| **Store ID** | Merchant/store ID. |
+| **Hemliga nyckel 1** | SECRET WORD 1. |
+| **Hemliga nyckel 2** | SECRET WORD 2. |
+| **API Key** | API nyckelvärdet i samma butik. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-freekassa-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWZyZWVrYXNzYS1zdi5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktZnJlZWthc3NhLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlN0b3JlIElELCBkb2xkIG55Y2tlbCAxLCBkb2xkIG55Y2tlbCAyLCBBUEkgS2V5IiwibG9jYWxlIjoic3YiLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjoyNjIsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4xMTA2ODcwMjI5MDA3NjMzNiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuMjcwOTkyMzY2NDEyMjEzNzUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4xMTA2ODcwMjI5MDA3NjMzNiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMzE2NzkzODkzMTI5NzcwOTYsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjQ3NzA5OTIzNjY0MTIyMTQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4zMTY3OTM4OTMxMjk3NzA5NiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNTIyOTAwNzYzMzU4Nzc4NywieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNjgzMjA2MTA2ODcwMjI5LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNTIyOTAwNzYzMzU4Nzc4NywidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNzI5MDA3NjMzNTg3Nzg2MywieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuODg5MzEyOTc3MDk5MjM2NiwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjcyOTAwNzYzMzU4Nzc4NjMsInRleHQiOiI0IiwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktZnJlZWthc3NhLnBuZyIsInN2IjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1mcmVla2Fzc2Etc3YucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-freekassa-sv.png" alt="Store ID, Hidden Key 1, Hidden Key 2, API Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Store ID">Enter Store ID-information på samma leverantörskonto.</Card>
+  <Card title="Dold nyckel 1">Enter 1 information av dold nyckel i samma leverantörskonto.</Card>
+  <Card title="Dold nyckel 2">Ange 2-informationen för Hidden Key på samma leverantörskonto.</Card>
+  <Card title="API Switch">Enter API Key-informationen på samma leverantörskonto.</Card>
+</CardGroup>
+
+## Anslut meddelandeadressen
+
+När du har loggat in **Edit** Reopen med. **Callback URL** Få full adress på denna slip med kopiaknappen på linjen. Överför denna adress, inklusive meddelandefältet i leverantören, frågaparametrar.
+
+Store inställningar **Anmälan URL** Skriv full Callback URL värde till fältet. Framgångsrik / obalanserade kundreturadresser är separata från detta meddelandeområde.
+
+## Följ processen
+
+Betalning **Store → Betalningar** Öppna från avsnittet. Jämför leverantörens transaktionsnummer, belopp och betalningsstatus med motsvarande registrering. Produkten övervakas från separata poster med balansbelastningen.
+
+[FreeKassa källa](https://docs.freekassa.net/) · [Betalningsregister och historia](/sv/guides/payment-gateways) · [Betalningsmetoder](/sv/payments/overview)

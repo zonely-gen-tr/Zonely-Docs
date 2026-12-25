@@ -1,0 +1,40 @@
+---
+title: "Instalar servicios en su propio servidor"
+icon: "/images/doc-icons/ui-server.svg"
+description: "Descargue los paquetes Windows o Linux, ejecute la configuración y pruebe la conexión en la página de administración pertinente."
+---
+
+Descarga sólo el servicio que necesita. El sitio web principal funciona independientemente. El bot Discord y Zonely MCP trabajan sin una instalación de servicio local.
+
+## Elija un paquete
+
+| Descargas | Windows | Linux | SHA256 |
+| --- | --- | --- | --- |
+| LiveKit | [Windows](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest/download/Zonely-LiveKit-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest/download/Zonely-LiveKit-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-LiveKit/releases/latest) |
+| Minigame | [Windows](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest/download/Zonely-Minigame-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-Minigame/releases/latest) |
+| AFK | [Windows](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest/download/Zonely-AFK-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest/download/Zonely-AFK-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-AFK/releases/latest) |
+| SFTPGo | [Windows](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest/download/Zonely-SFTPGo-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-SFTPGo/releases/latest) |
+| WAF | [Windows](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Windows.zip) | [Linux](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest/download/Zonely-WAF-Linux.zip) | [SHA256](https://github.com/zonely-gen-tr/Zonely-WAF/releases/latest) |
+
+## Windows o Linux
+
+1. Descargue el ZIP para su sistema operativo. Compare el checksum con el archivo en la misma versión. Extraiga el archivo a un directorio separado fuera de la raíz web.
+
+   `SHA256SUMS.txt`
+2. Introduzca su dominio en el campo del sitio del archivo de configuración. Omitir el protocolo, la ruta y el prefijo www. Preparar el registro DNS para el servicio.
+
+   `setup.json → site → example.com`
+3. En Windows 10 o 11 seleccione contenedores Linux en Docker Desktop. Para Windows Server, siga los pasos de Linux en una máquina virtual de Linux.
+
+   `Setup-Windows.cmd`
+4. Utilice Docker Engine y Compose v2 en Linux. Ejecute este comando del directorio extraído.
+
+   `bash setup-linux.sh`
+
+## Verificar la conexión
+
+Después de la puesta en marcha, abra los ajustes para ese servicio. Pruebe la conexión antes de guardar. Mantenga archivos de conexión, variables ambientales y claves fuera del directorio público, repositorios y mensajes de soporte.
+
+**Guías relacionadas**
+
+[Reunión](/es/guides/meeting) · [Minigame Studio](/es/guides/minigame-studio) · [Minecraft AFK Bot](/es/guides/minecraft-afk-bot) · [Plantillas](/es/guides/templates) · [Firewall y tráfico](/es/guides/firewall-waf)

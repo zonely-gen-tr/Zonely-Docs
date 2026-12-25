@@ -1,0 +1,54 @@
+---
+title: "WebSender, RCON e problemas de entrega de comando"
+description: "Os produtos recebidos do site não são entregues no jogo, WebSender 8000 port e scripts de console."
+icon: "/images/doc-icons/ui-terminal.svg"
+---
+
+Ao comprar um produto ou saldo da sua loja Zonely, a transmissão de comando para o servidor de jogos correspondente é realizada através do protocolo WebSender ou RCON.
+
+---
+
+## Problemas e soluções mais frequentes
+
+<AccordionGroup>
+  <Accordion title="WebSender relata que a conexão foi cancelada ou a conexão foi recusada.">
+    Você tem esse erro quando seu site não pode acessar o plugin WebSender no TCP no servidor de jogos.
+
+    * **Regra:**
+      WebSender padrão **TCP 8000** Se seu servidor de jogos está fechado para a máquina (Windows Firewall ou Linux?) 8000 conexões externas, Zonely A conexão do servidor não pode ser definida.
+      * **Linux (UFW):**
+        ```bash title="Terminal de Servidor"
+        sudo ufw allow 8000/tcp
+        sudo ufw reload
+        ```
+      * **Servidor de Windows:** Windows Defender Firewall -> Por regras padrão (Regras Inbound ->)* Nova regra -> * Porto * TCP 8000 -> * Permitir Link *.
+      * **Painel de Hospedagem:** Confirme que a porta WebSender está aberta na aba "Port Management" ou "Security Wall" nos painéis de servidores de jogos como Keyubu, Batihost ou Rabisu.
+
+    * **2. Cloudflare erro de nuvem laranja:**
+      Para o seu endereço WebSender `websender.alanadiniz.com` Se você está usando um subdomínio, este registro está em Cloudflare **Nuvem Laranja (Proxied)** não, necessariamente **Nuvem Cinza (Somente DNS)** deve ser.
+  </Accordion>
+
+  <Accordion title="WebSender parece estar conectado mas os comandos caem no console de jogos.">
+    Se o teste de conexão não funcionar após a compra, apesar da aprovação bem sucedida:
+
+    * **Senha e Algoritmo de Hash Disputa:**
+      Zonely no painel de gestão **Servidores → Editar → WebSender Password** com o seu servidor de jogo `plugins/WebSender/config.yml` no arquivo `password` certifique-se de que a área é a mesma à letra. Caracter turco na senha (`ş`, `ı`, `ğ`) ou não usar espaço.
+    * **Formato variável no comando:**
+      Para o nome do jogador em modelos de comando `%player%`For pcs `%amount%` Use variáveis padrão Zonely como: variáveis falsas (por exemplo, `{player}` ou `%username%`) leva a erro de sintaxe no servidor.
+  </Accordion>
+
+  <Accordion title="O jogador não entrega ou desaparece quando não está no jogo.">
+    Alguns comandos Minecraft (por exemplo `/give %player% ...` ou `/eco give %player% ...`) exigem que o jogador seja registrado ativamente no servidor.
+
+    * **Por que Root:** Se o jogador não estiver no jogo quando estiver fazendo compras no site, o comando do servidor corre *"Nota do jogador encontrada"* (Nenhum jogador encontrado) erro e o item pode desaparecer sem cair no chão.
+    * **Solução:**
+      1. Zonely Painel de Gestão -> **Loja → Produtos** Vá para a seção.
+      2. Edit e **"Entregue enquanto estiver no jogo" (Requerido online)** ativem a opção.
+      3. Quando esta opção está aberta, Zonely leva o produto para o quântico; o jogador automaticamente ativa o comando WebSender ou ZonelyCore quando ele entra no servidor.
+  </Accordion>
+
+  <Accordion title="Qual é a diferença entre RCON e WebSender, que eu devo escolher?">
+    * **WebSender (Requerido):** Minecraft é um plugin especialmente desenvolvido, que usa verificação criptografada de hash, peso leve e funciona estável em grandes servidores.
+    * **RCON:** Minecraft servidor `server.properties` é o protocolo localizado no arquivo. plugin adicional não requer, mas em termos de criptografia e segurança de porta `rcon.password` retenção muito forte da área e `rcon.port` deve ser seguro aberto para o acesso externo do porto.
+  </Accordion>
+</AccordionGroup>

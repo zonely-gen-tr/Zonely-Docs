@@ -1,0 +1,41 @@
+---
+title: "Yazım denetimi"
+description: "Minecraft sohbetinde Türkçe denetimini oyuncu bazında yönetin."
+icon: "/images/doc-icons/baglantilar--yazim-denetimi.svg"
+---
+
+ZonelySpellChecker, oyuncunun seçtiği sohbet metinlerini Türkçe yazım servisiyle denetler. Denetim oyuncu bazında açılır; ilk durumda kapalıdır.
+
+## Eklentiyi kurun
+
+[Resmî yayınlardan](https://github.com/zonely-gen-tr/ZonelySpellChecker/releases/latest) JAR dosyasını alın. Sunucunun **plugins/** klasörüne koyun ve yeniden başlatın. Eklentinin HTTPS üzerinden yazım servisine erişebilmesi gerekir.
+
+## Denetimi açın
+
+Oyuncu oyun içinde modu seçebilir:
+
+<div className="zn-developer-code">
+
+```text title="Oyuncu komutları"
+/spellchecker fast
+/spellchecker full
+/spellchecker status
+/spellchecker off
+```
+
+</div>
+
+**fast** yazım, Türkçe karakterler, noktalama ve büyük harf düzenini denetler. **full**, servis tarafındaki dil bilgisi denetimini de içerir. **status** kişisel durumu gösterir; **off** denetimi kapatır.
+
+## Yapılandırmayı düzenleyin
+
+**plugins/ZonelySpellChecker/config.yml** içinden zaman aşımı, önbellek ve istek sınırlarını ayarlayın. Oyuncu tercihi **data.yml** içinde UUID ile saklanır. Yönetici yapılandırmayı **/spellchecker reload** ile yeniden yükleyebilir.
+
+Denetim açıkken seçilen mesajlar dış yazım servisine gönderilir. Servis hatasında özgün mesaj normal sohbet akışında ilerler. Tamamen özel sohbet paketi kullanan eklentiler standart Bukkit sohbet olayını atlayabilir.
+
+[Komutlar ve ayarlar](https://github.com/zonely-gen-tr/ZonelySpellChecker) · [Bağlantılar ve araçlar](/integrations/overview)
+
+
+<Note>
+Yazım denetimi yalnızca Türkçe metinleri destekler. Dokümantasyon dilini değiştirmek bu aracın dil desteğini değiştirmez.
+</Note>

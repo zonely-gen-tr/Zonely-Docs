@@ -1,0 +1,36 @@
+---
+title: "Zonely API"
+description: "Use GET and POST operations available with your API key on the panel."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+Total on this reference **507 API operation** Available: **137 GET**, **370 POST**.
+
+
+## Post · Create a product
+
+```bash
+curl --request POST \
+  "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsAddController" \
+  --header "X-API-Key: $ZONELY_API_KEY" \
+  --form "name=Starter Package" \
+  --form "categoryIDs=1" \
+  --form "details=Package description" \
+  --form "price=149" \
+  --form "image=@product.png"
+```
+
+`example.com` Type your site address instead. `ZONELY_API_KEY`The API switch from the management panel. Product areas [Create products](/en/developers/operations/create-products) place.
+
+## GET · List Products
+
+```bash
+curl "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsListController&start=0&length=10" \
+  --header "X-API-Key: $ZONELY_API_KEY"
+```
+
+## Send request
+
+Your API key on the panel is valid in the existing trading addresses. Request header `X-API-Key` add; at the address `main` and `container` Get the values from the reference. Send the body in JSON or form format that it shows.
+
+[API Switch](/en/developers/api-switch) · [All transactions](/en/developers/api-operations) · [Request samples](/en/developers/request-samples)

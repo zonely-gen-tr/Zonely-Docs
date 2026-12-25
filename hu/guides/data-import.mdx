@@ -1,0 +1,114 @@
+---
+title: "Átalakítás"
+description: "Adatátvitel támogatott forrásokból; erőforrás-kapcsolat és átviteli irány előkészítése."
+icon: "/images/doc-icons/rehberler--veri-tasima.svg"
+---
+
+## A meglévő telephely átköltözése előtt
+
+Mentse fel mind a forrás és a cél. Tesztelje az import egy üres adatbázis. Hasonlítsa össze a számla, termék és megrendelések száma. Ellenőrizze a termék, kategória és a számla kapcsolatok a mintatartalomban.
+
+A tesztekhez és screenshotok készítéséhez használjunk mintafeljegyzéseket. Az adatbázisexport és az ideiglenes importfájlok a nyilvános mappákon kívül is tárolhatók.
+
+## Tárolás átadása és tag import
+
+Válasszon egy munkafolyamatot forrásonként. A fiókok egyedül mozgatásához kövesse a tagoknak szóló részt a csomagban. Ez kizárja a termékeket, megrendeléseket, jelszavakat és jogosítványokat.
+
+Egy bolti transzfer, kivonat az archívum egy privát könyvtár. Kövesse az export és a felkészülési parancsok a forrás a csomag útmutató. Felülvizsgálja a hiányzó képek, kihagyott rekordok és a termék feltérképezések.
+
+`zonely-migration.zip` · `README.txt` · `bundle/manifest.json`
+
+Ellenõrizze először a célállomást. Ez a parancs az adatbázis sorainak behelyezése nélkül jelenti az eredményeket, és létrehoz egy helyi ellenőrzőpontot. Ismételje meg az ellenőrzést a feltérképezés után.
+
+`php zonely.php check-site`
+
+Ellenőrizze a mentések, és tegye a rendeltetési hely karbantartási módban. Ellenőrizze a forrás, cél és számít, mielőtt futtatni az import egyszer. Felülvizsgálhatja a jelentés és a termék szállítási beállítások. Tervezze jelszó újraindítása importált számlák.
+
+`php zonely.php import-site`
+
+**Beállítások → Átalakítás** a **a támogatott források adatai** képernyőből átviheti a Zonely-re. Az adatbázis kapcsolat vagy fájlátvitel a forrás típusa szerint történik. Kezdés előtt vegye be a forrásadatokat és a meglévő Zonely telepítési mentést.
+
+## Válassza ki a forrás és a transzfer irányát
+
+**Szoftvertípus** Válassza ki a támogatott forrást a listáról. Töltse ki a gazdatestet, portot, felhasználót, jelszót és az adatbázis nevét az adatbázisból történő átvitelben. Készítse elő a fájlt, amit a fájlátadásban választott módszer támogat.
+
+A forráslink a régi installáció adatai, amelyeket az adatokhoz kell beszerezni. Ellenőrizze, hogy a megfelelő forrás az Ön választása és a kapcsolat számára elérhető-e.
+
+## Indítsd az áthelyezést
+
+Az információ kitöltése után **Az ügylet megkezdése** A gomb használata. Ellenőrizze az eredmények bejelentését és az átadott rekordokat. A fájlok kiválasztása vagy a nyomtatvány kitöltése nem indítja el az önrobbanást.
+
+## Támogatott erőforrások és részletes lépések
+
+<Accordion title="Támogatott webes szoftver">
+
+## Enter LeaderOS forrás
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-01-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMS1odS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAxLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkhlZ2VzenTFkSBzem9mdHZlciwgSGVnZXN6dMOpcyBrYXBjc29sYXQiLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6MTE0OCwiaGVpZ2h0Ijo3NTQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDgzNjIzNjkzMzc5NzkwOTUsInkiOjAuMjY2NTc4MjQ5MzM2ODcsIngyIjowLjkxNjM3NjMwNjYyMDIwOTEsInkyIjowLjMyNDkzMzY4NzAwMjY1MjUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTI1MDg3MTA4MDEzOTM3MiwieSI6MC4yNjY1NzgyNDkzMzY4NywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDYzNTg4ODUwMTc0MjE2MDMsInkiOjAuMzg3MjY3OTA0NTA5MjgzODMsIngyIjowLjkzNjQxMTE0OTgyNTc4NCwieTIiOjAuNzk0NDI5NzA4MjIyODExNywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDUxMjE5NTEyMTk1MTIxLCJ5IjowLjM4NzI2NzkwNDUwOTI4MzgzLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMS5wbmciLCJodSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAxLWh1LnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-01-hu.png" alt="Welding software, Welding connection" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Hegesztő szoftver">Select LeaderOS vagy Minexon; a kapcsolat a régi software. adatbázison keresztül történik</Card>
+  <Card title="2. Hegesztési kapcsolat">Enter Host, port, felhasználó, jelszó és adatbázis neve.</Card>
+</CardGroup>
+
+**Szoftvertípus** a **LeaderOS** mezőben. Töltse ki a Host, port, felhasználó, jelszó és adatbázis nevét a régi szoftver linkjével. Ezek a forráslink a kapott adatokhoz. Ellenőrizze, hogy a Host és a port elérhető-e a szerveren.
+
+A forrás ellenőrzése után **Az ügylet megkezdése** A gomb használata. Olvassa el a forgó eredményt; nem mutatja, hogy az átvitel teljes, ami egyedül a nyomtatvánnyal van kitöltve.
+
+## Enter Minexon forrás
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-02-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMi1odS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAyLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6Ik1pbmV4b24gdHJhbnN6ZmVyIiwibG9jYWxlIjoiaHUiLCJsYXlvdXQiOnsid2lkdGgiOjExNDgsImhlaWdodCI6NzU0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA4MzYyMzY5MzM3OTc5MDk1LCJ5IjowLjI2NjU3ODI0OTMzNjg3LCJ4MiI6MC45MTYzNzYzMDY2MjAyMDkxLCJ5MiI6MC4zMjQ5MzM2ODcwMDI2NTI1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkyNTA4NzEwODAxMzkzNzIsInkiOjAuMjY2NTc4MjQ5MzM2ODcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAyLnBuZyIsImh1IjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaS10YXNpbWEtMDItaHUucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-02-hu.png" alt="Minexon transfer" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Minexon transzfer">Filled azonos csatlakozási területek Minexon adatbázise.</Card>
+</CardGroup>
+
+**Minexon** Ugyanazok a kapcsolódási területek használják ezt a hegesztést, amikor kiválasztja. Írja be a régi adatbázis adatait; ellenőrizze újra a helyes szoftvert és a helyes adatbázist, mielőtt a folyamat.
+
+</Accordion>
+
+<Accordion title="Támogatott számlafájlok és átutalási irányok">
+
+## Importálja az AuthMe fájlt
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-03-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMy1odS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTAzLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkF1dGhNZSBTUUxpdGUgZsOhamwsIEluLSBob3VzZSB0cmFuc3pmZXIgaW5kw610w6FzYSIsImxvY2FsZSI6Imh1IiwibGF5b3V0Ijp7IndpZHRoIjoxMTQ4LCJoZWlnaHQiOjU5MCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTEwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wODM2MjM2OTMzNzk3OTA5NSwieSI6MC41ODMwNTA4NDc0NTc2MjcxLCJ4MiI6MC45MTYzNzYzMDY2MjAyMDkxLCJ5MiI6MC42NTc2MjcxMTg2NDQwNjc4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkyNTA4NzEwODAxMzkzNzIsInkiOjAuNTgzMDUwODQ3NDU3NjI3MSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuODA1NzQ5MTI4OTE5ODYwNiwieSI6MC43ODgxMzU1OTMyMjAzMzksIngyIjowLjkzNjQxMTE0OTgyNTc4NCwieTIiOjAuODUyNTQyMzcyODgxMzU1OCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDUxMjE5NTEyMTk1MTIxLCJ5IjowLjc4ODEzNTU5MzIyMDMzOSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaS10YXNpbWEtMDMucG5nIiwiaHUiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wMy1odS5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-03-hu.png" alt="AuthMe SQLite file, In-house transfer start" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. AuthMe SQLite fájl">Válassza ki az AuthMe .db fájlt; MySQL A domainek közel vannak ebben a módban.</Card>
+  <Card title="2. Házon belüli áthelyezés kezdete">Transfer a fájlkiválasztással külön lépésekkel.</Card>
+</CardGroup>
+
+**AuthMe .db (Import)** Nyissa meg az opciót. MySQL területek zárva, és a fájl kiválasztása megjelenik. Válassza ki az AuthMe SQLite fájlt; támogatott kiterjesztések **.db, .sqlite, .sqlite3** és **.db3** formában. Ne telepítse SQL szöveges mentés ezen a területen.
+
+**Fájl kiválasztása** csak a fájlt készíti elő. Átvitel **Az ügylet megkezdése** Kezdje a gombgal, és ellenőrizze az eredmény értesítést.
+
+## Exportálás AuthMe fájl
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veri-tasima-04-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpLXRhc2ltYS0wNC1odS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTA0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkF1dGhNZSAuZGIgbMOpdHJlaG96w6FzYSwgRsOhamwgZ2VuZXLDoWNpw7MiLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6MTA5OCwiaGVpZ2h0Ijo0MjMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwNTAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDg3NDMxNjkzOTg5MDcxMDQsInkiOjAuNDc1MTc3MzA0OTY0NTM5LCJ4MiI6MC45MTI1NjgzMDYwMTA5MjksInkyIjowLjU3OTE5NjIxNzQ5NDA4OTgsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTIxNjc1Nzc0MTM0NzkwNSwieSI6MC40NzUxNzczMDQ5NjQ1MzksInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjc5NjkwMzQ2MDgzNzg4NzEsInkiOjAuNzA0NDkxNzI1NzY4MzIxNSwieDIiOjAuOTMzNTE1NDgyNjk1ODEwNSwieTIiOjAuNzk0MzI2MjQxMTM0NzUxOCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDI2MjI5NTA4MTk2NzIyLCJ5IjowLjcwNDQ5MTcyNTc2ODMyMTUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3ZlcmktdGFzaW1hLTA0LnBuZyIsImh1IjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaS10YXNpbWEtMDQtaHUucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/veri-tasima-04-hu.png" alt="Create AuthMe .db, File generation" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Hozzon létre AuthMe .db">Válassza ki az AuthMe fájlgeneráció irányát Zonely.</Card>
+  <Card title="2. Fájlgeneráció">A letöltési terület akkor nyílik meg, amikor a folyamat sikeres.</Card>
+</CardGroup>
+
+**AuthMe .db (Export) létrehozása** Megnyitja és megnyitja az opciót **Az ügylet megkezdése** Nyomja meg a gombot. Szerezze meg a fájlt a sikeres eredmény- in-one letöltési terület; ellenőrizze a továbbított regisztrációs adatokat.
+
+Helyezze el a megfelelő helyen létrehozott fájlt az AuthMe telepítésében. Kapcsolat- és tartománytérképek [AuthMe](/hu/integrations/authme)a biztonsági mentéshez [Adatbázis](/hu/guides/database#yedekleme-ve-geri-yukleme) Használd a kalauzt.
+
+</Accordion>

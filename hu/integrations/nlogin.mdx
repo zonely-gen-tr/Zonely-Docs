@@ -1,0 +1,86 @@
+---
+title: "NLogin"
+description: "Match fiók oszlopok és jelszó formátum nLogin."
+icon: "/images/doc-icons/baglantilar--nlogin.svg"
+---
+
+A felhasználói név, jelszó és kiegészítő számla területek az nLogin kapcsolat azonos táblázatszerkezetének megfelelően vannak beállítva. Zonely **Hírlista** Készítsük el az oszlopokat, amelyekre az nLoginnek szüksége van az asztal használatakor.
+
+## Install Distribution
+
+[nLogin a telepítési útmutatóból](https://docs.nickuc.com/nlogin/) Válassza ki a szerver vagy proxy szerkezetének megfelelő csomagot. Állítsa le a szervert, miután létrehozta a beállítások fájljait. **plug-in/nLogin/config.yml** a fájl szerkeszthető; a proxy elrendezéséhez [proxy installáció](https://docs.nickuc.com/nlogin/proxy/setup/) Kövess!
+
+## Csatlakoztassa a számlakezelést
+
+Zonely panel **Beállítások → Adatbázis** nyissa meg a részt. Szerezze meg a címet, port, nevét és elérési adatait a saját adatbázis. Rendelkezésre álló **database** Egyezik a link és táblázat oszlopok a szakaszban:
+
+<div className="zn-developer-code">
+
+```yaml title="nLogin config.yml · adatbázis és térfeltérképezés"
+database:
+  type: MySQL
+  remote:
+    hostname: 'DATABASE_HOST:3306'
+    database: 'DATABASE_NAME'
+    username: 'DATABASE_USER'
+    password: 'DATABASE_PASSWORD'
+    properties:
+      useUnicode: true
+      characterEncoding: 'utf8'
+  pool-settings:
+    maximum-pool-size: 10
+    minimum-idle: 10
+    maximum-lifetime: 1800000
+    connection-timeout: 5000
+  table:
+    account:
+      table-name: 'userslist'
+      columns:
+        ai: 'ai'
+        last-name: 'nick'
+        unique-id: 'unique_id'
+        mojang-id: 'mojang_id'
+        bedrock-id: 'bedrock_id'
+        password: 'password'
+        premium: 'premium'
+        last-ip: 'last_ip'
+        last-seen: 'last_seen'
+        creation-date: 'creation_date'
+        email: 'email'
+        discord: 'discord'
+        settings: 'settings'
+    data:
+      table-name: 'nlogin_data'
+      columns:
+        id: 'id'
+        key: 'key'
+        value: 'value'
+```
+
+</div>
+
+A játékos neve **nick**, jelszó **password** A mezőn olvasott. **Ai**A UUID és nLogin kiegészítő oszlopok kell lennie a típusú plugin várható az táblázatban. Ha a tábla szerkezete eltér, készítse el az oszlopokat szerint a meglévő rendszer; nem hozzon létre egy második chart azonos néven.
+
+## Jelszó beállítása
+
+BCRYPT standard bcrypt-et állít elő az oldalon, **M2A** Használja az opciót a saját nLogin verziójának konfigurációs struktúrájában.
+
+<div className="zn-developer-code">
+
+```yaml title="A root jelszó résszel rendelkező verziók beállítása"
+passwords:
+  hashing:
+    algorithm: 'BCRYPT2A'
+    bcrypt:
+      rounds: 10
+```
+
+</div>
+
+A SHA256 kimenete egy másik plugin a régebbi AuthMe SHA A weboldal nyilvántartása nem lehet azonos. A jelszó formátumát a meglévő fiókok szerint kell összevetni. A beállítás mentése és a szerver újraindítása.
+
+## Számlaáramlás megtekintése
+
+Táblázat és **Nick.** ellenőrizze a hash beállítást, ha a térkép nem elfogadható. A regisztráció, bejelentkezés és jelszó módosítása ugyanazon a fiók elrendezésen.
+
+[nLogin konfiguráció](https://docs.nickuc.com/nlogin/config/template/) · [Adatbázis](/hu/guides/database) · [Kapcsolatok és eszközök](/hu/integrations/overview)

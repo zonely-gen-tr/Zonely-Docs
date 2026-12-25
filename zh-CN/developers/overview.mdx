@@ -1,0 +1,36 @@
+---
+title: "Zonely API"
+description: "使用您的 API 键在面板上的 GET 和 POST 操作 。"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+参考总数 **507 API 操作** 可用 : **137 GET**, **370 POST**.
+
+
+## 邮 ^ 创建产品
+
+```bash
+curl --request POST \
+  "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsAddController" \
+  --header "X-API-Key: $ZONELY_API_KEY" \
+  --form "name=入门礼包" \
+  --form "categoryIDs=1" \
+  --form "details=礼包说明" \
+  --form "price=149" \
+  --form "image=@product.png"
+```
+
+`example.com` 输入您的地址 。 `ZONELY_API_KEY`电话 API 切换到管理面板。产品区域 [创建产品](/zh-CN/developers/operations/create-products) 地点
+
+## GET · 清单产品
+
+```bash
+curl "https://example.com/Files/Controllers/ControllersAll.php?main=Products&container=ProductsListController&start=0&length=10" \
+  --header "X-API-Key: $ZONELY_API_KEY"
+```
+
+## 发送请求
+
+ API 键在面板上的有效位置。请求页眉 `X-API-Key` 添加; 在地址上 `main` 财务报告和已审计财务报表 `container` 从参考文献中获取值。 发送正文 JSON 或格式,它显示。
+
+[API 开关](/zh-CN/developers/api-switch) · [所有交易](/zh-CN/developers/api-operations) · [请求样本](/zh-CN/developers/request-samples)

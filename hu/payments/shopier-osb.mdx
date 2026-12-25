@@ -1,0 +1,146 @@
+---
+title: "Shopier OSB"
+description: "Automatikus megrendelés-bejelentési és hitelértékesítési létesítmény létrehozása termékek Shopier üzlet."
+icon: "/images/doc-icons/odemeler--shopier-osb.png"
+---
+
+<img src="/images/doc-icons/odemeler--shopier-osb.png" alt="Shopier OSB logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+A Shopier-n keresztül történő hitelértékesítéshez szükséges alapvető telepítési és automatikus megrendelési hirdetési lépések az alábbiakban kerülnek ismertetésre.
+
+Shopier OSB a megrendelés értesítési integráció által használt termékek közvetlenül az Ön Shopier - A boltból. [Shopier PAT](/hu/payments/shopier-pat) Különböző termékek a módszer nyílik meg az Ön Shopier - A bolt.
+
+<Note>
+**Fontos:** Amikor a Shopier modul aktiválódik, a hiteltermékeket most már nem a helyi hitelcsomagokból kezelik a panel, hanem közvetlenül a Shopier oldalon lévő termékekből. Ebben az esetben a klasszikus hitelcsomagok továbbra is tiltottak.
+</Note>
+
+## Hogy számoljam a hiteleket?
+
+A rendszerhitel összege a következő néven szereplő termékek számától függ:
+
+* **100 hitel** 100 kredit kerül feltöltésre a felhasználó, ha a termék megvásárlása.
+* **250 hitel**, **500 hitel** A hitel összegét egyértelműen meg kell írni a termék neveit.
+* A termék lehet használni, mint egy szám vagy ár biztonsági, ha nincs. A legtöbb garancia módszer, hogy írja a hitel összegét a termék nevében egyértelműen.
+
+## 1. Aktiválja Shopier modul
+
+A vezetőségi testület:
+**Settings → Addons → Shopier**
+
+Aktiválja a Shopier modul és bejelentkezés a beállításokhoz.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-3-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMy1odS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0zLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkxpbmtpLCBzemVtw6lseWVzIGhvenrDoWbDqXLDqXMga2FwY3NvbMOzIChQQVQpLCBPU0IgRmVsaGFzem7DoWzDs27DqXYgw6lzIGplbHN6w7MiLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6MTI0MCwiaGVpZ2h0Ijo0ODAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExOTIsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMjc3MDE2MTI5MDMyMjU4MSwieSI6MC4yNTYyNSwieDIiOjAuOTUyNDE5MzU0ODM4NzA5NywieTIiOjAuMzQ3OTE2NjY2NjY2NjY2NjUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYwNDgzODcwOTY3NzQxOSwieSI6MC4yNTYyNSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMjc3MDE2MTI5MDMyMjU4MSwieSI6MC4zODMzMzMzMzMzMzMzMzMzNiwieDIiOjAuOTUyNDE5MzU0ODM4NzA5NywieTIiOjAuNDc1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2MDQ4Mzg3MDk2Nzc0MTksInkiOjAuMzgzMzMzMzMzMzMzMzMzMzYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjI3NzAxNjEyOTAzMjI1ODEsInkiOjAuNTEwNDE2NjY2NjY2NjY2NiwieDIiOjAuOTUyNDE5MzU0ODM4NzA5NywieTIiOjAuNjAyMDgzMzMzMzMzMzMzMywiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjA0ODM4NzA5Njc3NDE5LCJ5IjowLjUxMDQxNjY2NjY2NjY2NjYsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0zLnBuZyIsImh1IjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNob3BpZXItb3NiLTMtaHUucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-3-hu.png" alt="Shop Linki, Personal Access Switch (PAT), OSB User Name & Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Vásárlás kapcsolat">Ener a teljes link a Shopier raktára.</Card>
+  <Card title="2. Személyes hozzáférés kapcsoló (PAT)">Enter a Shopier panel.</Card>
+  <Card title="3. OSB felhasználói név és jelszó">Ener a felhasználónév és jelszó a megrendelés mező</Card>
+</CardGroup>
+
+## 2. Shopier üzletkapcsolat
+
+1. Bejelentkezés a Shopier számla.
+2. Másold le a bolti linket.
+3. Irányító testület **Link** Pástétom a mezőn.
+
+Minta formátuma:
+`www.shopier.com/magazaadi`
+
+> [!NOTE]
+> Csak akkor működik, ha leírja a bolt nevét, de a legegészségesebb módszer a teljes üzletbe való belépés.
+
+## 3. Készíts személyi hozzáférési kulcsot
+
+1. Aktiválja a kétlépcsős ellenőrzést a Shopier számla.
+2. Menü **Számlakezelés → Személyes hozzáférés kapcsolója** Adja meg a részt.
+3. Új személyes hozzáférési kulcs létrehozása.
+4. Másold le a kulcsot, amit létrehoztál.
+5. Irányító testület **Személyes hozzáférés kulcsa** Pástétom a mezőn.
+
+> [!NOTE]
+> Ha a saját Shopier számlájára integrálja, nem kell megnyitni a fejlesztő módot. A személyi hozzáférés kapcsolója elegendő.
+
+## 4. OSB felhasználónév és OSB jelszó
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-0-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMC1odS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0wLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkludGVncmF0aW9ucyBNZW51LCBBdXRvbWF0YSByZW5kZWzDqXMgKE9TQikiLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6Mzg4LCJoZWlnaHQiOjY0OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MzQwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA5Mjc4MzUwNTE1NDYzOTE4LCJ5IjowLjQ5NTM3MDM3MDM3MDM3MDM1LCJ4MiI6MC43NSwieTIiOjAuNTU0MDEyMzQ1Njc5MDEyNCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43NzU3NzMxOTU4NzYyODg3LCJ5IjowLjQ5NTM3MDM3MDM3MDM3MDM1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4xNzUyNTc3MzE5NTg3NjI4NywieSI6MC42MDk1Njc5MDEyMzQ1Njc5LCJ4MiI6MC43NSwieTIiOjAuNjg2NzI4Mzk1MDYxNzI4NCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43NzU3NzMxOTU4NzYyODg3LCJ5IjowLjYwOTU2NzkwMTIzNDU2NzksInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0wLnBuZyIsImh1IjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNob3BpZXItb3NiLTAtaHUucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-0-hu.png" alt="Integrations Menu, Automatic Order Notice (OSB)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Integrations Menü">Click az Integrations fülre a Shopier panelről balra menu.</Card>
+  <Card title="2. Automatikus megrendelés (OSB)">Get felhasználónév és jelszó információ megnyitásával a OSB sub menu.</Card>
+</CardGroup>
+
+1. Shopier számla **További jellemzők → Megrendelés** Adja meg a részt.
+2. Tartalom **OSB felhasználónév** és **OSB jelszó** Szerezz információt.
+3. Irányító panel **OSB Felhasználónév** és **OSB Jelszó** Paszte a mezőket.
+
+> [!IMPORTANT]
+> **Fontos:** OSB az Automatikus Megrendelés egy régi generációs funkciója. A jelenlegi alternatív webhorog rendszer. OSB információ, mivel ezek a területek elérhetők a panel.
+
+## 5. Adja meg a bejelentést URL
+
+Ha van egy domain, amely szeretné, hogy webhook, értesítés vagy megrendelés értesítést URL április 7. Shopier oldalsó, adja meg a következő címet:
+
+```
+https://siteniz.com/process/shopier
+```
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-1-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMS1odS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0xLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkJlamVsZW50w6lzaSBzdMOhdHVzIChBY3RpdiksIMOJcnRlc8OtdMOpcyBVUkwgKFZpc3N6YWjDrXbDoXMpIiwibG9jYWxlIjoiaHUiLCJsYXlvdXQiOnsid2lkdGgiOjEyODQsImhlaWdodCI6NDU0LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMjM2LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjg2OTIzMTg5MjUyMzM2NDUsInkiOjAuMTA2ODI4MTkzODMyNTk5MTIsIngyIjowLjk1NzE2NTEwOTAzNDI2NzksInkyIjowLjE2MTg5NDI3MzEyNzc1MzMsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY0OTUzMjcxMDI4MDM3NCwieSI6MC4xMDY4MjgxOTM4MzI1OTkxMiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQyODM0ODkwOTY1NzMyMDg1LCJ5IjowLjI5NjI1NTUwNjYwNzkyOTU0LCJ4MiI6MC44MDkwNTYxNzIxMTgzODAxLCJ5MiI6MC4zODQzNjEyMzM0ODAxNzYyLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjgxNjg0NDMzNDExMjE0OTUsInkiOjAuMjk2MjU1NTA2NjA3OTI5NTQsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0xLnBuZyIsImh1IjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3Byb3ZpZGVyLXNob3BpZXItb3NiLTEtaHUucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-1-hu.png" alt="Notification Status (Activ), Notification URL (Callback)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Értesítési állapot (Aktiv)">Ellenőrizze, hogy az automatikus megrendelés értesítési szolgáltatás aktív-e.</Card>
+  <Card title="2. Értesítési URL (visszahívás)">https://siteniz.com/process/shopier adresini girin.</Card>
+</CardGroup>
+
+Ez a cím lehetővé teszi, hogy a megrendelés adatai automatikusan megérkezzenek az Ön oldalára, amikor a fizetés befejeződött.
+
+## 6. Készíts egy hitelterméket
+
+Adja meg a következő részt: Shopier panel:
+**Products → Product Listing**
+
+1. **Új termék** Hozzon létre.
+2. A termék nevét írja be hitelmennyiséggel.
+   * `100 Kredi`
+   * `250 Kredi`
+   * `500 Kredi`
+3. Töltse ki az ár, leírás, vizuális és egyéb alapvető információk.
+4. Mentse meg és listázza a terméket.
+
+> [!NOTE]
+> A termék leírása nem kötelező. Hitelbetöltő rendszer esetében **A megrendelés testreszabása Megjegyzés** nem szükséges a hely betöltése.
+
+## 7. Hogyan illeszkedik az e-mail?
+
+A rendszer megkapja a Shopier fizetési képernyőn megadott ügyféle- e-mail címet, és megegyezik a weboldalon található felhasználói számlával.
+
+Szóval, vásárló:
+* E-mail cím, amely használ Shopier fizetési képernyő
+* E-mail cím a webhely számláján
+
+**should be the same.**
+
+> [!WARNING]
+> **Fontos:** Ha az ügyfél más e-mail címmel fizet, a rendszer nem találja meg a felhasználót, és a hitel nem töltődik automatikusan.
+
+## 8. Mit tegyünk a tesztért?
+
+1. Hozzon létre egy alacsony következetes próba hitel termék a Shopier Tárolás:
+   * `1 Kredi` vagy `10 Kredi`
+2. Tesztelje a honlapon, hogy egy igazi fizetés az e-mail cím van bejegyezve.
+3. Ellenőrizze, hogy a hitel automatikusan hozzáadódik a fizetés befejezése után.
+
+A telepítés befejeződött. Most már eladhatja a hitelt Shopier és a fizetés után automatikusan feltölti a hitelt.
+
+[Rendelések](/hu/guides/orders) · [A fizetési módszerek áttekintése](/hu/payments/overview) · [Shopier PAT](/hu/payments/shopier-pat)

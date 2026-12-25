@@ -1,0 +1,21 @@
+---
+title: "Payment Methods and Webhook Notification Problems"
+description: "Match the order ID, amount and currency against the provider’s records. Check the callback URL and signature verification. Fulfill each order only once."
+icon: "/images/doc-icons/ui-credit-card.svg"
+---
+
+## Check payment notifications
+
+Match the order ID, amount and currency against the provider’s records. Check the callback URL and signature verification. Fulfill each order only once.
+
+[Payment providers](/en/payments/overview)
+
+<AccordionGroup>
+  <Accordion title="What is the difference between API Switch and Client-side Token?">
+    Mixing these two values in particularly Paddle integration is a common mistake:
+
+    * **Live API Key (`pdl_live_apikey_...`):** Your server provides secure speech in the background with Paddle APIs. *API Switch*box should be entered in the management panel.
+    * **Client-side Token (`live_...`):** The user’s browser is the general key that triggers the pop-up payment window (Paddle Checkout). *Client-side Token* must be entered into the box.
+    * When these two key locations change the payment window will not be opened or the purchase cannot be approved.
+  </Accordion>
+</AccordionGroup>

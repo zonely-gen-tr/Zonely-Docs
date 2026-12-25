@@ -1,0 +1,45 @@
+---
+title: "Shipy"
+description: "Dodaj klucz Shipy API do rekordu płatności."
+icon: "/images/doc-icons/odemeler--shipy.svg"
+---
+
+<img src="/images/doc-icons/odemeler--shipy.svg" alt="Shipy logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Dodaj klucz Shipy API do rekordu płatności.
+
+## Get Provider information
+
+Przygotować klucz API do integracji płatności w panelu pracy członków Shipy.
+
+
+
+## Przygotuj rekord Zonely
+
+Panel zarządzający **Przechowywanie → Metody płatności** otwiera część. **Dodaj metodę płatności** przygotować nową rejestrację z; **Tytuł** wpisać nazwę, aby pokazać użytkownikowi pole. Z listy infrastruktury **Shipy** Select.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Shipy Password** | Shipy payment API key; use integration key instead of account login password. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-shipy-pl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNoaXB5LXBsLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1zaGlweS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJIYXPFgm8gU2hpcHkiLCJsb2NhbGUiOiJwbCIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjEwMCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjI5LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC43MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjI5LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNoaXB5LnBuZyIsInBsIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1zaGlweS1wbC5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-shipy-pl.png" alt="Shipy Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Hasło Shipy">Enter Informacje o haśle Shipy na tym samym koncie dostawcy.</Card>
+</CardGroup>
+
+## Podłącz adres zgłoszenia
+
+Po zalogowaniu się w **Edycja** Reopen z. **Callback URL** Pobierz pełny adres tego poślizgu z przyciskiem kopiowania na linii. Przenieś ten adres, w tym pole powiadomienia w dostawcy, parametry zapytania.
+
+Dopasowanie obszaru powiadomienia Shipy Callback URL wartość tego rekordu. Aktualizuj zapis płatności po zmianie klucza.
+
+## Follow the process
+
+Płatności **Przechowuj → Płatności** Otwórz z sekcji. Porównaj numer transakcji, kwotę i status płatności dostawcy z odpowiednią rejestracją. Produkt jest monitorowany z osobnych rekordów z załadunku salda.
+
+[Dostawa energii elektrycznej](https://www.shipy.net/) · [Rejestry płatności i historia](/pl/guides/payment-gateways) · [Metody płatności](/pl/payments/overview)

@@ -1,0 +1,27 @@
+---
+title: "Terület és DNS"
+description: "Irányítsa a domain-t a szerverére, és ellenőrizze a HTTPS-t telepítés előtt."
+icon: "/images/doc-icons/baslangic--alan-adi-ve-dns.svg"
+---
+
+## A domain csatlakoztatása
+
+1. Adja hozzá a domain-t a fogadó panelhez. Jegyezze fel a dokumentum root és szerver címet.
+2. Használja a célállomást, amit a gazdatest biztosít a DNS panelen található root domain-hez. Rögzítse a meglévő értékeket, mielőtt egy élő webhelyet megváltoztatna.
+3. Ha a www-t használja, irányítsa ugyanarra az oldalra. Ellenőrizze, hogy a tanúsítvány tartalmazza-e a használt címeket.
+
+## A beállítás előtti vizsgálat
+
+Nyissa meg a HTTPS címét a böngészőben. Ha egy másik oldalt lát, ellenőrizze a domain feltérképezést és a dokumentum root-ot. Oldja meg a tanúsítványra vonatkozó figyelmeztetéseket, mielőtt belépne az adatokba.
+
+## Kiegészítő szolgáltatások
+
+Minden szolgáltatás aldomain a gép, amely fut. Az oldal és szolgáltatásai futhat különböző hosts.
+
+`oyun.example.com` · `rtc.example.com` · `afk.example.com` · `waf.example.com`
+
+Ezek a címek példák. Ha a szolgáltatások egy gazdatesten osztoznak, a 80-as és a 443-as kikötőn belül döntsenek arról, hogy melyik alkalmazás hallgatja meg őket.
+
+**Kapcsolódó útmutatók**
+
+[A Zonely telepítése](/hu/getting-started/installation) · [Tartománykapcsolat-problémák](/hu/troubleshooting/domain-and-dns)

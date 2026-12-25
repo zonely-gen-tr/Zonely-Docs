@@ -1,0 +1,98 @@
+---
+title: "LuckPerms"
+description: "Collegare i ruoli del sito per giocare gruppi nel negozio MySQL comune e dare un'autorizzazione non avviata."
+icon: "/images/doc-icons/baglantilar--luckperms.svg"
+---
+
+La connessione LuckPerms consente ai ruoli sul sito di integrarsi con i gruppi consentiti sul lato del gioco.
+
+<Note>
+Il sistema principale di ruolo di **Struttura congiunta e distacco zero:** Zonely e le tabelle SkinsRestorer sono in struttura comune. Questo è un sistema molto più ottimizzato senza costi aggiuntivi della tabella o un server di relè esterno. Il giocatore si riflette nel ruolo e nell'autorità definita dal sito quando entra il server direttamente nel gioco.
+</Note>
+
+## Installa le gocce perm
+
+[Dalla pagina di download di LuckPerms](https://luckperms.net/download/) Ottieni il file che si adatta alla tua piattaforma server. Asciuga il plugin e crea il primo file impostato. Sul Bukkit **plug-ins/LuckPerms/config.yml** viene utilizzato il file.
+
+## Preparare lo storage MySQL
+
+Zonely pannello **Impostazioni → Database** Apri la parte. Ottieni l'indirizzo, la porta, il nome e le informazioni di accesso del tuo database. **Integrazione Builder → LuckPerms** È possibile ottenere il progetto di connessione dalla sezione.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/veritabani-03-it.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLWl0LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvdmVyaXRhYmFuaS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTZWxlemlvbmFyZSBpbCBwbHVnaW4sIFByZS1jb25maWd1cmF0byIsImxvY2FsZSI6Iml0IiwibGF5b3V0Ijp7IndpZHRoIjoxMTQ4LCJoZWlnaHQiOjUxNCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTEwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDAwNjk2ODY0MTExNDk4MiwieSI6MC4xMzYxODY3NzA0MjgwMTU1NSwieDIiOjAuMjU0MzU1NDAwNjk2ODY0MTMsInkyIjowLjU0MDg1NjAzMTEyODQwNDYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMjYzMDY2MjAyMDkwNTkyMzQsInkiOjAuMTM2MTg2NzcwNDI4MDE1NTUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjI3NTI2MTMyNDA0MTgxMTg2LCJ5IjowLjEzNjE4Njc3MDQyODAxNTU1LCJ4MiI6MC45NTk5MzAzMTM1ODg4NTAyLCJ5MiI6MC44MzY1NzU4NzU0ODYzODEzLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2ODY0MTExNDk4MjU3ODQsInkiOjAuMTM2MTg2NzcwNDI4MDE1NTUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L3Zlcml0YWJhbmktMDMucG5nIiwiaXQiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy92ZXJpdGFiYW5pLTAzLWl0LnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/veritabani-03-it.png" alt="Select the plugin, Pre-configured" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Selezionare il plugin">Apri la bozza di configurazione del plugin si collegherà.</Card>
+  <Card title="2. Pronta a configurare">Copia la partizione prodotta dal proprio link.</Card>
+</CardGroup>
+
+<div className="zn-developer-code">
+
+```yaml title="plugins/LuckPerms/config.yml"
+storage-method: mysql
+data:
+  address: db.example.com:3306
+  database: DATABASE_NAME
+  username: DATABASE_USER
+  password: 'DATABASE_PASSWORD'
+  table-prefix: 'zonely_perms_'
+sync-minutes: 1
+```
+
+</div>
+
+**prefisso da tavolo** valore **#** Match as. **sincronizzazione: 1**Gli aggiornamenti nel magazzino sono presi a intervalli di un minuto. Salvare il file e riavviare il server di gioco.
+
+---
+
+## Autorizzazione e assegnazione di ruolo non autorizzati
+
+È possibile esportare direttamente il ruolo delle autorizzazioni in-game dal comando console o dalla consegna senza aspettare.
+
+### 1. Collegare al gruppo di gioco con la palla
+
+Zonely nel pannello di gestione:
+**Users → Roller → Role Insert**
+
+1. Nome del ruolo di tipo (ad esempio `VIP`).
+2. **Gioco Authorization → Authorization Permissioni** aggiungere nodi di gruppo al campo (ad esempio `group.vip`). Una stessa isola sul lato LuckPerms `vip` gruppo dovrebbe essere definita.
+3. Ruolo delle autorizzazioni sul sito **Permessi** Selezionare dalla scheda.
+
+### 2. Impostare la durata del ruolo
+
+**Durata** Selezionare il tipo di validità dell'autorizzazione sulla scheda:
+* **Illimitato:** Definisce l'autorizzazione permanente.
+* **Limitato:** Definisce l'autorizzazione automatica dello schermo dopo un certo tempo (ad esempio... `30d` = 30 giorni, `10m` = 10 minuti).
+
+<a className="zn-doc-figure" href="/images/panel/roles-guide-20261025/r11-sure-it.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLWl0LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUaXBvIGRpIG9yYSwgVGVtcG8gZGkgcm90YXppb25lIiwibG9jYWxlIjoiaXQiLCJsYXlvdXQiOnsid2lkdGgiOjkzOSwiaGVpZ2h0IjoyOTgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjg5MSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNjM4OTc3NjM1NzgyNzQ3NiwieSI6MC4yODQ4MTU0MzYyNDE2MTA3NiwieDIiOjAuOTM2MTAyMjM2NDIxNzI1MiwieTIiOjAuNDI1NzU1MDMzNTU3MDQ2OTcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ3ODE2ODI2NDExMDc1NiwieSI6MC4yODQ4MTU0MzYyNDE2MTA3NiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDYzODk3NzYzNTc4Mjc0NzYsInkiOjAuNjUyMjY1MTAwNjcxMTQxLCJ4MiI6MC45MzYxMDIyMzY0MjE3MjUyLCJ5MiI6MC43OTk5MTYxMDczODI1NTA0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0NzgxNjgyNjQxMTA3NTYsInkiOjAuNjUyMjY1MTAwNjcxMTQxLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3JvbGVzLWd1aWRlLTIwMjYxMDI1L3IxMS1zdXJlLnBuZyIsIml0IjoiL2ltYWdlcy9wYW5lbC9yb2xlcy1ndWlkZS0yMDI2MTAyNS9yMTEtc3VyZS1pdC5wbmcifX0= */}
+<img src="/images/panel/roles-guide-20261025/r11-sure-it.png" alt="Time Type, Role Time" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Tipo di tempo">Seleziona il tipo di ruolo limitato o illimitato.</Card>
+  <Card title="2. Tempo di rotazione">Enter il tempo di validità per l'autorizzazione limitata.</Card>
+</CardGroup>
+
+### 3. Collegare all'utente o memorizzare il prodotto
+
+<Tabs>
+<Tab title="Assegnazione diretta all'utente">
+**Rullo → Role Ver** Inserisci la schermata. Seleziona il nome dell'utente e il ruolo che crei. **zonely_perms_** Quando premi il pulsante, l'autorizzazione viene scritta istantaneamente nel database. Se il giocatore è nel gioco `sync-minutes` Nel periodo, il momento in cui il gioco è connesso al server viene attivato.
+</Tab>
+<Tab title="appuntamento automatico con il prodotto del negozio">
+**Negozio → Prodotti** Modificare il prodotto VIP da vendere nella sezione. **General → Rullo da assegnare** Selezionare il ruolo che si prepara dal campo e salvare il prodotto. Quando l'acquisto è completato, il ruolo e l'autorità viene definito immediatamente senza consegna.
+</Tab>
+</Tabs>
+
+### 4. Seguire il tempo rimanente
+
+Quando si apre il record utente sulla pagina a rulli, è possibile visualizzare il tempo rimanente e la data della fine dell'icona dell'orologio accanto alla durata del ruolo di durata. Quando il tempo scade, il sistema termina automaticamente il ruolo e le autorizzazioni in-game LuckPerms.
+
+---
+
+[LuckPerms fonte ufficiale](https://github.com/LuckPerms/LuckPerms) · [Roles](/it/guides/permissions) · [Prodotti](/it/guides/products) · [Collegamenti e strumenti](/it/integrations/overview)

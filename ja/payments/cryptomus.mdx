@@ -1,0 +1,45 @@
+---
+title: "Cryptomus"
+description: "商人UIDと支払い受諾キーを接続します。"
+icon: "/images/doc-icons/odemeler--cryptomus.png"
+---
+
+<img src="/images/doc-icons/odemeler--cryptomus.png" alt="Cryptomus logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+商人UUIDおよび支払の受諾のキーを接続して下さい。
+
+## 口座の詳細情報を用意する
+
+Cryptomusアカウント**商取引 → 商取引** セクションからサブスクリプションを開きます。 完全なサイト情報とドメイン名の検証を完了します。 **商人ID**と**支払 API のキー**値を取得します。
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-cryptomus-3-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItY3J5cHRvbXVzLTMtamEucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItY3J5cHRvbXVzLTMtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi5ZWG5Lq6SUTjgIHmlK/miZVBUEnjga7jgq3jg7wiLCJsb2NhbGUiOiJqYSIsImxheW91dCI6eyJ3aWR0aCI6MTExMywiaGVpZ2h0IjozMjEsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwNjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDI2MDU1NzA1MzAwOTg4MzIsInkiOjAuMDkwMzQyNjc5MTI3NzI1ODcsIngyIjowLjk2OTQ1MTkzMTcxNjA4MjcsInkyIjowLjQ1NDgyODY2MDQzNjEzNzA3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3ODQzNjY1NzY4MTk0MDcsInkiOjAuMDkwMzQyNjc5MTI3NzI1ODcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAyNjA1NTcwNTMwMDk4ODMyLCJ5IjowLjUxMDkwMzQyNjc5MTI3NzIsIngyIjowLjk2OTQ1MTkzMTcxNjA4MjcsInkyIjowLjg3NTM4OTQwODA5OTY4ODUsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTc4NDM2NjU3NjgxOTQwNywieSI6MC41MTA5MDM0MjY3OTEyNzcyLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItY3J5cHRvbXVzLTMucG5nIiwiamEiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItY3J5cHRvbXVzLTMtamEucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-cryptomus-3-ja.png" alt="Merchant ID, Payment API key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 商人ID">ThisはUUID、Zonelyの商人UUID.に入って来ます</Card>
+  <Card title="2. 支払APIのキー">Zonelyの支払APIは主分野のためです;ペイアウト スイッチは使用されません。</Card>
+</CardGroup>
+
+## 支払い記録を作成する
+
+管理パネル **ストア → 支払い方法** は、その部分を開きます。 **支払い方法を追加** は、新規登録の準備をします。 **タイトル** は、ユーザーにフィールドに表示する名前を入力します。 インフラストラクチャリストから **Cryptomus** 選択し、次の情報を入力します。
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **商人 UUID** | 商号・UUID |
+| **支払 API のキー** | 同一商取引登録のAPIキーのお支払い |
+
+## 通知と環境設定
+
+受諾のための支払い **支払 API のキー** 使用; 支払い API キーは送金操作のためです。 ストア登録。 コールバック URL 支払い通知のあなた自身の登録のために不可欠です。
+
+**編集** でリオープンしたあと。**コールバック URL** 行のコピーボタンでこのスリップのアドレスをフル取得します。このアドレスをプロバイダの通知フィールド、クエリパラメータを含む転送します。
+
+## 支払追跡
+
+取引番号、金額、支払い状況 **ストア → お支払い** セクションに従ってください。 Zonely の登録は、プロバイダ登録と同じ操作が表示されます。 注文から製品配送を確認してください。
+
+[Cryptomus ドキュメント](https://doc.cryptomus.com/merchant-api/getting-api-keys) · [支払い記録と履歴](/ja/guides/payment-gateways) · [支払い方法](/ja/payments/overview)

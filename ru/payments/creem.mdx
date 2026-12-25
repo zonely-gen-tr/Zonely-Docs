@@ -1,0 +1,206 @@
+---
+title: "Creem"
+description: "Подключите свою учетную запись Creem; подготовьте продукт, ключ API и уведомления об оплате."
+icon: "/images/doc-icons/odemeler--creem.png"
+---
+
+<img src="/images/payments/merchant-providers-20261028/creem.png" alt="Creem logo" width="56" height="56" style={{background: "#fff", borderRadius: "12px", padding: "6px"}} />
+
+[Платёжные провайдеры](/ru/payments/overview)
+
+Creem платежи **USD** принимаются в качестве а. Сумма на выбранной валюте на сайте переводится на USD во время оплаты. **Магазин → Валютные единицы** Активировать USD в разделе и проверить коэффициент конверсии. [Валютные настройки](/ru/guides/currencies)
+
+[Creem](https://www.creem.io/terms): Доступность сервиса и выплаты зависят от поддерживаемых стран и одобрения аккаунта провайдером. Перед запуском проверьте требования к верификации и условия своего аккаунта.
+
+## Регистрационные зоны
+
+| Zonely Area | Информация для входа |
+| --- | --- |
+| **API Key** | Live API key that you create from Creem panel. |
+| **Product ID** | One-time product you prepared `prod_` Starting ID. |
+| **Webhook Secret** | Sign key to the notification link you will create in Creem. |
+| **Environment** | For actual collection **live** Select. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-creem-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNyZWVtLXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jcmVlbS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBUEkg0JrQu9GO0YcsINC40LTQtdC90YLQuNGE0LjQutCw0YLQvtGAINC/0YDQvtC00YPQutGC0LAsIFdlYmhvb2sgU2VjcmV0LCDQvtC60YDRg9C20LDRjtGJ0LDRjyDRgdGA0LXQtNCwIiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjY3MywiaGVpZ2h0IjoyNjIsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjYyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4xMTA2ODcwMjI5MDA3NjMzNiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuMjcwOTkyMzY2NDEyMjEzNzUsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4xMTA2ODcwMjI5MDA3NjMzNiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMzE2NzkzODkzMTI5NzcwOTYsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjQ3NzA5OTIzNjY0MTIyMTQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC4zMTY3OTM4OTMxMjk3NzA5NiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNTIyOTAwNzYzMzU4Nzc4NywieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNjgzMjA2MTA2ODcwMjI5LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNTIyOTAwNzYzMzU4Nzc4NywidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuNzI5MDA3NjMzNTg3Nzg2MywieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuODg5MzEyOTc3MDk5MjM2NiwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjcyOTAwNzYzMzU4Nzc4NjMsInRleHQiOiI0IiwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktY3JlZW0ucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNyZWVtLXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-creem-ru.png" alt="API Key, Product ID, Webhook Secret, Environment" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. API Ключ">Введите живой ключ API из панели Creem.</Card>
+  <Card title="2.Идентификатор продукта">Введите идентификатор, начинающийся с прод  готового вами одноразового продукта.</Card>
+  <Card title="3.Секрет Webhook">Введите ключ подписи ссылки уведомления, созданной вами в Creem.</Card>
+  <Card title="4. Окружающая среда">S Select Live для реальной коллекции.</Card>
+</CardGroup>
+
+## 1.Создание ключа API
+
+Вы можете создать свой живой ключ API на панели Creem:
+
+1. Войдите в панель управления Creem и в нижней части левого меню **Настройки** на странице.
+2. 2.Лучшие вкладки **API Ключи** Нажмите на вкладку.
+3. **Новый ключ API** Нажмите на кнопку.
+4. 4.Назовите имя ключа в открывшемся окне (например, `Server Adresi`), при авторизации **Полный доступ** Активировать и активировать опцию **Создать ключ** Нажмите на кнопку.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-01-new-api-key-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAxLW5ldy1hcGkta2V5LXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wMS1uZXctYXBpLWtleS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQmtC70Y7Rh9C10LLQvtC1INC40LzRjyDQuCBQZXJtaXNzaW9uICjQv9C+0LvQvdGL0Lkg0LTQvtGB0YLRg9C/KSwg0KHQvtC30LTQsNGC0Ywg0LrQu9GO0YcgKEtleSBHZW5lcmF0ZSkiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6NTYzLCJoZWlnaHQiOjQ3MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NTE1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjEyLCJ4MiI6MC45NiwieTIiOjAuNDksImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuMTIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoicmVjdCIsIngiOjAuNywieSI6MC44OCwieDIiOjAuOTYsInkyIjowLjk2LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjg4LCJ0ZXh0IjoiMiIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDEtbmV3LWFwaS1rZXkucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAxLW5ldy1hcGkta2V5LXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/creem-20261028/creem-01-new-api-key-ru.png" alt="Key Name and Permission(Full access), Create key (Key Generate)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Ключевая информация">S Найти имя ключа и Полное разрешение доступа.</Card>
+  <Card title="2.Создать ключ">Click для создания живого ключа API.</Card>
+</CardGroup>
+
+5. 5.С экрана **API Ключ создан** Скопируйте ключ в уведомлении и скопируйте ключ в панели управления Zonely **API ключ** Вставьте его в поле.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-02-api-key-created-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAyLWFwaS1rZXktY3JlYXRlZC1ydS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDItYXBpLWtleS1jcmVhdGVkLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6ItCa0L7Qv9C40Y8gQVBJIFN3aXRjaCAoY3JlZW0gLi4uKSIsImxvY2FsZSI6InJ1IiwibGF5b3V0Ijp7IndpZHRoIjo2MDUsImhlaWdodCI6MjY4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1NTcsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDYsInkiOjAuNDQsIngyIjowLjk0LCJ5MiI6MC42NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NCwieSI6MC40NCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAyLWFwaS1rZXktY3JlYXRlZC5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDItYXBpLWtleS1jcmVhdGVkLXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/creem-20261028/creem-02-api-key-created-ru.png" alt="Copy API Switch (creem_...)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1.Копировать API Switch">Home `creem_...` копия ключа.</Card>
+</CardGroup>
+
+## 2: Определение адреса уведомления Webhook
+
+Непосредственно переключитесь на раздел Webhooks, не покидая страницу Настройки:
+
+1. меню **Настройки** **Веб-хуки** Нажмите на вкладку.
+2. Закрыть **Новый web-хук** в форме:
+   - **Конечная точка URL:** Введите адрес уведомления вашего сайта:
+     ```txt
+     https://siteniz.com/process/creem
+     ```
+   - события уведомления **Типы событий:** (в начале `checkout.completed` Проверьте его).
+3. **Создать web-cook** Сохранить ссылку, нажав кнопку.
+4. 4.Подписывание скрытого ключа созданного веб-хука (**Web-хук секрет**) путем копирования Zonely в панели управления **Web-хук секрет** Вставьте его в поле.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-03-new-webhook-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAzLW5ldy13ZWJob29rLXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wMy1uZXctd2ViaG9vay1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQmtC+0L3QtdGH0L3QsNGPINGC0L7Rh9C60LAgVVJMIChodHRwczovL3NpdGVuaXouY29tL3Byb2Nlc3MvY3JlZW0pLCDQktGL0LHQvtGAINGB0L7QsdGL0YLQuNC5IChjaGVja291dC5jb21wbGV0ZWQpLCDQodC+0LfQtNCw0L3QuNC1IHdlYmhvb2sgKFdlYmhvb2sgQ3JlYXRlKSIsImxvY2FsZSI6InJ1IiwibGF5b3V0Ijp7IndpZHRoIjo1NjMsImhlaWdodCI6NDczLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1MTUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuMTQsIngyIjowLjk2LCJ5MiI6MC4yNCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC4xNCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNCwieSI6MC40LCJ4MiI6MC45NiwieTIiOjAuNTQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuNCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJyZWN0IiwieCI6MC42NSwieSI6MC44OCwieDIiOjAuOTYsInkyIjowLjk2LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjg4LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDMtbmV3LXdlYmhvb2sucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAzLW5ldy13ZWJob29rLXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/creem-20261028/creem-03-new-webhook-ru.png" alt="Endpoint URL (https://siteniz.com/process/creem), Event Selection (checkout.completed), Create webhook (Webhook Create)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={3}>
+  <Card title="1.Конечный URL">`https://siteniz.com/process/creem` Войди в маршрут.</Card>
+  <Card title="2.Выбор событий">`checkout.completed` Выберите событие.</Card>
+  <Card title="3.Создать webhook">Click для создания веб-хук записи.</Card>
+</CardGroup>
+
+## 3.Создание продукта и приобретение стоимости продукта
+
+Для начала оплаты в инфраструктуре Creem необходимо создать продукт, а также взять идентификатор этого продукта (**Идентификатор продукта**):
+
+1. Левое меню **COMMERCE** Под заголовком **Домой** Нажмите на вкладку.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-04-products-menu-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0LXByb2R1Y3RzLW1lbnUtcnUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0LXByb2R1Y3RzLW1lbnUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQ09NTUVSQ0UgVGl0bGUgYW5kIFByb2R1Y3RzIFRhYiDQsiDQu9C10LLQvtC8INC80LXQvdGOIiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjI2OCwiaGVpZ2h0IjoyMDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjIyMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wOCwieSI6MC4yOCwieDIiOjAuODgsInkyIjowLjU2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjg4LCJ5IjowLjI4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDQtcHJvZHVjdHMtbWVudS5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDQtcHJvZHVjdHMtbWVudS1ydS5wbmcifX0= */}
+<img src="/images/panel/creem-20261028/creem-04-products-menu-ru.png" alt="COMMERCE Title and Products Tab in Left Menu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Меню продуктов">Go на страницу Продукты под COMMERCE в левом меню.</Card>
+</CardGroup>
+
+2. размещаются в правом верхнем углу **+ Новый продукт** Нажмите на кнопку.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-04b-new-product-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0Yi1uZXctcHJvZHVjdC1ydS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDQtcHJvZHVjdHMtbWVudS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiIrINCd0L7QstGL0Lkg0L/RgNC+0LTRg9C60YIg0JTQvtCx0LDQstC40YLRjCDQvdC+0LLRi9C5INC/0YDQvtC00YPQutGCINGBINC60L3QvtC/0LrQvtC5IiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjI2MywiaGVpZ2h0IjoxMjMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjIxNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4yOCwieSI6MC4yLCJ4MiI6MC45MiwieTIiOjAuOCwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45MiwieSI6MC4yLCJ0ZXh0IjoiMiIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDRiLW5ldy1wcm9kdWN0LnBuZyIsInJ1IjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNGItbmV3LXByb2R1Y3QtcnUucG5nIn19 */}
+<img src="/images/panel/creem-20261028/creem-04b-new-product-ru.png" alt="+ New product Add New Product with Button" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="2. + Новый продукт">O Откройте окно создания нового продукта.</Card>
+</CardGroup>
+
+3. в виде создания продукта:
+   - **Имя:** Введите название продукта (например, `Server Kredi`).
+- **Цены:** Платежный тип **одноразовый**, валюта **USD** Выберите.
+   - **Налог, включенный в цену:** Активировать опцион, который указывает, что цена включена в налог.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-05-create-product-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA1LWNyZWF0ZS1wcm9kdWN0LXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNS1jcmVhdGUtcHJvZHVjdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLQndCw0LfQstCw0L3QuNC1INC/0YDQvtC00YPQutGC0LAg0Lgg0YbQtdC90YsgKNGA0LDQt9C+0LLRi9C5LCBVU0QsINC90LDQu9C+0LMg0LLQutC70Y7Rh9C10L0g0LIg0YbQtdC90YMpIiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjQ4MywiaGVpZ2h0Ijo1MzgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjQzNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNCwieSI6MC4xNiwieDIiOjAuOTYsInkyIjowLjI3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjE2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjUyLCJ4MiI6MC45NiwieTIiOjAuOTYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuNTIsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNS1jcmVhdGUtcHJvZHVjdC5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDUtY3JlYXRlLXByb2R1Y3QtcnUucG5nIn19 */}
+<img src="/images/panel/creem-20261028/creem-05-create-product-ru.png" alt="Product Name and Pricing (One-time, USD, Tax included in price)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.Название продукта">Название продукта  (например, Enter credit.)</Card>
+  <Card title="2.Ценообразование">S Настройка опций, включенных в Одноразовые, USD и Tax.</Card>
+</CardGroup>
+
+4. 4.Находится в абстрактной карте на правой стороне **Создать продукт** Сохранить товар можно нажав на кнопку.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-05b-summary-create-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA1Yi1zdW1tYXJ5LWNyZWF0ZS1ydS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDUtY3JlYXRlLXByb2R1Y3Qtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi0JrRgNCw0YLQutC+0LUg0YHQvtC00LXRgNC20LDQvdC40LUg0J/QsNC90LXQu9GMINC4INGB0L7Qt9C00LDQvdC40LUg0LrQvdC+0L/QutC4INC/0YDQvtC00YPQutGC0LAiLCJsb2NhbGUiOiJydSIsImxheW91dCI6eyJ3aWR0aCI6MjgzLCJoZWlnaHQiOjE4MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjM1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjE2LCJ5IjowLjMyLCJ4MiI6MC43OCwieTIiOjAuNjgsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzgsInkiOjAuMzIsInRleHQiOiIzIiwiY29sb3IiOiIjMTBiOTgxIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNWItc3VtbWFyeS1jcmVhdGUucG5nIiwicnUiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA1Yi1zdW1tYXJ5LWNyZWF0ZS1ydS5wbmcifX0= */}
+<img src="/images/panel/creem-20261028/creem-05b-summary-create-ru.png" alt="Summary Panel and Create product Button" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="3.Создать продукт">Сохранить продукт и заполнить форму резюме.</Card>
+</CardGroup>
+
+5. 5.После создания продукта нажмите на список продуктов. Окно детализации продукта открылось с правой стороны значением **Идентификатор продукта** (`prod_` Начните с уникальной кнопки ID нажатием и в панели управления Zonely **Идентификатор продукта** Вставьте его в поле).
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-06-product-id-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA2LXByb2R1Y3QtaWQtcnUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA2LXByb2R1Y3QtaWQtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi0JrRgNC10LTQuNGC0L3QsNGPINC40L3RhNC+0YDQvNCw0YbQuNGPINC+INC/0YDQvtC00YPQutGC0LUg0Lgg0LjQtNC10L3RgtC40YTQuNC60LDRgtC+0YAg0L/RgNC+0LTRg9C60YLQsCAocHJvZCAuLi4pIiwibG9jYWxlIjoicnUiLCJsYXlvdXQiOnsid2lkdGgiOjU0MiwiaGVpZ2h0IjoyNzMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjQ5NCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNCwieSI6MC42NSwieDIiOjAuOTYsInkyIjowLjkzLCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjY1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDYtcHJvZHVjdC1pZC5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDYtcHJvZHVjdC1pZC1ydS5wbmcifX0= */}
+<img src="/images/panel/creem-20261028/creem-06-product-id-ru.png" alt="Credit Product Detail and Product ID (prod_...) Copy" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Копии с идентификатором продукта">Копирование значения идентификатора продукта, начинающегося с prod .</Card>
+</CardGroup>
+
+## 4. Live Store and Authentication (проверка личности)
+
+Чтобы получить учетную запись Creem и хранить ее в реальном времени (в прямом эфире) и иметь возможность принимать реальные платежи, вам необходимо выполнить этап аутентификации:
+
+1. Creem расположен на главной странице панели управления **Путь к вашей первой оплате** Откройте список элементов управления.
+2. 2.Первый шаг **Добавьте детали вашего бизнеса** (например, и эксплуатационные данные) и третий шаг **Создайте свой продукт** После завершения (создания продукта) в контрольном списке для открытия магазина живой коллекции **Ваша личность** Найдите свой шаг.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-07-verify-identity-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA3LXZlcmlmeS1pZGVudGl0eS1ydS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDctdmVyaWZ5LWlkZW50aXR5LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6ItCf0YPRgtGMINC6INCy0LDRiNC10LzRgyDQv9C10YDQstC+0LzRgyDRgdC/0LjRgdC60YMg0L/Qu9Cw0YLQtdC20LXQuSDQn9GA0L7QstC10YDRjNGC0LUg0YHQstC+0Y4g0LvQuNGH0L3QvtGB0YLRjCIsImxvY2FsZSI6InJ1IiwibGF5b3V0Ijp7IndpZHRoIjo1MDgsImhlaWdodCI6MTU4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo0NjAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuMTIsIngyIjowLjk2LCJ5MiI6MC44OCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC4xMiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA3LXZlcmlmeS1pZGVudGl0eS5wbmciLCJydSI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDctdmVyaWZ5LWlkZW50aXR5LXJ1LnBuZyJ9fQ== */}
+<img src="/images/panel/creem-20261028/creem-07-verify-identity-ru.png" alt="Path to your first payment list Verify your identity Step" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1.Проверить свою личность">Найти этап аутентификации в списке управления.</Card>
+</CardGroup>
+
+3. **Моя личность** Нажмите на кнопку. Завершите процесс утверждения, загрузив официальный документ, удостоверяющий личность (TC ID Card, Ehlity или Passport) и мгновенное селфи, снятое на выпадающем. После подтверждения ваш магазин начинает платить в живой среде.
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-07b-verify-button-ru.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA3Yi12ZXJpZnktYnV0dG9uLXJ1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNy12ZXJpZnktaWRlbnRpdHktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi0J/RgNC+0LLQtdGA0LjRgtGMINGB0LLQvtGOINC70LjRh9C90L7RgdGC0Ywg0JrQvdC+0L/QutCwINC00LvRjyDQltC40LLQuNC90LPQsCIsImxvY2FsZSI6InJ1IiwibGF5b3V0Ijp7IndpZHRoIjoyNjMsImhlaWdodCI6MTU4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoyMTUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMjQsInkiOjAuMjIsIngyIjowLjk1LCJ5MiI6MC43OCwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NSwieSI6MC4yMiwidGV4dCI6IjIiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA3Yi12ZXJpZnktYnV0dG9uLnBuZyIsInJ1IjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wN2ItdmVyaWZ5LWJ1dHRvbi1ydS5wbmcifX0= */}
+<img src="/images/panel/creem-20261028/creem-07b-verify-button-ru.png" alt="Verify my identity Button for Livening" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="2.Проверить свою личность">L - Загрузите свой документ, удостоверяющий личность, и селфи.</Card>
+</CardGroup>
+
+## 5. Платёжные провайдеры
+
+Проверьте сроки выплат и комиссии в панели провайдера. Отдельно уточните свои обязанности по выставлению счетов и уплате налогов.
+
+## Подключите платежное уведомление
+
+Регистрация **Редактировать** с открытым и **Обновление URL** Копировать адрес. Обновить область URL webhook, которую вы создали в Creem с этим полным адресом. Адрес **Метод** Используйте все соединение, включая раздел. О значении webhook **Web-хук секрет** необходимо зарегистрировать в Zonely.
+
+<Tip>
+Панель управления **Тестовое соединение** Кнопка мгновенно управляет введенным ключом API и идентификатором продукта от Creem API.
+</Tip>
+
+Сумма в связи с этим определяется по заказу в Zonely; продукт в Creem **одноразовый** и **Домой** должен оставаться таким же.
+
+[Payments](/ru/guides/payments)

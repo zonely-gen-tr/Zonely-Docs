@@ -1,0 +1,58 @@
+---
+title: "Shopier PAT"
+description: "Připojte svůj nákupní osobní přístupový klíč k platebním záznamům."
+icon: "/images/doc-icons/odemeler--shopier-pat.png"
+---
+
+<img src="/images/doc-icons/odemeler--shopier-pat.png" alt="Shopier PAT logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Shopier PAT (Osobní přístupový přepínač) je metoda, která vám umožní automaticky platit prostřednictvím Shopier. Je automaticky vytvořen produktovým systémem Shopier během platby bez nutnosti vytvářet jakékoli produkty.
+
+## How to get PAT?
+
+1. Přihlášení na váš Shopier účet.
+2. Váš účet **Ověření Two- Step** aktivuje funkci.
+3. Menu **Správa účtu → Přepínač osobních přístupů** Zadejte sekci.
+4. Vytvořte nový osobní přístupový vypínač a uložte jej na bezpečné místo.
+
+<Note>
+Osobní přístupový spínač je zobrazen pouze v okamžiku, kdy je vytvořen. Pokud ztratíte klíč, musíte odstranit starý a vytvořit nový. Nemusíte otevřít vývojářský režim pro svůj vlastní účet.
+</Note>
+
+## Jak funguje platební systém?
+
+Když uživatel zvolí platební metodu, systém automaticky vygeneruje platební produkt na Shopier a přesměruje uživatele na platební stránku Shopier. Transakce je automaticky ověřena při dokončení platby a zakoupený úvěr je okamžitě přidán na uživatelův účet.
+
+## Preparovat Zonely záznam
+
+Řídící panel **Store → Platební metody** otevře část. **Přidat platební metodu** připraví novou registraci s; **Název** typ názvu ukázat uživatele do pole. Ze seznamu infrastruktury **Shopier PAT** Select.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Shopier PAT** | Your personal access key created from your Shopier account. |
+| **Store Short Name** | Short name (optional) available on your Shopier store connection. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-shopier-cs.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpZXItY3MucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpZXItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU2hvcGllciBQQVQsIFNob3J0IE5hbWUiLCJsb2NhbGUiOiJjcyIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjIxNiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjEzNDI1OTI1OTI1OTI1OTI3LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC40MzM2NjYwODc5NjI5NjI5NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjEzNDI1OTI1OTI1OTI1OTI3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC40ODkyMjE2NDM1MTg1MTg1NSwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuODY1ODEzMDc4NzAzNzAzNywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjQ4OTIyMTY0MzUxODUxODU1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpZXIucG5nIiwiY3MiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpZXItY3MucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-shopier-cs.png" alt="Shopier PAT, Store Short Name" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Obývací PAT">Enter Váš osobní přístupový přepínač z vašeho Shopier panel.</Card>
+  <Card title="2. Uložit krátké jméno">Enter krátké jméno na Vašem připojení k prodejnímu zařízení Shopier (nepovinné).</Card>
+</CardGroup>
+
+## What You Need to know
+
+* Nemusíte dělat staré objednávky oznámení nebo OSB nastavení.
+* Odkaz na oznámení je automaticky vytvořen systémem.
+* Nesdílejte svůj PAT klíč s nikým; nepřidávejte žádost o podporu, Discord kanál nebo screenshot.
+* Shopier musí být vhodný a aktivní pro prodej vašeho účtu.
+* Není dostačující nahrát zůstatek pouze pro návrat na platební stránku; platba je ověřena prostřednictvím Shopier.
+
+## Follow the process
+
+Platba **Skladujte → Platby** Otevřeno z sekce. Porovnejte číslo transakce, částku a platební stav poskytovatele s příslušnou registrací. Produkt je monitorován ze samostatných záznamů s načtením zůstatku.
+
+[Záznamy o platbách a historie](/cs/guides/payment-gateways) · [Platební metody](/cs/payments/overview)

@@ -1,0 +1,50 @@
+---
+title: "ЛимбоАута"
+description: "Введение конфигурации с Zonely аккаунтами на Velocity."
+icon: "/images/doc-icons/baglantilar--limboauth.svg"
+---
+
+LimboAuth предоставляет доступ к учетным записям сайта по прокси Velocity.Картирование имени пользователя **userslist.nick** использует поле.
+
+## Установите пакеты Velocity
+
+[Страница установки LimboAuth](https://github.com/zonely-gen-tr/zonely-limboauth/blob/main/docs/KURULUM.md) Подходит для версии Velocity, в которой используются дистрибутивы **ЛимбоАута** и **ЛимбоАПИ** Получайте дистрибутивы. Два файла JAR - Velocity **plugs/** Поместите его в папку. Java-версия Proxy должна быть совместима с выбранными вами пакетами.
+
+## Создать базу данных
+
+Откройте часть панели Zonely **Настройки → База данных**. Получите адрес, порт, имя и информацию доступа к собственной базе данных. Первым сформированным **plug-ins/limboauth/config.yml** Редактировать существующий раздел базы данных в файле.
+
+<div className="zn-developer-code">
+
+```yaml title="LimboAuth · раздел базы данных"
+database:
+  storage-type: MYSQL
+  hostname: 'db.example.com:3306'
+  user: 'zonely_game'
+  password: 'DATABASE_PASSWORD'
+  database: 'zonely'
+```
+
+</div>
+
+Значение **hostname** включает в себя адрес и порт вместе. Имя учетной записи **nick**, пароль **password** см. в столбце. Используется для AuthMe **subname** Не переносите карту по этой ссылке.
+
+## Редактировать параметры аккаунта
+
+<div className="zn-developer-code">
+
+```yaml title="Соответствующие основные варианты"
+main:
+  protect-website-accounts: true
+  password-change-check-millis: 5000
+```
+
+</div>
+
+**Защита веб-сайтов** Управление для защиты учетных записей сайта от удаления из игры. **Контрольный чек-контроль** Диапазон отражения изменения пароля для открытия сессии. Защита существующего формата пароля; bcrypt и старые записи AuthMe SHA объясняются в надстройочных документах.
+
+## Ссылка на лобби
+
+Velocity **Скорость.томл** Идентифицируйте в файле собственный лобби-сервер. После перезапуска прокси проверьте установку плагина и ссылку SQL. Проверьте адреса прокси-сервера, если вход не удался.
+
+[Официальная установка](https://github.com/zonely-gen-tr/zonely-limboauth) · [Аутентификат](/ru/integrations/authme) · [Соединения и инструменты](/ru/integrations/overview)

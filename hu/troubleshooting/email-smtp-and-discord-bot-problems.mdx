@@ -1,0 +1,56 @@
+---
+title: "E-mail, SMTP és Discord Bot problémák"
+description: "Problémás e-mail kézbesítés, SMTP, SPF / DKIM és szerepe vagy támogató csatorna problémák a Zonely Discord kapcsolat."
+icon: "/images/doc-icons/ui-mail.svg"
+---
+
+Ellenőrizze az SMTP beállításokat a fiók ellenőrzéséhez és a jelszó visszaállításához. A diszkord szerepek és a támogatás a központi Zonely bot; nem kell létrehozni egy külön bot vagy adja meg a bot jelvény.
+
+---
+
+## A leggyakrabban feltett problémák és megoldások
+
+<AccordionGroup>
+  <Accordion title="Számlaaktiválás vagy jelszó-visszaállítás e-mailek nem állnak a felhasználók rendelkezésére">
+    SMTP és a támogatási kérelmekben gyakran előforduló szállítási problémák:
+
+    * **1. Port and Encryption (TLS/ SSL) Dispute:**
+      * **587-es kikötő:** Encryption Type **TLS** or **STARTTLS** Selected.
+      * **465-ös kikötő:** Titkosítás Type **SSL** Selected.
+      * A porttal kapcsolatos titkosítási protokoll a megadott időkimaradás után kapcsolódik egymáshoz (`SMTP connect() failed`).
+
+    * **2. Védelem SPF és DKIM DNS A feljegyzések:**
+      Bár e-maileket küldtek, a SPF A domain regisztrációja hiányzik, ha a közvetlen címzett a Spam / Gerek- free box-ba esik, vagy teljesen blokkolja a Gmail / Outlook.
+      * Add hozzá ezt SPF rekord TXT típus Cloudflare DNS vezetés:
+        ```text title="Példa SPF TXT Record"
+        v=spf1 include:_spf.mail-provider.example ~all
+        ```
+
+    * **3. Ellenőrzés a teszt e-mail-jével:**
+      Zonely Management Panel - > **Beállítások → E-mail beállítások** * "Küld el e-mailed" * gomb a szakaszban, ellenőrizze, hogy a szerver ki tudja-e hagyni e-mailt.
+  </Accordion>
+
+  <Accordion title="A diszkord bot a szerverhez csatlakozik, de nem ad szerepet vagy nem kapcsolja ki a támogató csatornát">
+
+    **A központi Zonely bot használata**
+
+    Ne hozzon létre egy alkalmazást a Discord Developer portálon erre a kapcsolatra. Nem kell beállítanod a saját botod token-edet vagy a Gateway Incents-et. Ellenőrizze a kapcsolatot a Zonely műszerfal Discord részében.
+
+    **A fiók és a szerver kapcsolat ellenőrzése**
+
+    Győződjön meg róla, hogy a megfelelő Discord fiók és szerver csatlakoztatva. Teljesítsen be minden folyamatban lévő szerepkiválasztást vagy ellenőrzést, majd próbálja újra.
+
+    **A szerepsorrend és a csatornaengedélyek ellenőrzése**
+
+    Ha a szervert kezeled, a Zonely bot szerepét helyezd a kijelölt szerepek fölé. Ellenőrizze a hozzáférési engedélyeket, hogy megtekinthesse a csatornákat, üzeneteket küldjön, és kezelje a szükséges támogatási csatornákat. Ne engedjen szükségtelen hozzáférést a adminisztrátornak.
+
+    **Ha a probléma továbbra is fennáll, akkor kérje a támogatást**
+
+    A támogatás érdekében küldje el a hibaüzenetet és a megfelelő szervert és csatorna adatokat. Ne ossza meg a jelszavakat, bottokeneket vagy más titkokat.
+  </Accordion>
+
+  <Accordion title="A Discord Webhook értesítései nem működnek">
+    * **Érvénytelen Webhorog URL:** Webhorog másolása `https://discord.com/api/webhooks/...` Győződjön meg róla, hogy a cím teljes, és nincs hely a kezdet / vég.
+    * **Csatornaengedélyek:** Bot vagy a Discord szöveges csatorna csatlakozik a Webhook `@everyone` * "Send Message" * és * "Bizonyítsa, hogy a link nyitott (beágyazott linkek)" * engedélyek.
+  </Accordion>
+</AccordionGroup>

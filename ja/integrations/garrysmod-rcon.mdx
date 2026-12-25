@@ -1,0 +1,53 @@
+---
+title: "Garry’s Mod RCON"
+description: "リモート設定をサーバー登録で一致させます。"
+icon: "/images/doc-icons/baglantilar--garrysmod-rcon.svg"
+---
+
+ショップコマンドを、Garry's Mod RCON 接続でゲームサーバーのコンソールに送信できます。サーバーの前に、リモートコンソール、パネルの登録準備を行います。
+
+## サーバーファイルを編集する
+
+サーバの **g/server.cfg/server.cfg** を止めて停止します。 利用可能なセクションで、次の設定を使用します。
+
+<div className="zn-developer-code">
+
+```text title="garrysmod/cfg/server.cfg"
+rcon_password "YOUR_LONG_UNIQUE_RCON_PASSWORD"
+```
+
+</div>
+
+プラグインのコンソール形式でゲームモードやULXなどのアドオン用のコマンドを用意します。サーバーを再起動します。ファイルを再作成する場合は、永続的な設定パネルからホスティングパネルを編集します。
+
+## パネルレコードの追加
+
+管理パネル **ストア → サーバー** は、その部分を開きます。新しいサーバーを追加したり、対応するレコードを編集したりします。あなたのゲーム **RCON** のリンクを選択します。
+
+| パネルエリア | 彼らの |
+| --- | --- |
+| サーバーアドレス | ウェブサーバからのアクセスが取れるゲームサーバアドレス |
+| RCON 港 | 外部 TCP ポートの RCON 営業部 |
+| RCON パスワード | rcon_password 値 |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-rcon-ja.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1yY29uLWphLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcmNvbi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLjgrXjg7zjg5Djg7xJUOOCouODieODrOOCueOAgVJDT07jga7muK/jgIFSQ09O44Gu44OR44K544Ov44O844OJIiwibG9jYWxlIjoiamEiLCJsYXlvdXQiOnsid2lkdGgiOjc3MywiaGVpZ2h0IjoyNjIsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjcyNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuMzE2NzkzODkzMTI5NzcwOTYsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC40NzcwOTkyMzY2NDEyMjE0LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuMzE2NzkzODkzMTI5NzcwOTYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC41MjI5MDA3NjMzNTg3Nzg3LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNjgzMjA2MTA2ODcwMjI5LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNTIyOTAwNzYzMzU4Nzc4NywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjcyOTAwNzYzMzU4Nzc4NjMsIngyIjowLjk2MjQ4MzgyOTIzNjc0LCJ5MiI6MC44ODkzMTI5NzcwOTkyMzY2LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3NTQyMDQzOTg0NDc2MDcsInkiOjAuNzI5MDA3NjMzNTg3Nzg2MywidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcmNvbi5wbmciLCJqYSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXJjb24tamEucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-rcon-ja.png" alt="Server IP Address, RCON Port, RCON Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. サーバーIPアドレス">サーバ設定のカウンターネスを入力します。</Card>
+  <Card title="2. RCONの港">サーバ設定のカウンターネスを入力します。</Card>
+  <Card title="3. RCONパスワード">サーバ設定のカウンターネスを入力します。</Card>
+</CardGroup>
+
+RCON TCP は、ゲーム接続の UDP ポートでアクセスします。27015 は、一般的に使用されるポート例です。自分のサーバーの外部ポートを入力します。
+
+## 製品をサーバーに接続します
+
+製品の登録時にこの配信サーバーを選択します。ゲームのコンソールの構文に従ってコマンドを入力します。プレイヤーIDとコマンドを提供するモード/プラグインも正しいはずです。
+
+タイムアウトアドレスとTCPアクセスでアクティブなコンソールパスワードを確認します。 検証エラー。 接続が機能していない場合は、製品のコマンドをチェックしてください。
+
+[サーバーソース](https://wiki.facepunch.com/gmod/ConVars_In_Garrysmod) · [共通RCON分野](/ja/guides/servers#rcon) · [接続とツール](/ja/integrations/overview)

@@ -1,0 +1,31 @@
+---
+title: "Bedrock, Floodgate a mobilní přehrávač problémy"
+description: "Hráči Bedrock (mobilní / consol) se nemohou zaregistrovat na webových stránkách, uživatelská jména Floodgate regex nastavení a UUID odpovídající."
+icon: "/images/doc-icons/ui-smartphone.svg"
+---
+
+Díky svým pluginům DeserMC a Floodgate se může Minecraft Java připojit k vašemu serveru s mobilními (Bedrock) přehrávači. Pokud však filtry uživatelského jména na webu nepřijímají speciální znaky mobilních hráčů, nejsou žádné chyby v registraci.
+
+---
+
+## Nejčastěji kladené problémy a řešení
+
+<AccordionGroup>
+  <Accordion title="Bedrock hráči obdrží neplatnou chybu Uživatelské jméno a nemůže zaregistrovat">
+    Často neslučitelnost v žádostech o podporu.
+
+    * **Proč Root:** Plugin Floodgate přidává autoprefix na uživatelské názvy k oddělení Bedrock hráčů z Java (IZS je bod k prefixu: `.PlayerName` nebo spodní řádek: `_PlayerName`). Standardní uživatelský filtr na Zonely registrační obrazovka pouze na dopisy a číslicemi (`[a-zA-Z0-9]`If povolen, ve formě registrace kvůli bodu nebo podřádku na začátku * "Uživatelské jméno obsahuje neplatné znaky" * chyba je uvedena.
+    * **Roztok:**
+      1. Zonely Management Panel - > **Nastavení → Nastavení registrace** Přejít na kartu.
+      2. **Uživatelské jméno Regex (Edited Expression)** Aktualizovat pravidlo s tímto prohlášením:
+         ```regex title="Doporučené Bedrock- kompatibilní Regex"
+         ^\.?[a-zA-Z0-9_]{3,16}$
+         ```
+      3. Toto pravidlo; volitelné místo na začátku uživatelského jména (`.`), pak 3 až 16 znaků dlouhá písmena, číslice a spodní řádek (`_`) Umožňuje, aby se našel.
+  </Accordion>
+
+  <Accordion title="Bedrock hráč nedodává do hry, když přijde z obchodu">
+    * **Záplava oddělovač UUID:** Záplava vytváří speciální UUID formát, aby nedošlo k rozporu s Java hráči Bedrock.
+    * **Roztok:** Jako proměnná jména hráče při použití WebSender nebo ZonelyCore v dodávce příkazu ke skladování `%player%` Používejte parametr. Váš server `Floodgate-Spigot.jar` Ujistěte se, že plugin je up- to- date a obvod.
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,123 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Paraşüt ayarlarını güncelle",
+    "version": "1.0",
+    "description": "Paraşüt ayarlarını güncelle işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Addons_ParasutAddonsUpdateController_POST",
+        "summary": "Paraşüt ayarlarını güncelle",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Addons"
+              ],
+              "default": "Addons"
+            },
+            "example": "Addons"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ParasutAddonsUpdateController"
+              ],
+              "default": "ParasutAddonsUpdateController"
+            },
+            "example": "ParasutAddonsUpdateController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "verification_type": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "client_id": {
+                    "type": "string",
+                    "description": "İlgili kaydın kimliği."
+                  },
+                  "client_secret": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "firma_id": {
+                    "type": "string",
+                    "description": "İlgili kaydın kimliği."
+                  },
+                  "kasa_banka_id": {
+                    "type": "string",
+                    "description": "İlgili kaydın kimliği."
+                  },
+                  "urun_id": {
+                    "type": "string",
+                    "description": "İlgili kaydın kimliği."
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "E-posta adresi."
+                  },
+                  "password": {
+                    "type": "string",
+                    "description": "Parola."
+                  },
+                  "dev_mode": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Addons&container=ParasutAddonsUpdateController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --form 'verification_type=ALAN_DEGERI' \\\n  --form 'client_id=ALAN_DEGERI' \\\n  --form 'client_secret=ALAN_DEGERI' \\\n  --form 'firma_id=ALAN_DEGERI' \\\n  --form 'kasa_banka_id=ALAN_DEGERI' \\\n  --form 'urun_id=ALAN_DEGERI' \\\n  --form 'email=ALAN_DEGERI' \\\n  --form 'password=ALAN_DEGERI' \\\n  --form 'dev_mode=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

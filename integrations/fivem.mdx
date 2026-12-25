@@ -1,0 +1,61 @@
+---
+title: "ZonelyCoreFiveM"
+description: "FiveM kaynağını ve HTTP komut bağlantısını hazırlayın."
+icon: "/images/doc-icons/baglantilar--fivem.svg"
+---
+
+ZonelyCoreFiveM, site üzerinden gönderilen komutları FiveM kaynağında işler. Panel kaydında sunucu adresi, HTTP portu ve ortak API Key kullanılır.
+
+## Kaynağı yerleştirin
+
+[Proje dosyalarını](https://github.com/zonely-gen-tr/ZonelyCoreFiveM) **resources/zonelycorefivem/** klasörüne koyun. **fxmanifest.lua**, **server.js** ve **config.json** doğrudan bu klasörde bulunmalıdır. Başlangıç dosyasına kaynağı ekleyin:
+
+<div className="zn-developer-code">
+
+```text title="server.cfg · kaynak başlangıcı"
+ensure zonelycorefivem
+```
+
+</div>
+
+## Anahtar ve izinleri düzenleyin
+
+<div className="zn-developer-code">
+
+```json title="config.json · ilgili alanlar"
+{
+  "apiKey": "KENDI_UZUN_BENZERSIZ_ANAHTARIN",
+  "allowedOrigins": ["https://siteadresin.example"],
+  "ipWhitelist": ["203.0.113.10"],
+  "whitelist": ["say", "add_principal", "remove_principal"],
+  "logCommands": true
+}
+```
+
+</div>
+
+**apiKey** değerini paneldeki API Key alanıyla eşleştirin. **allowedOrigins** site adreslerini, **ipWhitelist** web sunucusunun çıkış IP adresini, **whitelist** izin verilen komutları belirler. Örnek IP yerine kendi sunucunuzun IP bilgisini kullanın.
+
+## HTTP bağlantısını ekleyin
+
+Yönetim panelinde **Mağaza → Sunucular** bölümünü açın. Yeni sunucu ekleyin veya ilgili kaydı düzenleyin. **ZonelyCoreFiveM** seçin. FiveM’in dışarıdan erişilen TCP/HTTP portunu girin. Kaynak **SetHttpHandler** kullanır; port FiveM başlangıç ayarındaki **endpoint_add_tcp** ve hosting yönlendirmesiyle belirlenir.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-fivem.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1maXZlbS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLWZpdmVtLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlN1bnVjdSBJUCBBZHJlc2ksIEVrbGVudGkgUG9ydHUsIEFQSSBLZXkiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6NzczLCJoZWlnaHQiOjQ5MSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NzI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC41OTA2MzEzNjQ1NjIxMTgyLCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNjc2MTcxMDc5NDI5NzM1MiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjU5MDYzMTM2NDU2MjExODIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC43MDA2MTA5OTc5NjMzNDAxLCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNzg2MTUwNzEyODMwOTU3MywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjcwMDYxMDk5Nzk2MzM0MDEsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC44MTA1OTA2MzEzNjQ1NjIxLCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuOTQyMzA1MjQ0Mzk5MTg1MywiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjgxMDU5MDYzMTM2NDU2MjEsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-fivem.png" alt="Sunucu IP Adresi, Eklenti Portu, API Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Sunucu IP Adresi">Sunucu yapılandırmanızdaki karşılığını girin.</Card>
+  <Card title="2. Eklenti Portu">Sunucu yapılandırmanızdaki karşılığını girin.</Card>
+  <Card title="3. API Key">Sunucu yapılandırmanızdaki karşılığını girin.</Card>
+</CardGroup>
+
+Kaynağı yeniden başlatın ve ürünü ilgili sunucu kaydına bağlayın. Ürün komutunun ilk kelimesi kaynakta izin verilen komutlar arasında olmalıdır.
+
+## Hataları ayırın
+
+401 yanıtında API Key ve sunucu saatini; 403 yanıtında IP, origin ve komut izinlerini inceleyin. 404 yanıtında kaynak klasör adını ve kaynağın başladığını kontrol edin. Zaman aşımında dış TCP erişimine bakın.
+
+[Kaynak yapılandırması](https://github.com/zonely-gen-tr/ZonelyCoreFiveM/blob/main/config.json) · [Sunucular](/guides/servers#zonelycorefivem) · [Bağlantılar ve araçlar](/integrations/overview)

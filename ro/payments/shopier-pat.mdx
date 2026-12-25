@@ -1,0 +1,58 @@
+---
+title: "Shopier PAT"
+description: "Conectați cheia de acces personal magazin la înregistrarea plății."
+icon: "/images/doc-icons/odemeler--shopier-pat.png"
+---
+
+<img src="/images/doc-icons/odemeler--shopier-pat.png" alt="Shopier PAT logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Shopier PAT (Switch Access Personal) este metoda care vă permite să plătiți automat prin intermediul Shopier. Este creat automat de sistemul de produse Shopier în timpul plății fără a fi nevoie să creați produse.
+
+## Cum să obțineți PAT?
+
+1. Login contul dvs. Shopier.
+2. Contul dvs. **Verificarea cu două trepte** Activaţi funcţia.
+3. Meniu **Managementul contului → Comutare acces personal** Introduceți secțiunea.
+4. Creați un nou comutator de acces personal și salvați-l într-un loc sigur.
+
+<Note>
+Comutatorul personal de acces este afişat doar la momentul creării. Dacă pierzi cheia, trebuie să ştergi cea veche şi să creezi cea nouă. Nu trebuie să deschizi modul de dezvoltare pentru propriul cont.
+</Note>
+
+## Cum funcționează sistemul de plăți?
+
+Atunci când utilizatorul selectează metoda de plată, sistemul generează automat produsul de plată pe Shopier și redirecționează utilizatorul către pagina de plată Shopier. Tranzacția este verificată automat atunci când plata este finalizată și creditul achiziționat este adăugat instantaneu în contul utilizatorului.
+
+## Preparare Zonely record
+
+Panoul de management **Stocare → Metode de plată** deschide partea. **Adaugă metoda de plată** pregăteşte o nouă înregistrare cu **Titlu** tastaţi numele pentru a arăta utilizatorului la teren. Din lista de infrastructură **Shopier PAT** Select.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Shopier PAT** | Your personal access key created from your Shopier account. |
+| **Stochează numele scurt** | Short name (optional) available on your Shopier store connection. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-shopier-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpZXItcm8ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpZXItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU2hvcGllciBQQVQsIFN0b2NhcmUgbnVtZSBzY3VydCIsImxvY2FsZSI6InJvIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6MjE2LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMTM0MjU5MjU5MjU5MjU5MjcsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjQzMzY2NjA4Nzk2Mjk2Mjk3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMTM0MjU5MjU5MjU5MjU5MjcsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjQ4OTIyMTY0MzUxODUxODU1LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC44NjU4MTMwNzg3MDM3MDM3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNDg5MjIxNjQzNTE4NTE4NTUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktc2hvcGllci5wbmciLCJybyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktc2hvcGllci1yby5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-shopier-ro.png" alt="Shopier PAT, Store Short Name" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Shopier PAT">ENTTER Switch-ul de acces personal de la panoul Shopier.</Card>
+  <Card title="2. A se păstra numele scurt">ENTTER numele scurt pe conexiunea magazinului Shopier (opțional).</Card>
+</CardGroup>
+
+## What You Need to Know
+
+* Nu aveți nevoie pentru a face notificarea de comandă veche sau setarea OSB.
+* Legătura de notificare este creată automat de către sistem.
+* Nu partajaţi tasta PAT cu nimeni; nu adăugaţi cerere de sprijin, Discord canal sau capturi de ecran.
+* Shopier trebuie să fie adecvat și activ pentru a vinde contul.
+* Nu este suficient să încărcați soldul doar pentru a reveni la pagina de plată; plata este verificată prin intermediul Shopier.
+
+## Follow the processe
+
+Plata **Depozitare → Plăți** Deschide din secțiunea. Comparați numărul de tranzacție furnizor . Numărul de tranzacție, suma și starea de plată cu înregistrarea corespunzătoare. Produsul este monitorizat din înregistrări separate cu încărcarea soldului.
+
+[Înregistrările de plată și istoricul](/ro/guides/payment-gateways) · [Metode de plată](/ro/payments/overview)

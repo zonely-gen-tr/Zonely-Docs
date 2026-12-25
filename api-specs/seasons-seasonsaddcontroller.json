@@ -1,0 +1,159 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kayıt oluştur",
+    "version": "1.0",
+    "description": "Kayıt oluştur işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://siteadresiniz.example"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "post": {
+        "operationId": "Seasons_SeasonsAddController_POST",
+        "summary": "Kayıt oluştur",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Seasons"
+              ],
+              "default": "Seasons"
+            },
+            "example": "Seasons"
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SeasonsAddController"
+              ],
+              "default": "SeasonsAddController"
+            },
+            "example": "SeasonsAddController"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "İşlem yanıtı."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "description": "Başlık."
+                  },
+                  "connection_type": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "host": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "port": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "database": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "username": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "password": {
+                    "type": "string",
+                    "description": "Parola."
+                  },
+                  "table": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "username_column": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "score_column": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "season_mode": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "season_start": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "season_end": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "season_active": {
+                    "type": "string",
+                    "description": "Durum değeri."
+                  },
+                  "reward": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "column_titles": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "column_names": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  },
+                  "servers_json": {
+                    "type": "string",
+                    "description": "İşlem alanı."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Seasons&container=SeasonsAddController\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\" \\\n  --form 'title=ALAN_DEGERI' \\\n  --form 'connection_type=ALAN_DEGERI' \\\n  --form 'host=ALAN_DEGERI' \\\n  --form 'port=ALAN_DEGERI' \\\n  --form 'database=ALAN_DEGERI' \\\n  --form 'username=ALAN_DEGERI' \\\n  --form 'password=ALAN_DEGERI' \\\n  --form 'table=ALAN_DEGERI' \\\n  --form 'username_column=ALAN_DEGERI' \\\n  --form 'score_column=ALAN_DEGERI' \\\n  --form 'season_mode=ALAN_DEGERI' \\\n  --form 'season_start=ALAN_DEGERI' \\\n  --form 'season_end=ALAN_DEGERI' \\\n  --form 'season_active=ALAN_DEGERI'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

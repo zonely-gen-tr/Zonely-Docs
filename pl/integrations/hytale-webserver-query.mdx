@@ -1,0 +1,49 @@
+---
+title: "Hytale WebServer i Query"
+description: "Usprawnij możliwość zapisania informacji o serwerze Hytale za pośrednictwem WebServer."
+icon: "/images/doc-icons/baglantilar--hytale-webserver-query.svg"
+---
+
+WebServer otwiera serwis internetowy w Hytale; Query oferuje nazwę serwera, wersję i informacje o graczu z tej usługi. Należy również zainstalować dwa wtyczki do Query.
+
+## Install Add- ons
+
+[Nitrado WebServer](https://github.com/nitrado/hytale-plugin-webserver/releases) i [Zapytanie nitradoName](https://github.com/nitrado/hytale-plugin-query/releases) pliki **mods/** Umieść go w folderze. Sprawdź, czy dwa wtyczki są zainstalowane w rekordach startowych.
+
+## Przygotuj web port
+
+Domyślny port to trzy kolejne porty gier. Na przykład port gier **5520** port internetowy **5523**. Własne ustawienia **mods/Nitrado_WebServer/config.json** są w pliku.
+
+<div className="zn-developer-code">
+
+```json title="Przykład ograniczony do odwrotnego proxy na tej samej maszynie"
+{
+  "BindHost": "127.0.0.1",
+  "BindPort": 5523
+}
+```
+
+</div>
+
+Ten przykład wykorzystuje lokalny adres odsłuchowy dla rewersu proxy w tej samej maszynie. Przygotuj zewnętrzny układ dostępu i port TCP według własnego hostingu. WebServer używa TLS; zaufanie klienta zostanie certyfikowane lub odwrócone [przewodnik admin](https://github.com/nitrado/hytale-plugin-webserver/blob/main/docs/admin/admin-guide.md) Konfiguracja zgodnie z.
+
+## Przygotuj prośbę o zapytanie
+
+<div className="zn-developer-code">
+
+```http title="Format wniosku API"
+GET /Nitrado/Query HTTP/1.1
+Accept: application/x.hytale.nitrado.query+json;version=1
+```
+
+</div>
+
+Spis treści **/Nitrado/Query** w formie. JSON Akceptuj nagłówka wydany na API klient. Przeglądarka może wyświetlać HTML widok pod tym samym adresem.
+
+## Wybierz informacje do wyświetlenia
+
+**permissions.json** wewnątrz **Grupy ANONYMOUS** dla podstawowego wyglądu **nitrado.query.web.read.basic** Pozwolenie można dodać. Gracz ma oddzielne uprawnienia wtyczki i innych szczegółów; otwórz informacje, które będziesz oferował sam.
+
+Sprawdź uprawnienia w odpowiedzi 401 / 403, nagłówka Akceptuj w 406, TLS i TCP dostępu w awarii połączenia.
+
+[API zapytaniaQShortcut](https://github.com/nitrado/hytale-plugin-query#api-endpoints) · [Połączenie poleceń](/pl/integrations/hytale) · [Połączenia i narzędzia](/pl/integrations/overview)

@@ -1,0 +1,164 @@
+---
+title: "Ratings"
+description: "Definieren Sie die Abstimmungsseite, den Preis und die Regel des erneuten Zweifels; Bereiten Sie das Benutzerranking vor."
+icon: "/images/doc-icons/rehberler--oylama.svg"
+---
+
+<Tip>
+**Es ist nicht notwendig, ein Votifier oder ein ähnliches Voter-Plugin zu installieren.** Wenn der Preis verifiziert wird, verteilt Ihre Zonely-Website die von Ihnen definierte Kredit-, Produkt- oder Befehlsanpassung.Die Befehlspreise werden von der Serververbindung gesendet, die Sie auf Ihrer Website gemäß dem von Ihnen verwendeten Spiel vorbereitet haben.
+
+Getrennt zu jeder Abstimmungsseite **Votifier-Adresse, Port oder Schlüssel** Bereiten Sie die Verbindung des Spielservers und die Auszeichnungen in Zonely; Hinzufügen von Informationen zur Stimmverifizierung zum entsprechenden Stimmprotokoll, wenn dies vom Abstimmungslink des Anbieters verlangt wird.
+</Tip>
+
+**Verschiedene → Stimmen** öffnen und öffnen Sie den Bildschirm **Site hinzufügen** Drücken Sie die Schaltfläche. Identifizieren Sie die Website, Belohnung und erneute Abstimmung Regel, die Benutzer wählen.
+
+## Unterstützte Stimmrechtsanbieter
+
+Die Anbieter von Abstimmungen sind Websites, die Ihren Server oder Ihre Community auflisten und die Sichtbarkeit mit den Stimmen der Benutzer erhöhen können.Sie können die Belohnung für die verifizierten Wähler vorbereiten, indem Sie die Stimmen dieser Websites in Zonely hinzufügen.
+
+| Anbieter | Wofür wird verwendet? |
+| --- | --- |
+| [Topg](https://topg.org/) | Server- und Site-Liste; Sie können das Abstimmungs-Link-Panel Ihres Servers erhalten. |
+| [Minecraft-MP](https://minecraft-mp.com/) | Minecraft Server-Ranking bietet API, die den Abstimmungsstatus und die Belohnungsaufnahme steuert. |
+| [Minecraft-Server.net](https://minecraft-server.net/) | Auflistung Ihres Minecraft-Servers und Umleitung der Spieler zur Abstimmungsseite. |
+| [Trackyserver](https://www.trackyserver.com/) | Spieleserver und Discord-Listen; Stimmprüfung mit der Art der Identifikation, die der Anbieter unterstützt. |
+| [MinecraftMobile-Server](https://minecraftpocket-servers.com/) | Listing und Vote für Minecraft Pocket / Bedrock Server. |
+| Weitere Spiellisten | Überprüfen Sie die unten stehenden Anbieter für ARK, Rust, Garry's Mod, Team Fortress 2, Unturned, Counter-Strike und Hytale. |
+
+<Accordion title="Alle unterstützten Anbieter (42)">
+
+- [topg.org](https://topg.org/)
+- [minecraft-mp.com](https://minecraft-mp.com/)
+- [minecraft-server.net](https://minecraft-server.net/)
+- [topminecraft.io](https://topminecraft.io/)
+- [topminecraft.click](https://topminecraft.click/)
+- [trackyserver.com](https://trackyserver.com/)
+- [serveurliste.com](https://serveurliste.com/)
+- [serveur-minecraft-vote.fr](https://serveur-minecraft-vote.fr/)
+- [liste-serv-minecraft.fr](https://liste-serv-minecraft.fr/)
+- [serveurs-minecraft.org](https://serveurs-minecraft.org/)
+- [serveurs-mc.net](https://serveurs-mc.net/)
+- [serveur-minecraft.fr](https://serveur-minecraft.fr/)
+- [serveur-minecraft.com](https://serveur-minecraft.com/)
+- [serveursminecraft.org](https://serveursminecraft.org/)
+- [liste-serveurs.fr](https://liste-serveurs.fr/)
+- [minecraft-italia.net](https://minecraft-italia.net/)
+- [gamemonitoring.ru](https://gamemonitoring.ru/)
+- [minecraft-server.eu](https://minecraft-server.eu/)
+- [minecraftpocket-servers.com](https://minecraftpocket-servers.com/)
+- [discordtop.net](https://discordtop.net/)
+- [hytale-servs.fr](https://hytale-servs.fr/)
+- [hytale-servers.best](https://hytale-servers.best/)
+- [gmod-servers.com](https://gmod-servers.com/)
+- [ark-servers.net](https://ark-servers.net/)
+- [rust-servers.net](https://rust-servers.net/)
+- [tf2-servers.com](https://tf2-servers.com/)
+- [unturned-servers.net](https://unturned-servers.net/)
+- [counter-strike-servers.net](https://counter-strike-servers.net/)
+- [serveur-prive.net](https://serveur-prive.net/)
+- [serveur-prive-impulsion.net](https://serveur-prive-impulsion.net/)
+- [top-serveurs.net](https://top-serveurs.net/)
+- [serveur-hytale.gg](https://serveur-hytale.gg/)
+- [top-games.net](https://top-games.net/)
+- [liste-serveurs-minecraft.org](https://liste-serveurs-minecraft.org/)
+- [playbase.pro](https://playbase.pro/)
+- [mctop.su](https://mctop.su/)
+- [topcraft.club](https://topcraft.club/)
+- [hotmc.ru](https://hotmc.ru/)
+- [mineserv.top](https://mineserv.top/)
+- [minecraftrating.ru](https://minecraftrating.ru/)
+- [gtop100.com](https://gtop100.com/)
+- [xtremetop100.com](https://xtremetop100.com/)
+- [arena-top100.com](https://arena-top100.com/)
+
+</Accordion>
+
+Als nächstes **Sie haben einen speziellen Abstimmungslink** und falls nötig, erhalten Sie API Schlüssel oder Verifizierungsinformationen aus dem Panel des Anbieters. Die bewertete Verifizierungsmethode und die Wiederholungszeit variiert je nach Anbieter.
+
+[BallG Vote Verification Guide](https://topg.org/voting_check) · [Minecraft-MP API Guide](https://minecraft-mp.com/help/api/) · [TrackyServer wählt API](https://www.trackyserver.com/listing/api)
+
+## Site und Abstimmungslink hinzufügen
+
+**Name des Gebiets** und **Beschreibung** füllen die Felder aus. **Abstimmung URL** geben Sie den Abstimmungslink ein, den der Anbieter für Ihren Server angegeben hat. **Status** Sie können aktiv oder passiv aus der Domainregistrierung vorbereiten.
+
+<a className="zn-doc-figure" href="/images/panel/event-rewards-rewrite-20261027/oylama-01-de.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2V2ZW50LXJld2FyZHMtcmV3cml0ZS0yMDI2MTAyNy9veWxhbWEtMDEtZGUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2V2ZW50LXJld2FyZHMtcmV3cml0ZS0yMDI2MTAyNy9veWxhbWEtMDEtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU3RpbW1lbiBVUkwsIEJlbG9obnVuZ3N0eXAsIFJlLVN0aW1tZW4iLCJsb2NhbGUiOiJkZSIsImxheW91dCI6eyJ3aWR0aCI6OTQ3LCJoZWlnaHQiOjYyOSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6ODk5LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0NDM1MDU4MDc4MTQxNDkzLCJ5IjowLjQ1NTQ4NDg5NjY2MTM2NzI3LCJ4MiI6MC45NTU2NDk0MTkyMTg1ODUsInkyIjowLjUyMjI1NzU1MTY2OTMxNjQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY2MjA5MDgxMzA5Mzk4MSwieSI6MC40NTU0ODQ4OTY2NjEzNjcyNywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDY5NjkzNzY5Nzk5MzY2NDgsInkiOjAuNjA4OTAzMDIwNjY3NzI2NSwieDIiOjAuMjY1ODM5NDkzMTM2MjE5NjMsInkyIjowLjY3NTY3NTY3NTY3NTY3NTcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMjc2Mzk5MTU1MjI3MDMyNzMsInkiOjAuNjA4OTAzMDIwNjY3NzI2NSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ0MzUwNTgwNzgxNDE0OTMsInkiOjAuNzYyMzIxMTQ0Njc0MDg1OCwieDIiOjAuMjUzMTY3ODk4NjI3MjQzOSwieTIiOjAuODI5MDkzNzk5NjgyMDM1LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI2MzcyNzU2MDcxODA1NzAzLCJ5IjowLjc2MjMyMTE0NDY3NDA4NTgsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvZXZlbnQtcmV3YXJkcy1yZXdyaXRlLTIwMjYxMDI3L295bGFtYS0wMS5wbmciLCJkZSI6Ii9pbWFnZXMvcGFuZWwvZXZlbnQtcmV3YXJkcy1yZXdyaXRlLTIwMjYxMDI3L295bGFtYS0wMS1kZS5wbmcifX0= */}
+<img src="/images/panel/event-rewards-rewrite-20261027/oylama-01-de.png" alt="Votes URL, Reward type, Re- votes" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Abstimmungs-URL">UUSe das Linkformat des echten Anbieters.</Card>
+  <Card title="2. Art der Prämie">Credit, Produkt oder Command.</Card>
+  <Card title="3. Wiederwahl der Stimmen">Wählen Sie die Zeit oder den täglichen Reset.</Card>
+</CardGroup>
+
+Füllen Sie die Server-ID oder die von Ihrer eigenen Verbindung geforderten Benutzerparameter aus und verwenden Sie die Abstimmungsadresse Ihres Servers anstelle der allgemeinen Homepage des Anbieters.
+
+## Wählen Sie die Rate
+
+**Preisart** Wählen Sie Kredit, Produkt oder Befehl aus der Liste. Füllen Sie die geöffneten Bereiche entsprechend dem Typ aus.
+
+| Typ | Inhalt eingegeben |
+| --- | --- |
+| Kredit | Amount of credit to be given. |
+| Produkt | Das zu gebende Produkt und das niedrigere Produkt oder die Variante, falls erforderlich. |
+| Befehl | Zielserver, Befehle und Beschreibungen, die funktionieren werden. |
+
+Befehlstyp **Add Server** Lieferziel auswählen mit. Befehls- und Beschreibungszeilen ausfüllen; falls erforderlich weitere Befehle oder Server hinzufügen.
+
+<a className="zn-doc-figure" href="/images/panel/event-rewards-rewrite-20261027/oylama-02-de.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2V2ZW50LXJld2FyZHMtcmV3cml0ZS0yMDI2MTAyNy9veWxhbWEtMDItZGUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2V2ZW50LXJld2FyZHMtcmV3cml0ZS0yMDI2MTAyNy9veWxhbWEtMDItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU2VydmVyIHVuZCBCZWZlaGxlIiwibG9jYWxlIjoiZGUiLCJsYXlvdXQiOnsid2lkdGgiOjgxNSwiaGVpZ2h0IjozNDQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjc2NywiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzA2NzQ4NDY2MjU3NjY4NywieSI6MC4wNzI2NzQ0MTg2MDQ2NTExNywieDIiOjAuOTY5MzI1MTUzMzc0MjMzMSwieTIiOjAuOTI3MzI1NTgxMzk1MzQ4OCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzkxNDExMDQyOTQ0Nzg1LCJ5IjowLjA3MjY3NDQxODYwNDY1MTE3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2V2ZW50LXJld2FyZHMtcmV3cml0ZS0yMDI2MTAyNy9veWxhbWEtMDIucG5nIiwiZGUiOiIvaW1hZ2VzL3BhbmVsL2V2ZW50LXJld2FyZHMtcmV3cml0ZS0yMDI2MTAyNy9veWxhbWEtMDItZGUucG5nIn19 */}
+<img src="/images/panel/event-rewards-rewrite-20261027/oylama-02-de.png" alt="Server and commands" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Server und Befehle">Setzen Sie den Zielserver, Befehle und Beschreibungen.</Card>
+</CardGroup>
+
+Geben Sie das Skriptformat und die Benutzervariable ein, um Ihre Verbindung zu unterstützen.
+
+## Wählen Sie die Regel der Wiederwahl
+
+**Wieder abstimmen** Es gibt zwei Methoden im Feld:
+
+<Tabs>
+  <Tab title="Nach einer gewissen Zeit">
+    **Dauer (min)** geben die Wartezeit in Minuten ein, z.B. für 12 Stunden.
+  </Tab>
+  <Tab title="Jeden Tag zurücksetzen">
+    **Reset-Zeit** Stellen Sie den Bereich ein. Tägliche Compliance wird zu dieser Zeit ausgewertet.
+  </Tab>
+</Tabs>
+
+Passen Sie Ihre Regel mit der Grenze der erneuten Verdoppelung Ihres Providers an. Wenn die Bereiche bereit sind **Sparen** Drücken Sie die Taste.
+
+## Erstellen Sie eine Ranking-Ansicht
+
+In der Liste der Stimmen **Einstellungen** öffnen Sie den Button. Wählen Sie aus, wie viele Personen von den meisten Wählern angezeigt werden und ob die Belohnungsinformationen angezeigt werden.
+
+<a className="zn-doc-figure" href="/images/panel/event-rewards-rewrite-20261027/oylama-03-de.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2V2ZW50LXJld2FyZHMtcmV3cml0ZS0yMDI2MTAyNy9veWxhbWEtMDMtZGUucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2V2ZW50LXJld2FyZHMtcmV3cml0ZS0yMDI2MTAyNy9veWxhbWEtMDMtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiUmFuZ2ZvbGdlLCBQcmVpc2luZm9ybWF0aW9uIiwibG9jYWxlIjoiZGUiLCJsYXlvdXQiOnsid2lkdGgiOjc0NywiaGVpZ2h0IjozNjAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjY5OSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNTYyMjQ4OTk1OTgzOTM2NSwieSI6MC4zOTMwNTU1NTU1NTU1NTU1NSwieDIiOjAuOTQzNzc1MTAwNDAxNjA2NCwieTIiOjAuNTA5NzIyMjIyMjIyMjIyMiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTcxNjE5ODEyNTgzNjY4LCJ5IjowLjM5MzA1NTU1NTU1NTU1NTU1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNTYyMjQ4OTk1OTgzOTM2NSwieSI6MC42MDgzMzMzMzMzMzMzMzMzLCJ4MiI6MC4xMjMxNTkzMDM4ODIxOTU1MiwieTIiOjAuNjg2MTExMTExMTExMTExMSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4xMzY1NDYxODQ3Mzg5NTU5LCJ5IjowLjYwODMzMzMzMzMzMzMzMzMsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvZXZlbnQtcmV3YXJkcy1yZXdyaXRlLTIwMjYxMDI3L295bGFtYS0wMy5wbmciLCJkZSI6Ii9pbWFnZXMvcGFuZWwvZXZlbnQtcmV3YXJkcy1yZXdyaXRlLTIwMjYxMDI3L295bGFtYS0wMy1kZS5wbmcifX0= */}
+<img src="/images/panel/event-rewards-rewrite-20261027/oylama-03-de.png" alt="Ranking count, Award information" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Rangzahl">Wie viele Menschen werden von den meisten Wählern gezeigt.</Card>
+  <Card title="2. Vergabeinformation">Anzeigen Sie Belohnungen auf dem Benutzerbildschirm.</Card>
+</CardGroup>
+
+**Show Awards** Die Option regelt die Informationen, die dem Benutzer gegeben werden. Ihre Präferenzen **Sparen** Bewerben Sie sich mit.
+
+## Wie stimmt der Nutzer ab?
+
+<Steps>
+  <Step title="Wählen Sie die Site aus">Login auf Ihrem Konto und öffnen Sie die Abstimmungsseite Ihrer Website. Überprüfen Sie den Preis und wartende Informationen.</Step>
+  <Step title="Schließen Sie die Abstimmung ab">Gehen Sie mit dem Abstimmungsbutton zum Anbieter und schließen Sie den Prozess ab, den der Anbieter möchte.</Step>
+  <Step title="Schau dir die Sonde an">Überprüfen Sie den Verifizierungsstatus, die Belohnung und die wiederholte Nutzung.</Step>
+</Steps>
+
+Wenn das Ergebnis nicht angezeigt wird, überprüfen Sie den Provider-Support, den Abstimmungslink, die Benutzerübereinstimmung und die Wiederholzeit.
+
+<Card title="Spielserver" href="/de/guides/servers">Preparieren Sie die Serververbindung, um den Befehlspreis zu senden.</Card>

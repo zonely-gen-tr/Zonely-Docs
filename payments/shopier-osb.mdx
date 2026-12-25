@@ -1,0 +1,146 @@
+---
+title: "Shopier OSB"
+description: "Shopier mağazasından ürün oluşturarak otomatik sipariş bildirimi ve kredi satışı kurulumu."
+icon: "/images/doc-icons/odemeler--shopier-osb.png"
+---
+
+<img src="/images/doc-icons/odemeler--shopier-osb.png" alt="Shopier OSB logosu" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Shopier üzerinden kredi satışı yapmak için gereken temel kurulum ve otomatik sipariş bildirimi adımları aşağıda açıklanmıştır.
+
+Shopier OSB, Shopier mağazanızda doğrudan ürün oluşturarak kullanılan sipariş bildirimi entegrasyonudur. [Shopier PAT](/payments/shopier-pat) yönteminden farklı olarak ürünler Shopier dükkanınızda önceden açılır.
+
+<Note>
+**Önemli:** Shopier modülü aktif edildiğinde kredi ürünleri artık paneldeki yerel kredi paketlerinden değil, doğrudan Shopier tarafındaki ürünlerden yönetilir. Bu durumda klasik kredi paketleri devre dışı kalır.
+</Note>
+
+## Kredi nasıl hesaplanır?
+
+Sistem kredi miktarını ürün adındaki sayıdan alır:
+
+* **100 Kredi** ürünü satın alınırsa kullanıcıya 100 kredi yüklenir.
+* **250 Kredi**, **500 Kredi** gibi ürün adlarında kredi miktarı açıkça yazılmalıdır.
+* Ürün adında sayı yoksa fiyat yedek olarak kullanılabilir. En garanti yöntem, ürün adına kredi miktarını net şekilde yazmaktır.
+
+## 1. Shopier modülünü aktif edin
+
+Yönetim panelinden:
+**Ayarlar → Eklentiler → Shopier**
+
+Shopier modülünü aktif edin ve ayarlarına giriş yapın.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-3.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMy5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0zLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkTDvGtrYW4gTGlua2ksIEtpxZ9pc2VsIEVyacWfaW0gQW5haHRhcsSxIChQQVQpLCBPU0IgS3VsbGFuxLFjxLEgQWTEsSAmIMWeaWZyZXNpIiwibG9jYWxlIjoidHIiLCJsYXlvdXQiOnsid2lkdGgiOjEyNDAsImhlaWdodCI6NDgwLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTkyLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjI3NzAxNjEyOTAzMjI1ODEsInkiOjAuMjU2MjUsIngyIjowLjk1MjQxOTM1NDgzODcwOTcsInkyIjowLjM0NzkxNjY2NjY2NjY2NjY1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2MDQ4Mzg3MDk2Nzc0MTksInkiOjAuMjU2MjUsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjI3NzAxNjEyOTAzMjI1ODEsInkiOjAuMzgzMzMzMzMzMzMzMzMzMzYsIngyIjowLjk1MjQxOTM1NDgzODcwOTcsInkyIjowLjQ3NSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjA0ODM4NzA5Njc3NDE5LCJ5IjowLjM4MzMzMzMzMzMzMzMzMzM2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzcwMTYxMjkwMzIyNTgxLCJ5IjowLjUxMDQxNjY2NjY2NjY2NjYsIngyIjowLjk1MjQxOTM1NDgzODcwOTcsInkyIjowLjYwMjA4MzMzMzMzMzMzMzMsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYwNDgzODcwOTY3NzQxOSwieSI6MC41MTA0MTY2NjY2NjY2NjY2LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-3.png" alt="Dükkan Linki, Kişisel Erişim Anahtarı (PAT), OSB Kullanıcı Adı &amp; Şifresi" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Dükkan Linki">Shopier mağazanızın tam bağlantısını girin.</Card>
+  <Card title="2. Kişisel Erişim Anahtarı (PAT)">Shopier panelinde oluşturulan anahtarı girin.</Card>
+  <Card title="3. OSB Kullanıcı Adı &amp; Şifresi">Sipariş bildirimi alanındaki kullanıcı adı ve şifreyi girin.</Card>
+</CardGroup>
+
+## 2. Shopier dükkan linkini alın
+
+1. Shopier hesabınıza giriş yapın.
+2. Dükkan linkinizi kopyalayın.
+3. Yönetim panelindeki **Dükkan Linki** alanına yapıştırın.
+
+Örnek format:
+`www.shopier.com/magazaadi`
+
+> [!NOTE]
+> Sadece mağaza adını yazsanız da çalışabilir, fakat en sağlıklı yöntem tam dükkan linkini girmektir.
+
+## 3. Kişisel erişim anahtarı oluşturun
+
+1. Shopier hesabınızda iki adımlı doğrulamayı aktif edin.
+2. Menüden **Hesap Yönetimi → Kişisel Erişim Anahtarı** bölümüne girin.
+3. Yeni bir kişisel erişim anahtarı oluşturun.
+4. Oluşturduğunuz anahtarı kopyalayın.
+5. Yönetim panelindeki **Kişisel Erişim Anahtarı** alanına yapıştırın.
+
+> [!NOTE]
+> Kendi Shopier hesabınız için entegrasyon yapıyorsanız geliştirici modunu açmanız gerekmez. Kişisel erişim anahtarı yeterlidir.
+
+## 4. OSB kullanıcı adı ve OSB şifresi
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-0.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0wLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkVudGVncmFzeW9ubGFyIE1lbsO8c8O8LCBPdG9tYXRpayBTaXBhcmnFnyBCaWxkaXJpbWkgKE9TQikiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6Mzg4LCJoZWlnaHQiOjY0OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MzQwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA5Mjc4MzUwNTE1NDYzOTE4LCJ5IjowLjQ5NTM3MDM3MDM3MDM3MDM1LCJ4MiI6MC43NSwieTIiOjAuNTU0MDEyMzQ1Njc5MDEyNCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43NzU3NzMxOTU4NzYyODg3LCJ5IjowLjQ5NTM3MDM3MDM3MDM3MDM1LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4xNzUyNTc3MzE5NTg3NjI4NywieSI6MC42MDk1Njc5MDEyMzQ1Njc5LCJ4MiI6MC43NSwieTIiOjAuNjg2NzI4Mzk1MDYxNzI4NCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43NzU3NzMxOTU4NzYyODg3LCJ5IjowLjYwOTU2NzkwMTIzNDU2NzksInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-0.png" alt="Entegrasyonlar Menüsü, Otomatik Sipariş Bildirimi (OSB)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Entegrasyonlar Menüsü">Shopier paneli sol menüsünden Entegrasyonlar sekmesine tıklayın.</Card>
+  <Card title="2. Otomatik Sipariş Bildirimi (OSB)">OSB alt menüsünü açarak kullanıcı adı ve şifre bilgilerini alın.</Card>
+</CardGroup>
+
+1. Shopier hesabınızda **Ek Özellikler → Sipariş Bildirimi** bölümüne girin.
+2. Buradaki **OSB kullanıcı adı** ve **OSB şifresi** bilgilerini alın.
+3. Yönetim panelindeki **OSB Kullanıcı Adı** ve **OSB Şifresi** alanlarına yapıştırın.
+
+> [!IMPORTANT]
+> **Önemli:** OSB yani Otomatik Sipariş Bildirimi eski nesil bir özelliktir. Güncel alternatif webhook sistemidir. Yine de panelinizde bu alanlar bulunduğu için OSB bilgilerini de doldurmanız önerilir.
+
+## 5. Bildirim URL'sini girin
+
+Shopier tarafında webhook, bildirim veya sipariş bildirimi URL'si isteyen bir alan varsa aşağıdaki adresi girin:
+
+```
+https://siteniz.com/process/shopier
+```
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-1.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItc2hvcGllci1vc2ItMS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1zaG9waWVyLW9zYi0xLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IkJpbGRpcmltIER1cnVtdSAoQWt0aWYpLCBCaWxkaXJpbSBVUkwgKENhbGxiYWNrKSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjoxMjg0LCJoZWlnaHQiOjQ1NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTIzNiwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC44NjkyMzE4OTI1MjMzNjQ1LCJ5IjowLjEwNjgyODE5MzgzMjU5OTEyLCJ4MiI6MC45NTcxNjUxMDkwMzQyNjc5LCJ5MiI6MC4xNjE4OTQyNzMxMjc3NTMzLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2NDk1MzI3MTAyODAzNzQsInkiOjAuMTA2ODI4MTkzODMyNTk5MTIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MjgzNDg5MDk2NTczMjA4NSwieSI6MC4yOTYyNTU1MDY2MDc5Mjk1NCwieDIiOjAuODA5MDU2MTcyMTE4MzgwMSwieTIiOjAuMzg0MzYxMjMzNDgwMTc2MiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC44MTY4NDQzMzQxMTIxNDk1LCJ5IjowLjI5NjI1NTUwNjYwNzkyOTU0LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-shopier-osb-1.png" alt="Bildirim Durumu (Aktif), Bildirim URL (Callback)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Bildirim Durumu (Aktif)">Otomatik sipariş bildirimi servisinin aktif olduğunu doğrulayın.</Card>
+  <Card title="2. Bildirim URL (Callback)">https://siteniz.com/process/shopier adresini girin.</Card>
+</CardGroup>
+
+Bu adres, ödeme tamamlandığında sipariş bilgisinin sitenize otomatik olarak gelmesini sağlar.
+
+## 6. Kredi ürünü oluşturun
+
+Shopier panelinde şu bölüme girin:
+**Ürünler → Ürün Listeleme**
+
+1. **Yeni ürün** oluşturun.
+2. Ürün adını kredi miktarıyla birlikte yazın.
+   * `100 Kredi`
+   * `250 Kredi`
+   * `500 Kredi`
+3. Fiyat, açıklama, görsel ve diğer temel bilgileri doldurun.
+4. Ürünü kaydedip listeleyin.
+
+> [!NOTE]
+> Ürün açıklaması zorunlu değildir. Kredi yükleme sistemi için **Sipariş Özelleştirme Notu** alanını doldurmanız da zorunlu değildir.
+
+## 7. E-posta eşleşmesi nasıl çalışır?
+
+Sistem, Shopier ödeme ekranında girilen müşteri e-posta adresini alır ve sitedeki kullanıcı hesabı ile eşleştirir.
+
+Bu yüzden müşterinin:
+* Shopier ödeme ekranında kullandığı e-posta adresi
+* Site hesabındaki e-posta adresi
+
+**aynı olmalıdır.**
+
+> [!WARNING]
+> **Önemli:** Müşteri farklı bir e-posta adresiyle ödeme yaparsa sistem kullanıcıyı bulamaz ve kredi otomatik yüklenmez.
+
+## 8. Test için ne yapılmalı?
+
+1. Shopier mağazanızda düşük tutarlı bir deneme kredi ürünü oluşturun:
+   * `1 Kredi` veya `10 Kredi`
+2. Sitede kayıtlı olduğunuz e-posta adresiyle gerçek bir ödeme yaparak test edin.
+3. Ödeme tamamlandıktan sonra kredinin hesaba otomatik eklendiğini doğrulayın.
+
+Kurulum tamamlandı. Artık Shopier üzerinden kredi satışı yapabilir ve ödemelerden sonra kredilerin otomatik yüklenmesini sağlayabilirsiniz.
+
+[Siparişler](/guides/orders) · [Ödeme yöntemleri genel bakış](/payments/overview) · [Shopier PAT](/payments/shopier-pat)

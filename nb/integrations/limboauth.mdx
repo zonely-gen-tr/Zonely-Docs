@@ -1,0 +1,50 @@
+---
+title: "LimboAuth"
+description: "Innføringskonfigurasjon med Zonely-kontoer på Velocity."
+icon: "/images/doc-icons/baglantilar--limboauth.svg"
+---
+
+LimboAuth gir tilgang til nettstedskontoer på Velocity-proxy. Brukernavn kartlegging **userslist.nick** bruker feltet.
+
+## Installer Velocity-pakker
+
+[Fra LimboAuth installasjonsside](https://github.com/zonely-gen-tr/zonely-limboauth/blob/main/docs/KURULUM.md) Passer til Velocity-versjonen du bruker **LimboAuth** og **LimboAPI** Få distribusjoner. To JAR Filer er Velocity **plugs/** Legg den i mappen. Java-versjonen av proxy bør være kompatibel med pakkene du velger.
+
+## Koble til database
+
+Zonely-panelet **Innstillinger → Database** åpner delen. Få adresse, port, navn og tilgangsinformasjon i din egen database. Den første dannede **plug-ins/limboauth/config.yml** Rediger eksisterende databasedelen i filen.
+
+<div className="zn-developer-code">
+
+```yaml title="LimboAuth · databaseseksjon"
+database:
+  storage-type: MYSQL
+  hostname: 'db.example.com:3306'
+  user: 'zonely_game'
+  password: 'DATABASE_PASSWORD'
+  database: 'zonely'
+```
+
+</div>
+
+**hostname** Verdien inkluderer adressen og porten sammen. Kontonavn **nick**, passord **password** les fra kolonnen. Brukt for AuthMe **subname** Ikke ta med kartet til denne linken.
+
+## Rediger kontoalternativer
+
+<div className="zn-developer-code">
+
+```yaml title="Relevante hovedalternativer"
+main:
+  protect-website-accounts: true
+  password-change-check-millis: 5000
+```
+
+</div>
+
+**beskytte-nettsted-kontoer**klarer å beskytte nettstedskontoer fra å bli slettet fra spillet. **passordendring-check-millis**Refleksjonsområdet for passordendring for å åpne sesjonen. Beskytt eksisterende passordformat; bcrypt og gammel AuthMe SHA Opptegnelser forklares i tilleggsdokumentene.
+
+## Referer til lobbyen
+
+Velocity **Speed.toml** Identifiser din egen lobby server i filen. Etter å ha startet på nytt proxy, sjekk plugin installasjon og SQL lenke. Sjekk proxy server adresser hvis innloggingen ikke er vellykket.
+
+[Offisiell installasjon](https://github.com/zonely-gen-tr/zonely-limboauth) · [AuthMe](/nb/integrations/authme) · [Tilkoblinger og verktøy](/nb/integrations/overview)

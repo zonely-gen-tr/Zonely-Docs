@@ -1,0 +1,25 @@
+---
+title: "Comment"
+description: "Đọc các thông điệp trả lời giao dịch và thông điệp lỗi."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+| HTTP | Mô tả |
+| --- | --- |
+| `200` | The process returned to the response. The results are shown in the reference of the process. |
+| `401` | Key invalid or off API. |
+| `403` | Transaction or registration access was rejected. |
+| `404` | No source. |
+| `405` | The request method is not supported. |
+| `413` | The request body limit was exceeded. |
+| `422` | Invalid request areas or JSON body. |
+| `429` | The request limit was exceeded. Assumption `Retry-After` wait until the time. |
+| `503` | The process failed to complete temporarily. |
+
+Trả lại kết quả của quá trình `status`, `success` và `message` Hãy đọc từ những vùng khác.
+
+```json
+{"status":"success","message":"Đã thêm sản phẩm thành công."}
+```
+
+Hãy kiểm tra danh sách tương ứng trước khi gửi chúng cho yêu cầu đăng ký.

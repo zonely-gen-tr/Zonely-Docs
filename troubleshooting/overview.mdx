@@ -1,0 +1,99 @@
+---
+title: "Sorun Çözümü ve Sıkça Sorulan Sorular"
+description: "Zonely platformunda gerçek destek taleplerine dayanan hızlı teşhis rehberi, kategori bazlı sorun çözümleri ve destek adımları."
+icon: "/images/doc-icons/ui-life-buoy.svg"
+---
+
+Zonely üzerinde karşılaştığınız bir sorunu çözerken önce doğru bileşeni tespit etmek gerekir. Web sitesi, alan adı yönlendirmeleri, oyun sunucusu eklentisi (ZonelyCore/WebSender), veritabanı veya ödeme yöntemleri bağımsız çalışır; birindeki aksaklık diğerlerini doğrudan etkilemez.
+
+<Accordion title="Sonraki adım açılmıyor">
+
+Alan adınızın doğru sunucuya yöneldiğini ve kurulum adresinin HTTPS üzerinden yönlendirmesiz açıldığını kontrol edin.
+
+[Otomatik lisanslama](/getting-started/licenses) · [Zonely nasıl kurulur?](/getting-started/installation)
+
+</Accordion>
+
+---
+
+## Hızlı Teşhis Paneli
+
+Sisteminizde yaşanan sorunun kaynağını doğrudan tespit etmek için ilgili alana odaklanın:
+
+<CardGroup cols={2}>
+  <Card title="WAF & Yükleniyor Ekranı" icon="/images/doc-icons/ui-shield-half.svg" href="/troubleshooting/waf-and-loading-screen-preloader">
+    WAF browser challenge doğrulaması için **yükleniyor ekranını kesinlikle kapatmama** kuralı ve kapatıldığında yaşanan sorunlar.
+  </Card>
+  <Card title="WebSender / RCON" icon="/images/doc-icons/ui-terminal.svg" href="/troubleshooting/websender-rcon-and-command-delivery-problems">
+    Komutlar oyun sunucusuna iletilmiyorsa **TCP 8000** portunun ve güvenlik duvarı izinlerinin kontrolü.
+  </Card>
+  <Card title="DNS ve HTTPS" icon="/images/doc-icons/ui-earth.svg" href="/troubleshooting/domain-and-dns">
+    Alan adınızın DNS kayıtlarını barındırma sağlayıcınızın verdiği hedefle karşılaştırın. HTTPS sertifikasının alan adınızı kapsadığını kontrol edin.
+  </Card>
+  <Card title="AuthMe & Şifreleme" icon="/images/doc-icons/ui-key-round.svg" href="/troubleshooting/authme-limboauth-and-registration-problems">
+    Siteden kayıt olan oyuncuların şifre uyumu için **SHA256** hash'i ve LimboAuth MySQL bağlantısı.
+  </Card>
+  <Card title="E-posta & SMTP" icon="/images/doc-icons/ui-mail.svg" href="/troubleshooting/email-smtp-and-discord-bot-problems">
+    Etkinleştirme e-postaları ulaşmıyorsa SMTP ayarlarını ve SPF ile DKIM kayıtlarını kontrol edin.
+  </Card>
+</CardGroup>
+
+---
+
+## Konulara Göre Sorun Çözüm Sayfaları
+
+800'ü aşkın gerçek müşteri destek talebi ve bilet geçmişinden derlenen detaylı rehberlere aşağıdan ulaşabilirsiniz:
+
+<CardGroup cols={2}>
+  <Card title="WAF ve Yükleniyor Ekranı" icon="/images/doc-icons/ui-shield-half.svg" href="/troubleshooting/waf-and-loading-screen-preloader">
+    Tarayıcı doğrulaması açıkken ekranda takılı kalma, 403 hatası ve tekrarlanan kontroller.
+  </Card>
+  <Card title="Yanlış site ve yönlendirme döngüsü" icon="/images/doc-icons/ui-earth.svg" href="/troubleshooting/domain-and-dns">
+    Başka bir site açılıyorsa veya yönlendirme döngüsü oluşuyorsa DNS hedefini, site klasörünü ve HTTPS yönlendirmelerini inceleyin.
+  </Card>
+  <Card title="Sunucu Bağlantısı ve Giriş Adresi" icon="/images/doc-icons/ui-server.svg" href="/troubleshooting/server-connection-login-address-and-player-status-problems">
+    Oyun sunucusuna `play/oyna` adresi bağlama, özel portlar için SRV kaydı, canlı oyuncu sayısı (Query) ve BungeeCord IP yönlendirme.
+  </Card>
+  <Card title="AuthMe, LimboAuth ve Kayıt" icon="/images/doc-icons/ui-key-round.svg" href="/troubleshooting/authme-limboauth-and-registration-problems">
+    Oyuna girişte 'Yanlış Şifre' hatası, `SHA256` şifreleme eşleştirmesi ve uzak MySQL (Port 3306) izinleri.
+  </Card>
+  <Card title="WebSender ve Komut Teslimatı" icon="/images/doc-icons/ui-terminal.svg" href="/troubleshooting/websender-rcon-and-command-delivery-problems">
+    Connection timed out hataları, Port 8000 erişimi ve oyuncu çevrim dışıyken komutların kaybolmasını önleme.
+  </Card>
+  <Card title="ZonelyCore ve Lisanslama" icon="/images/doc-icons/ui-puzzle.svg" href="/troubleshooting/zonelycore-plugin-and-license-problems">
+    Spigot/Paper sunucu gereksinimi, GUI sandık menü kancaları ve dış IP adresi lisans doğrulaması.
+  </Card>
+  <Card title="Ödeme Yöntemleri ve Webhook" icon="/images/doc-icons/ui-credit-card.svg" href="/troubleshooting/payment-methods-and-webhook-notification-problems">
+    Ödeme bildirimlerini kontrol edin.
+  </Card>
+  <Card title="Tasarım, Tema ve Logo" icon="/images/doc-icons/ui-palette.svg" href="/troubleshooting/design-theme-and-logo-problems">
+    Yüklenen logonun değişmemesi, 90-100 KB boyut sınırları ve `Ctrl + F5` tarayıcı önbellek temizleme adımları.
+  </Card>
+  <Card title="Bedrock ve Mobil Oyuncular" icon="/images/doc-icons/ui-smartphone.svg" href="/troubleshooting/bedrock-floodgate-and-mobile-player-problems">
+    Geyser/Floodgate oyuncularının kayıt olabilmesi için kullanıcı adı regex kuralı (`^\.?[a-zA-Z0-9_]{3,16}$`).
+  </Card>
+  <Card title="E-posta, SMTP ve Discord" icon="/images/doc-icons/ui-mail.svg" href="/troubleshooting/email-smtp-and-discord-bot-problems">
+    Port 587 (TLS) / 465 (SSL) ayrımı, SPF kayıtları ve Discord botu Privileged Gateway Intents yapılandırması.
+  </Card>
+</CardGroup>
+
+---
+
+## Destek talebine ne eklemelisiniz?
+
+Gerçek kullanıcı bilgileri yerine örnek veri kullanın. Görsellerden ve günlüklerden ad, e-posta, IP adresi, oturum bilgisi ve erişim anahtarlarını çıkarın.
+
+Rehberlerdeki adımları uygulamanıza rağmen sorununuz devam ediyorsa, teknik ekibimizin sorununuzu tek yanıtta çözebilmesi için lütfen destek talebinizde aşağıdaki bilgileri eksiksiz iletin:
+
+```text title="Destek Talebi Şablonu"
+1. Alan adınız: play.example.com veya example.com
+2. Sorun ve tam hata metni: konsolda veya ekranda görünen mesaj
+3. Ekran görüntüsü / konsol kaydı: görsel veya kayıt bağlantısı
+4. Sunucu yazılımı ve sürümü: Paper 1.20.4, Purpur 1.21 vb.
+5. Son değişiklik: DNS, eklenti güncellemesi vb.
+6. Hata alınan sayfa veya URL: /process/... veya /login
+```
+
+<Note>
+  Destek taleplerinizde parola, veritabanı şifresi veya API gizli anahtarlarınızı (Secret Key) kesinlikle paylaşmayın. Teknik ekibimiz sizden asla şifrenizi talep etmez.
+</Note>

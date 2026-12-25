@@ -1,0 +1,31 @@
+---
+title: "Problemas com Bedrock, Floodgate e Mobile Player"
+description: "Os jogadores do Bedrock (móvel/consol) não podem se registrar no site, as configurações de regex do nome de usuário do Floodgate e a combinação de UUID."
+icon: "/images/doc-icons/ui-smartphone.svg"
+---
+
+Devido aos plugins deserMC e Floodgate, Minecraft Java pode se conectar ao seu servidor com players móveis (Bedrock).
+
+---
+
+## Problemas e soluções mais frequentes
+
+<AccordionGroup>
+  <Accordion title="Os jogadores de Bedrock recebem um erro de nome de usuário inválido e não podem se registrar.">
+    Uma incompatibilidade frequente nos pedidos de apoio.
+
+    * **Causa raiz:** Floodgate automaticamente adiciona um prefixo aos nomes de usuário para distinguir os jogadores de Bedrock dos jogadores de Java (o prefixo padrão é um ponto: `.PlayerName`, ou um sublinhado: `_PlayerName`). Se o filtro de registro padrão Zonely permite apenas letras e dígitos (`[a-zA-Z0-9]`), o ponto principal ou sublinhado faz com que o formulário mostre *"Username contém caracteres inválidos"*.
+    * **Solução:**
+      1. Zonely Painel de Gestão -> **Configurações → Configurações de registro** Vá para a conta.
+      2. **Nome do usuário Regex (Expressão Editada)** Atualize a regra com a seguinte declaração:
+         ```regex title="Regex compatível com o Bedrock."
+         ^\.?[a-zA-Z0-9_]{3,16}$
+         ```
+      3. Esta regra, um ponto opcional no início do nome de usuário (`.`), então 3 a 16 caracteres letras longas, dígitos e linha de fundo (`_`) permite que você seja encontrado.
+  </Accordion>
+
+  <Accordion title="O jogador de Bedrock não entrega para o jogo quando vem da loja.">
+    * **Separação UUID:** The Floodgate cria um formato especial UUID para não entrar em conflito com os jogadores Java de Bedrock.
+    * **Solução:** Como variável de nome de jogador ao usar WebSender ou ZonelyCore na entrega de comando de loja `%player%` Use parâmetro. Seu servidor `Floodgate-Spigot.jar` Certifique-se de que o plugin está atualizado e circuito.
+  </Accordion>
+</AccordionGroup>

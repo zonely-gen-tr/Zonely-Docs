@@ -1,0 +1,78 @@
+---
+title: "ZonelyCore"
+description: "将Minecraft的账户、储存和犯罪模块连接到该网站。"
+icon: "/images/doc-icons/baglantilar--zonelycore.svg"
+---
+
+ZonelyCore 允许 Minecraft 服务器,用于账户、存储和犯罪模块 Zonely。打开配置文件中的模块。
+
+## 安装插件和依赖性
+
+[安装指南中的区码](https://github.com/zonely-gen-tr/ZonelyCore/blob/main/docs/KURULUM.md) 在服务器版本上获取相应的软件包。 需要 **新闻** 财务报告和已审计财务报表 **占位符 API** 安装版本。 JAR 文件 **plugs/** 创建文件夹的设置文件 。
+
+## 连接到网站数据库
+
+Zonely 面板 **设置 ~ 数据库** 打开该部分。获取您数据库的地址、端口、名称和访问信息。 **plug-ins/ZonelyCore/config.yml** 文件中可用的 **database** 编辑部分。
+
+<div className="zn-developer-code">
+
+```yaml title="插件/ Zonely Core/ config.yml 数据库"
+database:
+  type: "MySQL"
+  require-mysql: true
+  fail-open: false
+  mysql:
+    hikari: true
+    mariadb: false
+    host: "DATABASE_HOST"
+    port: "3306"
+    name: "DATABASE_NAME"
+    username: "DATABASE_USER"
+    password: "DATABASE_PASSWORD"
+```
+
+</div>
+
+**host**, **name**, **username** 财务报告和已审计财务报表 **password** 以您自己的连接填充字段。 选择 MySQL 或 或 双 MariaDB 根据您使用的数据库驱动偏好。
+
+<a id="ceza-sistemi"></a>
+
+## 准备惩罚单元
+
+<div className="zn-developer-code">
+
+```yaml title="插件/ 区域Core/ 配置. yml —— 惩罚"
+punishments:
+  enabled: true
+  allow:
+    ban: true
+    mute: true
+    warning: true
+  history:
+    page-size: 10
+  default-reason: "未提供原因"
+```
+
+</div>
+
+小组讨论会 **添加 上传 = 刑法配置 = 编辑** 从 **系统** 选择提供者。 禁止、 暂停和提醒日志 [处罚](/zh-CN/guides/blocked-users) 随部入.
+
+## 连接商店服务器
+
+管理小组 **存储 ~ 服务器** 打开该部分。添加新的服务器或编辑相应的记录。 **ZonelyCore** 选择链接。 此服务器的符号值位于插件的存储设置中 **网络脚本** 匹配。存储模块的其他选项 [存储指南](https://github.com/zonely-gen-tr/ZonelyCore/blob/main/docs/MAGAZA.md) 完成的根据。
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-core-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1jb3JlLXpoLUNOLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tY29yZS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLmnI3liqHlmaggSVAg5Zyw5Z2ALCDmt7vliqDnq6/lj6MsIOaJmOiCryIsImxvY2FsZSI6InpoLUNOIiwibGF5b3V0Ijp7IndpZHRoIjo3NzMsImhlaWdodCI6NTEyLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo3MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjYwNzQyMTg3NSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjY4OTQ1MzEyNSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjYwNzQyMTg3NSwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjcxMjg5MDYyNSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjc5NDkyMTg3NSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjcxMjg5MDYyNSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjgxODM1OTM3NSwieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjk0NDY3MTYzMDg1OTM3NSwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjgxODM1OTM3NSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tY29yZS5wbmciLCJ6aC1DTiI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLWNvcmUtemgtQ04ucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-core-zh-CN.png" alt="Server IP Address, Add-on Port, Token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 服务器IP地址">在服务器配置中输入计数器。</Card>
+  <Card title="2. 加装入港">在服务器配置中输入计数器。</Card>
+  <Card title="3. 托肯语">在服务器配置中输入计数器。</Card>
+</CardGroup>
+
+选择此注册为产品发送目标。 在重新启动服务器后, 请审查 SQL 链接和您将使用的模块的起始记录。
+
+[犯罪提供方](/zh-CN/guides/addons/penalty-configuration) · [服务器](/zh-CN/guides/servers) · [连接和工具](/zh-CN/integrations/overview)

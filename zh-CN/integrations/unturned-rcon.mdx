@@ -1,0 +1,37 @@
+---
+title: "Unturned RCON"
+description: "匹配未转动的远程控制台与源 RCON 连接 。"
+icon: "/images/doc-icons/baglantilar--unturned-rcon.svg"
+---
+
+连接未转动服务器时设置远程控制台的协议 。 Zonely **RCON** 选项使用源 RCON; 火箭的文本远程控制台不同.
+
+## 选择控制台基础设施
+
+从您的主机或模块文档中学习您服务器中打开的模块。 Basic server settings **Servers/&lt;server-name&gt;/Server/Commands.dat** 位于下; 远程控制台配置取决于所使用的模块。
+
+[火箭/LDM](https://docs.smartlydressedgames.com/zh-CN/stable/servers/rocket.html) 控制台 **ưμ㼯A** 以文本为基础 TCP 用于校验命令的服务。用于连接 Zonely **来源 RCON** 需要一个桥或相容模块。
+
+## 添加相容连接
+
+管理小组 **存储 ~ 服务器** 打开该部分。添加新服务器或编辑相应的记录。未关闭的注册 **RCON** 选择。输入可访问地址, TCP 端口和源代码的校验密码 RCON 服务。
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/conn-rcon-zh-CN.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1yY29uLXpoLUNOLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L2Nvbm4tcmNvbi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLmnI3liqHlmaggSVAg5Zyw5Z2ALCBSQ09OIOW3pui9rCBSQ09OIOWvhueggSIsImxvY2FsZSI6InpoLUNOIiwibGF5b3V0Ijp7IndpZHRoIjo3NzMsImhlaWdodCI6MjYyLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo3MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM3NTE2MTcwNzYzMjYwMDI2LCJ5IjowLjMxNjc5Mzg5MzEyOTc3MDk2LCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuNDc3MDk5MjM2NjQxMjIxNCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjMxNjc5Mzg5MzEyOTc3MDk2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzc1MTYxNzA3NjMyNjAwMjYsInkiOjAuNTIyOTAwNzYzMzU4Nzc4NywieDIiOjAuOTYyNDgzODI5MjM2NzQsInkyIjowLjY4MzIwNjEwNjg3MDIyOSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjUyMjkwMDc2MzM1ODc3ODcsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjAzNzUxNjE3MDc2MzI2MDAyNiwieSI6MC43MjkwMDc2MzM1ODc3ODYzLCJ4MiI6MC45NjI0ODM4MjkyMzY3NCwieTIiOjAuODg5MzEyOTc3MDk5MjM2NiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzU0MjA0Mzk4NDQ3NjA3LCJ5IjowLjcyOTAwNzYzMzU4Nzc4NjMsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9jb25uLXJjb24ucG5nIiwiemgtQ04iOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvY29ubi1yY29uLXpoLUNOLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/conn-rcon-zh-CN.png" alt="Server IP Address, RCON Port, RCON Password" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. 服务器IP地址">在服务器配置中输入计数器。</Card>
+  <Card title="2. RCON港口">在服务器配置中输入计数器。</Card>
+  <Card title="3. RCON密码">在服务器配置中输入计数器。</Card>
+</CardGroup>
+
+根据自己的文档完成桥的未转动命令。 匹配产品发送目标与服务器注册 。
+
+## 查看链接
+
+首个使用模块 **来源 RCON** 比较支持,然后地址: TCP 端口和密码。它不显示源代码 RCON 兼容性可以连接到与文本客户端的"火箭"控制台.
+
+[火箭RCON应用](https://github.com/SmartlyDressedGames/Legally-Distinct-Missile/blob/master/Rocket/Rocket.Core/RCON/RCONServer.cs) · [服务器](/zh-CN/guides/servers#rcon) · [连接和工具](/zh-CN/integrations/overview)

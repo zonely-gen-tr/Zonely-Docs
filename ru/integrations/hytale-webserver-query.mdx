@@ -1,0 +1,49 @@
+---
+title: "Hytale WebServer и поиск"
+description: "Сделайте информацию о сервере Hytale запрашиваемой через WebServer."
+icon: "/images/doc-icons/baglantilar--hytale-webserver-query.svg"
+---
+
+WebServer открывает веб-сервис в Hytale; Query предлагает имя сервера, версию и информацию об игроках из этой службы. Также должны быть установлены два плагина для Query.
+
+## Установите дополнения
+
+[Нитрадо Веб-Серверк](https://github.com/nitrado/hytale-plugin-webserver/releases) и [Нитрадо запрос](https://github.com/nitrado/hytale-plugin-query/releases) файлы **mods/** Поместите его в папку. Проверьте, установлены ли два плагина на стартовых записях.
+
+## Подготовить порт
+
+По умолчанию веб-порт по умолчанию является еще тремя портами игры. Например, игровой порт **5520** веб-порт **5523**. Пользовательские настройки **mods/Nitrado_WebServer/config.json** находятся в файле.
+
+<div className="zn-developer-code">
+
+```json title="Пример, ограниченный обратным прокси на той же машине"
+{
+  "BindHost": "127.0.0.1",
+  "BindPort": 5523
+}
+```
+
+</div>
+
+В этом примере используется локальный адрес прослушивания для обратного прокси-сервера на той же машине.Подготовьте макет внешнего доступа и порт TCP в соответствии с вашим собственным хостингом. WebServer использует TLS; доверие клиента будет сертифицировано или отменено [руководство для администратора](https://github.com/nitrado/hytale-plugin-webserver/blob/main/docs/admin/admin-guide.md) Конфигурация в соответствии с.
+
+## Подготовить запрос
+
+<div className="zn-developer-code">
+
+```http title="Формат запроса API"
+GET /Nitrado/Query HTTP/1.1
+Accept: application/x.hytale.nitrado.query+json;version=1
+```
+
+</div>
+
+Домашний **/Nitrado/Query** по форме. Используйте заголовок JSON Accept, выпущенный на клиенте API. Браузер может отображать вид HTML по тому же адресу.
+
+## Выберите информацию для просмотра
+
+**permissions.json** внутри **Группы.ANONYMOUS** для базового внешнего вида **nitrado.query.web.read.basic** Разрешение может быть добавлено.У плеера есть отдельные разрешения плагина и другие детали; откройте информацию, которую вы будете предлагать самостоятельно.
+
+Проверьте разрешения в ответе 401/403, заголовок Accept в 406, TLS и доступ TCP в случае отказа соединения.
+
+[Запрос API](https://github.com/nitrado/hytale-plugin-query#api-endpoints) · [Подключение к командной строке](/ru/integrations/hytale) · [Соединения и инструменты](/ru/integrations/overview)

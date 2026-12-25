@@ -1,0 +1,56 @@
+---
+title: "SkinsRestorer"
+description: "Förbered vanliga MySQL-butik och anpassade skinn för spelarvyer."
+icon: "/images/doc-icons/baglantilar--skinsrestorer.svg"
+---
+
+SkinsRestorer hanterar spelarvyer. Anslut samma MySQL-information och bordsprefix för att använda vanlig hudbutik på flera servrar.
+
+<Note>
+**Zonely Database Compliance:** SkinsRestorers databasdiagram är anpassat specifikt med Zonely; tack vare extra kolumner som läggs till i systemet fungerar systemet mycket mer optimerat och prestanda. UUID-matcher skapas automatiskt via det registrerade användarkontot på webbplatsen.
+</Note>
+
+## Installera plattformspaket
+
+[SkinsRestorer från poster](https://github.com/SkinsRestorer/SkinsRestorer/releases) Få det paket som passar din egen plattform. JAR i papper / Spilot installation **plugs/** sätta i mappen. Proxy nätverk [Resmî installationssteg](https://skinsrestorer.net/docs/installation) Applicera båda proxy till backend layouten.
+
+## Välj den gemensamma databasen
+
+Zonely panel **Inställningar → Databas** öppna delen. Få adressen, porten, namn och åtkomstinformation i din egen databas. **Integrationsbyggare - SkinsRestorer** öppnar delen. **15.12.6** Lagringstyp i konfiguration **database.type** vald av fältet.
+
+<div className="zn-developer-code">
+
+```yaml title="SkinsRestorer 15.12.6 · relevant avsnitt"
+database:
+  type: MYSQL
+  host: 'db.example.com'
+  port: 3306
+  database: 'zonely'
+  username: 'zonely_game'
+  password: 'DATABASE_PASSWORD'
+  tablePrefix: 'zonely_'
+```
+
+</div>
+
+**TablePrefix: Zoly** Match värdet med den gemensamma anslutningen. Baserat på domännamn i filen som det skapar om du använder en annan version. Starta om och starta om; även bära befintliga hudrekord på övergången till olika typer av lagring.
+
+## Lägg till anpassad look
+
+Du kan skapa en hud som är uppkallad direkt med din egen visuella adress som erbjuder PNG:
+
+<div className="zn-developer-code">
+
+```text title="Exempel på en auktoriserad server eller proxykonsol"
+sr createcustom lobi "https://siteadresin.example/skins/lobi.png" classic
+```
+
+</div>
+
+Ändra adressen i provet med din egen PNG-länk. Actor **/skin set lobi** med den registrerade vyn du kan välja. Gör processen på nätverksinstallationen via proxy som hanterar hud butik.
+
+## Om utseendet inte ändras
+
+Kontrollera plattformspaket och lagringsanslutning först. Jämför hudnamn, direkt PNG-adress och vanlig tabellprefix. Observera att MySQL-registrering kan vara annorlunda med fillagringen.
+
+[Lagringsinställningar](https://skinsrestorer.net/docs/configuration/database) · [Särskilda skinn](https://skinsrestorer.net/docs/features/custom-skins) · [Anslutningar och verktyg](/sv/integrations/overview)

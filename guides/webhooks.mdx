@@ -1,0 +1,99 @@
+---
+title: "Webhooklar"
+description: "Bildirim bağlantısını, tetikleyen olayı ve mesaj içeriğini üç adımda hazırlayın."
+icon: "/images/doc-icons/rehberler--webhooklar.svg"
+---
+
+**Webhooklar** ekranını açın. Satın alma, kredi yükleme veya destek talebi gibi olaylar için bildirim hazırlayabilirsiniz. Her kayıtta hedef bağlantıyı, olayı ve gönderilecek mesajı belirlersiniz.
+
+## Bildirim kaydını bulun
+
+**Webhook Ekle** yeni bildirim ekranını açar. Arama alanından mevcut kaydı bulun; satırdaki işlem menüsünden düzenleyin. Listede olay türünü ve kayıt bilgilerini birlikte kontrol edin.
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/webhooklar-02.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy93ZWJob29rbGFyLTAyLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvd2ViaG9va2xhci0wMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJXZWJob29rIEVrbGUsIEthbmFsIEFyYW1hLCBLYXnEsXRsxLEgS2FuYWxsYXIiLCJsb2NhbGUiOiJ0ciIsImxheW91dCI6eyJ3aWR0aCI6MTQ2NCwiaGVpZ2h0Ijo1MTYsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjE0MTYsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuODQyODk2MTc0ODYzMzg4LCJ5IjowLjA4NzIwOTMwMjMyNTU4MTQsIngyIjowLjkzMTAxMDkyODk2MTc0ODYsInkyIjowLjE2MDg1MjcxMzE3ODI5NDU4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkzNzg0MTUzMDA1NDY0NDgsInkiOjAuMDg3MjA5MzAyMzI1NTgxNCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuOTQxOTM5ODkwNzEwMzgyNSwieSI6MC4wODMzMzMzMzMzMzMzMzMzMywieDIiOjAuOTUyMTg1NzkyMzQ5NzI2OCwieTIiOjAuMTY0NzI4NjgyMTcwNTQyNjIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU5MDE2MzkzNDQyNjIyOSwieSI6MC4wODMzMzMzMzMzMzMzMzMzMywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDI4MDA1NDY0NDgwODc0MzE3LCJ5IjowLjMyNTU4MTM5NTM0ODgzNzIzLCJ4MiI6MC45NzE5OTQ1MzU1MTkxMjU3LCJ5MiI6MC40NzQ4MDYyMDE1NTAzODc2LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3ODgyNTEzNjYxMjAyMTksInkiOjAuMzI1NTgxMzk1MzQ4ODM3MjMsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XX0= */}
+<img src="/images/panel/tools-integrations-guide-20261027/webhooklar-02.png" alt="Webhook Ekle, Kanal Arama, Kayıtlı Kanallar" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Webhook Ekle">Yeni bir Discord veya harici webhook kanalı tanımlamak için çekmeceyi açın.</Card>
+  <Card title="2. Kanal Arama">Tanımlı webhook kayıtları arasında hızlı filtreleme yapın.</Card>
+  <Card title="3. Kayıtlı Kanallar">Aktif bot adı, bağlanan platform, tetikleyici olay türü ve oluşturulma tarihi.</Card>
+</CardGroup>
+
+## Bağlantı bilgilerini girin
+
+**Bağlantı** adımında **Bot Adı**, **Avatar URL**, **Ad** ve **URL** alanlarını hazırlayın. Bot adı göndericide görünür; ad alanını bağlantıyı panelde ayırt etmek için kullanın.
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/webhooklar-01.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy93ZWJob29rbGFyLTAxLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvd2ViaG9va2xhci0wMS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJCb3QgQWTEsSwgQWQsIFVSTCIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjo2OTksImhlaWdodCI6Mjk4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2NTEsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDYxNTE2NDUyMDc0MzkxOTksInkiOjAuNDM5NTk3MzE1NDM2MjQxNiwieDIiOjAuNDkxOTUyNzg5Njk5NTcwOCwieTIiOjAuNTgwNTM2OTEyNzUxNjc3OCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC41MDYyNTg5NDEzNDQ3NzgyLCJ5IjowLjQzOTU5NzMxNTQzNjI0MTYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA2MTUxNjQ1MjA3NDM5MTk5LCJ5IjowLjcxNDc2NTEwMDY3MTE0MSwieDIiOjAuNDkxOTUyNzg5Njk5NTcwOCwieTIiOjAuODU1NzA0Njk3OTg2NTc3MiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC41MDYyNTg5NDEzNDQ3NzgyLCJ5IjowLjcxNDc2NTEwMDY3MTE0MSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNTA5MTIwMTcxNjczODE5NywieSI6MC43MTQ3NjUxMDA2NzExNDEsIngyIjowLjkzOTU1NjUwOTI5ODk5ODYsInkyIjowLjg1NTcwNDY5Nzk4NjU3NzIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTUzODYyNjYwOTQ0MjA2LCJ5IjowLjcxNDc2NTEwMDY3MTE0MSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/tools-integrations-guide-20261027/webhooklar-01.png" alt="Bot Adı, Ad, URL" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Bot Adı">Bildirimde görünecek adı yazın.</Card>
+  <Card title="2. Ad">Bu bağlantıyı panelde ayırt edecek bir ad belirleyin.</Card>
+  <Card title="3. URL">Bildirimlerin gönderileceği kendi webhook bağlantınızı girin.</Card>
+</CardGroup>
+
+Discord'a bildirim gönderecekseniz hedef metin kanalının webhook bağlantısını Discord'daki entegrasyon ayarlarından alın. **URL** alanına kendi bağlantınızı yapıştırın. Avatar kullanacaksanız görsel bağlantısını ilgili alana girin; kullanıcı avatarı için alanın yanındaki değişken açıklamasını izleyin.
+
+## Bildirimi başlatacak olayı seçin
+
+**Olay Türü** adımını açın. Kategorilerden ilgili grubu seçin ve bildirimin hangi harekette gönderileceğini belirleyin.
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/webhooklar-03.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy93ZWJob29rbGFyLTAzLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvd2ViaG9va2xhci0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJCYcSfbGFudMSxIGFkxLFtxLEsIE9sYXkgS2F0ZWdvcmlsZXJpLCBPbGF5IFTDvHLDvCIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjo2OTQsImhlaWdodCI6NjA4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2NDYsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMjI3NjY1NzA2MDUxODc1LCJ5IjowLjA0MTExODQyMTA1MjYzMTU4LCJ4MiI6MC4zNDE0OTg1NTkwNzc4MDk4LCJ5MiI6MC4xMTE4NDIxMDUyNjMxNTc5LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjM1NTkwNzc4MDk3OTgyNzEsInkiOjAuMDQxMTE4NDIxMDUyNjMxNTgsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA1NDc1NTA0MzIyNzY2NTYyNiwieSI6MC4xMjgyODk0NzM2ODQyMTA1NCwieDIiOjAuMTQ5ODU1OTA3NzgwOTc5ODIsInkyIjowLjE4MDkyMTA1MjYzMTU3ODk1LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjE2NDI2NTEyOTY4Mjk5NzEsInkiOjAuMTI4Mjg5NDczNjg0MjEwNTQsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjkwOTIyMTkwMjAxNzI5MSwieSI6MC4yNDgzNTUyNjMxNTc4OTQ3NSwieDIiOjAuOTMzNzE3NTc5MjUwNzIwNCwieTIiOjAuMjc2MzE1Nzg5NDczNjg0MjQsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTQ4MTI2ODAxMTUyNzM3NywieSI6MC4yNDgzNTUyNjMxNTc4OTQ3NSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dfQ== */}
+<img src="/images/panel/tools-integrations-guide-20261027/webhooklar-03.png" alt="Bağlantı adımı, Olay Kategorileri, Olay Türü" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Bağlantı adımı">Bot adı ve hedef bağlantı ayarlarına buradan dönün.</Card>
+  <Card title="2. Olay Kategorileri">Mağaza, Destek, İçerik, Lisans ve Sistem olayları arasında filtreleme yapın.</Card>
+  <Card title="3. Olay Türü">Bildirimin gönderileceği satın alma, kredi yükleme veya destek gibi bir olay seçin.</Card>
+</CardGroup>
+
+Örneğin ürün satın alma bildirimiyle yeni destek talebi bildirimini ayrı kayıtlar olarak hazırlayabilirsiniz. Böylece her olay için farklı kanal ve mesaj kullanırsınız.
+
+## Mesajı düzenleyin
+
+**Mesaj İçeriği** adımında alanları doldurun. Önizleme, mesajın görünümünü düzenlerken değişiklikleri takip etmenizi sağlar.
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/webhooklar-04.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy93ZWJob29rbGFyLTA0LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvd2ViaG9va2xhci0wNC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJEZcSfacWfa2VubGVyaSBHw7ZzdGVyLCBEw7x6ZW5sZXlpY2kgdmUgSlNPTiwgQ2FubMSxIERpc2NvcmQgw5ZuaXpsZW1lLCBNZXNhaiBNZXRuaSAmIFBpbmcsIEVtYmVkIEFsYW5sYXLEsSIsImxvY2FsZSI6InRyIiwibGF5b3V0Ijp7IndpZHRoIjoxMTkxLCJoZWlnaHQiOjEyNjIsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExNDMsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuNDU2NzU5MDI2MDI4NTQ3NDUsInkiOjAuMDkxMTI1MTk4MDk4MjU2NzQsIngyIjowLjU1NjY3NTA2Mjk3MjI5MjIsInkyIjowLjExODA2NjU2MTAxNDI2MzA4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjU2NTA3MTM2ODU5NzgxNjksInkiOjAuMDkxMTI1MTk4MDk4MjU2NzQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MjgyMTE1ODY5MDE3NjMyNCwieSI6MC4wOTExMjUxOTgwOTgyNTY3NCwieDIiOjAuMTA5MTUxOTczMTMxODIyLCJ5MiI6MC4xMTgwNjY1NjEwMTQyNjMwOCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4xMTc1NDgyNzg3NTczNDY3NiwieSI6MC4wOTExMjUxOTgwOTgyNTY3NCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNTgwMTg0NzE4NzIzNzYxNSwieSI6MC4wMjUzNTY1NzY4NjIxMjM2MTQsIngyIjowLjk3OTAwOTIzNTkzNjE4OCwieTIiOjAuMTk0OTI4Njg0NjI3NTc1MywiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45ODU3MjYyODA0MzY2MDc5LCJ5IjowLjAyNTM1NjU3Njg2MjEyMzYxNCwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzNjYwNzg5MjUyNzI4OCwieSI6MC4yMTg3MDA0NzU0MzU4MTYxNywieDIiOjAuNTU1ODM1NDMyNDA5NzM5OCwieTIiOjAuMjkxNjAwNjMzOTE0NDIxNTQsImNvbG9yIjoiI2ZiYmYyNCIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNTY0MjMxNzM4MDM1MjY0NSwieSI6MC4yMTg3MDA0NzU0MzU4MTYxNywidGV4dCI6IjQiLCJjb2xvciI6IiNmYmJmMjQiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM4NjIzMDA1ODc3NDEzOTM1LCJ5IjowLjMzNzU1OTQyOTQ3NzAyMDYsIngyIjowLjU2MDg3MzIxNTc4NTA1NDYsInkyIjowLjkyMDc2MDY5NzMwNTg2MzcsImNvbG9yIjoiI2ZiNzE4NSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNTY5MjY5NTIxNDEwNTc5MywieSI6MC4zMzc1NTk0Mjk0NzcwMjA2LCJ0ZXh0IjoiNSIsImNvbG9yIjoiI2ZiNzE4NSIsIndpZHRoIjoyLCJ1bml0IjoxfV19 */}
+<img src="/images/panel/tools-integrations-guide-20261027/webhooklar-04.png" alt="Değişkenleri Göster, Düzenleyici ve JSON, Canlı Discord Önizleme, Mesaj Metni &amp; Ping, Embed Alanları" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Değişkenleri Göster">&#123;username&#125;, &#123;price&#125;, &#123;product&#125; gibi dinamik değişkenler rehberini açar.</Card>
+  <Card title="2. Düzenleyici ve JSON">Alanlarla düzenleme veya JSON şablonu arasında geçiş yapın.</Card>
+  <Card title="3. Canlı Discord Önizleme">Oluşturduğunuz mesajın Discord kanalında nasıl görüneceğini anlık izleyin.</Card>
+  <Card title="4. Mesaj Metni &amp; Ping">Embed kartının üstünde görünecek standart bildirim metni veya @everyone etiketi.</Card>
+  <Card title="5. Embed Alanları">Yazar (Author), Başlık, Açıklama, Renk, Thumbnail ve Footer yapılandırması.</Card>
+</CardGroup>
+
+| Alan | Kullanımı |
+| --- | --- |
+| Mesaj metni | Kartın üzerinde görünecek düz metin. |
+| Gönderen | Kartın yazar adı ve simgesi. |
+| Başlık ve bağlantı | Mesaj başlığı ve tıklandığında açılacak hedef. |
+| Açıklama | Bildirimin ana içeriği. |
+| Renk | Kartın kenar rengi. |
+| Küçük / büyük görsel | Simge, kapak veya afiş. |
+| Alt bilgi | Kartın altındaki kısa açıklama. |
+
+**Değişkenleri Göster** düğmesinden seçili olaya uygun değerleri alın. Kullanıcı adı, ürün veya tutar gibi değişkenleri mesajda kullanabilirsiniz. Değişkenleri listede gösterilen yazımla ekleyin.
+
+<Accordion title="Hazır mesaj şablonum var">
+  **JSON** sekmesine geçip şablonunuzu yapıştırın. Düzenleyiciye döndüğünüzde alanların ve önizlemenin beklediğiniz gibi göründüğünü kontrol edin.
+</Accordion>
+
+## Bildirimi kaydedin
+
+Bağlantıyı, olay türünü ve önizlemeyi gözden geçirin. **Test Mesajı Gönder**, hedefe örnek bildirim iletir. **Yayınla** kaydı oluşturur; mevcut kayıt düzenleniyorsa **Güncelle** ile değişiklikleri uygulayın.
+
+<Card title="Discord Bot" href="/guides/discord-bot">Sunucu bağlantısı, bot ayarları ve rol eşleştirmesini hazırlayın.</Card>

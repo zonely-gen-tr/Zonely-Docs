@@ -1,0 +1,21 @@
+---
+title: "付款方法和网上通知问题"
+description: "将订单号、金额和币种与支付服务商的记录逐一核对。检查回调地址和签名验证，确保每笔订单只交付一次。"
+icon: "/images/doc-icons/ui-credit-card.svg"
+---
+
+## 检查支付通知
+
+将订单号、金额和币种与支付服务商的记录逐一核对。检查回调地址和签名验证，确保每笔订单只交付一次。
+
+[支付服务商](/zh-CN/payments/overview)
+
+<AccordionGroup>
+  <Accordion title="API 开关和客户端的Token有什么区别?">
+    将这两个值特别地混合 Paddle 融合是一个常见的错误:
+
+    * **现场直播 API 密钥( E)`pdl_live_apikey_...`):** 您的服务器在背景中提供安全发言 Paddle APIs. 互联网档案馆的存檔,存档日期2013-10-02. *API 切换*框中应输入管理面板。
+    * **客户端托肯( T)`live_...`):** 用户浏览器是触发弹出支付窗口的通用密钥( Q)Paddle 结账). *客户端托肯* 输入框中。
+    * 当这两个关键地点改变时,付款窗口将不打开,或采购不能获得批准。
+  </Accordion>
+</AccordionGroup>

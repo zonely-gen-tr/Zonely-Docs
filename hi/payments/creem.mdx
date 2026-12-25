@@ -1,0 +1,206 @@
+---
+title: "Creem"
+description: "अपने क्रेम खाते से कनेक्ट करें; उत्पाद, एपीआई कुंजी और भुगतान अधिसूचना तैयार करें।"
+icon: "/images/doc-icons/odemeler--creem.png"
+---
+
+<img src="/images/payments/merchant-providers-20261028/creem.png" alt="Creem logo" width="56" height="56" style={{background: "#fff", borderRadius: "12px", padding: "6px"}} />
+
+[भुगतान प्रदाता](/hi/payments/overview)
+
+Creem भुगतान **USD** को भुगतान के दौरान साइट पर चयनित मुद्रा पर राशि का अनुवाद USD को किया जाता है। **स्टोर करेंसी → यूनिट** अनुभाग में USD को सक्रिय करता है और रूपांतरण दर की जांच करता है। [मुद्रा सेटिंग्स](/hi/guides/currencies)
+
+[Creem](https://www.creem.io/terms): सेवा की उपलब्धता और भुगतान समर्थित देशों तथा प्रदाता द्वारा खाते की मंज़ूरी पर निर्भर करते हैं। शुरू करने से पहले सत्यापन की आवश्यकताएँ और अपने खाते की शर्तें जाँचें।
+
+## पंजीकरण क्षेत्र
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **API Key** | Live API key that you create from Creem panel. |
+| **Product ID** | One-time product you prepared `prod_` Starting ID. |
+| **Webhook Secret** | Sign key to the notification link you will create in Creem. |
+| **Environment** | For actual collection **live** Select. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-creem-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LWNyZWVtLWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jcmVlbS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBUEkg4KSV4KWB4KSC4KSc4KWALCDgpIngpKTgpY3gpKrgpL7gpKYgSUQsIFdlYmhvb2sg4KSX4KWB4KSq4KWN4KSkLCDgpKrgpLDgpY3gpK/gpL7gpLXgpLDgpKMiLCJsb2NhbGUiOiJoaSIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjI2MiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjExMDY4NzAyMjkwMDc2MzM2LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC4yNzA5OTIzNjY0MTIyMTM3NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjExMDY4NzAyMjkwMDc2MzM2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC4zMTY3OTM4OTMxMjk3NzA5NiwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuNDc3MDk5MjM2NjQxMjIxNCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjMxNjc5Mzg5MzEyOTc3MDk2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC41MjI5MDA3NjMzNTg3Nzg3LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC42ODMyMDYxMDY4NzAyMjksImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC41MjI5MDA3NjMzNTg3Nzg3LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC43MjkwMDc2MzM1ODc3ODYzLCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC44ODkzMTI5NzcwOTkyMzY2LCJjb2xvciI6IiNmYmJmMjQiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuNzI5MDA3NjMzNTg3Nzg2MywidGV4dCI6IjQiLCJjb2xvciI6IiNmYmJmMjQiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9wYXltZW50cy1jb25uZWN0aW9ucy1zaXRlLWd1aWRlLTIwMjYxMDI3L3BheS1jcmVlbS5wbmciLCJoaSI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktY3JlZW0taGkucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-creem-hi.png" alt="API Key, Product ID, Webhook Secret, Environment" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. एपीआई कुंजी">Enter API कुंजी Creem पैनल से।</Card>
+  <Card title="2. उत्पाद ID">Enter ID आपके द्वारा तैयार किए गए एक-बार उत्पाद के prod  से शुरू होती है।</Card>
+  <Card title="3. Webhook रहस्य">आप में बनाए गए अधिसूचना लिंक की हस्ताक्षर कुंजी दर्ज करें Creem.</Card>
+  <Card title="4. पर्यावरण">वास्तविक संग्रह के लिए लाइव का चयन करें।</Card>
+</CardGroup>
+
+## 1. एपीआई कुंजी बनाना
+
+Creem पैनल पर अपना लाइव API कुंजी तैयार करें:
+
+1. Creem प्रबंधन पैनल में लॉगिन करें और बाईं मेनू के नीचे **सेटिंग्स** पृष्ठ पर जाएं।
+2. शीर्ष टैब **API कुंजी** टैब पर क्लिक करें।
+3. **+ न्यू API कुंजी** बटन पर क्लिक करें।
+4. उस विंडो को एक महत्वपूर्ण नाम दें जो प्राधिकरण में खुलता है (जैसे... `Server Adresi`), जिसे **पूर्ण पहुँच** सक्रिय करता है और विकल्प को सक्रिय करता है **एक कुंजी बनाएँ** बटन पर क्लिक करें।
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-01-new-api-key-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAxLW5ldy1hcGkta2V5LWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wMS1uZXctYXBpLWtleS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLgpJXgpYHgpILgpJzgpYAg4KSo4KS+4KSuIOCklOCksCBQZXJtaXNzaW9uICjgpKrgpYLgpLDgpY3gpKMg4KSq4KS54KWB4KSC4KSaKSwg4KSV4KWB4KSC4KSc4KWAIOCkrOCkqOCkvuCkj+CkgSAo4KSV4KWB4KSC4KSc4KWAIOCknOCkqOCksOClh+CknykiLCJsb2NhbGUiOiJoaSIsImxheW91dCI6eyJ3aWR0aCI6NTYzLCJoZWlnaHQiOjQ3MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NTE1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjEyLCJ4MiI6MC45NiwieTIiOjAuNDksImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuMTIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoicmVjdCIsIngiOjAuNywieSI6MC44OCwieDIiOjAuOTYsInkyIjowLjk2LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjg4LCJ0ZXh0IjoiMiIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDEtbmV3LWFwaS1rZXkucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAxLW5ldy1hcGkta2V5LWhpLnBuZyJ9fQ== */}
+<img src="/images/panel/creem-20261028/creem-01-new-api-key-hi.png" alt="Key Name and Permission(Full access), Create key (Key Generate)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. मुख्य सूचना">कुंजी नाम और पूर्ण पहुँच अनुमति सेट करें।</Card>
+  <Card title="2. कुंजी बनाएँ">Click to create a live API key.</Card>
+</CardGroup>
+
+5. स्क्रीन से **API कुंजी बनाई गई** अधिसूचना में कुंजी कॉपी करें और अपने Zonely प्रबंधन पैनल **API कुंजी** में कुंजी कॉपी करें।
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-02-api-key-created-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAyLWFwaS1rZXktY3JlYXRlZC1oaS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDItYXBpLWtleS1jcmVhdGVkLXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuCkquCljeCksOCkpOCkv+CksuCkv+CkquCkvyBBUEkg4KS44KWN4KS14KS/4KSaIChjcmVlbSAuLi4pIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjYwNSwiaGVpZ2h0IjoyNjgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjU1NywiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNiwieSI6MC40NCwieDIiOjAuOTQsInkyIjowLjY1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk0LCJ5IjowLjQ0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDItYXBpLWtleS1jcmVhdGVkLnBuZyIsImhpIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wMi1hcGkta2V5LWNyZWF0ZWQtaGkucG5nIn19 */}
+<img src="/images/panel/creem-20261028/creem-02-api-key-created-hi.png" alt="Copy API Switch (creem_...)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. एपीआई स्विच कॉपी करें">Home `creem_...` कुंजी कॉपी करें.</Card>
+</CardGroup>
+
+## 2. वेबहुक अधिसूचना पता परिभाषा
+
+सेटिंग्स पेज छोड़ने के बिना सीधे वेबहुक अनुभाग में स्विच करें:
+
+1. **सेटिंग्स** मेनू **वेबहुक** टैब पर क्लिक करें।
+2. फॉर्म में बंद **नया वेबहुक**:
+   - **Endpoint URL:** अपनी साइट के नोटिस पते दर्ज करें:
+     ```txt
+     https://siteniz.com/process/creem
+     ```
+   - **घटना प्रकार:** अधिसूचना कार्यक्रम (`checkout.completed` की शुरुआत में) इसे चेक करें।
+3. **वेबहुक बनाएँ** बटन दबाकर लिंक को सेव करें।
+4. अपने प्रबंधन पैनल **Webhook गुप्त** में Zonely की प्रतिलिपि द्वारा बनाई गई वेबहुक (**Webhook गुप्त**) की छिपी कुंजी पर हस्ताक्षर करना।
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-03-new-webhook-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAzLW5ldy13ZWJob29rLWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wMy1uZXctd2ViaG9vay1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJFbmRwb2ludCBVUkwgKGh0dHBzOi8vc2l0ZW5pei5jb20vcHJvY2Vzcy9jcmVlbSksIOCkh+CkteClh+CkguCknyDgpLjgpL/gpLLgpYfgpJXgpY3gpLbgpKggKGNoZWNrb3V0LmZ1bGxkKSwg4KS14KWH4KSs4KS54KWB4KSVIOCkrOCkqOCkvuCkj+CkgSAo4KS14KWH4KSs4KS54KWB4KSVIOCkrOCkqOCkvuCkj+CkgSkiLCJsb2NhbGUiOiJoaSIsImxheW91dCI6eyJ3aWR0aCI6NTYzLCJoZWlnaHQiOjQ3MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NTE1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjE0LCJ4MiI6MC45NiwieTIiOjAuMjQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuMTQsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuNCwieDIiOjAuOTYsInkyIjowLjU0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjQsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoicmVjdCIsIngiOjAuNjUsInkiOjAuODgsIngyIjowLjk2LCJ5MiI6MC45NiwiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC44OCwidGV4dCI6IjMiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTAzLW5ldy13ZWJob29rLnBuZyIsImhpIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wMy1uZXctd2ViaG9vay1oaS5wbmcifX0= */}
+<img src="/images/panel/creem-20261028/creem-03-new-webhook-hi.png" alt="Endpoint URL (https://siteniz.com/process/creem), Event Selection (checkout.completed), Create webhook (Webhook Create)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={3}>
+  <Card title="1. एंडपॉइंट यूआरएल">`https://siteniz.com/process/creem` मार्ग दर्ज करें।</Card>
+  <Card title="2. घटना चयन">`checkout.completed` घटना का चयन करें।</Card>
+  <Card title="3. वेबहुक बनाएँ">Click to create a webhook record.</Card>
+</CardGroup>
+
+## 3. उत्पाद निर्माण और उत्पाद ID मूल्य अधिग्रहण
+
+Creem अवसंरचना में भुगतान शुरू करने के लिए एक उत्पाद तैयार किया जाना चाहिए और इस उत्पाद की आईडी (**उत्पाद ID**) को लिया जाना चाहिए:
+
+1. बाएं मेनू **COMMERCE** हेडर **घर** के तहत टैब पर क्लिक करें।
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-04-products-menu-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0LXByb2R1Y3RzLW1lbnUtaGkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0LXByb2R1Y3RzLW1lbnUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiQ09NTUVSQ0Ug4KS24KWA4KSw4KWN4KS34KSVIOCklOCksCDgpIngpKTgpY3gpKrgpL7gpKYg4KSf4KWI4KSsIOCkrOCkvuCkj+CkgiDgpK7gpYfgpKjgpYIg4KSu4KWH4KSCIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjI2OCwiaGVpZ2h0IjoyMDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjIyMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wOCwieSI6MC4yOCwieDIiOjAuODgsInkyIjowLjU2LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjg4LCJ5IjowLjI4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDQtcHJvZHVjdHMtbWVudS5wbmciLCJoaSI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDQtcHJvZHVjdHMtbWVudS1oaS5wbmcifX0= */}
+<img src="/images/panel/creem-20261028/creem-04-products-menu-hi.png" alt="COMMERCE Title and Products Tab in Left Menu" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. उत्पाद मेनू">Go को छोड़े गए मेनू में COMMERCE के तहत उत्पाद पृष्ठ पर जाएं।</Card>
+</CardGroup>
+
+2. ऊपरी दाहिने कोने में रखा गया **+ नया उत्पाद** बटन पर क्लिक करें।
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-04b-new-product-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0Yi1uZXctcHJvZHVjdC1oaS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDQtcHJvZHVjdHMtbWVudS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiIrIOCkqOCkjyDgpIngpKTgpY3gpKrgpL7gpKYg4KSc4KWL4KSh4KS84KWH4KSCIOCkrOCkn+CkqCDgpJXgpYcg4KS44KS+4KSlIOCkqOCkr+CkviDgpIngpKTgpY3gpKrgpL7gpKYiLCJsb2NhbGUiOiJoaSIsImxheW91dCI6eyJ3aWR0aCI6MjYzLCJoZWlnaHQiOjEyMywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjE1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjI4LCJ5IjowLjIsIngyIjowLjkyLCJ5MiI6MC44LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkyLCJ5IjowLjIsInRleHQiOiIyIiwiY29sb3IiOiIjMTBiOTgxIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNGItbmV3LXByb2R1Y3QucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA0Yi1uZXctcHJvZHVjdC1oaS5wbmcifX0= */}
+<img src="/images/panel/creem-20261028/creem-04b-new-product-hi.png" alt="+ New product Add New Product with Button" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="2. + नया उत्पाद">नई उत्पाद निर्माण विंडो खोलें।</Card>
+</CardGroup>
+
+3. उत्पाद निर्माण के रूप में:
+   - **नाम:** उत्पाद का नाम दर्ज करें (जैसे `Server Kredi`)।
+- **मूल्य निर्धारण:** भुगतान का प्रकार **एक बार**, मुद्रा **USD** सेलेक्ट।
+   - **कर मूल्य में शामिल:** उस विकल्प को सक्रिय करता है जो इंगित करता है कि कर में कीमत शामिल है।
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-05-create-product-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA1LWNyZWF0ZS1wcm9kdWN0LWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNS1jcmVhdGUtcHJvZHVjdC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLgpIngpKTgpY3gpKrgpL7gpKYg4KSV4KS+IOCkqOCkvuCkriDgpJTgpLAg4KSu4KWC4KSy4KWN4KSvIOCkqOCkv+CksOCljeCkp+CkvuCksOCkoyAo4KSP4KSVIOCkrOCkvuCksCwgVVNELCDgpJXgpLAg4KSu4KWC4KSy4KWN4KSvIOCkruClh+CkgiDgpLbgpL7gpK7gpL/gpLIpIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjQ4MywiaGVpZ2h0Ijo1MzgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjQzNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNCwieSI6MC4xNiwieDIiOjAuOTYsInkyIjowLjI3LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2LCJ5IjowLjE2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjUyLCJ4MiI6MC45NiwieTIiOjAuOTYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuNTIsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNS1jcmVhdGUtcHJvZHVjdC5wbmciLCJoaSI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDUtY3JlYXRlLXByb2R1Y3QtaGkucG5nIn19 */}
+<img src="/images/panel/creem-20261028/creem-05-create-product-hi.png" alt="Product Name and Pricing (One-time, USD, Tax included in price)" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. उत्पाद का नाम">उत्पाद का नाम (जैसे क्रेडिट दर्ज करें)</Card>
+  <Card title="2. मूल्य निर्धारण">Set विकल्प एक समय में शामिल, USD और Tax.</Card>
+</CardGroup>
+
+4. दाहिने तरफ अमूर्त कार्ड में स्थित **उत्पाद** बटन दबाकर उत्पाद को सहेजें।
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-05b-summary-create-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA1Yi1zdW1tYXJ5LWNyZWF0ZS1oaS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDUtY3JlYXRlLXByb2R1Y3Qtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi4KS44KS+4KSw4KS+4KSC4KS2IOCkquCliOCkqOCksiDgpJTgpLAg4KSJ4KSk4KWN4KSq4KS+4KSmIOCkrOCkn+CkqCDgpKzgpKjgpL7gpI/gpIEiLCJsb2NhbGUiOiJoaSIsImxheW91dCI6eyJ3aWR0aCI6MjgzLCJoZWlnaHQiOjE4MywiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MjM1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjE2LCJ5IjowLjMyLCJ4MiI6MC43OCwieTIiOjAuNjgsImNvbG9yIjoiIzEwYjk4MSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzgsInkiOjAuMzIsInRleHQiOiIzIiwiY29sb3IiOiIjMTBiOTgxIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNWItc3VtbWFyeS1jcmVhdGUucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA1Yi1zdW1tYXJ5LWNyZWF0ZS1oaS5wbmcifX0= */}
+<img src="/images/panel/creem-20261028/creem-05b-summary-create-hi.png" alt="Summary Panel and Create product Button" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="3. उत्पाद बनाना">उत्पाद को बचाओ और सारांश फॉर्म को पूरा करें।</Card>
+</CardGroup>
+
+5. उत्पाद बनाने के बाद, अपने उत्पाद पर सूचीबद्ध क्लिक करें। उत्पाद विवरण विंडो दाहिने तरफ खोला गया **उत्पाद ID** मान (`prod_`) दबाकर अद्वितीय आईडी बटन के साथ शुरू हो जाओ और Zonely प्रबंधन पैनल **उत्पाद ID** में इसे पेस्ट करें।
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-06-product-id-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA2LXByb2R1Y3QtaWQtaGkucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA2LXByb2R1Y3QtaWQtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0Ijoi4KSV4KWN4KSw4KWH4KSh4KS/4KSfIOCkieCkpOCljeCkquCkvuCkpiDgpLXgpL/gpLjgpY3gpKTgpL7gpLAg4KSU4KSwIOCkieCkpOCljeCkquCkvuCkpiBJRCAocHJvZCAuLi4pIOCkleClieCkquClgCIsImxvY2FsZSI6ImhpIiwibGF5b3V0Ijp7IndpZHRoIjo1NDIsImhlaWdodCI6MjczLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo0OTQsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQsInkiOjAuNjUsIngyIjowLjk2LCJ5MiI6MC45MywiY29sb3IiOiIjMTBiOTgxIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NiwieSI6MC42NSwidGV4dCI6IjEiLCJjb2xvciI6IiMxMGI5ODEiLCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA2LXByb2R1Y3QtaWQucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA2LXByb2R1Y3QtaWQtaGkucG5nIn19 */}
+<img src="/images/panel/creem-20261028/creem-06-product-id-hi.png" alt="Credit Product Detail and Product ID (prod_...) Copy" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. उत्पाद ID कॉपी">Copy उत्पाद ID मान prod . के साथ शुरू</Card>
+</CardGroup>
+
+## 4. लाइव स्टोर और प्रमाणीकरण (Identity Verification)
+
+अपने Creem खाते को प्राप्त करने और लाइव (live) स्टोर करने के लिए और वास्तविक भुगतान स्वीकार करने में सक्षम होने के लिए, आपको प्रमाणीकरण चरण को पूरा करने की आवश्यकता है:
+
+1. Creem प्रबंधन पैनल **अपने पहले भुगतान के लिए पथ** के होम पेज पर स्थित है।
+2. पहला कदम **अपना व्यवसाय विवरण जोड़ें** (उदाहरण के लिए और परिचालन विवरण) और तीसरे कदम **अपना उत्पाद बनाएं** स्टोर लाइव संग्रह **आपकी पहचान** खोलने के लिए नियंत्रण सूची में पूरा करने के बाद अपना कदम ढूंढें।
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-07-verify-identity-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA3LXZlcmlmeS1pZGVudGl0eS1oaS5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDctdmVyaWZ5LWlkZW50aXR5LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IuCkheCkquCkqOClgCDgpKrgpLngpLLgpYAg4KSt4KWB4KSX4KSk4KS+4KSoIOCkuOClguCkmuClgCDgpK7gpYfgpIIg4KSq4KSlIOCkheCkquCkqOClgCDgpKrgpLngpJrgpL7gpKgg4KSa4KSw4KSjIOCkuOCkpOCljeCkr+CkvuCkquCkv+CkpCDgpJXgpLDgpYfgpIIiLCJsb2NhbGUiOiJoaSIsImxheW91dCI6eyJ3aWR0aCI6NTA4LCJoZWlnaHQiOjE1OCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NDYwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0LCJ5IjowLjEyLCJ4MiI6MC45NiwieTIiOjAuODgsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYsInkiOjAuMTIsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNy12ZXJpZnktaWRlbnRpdHkucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA3LXZlcmlmeS1pZGVudGl0eS1oaS5wbmcifX0= */}
+<img src="/images/panel/creem-20261028/creem-07-verify-identity-hi.png" alt="Path to your first payment list Verify your identity Step" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. अपनी पहचान सत्यापित करें">Find the प्रमाणीकरण कदम in the control list.</Card>
+</CardGroup>
+
+3. **मेरी पहचान** बटन पर क्लिक करें। अपने आधिकारिक आईडी दस्तावेज़ (TC ID Card, Ehlity या पासपोर्ट) को अपलोड करके अनुमोदन प्रक्रिया को पूरा करें और ड्रॉप-डाउन पर एक त्वरित सेल्फी शॉट। पुष्टि के बाद, आपका स्टोर लाइव वातावरण में भुगतान करना शुरू कर देता है।
+
+<a className="zn-doc-figure" href="/images/panel/creem-20261028/creem-07b-verify-button-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA3Yi12ZXJpZnktYnV0dG9uLWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9jcmVlbS0yMDI2MTAyOC9jcmVlbS0wNy12ZXJpZnktaWRlbnRpdHktc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiTGl2ZW5pbmcg4KSV4KWHIOCksuCkv+CkjyDgpK7gpYfgpLDgpYAg4KSq4KS54KSa4KS+4KSoIOCkrOCkn+CkqCDgpLjgpKTgpY3gpK/gpL7gpKrgpL/gpKQg4KSV4KSw4KWH4KSCIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjI2MywiaGVpZ2h0IjoxNTgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjIxNSwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4yNCwieSI6MC4yMiwieDIiOjAuOTUsInkyIjowLjc4LCJjb2xvciI6IiMxMGI5ODEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1LCJ5IjowLjIyLCJ0ZXh0IjoiMiIsImNvbG9yIjoiIzEwYjk4MSIsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvY3JlZW0tMjAyNjEwMjgvY3JlZW0tMDdiLXZlcmlmeS1idXR0b24ucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL2NyZWVtLTIwMjYxMDI4L2NyZWVtLTA3Yi12ZXJpZnktYnV0dG9uLWhpLnBuZyJ9fQ== */}
+<img src="/images/panel/creem-20261028/creem-07b-verify-button-hi.png" alt="Verify my identity Button for Livening" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="2. मेरी पहचान सत्यापित करें">अपने स्टोर को अपनी पहचान दस्तावेज़ और सेल्फी अपलोड करके लाइव करें।</Card>
+</CardGroup>
+
+## 5. भुगतान प्रदाता
+
+प्रदाता के पैनल में भुगतान की तारीखें और शुल्क देखें। बिल और कर संबंधी अपनी ज़िम्मेदारियाँ अलग से जाँचें।
+
+## भुगतान सूचना कनेक्ट करें
+
+खुला और **कॉलबैक URL** के साथ पंजीकरण **संपादित करें** पते की प्रतिलिपि बनाएँ। वेबहुक के URL क्षेत्र को अपडेट करें कि आपने इस पूर्ण पते के साथ Creem में बनाया है। पता **विधि=** विभाजन सहित पूरे कनेक्शन का उपयोग करें। वेबहुक **Webhook गुप्त** मान के बारे में Zonely में पंजीकृत होना चाहिए।
+
+<Tip>
+प्रबंधन पैनल **परीक्षण कनेक्शन** बटन तुरंत API कुंजी को नियंत्रित करता है जो आप Creem API से प्रवेश और उत्पाद ID को नियंत्रित करता है।
+</Tip>
+
+इस संबंध में राशि Zonely में आदेश के अनुसार निर्धारित की जाती है; Creem **एक बार** और **घर** में उत्पाद के रूप में रहना चाहिए।
+
+[Payments](/hi/guides/payments)

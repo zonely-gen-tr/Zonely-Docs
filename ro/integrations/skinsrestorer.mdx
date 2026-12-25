@@ -1,0 +1,56 @@
+---
+title: "Restaurant de piele"
+description: "Pregătiți magazinul MySQL comun și pieile personalizate pentru vizualizarea jucătorilor."
+icon: "/images/doc-icons/baglantilar--skinsrestorer.svg"
+---
+
+SkinsRestorer gestionează vizualizările jucătorilor. Conectați aceleași informații MySQL și prefixul mesei pentru a utiliza magazinul de piele comun pe mai multe servere.
+
+<Note>
+**Conformitate baza de date Zonely:** SkinsRestorer Zonely; Datorită coloane suplimentare adăugate la sistem, sistemul funcționează mult mai optimizat și performanță. UUID meciurile sunt create automat prin contul de utilizator înregistrat pe site.
+</Note>
+
+## Instalează pachetul de platforme
+
+[SkinsRestorer de la posturi](https://github.com/SkinsRestorer/SkinsRestorer/releases) Obține pachetul care se potrivește propria platformă. JAR în instalație hârtie/spigot **plugs/** pus în folder. Proxi rețea [pasi de instalare resmî](https://skinsrestorer.net/docs/installation) Aplicați ambele proxy la aspectul de backend.
+
+## Select the common database
+
+Zonely Panou **Configurări → Baza de date** deschide partea. Obțineți adresa, portul, numele și informațiile de acces ale bazei de date proprii. **Integrare Constructor → SkinsRestorer** deschideți partea. **15.12.6** Stocare tip în configurare **tip bază de date.** selectat de câmp.
+
+<div className="zn-developer-code">
+
+```yaml title="Restaurator de piele 15.12.6 · secțiunea relevantă"
+database:
+  type: MYSQL
+  host: 'db.example.com'
+  port: 3306
+  database: 'zonely'
+  username: 'zonely_game'
+  password: 'DATABASE_PASSWORD'
+  tablePrefix: 'zonely_'
+```
+
+</div>
+
+**Prefix tabel: zonal** Potrivire valoare cu conexiunea comună. Bazat pe numele de domenii din fișierul pe care îl creează dacă utilizați o altă versiune. Reboot și repornirea; de asemenea, transporta înregistrările cutanate existente pe tranziția la diferite tipuri de stocare.
+
+## Adăugaţi aspectul personalizat
+
+Puteți crea o piele care este numit direct cu propria adresă vizuală care oferă PNG:
+
+<div className="zn-developer-code">
+
+```text title="Exemplu pentru un server autorizat sau o consolă proxy"
+sr createcustom lobi "https://siteadresin.example/skins/lobi.png" classic
+```
+
+</div>
+
+Schimba adresa din eșantion cu propriul link PNG. Actor **/skin set lobi** cu vizualizarea înregistrată puteți alege. Face procesul de instalare a rețelei prin proxy care gestionează magazinul de piele.
+
+## If the appeathing does not change
+
+Verificați pachetul platformei și conexiunea la stocare mai întâi. Comparați numele pielii, adresa directă PNG și prefixul comun al tabelului. Rețineți că înregistrarea MySQL poate fi diferită cu stocarea fișierului.
+
+[Configurări de stocare](https://skinsrestorer.net/docs/configuration/database) · [Piei speciale](https://skinsrestorer.net/docs/features/custom-skins) · [Conexiuni și unelte](/ro/integrations/overview)

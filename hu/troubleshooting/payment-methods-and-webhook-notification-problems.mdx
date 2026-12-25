@@ -1,0 +1,21 @@
+---
+title: "Fizetési módszerek és webhorog bejelentési problémák"
+description: "Vesse össze a rendelési azonosítót, az összeget és a pénznemet a szolgáltató adataival. Ellenőrizze az értesítési címet és az aláírást. Minden rendelést csak egyszer teljesítsen."
+icon: "/images/doc-icons/ui-credit-card.svg"
+---
+
+## Fizetési értesítések ellenőrzése
+
+Vesse össze a rendelési azonosítót, az összeget és a pénznemet a szolgáltató adataival. Ellenőrizze az értesítési címet és az aláírást. Minden rendelést csak egyszer teljesítsen.
+
+[Fizetési szolgáltatók](/hu/payments/overview)
+
+<AccordionGroup>
+  <Accordion title="Mi a különbség az API Switch és a Clientside Token között?">
+    E két érték összekeverése különösen a következő két értékkel: Paddle az integráció gyakori hiba:
+
+    * **Élő API Kulcs (`pdl_live_apikey_...`):** A kiszolgáló biztonságos beszédet biztosít a háttérben a Paddle API-val. * API Switch * box kell írni a menedzsment panel.
+    * **Clientside Token (`live_...`):** A felhasználó böngészője az általános kulcs, amely elindítja a felugró fizetési ablak (Paddle * A kliens- side Token * -t be kell írni a dobozba.
+    * Ha ez a két kulcsfontosságú hely megváltozik, a fizetési ablak nem nyílik meg, vagy a vásárlás nem engedélyezhető.
+  </Accordion>
+</AccordionGroup>

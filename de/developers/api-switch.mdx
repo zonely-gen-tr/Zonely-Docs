@@ -1,0 +1,21 @@
+---
+title: "API Switch"
+description: "Zugriff auf bestehende API-Transaktionen mit Schlüssel im Management-Panel."
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+Management-Panel **API Schlüssel** Öffnen Sie die Seite. Aktivieren Sie den API-Status und kopieren Sie Ihren Schlüssel.
+
+Fügen Sie den folgenden Header hinzu, wenn Sie Anfragen an bestehende GET und POST-Adressen senden:
+
+```http
+X-API-Key: ANAHTARINIZ
+```
+
+Der Partnercontroller `Authorization: Bearer ANAHTARINIZ` kann ebenfalls verwendet werden. Die Anfrageadressen und Transaktionsparameter werden auf den Referenzseiten angezeigt. Für wichtige Anfragen müssen Sie keine Browsersitzung oder Formularverifizierung senden.
+
+Der API-Schlüssel verarbeitet die Verwaltungsautorität Ihrer Website. Speichern Sie Ihren Schlüssel auf Ihrem Server. Aktualisieren Sie Ihre Links mit neuem Wert, wenn Sie erneuern.
+
+## Antragslimit
+
+Die durchschnittlichen 2 Anfragen pro Sekunde pro Schlüssel sind 30 Anfragen in Kurzzeitdichte. `429` in Antwort `Retry-After` warten bis zu den angegebenen Sekunden.

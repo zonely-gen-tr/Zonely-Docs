@@ -1,0 +1,147 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kullanıcı tam görünümü",
+    "version": "2026-10-27",
+    "description": "Kullanıcı tam görünümü işleminin istek ve yanıt alanları."
+  },
+  "servers": [
+    {
+      "url": "https://example.com",
+      "description": "Örnek alan adı — kendi Zonely kurulumunuzla değiştirin"
+    }
+  ],
+  "paths": {
+    "/Files/Controllers/ControllersAll.php": {
+      "get": {
+        "operationId": "Skin_FullSkin",
+        "parameters": [
+          {
+            "name": "main",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Skin"
+              ],
+              "default": "Skin"
+            },
+            "example": "Skin",
+            "description": "Bu işlemin modülü."
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "FullSkin"
+              ],
+              "default": "FullSkin"
+            },
+            "example": "FullSkin",
+            "description": "Modülle birlikte gönderilecek işlem adı."
+          },
+          {
+            "name": "player",
+            "in": "query",
+            "required": true,
+            "description": "Görseli alınacak kullanıcı adı.",
+            "schema": {
+              "type": "string",
+              "default": "Zonely"
+            },
+            "example": "Zonely"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "PNG görseli.",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --request GET \\\n  --url \"https://siteadresiniz.example/Files/Controllers/ControllersAll.php?main=Skin&container=FullSkin\" \\\n  --header \"X-API-Key: $ZONELY_API_KEY\""
+          }
+        ],
+        "security": [
+          {},
+          {
+            "ApiKey": []
+          }
+        ],
+        "summary": "Kullanıcı tam görünümü"
+      }
+    }
+  },
+  "x-zonely-evidence": {
+    "verification": "historical-response",
+    "historicalDate": "2026-10-16",
+    "sourceCheckedAt": "2026-10-27",
+    "liveExecuted": false,
+    "sources": [
+      {
+        "file": "Files/Src/MVC/Admin/TemplateRuntime/SourcesReadable/Pages/main.shop.php",
+        "line": 237
+      },
+      {
+        "file": "Files/Src/MVC/Drawers/TemplateRuntime/SourcesReadable/Licenses/license_skin_user_update.php",
+        "line": 38
+      },
+      {
+        "file": "Files/Src/MVC/Drawers/TemplateRuntime/SourcesReadable/Store/product_copy.php",
+        "line": 1063
+      },
+      {
+        "file": "Files/Src/MVC/Drawers/TemplateRuntime/SourcesReadable/Store/product_search.php",
+        "line": 1104
+      },
+      {
+        "file": "Files/Src/MVC/Drawers/TemplateRuntime/SourcesReadable/Store/product_search.php",
+        "line": 2140
+      },
+      {
+        "file": "Files/Src/MVC/Drawers/TemplateRuntime/SourcesReadable/Store/product_update.php",
+        "line": 1065
+      },
+      {
+        "file": "Files/Src/MVC/Fragments/Pages/Main/main.user/data/load_profile_id.php",
+        "line": 36
+      },
+      {
+        "file": "Files/Src/MVC/Fragments/Pages/Profiles/profiles.mycosmetics/data/load_product_type.php",
+        "line": 44
+      },
+      {
+        "file": "Files/Src/MVC/TemplateRuntime/SourcesReadable/Pages/Main/main.shop.php",
+        "line": 1155
+      },
+      {
+        "file": "Files/Src/MVC/TemplateRuntime/SourcesReadable/Pages/Main/main.shop.php",
+        "line": 1633
+      }
+    ]
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Yönetim panelindeki API anahtarınız."
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+---
+title: "Bedrock, Áramkapu és Mobile Player problémák"
+description: "A Bedrock (mobil / konzol) játékosok nem regisztrálhatnak a weboldalon, a Floodgate felhasználói név regex beállítások és UUID egyezés."
+icon: "/images/doc-icons/ui-smartphone.svg"
+---
+
+A dezertált és a szökőkapu-bővítmények miatt Minecraft Java csatlakozhat a szerverhez mobil (Bedrock) játékosokkal. Ha azonban a weboldal felhasználói név szűrők nem fogadják el a mobiljátékosok különleges karaktereit, nincs regisztráció hiba.
+
+---
+
+## A leggyakrabban feltett problémák és megoldások
+
+<AccordionGroup>
+  <Accordion title="A Bedrock játékosok Érvénytelen felhasználónév hibát kapnak, és nem tudnak regisztrálni">
+    A támogatási kérelmekben gyakran inkompatibilitás.
+
+    * **Miért Root:** A Floodgate plugin ad egy automatikus előtag minden felhasználó nevét, hogy külön Bedrock játékosok Java játékosok (a pont, hogy előtag: `.PlayerName` vagy alsó sorban: `_PlayerName`). Standard felhasználói név szűrő Zonely A regisztráció képernyője csak betűkre és számokra (`[a-zA-Z0-9]`Ha megengedett, a bejegyzés a pont vagy alsor miatt az elején * "A felhasználó neve érvénytelen karaktereket tartalmaz" * hiba van megadva.
+    * **Oldatos injekció:**
+      1. Zonely Vezetői testület - > **Beállítások → Regisztrációs beállítások** Menj a számlához.
+      2. **Felhasználónév Regex (szerkesztett kifejezés)** Frissítse a szabályt a következő nyilatkozattal:
+         ```regex title="Ajánlott Bedrock- kompatibilis Regex"
+         ^\.?[a-zA-Z0-9_]{3,16}$
+         ```
+      3. Ez a szabály; a felhasználó nevének elején egy opcionális hely (`.`), majd 3-16 karakter hosszú betűk, számjegyek és a végén (`_`) Lehetővé teszi, hogy megtaláljanak.
+  </Accordion>
+
+  <Accordion title="A Bedrock játékos nem szállít a játék, ha jön a boltból">
+    * **Áramkapu UUID Elválasztás:** A Áradatkapu különleges UUID formátum, hogy ne ütközjön Java játékosok Bedrock.
+    * **Oldatos injekció:** A játékos neve változó, amikor a WebSender vagy a ZonelyCore a bolt parancs szállítás `%player%` A paraméter használata. A kiszolgáló `Floodgate-Spigot.jar` Győződjön meg róla, hogy a plugin up- to- date és áramkör.
+  </Accordion>
+</AccordionGroup>

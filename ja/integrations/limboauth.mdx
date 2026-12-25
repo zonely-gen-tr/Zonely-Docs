@@ -1,0 +1,50 @@
+---
+title: "ライブラリ"
+description: "ヴェロシティのゾーンリーアカウントで導入設定"
+icon: "/images/doc-icons/baglantilar--limboauth.svg"
+---
+
+LimboAuth は、Velocity プロキシでサイトアカウントにアクセスします。ユーザ名マッピング **userslist.nick** はフィールドを使用します。
+
+## ヴェロシティーパッケージをインストール
+
+[LimboAuth インストールページから](https://github.com/zonely-gen-tr/zonely-limboauth/blob/main/docs/KURULUM.md) は、**ライブラリ** と **リンボア** の配布物を取得します。2 JAR ファイルは、Velocity **plugs/** フォルダに置く。プロキシの Java バージョンは、選択したパッケージと互換性があります。
+
+## データベースを接続する
+
+Zonely パネル **設定 → データベース** は、その部分を開きます。 自分のデータベースのアドレス、ポート、名前、アクセス情報を取得します。 最初に形成された **plug-ins/limboauth/config.yml** ファイルの既存のデータベースセクションを編集します。
+
+<div className="zn-developer-code">
+
+```yaml title="LimboAuth・データベースセクション"
+database:
+  storage-type: MYSQL
+  hostname: 'db.example.com:3306'
+  user: 'zonely_game'
+  password: 'DATABASE_PASSWORD'
+  database: 'zonely'
+```
+
+</div>
+
+**hostname** 値はアドレスとポートを一緒に含んでいます。 口座名 **nick**、パスワード **password** は列から読みます。 AuthMe **subname** に使用して、このリンクにマップを運ぶ必要はありません。
+
+## 編集アカウントオプション
+
+<div className="zn-developer-code">
+
+```yaml title="関連する主なオプション"
+main:
+  protect-website-accounts: true
+  password-change-check-millis: 5000
+```
+
+</div>
+
+**保護サイトアカウント**manages は、サイトアカウントをゲームから削除しないようにします。 **パスワード変更チェックミル**The は、パスワード変更の反映範囲で、セッションを開きます。 既存のパスワードフォーマットを保護します。 暗号化と古いAuthMe SHA レコードは、アドオン文書で説明されます。
+
+## ロビー参照
+
+Velocity **速度。toml** は、ファイル内の独自のロビーサーバーを識別します。 プロキシを再起動した後、プラグインのインストールとSQLリンクを確認します。 ログインが成功しない場合は、プロキシサーバーアドレスを確認してください。
+
+[オフィシャルインストール](https://github.com/zonely-gen-tr/zonely-limboauth) · [AuthMe の使い方](/ja/integrations/authme) · [接続とツール](/ja/integrations/overview)

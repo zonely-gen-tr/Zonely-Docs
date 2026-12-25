@@ -1,0 +1,97 @@
+---
+title: "समस्या समाधान और अक्सर पूछे जाने वाले प्रश्न"
+description: "Zonely प्लेटफॉर्म, श्रेणी आधारित समस्या समाधान और समर्थन चरणों पर वास्तविक समर्थन मांगों के आधार पर त्वरित नैदानिक मार्गदर्शिका।"
+icon: "/images/doc-icons/ui-life-buoy.svg"
+---
+
+यह आवश्यक है कि आप Zonely पर सामना करने वाली समस्या को हल करने से पहले सही घटक का पता लगाया जाए। वेबसाइट डोमेन नाम रीडायरेक्ट्स, गेम सर्वर प्लगइन (ZonelyCore / वेबसेंडर), डेटाबेस या भुगतान विधियों से स्वतंत्र रूप से चलती है; सीधे एक में व्यवधान के अन्य को प्रभावित नहीं करती है।
+
+<Accordion title="अगले कदम विकलांग रहता है">
+
+जाँचें कि डोमेन सही सर्वर पर जाता है और सेटअप पेज बिना रीडायरेक्ट के HTTPS पर खुलता है।
+
+[अपने आप सक्रिय होने वाला लाइसेंस](/hi/getting-started/licenses) · [Zonely की स्थापना](/hi/getting-started/installation)
+
+</Accordion>
+
+---
+
+## त्वरित निदान पैनल
+
+अपने सिस्टम में सीधे होने वाली समस्या के स्रोत का पता लगाने के लिए प्रासंगिक फ़ील्ड पर ध्यान केंद्रित करें:
+
+<CardGroup cols={2}>
+  <Card title="WAF & लोड हो रहा है स्क्रीन" icon="/images/doc-icons/ui-shield-half.svg" href="/hi/troubleshooting/waf-and-loading-screen-preloader">
+    WAF ब्राउज़र चुनौती सत्यापन **लोड स्क्रीन को कड़ाई से बंद नहीं करना** नियम और समापन के साथ समस्याएं।
+  </Card>
+  <Card title="WebSender/RCON" icon="/images/doc-icons/ui-terminal.svg" href="/hi/troubleshooting/websender-rcon-and-command-delivery-problems">
+    यदि कमांड पोर्ट और फायरवॉल अनुमतियों के गेम सर्वर **TCP 8000** नियंत्रण में प्रेषित नहीं होते हैं।
+  </Card>
+  <Card title="Cloudflare and SSL" icon="/images/doc-icons/ui-earth.svg" href="/hi/troubleshooting/domain-and-dns">
+    अपने DNS रिकॉर्ड को होस्टिंग प्रदाता के दिए पते से मिलाएँ। जाँचें कि HTTPS प्रमाणपत्र आपके डोमेन के लिए मान्य है।
+  </Card>
+  <Card title="AuthMe and Encryption" icon="/images/doc-icons/ui-key-round.svg" href="/hi/troubleshooting/authme-limboauth-and-registration-problems">
+    उन खिलाड़ियों के पासवर्ड अनुपालन के लिए जो साइट से रजिस्टर करते हैं **SHA256** हैश और LimboAuth MySQL कनेक्शन।
+  </Card>
+  <Card title="ईमेल & SMTP" icon="/images/doc-icons/ui-mail.svg" href="/hi/troubleshooting/email-smtp-and-discord-bot-problems">
+    अगर सक्रियण ईमेल नहीं आते हैं, तो SMTP सेटिंग और SPF व DKIM रिकॉर्ड जाँचें।
+  </Card>
+</CardGroup>
+
+---
+
+## विषय द्वारा समस्या समाधान पृष्ठ
+
+आप विस्तृत मार्गदर्शिकाओं के लिए नीचे संपर्क कर सकते हैं, जो 800 वास्तविक ग्राहक समर्थन अनुरोधों और टिकट इतिहास से संकलित हैं:
+
+<CardGroup cols={2}>
+  <Card title="WAF और लोड हो रहा है स्क्रीन" icon="/images/doc-icons/ui-shield-half.svg" href="/hi/troubleshooting/waf-and-loading-screen-preloader">
+    Private Zonely WAF ब्राउज़र सत्यापन (चल्लेंज) लोड स्क्रीन को बंद करने का नियम और 403/साइकल मुद्दे।
+  </Card>
+  <Card title="डोमेन नाम, DNS और क्लाउडफ्लेयर" icon="/images/doc-icons/ui-earth.svg" href="/hi/troubleshooting/domain-and-dns">
+    अगर दूसरी साइट खुले या बार-बार रीडायरेक्ट हो, तो DNS का पता, साइट का रूट फ़ोल्डर और HTTPS रीडायरेक्ट जाँचें।
+  </Card>
+  <Card title="सर्वर कनेक्शन और लॉगिन पता" icon="/images/doc-icons/ui-server.svg" href="/hi/troubleshooting/server-connection-login-address-and-player-status-problems">
+    गेम सर्वर `play/oyna` पता बंधन, निजी बंदरगाहों के लिए SRV रिकॉर्डिंग, लाइव खिलाड़ियों की संख्या (क्वारी) और बंजीकोर्ड आईपी रीडायरेक्ट।
+  </Card>
+  <Card title="AuthMe, LimboAuth और पंजीकरण" icon="/images/doc-icons/ui-key-round.svg" href="/hi/troubleshooting/authme-limboauth-and-registration-problems">
+    गेम प्रविष्टि में 'Enjoy password' त्रुटि, `SHA256` एन्क्रिप्शन मिलान और रिमोट MySQL (Port 3306) अनुमतियाँ।
+  </Card>
+  <Card title="वेब प्रेषक और कमान डिलिवरी" icon="/images/doc-icons/ui-terminal.svg" href="/hi/troubleshooting/websender-rcon-and-command-delivery-problems">
+    कनेक्शन त्रुटियाँ, पोर्ट 8000 पहुँच को समयबद्ध करता है और जब खिलाड़ी ऑनलाइन होता है तो कमांड को खो जाने से रोकता है।
+  </Card>
+  <Card title="जोनलीकोर और लाइसेंस" icon="/images/doc-icons/ui-puzzle.svg" href="/hi/troubleshooting/zonelycore-plugin-and-license-problems">
+    Spigot/paper सर्वर की आवश्यकता, GUI केस मेनू हुक और बाहरी IP पते लाइसेंस सत्यापन।
+  </Card>
+  <Card title="भुगतान विधियां और Webhook" icon="/images/doc-icons/ui-credit-card.svg" href="/hi/troubleshooting/payment-methods-and-webhook-notification-problems">
+    भुगतान सूचनाओं की जाँच करें.
+  </Card>
+  <Card title="Design, थीम और लोगो" icon="/images/doc-icons/ui-palette.svg" href="/hi/troubleshooting/design-theme-and-logo-problems">
+    अपलोड किए गए लोगो का कोई परिवर्तन नहीं, 90-100 KB आकार सीमा और `Ctrl + F5` ब्राउज़र कैशिंग सफाई कदम।
+  </Card>
+  <Card title="बेडरॉक और मोबाइल प्लेयर" icon="/images/doc-icons/ui-smartphone.svg" href="/hi/troubleshooting/bedrock-floodgate-and-mobile-player-problems">
+    उपयोगकर्ता नाम रेगेक्स नियम (डीयर / फ़्लॉडगेट प्लेयर के पंजीकरण के लिए) `^\.?[a-zA-Z0-9_]{3,16}$`).
+  </Card>
+  <Card title="ईमेल, एसएमटीपी और डिसकॉर्ड" icon="/images/doc-icons/ui-mail.svg" href="/hi/troubleshooting/email-smtp-and-discord-bot-problems">
+    पोर्ट 587 (TLS) / 465 (SSL) अलगाव, SPF रिकॉर्ड और Discord बॉट प्रिविलेग गेटवे इरादे विन्यास।
+  </Card>
+</CardGroup>
+
+---
+
+## जब आप चाहते हैं तो सूचना समर्थन अनुरोध प्रदान करने की आवश्यकता है
+
+यदि आपकी समस्या अभी भी जारी है, तो कृपया हमारी तकनीकी टीम से संपर्क करें ताकि आपकी समस्या को एक जवाब में हल किया जा सके, तो कृपया निम्नलिखित जानकारी को अपने समर्थन अनुरोध में पूरा करें:
+
+```text title="समर्थन अनुरोध टेम्पलेट"
+1. डोमेन: play.example.com या example.com
+2. समस्या और त्रुटि का पूरा संदेश: स्क्रीन या कंसोल में दिखने वाला संदेश
+3. स्क्रीनशॉट / कंसोल लॉग: चित्र या लॉग का लिंक
+4. सर्वर सॉफ़्टवेयर और संस्करण: Paper 1.20.4, Purpur 1.21 आदि
+5. अंतिम बदलाव: DNS, प्लगइन अपडेट आदि
+6. संबंधित पेज या URL: /process/... या /login
+```
+
+<Note>
+  अपने समर्थन अनुरोधों में अपना पासवर्ड, डेटाबेस पासवर्ड या API छिपा कुंजी (Secret Key) साझा न करें। हमारी तकनीकी टीम कभी भी आपको अपने पासवर्ड के लिए नहीं पूछती।
+</Note>

@@ -1,0 +1,65 @@
+---
+title: "Mini serwer gier"
+description: "Podłącz proces gry do panelu zarządzania z JSON."
+icon: "/images/doc-icons/baglantilar--mini-oyun-sunucusu.svg"
+---
+
+## Podłączenie do pokoju i agent serwera
+
+Podłącz bramkę najpierw, aby gracze przeglądarki mogli dzielić pokój. Poniższy serwer jest do zarządzania procesem gry na własnej maszynie.
+
+**Prowadnice pokrewne**
+
+[Studio Minigame](/pl/guides/minigame-studio)
+
+Mini narzędzie serwera gier łączy proces gry we własnej maszynie z bramą miniaturową Zonely. Status połączenia z panelu, wyjścia procesowego i pomiarów systemowych można monitorować.
+
+## Przygotuj rekord połączenia
+
+**Zarządzanie → Mini gry** Utwórz połączenie z serwerem dla odpowiedniej gry w sekcji. Pobierz połączenie JSON produkowane przez panel. Dane te zawierają konkretne identyfikatory strony i serwera.
+
+## Start the tool
+
+[Opakowanie urzędowe](https://github.com/zonely-gen-tr/zonely-minigame-server) Pobierz i przytrzymaj pliki w tym samym folderze. **Node.js 20 lub więcej** wymagane. Uruchom wyrzutnię systemu:
+
+<Tabs>
+<Tab title="Windows">
+<div className="zn-developer-code">
+
+```bat title="Windows" icon="/images/doc-icons/ui-monitor.svg"
+Zonely-Minigame-Server.bat
+```
+
+</div>
+</Tab>
+<Tab title="Linux">
+<div className="zn-developer-code">
+
+```bash title="Linux" icon="/images/doc-icons/ui-terminal.svg" lines
+chmod +x zonely-minigame-server.sh
+./zonely-minigame-server.sh
+```
+
+</div>
+</Tab>
+</Tabs>
+
+Pierwszy utworzony **config.json** Typ pełny JSON można uzyskać z panelu do pliku.
+
+## Wybierz proces gry
+
+| Obszar | Function |
+| --- | --- |
+| process.command | Application to start the game process. |
+| process.args | Start parameters. |
+| process.cwd | Work folder of the process. |
+| process.env | Timely to be given environment values. |
+| auto_start | Automatic start when the connection is installed. |
+
+Kompletne obszary procesów według własnego zastosowania i ponownie uruchomić narzędzie. **connection_key** i chronić inne identyfikatory połączeń w postaci panelu produkowanego.
+
+## Watch from the panel
+
+Otwórz status połączenia i wyjście logowania. Sprawdź polecenie procesu, parametry i folder roboczy, jeśli pojazd jest podłączony i gra nie jest uruchomiona.
+
+[Mini zarządzanie grą](/pl/guides/minigame-studio) · [Połączenia i narzędzia](/pl/integrations/overview)

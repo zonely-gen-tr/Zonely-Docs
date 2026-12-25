@@ -1,0 +1,70 @@
+---
+title: "PayTR Havale / EFT"
+description: "Sluit PayTR Air / EFT-account en de laatste betaling aankondiging."
+icon: "/images/doc-icons/odemeler--paytr-eft.png"
+---
+
+<img src="/images/doc-icons/odemeler--paytr-eft.png" alt="PayTR By / EFT logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Verbind PayTR Air / EFT-rekening en laatste betalingsbericht.
+
+## Provider-informatie opvragen
+
+Bereid je voor op je PayTR opslagEFT service en integratie informatie. Hoewel het dezelfde headers met kaart methode, het is in het paneel **PayTR Transfer / EFT** Selecteer infrastructuur.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-paytr-eft-2-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTItbmwucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiV2lua2VsbnIuLCBXaW5rZWx3YWNodHdvb3JkLCBTdG9yZSB2ZXJib3JnZW4gc2xldXRlbCIsImxvY2FsZSI6Im5sIiwibGF5b3V0Ijp7IndpZHRoIjo1NjIsImhlaWdodCI6NDI4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo1MTQsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDY0MDU2OTM5NTAxNzc5MjYsInkiOjAuMjI4OTcxOTYyNjE2ODIyNDMsIngyIjowLjk0MTI4MTEzODc5MDAzNTYsInkyIjowLjQxNTg4Nzg1MDQ2NzI4OTcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU5MDc0NzMzMDk2MDg1NCwieSI6MC4yMjg5NzE5NjI2MTY4MjI0MywidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDY0MDU2OTM5NTAxNzc5MjYsInkiOjAuNDc4OTcxOTYyNjE2ODIyNDYsIngyIjowLjk0MTI4MTEzODc5MDAzNTYsInkyIjowLjY2ODIyNDI5OTA2NTQyMDYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU5MDc0NzMzMDk2MDg1NCwieSI6MC40Nzg5NzE5NjI2MTY4MjI0NiwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDY0MDU2OTM5NTAxNzc5MjYsInkiOjAuNzI4OTcxOTYyNjE2ODIyNCwieDIiOjAuOTQxMjgxMTM4NzkwMDM1NiwieTIiOjAuOTE4MjI0Mjk5MDY1NDIwNiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTkwNzQ3MzMwOTYwODU0LCJ5IjowLjcyODk3MTk2MjYxNjgyMjQsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1wYXl0ci1lZnQtMi5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wcm92aWRlci1wYXl0ci1lZnQtMi1ubC5wbmcifX0= */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-paytr-eft-2-nl.png" alt="Store No, Store Password, Store Hidden Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1.">Merchant_id → PayTR Store No.</Card>
+  <Card title="2. Wachtwoord opslaan">Merchant_key → PayTR Wachtwoord.</Card>
+  <Card title="3. Verborgen Sleutel opslaan">Merchant_salt → PayTR Special Key.</Card>
+</CardGroup>
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-paytr-eft-5-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTUtbmwucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTUtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiVWx0aWVtZSBtZWxkaW5nIFVSTCwgS0FZREVUIiwibG9jYWxlIjoibmwiLCJsYXlvdXQiOnsid2lkdGgiOjE1NDUsImhlaWdodCI6NDE2LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxNDk3LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjAyMjY1MzcyMTY4Mjg0Nzg5OCwieSI6MC41NDMyNjkyMzA3NjkyMzA3LCJ4MiI6MC45NzYwNTE3Nzk5MzUyNzUsInkyIjowLjcyMTE1Mzg0NjE1Mzg0NjEsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTgyNTI0MjcxODQ0NjYwMiwieSI6MC41NDMyNjkyMzA3NjkyMzA3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMjMzMDA5NzA4NzM3ODY0MSwieSI6MC44MDUyODg0NjE1Mzg0NjE2LCJ4MiI6MC4xNjM3NTQwNDUzMDc0NDMzNCwieTIiOjAuOTE1ODY1Mzg0NjE1Mzg0NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4xNzAyMjY1MzcyMTY4Mjg0OCwieSI6MC44MDUyODg0NjE1Mzg0NjE2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTUucG5nIiwibmwiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItcGF5dHItZWZ0LTUtbmwucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-paytr-eft-5-nl.png" alt="Ultimate Notification URL, KAYDET" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Definitieve melding URL">Geef de terugbelfunctie op URL adres van uw eFT registratie.</Card>
+  <Card title="2. Suiker">Save het protocol en het volledige adres manier door te controleren.</Card>
+</CardGroup>
+
+## Zonely record voorbereiden
+
+Beheerpaneel **Store → Betaalmethoden** opent het onderdeel. **Betaalmethode toevoegen** bereidt nieuwe registratie voor; **Titel** typt de naam om de gebruiker naar het veld te laten zien. Vanaf de infrastructuurlijst **ShareTR (EFT)** Select.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **ShareTR Store No** | Merchant_id/Shop No. |
+| **PayTR Wachtwoord** | Merchant_key / Shop Password. |
+| **PayTR speciale sleutel** | Merchant_salt / Store Hidden Key. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-paytr_eft-nl.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheXRyX2VmdC1ubC5wbmciLCJvcmlnaW5hbFNyYyI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGF5dHJfZWZ0LXNvdXJjZS5wbmciLCJodG1sSW1hZ2UiOnRydWUsImFsdCI6IlBheVRSIFN0b3JlIE5vLCBQYXlUUiBXYWNodHdvb3JkLCBQYXlUUiBTcGVjaWFsIEtleSIsImxvY2FsZSI6Im5sIiwibGF5b3V0Ijp7IndpZHRoIjo2NzMsImhlaWdodCI6MjA4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2MjUsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzMDkwNjM4OTMwMTYzNDUsInkiOjAuMTM5NDIzMDc2OTIzMDc2OTMsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjM0MTM0NjE1Mzg0NjE1Mzg1LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMTM5NDIzMDc2OTIzMDc2OTMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjM5OTAzODQ2MTUzODQ2MTU2LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC42MDA5NjE1Mzg0NjE1Mzg0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3MTc2ODIwMjA4MDIzNzcsInkiOjAuMzk5MDM4NDYxNTM4NDYxNTYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjY1ODY1Mzg0NjE1Mzg0NjEsIngyIjowLjk1NjkwOTM2MTA2OTgzNjYsInkyIjowLjg2MDU3NjkyMzA3NjkyMzEsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcxNzY4MjAyMDgwMjM3NywieSI6MC42NTg2NTM4NDYxNTM4NDYxLCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXBheXRyX2VmdC5wbmciLCJubCI6Ii9pbWFnZXMvcGFuZWwvcGF5bWVudHMtY29ubmVjdGlvbnMtc2l0ZS1ndWlkZS0yMDI2MTAyNy9wYXktcGF5dHJfZWZ0LW5sLnBuZyJ9fQ== */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-paytr_eft-nl.png" alt="PayTR Store No, PayTR Password, PayTR Special Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. PayTR Store Nr.">Enter the PayTR Store Geen informatie op dezelfde provider account.</Card>
+  <Card title="2. PayTR wachtwoord">Voer de PayTR Wachtwoordinformatie in op dezelfde provider account.</Card>
+  <Card title="3. PayTR speciale sleutel">Voer de PayTR Private Key informatie op dezelfde provider account.</Card>
+</CardGroup>
+
+## Verbind het meldingsadres
+
+Nadat u bent ingelogd **Bewerken** Reopen with. **Terugbellen URL** Krijg het volledige adres van deze slip met de kopieerknop op de regel. Transfer dit adres, inclusief het meldingsveld in de provider, zoekparameters.
+
+PayTR In Air/EFT instellingen **Ultieme kennisgeving URL** Vul het gebied met de terugroep URL waarde van deze registratie. Zoekmelding URL is anders dan de laatste melding van de voltooide betaling.
+
+## Volg het proces
+
+Betaling **Store → Betalingen** Open vanuit de sectie. Vergelijk de transactienummer, bedrag en betalingsstatus van de provider met de bijbehorende registratie. Het product wordt gecontroleerd vanuit afzonderlijke records met het saldo laden.
+
+[PayTR Air/EFT bron](https://dev.paytr.com/havale-eft-iframe-api) · [Betalingsgegevens en -geschiedenis](/nl/guides/payment-gateways) · [Betalingsmethoden](/nl/payments/overview)

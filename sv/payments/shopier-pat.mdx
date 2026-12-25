@@ -1,0 +1,58 @@
+---
+title: "Shopier PAT"
+description: "Anslut din personåtkomstnyckel till betalningsrekordet."
+icon: "/images/doc-icons/odemeler--shopier-pat.png"
+---
+
+<img src="/images/doc-icons/odemeler--shopier-pat.png" alt="Shopier PAT logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Shopier PAT (Personal Access Switch) är den metod som gör att du kan betala automatiskt via Shopier. Den skapas automatiskt av Shopier produktsystemet under betalning utan att behöva skapa några produkter.
+
+## Hur får man PAT?
+
+1. Logga in på ditt Shopier-konto.
+2. ditt konto **Tvåstegsverifiering** aktivera funktionen.
+3. Meny **Kontohantering → Personlig åtkomst Switch** Ange avsnittet.
+4. Skapa en ny personlig åtkomstbrytare och spara den till en säker plats.
+
+<Note>
+Personlig åtkomstbrytare visas endast vid den tidpunkt då den skapas. Om du förlorar nyckeln måste du ta bort den gamla och skapa den nya. Du behöver inte öppna utvecklarläget för ditt eget konto.
+</Note>
+
+## Hur fungerar betalningssystemet?
+
+När användaren väljer betalningsmetoden genererar systemet automatiskt betalningsprodukten på Shopier och omdirigerar användaren till Shopier betalningssidan. Transaktionen verifieras automatiskt när betalningen är klar och krediten som köps läggs direkt till användarens konto.
+
+## Förbered Zonely rekord
+
+Ledningspanelen **Store → Betalningsmetoder** öppnar delen. **Lägg till betalningsmetod** förbereder ny registrering med; **Titel** typ namnet för att visa användaren på fältet. Från infrastrukturlistan **Shopier PAT** Select.
+
+| Zonely Area | Information för att ange |
+| --- | --- |
+| **Shopier PAT** | Din personliga åtkomstnyckel som skapats från ditt Shopier-konto. |
+| **Store Short Name** | Kort namn (valfritt) tillgängligt på din Shopier butiksanslutning. |
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/pay-shopier-sv.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpZXItc3YucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpZXItc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiU2hvcGllciBQQVQsIFN0b3JlIFNob3J0IE5hbWUiLCJsb2NhbGUiOiJzdiIsImxheW91dCI6eyJ3aWR0aCI6NjczLCJoZWlnaHQiOjIxNiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6NjI1LCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0MzA5MDYzODkzMDE2MzQ1LCJ5IjowLjEzNDI1OTI1OTI1OTI1OTI3LCJ4MiI6MC45NTY5MDkzNjEwNjk4MzY2LCJ5MiI6MC40MzM2NjYwODc5NjI5NjI5NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjEzNDI1OTI1OTI1OTI1OTI3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMwOTA2Mzg5MzAxNjM0NSwieSI6MC40ODkyMjE2NDM1MTg1MTg1NSwieDIiOjAuOTU2OTA5MzYxMDY5ODM2NiwieTIiOjAuODY1ODEzMDc4NzAzNzAzNywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzE3NjgyMDIwODAyMzc3LCJ5IjowLjQ4OTIyMTY0MzUxODUxODU1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpZXIucG5nIiwic3YiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcGF5LXNob3BpZXItc3YucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/pay-shopier-sv.png" alt="Shopier PAT, Store Short Name" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Shopier PAT">Enter Your Personal Access Switch från din Shopier-panel.</Card>
+  <Card title="Lagra kort namn">Ange kortnamnet på din Shopier-butiksförbindelse (valfritt).</Card>
+</CardGroup>
+
+## Vad du behöver veta
+
+* Du behöver inte göra det gamla beställningsmeddelandet eller OSB-inställningen.
+* Anmälningslänken skapas automatiskt av systemet.
+* Dela inte din PAT-nyckel med någon; lägg inte till supportbegäran, Discord-kanalen eller skärmdumpen.
+* Shopier måste vara lämpligt och aktivt för att sälja ditt konto.
+* Det räcker inte att ladda upp balans endast för att återgå till betalningssidan; betalningen verifieras via Shopier.
+
+## Följ processen
+
+Betalning **Store → Betalningar** Öppna från avsnittet. Jämför leverantörens transaktionsnummer, belopp och betalningsstatus med motsvarande registrering. Produkten övervakas från separata poster med balansbelastningen.
+
+[Betalningsregister och historia](/sv/guides/payment-gateways) · [Betalningsmetoder](/sv/payments/overview)

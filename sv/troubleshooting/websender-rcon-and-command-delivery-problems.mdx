@@ -1,0 +1,54 @@
+---
+title: "WebSender, RCON och Command Delivery Problems"
+description: "Produkterna som tas emot från webbplatsen levereras inte i spelet, WebSender 8000-porten och konsolskript."
+icon: "/images/doc-icons/ui-terminal.svg"
+---
+
+När du köper en produkt eller balans från din Zonely-butik utförs kommandot överföringen till motsvarande spelserver via WebSender eller RCON-protokollet.
+
+---
+
+## De flesta vanliga problem och lösningar
+
+<AccordionGroup>
+  <Accordion title="WebSender rapporterar Anslutning som är tidsbestämd eller anslutning vägrat">
+    Du får detta fel när din webbplats inte kan komma åt WebSender-pluginet på TCP på spelservern.
+
+    * **1. Säkerhetsvägg (Port 8000) Regel:**
+WebSender lyssnar på **TCP 8000** som standard. Om port 8000 är stängd för externa anslutningar på spelserverns värd (Windows Firewall eller Linux UFW), kan Zonely-servern inte etablera anslutningen.
+      * **Linux (UFW):**
+        ```bash title="Server Terminal"
+        sudo ufw allow 8000/tcp
+        sudo ufw reload
+        ```
+      * **Windows Server:** Windows Defender Firewall -> *Som standardregler (inkommande regler)* New Rule -> * Port * TCP 8000 -> * Tillåt länk *.
+      * **Hosting Panel:** Bekräfta att WebSender-porten är öppen på fliken "Port Management" eller "Security Wall" på spelserverpanelerna som Keyubu, Batihost eller Rabisu.
+
+    * **Cloudflare Orange Cloud Error:**
+      För din WebSender-adress `websender.alanadiniz.com` Om du använder en underdomän, är denna registrering på Cloudflare **Orange Cloud (proxierad)** inte, nödvändigtvis **Gray Cloud (DNS Endast)** måste vara.
+  </Accordion>
+
+  <Accordion title="WebSender verkar vara ansluten men kommandon faller i spelkonsolen">
+    Om anslutningstestet inte fungerar efter köp trots lyckad passering:
+
+    * **Lösenord och Hash Algorithm Dispute:**
+      Zonely i ledningspanelen **Servrar → Redigera → WebSender Password** med din spelserver `plugins/WebSender/config.yml` i filen `password` se till att området är detsamma till brevet. turkisk karaktär i lösenordet (`ş`, `ı`, `ğ`) eller inte använder utrymme.
+    * **Variabelt format i kommandot:**
+      För spelarnamn i kommandomallar `%player%`For-pcs `%amount%` Använd Zonely standardvariabler som. False-postvariabler (t.ex. `{player}` eller `%username%`) leder till syntaxfel på servern.
+  </Accordion>
+
+  <Accordion title="Spelaren levererar eller försvinner inte när den inte är i spelet.">
+    Vissa Minecraft kommandon (t.ex. `/give %player% ...` eller `/eco give %player% ...`) kräver att spelaren ska loggas aktivt på servern.
+
+    * **Varför Root:** Om spelaren inte är i spelet när du handlar på webbplatsen, kör serverkommandot *"Player note found"* (ingen spelare hittade) fel och objektet kan försvinna utan att falla till marken.
+    * **Lösning:**
+      1. Zonely Management Panel -> **Store → Produkter** Gå till avsnittet.
+      2. redigera och **"Leverera medan du är i spelet" (Online krävs)** aktivera alternativet.
+      3. När det här alternativet är öppet tar Zonely produkten till kvantumet; spelaren utlöser automatiskt WebSender eller ZonelyCore-kommandot när den loggar in på servern.
+  </Accordion>
+
+  <Accordion title="Vad är skillnaden mellan RCON och WebSender, vilket ska jag välja?">
+    * **WebSender (Krävs):** Minecraft är ett speciellt utvecklat plugin. Det använder krypterad hashverifiering, lätt vikt och fungerar stabilt på stora servrar.
+    * **RCON:** Minecraft server `server.properties` är protokollet som finns i filen. Ytterligare plugin kräver inte men när det gäller kryptering och portsäkerhet `rcon.password` mycket stark lagring av området och `rcon.port` måste öppnas säkert för extern åtkomst till hamnen.
+  </Accordion>
+</AccordionGroup>

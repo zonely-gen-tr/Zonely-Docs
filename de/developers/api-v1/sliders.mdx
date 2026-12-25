@@ -1,0 +1,35 @@
+---
+title: "Slider"
+description: "GET /api/v1/sliders"
+icon: "/images/doc-icons/ui-code.svg"
+---
+
+
+[API-v1-Referenz](/de/developers/api-v1)
+
+`GET /api/v1/sliders` · `GET /api/v1/sliders/{id}`
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/sliders?limit=20&offset=0"
+```
+
+Übergeben Sie next_offset bei der nächsten Listenanfrage als offset. null kennzeichnet die letzte Seite.
+
+```bash
+curl --header "X-API-Key: $ZONELY_API_KEY" \
+  "https://example.com/api/v1/sliders/1"
+```
+
+Bereinigen Sie HTML-Felder vor der Darstellung in einer anderen Anwendung.
+
+## Antwortfelder
+
+| Antwortfelder | JSON |
+| --- | --- |
+| `id` | `integer` / `null` |
+| `name` | `string` / `null` |
+| `content_html` | `string` / `null` |
+| `image_id` | `string` / `null` |
+| `image_type` | `string` / `null` |
+| `created_at` | `string` / `null` |

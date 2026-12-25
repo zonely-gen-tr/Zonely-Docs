@@ -1,0 +1,27 @@
+---
+title: "Domena i DNS"
+description: "Wskaż domenę na serwer i sprawdź HTTPS przed instalacją."
+icon: "/images/doc-icons/baslangic--alan-adi-ve-dns.svg"
+---
+
+## Połącz domenę
+
+1. Dodaj domenę do swojego panelu hostingowego. Zauważ root dokumentu i adres serwera.
+2. Użyj miejsca docelowego dostarczonego przez hosta dla domeny głównej w panelu DNS. Zapis istniejących wartości przed zmianą strony na żywo.
+3. Jeśli używasz www, skieruj go do tej samej strony. Sprawdź, czy certyfikat obejmuje adresy, których używasz.
+
+## Test przed ustawieniem
+
+Otwórz swój adres HTTPS w przeglądarce. Jeśli widzisz inną stronę, sprawdź mapowanie domeny i dokument root. Rozwiąż wszelkie ostrzeżenia o certyfikacie przed wprowadzeniem uwierzytelniania.
+
+## Usługi dodatkowe
+
+Wskaż poddomenę każdej usługi na obsługiwaną przez nią maszynę. Strona i jej usługi mogą działać na różnych hostów.
+
+`oyun.example.com` · `rtc.example.com` · `afk.example.com` · `waf.example.com`
+
+Adresy te są przykładami. Jeśli usługi dzielą się hostem, przed uruchomieniem programu zdecyduj, która aplikacja posłucha portów 80 i 443.
+
+**Prowadnice pokrewne**
+
+[Instalacja Zonely](/pl/getting-started/installation) · [Problemy z połączeniem domen](/pl/troubleshooting/domain-and-dns)

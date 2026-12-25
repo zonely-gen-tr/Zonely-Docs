@@ -1,0 +1,99 @@
+---
+title: "वेबहुक"
+description: "तीन चरणों में अधिसूचना लिंक, ट्रिगरिंग इवेंट और संदेश सामग्री तैयार करें।"
+icon: "/images/doc-icons/rehberler--webhooklar.svg"
+---
+
+**वेबहुक** स्क्रीन को खोलता है। आप खरीद, क्रेडिट लोडिंग या समर्थन अनुरोध जैसी घटनाओं के लिए नोटिस तैयार कर सकते हैं। आप प्रत्येक पंजीकरण में भेजे जाने वाले लक्ष्य लिंक, घटना और संदेश सेट कर सकते हैं।
+
+## सूचना का अधिकार
+
+**वेबहुक जोड़ें** नई अधिसूचना स्क्रीन खोलता है। खोज क्षेत्र से पंजीकरण प्राप्त करें; इसे लाइन पर प्रक्रिया मेनू से संपादित करें। सूची में घटना के प्रकार और पंजीकरण जानकारी को एक साथ चेक करें।
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/webhooklar-02-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy93ZWJob29rbGFyLTAyLWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvd2ViaG9va2xhci0wMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJXZWJob29rIEFkZCwgQ2hhbm5lbCBTZWFyY2gsIFJlZ2lzdGVyZWQgQ2hhbm5lbHMiLCJsb2NhbGUiOiJoaSIsImxheW91dCI6eyJ3aWR0aCI6MTQ2NCwiaGVpZ2h0Ijo1MTYsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjE0MTYsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuODQyODk2MTc0ODYzMzg4LCJ5IjowLjA4NzIwOTMwMjMyNTU4MTQsIngyIjowLjkzMTAxMDkyODk2MTc0ODYsInkyIjowLjE2MDg1MjcxMzE3ODI5NDU4LCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjkzNzg0MTUzMDA1NDY0NDgsInkiOjAuMDg3MjA5MzAyMzI1NTgxNCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuOTQxOTM5ODkwNzEwMzgyNSwieSI6MC4wODMzMzMzMzMzMzMzMzMzMywieDIiOjAuOTUyMTg1NzkyMzQ5NzI2OCwieTIiOjAuMTY0NzI4NjgyMTcwNTQyNjIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU5MDE2MzkzNDQyNjIyOSwieSI6MC4wODMzMzMzMzMzMzMzMzMzMywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDI4MDA1NDY0NDgwODc0MzE3LCJ5IjowLjMyNTU4MTM5NTM0ODgzNzIzLCJ4MiI6MC45NzE5OTQ1MzU1MTkxMjU3LCJ5MiI6MC40NzQ4MDYyMDE1NTAzODc2LCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk3ODgyNTEzNjYxMjAyMTksInkiOjAuMzI1NTgxMzk1MzQ4ODM3MjMsInRleHQiOiIzIiwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvdG9vbHMtaW50ZWdyYXRpb25zLWd1aWRlLTIwMjYxMDI3L3dlYmhvb2tsYXItMDIucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy93ZWJob29rbGFyLTAyLWhpLnBuZyJ9fQ== */}
+<img src="/images/panel/tools-integrations-guide-20261027/webhooklar-02-hi.png" alt="Webhook Add, Channel Search, Registered Channels" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. वेबहुक जोड़ें">एक नए Discord या बाहरी वेबहुक चैनल की पहचान करने के लिए दराज खोलें।</Card>
+  <Card title="2. खोज चैनल">परिभाषित वेबहुक रिकॉर्ड के बीच जल्दी से फ़िल्टर करें।</Card>
+  <Card title="3. पंजीकृत चैनल">Active बॉट नाम, जुड़े मंच, ट्रिगर इवेंट प्रकार और निर्माण की तारीख।</Card>
+</CardGroup>
+
+## लिंक जानकारी दर्ज करें
+
+**लिंक** कदम **Bot Name**, **Azier URL**, **नाम** और **URL** क्षेत्रों को तैयार करते हैं। बॉट नाम पोस्टसाइड दिखाई देता है; पैनल पर कनेक्शन को अलग करने के लिए विज्ञापन स्थान का उपयोग करें।
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/webhooklar-01-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy93ZWJob29rbGFyLTAxLWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvd2ViaG9va2xhci0wMS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJCb3QgTmFtZSwgQWQsIFVSTCIsImxvY2FsZSI6ImhpIiwibGF5b3V0Ijp7IndpZHRoIjo2OTksImhlaWdodCI6Mjk4LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo2NTEsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDYxNTE2NDUyMDc0MzkxOTksInkiOjAuNDM5NTk3MzE1NDM2MjQxNiwieDIiOjAuNDkxOTUyNzg5Njk5NTcwOCwieTIiOjAuNTgwNTM2OTEyNzUxNjc3OCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC41MDYyNTg5NDEzNDQ3NzgyLCJ5IjowLjQzOTU5NzMxNTQzNjI0MTYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA2MTUxNjQ1MjA3NDM5MTk5LCJ5IjowLjcxNDc2NTEwMDY3MTE0MSwieDIiOjAuNDkxOTUyNzg5Njk5NTcwOCwieTIiOjAuODU1NzA0Njk3OTg2NTc3MiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC41MDYyNTg5NDEzNDQ3NzgyLCJ5IjowLjcxNDc2NTEwMDY3MTE0MSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNTA5MTIwMTcxNjczODE5NywieSI6MC43MTQ3NjUxMDA2NzExNDEsIngyIjowLjkzOTU1NjUwOTI5ODk5ODYsInkyIjowLjg1NTcwNDY5Nzk4NjU3NzIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTUzODYyNjYwOTQ0MjA2LCJ5IjowLjcxNDc2NTEwMDY3MTE0MSwidGV4dCI6IjMiLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvd2ViaG9va2xhci0wMS5wbmciLCJoaSI6Ii9pbWFnZXMvcGFuZWwvdG9vbHMtaW50ZWdyYXRpb25zLWd1aWRlLTIwMjYxMDI3L3dlYmhvb2tsYXItMDEtaGkucG5nIn19 */}
+<img src="/images/panel/tools-integrations-guide-20261027/webhooklar-01-hi.png" alt="Bot Name, Ad, URL" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Bot Name">type नाम जो नोटिस में दिखाई देगा।</Card>
+  <Card title="2. नाम">Set एक नाम है कि पैनल पर इस लिंक को अलग करेगा।</Card>
+  <Card title="3. यूआरएल">Enter अपने वेबहुक कनेक्शन को सूचनाएं भेजने के लिए।</Card>
+</CardGroup>
+
+यदि आप Discord को नोटिस भेजेंगे तो Discord पर एकीकरण सेटिंग्स से लक्ष्य टेक्स्ट चैनल का वेबहुक लिंक लें। **URL** क्षेत्र के लिए अपना स्वयं का कनेक्शन पेस्ट करें। यदि आप अवतार का उपयोग करते हैं, तो क्षेत्र से संबंधित दृश्य लिंक में प्रवेश करें; उपयोगकर्ता अवतार के लिए क्षेत्र के बगल में परिवर्तनीय विवरण का पालन करें।
+
+## अधिसूचना शुरू करने के लिए घटना का चयन करें
+
+**घटना का प्रकार** कदम खुला। श्रेणियों से संबंधित समूह का चयन करें और चुनें कि अधिसूचना की कौन सी कार्रवाई भेजी जाएगी।
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/webhooklar-03-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy93ZWJob29rbGFyLTAzLWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvd2ViaG9va2xhci0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLgpJXgpKjgpYfgpJXgpY3gpLbgpKgg4KSa4KSw4KSjLCDgpJjgpJ/gpKjgpL4g4KS24KWN4KSw4KWH4KSj4KS/4KSv4KS+4KSBLCDgpJjgpJ/gpKjgpL4g4KSq4KWN4KSw4KSV4KS+4KSwIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjY5NCwiaGVpZ2h0Ijo2MDgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjY0NiwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDMyMjc2NjU3MDYwNTE4NzUsInkiOjAuMDQxMTE4NDIxMDUyNjMxNTgsIngyIjowLjM0MTQ5ODU1OTA3NzgwOTgsInkyIjowLjExMTg0MjEwNTI2MzE1NzksImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMzU1OTA3NzgwOTc5ODI3MSwieSI6MC4wNDExMTg0MjEwNTI2MzE1OCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDU0NzU1MDQzMjI3NjY1NjI2LCJ5IjowLjEyODI4OTQ3MzY4NDIxMDU0LCJ4MiI6MC4xNDk4NTU5MDc3ODA5Nzk4MiwieTIiOjAuMTgwOTIxMDUyNjMxNTc4OTUsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuMTY0MjY1MTI5NjgyOTk3MSwieSI6MC4xMjgyODk0NzM2ODQyMTA1NCwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuOTA5MjIxOTAyMDE3MjkxLCJ5IjowLjI0ODM1NTI2MzE1Nzg5NDc1LCJ4MiI6MC45MzM3MTc1NzkyNTA3MjA0LCJ5MiI6MC4yNzYzMTU3ODk0NzM2ODQyNCwiY29sb3IiOiIjMmRkNGJmIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDgxMjY4MDExNTI3Mzc3LCJ5IjowLjI0ODM1NTI2MzE1Nzg5NDc1LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy93ZWJob29rbGFyLTAzLnBuZyIsImhpIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvd2ViaG9va2xhci0wMy1oaS5wbmcifX0= */}
+<img src="/images/panel/tools-integrations-guide-20261027/webhooklar-03-hi.png" alt="Connection Step, Event Categories, Event Type" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. कनेक्शन चरण">Turn to Bot name and the गंतव्य लिंक सेटिंग्स यहाँ.</Card>
+  <Card title="2. घटना श्रेणियाँ">फ़िल्टर स्टोर, सपोर्ट, कंटेंट, लाइसेंस और सिस्टम इवेंट्स के बीच।</Card>
+  <Card title="3. घटना का प्रकार">एक ऐसी घटना का चयन करें जैसे क्रय, क्रेडिट लोडिंग या समर्थन को अधिसूचना से भेजा जाना।</Card>
+</CardGroup>
+
+उदाहरण के लिए, आप उत्पाद खरीद सूचना के साथ अलग-अलग रिकॉर्ड के रूप में नए समर्थन अनुरोध अधिसूचना तैयार कर सकते हैं।
+
+## संदेश संपादित
+
+**संदेश सामग्री** चरण में फ़ील्ड में भर देते हैं। पूर्वावलोकन आपको संदेश की उपस्थिति को संपादित करते समय परिवर्तनों का पालन करने की अनुमति देता है।
+
+<a className="zn-doc-figure" href="/images/panel/tools-integrations-guide-20261027/webhooklar-04-hi.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy93ZWJob29rbGFyLTA0LWhpLnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC90b29scy1pbnRlZ3JhdGlvbnMtZ3VpZGUtMjAyNjEwMjcvd2ViaG9va2xhci0wNC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLgpLXgpYfgpLDgpL/gpI/gpKzgpLLgpY3gpLgsIOCkj+CkoeCkv+Ckn+CksCDgpJTgpLAgSlNPTiwg4KSy4KS+4KSH4KS1IERpc2NvcmQg4KSq4KWC4KSw4KWN4KS14KS+4KS14KSy4KWL4KSV4KSoLCDgpLjgpILgpKbgpYfgpLYg4KSq4KS+4KSgIOCklOCksCDgpKrgpL/gpILgpJcsIOCkj+CkruCljeCkrOClh+CkoSDgpJXgpY3gpLfgpYfgpKTgpY3gpLAg4KSm4KS/4KSW4KS+4KSP4KSCIiwibG9jYWxlIjoiaGkiLCJsYXlvdXQiOnsid2lkdGgiOjExOTEsImhlaWdodCI6MTI2MiwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTE0MywiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC40NTY3NTkwMjYwMjg1NDc0NSwieSI6MC4wOTExMjUxOTgwOTgyNTY3NCwieDIiOjAuNTU2Njc1MDYyOTcyMjkyMiwieTIiOjAuMTE4MDY2NTYxMDE0MjYzMDgsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNTY1MDcxMzY4NTk3ODE2OSwieSI6MC4wOTExMjUxOTgwOTgyNTY3NCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDQyODIxMTU4NjkwMTc2MzI0LCJ5IjowLjA5MTEyNTE5ODA5ODI1Njc0LCJ4MiI6MC4xMDkxNTE5NzMxMzE4MjIsInkyIjowLjExODA2NjU2MTAxNDI2MzA4LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjExNzU0ODI3ODc1NzM0Njc2LCJ5IjowLjA5MTEyNTE5ODA5ODI1Njc0LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC41ODAxODQ3MTg3MjM3NjE1LCJ5IjowLjAyNTM1NjU3Njg2MjEyMzYxNCwieDIiOjAuOTc5MDA5MjM1OTM2MTg4LCJ5MiI6MC4xOTQ5Mjg2ODQ2Mjc1NzUzLCJjb2xvciI6IiMyZGQ0YmYiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk4NTcyNjI4MDQzNjYwNzksInkiOjAuMDI1MzU2NTc2ODYyMTIzNjE0LCJ0ZXh0IjoiMyIsImNvbG9yIjoiIzJkZDRiZiIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDM2NjA3ODkyNTI3Mjg4LCJ5IjowLjIxODcwMDQ3NTQzNTgxNjE3LCJ4MiI6MC41NTU4MzU0MzI0MDk3Mzk4LCJ5MiI6MC4yOTE2MDA2MzM5MTQ0MjE1NCwiY29sb3IiOiIjZmJiZjI0Iiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC41NjQyMzE3MzgwMzUyNjQ1LCJ5IjowLjIxODcwMDQ3NTQzNTgxNjE3LCJ0ZXh0IjoiNCIsImNvbG9yIjoiI2ZiYmYyNCIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wMzg2MjMwMDU4Nzc0MTM5MzUsInkiOjAuMzM3NTU5NDI5NDc3MDIwNiwieDIiOjAuNTYwODczMjE1Nzg1MDU0NiwieTIiOjAuOTIwNzYwNjk3MzA1ODYzNywiY29sb3IiOiIjZmI3MTg1Iiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC41NjkyNjk1MjE0MTA1NzkzLCJ5IjowLjMzNzU1OTQyOTQ3NzAyMDYsInRleHQiOiI1IiwiY29sb3IiOiIjZmI3MTg1Iiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvdG9vbHMtaW50ZWdyYXRpb25zLWd1aWRlLTIwMjYxMDI3L3dlYmhvb2tsYXItMDQucG5nIiwiaGkiOiIvaW1hZ2VzL3BhbmVsL3Rvb2xzLWludGVncmF0aW9ucy1ndWlkZS0yMDI2MTAyNy93ZWJob29rbGFyLTA0LWhpLnBuZyJ9fQ== */}
+<img src="/images/panel/tools-integrations-guide-20261027/webhooklar-04-hi.png" alt="Show Variables, Regulatory and JSON, Live Discord Preview, Post Text & Ping, Embed Areas" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. परिवर्तनीय प्रदर्शन">&#123;username&#125;&#123;मूल्य&#125;&#123;product&#125; opens डायनामिक वेरिएबल गाइड लाइक&#123;product&#125;</Card>
+  <Card title="2. नियामक और JSON">Dit डोमेन के साथ या JSON टेम्पलेट के बीच स्विच करें।</Card>
+  <Card title="3. लाइव डिस्कॉर्ड पूर्वावलोकन">Watch त्वरित कैसे संदेश आप बनाने के लिए Discord चैनल पर दिखाई देगा।</Card>
+  <Card title="4. पोस्ट टेक्स्ट एंड पिंग">मानक अधिसूचना पाठ या @everyone टैग जो एम्बेड कार्ड से ऊपर दिखाई देगा।</Card>
+  <Card title="5. एम्बेड क्षेत्र">Author (लेखक), शीर्षक, विवरण, रंग, थंबनेल और पाद लेख विन्यास।</Card>
+</CardGroup>
+
+| क्षेत्र | Usage |
+| --- | --- |
+| Message text | Straight text that will appear on the card. |
+| Posted by | Author name and icon of the card. |
+| Title and link | Message header and the target to be opened when clicked. |
+| विवरण | The main content of the notification. |
+| रंग | Edge color of the card. |
+| Small / big visual | Icon, cover or banner. |
+| Sub-information | Brief description under the card. |
+
+**चर प्रदर्शन** उन मानों को प्राप्त करें जो बटन से चयनित घटना के लिए उपयुक्त हैं। आप उपयोगकर्ता नाम, उत्पाद या संदेश में राशि जैसे चर का उपयोग कर सकते हैं। सूची में दिखाए गए स्पैल के साथ चर जोड़ें।
+
+<Accordion title="मेरे पास एक तैयार संदेश टेम्पलेट है">
+  **JSON** टैब पर अपना टेम्पलेट पेस्ट करें। उन क्षेत्रों और पूर्वावलोकनों की जाँच करें जिन्हें आप संपादक को देख रहे हैं जैसे आप उम्मीद कर रहे हैं।
+</Accordion>
+
+## सूचना का अधिकार
+
+लिंक, घटना प्रकार और पूर्वावलोकन की समीक्षा करें। **टेस्ट संदेश भेजें**with नमूना सूचना लक्ष्य के लिए। **प्रकाशित** पंजीकरण बनाता है; यदि मौजूदा पंजीकरण **अपडेट** जारी किया गया है तो उसके साथ परिवर्तन लागू करें।
+
+<Card title="डिस्कार्ड बॉट" href="/hi/guides/discord-bot">Prepare सर्वर कनेक्शन, बॉट सेटिंग्स और भूमिका मिलान। </Card>

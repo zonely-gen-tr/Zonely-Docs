@@ -1,0 +1,219 @@
+---
+title: "Felhőkitörés"
+description: "Csatlakoztassa Cloudflaur fiók; használja domain név, Turnstile, DNS, gyorsítótár és biztonsági eszközök."
+icon: "/images/doc-icons/rehberler--cloudflare.svg"
+---
+
+**Beállítások → Cloudflare** nyissa meg a képernyőt. Ha már mentette a fiókot, akkor használja a forgalmi összefoglaló és irányítási eszközök fülek ugyanazon a képernyőn.
+
+## Match fiók
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-01-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAxLWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBIENsb3VkZmxhcmUsIGEgbMOpcMOpc2VrIGNzYXRsYWtvenRhdMOhc2EiLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6MTA5OCwiaGVpZ2h0IjozMTAsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwNTAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMzYzMzg3OTc4MTQyMDc2NSwieSI6MC41Nzc0MTkzNTQ4Mzg3MDk3LCJ4MiI6MC41MDYzNzUyMjc2ODY3MDMsInkyIjowLjcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNTE1NDgyNjk1ODEwNTY0NiwieSI6MC41Nzc0MTkzNTQ4Mzg3MDk3LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC41MTU0ODI2OTU4MTA1NjQ2LCJ5IjowLjU3NzQxOTM1NDgzODcwOTcsIngyIjowLjYzNjYxMjAyMTg1NzkyMzUsInkyIjowLjcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNjQ1NzE5NDg5OTgxNzg1MSwieSI6MC41Nzc0MTkzNTQ4Mzg3MDk3LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAxLnBuZyIsImh1IjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMS1odS5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-01-hu.png" alt="With Cloudflare, connect steps" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Egyezik a Cloudflaur">Cloudflaur megnyitja az engedélyezési kódot létrehozása ablak.</Card>
+  <Card title="2. Csatlakozási lépések">How létrehozása és a panel.</Card>
+</CardGroup>
+
+**Páros Cloudflare** Nyomja meg a gombot. A pop- up Cloudflare ablakban jelentkezzen be a fiókjába, és fejezze be a zsetonok létrehozásának lépéseit. A **Hogyan kapcsolódjunk?** gomb rövid telepítési kifejezést nyit a panelen.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-02-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAyLWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUZWxqZXMgZW5nZWTDqWx5ZWsiLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6MTA0OCwiaGVpZ2h0IjozNzQsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzODkzMTI5NzcwOTkyMzYsInkiOjAuMTg3MTY1Nzc1NDAxMDY5NTIsIngyIjowLjk1NjEwNjg3MDIyOTAwNzYsInkyIjowLjc3MjcyNzI3MjcyNzI3MjcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY1NjQ4ODU0OTYxODMyMSwieSI6MC4xODcxNjU3NzU0MDEwNjk1MiwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMi5wbmciLCJodSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDItaHUucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-02-hu.png" alt="Complete permissions" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Teljes engedélyek">Create kód Cloudflare, majd adja meg a link kódot Zonely.</Card>
+</CardGroup>
+
+Ellenőrizze a jogosultságokat és a hozzáférés a zsetonok CloudflareMásold le a létrehozott kódot és térj vissza a Zonely. Miután bejelentkezett a fiókjába, be kell adnia a kódpanelt.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-03-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAzLWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJDc2F0bGFrb3rDoXNpIGvDs2QsIEEgbcOpcmvFkXrDqXMgYmVmZWplesOpc2UiLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6OTQ4LCJoZWlnaHQiOjI0MSwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6OTAwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA0ODUyMzIwNjc1MTA1NDg1LCJ5IjowLjQwMjQ4OTYyNjU1NjAxNjYsIngyIjowLjg3MjM2Mjg2OTE5ODMxMjIsInkyIjowLjU4NTA2MjI0MDY2MzkwMDQsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuODgyOTExMzkyNDA1MDYzMywieSI6MC40MDI0ODk2MjY1NTYwMTY2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC44OTEzNTAyMTA5NzA0NjQyLCJ5IjowLjU4NTA2MjI0MDY2MzkwMDQsIngyIjowLjk1MTQ3Njc5MzI0ODk0NTIsInkyIjowLjc0MjczODU4OTIxMTYxODMsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTYyMDI1MzE2NDU1Njk2MiwieSI6MC41ODUwNjIyNDA2NjM5MDA0LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTAzLnBuZyIsImh1IjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wMy1odS5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-03-hu.png" alt="Connection code, Complete the Match" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Kapcsolási kód">A API Trong, amit létrehoztál Cloudflare.</Card>
+  <Card title="2. A mérkőzés befejezése">A domain név, amikor a kódot hitelesítik, megnyitja a munkaterület.</Card>
+</CardGroup>
+
+API tokmány **Kapcsolási kód** ragasztó és ragaszd be a mezőbe **egyezés** Nyomja meg a gombot. A kód rejtett; a kijelzővel ellenőrizheti. Ellenőrizze, hogy a kapcsolat befejezésének tetején a megfelelő domain név van-e megnyitva. Ha nem találja meg a domain-t, ellenőrizze a jelképes hozzáférés állapotát és a webhely domain név kapcsolódó fiókját.
+
+## Olvassák el a áttekintést
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-04-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA0LWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUYWJzLCBmb3JnYWxtaSDDtnNzemVmb2dsYWzDsyIsImxvY2FsZSI6Imh1IiwibGF5b3V0Ijp7IndpZHRoIjoxMjk4LCJoZWlnaHQiOjgzMCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTI1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzU0MzkxMzcxMzQwNTIzOSwieSI6MC4xNDA5NjM4NTU0MjE2ODY3NCwieDIiOjAuOTY0NTYwODYyODY1OTQ3NywieTIiOjAuMTkwMzYxNDQ1NzgzMTMyNTIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTcyMjY1MDIzMTEyNDgwOCwieSI6MC4xNDA5NjM4NTU0MjE2ODY3NCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuMDM1NDM5MTM3MTM0MDUyMzksInkiOjAuNTkwMzYxNDQ1NzgzMTMyNSwieDIiOjAuOTY0NTYwODYyODY1OTQ3NywieTIiOjAuODMxMzI1MzAxMjA0ODE5MywiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NzIyNjUwMjMxMTI0ODA4LCJ5IjowLjU5MDM2MTQ0NTc4MzEzMjUsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDQucG5nIiwiaHUiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA0LWh1LnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-04-hu.png" alt="Tabs, Traffic summary" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Tabs">Összefoglaló, Turnstile, Games, DNSItt van a gyorsítótár és a biztonsági eszközök.</Card>
+  <Card title="2. Forgalmi összefoglaló">Read a felhasználó, bot, kérés, blokkolás és adatátvitel együtt.</Card>
+</CardGroup>
+
+**Általános** A lapon van egy egészségügyi pontszám, felhasználó / bot eloszlás, biztonsági pontszám, kérések, blokkolás és adatátvitel. **Frissítés** visszaadja az adatokat a kapcsolódó számla. Becslések száma a felhasználók egyenként teljes kérésre.
+
+Az analitikai kártyán szereplő várakozási információk azt jelezhetik, hogy még nem érkezett meg az adat. **nameserver** jelzi domain kijelölt név szerverek; meg kell változtatni a domain nevét a cég.
+
+## Enter turnstile switches
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-05-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA1LWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJXZWJoZWx5IGt1bGNzYSwgdGl0a29zIGt1bGNzIiwibG9jYWxlIjoiaHUiLCJsYXlvdXQiOnsid2lkdGgiOjExOTgsImhlaWdodCI6NDMyLCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjoxMTUwLCJiYWNrZ3JvdW5kIjoiIzBiMTExYiIsInRyYW5zcGFyZW50IjpmYWxzZX0sInNoYXBlcyI6W3sidHlwZSI6InJlY3QiLCJ4IjowLjA1MDkxODE5Njk5NDk5MTY1LCJ5IjowLjU0Mzk4MTQ4MTQ4MTQ4MTQsIngyIjowLjQ5NDk5MTY1Mjc1NDU5MSwieTIiOjAuNjMxOTQ0NDQ0NDQ0NDQ0NCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC41MDMzMzg4OTgxNjM2MDYsInkiOjAuNTQzOTgxNDgxNDgxNDgxNCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNTA1MDA4MzQ3MjQ1NDA5LCJ5IjowLjU0Mzk4MTQ4MTQ4MTQ4MTQsIngyIjowLjk0OTA4MTgwMzAwNTAwODMsInkyIjowLjYzMTk0NDQ0NDQ0NDQ0NDQsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU3NDI5MDQ4NDE0MDIzMywieSI6MC41NDM5ODE0ODE0ODE0ODE0LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA1LnBuZyIsImh1IjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNS1odS5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-05-hu.png" alt="Site Key, Secret Key" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. A hely kulcsa">Enter a Cloudflare Turnstile app. kulcsának helye</Card>
+  <Card title="2. Titkos kulcs">Enter a rejtett kulcs az azonos alkalmazás és aktiválja a status.</Card>
+</CardGroup>
+
+**turnstile** Menj a fülre **Megnyitás Cloudflare** Nyisd meg a kezelőképernyőt a gombbal. Ellenőrizze a domain nevét az alkalmazás létre az oldalon. Ugyanaz az alkalmazás **A honlap kulcsa** és **Titkos kulcs** Adja meg az értékeket a panel, status **Aktív** és válassza **Mentés** Nyomja meg a gombot.
+
+Nem lehet közvetlenül a korábban elmentett rejtett kulcsterületre tölteni. A meglévő rejtett kulcs megtartása közben üresen hagyhatja a kulcsot; két billentyűt együtt frissíthet, ha az új alkalmazáshoz megy.
+
+## Play DNS tervezet
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-06-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA2LWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJWw6FsYXNzemEga2kgYSBqw6F0w6lrb3QsIGzDoXNkIEROUyB0YXpsYSIsImxvY2FsZSI6Imh1IiwibGF5b3V0Ijp7IndpZHRoIjoxMjQ4LCJoZWlnaHQiOjY5MCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTIwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wMzY4NTg5NzQzNTg5NzQzNiwieSI6MC4yMjg5ODU1MDcyNDYzNzY4LCJ4MiI6MC4yMzcxNzk0ODcxNzk0ODcxNywieTIiOjAuOTMzMzMzMzMzMzMzMzMzMywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNDUxOTIzMDc2OTIzMDc2OCwieSI6MC4yMjg5ODU1MDcyNDYzNzY4LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNTg4MTQxMDI1NjQxMDI2LCJ5IjowLjQ5NzEwMTQ0OTI3NTM2MjMsIngyIjowLjk1MTEyMTc5NDg3MTc5NDgsInkyIjowLjgzMDQzNDc4MjYwODY5NTYsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTU5MTM0NjE1Mzg0NjE1NCwieSI6MC40OTcxMDE0NDkyNzUzNjIzLCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA2LnBuZyIsImh1IjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNi1odS5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-06-hu.png" alt="Select your game, see DNS tasla" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Válassza ki a játékot">A kész opció a szolgáltatás nevét, protokollját és alapértelmezett port.</Card>
+  <Card title="2. Lásd a DNS biztonsági mentést">A kiszolgáló cél- és portbemeneteként az A és a SRV A tervezet frissítve.</Card>
+</CardGroup>
+
+**Játék kiszolgáló** Válassza ki a bal oldali játékot a lapon. A kész választás szolgáltatással, protokollral és alapértelmezett porttal jár. **Alterületek**, **Szolgáltató IP** és **Kikötő** Töltse ki a mezőket a saját szervere szerint. Ellenőrizze a jobb oldali vázlatot.
+
+**Létrehozás DNS Nyilvántartásba vétel** A gomb a visszaigazolás után elkészíti a feljegyzéseket. Hasonlítsa össze a kész portot a valódi szerverporttal. CNAME ha Ön Zonely játékvédelem [Tűzfal és WAF](/hu/guides/firewall-waf) Kövesse az útmutatót.
+
+## Kezelés DNS naplók
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-07-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA3LWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLDmmogRE5TIHJla29yZCwgbWVnbMOpdsWRIEROUyBueWlsdsOhbnRhcnTDoXNvayIsImxvY2FsZSI6Imh1IiwibGF5b3V0Ijp7IndpZHRoIjoxMjk4LCJoZWlnaHQiOjc1MCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTI1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC44OTI5MTIxNzI1NzMxODk2LCJ5IjowLjIzMDY2NjY2NjY2NjY2NjY2LCJ4MiI6MC45NTMwMDQ2MjI0OTYxNDc5LCJ5MiI6MC4yNzE5OTk5OTk5OTk5OTk5NiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NjA3MDg3ODI3NDI2ODEsInkiOjAuMjMwNjY2NjY2NjY2NjY2NjYsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0Nzc2NTc5MzUyODUwNTM4NiwieSI6MC4zOTA2NjY2NjY2NjY2NjY2NiwieDIiOjAuOTUyMjM0MjA2NDcxNDk0NiwieTIiOjAuODEzMzMzMzMzMzMzMzMzNCwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NTk5MzgzNjY3MTgwMjc3LCJ5IjowLjM5MDY2NjY2NjY2NjY2NjY2LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA3LnBuZyIsImh1IjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wNy1odS5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-07-hu.png" alt="New DNS record, existing DNS records" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Új DNS rekord">ZOpens az ablak, ahol a megfelelő területek elérhető.</Card>
+  <Card title="2. Jelenlegi DNS-adatok">Manage a típus, név, cél, TTL és proxy státusz ebben a táblában.</Card>
+</CardGroup>
+
+**DNS** Olvassa el a típust, nevet, a célállomást, TTL és proxy státusz a lapon. **Szerkesztés** a lajstromozási formatervezési minták terhe; **Törlés** A Bizottság a (2) bekezdésben említett információkat a (2) bekezdésben említett vizsgálóbizottsági eljárás keretében továbbítja az Európai Parlamentnek és a Tanácsnak. **Új DNS Nyilvántartásba vétel** Új űrlapot nyit a gombbal.
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-08-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA4LWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wOC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJSZWdpc3p0csOhY2nDs3MgdMOtcHVzLCBQcm94eSBjaG9pY2UiLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6MTA0OCwiaGVpZ2h0IjozOTEsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQzODkzMTI5NzcwOTkyMzE1LCJ5IjowLjI0ODA4MTg0MTQzMjIyNTA2LCJ4MiI6MC4yNjMzNTg3Nzg2MjU5NTQyLCJ5MiI6MC4zNjA2MTM4MTA3NDE2ODc5NywiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNzI5MDA3NjMzNTg3Nzg2LCJ5IjowLjI0ODA4MTg0MTQzMjIyNTA2LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzQ4MDkxNjAzMDUzNDM1LCJ5IjowLjM5MTMwNDM0NzgyNjA4NywieDIiOjAuNDk0Mjc0ODA5MTYwMzA1MzYsInkyIjowLjU3Mjg5MDAyNTU3NTQ0NzcsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNTAzODE2NzkzODkzMTI5NywieSI6MC4zOTEzMDQzNDc4MjYwODcsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDgucG5nIiwiaHUiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA4LWh1LnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-08-hu.png" alt="Registration type, Proxy choice" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Nyilvántartástípus">Válassza ki az A-t,AAA,CNAMEMX, TXT, SRV vagy CAA.</Card>
+  <Card title="2. Proxy választás">A webes és játéknaplók proxyjának szükségessége eltérő.</Card>
+</CardGroup>
+
+| Registration Type | Target to enter |
+| --- | --- |
+| A | IPv4 address. |
+| AAAA | IPv6 address. |
+| CNAME | Target domain name. Do not add file path to the protocol or end per. |
+| MX | Email server and priority. |
+| TXT | Verification or text value provided by the provider. |
+| SRV | Service, protocol, port, priority, weight and target. |
+| CAA | Flag, label and related value. |
+
+A gyökérterület **@**Almező `www` vagy `play` Írd be a nevet. **TTL** és a rendelkezésre álló típusok **Prox** Válassza ki a preferenciát. Hasonlítsa össze szolgáltatóját a regisztrációhoz szükséges típussal és célponttal.
+
+### SRV mezők
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-09-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA5LWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0wOS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJTem9sZ8OhbHRhdMOhcyDDqXMgcHJvdG9rb2xsLCBDw6lscG9udCIsImxvY2FsZSI6Imh1IiwibGF5b3V0Ijp7IndpZHRoIjoxMDk4LCJoZWlnaHQiOjQ3NCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTA1MCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC41MDU0NjQ0ODA4NzQzMTcxLCJ5IjowLjMyMjc4NDgxMDEyNjU4MjMsIngyIjowLjcyNjc3NTk1NjI4NDE1MywieTIiOjAuNDcyNTczODM5NjYyNDQ3MjYsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuNzM1ODgzNDI0NDA4MDE0NiwieSI6MC4zMjI3ODQ4MTAxMjY1ODIzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4yNzQxMzQ3OTA1MjgyMzMxNCwieSI6MC40OTU3ODA1OTA3MTcyOTk2LCJ4MiI6MC40OTU0NDYyNjU5MzgwNjkyMywieTIiOjAuNjQ1NTY5NjIwMjUzMTY0NiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC41MDQ1NTM3MzQwNjE5MzA4LCJ5IjowLjQ5NTc4MDU5MDcxNzI5OTYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMDkucG5nIiwiaHUiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTA5LWh1LnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-09-hu.png" alt="Service and protocol, Target port" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Szolgáltatás és protokoll">- ek: _ mineral és TCP mezők a Minecraft.-hez</Card>
+  <Card title="2. Célpont">Enter a játék igazi portja prioritással és súlyban.</Card>
+</CardGroup>
+
+Típus **SRV** további területek jelennek meg. Minecraft szolgáltatás például `_minecraft`, protokoll **TCP**, cél `play.zonely.example` . Szerezd meg a portot a saját szerencsejáték szerveredről; add meg a prioritási és súly szerint telepítés. **Mentés** Ez az információ elküldi a Cloudflare.
+
+## Menedzser cache
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-10-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEwLWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMC1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJFZ3llZGkgVVJMIHRpc3p0w610w6FzLCBneW9yc8OtdMOzdMOhciB2aXNlbGtlZMOpcyIsImxvY2FsZSI6Imh1IiwibGF5b3V0Ijp7IndpZHRoIjoxMjQ4LCJoZWlnaHQiOjQ4MCwiaW1hZ2VYIjoyNCwiaW1hZ2VZIjoyNCwiaW1hZ2VXaWR0aCI6MTIwMCwiYmFja2dyb3VuZCI6IiMwYjExMWIiLCJ0cmFuc3BhcmVudCI6ZmFsc2V9LCJzaGFwZXMiOlt7InR5cGUiOiJyZWN0IiwieCI6MC4wNDg4NzgyMDUxMjgyMDUxMywieSI6MC40ODk1ODMzMzMzMzMzMzMzLCJ4MiI6MC40OTUxOTIzMDc2OTIzMDc3LCJ5MiI6MC41Njg3NSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC41MDMyMDUxMjgyMDUxMjgyLCJ5IjowLjQ4OTU4MzMzMzMzMzMzMzMsInRleHQiOiIxIiwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIsInVuaXQiOjF9LHsidHlwZSI6InJlY3QiLCJ4IjowLjA0ODg3ODIwNTEyODIwNTEzLCJ5IjowLjc5Mzc1LCJ4MiI6MC4yNjc2MjgyMDUxMjgyMDUxLCJ5MiI6MC44NzI5MTY2NjY2NjY2NjY3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjI3NTY0MTAyNTY0MTAyNTY2LCJ5IjowLjc5Mzc1LCJ0ZXh0IjoiMiIsImNvbG9yIjoiI2E3OGJmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEwLnBuZyIsImh1IjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMC1odS5wbmcifX0= */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-10-hu.png" alt="Single URL cleaning, Cache behavior" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Egyszeri URL tisztítás">Írja le a frissített fájl teljes címét, és törölje ezt URL.</Card>
+  <Card title="2. A gyorsítótár viselkedése">Set fejlesztési mód, gyorsítótár szint és böngészési idŠ.</Card>
+</CardGroup>
+
+**gyorsítótár** A **URL tisztítás** lapon található egyetlen fájl teljes címe nyomja meg a megfelelő tisztító gombot. A **Törlés minden gyorsítótár** az egész terület jóváhagyását kéri.
+
+Alulról **Fejlesztési mód**, **A gyorsítótár szintje** és **Böngészőgyorsítótár** Válassza ki a beállításokat. Ezeket a választásokat külön küldik meg, amikor változnak; ne várjon egy újabb gyártási rekordot gomb. Tisztítási folyamatok működik a gombokkal.
+
+## Válassza ki a biztonsági preferenciákat
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-11-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTExLWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMS1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJUw6FtYWTDoXMgdsOpZGVsZW0sIEhUVFBTIHByZWZlcmVuY2nDoWsiLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6MTE5OCwiaGVpZ2h0Ijo0MjEsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjExNTAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDM4Mzk3MzI4ODgxNDY5MTE0LCJ5IjowLjM3NTI5NjkxMjExNDAxNDIsIngyIjowLjk2MTYwMjY3MTExODUzMDksInkyIjowLjU0ODY5MzU4NjY5ODMzNzMsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY5OTQ5OTE2NTI3NTQ1OSwieSI6MC4zNzUyOTY5MTIxMTQwMTQyLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC41MDUwMDgzNDcyNDU0MDksInkiOjAuNzYyNDcwMzA4Nzg4NTk4NiwieDIiOjAuNzIyMDM2NzI3ODc5Nzk5NywieTIiOjAuODUyNzMxNTkxNDQ4OTMxMSwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC43MzAzODM5NzMyODg4MTQ3LCJ5IjowLjc2MjQ3MDMwODc4ODU5ODYsInRleHQiOiIyIiwiY29sb3IiOiIjYTc4YmZhIiwid2lkdGgiOjIsInVuaXQiOjF9XSwibG9jYWxpemVkU291cmNlcyI6eyJ0ciI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMTEucG5nIiwiaHUiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTExLWh1LnBuZyJ9fQ== */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-11-hu.png" alt="Attack protection, HTTPS preferences" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Támadás elleni védelem">Manage alatt támadás státusz ezzel a gombot.</Card>
+  <Card title="2. HTTPS-beállítások">Set HTTPS átirányítani és automatikus URL korrekció szeparatel.</Card>
+</CardGroup>
+
+**Biztonság** a lapon **Támadás elleni védelem** Kezeli a gombot alatt támadás preferencia. Panel biztonsági szint, ha zárva ezzel a gombbal **közepes** értéket vesz.
+
+Alszakasz **Biztonsági szint**, **Browser vezérlés**, **Mindig HTTPS** és **Automatikus HTTPS korrekció** opciók állnak rendelkezésre. Minden egyes választás módosításakor alkalmazható. Ellenőrizze a HTTPS preferenciák a meglévő tanúsítványával és útvonali telepítésével.
+
+## Készítsd elő GuardBan szabályait
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-12-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEyLWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMi1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiLDiXJ6w6lrZWzDqXNpIGvDvHN6w7Ziw6lydMOpa2VrLCBJUC10cmFuemFrY2nDs3MgbGlzdGEiLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6MTI5OCwiaGVpZ2h0Ijo5ODgsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEyNTAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDQ2OTk1Mzc3NTAzODUyMDgsInkiOjAuMjk2NTU4NzA0NDUzNDQxMywieDIiOjAuMjY2NTYzOTQ0NTMwMDQ2MiwieTIiOjAuMzM1MDIwMjQyOTE0OTc5OCwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC4yNzQyNjgxMDQ3NzY1NzkzNywieSI6MC4yOTY1NTg3MDQ0NTM0NDEzLCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfSx7InR5cGUiOiJyZWN0IiwieCI6MC4wNDc3NjU3OTM1Mjg1MDUzOSwieSI6MC42ODkyNzEyNTUwNjA3Mjg3LCJ4MiI6MC45NTIyMzQyMDY0NzE0OTQ2LCJ5MiI6MC44NTgyOTk1OTUxNDE3MDA0LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk1OTkzODM2NjcxODAyNzcsInkiOjAuNjg5MjcxMjU1MDYwNzI4NywidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMi5wbmciLCJodSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMTItaHUucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-12-hu.png" alt="Detection thresholds, IP transaction list" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Érzékelési küszöbértékek">SSet nem visszafizetett input, form, API és kockázati küszöb együtt.</Card>
+  <Card title="2. IP kereskedési lista">Why, kövesse a pontok idejét, alkalmazott kereskedési és befejezés.</Card>
+</CardGroup>
+
+**GuardBan** A lapon **Passzív, javaslat** vagy **automatikus** Válassza ki a munkaformátumot. A nem kívánt bemenet, az információ benyújtása, API és kockázati küszöbértékek. **Megbízható VI** és **Soha ne blokkolj** Írja be a címsorokat a listákhoz.
+
+Térkép és lista változások **Mentés** Küldés. Mode gombok is küldje el az értékeket, hogy a pillanat mellett a kiválasztott mód. Monitor IP, pontok, oka, alkalmazott folyamat és a befejezési idő az alsó táblázat; **Eltávolítás** eltávolítja a vonatkozó alkalmazás.
+
+### Manuális IP művelet
+
+<a className="zn-doc-figure" href="/images/panel/system-security-guide-20261027/cloudflare-13-hu.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3N5c3RlbS1zZWN1cml0eS1ndWlkZS0yMDI2MTAyNy9jbG91ZGZsYXJlLTEzLWh1LnBuZyIsIm9yaWdpbmFsU3JjIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMy1zb3VyY2UucG5nIiwiaHRtbEltYWdlIjp0cnVlLCJhbHQiOiJBeiBhbGthbG1hemFuZMOzIGVsasOhcsOhcyBpZMWRcG9udGphIMOpcyBsZcOtcsOhc2EiLCJsb2NhbGUiOiJodSIsImxheW91dCI6eyJ3aWR0aCI6MTA0OCwiaGVpZ2h0IjozMjMsImltYWdlWCI6MjQsImltYWdlWSI6MjQsImltYWdlV2lkdGgiOjEwMDAsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuNzM2NjQxMjIxMzc0MDQ1NiwieSI6MC4zMDAzMDk1OTc1MjMyMTk4NCwieDIiOjAuOTU2MTA2ODcwMjI5MDA3NiwieTIiOjAuNDM2NTMyNTA3NzM5OTM4MDcsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLjUsInVuaXQiOjEsImZpbGwiOmZhbHNlLCJ0aGVtZSI6ImN1c3RvbSJ9LHsidHlwZSI6Im51bWJlciIsIngiOjAuOTY1NjQ4ODU0OTYxODMyMSwieSI6MC4zMDAzMDk1OTc1MjMyMTk4NCwidGV4dCI6IjEiLCJjb2xvciI6IiM2MGE1ZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX0seyJ0eXBlIjoicmVjdCIsIngiOjAuNTA1NzI1MTkwODM5Njk0NywieSI6MC41NTQxNzk1NjY1NjM0Njc1LCJ4MiI6MC45NTYxMDY4NzAyMjkwMDc2LCJ5MiI6MC42OTA0MDI0NzY3ODAxODU3LCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6Mi41LCJ1bml0IjoxLCJmaWxsIjpmYWxzZSwidGhlbWUiOiJjdXN0b20ifSx7InR5cGUiOiJudW1iZXIiLCJ4IjowLjk2NTY0ODg1NDk2MTgzMjEsInkiOjAuNTU0MTc5NTY2NTYzNDY3NSwidGV4dCI6IjIiLCJjb2xvciI6IiNhNzhiZmEiLCJ3aWR0aCI6MiwidW5pdCI6MX1dLCJsb2NhbGl6ZWRTb3VyY2VzIjp7InRyIjoiL2ltYWdlcy9wYW5lbC9zeXN0ZW0tc2VjdXJpdHktZ3VpZGUtMjAyNjEwMjcvY2xvdWRmbGFyZS0xMy5wbmciLCJodSI6Ii9pbWFnZXMvcGFuZWwvc3lzdGVtLXNlY3VyaXR5LWd1aWRlLTIwMjYxMDI3L2Nsb3VkZmxhcmUtMTMtaHUucG5nIn19 */}
+<img src="/images/panel/system-security-guide-20261027/cloudflare-13-hu.png" alt="Time and description, Process to be applied" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={2}>
+  <Card title="1. Idő és leírás">Specificate miért IP feldolgozva és idŠ.</Card>
+  <Card title="(2) Alkalmazandó eljárás">Select az egyik óra, ellenőrzés, blokkoló vagy megbízható IP opciók.</Card>
+</CardGroup>
+
+**Kézi** Nyomja meg a gombot. Töltse ki az IP-címet, kockázati pontszámot, leírás és idő. **Csak nézd, Kezelt kihívás, kihívás, ideiglenes blokk, állandó blokk** vagy **Megbízható VI** Válassza ki, mi alkalmas a műveletek **Alkalmazás** Küldj vele.
+
+Az időbeállítások 5 perc, 15 perc, 1 óra, 6 óra, 24 óra és kézi. A listán szereplő rekordok kezelése a tartós akadályok megszüntetése érdekében; ne számítson az ideiglenes idő választására.

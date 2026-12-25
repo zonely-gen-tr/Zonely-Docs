@@ -1,0 +1,49 @@
+---
+title: "Hytale WebServer och Query"
+description: "Gör Hytale-serverinformationen sökbar via WebServer."
+icon: "/images/doc-icons/baglantilar--hytale-webserver-query.svg"
+---
+
+WebServer öppnar webbtjänst i Hytale; Query erbjuder servernamn, version och spelarinformation från denna tjänst. Två plugins för Query bör också installeras.
+
+## Installera tillägg
+
+[Nitrado WebServer](https://github.com/nitrado/hytale-plugin-webserver/releases) och [Nitrado Query](https://github.com/nitrado/hytale-plugin-query/releases) filer **mods/** Placera det i mappen. Kontrollera de två pluginsna är installerade på startrekord.
+
+## Förbered webbport
+
+Standardwebbporten är tre av spelporten. Till exempel spelport **5520** webbport **5523** . Anpassade inställningar **mods/Nitrado_WebServer/config.json** är i filen.
+
+<div className="zn-developer-code">
+
+```json title="Exempel begränsat till en omvänd proxy på samma maskin"
+{
+  "BindHost": "127.0.0.1",
+  "BindPort": 5523
+}
+```
+
+</div>
+
+Detta exempel använder lokalt lyssnande adress för omvänd proxy i samma maskin. Förbered den externa åtkomstlayouten och TCP-porten enligt din egen hosting. WebServer använder TLS; klientens förtroende kommer att certifieras eller vändas [Admin guide](https://github.com/nitrado/hytale-plugin-webserver/blob/main/docs/admin/admin-guide.md) Configure enligt.
+
+## Förbered Query-begäran
+
+<div className="zn-developer-code">
+
+```http title="API begära format"
+GET /Nitrado/Query HTTP/1.1
+Accept: application/x.hytale.nitrado.query+json;version=1
+```
+
+</div>
+
+Hem **/Nitrado/Query** i form. Använd JSON Accept header släppt på API klient. webbläsaren kan visa HTML-vy på samma adress.
+
+## Välj informationen för att visa
+
+**permissions.json** inuti **Grupper.ANONYMOUS** för grundläggande utseende **nitrado.query.web.read.basic** Tillåtelsen kan läggas till. Spelaren har separata behörigheter för plugin och andra detaljer; öppna informationen du kommer att erbjuda ensam.
+
+Kontrollera behörigheterna i svaret av 401/403, Acceptrubriken i 406, TLS och TCP åtkomst i anslutningssvikt.
+
+[Query API](https://github.com/nitrado/hytale-plugin-query#api-endpoints) · [Kommando anslutning](/sv/integrations/hytale) · [Anslutningar och verktyg](/sv/integrations/overview)

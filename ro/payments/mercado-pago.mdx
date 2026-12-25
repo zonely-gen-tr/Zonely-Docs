@@ -1,0 +1,45 @@
+---
+title: "Mercado Pago"
+description: "Conectați informațiile de acces și notificare ale aplicației dvs. Mercado Pago."
+icon: "/images/doc-icons/odemeler--mercado-pago.png"
+---
+
+<img src="/images/doc-icons/odemeler--mercado-pago.png" alt="Mercado Pago logo" width="56" height="56" style={{borderRadius: "12px"}} />
+
+Conectați informațiile de acces și notificare ale aplicației dvs. Mercado Pago.
+
+## Prepara detalii despre cont
+
+Mercado Pago Cont Dezvoltatori **Integrarile tale** Deschideți aplicația din secțiune. Mediul dumneavoastră este în pagina de Credențials **Token de acces** Obțineți valoarea.
+
+<a className="zn-doc-figure" href="/images/panel/payments-connections-site-guide-20261027/provider-mercado-pago-1-ro.png" target="_blank" rel="noreferrer">
+{/* ze:START eyJ0eXBlIjoiaW1hZ2UiLCJzcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEtcm8ucG5nIiwib3JpZ2luYWxTcmMiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEtc291cmNlLnBuZyIsImh0bWxJbWFnZSI6dHJ1ZSwiYWx0IjoiVG9rZW4gcGVudHJ1IGFjY2VzdWwgbGEgcHJvZHVjyJtpZSIsImxvY2FsZSI6InJvIiwibGF5b3V0Ijp7IndpZHRoIjo5NzEsImhlaWdodCI6MTA2LCJpbWFnZVgiOjI0LCJpbWFnZVkiOjI0LCJpbWFnZVdpZHRoIjo5MjMsImJhY2tncm91bmQiOiIjMGIxMTFiIiwidHJhbnNwYXJlbnQiOmZhbHNlfSwic2hhcGVzIjpbeyJ0eXBlIjoicmVjdCIsIngiOjAuMDU0NTgyOTA0MjIyNDUxMDgsInkiOjAuMjY0MTUwOTQzMzk2MjI2NCwieDIiOjAuOTMwOTk4OTcwMTMzODgyNiwieTIiOjAuNjQxNTA5NDMzOTYyMjY0MSwiY29sb3IiOiIjNjBhNWZhIiwid2lkdGgiOjIuNSwidW5pdCI6MSwiZmlsbCI6ZmFsc2UsInRoZW1lIjoiY3VzdG9tIn0seyJ0eXBlIjoibnVtYmVyIiwieCI6MC45NDEyOTc2MzEzMDc5MywieSI6MC4yNjQxNTA5NDMzOTYyMjY0LCJ0ZXh0IjoiMSIsImNvbG9yIjoiIzYwYTVmYSIsIndpZHRoIjoyLCJ1bml0IjoxfV0sImxvY2FsaXplZFNvdXJjZXMiOnsidHIiOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEucG5nIiwicm8iOiIvaW1hZ2VzL3BhbmVsL3BheW1lbnRzLWNvbm5lY3Rpb25zLXNpdGUtZ3VpZGUtMjAyNjEwMjcvcHJvdmlkZXItbWVyY2Fkby1wYWdvLTEtcm8ucG5nIn19 */}
+<img src="/images/panel/payments-connections-site-guide-20261027/provider-mercado-pago-1-ro.png" alt="Production Access token" />
+{/* ze:END */}
+</a>
+
+<CardGroup cols={1}>
+  <Card title="1. Token de acces la producție">Copy valoarea jetoanelor de acces ale mediului de productie.</Card>
+</CardGroup>
+
+## Creați un record de plată
+
+Panoul de management **Stocare → Metode de plată** deschide partea. **Adaugă metoda de plată** pregăteşte o nouă înregistrare cu **Titlu** tastaţi numele pentru a arăta utilizatorului la câmpul. Din lista de infrastructură **Mercado Pago** Selectaţi şi completaţi următoarele informaţii.
+
+| Zonely Area | Information to enter |
+| --- | --- |
+| **Token de acces** | The specific Access Token value of the app. |
+| **Țara** | Mercado Pago is the country where your account is connected. |
+| **Secretul webhook** | The key to the signature given in the Webhooks section of the same application. |
+
+## Notificare și setări de mediu
+
+Defineşte ţinta de notificare de plată în secţiunea App Webhooks. Foloseşte valoarea apelback URL în înregistrarea şi Webhook Informaţii secrete ale aceleiaşi aplicaţii. Alegerea ţării ar trebui să corespundă contului de aplicaţii şi monedei de colectare.
+
+După ce ați înregistrat în **Editare** Redeschis cu. **Apelare URL** Obțineți adresa completă a acestei alunecare cu butonul copie pe linie. Transferați această adresă, inclusiv câmpul de notificare în furnizor, parametrii de interogare.
+
+## Payment tracking
+
+Numărul de tranzacţie, suma şi starea plăţii **Depozitare → Plăți** Urmează secţiunea. Înregistrarea Zonely trebuie să arate aceeaşi operaţiune cu înregistrarea furnizorului. Verificaţi livrarea produsului din comandă.
+
+[Documentul Mercado Pago](https://www.mercadopago.com.br/developers/ro/docs/your-integrations/credentials) · [Înregistrările de plată și istoricul](/ro/guides/payment-gateways) · [Metode de plată](/ro/payments/overview)
