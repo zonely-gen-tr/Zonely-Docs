@@ -6,7 +6,7 @@
 
 The guides and visual assets for [Zonely](https://github.com/zonely-gen-tr/Zonely), a self-hosted community website and store.
 
-[Read the documentation](https://docs.zonely.gen.tr/en/index) · [Türkçe](https://docs.zonely.gen.tr/) · [Installation](https://docs.zonely.gen.tr/en/getting-started/installation) · [Live demo](https://sandbox.zonely.gen.tr/demo/selector)
+[Download Zonely](https://github.com/zonely-gen-tr/Zonely/releases/latest) · [Read the documentation](https://docs.zonely.gen.tr/en/index) · [Türkçe](https://docs.zonely.gen.tr/) · [Installation](https://docs.zonely.gen.tr/en/getting-started/installation) · [Live demo](https://sandbox.zonely.gen.tr/demo/selector)
 
 ## Find a guide
 
